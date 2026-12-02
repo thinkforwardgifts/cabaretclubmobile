@@ -958,12 +958,6 @@ namespace CabaretClub.Editor
                         var prop = so.FindProperty("m_RendererFeatures");
                         prop.arraySize++;
                         prop.GetArrayElementAtIndex(prop.arraySize - 1).objectReferenceValue = feat;
-                        var mapProp = so.FindProperty("m_RendererFeatureMap");
-                        if (mapProp != null)
-                        {
-                            mapProp.arraySize++;
-                            mapProp.GetArrayElementAtIndex(mapProp.arraySize - 1).longValue = feat.GetInstanceID();
-                        }
                         so.ApplyModifiedPropertiesWithoutUndo();
                         EditorUtility.SetDirty(rData);
                         AssetDatabase.SaveAssets();

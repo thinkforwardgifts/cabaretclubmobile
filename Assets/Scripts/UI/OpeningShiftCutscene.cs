@@ -41,7 +41,7 @@ namespace CabaretClub.UI
         private void CaptureLights()
         {
             clubLights.Clear();
-            foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None))
+            foreach (var l in FindObjectsByType<Light>())
                 clubLights.Add((l, l.intensity));
         }
 
