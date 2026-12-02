@@ -951,6 +951,10 @@ namespace CabaretClub.Editor
                     cust.transform.localPosition = new Vector3(-0.6f, 0f, 0.9f);
                     var anim = cust.GetComponent<Animator>() ?? cust.AddComponent<Animator>();
                     anim.runtimeAnimatorController = npcCtrl;
+                    var suitMat = MakeMat(i % 3 == 0 ? new Color(0.14f, 0.16f, 0.22f) : i % 3 == 1 ? new Color(0.22f, 0.15f, 0.12f) : new Color(0.18f, 0.18f, 0.20f), smoothness: 0.28f);
+                    foreach (var mr in cust.GetComponentsInChildren<Renderer>(true))
+                        if (mr.sharedMaterial == null || mr.sharedMaterial.mainTexture == null)
+                            mr.sharedMaterial = suitMat;
                 }
                 else
                 {
@@ -986,15 +990,15 @@ namespace CabaretClub.Editor
                 vis.lampRenderer = lamp.GetComponent<Renderer>();
                 vis.tableDrinkProps = propsRoot;
 
-                // Floating World-Space Booth HUD (Clean Yakuza 0 Speech Bubble above every booth!)
+                // Floating World-Space Booth HUD (Compact Yakuza 0 Speech Bubble clear of Standby & Timer!)
                 var whudObj = new GameObject($"BoothHUD_{i + 1}", typeof(RectTransform));
                 whudObj.transform.SetParent(boothObj.transform, false);
-                whudObj.transform.localPosition = new Vector3(0f, 1.95f, 0.2f);
-                whudObj.transform.localScale = Vector3.one * 0.0085f;
+                whudObj.transform.localPosition = new Vector3(0f, 1.72f, 0.2f);
+                whudObj.transform.localScale = Vector3.one * 0.0056f;
                 var wCanvas = whudObj.AddComponent<Canvas>();
                 wCanvas.renderMode = RenderMode.WorldSpace;
                 wCanvas.worldCamera = cam;
-                whudObj.GetComponent<RectTransform>().sizeDelta = new Vector2(260, 120);
+                whudObj.GetComponent<RectTransform>().sizeDelta = new Vector2(240, 110);
 
                 var wPanel = CreatePanel(whudObj.transform, "Bg", Color.white, "UI/Yakuza_Bubble");
                 SetAnchors(wPanel, Vector2.zero, Vector2.one);
