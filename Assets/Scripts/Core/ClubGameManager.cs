@@ -198,15 +198,20 @@ namespace CabaretClub.Core
             int traitCount = Enum.GetValues(typeof(AppealTrait)).Length;
             AppealTrait trait = (AppealTrait)UnityEngine.Random.Range(0, traitCount);
 
+            int fans = progression != null ? progression.totalFans : 100;
             float roll = UnityEngine.Random.value;
-            CustomerTier tier = roll > 0.85f ? CustomerTier.MegaRich :
-                                roll > 0.50f ? CustomerTier.Wealthy : CustomerTier.Average;
+
+            CustomerTier tier = CustomerTier.Poor;
+            if (fans >= 800 && roll > 0.85f)       tier = CustomerTier.MegaRich;
+            else if (fans >= 250 && roll > 0.55f)  tier = CustomerTier.Wealthy;
+            else if (roll > 0.45f)                 tier = CustomerTier.Average;
 
             int baseSpend = tier switch
             {
                 CustomerTier.MegaRich => 9500,
                 CustomerTier.Wealthy  => 4200,
-                _ => 1800
+                CustomerTier.Average  => 1800,
+                _                     => 900
             };
 
             return new CustomerData

@@ -24,6 +24,7 @@ namespace CabaretClub.Core
 
     public enum CustomerTier
     {
+        Poor,
         Average,
         Wealthy,
         MegaRich

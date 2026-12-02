@@ -1016,19 +1016,21 @@ function spawnGuest() {
   const open = tables.slice(0, max).filter(t => t.state === 'empty');
   if (!open.length) return;
   const t = open[Math.floor(Math.random() * open.length)];
-  const fanBonus = Math.min(0.35, totalFans / 6000);
-  const r = Math.random() + fanBonus;
-
-  // 18% chance to spawn a Named VIP Regular once you have 250+ Fans!
-  if (totalFans >= 250 && Math.random() < 0.18) {
+  // VIP Regulars unlock at 1,500+ Fans; Mega-Rich at 800+; Wealthy at 250+; otherwise Poor & Average!
+  if (totalFans >= 1500 && Math.random() < 0.18) {
     const vip = VIP_REGULARS[Math.floor(Math.random() * VIP_REGULARS.length)];
     t.guest = { tier:'VIP Regular', name:vip.name, favHostess:vip.favHostess, trait:vip.trait, base:vip.base, vipRef:vip };
     t.state = 'waiting'; t.mood = 72; t.timer = 0; t.duration = 30; t.reqCd = 5 + Math.random()*4;
     return;
   }
 
-  const tier = r > 0.92 ? 'Mega-Rich' : r > 0.55 ? 'Wealthy' : 'Average';
-  const base = tier === 'Mega-Rich' ? 9500 : tier === 'Wealthy' ? 4200 : 1800;
+  const r = Math.random();
+  let tier = 'Poor';
+  if (totalFans >= 800 && r > 0.85)      tier = 'Mega-Rich';
+  else if (totalFans >= 250 && r > 0.55) tier = 'Wealthy';
+  else if (r > 0.45)                     tier = 'Average';
+
+  const base = tier === 'Mega-Rich' ? 9500 : tier === 'Wealthy' ? 4200 : tier === 'Average' ? 1800 : 900;
   const trait = (activeRival && Math.random() < 0.6)
     ? activeRival.specialty
     : TRAITS[Math.floor(Math.random()*TRAITS.length)];
