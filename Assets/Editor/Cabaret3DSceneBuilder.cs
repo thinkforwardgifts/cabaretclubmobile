@@ -117,6 +117,23 @@ namespace CabaretClub.Editor
             var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start Shift", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.86f, 0.15f), new Vector2(0.98f, 0.85f));
             startBtn.onClick.AddListener(gm.StartShift);
 
+            // FEVER TIME!! Slash Banner (1.8s celebration)
+            var slashBanner = CreatePanel(canvasObj.transform, "FeverSlashBanner", new Color(1f, 0.15f, 0.55f, 0.94f));
+            SetAnchors(slashBanner, new Vector2(0.15f, 0.42f), new Vector2(0.85f, 0.58f));
+            CreateText(slashBanner.transform, "Txt", "★  FEVER TIME!!  ★", 52, new Color(1f, 0.86f, 0.1f), Vector2.zero, Vector2.one);
+            slashBanner.SetActive(false);
+            hud.feverSlashBanner = slashBanner;
+
+            // Live Rival VS Tug-of-War Bar
+            var vsObj = CreatePanel(canvasObj.transform, "RivalVsBar", new Color(0.10f, 0.02f, 0.18f, 0.92f));
+            SetAnchors(vsObj, new Vector2(0.26f, 0.82f), new Vector2(0.74f, 0.875f));
+            var vsComp = vsObj.AddComponent<RivalVsBarUI>();
+            vsComp.gameManager = gm;
+            vsComp.barRoot = vsObj;
+            vsComp.vsSlider = CreateSlider(vsObj.transform, "VsSlider", new Color(1f, 0.2f, 0.6f), new Vector2(0.02f, 0.12f), new Vector2(0.98f, 0.46f));
+            vsComp.vsLabel = CreateText(vsObj.transform, "VsLabel", "YOU ¥0 VS RIVAL ¥0", 18, new Color(1f, 0.86f, 0.1f), new Vector2(0.02f, 0.48f), new Vector2(0.98f, 0.96f));
+            vsObj.SetActive(false);
+
             // Management Hub & End-of-Shift Summary UI
             var fullUI = gmObj.AddComponent<CabaretFullUIManager>();
             fullUI.gameManager = gm;
@@ -387,6 +404,9 @@ namespace CabaretClub.Editor
             var obj = new GameObject(name, typeof(RectTransform));
             obj.transform.SetParent(parent, false);
             obj.AddComponent<Image>().color = color;
+            var outline = obj.AddComponent<Outline>();
+            outline.effectColor = new Color(1f, 0.82f, 0.18f, 0.55f); // Yakuza-style champagne-gold trim
+            outline.effectDistance = new Vector2(2f, -2f);
             return obj;
         }
         private static Button CreateButton(Transform parent, string name, string label, Color bg, Vector2 min, Vector2 max)

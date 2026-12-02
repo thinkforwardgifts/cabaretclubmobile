@@ -27,6 +27,9 @@ namespace CabaretClub.UI
         public Slider feverBar;
         public Button feverButton;
         public GameObject feverActiveBanner;
+        public GameObject feverSlashBanner;
+        private bool wasFeverActive = false;
+        private float slashTimer = 0f;
 
         private void Start()
         {
@@ -72,6 +75,19 @@ namespace CabaretClub.UI
 
             if (feverActiveBanner != null)
                 feverActiveBanner.SetActive(gameManager.isFeverActive);
+
+            if (gameManager.isFeverActive && !wasFeverActive && feverSlashBanner != null)
+            {
+                feverSlashBanner.SetActive(true);
+                slashTimer = 1.8f;
+            }
+            wasFeverActive = gameManager.isFeverActive;
+
+            if (slashTimer > 0f && feverSlashBanner != null)
+            {
+                slashTimer -= Time.deltaTime;
+                if (slashTimer <= 0f) feverSlashBanner.SetActive(false);
+            }
         }
     }
 }
