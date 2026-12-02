@@ -119,6 +119,27 @@ namespace CabaretClub.Floor
             return true;
         }
 
+        /// <summary>
+        /// Pulls the seated hostess off this table back to Standby so she can rest or be reassigned.
+        /// </summary>
+        public void RemoveHostessToStandby()
+        {
+            if (assignedHostess == null) return;
+            assignedHostess = null;
+            activeSignal = null;
+            isRowdyEvent = false;
+            if (currentCustomer != null)
+            {
+                currentState = TableState.WaitingForHostess;
+                patienceRemaining = Mathf.Max(patienceRemaining, 12f);
+            }
+            else
+            {
+                currentState = TableState.Empty;
+            }
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
         public void TriggerSabotage()
         {
             if (currentState != TableState.ActiveService) return;

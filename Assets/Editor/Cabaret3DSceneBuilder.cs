@@ -135,19 +135,14 @@ namespace CabaretClub.Editor
             var tonemap = profile.Add<Tonemapping>(true);
             tonemap.mode.Override(TonemappingMode.ACES);
             var bloom = profile.Add<Bloom>(true);
-            bloom.intensity.Override(1.5f);
-            bloom.threshold.Override(0.85f);
-            bloom.scatter.Override(0.70f);
+            bloom.intensity.Override(0.55f);
+            bloom.threshold.Override(1.18f);
+            bloom.scatter.Override(0.58f);
             var colorAdj = profile.Add<ColorAdjustments>(true);
-            colorAdj.contrast.Override(12f);
-            colorAdj.saturation.Override(16f);
+            colorAdj.contrast.Override(10f);
+            colorAdj.saturation.Override(12f);
             var vig = profile.Add<Vignette>(true);
-            vig.intensity.Override(0.28f);
-            var dof = profile.Add<DepthOfField>(true);
-            dof.mode.Override(DepthOfFieldMode.Bokeh);
-            dof.focusDistance.Override(9.5f);
-            dof.focalLength.Override(42f);
-            dof.aperture.Override(4.8f);
+            vig.intensity.Override(0.26f);
             vol.sharedProfile = profile;
 
             // Yakuza 0 Club Sunshine Dark Espresso & Gold Diamond Carpet Floor + Warm Wood Walls
@@ -436,10 +431,22 @@ namespace CabaretClub.Editor
             canvasObj.AddComponent<GraphicRaycaster>();
             canvasObj.AddComponent<MobileSafeAreaAndQuality>();
 
-            // Yakuza 0 Pure Minimalist Top Bar (ONLY Standby, Time Left + Gold Rules, Charges)
+            // Crisp Screen-Space Layer for Booth Speech Bubbles (placed first so modals & bench sit cleanly on top)
+            var boothHudLayer = new GameObject("BoothHUDLayer", typeof(RectTransform));
+            boothHudLayer.transform.SetParent(canvasObj.transform, false);
+            SetAnchors(boothHudLayer, Vector2.zero, Vector2.one);
+
+            // Drag-and-Drop Hostess Controller (drag Standby -> Booth, or Booth -> Standby)
+            var dragCtrl = canvasObj.AddComponent<HostessDragDropController>();
+            dragCtrl.rootCanvas = canvas;
+
+            // Yakuza 0 Pure Minimalist Top Bar with subtle dark contrast scrim so text stays 100% legible over backlit Bar
             var hudObj = new GameObject("TopHUD", typeof(RectTransform));
             hudObj.transform.SetParent(canvasObj.transform, false);
-            SetAnchors(hudObj, new Vector2(0.015f, 0.90f), new Vector2(0.985f, 0.985f));
+            SetAnchors(hudObj, new Vector2(0.0f, 0.90f), new Vector2(1.0f, 1.0f));
+            var topScrim = hudObj.AddComponent<Image>();
+            topScrim.color = new Color(0.03f, 0.01f, 0.02f, 0.72f);
+            topScrim.raycastTarget = false;
             var hud = hudObj.AddComponent<ShiftHudUI>();
             hud.gameManager = gm;
             hud.standbyCountText = CreateText(hudObj.transform, "StandbyLbl", "Standby  8 / 8", 18, new Color(1f, 0.96f, 0.90f), new Vector2(0.00f, 0.28f), new Vector2(0.14f, 0.92f));
@@ -810,8 +817,14 @@ namespace CabaretClub.Editor
                 SetAnchors(hl, Vector2.zero, Vector2.one);
                 hl.SetActive(false);
 
+                var slotDrag = cardObj.AddComponent<BenchSlotDragHandler>();
+                slotDrag.benchUI = bench;
+                slotDrag.slotIndex = i;
+
                 bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, staminaBar = stamBar, selectedHighlight = hl });
             }
+            dragCtrl.benchUI = bench;
+            dragCtrl.standbyDropZone = benchObj.GetComponent<RectTransform>();
 
             // Selected Hostess 5-Stat Detail Card (Exact Yakuza 0: Framed Left Portrait + Rank + 5 Razor-Thin Bars Right)
             var detailPanel = CreatePanel(canvasObj.transform, "SelectedHostessDetail", Color.white, "UI/Studio_HairlineBox");
@@ -1050,51 +1063,66 @@ namespace CabaretClub.Editor
 
                 var vis = boothObj.AddComponent<Booth3DVisuals>();
                 vis.table = tc;
-                vis.customerMover = cust.AddComponent<ClubNPCMover>();
-                vis.hostessMover = host.AddComponent<ClubNPCMover>();
+                var custMover = cust.AddComponent<ClubNPCMover>();
+                custMover.isCustomer = true;
+                vis.customerMover = custMover;
+                var hostMover = host.AddComponent<ClubNPCMover>();
+                hostMover.isCustomer = false;
+                vis.hostessMover = hostMover;
                 vis.lampRenderer = lamp.GetComponent<Renderer>();
                 vis.tableDrinkProps = propsRoot;
 
-                // Authentic Yakuza 0 2-Slot Visual Booth Speech Bubble ([Hostess Portrait] | [Mood Face + Affluence])
+                // Razor-Sharp Screen-Space Overlay 2-Slot Booth Speech Bubble (zero 3D bloom/DoF blur!)
                 var whudObj = new GameObject($"BoothHUD_{i + 1}", typeof(RectTransform));
-                whudObj.transform.SetParent(boothObj.transform, false);
-                whudObj.transform.localPosition = new Vector3(0f, 1.65f, 0.25f);
-                whudObj.transform.localScale = Vector3.one * 0.0048f;
-                var wCanvas = whudObj.AddComponent<Canvas>();
-                wCanvas.renderMode = RenderMode.WorldSpace;
-                wCanvas.worldCamera = cam;
-                whudObj.GetComponent<RectTransform>().sizeDelta = new Vector2(210, 108);
+                whudObj.transform.SetParent(boothHudLayer.transform, false);
+                var whudRt = whudObj.GetComponent<RectTransform>();
+                whudRt.anchorMin = new Vector2(0.5f, 0.5f);
+                whudRt.anchorMax = new Vector2(0.5f, 0.5f);
+                whudRt.pivot = new Vector2(0.5f, 0.5f);
+                whudRt.sizeDelta = new Vector2(216f, 112f);
 
-                var wPanel = CreatePanel(whudObj.transform, "Bg", Color.white, "UI/Yakuza_Bubble");
+                var wPanel = CreatePanel(whudObj.transform, "Bg", Color.white, "UI/Studio_HairlineBox");
                 SetAnchors(wPanel, Vector2.zero, Vector2.one);
+                var boothDrag = wPanel.AddComponent<BoothHudDragHandler>();
+                boothDrag.table = tc;
+                boothDrag.benchUI = bench;
+                boothDrag.signalPopup = signalPopup;
+                boothDrag.checkoutPopup = checkoutPopup;
+
                 var tui = boothObj.AddComponent<TableUI>();
-                tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 16, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 1.05f), new Vector2(0.9f, 1.35f));
+                tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 18, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 1.05f), new Vector2(0.9f, 1.35f));
 
                 // Left Square Slot (Table # badge + Hostess Portrait or "Open")
-                var leftSlot = CreatePanel(wPanel.transform, "LeftSlot", Color.white, "UI/Yakuza_Slot");
-                SetAnchors(leftSlot, new Vector2(0.06f, 0.12f), new Vector2(0.48f, 0.88f));
+                var leftSlot = CreatePanel(wPanel.transform, "LeftSlot", Color.white, "UI/Studio_HairlineBox");
+                SetAnchors(leftSlot, new Vector2(0.05f, 0.10f), new Vector2(0.48f, 0.90f));
                 var hPortObj = new GameObject("HostessPortrait", typeof(RectTransform));
                 hPortObj.transform.SetParent(leftSlot.transform, false);
                 SetAnchors(hPortObj, new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.94f));
                 var hPortImg = hPortObj.AddComponent<Image>();
                 hPortImg.preserveAspect = true;
+                hPortImg.raycastTarget = false;
                 hPortObj.SetActive(false);
-                var leftOpen = CreateText(leftSlot.transform, "OpenL", "Open", 15, new Color(0.82f, 0.82f, 0.85f), Vector2.zero, Vector2.one);
-                var numBadge = CreatePanel(leftSlot.transform, "NumBadge", new Color(0.08f, 0.06f, 0.08f, 0.92f), "UI/Studio_HairlineBox");
-                SetAnchors(numBadge, new Vector2(0.04f, 0.72f), new Vector2(0.32f, 0.96f));
-                CreateText(numBadge.transform, "Num", $"{tc.tableNumber}", 12, Color.white, Vector2.zero, Vector2.one);
+                var leftOpen = CreateText(leftSlot.transform, "OpenL", "Open", 18, new Color(0.86f, 0.86f, 0.90f), Vector2.zero, Vector2.one);
+                leftOpen.raycastTarget = false;
+                var numBadge = CreatePanel(leftSlot.transform, "NumBadge", new Color(0.08f, 0.06f, 0.08f, 0.94f), "UI/Studio_HairlineBox");
+                SetAnchors(numBadge, new Vector2(0.04f, 0.70f), new Vector2(0.34f, 0.96f));
+                numBadge.GetComponent<Image>().raycastTarget = false;
+                CreateText(numBadge.transform, "Num", $"{tc.tableNumber}", 14, Color.white, Vector2.zero, Vector2.one).raycastTarget = false;
 
                 // Right Square Slot (Guest Mood Face + Affluence Pill or "Open")
-                var rightSlot = CreatePanel(wPanel.transform, "RightSlot", Color.white, "UI/Yakuza_Slot");
-                SetAnchors(rightSlot, new Vector2(0.52f, 0.12f), new Vector2(0.94f, 0.88f));
+                var rightSlot = CreatePanel(wPanel.transform, "RightSlot", Color.white, "UI/Studio_HairlineBox");
+                SetAnchors(rightSlot, new Vector2(0.52f, 0.10f), new Vector2(0.95f, 0.90f));
                 var moodObj = new GameObject("MoodIcon", typeof(RectTransform));
                 moodObj.transform.SetParent(rightSlot.transform, false);
-                SetAnchors(moodObj, new Vector2(0.18f, 0.30f), new Vector2(0.82f, 0.92f));
+                SetAnchors(moodObj, new Vector2(0.16f, 0.30f), new Vector2(0.84f, 0.92f));
                 var moodImg = moodObj.AddComponent<Image>();
                 moodImg.preserveAspect = true;
+                moodImg.raycastTarget = false;
                 moodObj.SetActive(false);
-                var rightOpen = CreateText(rightSlot.transform, "OpenR", "Open", 15, new Color(0.82f, 0.82f, 0.85f), Vector2.zero, Vector2.one);
-                var affTxt = CreateText(rightSlot.transform, "Affluence", "Average", 11, Color.white, new Vector2(0.04f, 0.02f), new Vector2(0.96f, 0.28f));
+                var rightOpen = CreateText(rightSlot.transform, "OpenR", "Open", 18, new Color(0.86f, 0.86f, 0.90f), Vector2.zero, Vector2.one);
+                rightOpen.raycastTarget = false;
+                var affTxt = CreateText(rightSlot.transform, "Affluence", "Average", 14, Color.white, new Vector2(0.02f, 0.02f), new Vector2(0.98f, 0.29f));
+                affTxt.raycastTarget = false;
                 affTxt.gameObject.SetActive(false);
 
                 var whud = whudObj.AddComponent<BoothWorldHUD>();
@@ -1102,8 +1130,11 @@ namespace CabaretClub.Editor
                 whud.benchUI = bench;
                 whud.tableUI = tui;
                 whud.hudPanelRoot = wPanel;
+                whud.worldAnchor = boothObj.transform;
+                whud.useScreenSpaceOverlay = true;
                 whud.bubbleBg = wPanel.GetComponent<Image>();
-                whud.serviceHeaderText = CreateText(wPanel.transform, "ServiceHdr", "TALK", 16, new Color(0.22f, 0.86f, 0.92f), new Vector2(0.1f, 0.98f), new Vector2(0.9f, 1.24f));
+                whud.serviceHeaderText = CreateText(wPanel.transform, "ServiceHdr", "TALK", 19, new Color(0.22f, 0.86f, 0.92f), new Vector2(0.0f, 1.00f), new Vector2(1.0f, 1.28f));
+                whud.serviceHeaderText.raycastTarget = false;
                 whud.serviceHeaderText.gameObject.SetActive(false);
                 whud.hostessPortrait = hPortImg;
                 whud.leftOpenText = leftOpen;
@@ -1111,8 +1142,10 @@ namespace CabaretClub.Editor
                 whud.rightOpenText = rightOpen;
                 whud.affluenceBadge = affTxt;
                 whud.compatibilityBadge = CreateText(leftSlot.transform, "Compat", "S", 22, new Color(1f, 0.84f, 0f), Vector2.zero, Vector2.one);
+                whud.compatibilityBadge.raycastTarget = false;
                 whud.compatibilityBadge.gameObject.SetActive(false);
-                whud.helpBannerText = CreateText(wPanel.transform, "HelpBanner", "Help please!", 15, new Color(1f, 0.86f, 0.15f), new Vector2(0.0f, 1.24f), new Vector2(1.0f, 1.52f));
+                whud.helpBannerText = CreateText(wPanel.transform, "HelpBanner", "Help please!", 18, new Color(1f, 0.86f, 0.15f), new Vector2(-0.1f, 1.28f), new Vector2(1.1f, 1.56f));
+                whud.helpBannerText.raycastTarget = false;
                 whud.helpBannerText.gameObject.SetActive(false);
 
                 // Circular Red Radial Pie-Chart Session Timer (Yakuza 0 style)

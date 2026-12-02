@@ -8,13 +8,15 @@ namespace CabaretClub.Floor
     /// </summary>
     public class ClubNPCMover : MonoBehaviour
     {
-        public Vector3 entrancePos = new Vector3(0f, 0f, -5.2f);
+        public bool isCustomer = false;
+        public Vector3 entrancePos = new Vector3(7.85f, 0f, 0.55f); // Grand Entrance doorway on East/Right foyer
         public Vector3 seatLocalPos = Vector3.zero;
-        public float walkSpeed = 4.8f;
+        public float walkSpeed = 5.4f;
 
         private Animator anim;
         private readonly System.Collections.Generic.Queue<Vector3> waypoints = new System.Collections.Generic.Queue<Vector3>();
         private Vector3 targetWorldPos;
+        private float seatTargetY = 0f;
         private bool isSeated = false;
         private bool isWalkingOut = false;
 
@@ -26,16 +28,35 @@ namespace CabaretClub.Floor
         public void WalkToSeat(Transform boothTransform, Vector3 localSeat)
         {
             seatLocalPos = localSeat;
-            isSeated = true;
-            isWalkingOut = false;
+            seatTargetY = boothTransform.position.y;
             waypoints.Clear();
             gameObject.SetActive(true);
 
-            // Instant clean booth seating (respects +0.16m elevated back tier height)
             Vector3 seatWorld = boothTransform.TransformPoint(new Vector3(localSeat.x, 0f, localSeat.z));
-            transform.position = new Vector3(seatWorld.x, boothTransform.position.y, seatWorld.z);
-            transform.rotation = Quaternion.LookRotation(Vector3.back);
-            SetAnim(0f, true);
+            seatWorld.y = seatTargetY;
+
+            if (!isCustomer)
+            {
+                // Hostess seats cleanly and immediately when dragged/dropped into a booth
+                isSeated = true;
+                isWalkingOut = false;
+                transform.position = seatWorld;
+                transform.rotation = Quaternion.LookRotation(Vector3.back);
+                SetAnim(0f, true);
+                return;
+            }
+
+            // Customers walk visibly through the Grand Entrance doorway along the clear center cross-aisle (z = 0.55) into their booth!
+            isSeated = false;
+            isWalkingOut = false;
+            float aisleZ = 0.55f;
+            transform.position = new Vector3(entrancePos.x, 0f, aisleZ);
+            transform.rotation = Quaternion.LookRotation(Vector3.left);
+            waypoints.Enqueue(new Vector3(entrancePos.x - 1.4f, 0f, aisleZ));
+            waypoints.Enqueue(new Vector3(seatWorld.x, seatTargetY, aisleZ));
+            waypoints.Enqueue(seatWorld);
+            targetWorldPos = waypoints.Dequeue();
+            SetAnim(1f, false);
         }
 
         public void WalkOut()
@@ -55,9 +76,9 @@ namespace CabaretClub.Floor
             dir.y = 0f;
             float dist = dir.magnitude;
 
-            if (dist <= 0.12f)
+            if (dist <= 0.14f)
             {
-                transform.position = new Vector3(targetWorldPos.x, 0f, targetWorldPos.z);
+                transform.position = targetWorldPos;
                 if (waypoints.Count > 0)
                 {
                     targetWorldPos = waypoints.Dequeue();
@@ -79,9 +100,10 @@ namespace CabaretClub.Floor
 
             Vector3 move = dir.normalized * (walkSpeed * Time.deltaTime);
             if (move.magnitude > dist) move = dir;
-            transform.position = new Vector3(transform.position.x + move.x, 0f, transform.position.z + move.z);
+            float nextY = Mathf.Lerp(transform.position.y, targetWorldPos.y, Time.deltaTime * 8f);
+            transform.position = new Vector3(transform.position.x + move.x, nextY, transform.position.z + move.z);
             if (dir.sqrMagnitude > 0.001f)
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(new Vector3(dir.x, 0, dir.z)), Time.deltaTime * 10f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(new Vector3(dir.x, 0, dir.z)), Time.deltaTime * 12f);
         }
 
         private void SetAnim(float speed, bool sitting)

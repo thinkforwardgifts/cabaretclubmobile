@@ -218,6 +218,8 @@ namespace CabaretClub.UI
             return "C";
         }
 
+        public bool IsHostessBusy(HostessData hostess) => IsHostessAssigned(hostess);
+
         private bool IsHostessAssigned(HostessData hostess)
         {
             foreach (var table in gameManager.tables)

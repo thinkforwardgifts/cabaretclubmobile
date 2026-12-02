@@ -31,8 +31,15 @@ namespace CabaretClub.UI
         public TMP_Text helpBannerText;
         public Image radialPieTimer;
 
+        [Header("Screen-Space Tracking")]
+        public Transform worldAnchor;
+        public Vector3 worldOffset = new Vector3(0f, 1.55f, 0.25f);
+        public bool useScreenSpaceOverlay = false;
+
         private Camera mainCam;
         private Club3DCameraController camCtrl;
+        private RectTransform selfRect;
+        private RectTransform parentCanvasRect;
         private Sprite spPurple, spGreen, spOrange, spRed;
         private Sprite spMatchDouble, spMatchCircle, spMatchTri, spMatchCross;
         private Image matchPreviewIcon;
@@ -43,6 +50,9 @@ namespace CabaretClub.UI
         {
             mainCam = Camera.main;
             if (mainCam != null) camCtrl = mainCam.GetComponent<Club3DCameraController>();
+            selfRect = GetComponent<RectTransform>();
+            if (transform.parent != null) parentCanvasRect = transform.parent.GetComponent<RectTransform>();
+            if (worldAnchor == null && table != null) worldAnchor = table.transform;
             spPurple = Resources.Load<Sprite>("UI/Icons/Mood_PurpleHappy");
             spGreen  = Resources.Load<Sprite>("UI/Icons/Mood_GreenHappy");
             spOrange = Resources.Load<Sprite>("UI/Icons/Mood_OrangeNeutral");
@@ -71,14 +81,27 @@ namespace CabaretClub.UI
 
         private void LateUpdate()
         {
-            if (mainCam != null)
-                transform.rotation = mainCam.transform.rotation;
-
             if (hudPanelRoot != null && table != null)
             {
                 bool showcase = camCtrl != null && camCtrl.cinematicShowcase;
                 bool zoomed   = camCtrl != null && camCtrl.IsZoomedIntoBooth;
-                bool active   = !showcase && !zoomed;
+                bool active   = !showcase && !zoomed && table.gameObject.activeInHierarchy;
+
+                if (active && useScreenSpaceOverlay && mainCam != null && worldAnchor != null && selfRect != null && parentCanvasRect != null)
+                {
+                    Vector3 sp = mainCam.WorldToScreenPoint(worldAnchor.position + worldOffset);
+                    if (sp.z < 0.1f) active = false;
+                    else
+                    {
+                        RectTransformUtility.ScreenPointToLocalPointInRectangle(parentCanvasRect, sp, null, out Vector2 localPt);
+                        selfRect.anchoredPosition = localPt;
+                    }
+                }
+                else if (!useScreenSpaceOverlay && mainCam != null)
+                {
+                    transform.rotation = mainCam.transform.rotation;
+                }
+
                 if (hudPanelRoot.activeSelf != active)
                     hudPanelRoot.SetActive(active);
                 if (!active) return;
