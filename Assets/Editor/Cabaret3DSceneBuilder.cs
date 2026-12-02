@@ -491,6 +491,19 @@ namespace CabaretClub.Editor
             office.progression = gm.progression;
             office.fullUI = fullUI;
 
+            // Shift-Opening Cutscene ("Lights On -> Floor Sweep -> OPEN FOR BUSINESS!")
+            var openBanner = CreatePanel(canvasObj.transform, "OpenShiftBanner", Color.white, "UI/Panel_Glass");
+            SetAnchors(openBanner, new Vector2(0.18f, 0.42f), new Vector2(0.82f, 0.58f));
+            var obCg = openBanner.AddComponent<CanvasGroup>();
+            obCg.alpha = 0f;
+            obCg.blocksRaycasts = false;
+            var obTxt = CreateText(openBanner.transform, "Txt", "OPEN FOR BUSINESS!", 48, new Color(1f, 0.86f, 0.18f), Vector2.zero, Vector2.one);
+            var openCut = gmObj.AddComponent<OpeningShiftCutscene>();
+            openCut.cameraController = camCtrl;
+            openCut.bannerGroup = obCg;
+            openCut.bannerText = obTxt;
+            office.openingCutscene = openCut;
+
             CreateText(officePanel.transform, "ClubTitle", "KING OF CABARET\n<size=16><color=#FFD700>MANAGEMENT HUB</color></size>", 26, new Color(1f, 0.92f, 0.65f), new Vector2(0.04f, 0.86f), new Vector2(0.96f, 0.97f));
             office.officeStatsText = CreateText(officePanel.transform, "Stats", "Club Cash: ¥0  ·  Fans: 100  ·  Shifts: 0", 19, new Color(1f, 0.84f, 0f), new Vector2(0.04f, 0.78f), new Vector2(0.96f, 0.86f));
 

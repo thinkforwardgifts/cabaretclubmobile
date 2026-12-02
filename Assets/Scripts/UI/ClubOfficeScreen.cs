@@ -16,6 +16,7 @@ namespace CabaretClub.UI
         public ClubGameManager gameManager;
         public ClubProgressionManager progression;
         public CabaretFullUIManager fullUI;
+        public OpeningShiftCutscene openingCutscene;
         public GameObject[] gameplayHudObjects;
 
         public TMP_Text officeStatsText;
@@ -39,6 +40,16 @@ namespace CabaretClub.UI
         public void EnterShift()
         {
             if (officeRoot != null) officeRoot.SetActive(false);
+            if (openingCutscene != null)
+            {
+                openingCutscene.PlayOpeningCutscene(BeginLiveShift);
+                return;
+            }
+            BeginLiveShift();
+        }
+
+        private void BeginLiveShift()
+        {
             if (gameplayHudObjects != null)
                 foreach (var g in gameplayHudObjects)
                     if (g != null) g.SetActive(true);
