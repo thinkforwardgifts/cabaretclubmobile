@@ -474,6 +474,23 @@
         <button class="btn" id="offChalBtn" onclick="openChallenges()">Challenges</button>
         <button class="btn btn-gold" id="offLeagueBtn" onclick="openRivals()">10 Leagues</button>
       </div>
+      <button class="btn btn-gold" style="width:100%;margin-top:8px;padding:9px" onclick="openStore()">💎 VIP & Buy Club Cash Store</button>
+    </div>
+  </div>
+
+  <!-- VIP & CASH STORE MODAL -->
+  <div class="modal-backdrop" id="storeModal">
+    <div class="modal" style="max-width:480px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0;color:var(--gold)">💎 King of Cabaret — Store</h3>
+        <button class="btn" onclick="closeModal('storeModal')">Done</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+        <button class="btn btn-primary" onclick="if(!paidUnlocked) togglePaidTier(); totalMoney+=50000; playSfx('cash'); saveGame(); refreshOfficeLocks(); alert('VIP Unlocked + ¥50,000!');">VIP No-Ads + 12 Tables ($3.99) + ¥50k</button>
+        <button class="btn btn-gold" onclick="totalMoney+=50000; playSfx('cash'); saveGame(); refreshOfficeLocks();">+¥50,000 Starter Roll ($0.99)</button>
+        <button class="btn btn-gold" onclick="totalMoney+=200000; playSfx('cash'); saveGame(); refreshOfficeLocks();">+¥200,000 High-Roller Stack ($2.99)</button>
+        <button class="btn btn-gold" onclick="totalMoney+=1000000; playSfx('cash'); saveGame(); refreshOfficeLocks();">+¥1,000,000 Syndicate Vault ($9.99)</button>
+      </div>
     </div>
   </div>
 
@@ -1764,6 +1781,7 @@ function openRivals() {
   document.getElementById('rivalsModal').classList.add('open');
 }
 
+function openStore() { document.getElementById('storeModal').classList.add('open'); }
 function openChallenges() {
   const list = document.getElementById('challengesList');
   list.innerHTML = '<div style="font-weight:800;color:var(--gold)">Club Challenges</div>';

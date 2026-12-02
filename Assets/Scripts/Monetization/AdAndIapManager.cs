@@ -63,6 +63,17 @@ namespace CabaretClub.Monetization
             }
         }
 
+        public void PurchaseCashPack(int cashAmount, string productId)
+        {
+            // TODO: Trigger Unity IAP Purchase(productId) and credit on receipt
+            if (progression != null)
+            {
+                progression.clubCash += cashAmount;
+                progression.SaveGame();
+                Debug.Log($"[AdAndIapManager] Purchased {productId}: +¥{cashAmount:N0}!");
+            }
+        }
+
         private void ShowInterstitialAd()
         {
             // TODO: Replace with Unity Ads / LevelPlay interstitial call

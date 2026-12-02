@@ -313,20 +313,29 @@ namespace CabaretClub.UI
             if (manageModalRoot == null || adAndIap == null) return;
             manageModalRoot.SetActive(true);
             bool owned = adAndIap.IsAdFree;
-            if (manageTitleText != null) manageTitleText.text = "KING OF CABARET — VIP EXPANSION";
+            if (manageTitleText != null) manageTitleText.text = $"KING OF CABARET — STORE (Cash: ¥{progression?.clubCash ?? 0:N0})";
             if (manageBodyText != null)
             {
                 manageBodyText.text =
-                    "<b>Upgrade to VIP Edition ($3.99 One-Time):</b>\n\n" +
-                    "• <b>Remove All Forced Ads Forever</b>\n" +
-                    "• <b>Unlock 12-Table Second Wing</b> (Double Floor Capacity!)\n" +
-                    "• <b>8-Hostess Shift Lineup</b> & Offscreen (!) Alert Bubbles\n" +
-                    "• <b>Instant 2x Cash & Spa Recovery</b> with zero ad waits";
+                    "<b>1. VIP Expansion ($3.99 One-Time):</b>\n" +
+                    "• Remove All Ads + Unlock 12 Tables + Instant 2x & Spa Perks\n\n" +
+                    "<b>2. Club Cash Packs (In-App Purchase):</b>\n" +
+                    "• Starter Roll: +¥50,000 ($0.99)\n" +
+                    "• High-Roller Stack: +¥200,000 ($2.99)\n" +
+                    "• Syndicate Vault: +¥1,000,000 ($9.99)";
             }
-            BindPrimaryAction(owned ? "VIP EXPANSION OWNED!" : "Unlock VIP Expansion ($3.99)", !owned, () =>
+            BindPrimaryAction(owned ? "Buy +¥200,000 Cash Pack ($2.99)" : "Unlock VIP ($3.99) & +¥50,000", true, () =>
             {
-                adAndIap.PurchaseNoAdsAnd12Tables();
-                gameManager?.ConfigureActiveTables();
+                if (!owned)
+                {
+                    adAndIap.PurchaseNoAdsAnd12Tables();
+                    adAndIap.PurchaseCashPack(50000, "vip_starter_bonus");
+                    gameManager?.ConfigureActiveTables();
+                }
+                else
+                {
+                    adAndIap.PurchaseCashPack(200000, "cash_pack_medium");
+                }
                 OpenVipStore();
             });
         }
