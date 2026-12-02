@@ -175,17 +175,32 @@ namespace CabaretClub.Floor
         private MaterialPropertyBlock suitMpb;
         private static readonly int BaseColorPropId = Shader.PropertyToID("_BaseColor");
 
-        /// <summary>Zero-GC per-archetype 3D suit color tinting via MaterialPropertyBlock.</summary>
+        /// <summary>
+        /// Zero-GC per-submesh suit tinting via MaterialPropertyBlock.
+        /// Never tints faces, skin, hair, eyes, or already-textured Mixamo characters (prevents dark-grey faces!).
+        /// </summary>
         public void ApplySuitColor(Color suitColor)
         {
             if (suitMpb == null) suitMpb = new MaterialPropertyBlock();
             foreach (var r in GetComponentsInChildren<Renderer>(true))
             {
                 string rn = r.name.ToLower();
-                if (rn.Contains("hair") || rn.Contains("head") || rn.Contains("face") || rn.Contains("eye")) continue;
-                r.GetPropertyBlock(suitMpb);
-                suitMpb.SetColor(BaseColorPropId, suitColor);
-                r.SetPropertyBlock(suitMpb);
+                if (rn.Contains("hair") || rn.Contains("head") || rn.Contains("face") || rn.Contains("eye") || rn.Contains("glass")) continue;
+                var mats = r.sharedMaterials;
+                for (int mi = 0; mi < mats.Length; mi++)
+                {
+                    var mat = mats[mi];
+                    if (mat == null) continue;
+                    // If the Mixamo model already has a real albedo texture, preserve its natural look (do NOT darken it to grey/black!)
+                    if (mat.HasProperty("_BaseMap") && mat.GetTexture("_BaseMap") != null) continue;
+                    if (mat.mainTexture != null) continue;
+                    string mn = mat.name.ToLower();
+                    if (mn.Contains("skin") || mn.Contains("head") || mn.Contains("face") || mn.Contains("hair") || mn.Contains("eye")) continue;
+
+                    r.GetPropertyBlock(suitMpb, mi);
+                    suitMpb.SetColor(BaseColorPropId, suitColor);
+                    r.SetPropertyBlock(suitMpb, mi);
+                }
             }
         }
     }

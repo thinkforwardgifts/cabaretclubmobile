@@ -13,6 +13,7 @@ namespace CabaretClub.Floor
     public class CustomerCharacterAnimator : MonoBehaviour
     {
         public TableController table;
+        public GameObject glassesPrefab;
         private Animator anim;
         private Transform spine, chest, neck, head, rUpperArm, rLowerArm;
         private float drinkCooldown = 6f;
@@ -26,6 +27,8 @@ namespace CabaretClub.Floor
             anim = GetComponentInChildren<Animator>();
             phaseOffset = Random.Range(0f, 6.28f);
             CacheBones();
+            if (glassesPrefab != null)
+                AttachGlassesPrefab(glassesPrefab);
         }
 
         private void CacheBones()
