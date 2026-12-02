@@ -19,6 +19,8 @@ namespace CabaretClub.UI
         public TMP_Text preferenceBadge;
         public TMP_Text affluenceBadge;
         public TMP_Text moodFaceBadge;
+        public TMP_Text helpBannerText;
+        public Image radialPieTimer;
 
         private Camera mainCam;
         private Club3DCameraController camCtrl;
@@ -48,7 +50,35 @@ namespace CabaretClub.UI
                     if (preferenceBadge != null) { preferenceBadge.text = "Open"; preferenceBadge.color = new Color(0.75f, 0.75f, 0.78f); }
                     if (affluenceBadge != null)  { affluenceBadge.text = "Open";  affluenceBadge.color = new Color(0.75f, 0.75f, 0.78f); }
                     if (moodFaceBadge != null)   moodFaceBadge.text = "";
+                    if (helpBannerText != null)  helpBannerText.gameObject.SetActive(false);
+                    if (radialPieTimer != null)  radialPieTimer.gameObject.SetActive(false);
                     return;
+                }
+
+                if (radialPieTimer != null)
+                {
+                    bool showPie = table.currentState == TableState.ActiveService || table.currentState == TableState.NeedsAttention;
+                    radialPieTimer.gameObject.SetActive(showPie);
+                    if (showPie && table.sessionDuration > 0f)
+                        radialPieTimer.fillAmount = Mathf.Clamp01(1f - (table.sessionTimer / table.sessionDuration));
+                }
+
+                if (helpBannerText != null)
+                {
+                    bool needHelp = table.currentState == TableState.NeedsAttention;
+                    bool waiting  = table.currentState == TableState.WaitingForHostess;
+                    helpBannerText.gameObject.SetActive(needHelp || waiting);
+                    if (needHelp)
+                    {
+                        helpBannerText.text = "Help please!";
+                        helpBannerText.color = Mathf.PingPong(Time.time * 4f, 1f) > 0.5f ? new Color(1f, 0.86f, 0.15f) : Color.white;
+                    }
+                    else if (waiting && table.currentCustomer != null)
+                    {
+                        int sec = Mathf.Max(1, Mathf.CeilToInt(table.currentCustomer.patienceSeconds - table.sessionTimer));
+                        helpBannerText.text = $"WAITING {sec}s";
+                        helpBannerText.color = new Color(1f, 0.30f, 0.35f);
+                    }
                 }
             }
 

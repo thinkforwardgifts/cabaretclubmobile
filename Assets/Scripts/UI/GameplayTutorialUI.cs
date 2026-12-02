@@ -1,0 +1,97 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+namespace CabaretClub.UI
+{
+    /// <summary>
+    /// First-time multi-page Yakuza 0 Cabaret Club tutorial overlay (no story dialogue—pure gameplay rules).
+    /// Auto-opens once on first visit to the Management Hub; can be reopened via the Help button.
+    /// </summary>
+    public class GameplayTutorialUI : MonoBehaviour
+    {
+        public GameObject panelRoot;
+        public TMP_Text titleText;
+        public TMP_Text bodyText;
+        public TMP_Text pageText;
+        public Button prevBtn;
+        public Button nextBtn;
+        public Button closeBtn;
+
+        private const string PrefKey = "Cabaret_GameplayTutSeen_v1";
+        private int page = 0;
+
+        private readonly (string title, string body)[] pages =
+        {
+            ("Cabaret Club: Management Hub",
+             "<b>1. PREPARE TO OPEN:</b> Inspect your hostesses' <b>HP</b>, <b>Talk / Party / Love / Skill</b> bars, and <b>Looks</b> ratings, and rest tired girls.\n\n" +
+             "<b>2. TARGET AREA & OPEN:</b> Pick a target district to grow your Fanbase, then click <b>OPEN FOR BUSINESS</b> to launch a 3-minute shift.\n\n" +
+             "<b>3. MAKEOVER & RIVAL BATTLES:</b> Customize Platinum hostesses in 3D Dress-Up and challenge all 10 Rival Leagues!"),
+
+            ("Cabaret Club: Matching & HP",
+             "<b>SEATING GUESTS:</b> Tap a hostess in the left <b>Standby</b> column, preview her compatibility symbol (<b>◎ Perfect / ○ Good / △ OK / × Poor</b>) above each booth, then tap the booth to seat her.\n\n" +
+             "<b>HOSPITALITY POINTS (HP):</b> Serving drains HP. Low-HP hostesses earn less—rotate your lineup and rest them between shifts!"),
+
+            ("Cabaret Club: Hand Signals & Help",
+             "<b>HELP PLEASE!:</b> When a booth flashes <b>Help please!</b> with a countdown, tap the booth immediately to answer her hand signal:\n\n" +
+             "• <b>Guest Glass / Lady's Glass / Ice / Ashtray / Menu / Towel</b>\n" +
+             "• Correct service boosts guest mood, extends spending, and recovers the hostess's HP!\n" +
+             "• Serve Champagne & Cigars from your Bar to maximize Mega-Rich tips."),
+
+            ("Cabaret Club: Fever Time & Rivals",
+             "<b>FEVER GAUGE (Lv.1 / Lv.2 / Lv.3):</b> Happy guests fill your gold Fever Gauge at the bottom-right.\n\n" +
+             "<b>FEVER TIME:</b> Tap <b>FEVER!</b> to put tables into a spending frenzy and restore hostess HP! Higher levels affect more tables.\n\n" +
+             "<b>RIVAL BATTLES:</b> Out-earn rival clubs before time runs out to conquer their district and unlock new Platinum hostesses!")
+        };
+
+        private void Awake()
+        {
+            if (prevBtn != null) prevBtn.onClick.AddListener(() => SetPage(page - 1));
+            if (nextBtn != null) nextBtn.onClick.AddListener(() =>
+            {
+                if (page >= pages.Length - 1) CloseTutorial();
+                else SetPage(page + 1);
+            });
+            if (closeBtn != null) closeBtn.onClick.AddListener(CloseTutorial);
+        }
+
+        public void ShowIfFirstTime()
+        {
+            if (PlayerPrefs.GetInt(PrefKey, 0) == 0)
+                OpenTutorial();
+        }
+
+        public void OpenTutorial()
+        {
+            page = 0;
+            if (panelRoot != null) panelRoot.SetActive(true);
+            Refresh();
+        }
+
+        public void CloseTutorial()
+        {
+            PlayerPrefs.SetInt(PrefKey, 1);
+            PlayerPrefs.Save();
+            if (panelRoot != null) panelRoot.SetActive(false);
+        }
+
+        private void SetPage(int idx)
+        {
+            page = Mathf.Clamp(idx, 0, pages.Length - 1);
+            Refresh();
+        }
+
+        private void Refresh()
+        {
+            if (titleText != null) titleText.text = pages[page].title;
+            if (bodyText != null) bodyText.text = pages[page].body;
+            if (pageText != null) pageText.text = $"{page + 1} / {pages.Length}";
+            if (prevBtn != null) prevBtn.interactable = page > 0;
+            if (nextBtn != null)
+            {
+                var lbl = nextBtn.GetComponentInChildren<TMP_Text>();
+                if (lbl != null) lbl.text = page >= pages.Length - 1 ? "GOT IT!" : "NEXT >";
+            }
+        }
+    }
+}

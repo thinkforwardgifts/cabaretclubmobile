@@ -534,6 +534,34 @@ namespace CabaretClub.Editor
             openCut.cameraController = camCtrl;
             openCut.bannerGroup = obCg;
             openCut.bannerText = obTxt;
+            // First-Time Interactive Gameplay Tutorial Modal (Yakuza 0 Style — pure gameplay, no story dialogue)
+            var tutModal = CreatePanel(canvasObj.transform, "GameplayTutorialModal", Color.white, "UI/Panel_Glass");
+            SetAnchors(tutModal, new Vector2(0.18f, 0.14f), new Vector2(0.82f, 0.86f));
+            var tutUI = tutModal.AddComponent<GameplayTutorialUI>();
+            tutUI.panelRoot = tutModal;
+            tutUI.titleText = CreateText(tutModal.transform, "TutTitle", "Cabaret Club: Management Hub", 28, new Color(1f, 0.86f, 0.18f), new Vector2(0.05f, 0.84f), new Vector2(0.86f, 0.96f));
+            tutUI.closeBtn  = CreateButton(tutModal.transform, "CloseTut", "X", Color.white, new Vector2(0.89f, 0.86f), new Vector2(0.96f, 0.95f), "UI/Btn_NeonPink");
+            tutUI.bodyText  = CreateText(tutModal.transform, "TutBody", "", 21, new Color(1f, 0.96f, 0.90f), new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.82f));
+            tutUI.bodyText.alignment = TextAlignmentOptions.TopLeft;
+            tutUI.prevBtn   = CreateButton(tutModal.transform, "PrevTut", "< PREV", Color.white, new Vector2(0.06f, 0.05f), new Vector2(0.28f, 0.17f), "UI/Btn_DarkGlass");
+            tutUI.pageText  = CreateText(tutModal.transform, "TutPage", "1 / 4", 18, new Color(1f, 0.84f, 0f), new Vector2(0.38f, 0.06f), new Vector2(0.62f, 0.16f));
+            tutUI.nextBtn   = CreateButton(tutModal.transform, "NextTut", "NEXT >", Color.white, new Vector2(0.72f, 0.05f), new Vector2(0.94f, 0.17f), "UI/Btn_Gold");
+            tutModal.SetActive(false);
+            office.tutorialUI = tutUI;
+
+            // Target Area Selector + Tutorial Help Button inside Management Hub
+            office.areaCycleBtn = CreateButton(officePanel.transform, "TargetAreaBtn", "Area: Sotenbori East", Color.white, new Vector2(0.05f, 0.755f), new Vector2(0.72f, 0.81f), "UI/Btn_DarkGlass");
+            office.areaLabelText = office.areaCycleBtn.GetComponentInChildren<TMP_Text>();
+            CreateButton(officePanel.transform, "TutHelpBtn", "? Guide", Color.white, new Vector2(0.74f, 0.755f), new Vector2(0.95f, 0.81f), "UI/Btn_Gold").onClick.AddListener(tutUI.OpenTutorial);
+
+            // Bottom-Center 3-Line Rolling Event Log (Yakuza 0 Shift Activity Feed)
+            var logPanel = CreatePanel(canvasObj.transform, "ClubEventLog", Color.white, "UI/Yakuza_Frame");
+            SetAnchors(logPanel, new Vector2(0.47f, 0.03f), new Vector2(0.76f, 0.14f));
+            var logUI = logPanel.AddComponent<ClubEventLogUI>();
+            logUI.gameManager = gm;
+            logUI.logText = CreateText(logPanel.transform, "LogTxt", "Club is open for business!", 14, new Color(1f, 0.96f, 0.90f), new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f));
+            logUI.logText.alignment = TextAlignmentOptions.TopLeft;
+
             office.openingCutscene = openCut;
 
             CreateText(officePanel.transform, "ClubTitle", "KING OF CABARET\n<size=16><color=#FFD700>MANAGEMENT HUB</color></size>", 26, new Color(1f, 0.92f, 0.65f), new Vector2(0.04f, 0.86f), new Vector2(0.96f, 0.97f));
@@ -748,7 +776,7 @@ namespace CabaretClub.Editor
             bench.detailSkillBar = CreateSlider(detailPanel.transform, "BarSkill", new Color(0.18f, 0.86f, 0.45f), new Vector2(0.81f, 0.12f), new Vector2(0.98f, 0.36f));
             detailPanel.SetActive(false);
 
-            var hudArr = new[] { hudObj, benchObj, panLeftBtn.gameObject, panRightBtn.gameObject };
+            var hudArr = new[] { hudObj, benchObj, panLeftBtn.gameObject, panRightBtn.gameObject, logPanel };
             titleUI.gameplayHudObjects = hudArr;
             office.gameplayHudObjects = hudArr;
             foreach (var g in hudArr) g.SetActive(false);
@@ -967,6 +995,22 @@ namespace CabaretClub.Editor
                 whud.preferenceBadge = CreateText(wPanel.transform, "Pref", "SEXY", 14, new Color(1f, 0.18f, 0.34f), new Vector2(0.04f, 0.40f), new Vector2(0.36f, 0.66f));
                 whud.affluenceBadge  = CreateText(wPanel.transform, "Tier", "WEALTHY", 13, new Color(1f, 0.84f, 0f), new Vector2(0.36f, 0.40f), new Vector2(0.72f, 0.66f));
                 whud.moodFaceBadge   = CreateText(wPanel.transform, "MoodFace", "HAPPY", 13, new Color(1f, 0.84f, 0.12f), new Vector2(0.72f, 0.40f), new Vector2(0.97f, 0.66f));
+                whud.helpBannerText  = CreateText(wPanel.transform, "HelpBanner", "Help please!", 18, new Color(1f, 0.86f, 0.15f), new Vector2(0.05f, 1.02f), new Vector2(0.95f, 1.32f));
+                whud.helpBannerText.gameObject.SetActive(false);
+
+                // Circular Red Radial Pie-Chart Session Timer (Yakuza 0 style)
+                var pieObj = new GameObject("RadialPieTimer", typeof(RectTransform));
+                pieObj.transform.SetParent(wPanel.transform, false);
+                SetAnchors(pieObj, new Vector2(0.04f, -0.34f), new Vector2(0.22f, -0.04f));
+                var pieImg = pieObj.AddComponent<Image>();
+                pieImg.sprite = Resources.Load<Sprite>("UI/Badge_Circle");
+                pieImg.type = Image.Type.Filled;
+                pieImg.fillMethod = Image.FillMethod.Radial360;
+                pieImg.fillOrigin = (int)Image.Origin360.Top;
+                pieImg.fillClockwise = false;
+                pieImg.color = new Color(0.95f, 0.16f, 0.24f, 0.95f);
+                pieObj.SetActive(false);
+                whud.radialPieTimer = pieImg;
             }
 
             Selection.activeGameObject = cam.gameObject;

@@ -17,6 +17,7 @@ namespace CabaretClub.UI
         public ClubProgressionManager progression;
         public CabaretFullUIManager fullUI;
         public OpeningShiftCutscene openingCutscene;
+        public GameplayTutorialUI tutorialUI;
         public GameObject[] gameplayHudObjects;
 
         public TMP_Text officeStatsText;
@@ -25,15 +26,30 @@ namespace CabaretClub.UI
         public Button upgradesBtn;
         public Button leaguesBtn;
         public Button dateBtn;
+        public Button areaCycleBtn;
+        public TMP_Text areaLabelText;
+
+        private readonly string[] targetAreas = { "Sotenbori East", "Shofukucho", "Riverside VIP", "Grand Canal", "Neon Center" };
+        private int areaIdx = 0;
 
         private void Start()
         {
             if (openClubBtn != null)
                 openClubBtn.onClick.AddListener(EnterShift);
+            if (areaCycleBtn != null)
+                areaCycleBtn.onClick.AddListener(CycleTargetArea);
 
             if (gameManager != null)
                 gameManager.OnShiftEnded += _ => ShowOfficeAfterSummary();
 
+            RefreshOfficeUI();
+            if (officeRoot != null && officeRoot.activeSelf && tutorialUI != null)
+                tutorialUI.ShowIfFirstTime();
+        }
+
+        public void CycleTargetArea()
+        {
+            areaIdx = (areaIdx + 1) % targetAreas.Length;
             RefreshOfficeUI();
         }
 
@@ -83,6 +99,7 @@ namespace CabaretClub.UI
             if (barBtn != null)      barBtn.interactable      = progression.IsBarUnlocked;
             if (upgradesBtn != null) upgradesBtn.interactable = progression.IsUpgradesUnlocked;
             if (leaguesBtn != null)  leaguesBtn.interactable  = progression.IsLeaguesUnlocked;
+            if (areaLabelText != null) areaLabelText.text = $"Area: {targetAreas[areaIdx]}";
         }
     }
 }
