@@ -32,10 +32,10 @@ def make_marble_textures(size=512):
     veins = np.abs(np.sin(2 * np.pi * (x * 2.0 + y * 1.5) + n * 1.4))
     vein_mask = np.clip(1.0 - veins, 0.0, 1.0) ** 6.0
 
-    # Deep obsidian-plum marble with champagne gold veins
-    r = np.clip(18 + vein_mask * 195, 0, 255)
-    g = np.clip(8 + vein_mask * 155, 0, 255)
-    b = np.clip(28 + vein_mask * 65, 0, 255)
+    # Rich royal-plum marble with bright champagne gold veins
+    r = np.clip(52 + vein_mask * 190, 0, 255)
+    g = np.clip(24 + vein_mask * 155, 0, 255)
+    b = np.clip(74 + vein_mask * 65, 0, 255)
 
     # Subtle tile grout lines (2x2 tiles)
     gx = (np.mod(x * 2.0, 1.0) < 0.008) | (np.mod(y * 2.0, 1.0) < 0.008)
@@ -83,9 +83,9 @@ def make_carpet_textures(size=512):
     rng = np.random.default_rng(11)
     pile = rng.normal(0, 0.06, (size, size)).astype(np.float32)
 
-    r = np.clip(78 + gold_trim * 145 + pile * 40, 0, 255)
-    g = np.clip(8 + gold_trim * 120 + pile * 15, 0, 255)
-    b = np.clip(28 + gold_trim * 18 + pile * 20, 0, 255)
+    r = np.clip(110 + gold_trim * 95 + pile * 30, 0, 255)
+    g = np.clip(16 + gold_trim * 75 + pile * 12, 0, 255)
+    b = np.clip(42 + gold_trim * 18 + pile * 18, 0, 255)
     Image.fromarray(np.stack([r, g, b], axis=-1).astype(np.uint8), "RGB").save(os.path.join(TEX_DIR, "carpet_albedo.png"))
     height_to_normal(pile + gold_trim * 0.2, 3.0).save(os.path.join(TEX_DIR, "carpet_normal.png"))
 

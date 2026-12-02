@@ -17,6 +17,7 @@ namespace CabaretClub.Floor
         private ParticleSystem feverBurst;
         private ParticleSystem boothBurst;
         private Material particleMat;
+        private bool prevFever = false;
 
         private void Start()
         {
@@ -24,14 +25,14 @@ namespace CabaretClub.Floor
             ambientMotes = CreateAmbientMotes();
             feverBurst = CreateBurstSystem("FeverConfettiVFX", 160, 0.22f, 5.5f);
             boothBurst = CreateBurstSystem("BoothSparkleVFX", 28, 0.14f, 2.2f);
-
-            if (gameManager != null)
-                gameManager.OnFeverActivated += PlayFeverBurst;
         }
 
         private void Update()
         {
             bool fever = gameManager != null && gameManager.isFeverActive;
+            if (fever && !prevFever)
+                PlayFeverBurst();
+            prevFever = fever;
             if (feverBeamPivots != null)
             {
                 for (int i = 0; i < feverBeamPivots.Length; i++)

@@ -67,11 +67,11 @@ namespace CabaretClub.Editor
 
             // 2. Build Moody Yakuza Nightclub Lighting, URP Bloom & Interior
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.08f, 0.03f, 0.14f);
+            RenderSettings.ambientLight = new Color(0.28f, 0.16f, 0.38f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.05f, 0.01f, 0.09f);
-            RenderSettings.fogDensity = 0.022f;
+            RenderSettings.fogColor = new Color(0.08f, 0.02f, 0.14f);
+            RenderSettings.fogDensity = 0.014f;
 
             var room = new GameObject("Club3DRoom");
             var vol = room.AddComponent<Volume>();
@@ -139,7 +139,8 @@ namespace CabaretClub.Editor
                     CreateCylinder(bar.transform, $"BarStool_{s}", new Vector3(3f + s * 1.4f, 0.4f, 5.7f), new Vector3(0.42f, 0.4f, 0.42f), new Color(0.55f, 0.05f, 0.22f));
                 }
             }
-            CreatePointLight(bar.transform, "BarLight", new Vector3(3f, 3.6f, 6.8f), new Color(1f, 0.78f, 0.35f), 10f, 14f);
+            CreatePointLight(bar.transform, "BarLight", new Vector3(3f, 3.6f, 6.8f), new Color(1f, 0.82f, 0.45f), 28f, 18f);
+            CreatePointLight(bar.transform, "ShowcaseLight", new Vector3(0.5f, 3.2f, 2.2f), new Color(1f, 0.90f, 0.96f), 22f, 14f);
 
             // Sculpted Crystal Chandeliers + Warm Point Lights over Left & Right Wings
             var chandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Chandelier.glb");
@@ -157,7 +158,7 @@ namespace CabaretClub.Editor
                     CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 6.8f, 0f), new Vector3(2.8f, 0.15f, 2.8f), new Color(1f, 0.84f, 0.2f), emission: 2.0f);
                     CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 6.2f, 0f), new Vector3(1.4f, 0.45f, 1.4f), new Color(0.85f, 0.96f, 1f), emission: 1.6f);
                 }
-                CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 5.5f, 0f), new Color(1f, 0.72f, 0.88f), 16f, 20f);
+                CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 5.5f, 0f), new Color(1f, 0.76f, 0.90f), 40f, 24f);
             }
 
             var lightObj = new GameObject("ClubSpotlight", typeof(Light));
@@ -166,8 +167,8 @@ namespace CabaretClub.Editor
             lightObj.transform.rotation = Quaternion.Euler(65f, 0f, 0f);
             var l = lightObj.GetComponent<Light>();
             l.type = LightType.Directional;
-            l.intensity = 0.55f;
-            l.color = new Color(0.95f, 0.82f, 0.96f);
+            l.intensity = 1.35f;
+            l.color = new Color(1f, 0.90f, 0.98f);
 
             // Studio ReflectionProbe for real marble/chrome/glass reflections
             var probeObj = new GameObject("ClubReflectionProbe", typeof(ReflectionProbe));
@@ -345,7 +346,7 @@ namespace CabaretClub.Editor
             titleUI.progression = gm.progression;
             var logoBanner = CreatePanel(titlePanel.transform, "LogoBanner", new Color(1f, 1f, 1f, 0.84f), "UI/Panel_Glass");
             SetAnchors(logoBanner, new Vector2(0.22f, 0.72f), new Vector2(0.78f, 0.94f));
-            CreateText(logoBanner.transform, "GameLogo", "★ KING OF CABARET ★", 52, new Color(1f, 0.86f, 0.15f), new Vector2(0.04f, 0.34f), new Vector2(0.96f, 0.94f));
+            CreateText(logoBanner.transform, "GameLogo", "KING OF CABARET", 52, new Color(1f, 0.86f, 0.15f), new Vector2(0.04f, 0.34f), new Vector2(0.96f, 0.94f));
             CreateText(logoBanner.transform, "SubLogo", "NIGHTLIFE EMPIRE 3D", 22, Color.cyan, new Vector2(0.1f, 0.06f), new Vector2(0.9f, 0.36f));
             titleUI.continueBtn = CreateButton(titlePanel.transform, "ContinueBtn", "CONTINUE", Color.white, new Vector2(0.36f, 0.22f), new Vector2(0.64f, 0.33f), "UI/Btn_Gold");
             titleUI.newGameBtn  = CreateButton(titlePanel.transform, "NewGameBtn",  "NEW GAME", Color.white, new Vector2(0.36f, 0.09f), new Vector2(0.64f, 0.20f), "UI/Btn_NeonPink");
@@ -370,7 +371,7 @@ namespace CabaretClub.Editor
             SetAnchors(introPanel, new Vector2(0.08f, 0.05f), new Vector2(0.92f, 0.36f));
             titleUI.introRoot = introPanel;
             titleUI.introBodyText = CreateText(introPanel.transform, "IntroText", "", 22, Color.white, new Vector2(0.04f, 0.28f), new Vector2(0.96f, 0.92f));
-            titleUI.nextIntroBtn = CreateButton(introPanel.transform, "NextIntro", "NEXT ▶", Color.white, new Vector2(0.68f, 0.06f), new Vector2(0.94f, 0.26f), "UI/Btn_NeonPink");
+            titleUI.nextIntroBtn = CreateButton(introPanel.transform, "NextIntro", "NEXT >", Color.white, new Vector2(0.68f, 0.06f), new Vector2(0.94f, 0.26f), "UI/Btn_NeonPink");
             titleUI.skipIntroBtn = CreateButton(introPanel.transform, "SkipIntro", "SKIP", Color.white, new Vector2(0.06f, 0.06f), new Vector2(0.26f, 0.26f), "UI/Btn_DarkGlass");
             introPanel.SetActive(false);
 
@@ -400,9 +401,9 @@ namespace CabaretClub.Editor
             signalPopupObj.SetActive(false);
 
             // Pan Left / Right 3D Camera Buttons
-            var panLeftBtn = CreateButton(canvasObj.transform, "PanLeftBtn", "◀", new Color(0.25f, 0.08f, 0.35f, 0.85f), new Vector2(0.01f, 0.45f), new Vector2(0.05f, 0.55f));
+            var panLeftBtn = CreateButton(canvasObj.transform, "PanLeftBtn", "<", new Color(0.25f, 0.08f, 0.35f, 0.85f), new Vector2(0.01f, 0.45f), new Vector2(0.05f, 0.55f));
             panLeftBtn.onClick.AddListener(camCtrl.PanLeft);
-            var panRightBtn = CreateButton(canvasObj.transform, "PanRightBtn", "▶", new Color(0.25f, 0.08f, 0.35f, 0.85f), new Vector2(0.95f, 0.45f), new Vector2(0.99f, 0.55f));
+            var panRightBtn = CreateButton(canvasObj.transform, "PanRightBtn", ">", new Color(0.25f, 0.08f, 0.35f, 0.85f), new Vector2(0.95f, 0.45f), new Vector2(0.99f, 0.55f));
             panRightBtn.onClick.AddListener(camCtrl.PanRight);
 
             // Bottom Hostess Bench
@@ -440,6 +441,11 @@ namespace CabaretClub.Editor
                 bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, nameText = nameTxt, staminaBar = stamBar, selectedHighlight = hl });
             }
 
+            var hudArr = new[] { hudObj, benchObj, panLeftBtn.gameObject, panRightBtn.gameObject };
+            titleUI.gameplayHudObjects = hudArr;
+            office.gameplayHudObjects = hudArr;
+            foreach (var g in hudArr) g.SetActive(false);
+
             // 5. Build 12 Sculpted 3D Velvet Booths (Left Wing 1-6, Right Wing 7-12)
             var npcCtrl = CabaretAnimatorSetup.BuildOrLoadController();
             var sofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa.glb");
@@ -458,6 +464,7 @@ namespace CabaretClub.Editor
                     shInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
                     var shAnim = shInst.GetComponent<Animator>() ?? shInst.AddComponent<Animator>();
                     shAnim.runtimeAnimatorController = npcCtrl;
+                    RelaxVRoidPose(shInst.transform);
                     if (sh == 0) fullUI.dressUpPreviewHostess = shInst.transform;
                 }
             }
@@ -805,6 +812,14 @@ namespace CabaretClub.Editor
                 rt = obj.AddComponent<RectTransform>();
             rt.anchorMin = min; rt.anchorMax = max;
             rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+        }
+        private static void RelaxVRoidPose(Transform root)
+        {
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (t.name == "J_Bip_L_UpperArm") t.localRotation *= Quaternion.Euler(0f, 0f, 65f);
+                else if (t.name == "J_Bip_R_UpperArm") t.localRotation *= Quaternion.Euler(0f, 0f, -65f);
+            }
         }
     }
 }

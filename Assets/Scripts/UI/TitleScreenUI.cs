@@ -15,6 +15,7 @@ namespace CabaretClub.UI
         public GameObject introRoot;
         public ClubOfficeScreen clubOffice;
         public ClubProgressionManager progression;
+        public GameObject[] gameplayHudObjects;
 
         public Button continueBtn;
         public Button newGameBtn;
@@ -34,6 +35,9 @@ namespace CabaretClub.UI
         {
             if (titleRoot != null) titleRoot.SetActive(true);
             if (introRoot != null) introRoot.SetActive(false);
+            if (gameplayHudObjects != null)
+                foreach (var g in gameplayHudObjects)
+                    if (g != null) g.SetActive(false);
 
             bool hasSave = PlayerPrefs.HasKey("CabaretClub_UnitySave_v1");
             if (continueBtn != null)

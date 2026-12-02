@@ -16,6 +16,7 @@ namespace CabaretClub.UI
         public ClubGameManager gameManager;
         public ClubProgressionManager progression;
         public CabaretFullUIManager fullUI;
+        public GameObject[] gameplayHudObjects;
 
         public TMP_Text officeStatsText;
         public Button openClubBtn;
@@ -38,6 +39,9 @@ namespace CabaretClub.UI
         public void EnterShift()
         {
             if (officeRoot != null) officeRoot.SetActive(false);
+            if (gameplayHudObjects != null)
+                foreach (var g in gameplayHudObjects)
+                    if (g != null) g.SetActive(true);
             var camCtrl = FindAnyObjectByType<CabaretClub.Floor.Club3DCameraController>();
             if (camCtrl != null) camCtrl.cinematicShowcase = false;
             if (gameManager != null) gameManager.StartShift();
@@ -46,6 +50,9 @@ namespace CabaretClub.UI
         public void ShowOffice()
         {
             if (officeRoot != null) officeRoot.SetActive(true);
+            if (gameplayHudObjects != null)
+                foreach (var g in gameplayHudObjects)
+                    if (g != null) g.SetActive(false);
             var camCtrl = FindAnyObjectByType<CabaretClub.Floor.Club3DCameraController>();
             if (camCtrl != null) camCtrl.cinematicShowcase = true;
             RefreshOfficeUI();
