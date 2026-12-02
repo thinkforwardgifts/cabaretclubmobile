@@ -99,6 +99,8 @@ namespace CabaretClub.UI
                     if (sp.z < 0.1f) active = false;
                     else
                     {
+                        // Clamp below the Top HUD bar (Standby / Time Left / Charges) so back-row bubbles never collide with header text
+                        sp.y = Mathf.Min(sp.y, Screen.height * 0.835f);
                         RectTransformUtility.ScreenPointToLocalPointInRectangle(parentCanvasRect, sp, null, out Vector2 localPt);
                         selfRect.anchoredPosition = localPt;
                     }

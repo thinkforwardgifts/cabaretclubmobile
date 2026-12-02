@@ -34,6 +34,26 @@ namespace CabaretClub.Floor
             cachedDressUp = FindAnyObjectByType<CabaretClub.Customization.DressUpController>();
         }
 
+        private void Start()
+        {
+            if (table != null)
+                table.OnHandSignalCorrect += HandleHandSignalCorrect;
+        }
+
+        private void OnDestroy()
+        {
+            if (table != null)
+                table.OnHandSignalCorrect -= HandleHandSignalCorrect;
+        }
+
+        private void HandleHandSignalCorrect(TableController t)
+        {
+            var hSprite = hostessMover != null ? hostessMover.GetComponentInChildren<CharacterSprite3D>(true) : null;
+            var cSprite = customerMover != null ? customerMover.GetComponentInChildren<CharacterSprite3D>(true) : null;
+            if (hSprite != null) { hSprite.ClearHandSignal(); hSprite.PlayReaction(true, bigSpend: false); }
+            if (cSprite != null) { cSprite.PlayReaction(true, bigSpend: true); }
+        }
+
         private void Update()
         {
             if (table == null) return;
@@ -97,10 +117,10 @@ namespace CabaretClub.Floor
                 prevHasHostess = hasHostess;
             }
 
-            // Drive live customer animation states (Sitting_Idle vs Sitting_Talking, Rowdy, Fever, Checkout Wave)
+            // Drive live animation states for BOTH 3D/2.5D Customer AND 2.5D Hostess
+            bool fever = cachedGm != null && cachedGm.isFeverActive;
             if (customerMover != null && hasGuest)
             {
-                bool fever = cachedGm != null && cachedGm.isFeverActive;
                 customerMover.SetAnimStates(hasHostess, table.isRowdyEvent, fever);
 
                 bool shouldWave = table.currentState == TableState.ReadyToCheckout ||
@@ -113,6 +133,34 @@ namespace CabaretClub.Floor
                 else if (!shouldWave)
                 {
                     wavedForCheckout = false;
+                }
+
+                var cSprite = customerMover.GetComponentInChildren<CharacterSprite3D>(true);
+                if (cSprite != null)
+                {
+                    CharacterAnimState cState =
+                        table.isGuestWalkingIn ? CharacterAnimState.Walking :
+                        fever ? CharacterAnimState.FeverCheer :
+                        (table.isRowdyEvent || table.customerMood < 35f) ? CharacterAnimState.ReactNegative :
+                        shouldWave ? CharacterAnimState.Waving :
+                        hasHostess ? CharacterAnimState.Chatting :
+                        CharacterAnimState.IdleSeated;
+                    cSprite.SetLiveState(cState, table.customerMood);
+                }
+            }
+
+            if (hostessMover != null && hasHostess)
+            {
+                var hSprite = hostessMover.GetComponentInChildren<CharacterSprite3D>(true);
+                if (hSprite != null)
+                {
+                    bool signaling = table.currentState == TableState.NeedsAttention && table.activeSignal.HasValue;
+                    CharacterAnimState hState =
+                        signaling ? CharacterAnimState.HandSignal :
+                        fever ? CharacterAnimState.FeverCheer :
+                        table.isRowdyEvent ? CharacterAnimState.ReactNegative :
+                        CharacterAnimState.Chatting;
+                    hSprite.SetLiveState(hState, table.customerMood, signaling ? table.activeSignal : null);
                 }
             }
 

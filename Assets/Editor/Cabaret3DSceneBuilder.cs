@@ -1499,6 +1499,27 @@ namespace CabaretClub.Editor
                     if (dirty) imp.SaveAndReimport();
                 }
             }
+
+            // Path B: Auto-import all Hand-Signal Gestures & Live Social Emotes (Center pivot, PPU 256)
+            string[] fxFolders = {
+                "Assets/Resources/Characters/Gestures",
+                "Assets/Resources/Characters/Emotes"
+            };
+            foreach (var folder in fxFolders)
+            {
+                if (!AssetDatabase.IsValidFolder(folder)) continue;
+                foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { folder }))
+                {
+                    string p = AssetDatabase.GUIDToAssetPath(guid);
+                    var imp = AssetImporter.GetAtPath(p) as TextureImporter;
+                    if (imp == null) continue;
+                    bool dirty = false;
+                    if (imp.textureType != TextureImporterType.Sprite) { imp.textureType = TextureImporterType.Sprite; dirty = true; }
+                    if (Mathf.Abs(imp.spritePixelsPerUnit - 256f) > 0.1f) { imp.spritePixelsPerUnit = 256f; dirty = true; }
+                    if (imp.mipmapEnabled) { imp.mipmapEnabled = false; dirty = true; }
+                    if (dirty) imp.SaveAndReimport();
+                }
+            }
         }
 
         private static GameObject CreateTexturedBox(Transform p, string n, Vector3 pos, Vector3 scale, string texPrefix, Vector2 tiling, float metallic = 0f, float smoothness = 0.5f)
