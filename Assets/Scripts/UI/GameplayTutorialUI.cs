@@ -28,9 +28,9 @@ namespace CabaretClub.UI
              "<b>2. TARGET AREA & OPEN:</b> Pick a target district to grow your Fanbase, then click <b>OPEN FOR BUSINESS</b> to launch a 3-minute shift.\n\n" +
              "<b>3. MAKEOVER & RIVAL BATTLES:</b> Customize Platinum hostesses in 3D Dress-Up and challenge all 10 Rival Leagues!"),
 
-            ("Cabaret Club: Matching & HP",
-             "<b>SEATING GUESTS:</b> Tap a hostess in the left <b>Standby</b> column, preview her match grade (<b>S Perfect / A Good / B OK / C Poor</b>) above each booth, then tap the booth to seat her.\n\n" +
-             "<b>HOSPITALITY POINTS (HP):</b> Serving drains HP. Low-HP hostesses earn less—rotate your lineup and rest them between shifts!"),
+            ("Cabaret Club: Matching, Drag & Zoom",
+             "<b>DRAG OR TAP TO SEAT:</b> Drag any hostess from the left <b>Standby</b> column directly onto a booth (or tap her, then tap a booth). Drag a seated hostess back to Standby anytime to let her rest!\n\n" +
+             "<b>MATCH PREVIEW & CAMERA:</b> Preview match icons (<b>Gold Double-Circle / Green Circle / Orange Triangle / Red Cross</b>) before dropping. Pinch or scroll to zoom, drag empty floor to pan, and double-tap to reset!"),
 
             ("Cabaret Club: Hand Signals & Help",
              "<b>HELP PLEASE!:</b> When a booth flashes <b>Help please!</b> with a countdown, tap the booth immediately to answer her hand signal:\n\n" +

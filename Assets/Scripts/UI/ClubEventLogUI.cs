@@ -40,7 +40,11 @@ namespace CabaretClub.UI
                 if (t.currentState != prev)
                 {
                     if (t.currentState == TableState.WaitingForHostess)
-                        PushLine($"Guest has arrived at table No. {t.tableNumber}.");
+                    {
+                        string guestLabel = (t.currentCustomer != null && !string.IsNullOrEmpty(t.currentCustomer.customerName))
+                            ? t.currentCustomer.customerName : "Guest";
+                        PushLine($"{guestLabel} arrived at table No. {t.tableNumber}.");
+                    }
                     else if (t.currentState == TableState.ActiveService && prev == TableState.WaitingForHostess)
                         PushLine($"Hostess seated at table No. {t.tableNumber}.");
                     else if (t.currentState == TableState.NeedsAttention)

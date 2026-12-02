@@ -802,7 +802,8 @@ namespace CabaretClub.Editor
             var signalPopup = signalPopupObj.AddComponent<HandSignalPopupUI>();
             signalPopup.panelRoot = signalPopupObj;
             var sigHdr = CreatePanel(signalPopupObj.transform, "HeaderBox", Color.white, "UI/Studio_HairlineBox");
-            CreateText(sigHdr.transform, "Header", "She's giving a signal.", 18, Color.white, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f)).alignment = TextAlignmentOptions.Left;
+            signalPopup.headerText = CreateText(sigHdr.transform, "Header", "She's giving a signal.", 22, Color.white, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.92f));
+            signalPopup.headerText.alignment = TextAlignmentOptions.Left;
             signalPopup.guestGlassBtn = CreateStudioMenuRow(signalPopupObj.transform, "GuestGlass", "Guest glass",   "UI/Studio_SelectedRow", "Icon_Cocktail");
             signalPopup.ladysGlassBtn = CreateStudioMenuRow(signalPopupObj.transform, "LadysGlass", "Ladies' glass", "UI/Studio_HairlineBox", "Icon_Cocktail");
             signalPopup.iceBtn        = CreateStudioMenuRow(signalPopupObj.transform, "Ice",        "Refill ice",    "UI/Studio_HairlineBox", "Icon_Ice");
@@ -831,7 +832,7 @@ namespace CabaretClub.Editor
             chkVlg.childControlWidth = true; chkVlg.childForceExpandWidth = true;
             chkVlg.childControlHeight = true; chkVlg.childForceExpandHeight = true;
             var chkHdr = CreatePanel(chkStack.transform, "HeaderBox", Color.white, "UI/Studio_HairlineBox");
-            checkoutPopup.headerText   = CreateText(chkHdr.transform, "Header", "Time for the check.", 19, Color.white, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f));
+            checkoutPopup.headerText   = CreateText(chkHdr.transform, "Header", "Time for the check.", 23, Color.white, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f));
             checkoutPopup.headerText.alignment = TextAlignmentOptions.Left;
             checkoutPopup.extendBtn    = CreateStudioMenuRow(chkStack.transform, "ExtendBtn",    "Extend session?", "UI/Studio_HairlineBox", null);
             checkoutPopup.giftBtn      = CreateStudioMenuRow(chkStack.transform, "GiftBtn",      "Give gift.",      "UI/Studio_SelectedRow", null);
@@ -1589,7 +1590,7 @@ namespace CabaretClub.Editor
             var obj = CreatePanel(parent, name, Color.white, spritePath);
             var btn = obj.AddComponent<Button>();
             obj.AddComponent<StudioButtonPolish>();
-            var txt = CreateText(obj.transform, "Label", label, 18, Color.white, new Vector2(0.08f, 0.06f), new Vector2(0.94f, 0.94f));
+            var txt = CreateText(obj.transform, "Label", label, 22, Color.white, new Vector2(0.08f, 0.06f), new Vector2(0.94f, 0.94f));
             txt.alignment = TextAlignmentOptions.Left;
             if (!string.IsNullOrEmpty(iconName)) AddButtonIcon(btn, iconName);
             return btn;

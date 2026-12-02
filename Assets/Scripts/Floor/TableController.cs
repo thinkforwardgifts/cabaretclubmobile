@@ -49,6 +49,7 @@ namespace CabaretClub.Floor
 
         public event Action<TableController, int> OnTablePayout;
         public event Action<TableController> OnTableNeedsAttentionChanged;
+        public event Action<TableController> OnHandSignalCorrect;
 
         public bool HasUrgentIssue =>
             currentState == TableState.WaitingForHostess ||
@@ -204,6 +205,12 @@ namespace CabaretClub.Floor
 
             bool isCorrect = chosenSignal == activeSignal.Value;
             customerMood = Mathf.Clamp(customerMood + (isCorrect ? 18f : -15f), 0f, 100f);
+            if (isCorrect)
+            {
+                if (assignedHostess != null)
+                    assignedHostess.currentStamina = Mathf.Min(assignedHostess.maxStamina, assignedHostess.currentStamina + 10f);
+                OnHandSignalCorrect?.Invoke(this);
+            }
             activeSignal = null;
             currentState = TableState.ActiveService;
             requestCooldown = UnityEngine.Random.Range(7f, 12f);

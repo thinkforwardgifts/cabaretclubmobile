@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using CabaretClub.Core;
 using CabaretClub.Floor;
 
@@ -7,11 +8,12 @@ namespace CabaretClub.UI
 {
     /// <summary>
     /// 6-button quick-response popup for resolving a table's hand-signal request
-    /// (Guest Glass, Lady's Glass, Ice, Ashtray, Menu, Towel).
+    /// (Guest Glass, Lady's Glass, Ice, Ashtray, Menu, Towel) or Rowdy Trouble event.
     /// </summary>
     public class HandSignalPopupUI : MonoBehaviour
     {
         public GameObject panelRoot;
+        public TMP_Text headerText;
         public Button guestGlassBtn;
         public Button ladysGlassBtn;
         public Button iceBtn;
@@ -51,9 +53,40 @@ namespace CabaretClub.UI
                 return;
 
             targetTable = table;
-            if (serveDrinkBtn != null) serveDrinkBtn.gameObject.SetActive(table.activeDrinkOrder != null);
-            if (scoldRowdyBtn != null) scoldRowdyBtn.gameObject.SetActive(table.isRowdyEvent);
-            if (securityBtn != null)   securityBtn.gameObject.SetActive(table.isRowdyEvent);
+            bool isRowdy = table.isRowdyEvent;
+            bool showSignals = !isRowdy && table.activeSignal.HasValue;
+            if (guestGlassBtn != null) guestGlassBtn.gameObject.SetActive(showSignals);
+            if (ladysGlassBtn != null) ladysGlassBtn.gameObject.SetActive(showSignals);
+            if (iceBtn != null)        iceBtn.gameObject.SetActive(showSignals);
+            if (ashtrayBtn != null)    ashtrayBtn.gameObject.SetActive(showSignals);
+            if (menuBtn != null)       menuBtn.gameObject.SetActive(showSignals);
+            if (towelBtn != null)      towelBtn.gameObject.SetActive(showSignals);
+            if (serveDrinkBtn != null) serveDrinkBtn.gameObject.SetActive(!isRowdy && table.activeDrinkOrder != null);
+            if (scoldRowdyBtn != null) scoldRowdyBtn.gameObject.SetActive(isRowdy);
+            if (securityBtn != null)   securityBtn.gameObject.SetActive(isRowdy);
+
+            if (headerText != null)
+            {
+                if (isRowdy)
+                    headerText.text = "<color=#FF4455>Trouble!</color> Guest is getting rowdy.";
+                else if (table.activeSignal.HasValue)
+                {
+                    headerText.text = table.activeSignal.Value switch
+                    {
+                        HandSignalType.GuestGlass => "Signal: Holding an empty glass up...",
+                        HandSignalType.LadysGlass => "Signal: Pointing to her own glass...",
+                        HandSignalType.Ice        => "Signal: Forming a C-shape with hand...",
+                        HandSignalType.Ashtray    => "Signal: Tapping two fingers together...",
+                        HandSignalType.Menu       => "Signal: Opening both palms like a book...",
+                        HandSignalType.Towel      => "Signal: Folding hands like a warm towel...",
+                        _                         => "She's giving a hand signal."
+                    };
+                }
+                else
+                {
+                    headerText.text = "She's giving a signal.";
+                }
+            }
             if (panelRoot != null)
                 panelRoot.SetActive(true);
             var bench = FindAnyObjectByType<HostessBenchUI>();

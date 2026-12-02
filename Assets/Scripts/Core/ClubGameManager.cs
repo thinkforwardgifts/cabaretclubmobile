@@ -76,8 +76,12 @@ namespace CabaretClub.Core
                 bool shouldEnable = i < maxTables;
                 tables[i].gameObject.SetActive(shouldEnable);
                 tables[i].OnTablePayout -= HandleTablePayout;
+                tables[i].OnHandSignalCorrect -= HandleHandSignalCorrect;
                 if (shouldEnable)
+                {
                     tables[i].OnTablePayout += HandleTablePayout;
+                    tables[i].OnHandSignalCorrect += HandleHandSignalCorrect;
+                }
             }
         }
 
@@ -323,6 +327,12 @@ namespace CabaretClub.Core
                 patienceSeconds = tier == CustomerTier.MegaRich ? 16f : 20f,
                 baseSpendPerMinute = longSess ? Mathf.RoundToInt(baseSpend * 1.4f) : baseSpend
             };
+        }
+
+        private void HandleHandSignalCorrect(TableController table)
+        {
+            if (!isFeverActive)
+                feverGauge = Mathf.Min(300f, feverGauge + 36f); // +12% Fever bonus per correct hand signal
         }
 
         private void HandleTablePayout(TableController table, int amount)
