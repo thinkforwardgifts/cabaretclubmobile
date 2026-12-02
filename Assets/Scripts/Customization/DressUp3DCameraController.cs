@@ -82,23 +82,23 @@ namespace CabaretClub.Customization
                 draggingOrbit = false;
             }
 
-            // Offset X slightly right so the 3D hostess frames cleanly in the LEFT half of the screen beside the right-side Dressing Room panel!
+            // Negative local X (when hostess is rotated 180° facing camera) shifts camera to World +X so hostess frames cleanly in the OPEN LEFT HALF of the screen!
             Vector3 offset = currentFocus switch
             {
-                DressUpCameraFocus.HeadAndFace  => new Vector3(0.22f, 1.56f, 0.92f),
-                DressUpCameraFocus.NeckAndChest => new Vector3(0.24f, 1.32f, 0.96f),
-                DressUpCameraFocus.ArmAndWrist  => new Vector3(0.45f, 1.05f, 1.15f),
-                DressUpCameraFocus.Heels        => new Vector3(0.28f, 0.35f, 1.25f),
-                _                               => new Vector3(0.55f, 1.02f, 2.35f)
+                DressUpCameraFocus.HeadAndFace  => new Vector3(-0.22f, 1.56f, 0.92f),
+                DressUpCameraFocus.NeckAndChest => new Vector3(-0.24f, 1.32f, 0.96f),
+                DressUpCameraFocus.ArmAndWrist  => new Vector3(-0.40f, 1.05f, 1.15f),
+                DressUpCameraFocus.Heels        => new Vector3(-0.28f, 0.35f, 1.25f),
+                _                               => new Vector3(-0.55f, 1.02f, 2.35f)
             };
 
             Vector3 lookOffset = currentFocus switch
             {
-                DressUpCameraFocus.HeadAndFace  => new Vector3(0.20f, 1.54f, 0f),
-                DressUpCameraFocus.NeckAndChest => new Vector3(0.22f, 1.30f, 0f),
-                DressUpCameraFocus.ArmAndWrist  => new Vector3(0.25f, 1.00f, 0f),
-                DressUpCameraFocus.Heels        => new Vector3(0.22f, 0.22f, 0f),
-                _                               => new Vector3(0.48f, 0.96f, 0f)
+                DressUpCameraFocus.HeadAndFace  => new Vector3(-0.20f, 1.54f, 0f),
+                DressUpCameraFocus.NeckAndChest => new Vector3(-0.22f, 1.30f, 0f),
+                DressUpCameraFocus.ArmAndWrist  => new Vector3(-0.25f, 1.00f, 0f),
+                DressUpCameraFocus.Heels        => new Vector3(-0.22f, 0.22f, 0f),
+                _                               => new Vector3(-0.48f, 0.96f, 0f)
             };
 
             Quaternion orbit = Quaternion.Euler(0f, orbitYaw, 0f);
