@@ -13,6 +13,8 @@ namespace CabaretClub.Floor
         public ClubTierConfig tierConfig;
         public Vector3 leftWingCamPos = new Vector3(-6f, 11f, -10f);
         public Vector3 rightWingCamPos = new Vector3(12f, 11f, -10f);
+        public Quaternion gameplayRot = Quaternion.Euler(42f, 0f, 0f);
+        public bool cinematicShowcase = true;
         public float panSpeed = 6f;
 
         private bool viewingRightWing = false;
@@ -31,6 +33,16 @@ namespace CabaretClub.Floor
 
         private void Update()
         {
+            if (cinematicShowcase)
+            {
+                float t = Time.time * 0.22f;
+                Vector3 focus = new Vector3(1.5f + Mathf.Sin(t * 0.7f) * 3.5f, 1.4f, 1.5f);
+                Vector3 camPos = new Vector3(1.5f + Mathf.Sin(t) * 7.5f, 3.6f + Mathf.Sin(t * 0.5f) * 0.6f, -7.8f + Mathf.Cos(t) * 1.6f);
+                transform.position = Vector3.Lerp(transform.position, camPos, Time.deltaTime * 2.5f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(focus - transform.position), Time.deltaTime * 2.5f);
+                return;
+            }
+
             // Mobile touch / mouse horizontal swipe to pan between Left & Right Wings
             if (Input.GetMouseButtonDown(0))
             {
@@ -47,6 +59,7 @@ namespace CabaretClub.Floor
 
             Vector3 target = viewingRightWing ? rightWingCamPos : leftWingCamPos;
             transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * panSpeed);
+            transform.rotation = Quaternion.Slerp(transform.rotation, gameplayRot, Time.deltaTime * panSpeed);
         }
     }
 }

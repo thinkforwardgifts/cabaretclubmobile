@@ -22,6 +22,8 @@ namespace CabaretClub.Editor
         [MenuItem("CabaretClub/Build 3D Club Scene")]
         public static void Build3DClubScene()
         {
+            ConfigureGeneratedTexturesAndSprites();
+
             foreach (var name in new[] { "GameManager", "Canvas", "Club3DRoom" })
             {
                 var old = GameObject.Find(name);
@@ -47,11 +49,17 @@ namespace CabaretClub.Editor
             }
             cam.orthographic = false;
             cam.fieldOfView = 45f;
+            cam.allowHDR = true;
+            cam.allowMSAA = true;
             cam.transform.position = new Vector3(-6f, 11f, -10f);
             cam.transform.rotation = Quaternion.Euler(42f, 0f, 0f);
-            cam.backgroundColor = new Color(0.05f, 0.01f, 0.09f);
+            cam.backgroundColor = new Color(0.04f, 0.01f, 0.08f);
+            var urpCam = cam.gameObject.GetComponent<UniversalAdditionalCameraData>() ?? cam.gameObject.AddComponent<UniversalAdditionalCameraData>();
+            urpCam.renderPostProcessing = true;
+            urpCam.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
             var camCtrl = cam.gameObject.GetComponent<Club3DCameraController>() ?? cam.gameObject.AddComponent<Club3DCameraController>();
             camCtrl.tierConfig = tierConfig;
+            camCtrl.cinematicShowcase = true;
             var trainCam = cam.gameObject.GetComponent<Training3DCameraController>() ?? cam.gameObject.AddComponent<Training3DCameraController>();
             trainCam.floorCamera = camCtrl;
             var duCam = cam.gameObject.GetComponent<DressUp3DCameraController>() ?? cam.gameObject.AddComponent<DressUp3DCameraController>();
@@ -69,53 +77,87 @@ namespace CabaretClub.Editor
             var vol = room.AddComponent<Volume>();
             vol.isGlobal = true;
             var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            var tonemap = profile.Add<Tonemapping>(true);
+            tonemap.mode.Override(TonemappingMode.ACES);
             var bloom = profile.Add<Bloom>(true);
-            bloom.intensity.Override(1.8f);
-            bloom.threshold.Override(0.75f);
+            bloom.intensity.Override(1.5f);
+            bloom.threshold.Override(0.85f);
+            bloom.scatter.Override(0.70f);
+            var colorAdj = profile.Add<ColorAdjustments>(true);
+            colorAdj.contrast.Override(12f);
+            colorAdj.saturation.Override(16f);
             var vig = profile.Add<Vignette>(true);
-            vig.intensity.Override(0.32f);
+            vig.intensity.Override(0.28f);
             vol.sharedProfile = profile;
 
-            CreateBox(room.transform, "MarbleVelvetFloor", new Vector3(3f, -0.25f, 0f), new Vector3(46f, 0.5f, 20f), new Color(0.07f, 0.02f, 0.11f), metallic: 0.35f, smoothness: 0.88f);
-            CreateBox(room.transform, "RedCarpetAisle", new Vector3(-2f, -0.01f, -3.5f), new Vector3(3.2f, 0.04f, 11f), new Color(0.45f, 0.02f, 0.10f), smoothness: 0.25f);
-            CreateBox(room.transform, "BackWall", new Vector3(3f, 3.2f, 9.2f), new Vector3(46f, 7.2f, 0.5f), new Color(0.04f, 0.01f, 0.07f));
-            CreateBox(room.transform, "LeftWall", new Vector3(-19.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), new Color(0.04f, 0.01f, 0.07f));
-            CreateBox(room.transform, "RightWall", new Vector3(25.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), new Color(0.04f, 0.01f, 0.07f));
+            CreateTexturedBox(room.transform, "MarbleVelvetFloor", new Vector3(3f, -0.25f, 0f), new Vector3(46f, 0.5f, 20f), "marble", new Vector2(10f, 5f), metallic: 0.25f, smoothness: 0.88f);
+            CreateTexturedBox(room.transform, "RedCarpetAisle", new Vector3(-2f, -0.01f, -3.5f), new Vector3(3.2f, 0.04f, 11f), "carpet", new Vector2(1f, 3.5f), metallic: 0.02f, smoothness: 0.20f);
+            CreateTexturedBox(room.transform, "BackWall", new Vector3(3f, 3.2f, 9.2f), new Vector3(46f, 7.2f, 0.5f), "wood", new Vector2(12f, 2f), metallic: 0.05f, smoothness: 0.45f);
+            CreateTexturedBox(room.transform, "LeftWall", new Vector3(-19.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.45f);
+            CreateTexturedBox(room.transform, "RightWall", new Vector3(25.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.45f);
             CreateBox(room.transform, "NeonGoldTrim", new Vector3(3f, 5.2f, 8.9f), new Vector3(44f, 0.22f, 0.2f), new Color(1f, 0.82f, 0.1f), emission: 2.8f);
             CreateBox(room.transform, "NeonMagentaTrim", new Vector3(3f, 1.8f, 8.9f), new Vector3(44f, 0.14f, 0.2f), new Color(1f, 0.15f, 0.6f), emission: 2.5f);
 
             // Glowing Neon Pillars framing Left & Right Wings
             foreach (float px in new[] { -15.5f, -3.5f, 2.5f, 14.5f, 21.5f })
             {
-                CreateBox(room.transform, "Pillar", new Vector3(px, 3f, 8.6f), new Vector3(0.7f, 6.5f, 0.7f), new Color(0.10f, 0.03f, 0.16f), metallic: 0.4f, smoothness: 0.7f);
+                CreateTexturedBox(room.transform, "Pillar", new Vector3(px, 3f, 8.6f), new Vector3(0.7f, 6.5f, 0.7f), "marble", new Vector2(1f, 3f), metallic: 0.3f, smoothness: 0.75f);
                 CreateBox(room.transform, "PillarNeon", new Vector3(px, 3f, 8.2f), new Vector3(0.15f, 6.0f, 0.12f), new Color(0f, 0.92f, 1f), emission: 2.6f);
             }
 
-            // 3D Bar Counter & Lit Bottle Shelf
+            // 3D Sculpted Bar Counter & Lit Bottle Shelf
             var bar = new GameObject("VIPBarCounter");
             bar.transform.SetParent(room.transform);
-            CreateBox(bar.transform, "BarBase", new Vector3(3f, 0.55f, 6.8f), new Vector3(11f, 1.1f, 1.2f), new Color(0.12f, 0.03f, 0.08f), smoothness: 0.5f);
-            CreateBox(bar.transform, "BarMarbleTop", new Vector3(3f, 1.14f, 6.8f), new Vector3(11.3f, 0.12f, 1.4f), new Color(0.82f, 0.78f, 0.72f), metallic: 0.2f, smoothness: 0.92f);
-            CreateBox(bar.transform, "BottleShelf", new Vector3(3f, 2.5f, 8.6f), new Vector3(9f, 2.2f, 0.4f), new Color(0.10f, 0.03f, 0.15f));
+            var barPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Bar_Counter.glb");
+            if (barPrefab != null)
+            {
+                var barInst = (GameObject)PrefabUtility.InstantiatePrefab(barPrefab, bar.transform);
+                barInst.transform.localPosition = new Vector3(3f, 0f, 6.8f);
+            }
+            else
+            {
+                CreateBox(bar.transform, "BarBase", new Vector3(3f, 0.55f, 6.8f), new Vector3(11f, 1.1f, 1.2f), new Color(0.12f, 0.03f, 0.08f), smoothness: 0.5f);
+                CreateBox(bar.transform, "BarMarbleTop", new Vector3(3f, 1.14f, 6.8f), new Vector3(11.3f, 0.12f, 1.4f), new Color(0.82f, 0.78f, 0.72f), metallic: 0.2f, smoothness: 0.92f);
+            }
+            CreateTexturedBox(bar.transform, "BottleShelf", new Vector3(3f, 2.5f, 8.6f), new Vector3(9f, 2.2f, 0.4f), "wood", new Vector2(3f, 1f), smoothness: 0.55f);
             for (int b = -4; b <= 4; b++)
             {
                 Color bCol = (b % 3 == 0) ? new Color(1f, 0.8f, 0.15f) : (b % 2 == 0) ? new Color(0.15f, 0.75f, 0.35f) : new Color(0.95f, 0.2f, 0.55f);
                 CreateCylinder(bar.transform, $"ShelfBottle_{b}", new Vector3(3f + b * 0.9f, 2.8f, 8.3f), new Vector3(0.14f, 0.32f, 0.14f), bCol, emission: 1.4f);
             }
+            var stoolPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Bar_Stool.glb");
             for (int s = -3; s <= 3; s++)
             {
-                CreateCylinder(bar.transform, $"BarStool_{s}", new Vector3(3f + s * 1.4f, 0.4f, 5.7f), new Vector3(0.42f, 0.4f, 0.42f), new Color(0.55f, 0.05f, 0.22f));
+                if (stoolPrefab != null)
+                {
+                    var st = (GameObject)PrefabUtility.InstantiatePrefab(stoolPrefab, bar.transform);
+                    st.name = $"BarStool_{s}";
+                    st.transform.localPosition = new Vector3(3f + s * 1.4f, 0f, 5.65f);
+                }
+                else
+                {
+                    CreateCylinder(bar.transform, $"BarStool_{s}", new Vector3(3f + s * 1.4f, 0.4f, 5.7f), new Vector3(0.42f, 0.4f, 0.42f), new Color(0.55f, 0.05f, 0.22f));
+                }
             }
-            CreatePointLight(bar.transform, "BarLight", new Vector3(3f, 3.6f, 6.8f), new Color(1f, 0.78f, 0.35f), 8f, 12f);
+            CreatePointLight(bar.transform, "BarLight", new Vector3(3f, 3.6f, 6.8f), new Color(1f, 0.78f, 0.35f), 10f, 14f);
 
-            // Crystal Chandeliers + Warm Point Lights over Left & Right Wings
+            // Sculpted Crystal Chandeliers + Warm Point Lights over Left & Right Wings
+            var chandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Chandelier.glb");
             foreach (float cx in new[] { -6f, 12f })
             {
                 var chand = new GameObject("Chandelier");
                 chand.transform.SetParent(room.transform);
-                CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 6.8f, 0f), new Vector3(2.8f, 0.15f, 2.8f), new Color(1f, 0.84f, 0.2f), emission: 2.0f);
-                CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 6.2f, 0f), new Vector3(1.4f, 0.45f, 1.4f), new Color(0.85f, 0.96f, 1f), emission: 1.6f);
-                CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 5.5f, 0f), new Color(1f, 0.72f, 0.88f), 14f, 18f);
+                if (chandPrefab != null)
+                {
+                    var chInst = (GameObject)PrefabUtility.InstantiatePrefab(chandPrefab, chand.transform);
+                    chInst.transform.localPosition = new Vector3(cx, 6.6f, 0f);
+                }
+                else
+                {
+                    CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 6.8f, 0f), new Vector3(2.8f, 0.15f, 2.8f), new Color(1f, 0.84f, 0.2f), emission: 2.0f);
+                    CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 6.2f, 0f), new Vector3(1.4f, 0.45f, 1.4f), new Color(0.85f, 0.96f, 1f), emission: 1.6f);
+                }
+                CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 5.5f, 0f), new Color(1f, 0.72f, 0.88f), 16f, 20f);
             }
 
             var lightObj = new GameObject("ClubSpotlight", typeof(Light));
@@ -179,7 +221,7 @@ namespace CabaretClub.Editor
             hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER!", new Color(1f, 0.72f, 0f), new Vector2(0.51f, 0.15f), new Vector2(0.61f, 0.85f));
 
             var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start Shift", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.86f, 0.15f), new Vector2(0.98f, 0.85f));
-            startBtn.onClick.AddListener(gm.StartShift);
+            startBtn.onClick.AddListener(() => { camCtrl.cinematicShowcase = false; gm.StartShift(); });
 
             // FEVER TIME!! Slash Banner (1.8s celebration)
             var slashBanner = CreatePanel(canvasObj.transform, "FeverSlashBanner", new Color(1f, 0.15f, 0.55f, 0.94f));
@@ -207,8 +249,8 @@ namespace CabaretClub.Editor
             fullUI.trainingCamera = trainCam;
             fullUI.dressUpCamera = duCam;
 
-            var manageModal = CreatePanel(canvasObj.transform, "ManageModal", new Color(0.10f, 0.02f, 0.18f, 0.96f));
-            SetAnchors(manageModal, new Vector2(0.20f, 0.22f), new Vector2(0.80f, 0.85f));
+            var manageModal = CreatePanel(canvasObj.transform, "ManageModal", new Color(1f, 1f, 1f, 0.92f), "UI/Panel_Glass");
+            SetAnchors(manageModal, new Vector2(0.50f, 0.16f), new Vector2(0.97f, 0.86f));
             fullUI.manageModalRoot = manageModal;
             fullUI.manageTitleText = CreateText(manageModal.transform, "Title", "Management", 30, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.84f), new Vector2(0.85f, 0.96f));
             fullUI.manageBodyText = CreateText(manageModal.transform, "Body", "", 20, Color.white, new Vector2(0.05f, 0.20f), new Vector2(0.95f, 0.82f));
@@ -233,45 +275,48 @@ namespace CabaretClub.Editor
             CreateButton(hudObj.transform, "UpgradesBtn", "Club", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.74f, 0.15f), new Vector2(0.79f, 0.85f)).onClick.AddListener(fullUI.OpenClubUpgrades);
             CreateButton(hudObj.transform, "DateBtn", "Date!", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.795f, 0.15f), new Vector2(0.85f, 0.85f)).onClick.AddListener(fullUI.OpenTrainingDate);
 
-            // Club Office Start Screen (Players start here before opening the 3D floor)
-            var officePanel = CreatePanel(canvasObj.transform, "ClubOfficeScreen", new Color(0.08f, 0.02f, 0.14f, 0.94f));
-            SetAnchors(officePanel, new Vector2(0.08f, 0.10f), new Vector2(0.92f, 0.90f));
+            // Club Office Command Dock (Sleek left-side glass panel leaving the live 3D club visible!)
+            var officePanel = CreatePanel(canvasObj.transform, "ClubOfficeScreen", new Color(1f, 1f, 1f, 0.90f), "UI/Panel_Glass");
+            SetAnchors(officePanel, new Vector2(0.02f, 0.06f), new Vector2(0.45f, 0.86f));
             var office = officePanel.AddComponent<ClubOfficeScreen>();
             office.officeRoot = officePanel;
             office.gameManager = gm;
             office.progression = gm.progression;
             office.fullUI = fullUI;
 
-            CreateText(officePanel.transform, "ClubTitle", "KING OF CABARET — CLUB OFFICE", 40, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.82f), new Vector2(0.9f, 0.96f));
-            office.officeStatsText = CreateText(officePanel.transform, "Stats", "Club Cash: ¥0 · Fans: 100 · Shifts: 0", 24, Color.cyan, new Vector2(0.1f, 0.72f), new Vector2(0.9f, 0.81f));
+            CreateText(officePanel.transform, "ClubTitle", "KING OF CABARET\n<size=18><color=#00F0FF>VIP MANAGER OFFICE</color></size>", 28, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.97f));
+            office.officeStatsText = CreateText(officePanel.transform, "Stats", "Club Cash: ¥0 · Fans: 100 · Shifts: 0", 19, Color.cyan, new Vector2(0.05f, 0.72f), new Vector2(0.95f, 0.81f));
 
-            office.openClubBtn = CreateButton(officePanel.transform, "OpenClubBtn", "OPEN FOR BUSINESS!", new Color(0.95f, 0.15f, 0.50f), new Vector2(0.25f, 0.52f), new Vector2(0.75f, 0.68f));
-            CreateButton(officePanel.transform, "OfficeLineupBtn", "Lineup & Fatigue", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.08f, 0.34f), new Vector2(0.34f, 0.47f)).onClick.AddListener(fullUI.OpenLineup);
-            CreateButton(officePanel.transform, "OfficeDressBtn", "Dress-Up (Platinum)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.37f, 0.34f), new Vector2(0.63f, 0.47f)).onClick.AddListener(fullUI.OpenDressUp);
-            CreateButton(officePanel.transform, "OfficeRecruitBtn", "Recruit (¥)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.66f, 0.34f), new Vector2(0.92f, 0.47f)).onClick.AddListener(fullUI.OpenRecruit);
-            office.barBtn      = CreateButton(officePanel.transform, "OfficeBarBtn", "Bar & Smokes (Shift 1+)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.08f, 0.18f), new Vector2(0.34f, 0.31f));
+            office.openClubBtn = CreateButton(officePanel.transform, "OpenClubBtn", "OPEN FOR BUSINESS!", Color.white, new Vector2(0.08f, 0.56f), new Vector2(0.92f, 0.69f), "UI/Btn_NeonPink");
+            CreateButton(officePanel.transform, "OfficeLineupBtn", "Lineup & Fatigue", Color.white, new Vector2(0.06f, 0.42f), new Vector2(0.48f, 0.53f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenLineup);
+            CreateButton(officePanel.transform, "OfficeDressBtn", "Dress-Up (3D)", Color.white, new Vector2(0.52f, 0.42f), new Vector2(0.94f, 0.53f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenDressUp);
+            CreateButton(officePanel.transform, "OfficeRecruitBtn", "Recruit (¥)", Color.white, new Vector2(0.06f, 0.29f), new Vector2(0.48f, 0.40f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenRecruit);
+            office.barBtn      = CreateButton(officePanel.transform, "OfficeBarBtn", "Bar & Smokes", Color.white, new Vector2(0.52f, 0.29f), new Vector2(0.94f, 0.40f), "UI/Btn_DarkGlass");
             office.barBtn.onClick.AddListener(fullUI.OpenInventory);
-            office.upgradesBtn = CreateButton(officePanel.transform, "OfficeUpBtn", "Club Upgrades (Shift 2+)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.37f, 0.18f), new Vector2(0.63f, 0.31f));
+            office.upgradesBtn = CreateButton(officePanel.transform, "OfficeUpBtn", "Club Upgrades", Color.white, new Vector2(0.06f, 0.16f), new Vector2(0.48f, 0.27f), "UI/Btn_DarkGlass");
             office.upgradesBtn.onClick.AddListener(fullUI.OpenClubUpgrades);
-            office.leaguesBtn  = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "10 Leagues (Shift 3+)", new Color(0.85f, 0.60f, 0f), new Vector2(0.66f, 0.18f), new Vector2(0.92f, 0.31f));
+            office.leaguesBtn  = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "10 Leagues", Color.white, new Vector2(0.52f, 0.16f), new Vector2(0.94f, 0.27f), "UI/Btn_Gold");
             office.leaguesBtn.onClick.AddListener(fullUI.OpenLeagues);
-            office.dateBtn     = CreateButton(officePanel.transform, "OfficeDateBtn", "Special Training (3D Date!)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.08f, 0.04f), new Vector2(0.48f, 0.15f));
+            office.dateBtn     = CreateButton(officePanel.transform, "OfficeDateBtn", "3D Date!", Color.white, new Vector2(0.06f, 0.03f), new Vector2(0.48f, 0.14f), "UI/Btn_DarkGlass");
             office.dateBtn.onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenTrainingDate(); });
-            CreateButton(officePanel.transform, "OfficeVipBtn", "VIP No-Ads + 12 Tables", new Color(0.85f, 0.60f, 0f), new Vector2(0.52f, 0.04f), new Vector2(0.92f, 0.15f)).onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenVipStore(); });
+            CreateButton(officePanel.transform, "OfficeVipBtn", "VIP + 12 Tables", Color.white, new Vector2(0.52f, 0.03f), new Vector2(0.94f, 0.14f), "UI/Btn_Gold").onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenVipStore(); });
             fullUI.closeSummaryBtn.onClick.AddListener(office.ShowOffice);
             officePanel.SetActive(false);
 
-            // Launch Title Screen & 3-Card Story Intro for "King of Cabaret"
-            var titlePanel = CreatePanel(canvasObj.transform, "TitleScreen", new Color(0.05f, 0.01f, 0.10f, 0.98f));
+            // Live 3D Launch Title Screen (Transparent overlay over the live 3D Cabaret Club!)
+            var titlePanel = new GameObject("TitleScreen", typeof(RectTransform));
+            titlePanel.transform.SetParent(canvasObj.transform, false);
             SetAnchors(titlePanel, Vector2.zero, Vector2.one);
             var titleUI = titlePanel.AddComponent<TitleScreenUI>();
             titleUI.titleRoot = titlePanel;
             titleUI.clubOffice = office;
             titleUI.progression = gm.progression;
-            CreateText(titlePanel.transform, "GameLogo", "★ KING OF CABARET ★", 64, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.62f), new Vector2(0.9f, 0.86f));
-            CreateText(titlePanel.transform, "SubLogo", "NIGHTLIFE EMPIRE EDITION", 24, Color.cyan, new Vector2(0.2f, 0.54f), new Vector2(0.8f, 0.62f));
-            titleUI.continueBtn = CreateButton(titlePanel.transform, "ContinueBtn", "CONTINUE", new Color(0.85f, 0.60f, 0f), new Vector2(0.35f, 0.36f), new Vector2(0.65f, 0.48f));
-            titleUI.newGameBtn  = CreateButton(titlePanel.transform, "NewGameBtn",  "NEW GAME", new Color(0.95f, 0.15f, 0.50f), new Vector2(0.35f, 0.20f), new Vector2(0.65f, 0.32f));
+            var logoBanner = CreatePanel(titlePanel.transform, "LogoBanner", new Color(1f, 1f, 1f, 0.84f), "UI/Panel_Glass");
+            SetAnchors(logoBanner, new Vector2(0.22f, 0.72f), new Vector2(0.78f, 0.94f));
+            CreateText(logoBanner.transform, "GameLogo", "★ KING OF CABARET ★", 52, new Color(1f, 0.86f, 0.15f), new Vector2(0.04f, 0.34f), new Vector2(0.96f, 0.94f));
+            CreateText(logoBanner.transform, "SubLogo", "NIGHTLIFE EMPIRE 3D", 22, Color.cyan, new Vector2(0.1f, 0.06f), new Vector2(0.9f, 0.36f));
+            titleUI.continueBtn = CreateButton(titlePanel.transform, "ContinueBtn", "CONTINUE", Color.white, new Vector2(0.36f, 0.22f), new Vector2(0.64f, 0.33f), "UI/Btn_Gold");
+            titleUI.newGameBtn  = CreateButton(titlePanel.transform, "NewGameBtn",  "NEW GAME", Color.white, new Vector2(0.36f, 0.09f), new Vector2(0.64f, 0.20f), "UI/Btn_NeonPink");
 
             // Credits & Attribution Modal (Required for VRoid Hub Commercial Compliance)
             var creditsPanel = CreatePanel(canvasObj.transform, "CreditsModal", new Color(0.08f, 0.02f, 0.14f, 0.97f));
@@ -287,14 +332,14 @@ namespace CabaretClub.Editor
                 19, Color.white, new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.80f));
             CreateButton(creditsPanel.transform, "CloseCredits", "Close", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.35f, 0.05f), new Vector2(0.65f, 0.17f)).onClick.AddListener(() => creditsPanel.SetActive(false));
             creditsPanel.SetActive(false);
-            CreateButton(titlePanel.transform, "CreditsBtn", "Credits & Licenses", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.38f, 0.06f), new Vector2(0.62f, 0.15f)).onClick.AddListener(() => creditsPanel.SetActive(true));
+            CreateButton(titlePanel.transform, "CreditsBtn", "Credits & Licenses", Color.white, new Vector2(0.40f, 0.02f), new Vector2(0.60f, 0.075f), "UI/Btn_DarkGlass").onClick.AddListener(() => creditsPanel.SetActive(true));
 
-            var introPanel = CreatePanel(canvasObj.transform, "IntroScreen", new Color(0.05f, 0.01f, 0.10f, 0.98f));
-            SetAnchors(introPanel, Vector2.zero, Vector2.one);
+            var introPanel = CreatePanel(canvasObj.transform, "IntroScreen", new Color(1f, 1f, 1f, 0.88f), "UI/Panel_Glass");
+            SetAnchors(introPanel, new Vector2(0.08f, 0.05f), new Vector2(0.92f, 0.36f));
             titleUI.introRoot = introPanel;
-            titleUI.introBodyText = CreateText(introPanel.transform, "IntroText", "", 28, Color.white, new Vector2(0.15f, 0.32f), new Vector2(0.85f, 0.76f));
-            titleUI.nextIntroBtn = CreateButton(introPanel.transform, "NextIntro", "NEXT ▶", new Color(0.95f, 0.15f, 0.50f), new Vector2(0.55f, 0.12f), new Vector2(0.78f, 0.24f));
-            titleUI.skipIntroBtn = CreateButton(introPanel.transform, "SkipIntro", "SKIP", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.22f, 0.12f), new Vector2(0.42f, 0.24f));
+            titleUI.introBodyText = CreateText(introPanel.transform, "IntroText", "", 22, Color.white, new Vector2(0.04f, 0.28f), new Vector2(0.96f, 0.92f));
+            titleUI.nextIntroBtn = CreateButton(introPanel.transform, "NextIntro", "NEXT ▶", Color.white, new Vector2(0.68f, 0.06f), new Vector2(0.94f, 0.26f), "UI/Btn_NeonPink");
+            titleUI.skipIntroBtn = CreateButton(introPanel.transform, "SkipIntro", "SKIP", Color.white, new Vector2(0.06f, 0.06f), new Vector2(0.26f, 0.26f), "UI/Btn_DarkGlass");
             introPanel.SetActive(false);
 
             // Hand-Signal 6-Button Popup
@@ -356,8 +401,28 @@ namespace CabaretClub.Editor
                 bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, nameText = nameTxt, staminaBar = stamBar, selectedHighlight = hl });
             }
 
-            // 5. Build 12 3D Velvet Booths (Left Wing 1-6, Right Wing 7-12)
+            // 5. Build 12 Sculpted 3D Velvet Booths (Left Wing 1-6, Right Wing 7-12)
             var npcCtrl = CabaretAnimatorSetup.BuildOrLoadController();
+            var sofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa.glb");
+            var tablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table.glb");
+            var champagnePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Champagne_Set.glb");
+
+            // Spawn 3D Showcase Hostesses in the VIP Lounge so the 3D club is alive on Title & Office screens
+            for (int sh = 0; sh < 3; sh++)
+            {
+                var shPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Hostesses/Hostess_h{sh + 1}.glb");
+                if (shPrefab != null)
+                {
+                    var shInst = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, room.transform);
+                    shInst.name = $"ShowcaseHostess_{sh + 1}";
+                    shInst.transform.localPosition = new Vector3(-1.5f + sh * 2.2f, 0f, 3.8f);
+                    shInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                    var shAnim = shInst.GetComponent<Animator>() ?? shInst.AddComponent<Animator>();
+                    shAnim.runtimeAnimatorController = npcCtrl;
+                    if (sh == 0) fullUI.dressUpPreviewHostess = shInst.transform;
+                }
+            }
+
             var customerPrefabs = new List<GameObject>();
             foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Models/Customers" }))
             {
@@ -397,22 +462,49 @@ namespace CabaretClub.Editor
                 click.benchUI = bench;
                 click.signalPopup = signalPopup;
 
-                // 3D U-Shaped Velvet Sofa + Glass Table + Glowing Lamp + Booth Carpet
-                CreateBox(boothObj.transform, "BoothCarpet", new Vector3(0, 0.01f, 0.3f), new Vector3(3.8f, 0.03f, 3.0f), new Color(0.24f, 0.04f, 0.30f));
-                CreateBox(boothObj.transform, "VelvetSofaBack", new Vector3(0, 0.48f, 1.25f), new Vector3(3.3f, 0.95f, 0.85f), new Color(0.58f, 0.05f, 0.26f));
-                CreateBox(boothObj.transform, "VelvetSofaLeft", new Vector3(-1.45f, 0.42f, 0.35f), new Vector3(0.55f, 0.82f, 1.6f), new Color(0.52f, 0.04f, 0.22f));
-                CreateBox(boothObj.transform, "VelvetSofaRight", new Vector3(1.45f, 0.42f, 0.35f), new Vector3(0.55f, 0.82f, 1.6f), new Color(0.52f, 0.04f, 0.22f));
-                CreateBox(boothObj.transform, "GlassTable", new Vector3(0, 0.35f, -0.2f), new Vector3(2.1f, 0.68f, 1.2f), new Color(0.12f, 0.14f, 0.22f));
-                var lamp = CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.85f, -0.2f), new Vector3(0.25f, 0.2f, 0.25f), new Color(1f, 0.8f, 0.2f));
+                // Sculpted 3D U-Shaped Velvet Sofa + Smoked Glass Table + Art-Deco Lamp + Ornate Carpet
+                CreateTexturedBox(boothObj.transform, "BoothCarpet", new Vector3(0, 0.01f, 0.3f), new Vector3(3.8f, 0.03f, 3.0f), "carpet", new Vector2(1.5f, 1.5f), smoothness: 0.2f);
+                if (sofaPrefab != null)
+                {
+                    var sofaInst = (GameObject)PrefabUtility.InstantiatePrefab(sofaPrefab, boothObj.transform);
+                    sofaInst.name = "VelvetSofa3D";
+                }
+                else
+                {
+                    CreateBox(boothObj.transform, "VelvetSofaBack", new Vector3(0, 0.48f, 1.25f), new Vector3(3.3f, 0.95f, 0.85f), new Color(0.58f, 0.05f, 0.26f));
+                    CreateBox(boothObj.transform, "VelvetSofaLeft", new Vector3(-1.45f, 0.42f, 0.35f), new Vector3(0.55f, 0.82f, 1.6f), new Color(0.52f, 0.04f, 0.22f));
+                    CreateBox(boothObj.transform, "VelvetSofaRight", new Vector3(1.45f, 0.42f, 0.35f), new Vector3(0.55f, 0.82f, 1.6f), new Color(0.52f, 0.04f, 0.22f));
+                }
 
-                // 3D Bar & Smokes Table Props (Ice Bucket, Champagne Bottle, Glasses, Ashtray)
-                var propsRoot = new GameObject("TableDrinkProps");
-                propsRoot.transform.SetParent(boothObj.transform, false);
-                CreateCylinder(propsRoot.transform, "IceBucket", new Vector3(-0.3f, 0.84f, -0.2f), new Vector3(0.24f, 0.16f, 0.24f), new Color(0.82f, 0.86f, 0.92f));
-                CreateCylinder(propsRoot.transform, "ChampagneBottle", new Vector3(-0.3f, 0.98f, -0.2f), new Vector3(0.09f, 0.22f, 0.09f), new Color(0.12f, 0.45f, 0.18f));
-                CreateCylinder(propsRoot.transform, "GuestGlass", new Vector3(0.05f, 0.80f, -0.4f), new Vector3(0.08f, 0.10f, 0.08f), new Color(0.95f, 0.82f, 0.45f));
-                CreateCylinder(propsRoot.transform, "HostessGlass", new Vector3(0.35f, 0.80f, -0.4f), new Vector3(0.07f, 0.11f, 0.07f), new Color(1f, 0.35f, 0.65f));
-                CreateBox(propsRoot.transform, "Ashtray", new Vector3(-0.7f, 0.75f, -0.35f), new Vector3(0.18f, 0.06f, 0.18f), new Color(0.25f, 0.25f, 0.28f));
+                GameObject lamp;
+                if (tablePrefab != null)
+                {
+                    var tblInst = (GameObject)PrefabUtility.InstantiatePrefab(tablePrefab, boothObj.transform);
+                    tblInst.name = "CocktailTable3D";
+                    var shade = tblInst.transform.Find("LampShade");
+                    lamp = shade != null ? shade.gameObject : CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.92f, -0.25f), new Vector3(0.16f, 0.14f, 0.16f), new Color(1f, 0.8f, 0.2f), emission: 1.5f);
+                }
+                else
+                {
+                    CreateBox(boothObj.transform, "GlassTable", new Vector3(0, 0.35f, -0.2f), new Vector3(2.1f, 0.68f, 1.2f), new Color(0.12f, 0.14f, 0.22f));
+                    lamp = CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.85f, -0.2f), new Vector3(0.25f, 0.2f, 0.25f), new Color(1f, 0.8f, 0.2f));
+                }
+
+                // Sculpted 3D Bar & Smokes Table Props (Ice Bucket, Champagne Bottle, Flutes, Crystal Ashtray)
+                GameObject propsRoot;
+                if (champagnePrefab != null)
+                {
+                    propsRoot = (GameObject)PrefabUtility.InstantiatePrefab(champagnePrefab, boothObj.transform);
+                    propsRoot.name = "TableDrinkProps";
+                    propsRoot.transform.localPosition = new Vector3(0f, 0.71f, -0.25f);
+                }
+                else
+                {
+                    propsRoot = new GameObject("TableDrinkProps");
+                    propsRoot.transform.SetParent(boothObj.transform, false);
+                    CreateCylinder(propsRoot.transform, "IceBucket", new Vector3(-0.3f, 0.84f, -0.2f), new Vector3(0.24f, 0.16f, 0.24f), new Color(0.82f, 0.86f, 0.92f));
+                    CreateCylinder(propsRoot.transform, "ChampagneBottle", new Vector3(-0.3f, 0.98f, -0.2f), new Vector3(0.09f, 0.22f, 0.09f), new Color(0.12f, 0.45f, 0.18f));
+                }
                 propsRoot.SetActive(false);
 
                 // 3D Customer (Cycles all Mixamo FBXs in Assets/Models/Customers) & 3D Hostess (VRoid GLB)
@@ -488,6 +580,61 @@ namespace CabaretClub.Editor
             Debug.Log("[CabaretClub] 3D Club Scene built! 12 3D Velvet Booths + 3D Camera + 2D HUD ready. Press Play!");
         }
 
+        private static void ConfigureGeneratedTexturesAndSprites()
+        {
+            AssetDatabase.Refresh();
+            foreach (var texName in new[] { "marble_normal", "velvet_normal", "carpet_normal", "wood_normal" })
+            {
+                string path = $"Assets/Textures/{texName}.png";
+                var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (imp != null && imp.textureType != TextureImporterType.NormalMap)
+                {
+                    imp.textureType = TextureImporterType.NormalMap;
+                    imp.SaveAndReimport();
+                }
+            }
+            foreach (var uiName in new[] { "Panel_Glass", "Btn_NeonPink", "Btn_Gold", "Btn_DarkGlass", "Bar_Track", "Bar_Fill", "Badge_Circle" })
+            {
+                string path = $"Assets/Resources/UI/{uiName}.png";
+                var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (imp != null)
+                {
+                    bool dirty = false;
+                    if (imp.textureType != TextureImporterType.Sprite) { imp.textureType = TextureImporterType.Sprite; dirty = true; }
+                    Vector4 border = uiName.StartsWith("Bar_") || uiName == "Badge_Circle" ? new Vector4(14, 14, 14, 14) : new Vector4(24, 24, 24, 24);
+                    if (imp.spriteBorder != border) { imp.spriteBorder = border; dirty = true; }
+                    if (dirty) imp.SaveAndReimport();
+                }
+            }
+        }
+
+        private static GameObject CreateTexturedBox(Transform p, string n, Vector3 pos, Vector3 scale, string texPrefix, Vector2 tiling, float metallic = 0f, float smoothness = 0.5f)
+        {
+            var g = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name = n; g.transform.SetParent(p, false);
+            g.transform.localPosition = pos; g.transform.localScale = scale;
+            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            var m = new Material(shader);
+            var albedo = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Textures/{texPrefix}_albedo.png");
+            var normal = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Textures/{texPrefix}_normal.png");
+            if (albedo != null)
+            {
+                m.SetTexture("_BaseMap", albedo);
+                m.mainTexture = albedo;
+                m.mainTextureScale = tiling;
+            }
+            if (normal != null)
+            {
+                m.EnableKeyword("_NORMALMAP");
+                m.SetTexture("_BumpMap", normal);
+                m.SetFloat("_BumpScale", 0.9f);
+            }
+            m.SetFloat("_Metallic", metallic);
+            m.SetFloat("_Smoothness", smoothness);
+            g.GetComponent<Renderer>().sharedMaterial = m;
+            return g;
+        }
+
         private static GameObject CreateBox(Transform p, string n, Vector3 pos, Vector3 scale, Color c, float metallic = 0f, float smoothness = 0.35f, float emission = 0f)
         {
             var g = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -537,19 +684,27 @@ namespace CabaretClub.Editor
             }
             return m;
         }
-        private static GameObject CreatePanel(Transform parent, string name, Color color)
+        private static GameObject CreatePanel(Transform parent, string name, Color color, string spritePath = "UI/Panel_Glass")
         {
             var obj = new GameObject(name, typeof(RectTransform));
             obj.transform.SetParent(parent, false);
-            obj.AddComponent<Image>().color = color;
-            var outline = obj.AddComponent<Outline>();
-            outline.effectColor = new Color(1f, 0.82f, 0.18f, 0.55f); // Yakuza-style champagne-gold trim
-            outline.effectDistance = new Vector2(2f, -2f);
+            var img = obj.AddComponent<Image>();
+            var sp = Resources.Load<Sprite>(spritePath);
+            if (sp != null)
+            {
+                img.sprite = sp;
+                img.type = Image.Type.Sliced;
+                img.color = spritePath == "UI/Panel_Glass" && color.a > 0.85f ? new Color(1f, 1f, 1f, color.a) : color;
+            }
+            else
+            {
+                img.color = color;
+            }
             return obj;
         }
-        private static Button CreateButton(Transform parent, string name, string label, Color bg, Vector2 min, Vector2 max)
+        private static Button CreateButton(Transform parent, string name, string label, Color bg, Vector2 min, Vector2 max, string spritePath = "UI/Btn_DarkGlass")
         {
-            var obj = CreatePanel(parent, name, bg);
+            var obj = CreatePanel(parent, name, bg, spritePath);
             SetAnchors(obj, min, max);
             var btn = obj.AddComponent<Button>();
             CreateText(obj.transform, "Label", label, 20, Color.white, Vector2.zero, Vector2.one);
@@ -557,13 +712,13 @@ namespace CabaretClub.Editor
         }
         private static Slider CreateSlider(Transform parent, string name, Color fillColor, Vector2 min, Vector2 max)
         {
-            var obj = CreatePanel(parent, name, new Color(0.05f, 0.02f, 0.08f, 1f));
+            var obj = CreatePanel(parent, name, Color.white, "UI/Bar_Track");
             SetAnchors(obj, min, max);
             var slider = obj.AddComponent<Slider>();
             var fillArea = new GameObject("FillArea", typeof(RectTransform));
             fillArea.transform.SetParent(obj.transform, false);
             SetAnchors(fillArea, Vector2.zero, Vector2.one);
-            var fill = CreatePanel(fillArea.transform, "Fill", fillColor);
+            var fill = CreatePanel(fillArea.transform, "Fill", fillColor, "UI/Bar_Fill");
             SetAnchors(fill, Vector2.zero, Vector2.one);
             slider.fillRect = fill.GetComponent<RectTransform>();
             slider.value = 1f;

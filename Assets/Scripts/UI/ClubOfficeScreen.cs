@@ -38,12 +38,16 @@ namespace CabaretClub.UI
         public void EnterShift()
         {
             if (officeRoot != null) officeRoot.SetActive(false);
+            var camCtrl = FindAnyObjectByType<CabaretClub.Floor.Club3DCameraController>();
+            if (camCtrl != null) camCtrl.cinematicShowcase = false;
             if (gameManager != null) gameManager.StartShift();
         }
 
         public void ShowOffice()
         {
             if (officeRoot != null) officeRoot.SetActive(true);
+            var camCtrl = FindAnyObjectByType<CabaretClub.Floor.Club3DCameraController>();
+            if (camCtrl != null) camCtrl.cinematicShowcase = true;
             RefreshOfficeUI();
         }
 
