@@ -839,7 +839,7 @@ function onTableClick(t) {
     t.state = 'active';
     const match = effectiveStats(selectedHostess)[t.guest.trait];
     t.mood = Math.min(100, t.mood + match * 0.22);
-    speakJP('いらっしゃいませ！', 1.15);
+    speakGirl(selectedHostess, 'greet');
     selectedHostess = null;
     renderBench(); renderTables();
   } else if (t.state === 'active' && selectedHostess) {
@@ -1171,12 +1171,42 @@ function playSfx(type) {
     }
   } catch(e) {}
 }
+const VOICE_PROFILES = {
+  h1: { pitch: 1.20, greet: '柚月です！いらっしゃいませ！', bye: 'また来てね、ありがとう！' },
+  h3: { pitch: 1.32, greet: '日向やで！盛り上がろ〜！',   bye: 'まいどあり〜！最高やった！' },
+  h5: { pitch: 1.42, greet: '小春だよっ！よろしくね♡',     bye: 'バイバーイ！また会おうね♡' },
+  h2: { pitch: 1.05, greet: '桜と申します。ようこそ。',     bye: '今夜はありがとうございました。' },
+  h6: { pitch: 1.00, greet: '彩香です。ごゆっくりどうぞ。', bye: 'お気をつけてお帰りください。' },
+  h4: { pitch: 0.92, greet: '麗子よ。素敵な夜にしましょ。', bye: 'また私に会いに来てね。' },
+  h7: { pitch: 1.12, greet: '夏希だよ！任せてね！',       bye: '楽しかった！ありがとう！' },
+  h8: { pitch: 1.08, greet: 'かぐやでございます。',         bye: 'ご満足いただけましたでしょうか。' }
+};
+function speakGirl(hostess, type) {
+  if (!hostess || !VOICE_PROFILES[hostess.id]) { speakJP(type === 'greet' ? 'いらっしゃいませ！' : 'ありがとうございます！', 1.15); return; }
+  const vp = VOICE_PROFILES[hostess.id];
+  speakJP(type === 'greet' ? vp.greet : vp.bye, vp.pitch);
+}
 let audioCtx = null, synthTimer = null, customAudio = null, musicOn = false;
+const BUILTIN_TRACKS = [
+  { title:'City-Pop Lounge', src:'assets/audio/lounge_citypop.wav' },
+  { title:'Ginza Jazz',      src:'assets/audio/ginza_jazz.wav' },
+  { title:'Fever Disco',     src:'assets/audio/fever_disco.wav' }
+];
+let trackIdx = 0;
 function toggleMusic() {
   musicOn = !musicOn;
-  document.getElementById('musicBtn').textContent = musicOn ? 'Music: On' : 'Music: Off';
-  if (customAudio) { musicOn ? customAudio.play() : customAudio.pause(); return; }
-  if (musicOn) startSynthLoop(); else clearInterval(synthTimer);
+  if (!customAudio) {
+    customAudio = new Audio(BUILTIN_TRACKS[trackIdx].src);
+    customAudio.loop = true;
+  }
+  if (musicOn) {
+    customAudio.play().catch(() => startSynthLoop());
+    document.getElementById('musicBtn').textContent = `Music: ${BUILTIN_TRACKS[trackIdx].title}`;
+  } else {
+    customAudio.pause();
+    clearInterval(synthTimer);
+    document.getElementById('musicBtn').textContent = 'Music: Off';
+  }
 }
 function loadCustomAudio(e) {
   const file = e.target.files[0];
@@ -1661,7 +1691,7 @@ function resolveCheckout(choice) {
   grantXp(t.hostess, xpGain);
   if (!feverActive) fever = Math.min(300, fever + Math.round(25 * (1 + getUpgradeLevel('sound') * 0.20)));
   playSfx('cash');
-  speakJP('ありがとうございます！', 1.2);
+  speakGirl(t.hostess, 'bye');
   showFloatingCash(t.num, pay);
   t.state = 'empty'; t.hostess = null; t.signal = null;
   activeCheckoutTable = null;

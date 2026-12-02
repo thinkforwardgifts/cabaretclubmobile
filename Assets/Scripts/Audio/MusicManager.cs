@@ -41,8 +41,22 @@ namespace CabaretClub.Audio
             audioSource.loop = true;
             audioSource.volume = volume;
 
+            if (playlist.Count == 0)
+            {
+                TryAddResourceTrack("Japanese City-Pop Lounge", "Japanese City-Pop", "Audio/lounge_citypop");
+                TryAddResourceTrack("Ginza Jazz Lounge", "Japanese Jazz", "Audio/ginza_jazz");
+                TryAddResourceTrack("Fever Time Disco", "Fever Synth", "Audio/fever_disco");
+            }
+
             if (autoScanExternalAIMusic)
                 ScanExternalMusicFolder();
+        }
+
+        private void TryAddResourceTrack(string title, string genre, string resourcePath)
+        {
+            var clip = Resources.Load<AudioClip>(resourcePath);
+            if (clip != null)
+                playlist.Add(new MusicTrackInfo { trackTitle = title, genreTag = genre, builtInClip = clip });
         }
 
         private void Start()
