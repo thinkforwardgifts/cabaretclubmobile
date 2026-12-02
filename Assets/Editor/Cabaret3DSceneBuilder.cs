@@ -122,11 +122,11 @@ namespace CabaretClub.Editor
 
             // 2. Build Moody Sotenbori Cabaret Lighting (Practical-only warm pools, killed flat ambient fill)
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.045f, 0.022f, 0.024f);
+            RenderSettings.ambientLight = new Color(0.032f, 0.014f, 0.018f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.045f, 0.015f, 0.020f);
-            RenderSettings.fogDensity = 0.014f;
+            RenderSettings.fogColor = new Color(0.038f, 0.012f, 0.018f);
+            RenderSettings.fogDensity = 0.013f;
 
             var room = new GameObject("Club3DRoom");
             var vol = room.AddComponent<Volume>();
@@ -229,10 +229,45 @@ namespace CabaretClub.Editor
                     CreateCylinder(room.transform, "RailPost", new Vector3(rx, 0.42f, rz), new Vector3(0.09f, 0.42f, 0.09f), new Color(1f, 0.84f, 0.22f), metallic: 0.92f, smoothness: 0.82f);
             }
 
-            // Warm Wall Sconces along Back & Side Walls + Coffered Ceiling + Side Velvet Drapes (Zero empty void!)
-            CreateTexturedBox(room.transform, "CofferedCeiling", new Vector3(3f, 7.1f, 0f), new Vector3(46f, 0.4f, 22f), "wood", new Vector2(10f, 5f), smoothness: 0.35f);
-            foreach (float bz in new[] { -6f, -1f, 4f })
-                CreateBox(room.transform, "CeilingGoldBeam", new Vector3(3f, 6.82f, bz), new Vector3(45f, 0.18f, 0.28f), new Color(0.95f, 0.78f, 0.22f), metallic: 0.85f, smoothness: 0.75f);
+            // Drifting Yakuza 0 Disco-Ball Floor Caustics (warm amber/ruby bokeh speckles dancing across crimson carpet)
+            var causticsTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/disco_caustics.png");
+            if (causticsTex != null)
+            {
+                var cShader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default");
+                var cMat = new Material(cShader);
+                cMat.SetTexture("_BaseMap", causticsTex);
+                cMat.mainTexture = causticsTex;
+                cMat.SetColor("_BaseColor", new Color(1f, 0.90f, 0.72f, 0.34f));
+                cMat.SetFloat("_Surface", 1f);
+                cMat.SetFloat("_Blend", 2f);
+                cMat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                cMat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
+                cMat.SetFloat("_ZWrite", 0f);
+                cMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                cMat.renderQueue = 2990;
+                foreach (var (cname, cy, cz, csx, csz) in new[] {
+                    ("DiscoCaustics_Front", 0.015f, -2.5f, 1.6f, 0.65f),
+                    ("DiscoCaustics_Back",  0.175f,  2.8f, 1.6f, 0.55f)
+                })
+                {
+                    var cp = GameObject.CreatePrimitive(PrimitiveType.Plane);
+                    cp.name = cname;
+                    Object.DestroyImmediate(cp.GetComponent<Collider>());
+                    cp.transform.SetParent(room.transform, false);
+                    cp.transform.localPosition = new Vector3(0.5f, cy, cz);
+                    cp.transform.localScale = new Vector3(csx, 1f, csz);
+                    var cr = cp.GetComponent<Renderer>();
+                    cr.sharedMaterial = cMat;
+                    cr.shadowCastingMode = ShadowCastingMode.Off;
+                    cr.receiveShadows = false;
+                    cp.AddComponent<DiscoCausticsDrifter>();
+                }
+            }
+
+            // Warm Wall Sconces along Back & Side Walls + Framed Coffered Ceiling (visible in upper 18% of camera!)
+            CreateTexturedBox(room.transform, "CofferedCeiling", new Vector3(3f, 5.65f, 0f), new Vector3(46f, 0.4f, 22f), "wood", new Vector2(10f, 5f), smoothness: 0.30f);
+            foreach (float bz in new[] { -4f, 0f, 3.8f })
+                CreateBox(room.transform, "CeilingGoldBeam", new Vector3(3f, 5.40f, bz), new Vector3(45f, 0.16f, 0.24f), new Color(0.62f, 0.48f, 0.17f), metallic: 0.88f, smoothness: 0.65f);
 
             foreach (float sx in new[] { -12.5f, -6.5f, -0.5f, 6.5f, 11.5f, 18.0f })
             {
@@ -316,7 +351,7 @@ namespace CabaretClub.Editor
             ss.intensity = 45f;
             ss.color = new Color(1f, 0.88f, 0.72f);
 
-            // Sculpted Crystal Chandeliers framed clearly across the upper club ceiling flanking the Disco Ball (Yakuza 0 style!)
+            // Sculpted Crystal Chandeliers framed clearly in the upper 18% of the management camera flanking the Disco Ball!
             var chandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Chandelier.glb");
             foreach (float cx in new[] { -4.6f, -1.75f, 2.05f, 4.85f, 10.2f, 14.5f, 18.8f })
             {
@@ -325,16 +360,16 @@ namespace CabaretClub.Editor
                 if (chandPrefab != null)
                 {
                     var chInst = (GameObject)PrefabUtility.InstantiatePrefab(chandPrefab, chand.transform);
-                    chInst.transform.localPosition = new Vector3(cx, 5.45f, 1.55f);
-                    chInst.transform.localScale = Vector3.one * 0.78f;
+                    chInst.transform.localPosition = new Vector3(cx, 4.78f, 1.95f);
+                    chInst.transform.localScale = Vector3.one * 0.76f;
                 }
                 else
                 {
-                    CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 5.45f, 1.55f), new Vector3(1.8f, 0.14f, 1.8f), new Color(1f, 0.84f, 0.2f), emission: 2.0f);
-                    CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 5.05f, 1.55f), new Vector3(1.1f, 0.42f, 1.1f), new Color(1f, 0.94f, 0.78f), emission: 1.8f);
+                    CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 4.78f, 1.95f), new Vector3(1.8f, 0.14f, 1.8f), new Color(0.75f, 0.58f, 0.20f), emission: 1.4f);
+                    CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 4.38f, 1.95f), new Vector3(1.1f, 0.42f, 1.1f), new Color(1f, 0.90f, 0.70f), emission: 1.5f);
                 }
                 if (Mathf.Abs(cx) > 3.5f || cx > 13f)
-                    CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 4.6f, 1.2f), new Color(1f, 0.82f, 0.52f), 14f, 16f);
+                    CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 4.2f, 1.4f), new Color(1f, 0.80f, 0.50f), 11f, 15f);
             }
 
             var lightObj = new GameObject("ClubSpotlight", typeof(Light));
@@ -343,7 +378,7 @@ namespace CabaretClub.Editor
             lightObj.transform.rotation = Quaternion.Euler(65f, 0f, 0f);
             var l = lightObj.GetComponent<Light>();
             l.type = LightType.Directional;
-            l.intensity = 0.14f;
+            l.intensity = 0.10f;
             l.color = new Color(1f, 0.84f, 0.66f);
 
             // Studio ReflectionProbe + LightProbeGroup (for Baked GI on moving hostesses & customers)
@@ -912,6 +947,7 @@ namespace CabaretClub.Editor
             var cornerSofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa_Corner.glb");
             var tablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table.glb");
             var vipTablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table_VIP.glb");
+            var midTablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table_Mid.glb");
             var champagnePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Champagne_Set.glb");
 
             // Spawn 1 Center Stage Ace inside TitleDecorRoot (hidden automatically when gameplay shifts begin!)
@@ -968,6 +1004,33 @@ namespace CabaretClub.Editor
                 if (fallback != null) customerPrefabs.Add(fallback);
             }
 
+            // Living 3D Animated Bartender behind the Hero Bar central mirror arch!
+            if (customerPrefabs.Count > 0)
+            {
+                var btInst = (GameObject)PrefabUtility.InstantiatePrefab(customerPrefabs[0], room.transform);
+                btInst.name = "HeroBartender3D";
+                btInst.transform.localPosition = new Vector3(2.4f, 0.16f, 5.10f);
+                btInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                var btAnim = btInst.GetComponent<Animator>() ?? btInst.AddComponent<Animator>();
+                btAnim.runtimeAnimatorController = npcCtrl;
+                var btVest = MakeMat(new Color(0.08f, 0.08f, 0.10f), smoothness: 0.25f);
+                var btSkin = MakeMat(new Color(0.82f, 0.65f, 0.54f), smoothness: 0.22f);
+                var btHair = MakeMat(new Color(0.10f, 0.08f, 0.07f), smoothness: 0.30f);
+                foreach (var mr in btInst.GetComponentsInChildren<Renderer>(true))
+                {
+                    var mats = mr.sharedMaterials;
+                    for (int mi = 0; mi < mats.Length; mi++)
+                    {
+                        if (mats[mi] == null || mats[mi].mainTexture == null)
+                        {
+                            string mn = (mats[mi] != null ? mats[mi].name : mr.name).ToLower();
+                            mats[mi] = (mn.Contains("skin") || mn.Contains("head") || mn.Contains("face")) ? btSkin : mn.Contains("hair") ? btHair : btVest;
+                        }
+                    }
+                    mr.sharedMaterials = mats;
+                }
+            }
+
             gm.tables = new List<TableController>();
             for (int i = 0; i < 12; i++)
             {
@@ -1012,7 +1075,9 @@ namespace CabaretClub.Editor
                 }
 
                 GameObject lamp;
-                var chosenTable = (col != 1 && vipTablePrefab != null) ? vipTablePrefab : tablePrefab;
+                var chosenTable = col == 0 && vipTablePrefab != null ? vipTablePrefab
+                                : col == 2 && midTablePrefab != null ? midTablePrefab
+                                : tablePrefab;
                 if (chosenTable != null)
                 {
                     var tblInst = (GameObject)PrefabUtility.InstantiatePrefab(chosenTable, boothObj.transform);
@@ -1025,8 +1090,8 @@ namespace CabaretClub.Editor
                     CreateBox(boothObj.transform, "GlassTable", new Vector3(0, 0.35f, -0.2f), new Vector3(2.1f, 0.68f, 1.2f), new Color(0.12f, 0.14f, 0.22f));
                     lamp = CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.85f, -0.2f), new Vector3(0.25f, 0.2f, 0.25f), new Color(1f, 0.8f, 0.2f));
                 }
-                // Tight 2650K intimate practical light pool over every booth tabletop (creates 6 warm islands separated by dark aisles)
-                CreatePointLight(boothObj.transform, "BoothTablePoolLight", new Vector3(0.35f, 1.15f, -0.15f), new Color(1.00f, 0.78f, 0.46f), 4.5f, 3.4f);
+                // Soft attenuated 2600K intimate tabletop pool (intensity 2.4 prevents ottoman & brass blowout!)
+                CreatePointLight(boothObj.transform, "BoothTablePoolLight", new Vector3(0.35f, 1.05f, -0.15f), new Color(1.00f, 0.74f, 0.42f), 2.4f, 2.8f);
 
                 // Sculpted 3D Bar & Smokes Table Props (Ice Bucket, Champagne Bottle, Flutes, Crystal Ashtray)
                 GameObject propsRoot;

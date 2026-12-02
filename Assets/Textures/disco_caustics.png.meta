@@ -1,0 +1,1718 @@
+fileFormatVersion: 2
+guid: f1ec20db100c24443a9c1a44d863d7cb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4306387050822033683
+    second: disco_caustics_0
+  - first:
+      213: -3138060435471967369
+    second: disco_caustics_1
+  - first:
+      213: 4239588989860500428
+    second: disco_caustics_2
+  - first:
+      213: -8535024075188654567
+    second: disco_caustics_3
+  - first:
+      213: 8512422439852966267
+    second: disco_caustics_4
+  - first:
+      213: -2410363972376480041
+    second: disco_caustics_5
+  - first:
+      213: 37760852135077995
+    second: disco_caustics_6
+  - first:
+      213: -7140663679727037786
+    second: disco_caustics_7
+  - first:
+      213: 7929837438696347640
+    second: disco_caustics_8
+  - first:
+      213: 4586167394880971062
+    second: disco_caustics_9
+  - first:
+      213: -32062371328868194
+    second: disco_caustics_10
+  - first:
+      213: -5142428351734130025
+    second: disco_caustics_11
+  - first:
+      213: -6975963801745954058
+    second: disco_caustics_12
+  - first:
+      213: -5767980652035765558
+    second: disco_caustics_13
+  - first:
+      213: 3962407255972969785
+    second: disco_caustics_14
+  - first:
+      213: 364619375745896241
+    second: disco_caustics_15
+  - first:
+      213: 4578024792886864156
+    second: disco_caustics_16
+  - first:
+      213: -6617152136035307088
+    second: disco_caustics_17
+  - first:
+      213: 5487249960664676168
+    second: disco_caustics_18
+  - first:
+      213: 2398107877663532753
+    second: disco_caustics_19
+  - first:
+      213: -5612076660690931607
+    second: disco_caustics_20
+  - first:
+      213: 488527027450430009
+    second: disco_caustics_21
+  - first:
+      213: 5502560988032041770
+    second: disco_caustics_22
+  - first:
+      213: -39148213959352659
+    second: disco_caustics_23
+  - first:
+      213: -4594237499742301223
+    second: disco_caustics_24
+  - first:
+      213: -6072148730704322986
+    second: disco_caustics_25
+  - first:
+      213: 3263417626101068150
+    second: disco_caustics_26
+  - first:
+      213: -7498509196707700752
+    second: disco_caustics_27
+  - first:
+      213: -2351540255201703145
+    second: disco_caustics_28
+  - first:
+      213: 7857078141608122982
+    second: disco_caustics_29
+  - first:
+      213: -4721356224778135711
+    second: disco_caustics_30
+  - first:
+      213: -8476154736515797660
+    second: disco_caustics_31
+  - first:
+      213: 8612449356735379986
+    second: disco_caustics_32
+  - first:
+      213: -3651265127658986363
+    second: disco_caustics_33
+  - first:
+      213: -5015169506625400289
+    second: disco_caustics_34
+  - first:
+      213: -6355728019126906818
+    second: disco_caustics_35
+  - first:
+      213: -8528087479162705000
+    second: disco_caustics_36
+  - first:
+      213: 449453364595256912
+    second: disco_caustics_37
+  - first:
+      213: -7571284629490925240
+    second: disco_caustics_38
+  - first:
+      213: -5288629779868897468
+    second: disco_caustics_39
+  - first:
+      213: 1111726987084740173
+    second: disco_caustics_40
+  - first:
+      213: 9015456314135360384
+    second: disco_caustics_41
+  - first:
+      213: 3117988045847589321
+    second: disco_caustics_42
+  - first:
+      213: -3941742386005598330
+    second: disco_caustics_43
+  - first:
+      213: 3849752491731234309
+    second: disco_caustics_44
+  - first:
+      213: 4855398860226139653
+    second: disco_caustics_45
+  - first:
+      213: -5589400012614090656
+    second: disco_caustics_46
+  - first:
+      213: 2290068503453759248
+    second: disco_caustics_47
+  - first:
+      213: -40565849618516063
+    second: disco_caustics_48
+  - first:
+      213: -3545626469694516819
+    second: disco_caustics_49
+  - first:
+      213: 4878947520680086017
+    second: disco_caustics_50
+  - first:
+      213: 1883861692450629613
+    second: disco_caustics_51
+  - first:
+      213: -8328498150564092357
+    second: disco_caustics_52
+  - first:
+      213: -6091810693906551322
+    second: disco_caustics_53
+  - first:
+      213: 713383990248717516
+    second: disco_caustics_54
+  - first:
+      213: -8459966236465355939
+    second: disco_caustics_55
+  - first:
+      213: 5972671902712414941
+    second: disco_caustics_56
+  - first:
+      213: 6972598462766042747
+    second: disco_caustics_57
+  - first:
+      213: 113610867157615560
+    second: disco_caustics_58
+  - first:
+      213: 2156231781194303086
+    second: disco_caustics_59
+  - first:
+      213: 3655611641179997851
+    second: disco_caustics_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: disco_caustics_0
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 460
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee19622bc3ac34c0800000000000000
+      internalID: -4306387050822033683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_1
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 473
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b5cfbf8ae5374d0800000000000000
+      internalID: -3138060435471967369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_2
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 456
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc3da4659bb06da30800000000000000
+      internalID: 4239588989860500428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_3
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 428
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e29f8f2d08d8980800000000000000
+      internalID: -8535024075188654567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_4
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 431
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b710089bb13322670800000000000000
+      internalID: 8512422439852966267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_5
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 443
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6b91fdcbaac8ed0800000000000000
+      internalID: -2410363972376480041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_6
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 447
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b686de18b47268000800000000000000
+      internalID: 37760852135077995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_7
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 444
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a21655573447ec90800000000000000
+      internalID: -7140663679727037786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_8
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 426
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f7d61ce2217c0e60800000000000000
+      internalID: 7929837438696347640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_9
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 417
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631eb5472f655af30800000000000000
+      internalID: 4586167394880971062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_10
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 425
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90494271771e8ff0800000000000000
+      internalID: -32062371328868194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_11
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 420
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a5dfbe8ac62a8b0800000000000000
+      internalID: -5142428351734130025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_12
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 363
+        width: 44
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fae2fee1e5603f90800000000000000
+      internalID: -6975963801745954058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_13
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 398
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca0514382404ffa0800000000000000
+      internalID: -5767980652035765558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_14
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 386
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93df2b3d76c4df630800000000000000
+      internalID: 3962407255972969785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_15
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 389
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f0f81f3636f0500800000000000000
+      internalID: 364619375745896241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_16
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 379
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19e3f03b49688f30800000000000000
+      internalID: 4578024792886864156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_17
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 398
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1f5e201372b24a0800000000000000
+      internalID: -6617152136035307088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_18
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 356
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847b13b34c0a62c40800000000000000
+      internalID: 5487249960664676168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_19
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 353
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d66335b86ac74120800000000000000
+      internalID: 2398107877663532753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_20
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 357
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960b14bd206ed12b0800000000000000
+      internalID: -5612076660690931607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_21
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 359
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9324c5e3eb897c600800000000000000
+      internalID: 488527027450430009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_22
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 314
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a23829690160d5c40800000000000000
+      internalID: 5502560988032041770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_23
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 341
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae9c5528eae47ff0800000000000000
+      internalID: -39148213959352659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_24
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 303
+        width: 30
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d3d416d55dfd30c0800000000000000
+      internalID: -4594237499742301223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_25
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 315
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e970ba6e46bbba0800000000000000
+      internalID: -6072148730704322986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_26
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 292
+        width: 25
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671b0856a0df94d20800000000000000
+      internalID: 3263417626101068150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_27
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 314
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ffdc394d91ffe790800000000000000
+      internalID: -7498509196707700752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_28
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 294
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71bcbadc896ad5fd0800000000000000
+      internalID: -2351540255201703145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_29
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 257
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ad903f0f2f90d60800000000000000
+      internalID: 7857078141608122982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_30
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 250
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1671504478f5a7eb0800000000000000
+      internalID: -4721356224778135711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_31
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 245
+        width: 29
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46d2bbcfc26ae5a80800000000000000
+      internalID: -8476154736515797660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_32
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 257
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21af04a2f01958770800000000000000
+      internalID: 8612449356735379986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_33
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 217
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5846d1d26b9145dc0800000000000000
+      internalID: -3651265127658986363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_34
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 232
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12d83db7e9866ab0800000000000000
+      internalID: -5015169506625400289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_35
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 224
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3091fa6a0bebc7a0800000000000000
+      internalID: -6355728019126906818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_36
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 218
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89bec071f9526a980800000000000000
+      internalID: -8528087479162705000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_37
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 222
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05eedcb2477cc3600800000000000000
+      internalID: 449453364595256912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_38
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 192
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84181dd6eb46de690800000000000000
+      internalID: -7571284629490925240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_39
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 201
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44fac5e4c330b96b0800000000000000
+      internalID: -5288629779868897468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_40
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 173
+        width: 56
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46b668fdc5ad6f00800000000000000
+      internalID: 1111726987084740173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_41
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 130
+        width: 35
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083371470c55d1d70800000000000000
+      internalID: 9015456314135360384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_42
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 151
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c1f8ae9b91554b20800000000000000
+      internalID: 3117988045847589321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_43
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 148
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f19062f2e1c49c0800000000000000
+      internalID: -3941742386005598330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_44
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 154
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ea0de8e711d6530800000000000000
+      internalID: 3849752491731234309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_45
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 150
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5069d92d987d16340800000000000000
+      internalID: 4855398860226139653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_46
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 165
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060c29c6d467e62b0800000000000000
+      internalID: -5589400012614090656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_47
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 169
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 017fbabab25f7cf10800000000000000
+      internalID: 2290068503453759248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_48
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 150
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a7f97f1391ef6ff0800000000000000
+      internalID: -40565849618516063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_49
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 69
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1d2a7e2876bcec0800000000000000
+      internalID: -3545626469694516819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_50
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 80
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ac8e79be085b340800000000000000
+      internalID: 4878947520680086017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_51
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 101
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de76c786a32d42a10800000000000000
+      internalID: 1883861692450629613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_52
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 73
+        width: 58
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36212fee0b3b6c80800000000000000
+      internalID: -8328498150564092357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_53
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 94
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ed26ce137a857ba0800000000000000
+      internalID: -6091810693906551322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_54
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 98
+        width: 47
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cccb93f95f276e900800000000000000
+      internalID: 713383990248717516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_55
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 66
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d532fafd789289a80800000000000000
+      internalID: -8459966236465355939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_56
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 62
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd24121737133e250800000000000000
+      internalID: 5972671902712414941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_57
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 48
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7eca960c55a3c060800000000000000
+      internalID: 6972598462766042747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_58
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 26
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c3cd835b70a39100800000000000000
+      internalID: 113610867157615560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_59
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 16
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e668e7b71697ced10800000000000000
+      internalID: 2156231781194303086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disco_caustics_60
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 18
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96015d5b675bb230800000000000000
+      internalID: 3655611641179997851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      disco_caustics_0: -4306387050822033683
+      disco_caustics_1: -3138060435471967369
+      disco_caustics_10: -32062371328868194
+      disco_caustics_11: -5142428351734130025
+      disco_caustics_12: -6975963801745954058
+      disco_caustics_13: -5767980652035765558
+      disco_caustics_14: 3962407255972969785
+      disco_caustics_15: 364619375745896241
+      disco_caustics_16: 4578024792886864156
+      disco_caustics_17: -6617152136035307088
+      disco_caustics_18: 5487249960664676168
+      disco_caustics_19: 2398107877663532753
+      disco_caustics_2: 4239588989860500428
+      disco_caustics_20: -5612076660690931607
+      disco_caustics_21: 488527027450430009
+      disco_caustics_22: 5502560988032041770
+      disco_caustics_23: -39148213959352659
+      disco_caustics_24: -4594237499742301223
+      disco_caustics_25: -6072148730704322986
+      disco_caustics_26: 3263417626101068150
+      disco_caustics_27: -7498509196707700752
+      disco_caustics_28: -2351540255201703145
+      disco_caustics_29: 7857078141608122982
+      disco_caustics_3: -8535024075188654567
+      disco_caustics_30: -4721356224778135711
+      disco_caustics_31: -8476154736515797660
+      disco_caustics_32: 8612449356735379986
+      disco_caustics_33: -3651265127658986363
+      disco_caustics_34: -5015169506625400289
+      disco_caustics_35: -6355728019126906818
+      disco_caustics_36: -8528087479162705000
+      disco_caustics_37: 449453364595256912
+      disco_caustics_38: -7571284629490925240
+      disco_caustics_39: -5288629779868897468
+      disco_caustics_4: 8512422439852966267
+      disco_caustics_40: 1111726987084740173
+      disco_caustics_41: 9015456314135360384
+      disco_caustics_42: 3117988045847589321
+      disco_caustics_43: -3941742386005598330
+      disco_caustics_44: 3849752491731234309
+      disco_caustics_45: 4855398860226139653
+      disco_caustics_46: -5589400012614090656
+      disco_caustics_47: 2290068503453759248
+      disco_caustics_48: -40565849618516063
+      disco_caustics_49: -3545626469694516819
+      disco_caustics_5: -2410363972376480041
+      disco_caustics_50: 4878947520680086017
+      disco_caustics_51: 1883861692450629613
+      disco_caustics_52: -8328498150564092357
+      disco_caustics_53: -6091810693906551322
+      disco_caustics_54: 713383990248717516
+      disco_caustics_55: -8459966236465355939
+      disco_caustics_56: 5972671902712414941
+      disco_caustics_57: 6972598462766042747
+      disco_caustics_58: 113610867157615560
+      disco_caustics_59: 2156231781194303086
+      disco_caustics_6: 37760852135077995
+      disco_caustics_60: 3655611641179997851
+      disco_caustics_7: -7140663679727037786
+      disco_caustics_8: 7929837438696347640
+      disco_caustics_9: 4586167394880971062
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
