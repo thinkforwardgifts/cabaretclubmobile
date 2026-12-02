@@ -89,6 +89,11 @@ namespace CabaretClub.Core
             foreach (var table in tables)
                 table.ClearTable();
 
+            // Immediately seat 2 opening guests so the club is alive from second 0 (like Yakuza 0)
+            SpawnNextCustomer();
+            SpawnNextCustomer();
+            spawnTimer = 4.0f;
+
             OnRevenueChanged?.Invoke(totalShiftRevenue);
         }
 

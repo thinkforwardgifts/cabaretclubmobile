@@ -23,16 +23,19 @@ namespace CabaretClub.Editor
         [MenuItem("CabaretClub/Build Separate Scenes (TitleScreen + Gameplay)")]
         public static void BuildSeparateScenes()
         {
+            Ensure3DUniversalRenderer();
             const string titlePath = "Assets/Scenes/TitleScreen.unity";
             const string gameplayPath = "Assets/Scenes/Gameplay.unity";
 
-            // 1. Build & Save Gameplay Scene (starts directly in Club Office Management Hub)
+            // 1. Build & Save Gameplay Scene (clean Yakuza 0 6-booth floor, NO TitleStage/aisle blocking booths!)
             var gpScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Build3DClubScene();
-            var gpTitle = GameObject.Find("TitleScreen");
-            if (gpTitle != null) Object.DestroyImmediate(gpTitle);
-            var gpPlaques = GameObject.Find("TitlePlaques3D");
-            if (gpPlaques != null) Object.DestroyImmediate(gpPlaques);
+            foreach (var removeName in new[] { "TitleScreen", "TitlePlaques3D", "TitleStage", "StageGoldRim", "RedCarpetAisle", "CarpetGoldTrimL", "CarpetGoldTrimR", "AislePartitionBase", "AisleGoldRail", "ShowcaseHostess_1", "ShowcaseHostess_2", "ShowcaseHostess_3", "ShowcaseHostess_4", "ShowcaseHostess_5" })
+            {
+                GameObject found;
+                while ((found = GameObject.Find(removeName)) != null)
+                    Object.DestroyImmediate(found);
+            }
             var gpOffice = Object.FindAnyObjectByType<ClubOfficeScreen>(FindObjectsInactive.Include);
             if (gpOffice != null && gpOffice.officeRoot != null)
                 gpOffice.officeRoot.SetActive(true);
@@ -60,6 +63,7 @@ namespace CabaretClub.Editor
         [MenuItem("CabaretClub/Build 3D Club Scene")]
         public static void Build3DClubScene()
         {
+            Ensure3DUniversalRenderer();
             ConfigureGeneratedTexturesAndSprites();
             EnsureUrpSSAOEnabled();
 
@@ -785,8 +789,8 @@ namespace CabaretClub.Editor
                     shInst.name = $"ShowcaseHostess_{sh + 1}";
                     shInst.transform.localPosition = showcasePositions[sh];
                     shInst.transform.localRotation = Quaternion.Euler(0f, showcaseYaws[sh], 0f);
-                    var shAnim = shInst.GetComponent<Animator>() ?? shInst.AddComponent<Animator>();
-                    shAnim.runtimeAnimatorController = npcCtrl;
+                    var existingAnim = shInst.GetComponent<Animator>();
+                    if (existingAnim != null) Object.DestroyImmediate(existingAnim);
                     var idle = shInst.AddComponent<StageHostessIdle>();
                     idle.poseStyle = showcasePoses[sh];
                     idle.welcomingStagePose = (sh == 0);
@@ -967,6 +971,41 @@ namespace CabaretClub.Editor
 
             Selection.activeGameObject = cam.gameObject;
             Debug.Log("[CabaretClub] 3D Club Scene built! 12 3D Velvet Booths + 3D Camera + 2D HUD ready. Press Play!");
+        }
+
+        private static void Ensure3DUniversalRenderer()
+        {
+            const string rendererPath = "Assets/Settings/Renderer3D.asset";
+            var renderer3D = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(rendererPath);
+            if (renderer3D == null)
+            {
+                renderer3D = ScriptableObject.CreateInstance<UniversalRendererData>();
+                AssetDatabase.CreateAsset(renderer3D, rendererPath);
+                AssetDatabase.SaveAssets();
+            }
+
+            var rpAsset = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/UniversalRP.asset");
+            if (rpAsset != null)
+            {
+                var so = new SerializedObject(rpAsset);
+                var listProp = so.FindProperty("m_RendererDataList");
+                if (listProp != null && listProp.arraySize > 0)
+                {
+                    var elem = listProp.GetArrayElementAtIndex(0);
+                    if (elem.objectReferenceValue != renderer3D)
+                    {
+                        elem.objectReferenceValue = renderer3D;
+                        var depthProp = so.FindProperty("m_RequireDepthTexture");
+                        if (depthProp != null) depthProp.boolValue = true;
+                        var opaqueProp = so.FindProperty("m_RequireOpaqueTexture");
+                        if (opaqueProp != null) opaqueProp.boolValue = true;
+                        so.ApplyModifiedPropertiesWithoutUndo();
+                        EditorUtility.SetDirty(rpAsset);
+                        AssetDatabase.SaveAssets();
+                        Debug.Log("[CabaretClub] Switched UniversalRP.asset from Renderer2D to 3D UniversalRendererData (Renderer3D.asset)!");
+                    }
+                }
+            }
         }
 
         private static void EnsureUrpSSAOEnabled()

@@ -38,10 +38,18 @@ namespace CabaretClub.UI
             if (hudPanelRoot != null && table != null)
             {
                 bool showcase = camCtrl != null && camCtrl.cinematicShowcase;
-                bool active = !showcase && table.currentState != TableState.Empty;
+                bool active = !showcase;
                 if (hudPanelRoot.activeSelf != active)
                     hudPanelRoot.SetActive(active);
                 if (!active) return;
+
+                if (table.currentState == TableState.Empty)
+                {
+                    if (preferenceBadge != null) { preferenceBadge.text = "Open"; preferenceBadge.color = new Color(0.75f, 0.75f, 0.78f); }
+                    if (affluenceBadge != null)  { affluenceBadge.text = "Open";  affluenceBadge.color = new Color(0.75f, 0.75f, 0.78f); }
+                    if (moodFaceBadge != null)   moodFaceBadge.text = "";
+                    return;
+                }
             }
 
             if (table != null && table.currentCustomer != null)
