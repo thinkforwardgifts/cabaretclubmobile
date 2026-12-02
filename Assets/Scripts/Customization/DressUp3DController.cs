@@ -51,25 +51,34 @@ namespace CabaretClub.Customization
         {
             if (targetHostessRoot == null || opt == null) return;
 
-            // Tint built-in VRoid materials for Dress / Hairstyle / Stockings / Heels
+            // Tint modular 3D MPFB2 (and legacy) materials for Dress / Hairstyle / Stockings / Heels
             if (opt.slot == DressUp3DSlot.Dress || opt.slot == DressUp3DSlot.Hairstyle ||
                 opt.slot == DressUp3DSlot.Stockings || opt.slot == DressUp3DSlot.Heels)
             {
-                string key = opt.slot switch
+                string[] keys = opt.slot switch
                 {
-                    DressUp3DSlot.Dress     => "Onepiece",
-                    DressUp3DSlot.Hairstyle => "HAIR",
-                    DressUp3DSlot.Stockings => "Socks",
-                    DressUp3DSlot.Heels     => "Shoes",
-                    _ => ""
+                    DressUp3DSlot.Dress     => new[] { "dress", "onepiece", "gown" },
+                    DressUp3DSlot.Hairstyle => new[] { "hair" },
+                    DressUp3DSlot.Stockings => new[] { "socks", "stocking" },
+                    DressUp3DSlot.Heels     => new[] { "shoe", "heel" },
+                    _ => System.Array.Empty<string>()
                 };
 
                 foreach (var rend in targetHostessRoot.GetComponentsInChildren<Renderer>(true))
                 {
+                    string rn = rend.name.ToLower();
                     foreach (var mat in rend.materials)
                     {
-                        if (mat.name.Contains(key))
-                            mat.color = opt.tintColor;
+                        string mn = mat.name.ToLower();
+                        foreach (var k in keys)
+                        {
+                            if (rn.Contains(k) || mn.Contains(k))
+                            {
+                                mat.color = opt.tintColor;
+                                if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", opt.tintColor);
+                                break;
+                            }
+                        }
                     }
                 }
             }

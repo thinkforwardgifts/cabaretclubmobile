@@ -8,8 +8,19 @@ namespace CabaretClub.Editor
 {
     public static class CabaretAnimatorSetup
     {
-        public const string CustomerFbxPath = "Assets/Models/Customers/Customer_MPFB_Base.fbx";
-        public const string HostessFbxPath  = "Assets/Models/Hostesses/Hostess_MPFB_Base.fbx";
+        public static readonly string[] CustomerFbxPaths = {
+            "Assets/Models/Customers/Customer_MPFB_Base.fbx",
+            "Assets/Models/Customers/Customer_MPFB_VIP.fbx",
+            "Assets/Models/Customers/Customer_MPFB_Flashy.fbx"
+        };
+        public static readonly string[] HostessFbxPaths = {
+            "Assets/Models/Hostesses/Hostess_MPFB_Base.fbx",
+            "Assets/Models/Hostesses/Hostess_MPFB_Updo.fbx",
+            "Assets/Models/Hostesses/Hostess_MPFB_Bob.fbx"
+        };
+        public const string CustomerFbxPath  = "Assets/Models/Customers/Customer_MPFB_Base.fbx";
+        public const string HostessFbxPath   = "Assets/Models/Hostesses/Hostess_MPFB_Base.fbx";
+        public const string BartenderFbxPath = "Assets/Models/Customers/Bartender_MPFB.fbx";
 
         private static void ConfigureFbxClips(string fbxPath)
         {
@@ -51,7 +62,8 @@ namespace CabaretClub.Editor
         public static RuntimeAnimatorController BuildOrLoadController()
         {
             AssetDatabase.Refresh();
-            ConfigureFbxClips(CustomerFbxPath);
+            foreach (var p in CustomerFbxPaths) ConfigureFbxClips(p);
+            ConfigureFbxClips(BartenderFbxPath);
 
             string ctrlPath = "Assets/Animations/CabaretCustomer3D.controller";
             var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>(ctrlPath);
@@ -149,7 +161,7 @@ namespace CabaretClub.Editor
         public static RuntimeAnimatorController BuildOrLoadHostessController()
         {
             AssetDatabase.Refresh();
-            ConfigureFbxClips(HostessFbxPath);
+            foreach (var p in HostessFbxPaths) ConfigureFbxClips(p);
 
             string ctrlPath = "Assets/Animations/CabaretHostess3D.controller";
             var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>(ctrlPath);
@@ -212,6 +224,20 @@ namespace CabaretClub.Editor
                 backChat.duration = 0.22f;
             }
 
+            AssetDatabase.SaveAssets();
+            return ctrl;
+        }
+
+        public static RuntimeAnimatorController BuildOrLoadBartenderController()
+        {
+            AssetDatabase.Refresh();
+            ConfigureFbxClips(BartenderFbxPath);
+            string ctrlPath = "Assets/Animations/CabaretBartender3D.controller";
+            var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>(ctrlPath);
+            if (existing != null) AssetDatabase.DeleteAsset(ctrlPath);
+            var ctrl = AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
+            var sm = ctrl.layers[0].stateMachine;
+            sm.defaultState = AddNamedClip(sm, "Bar_Idle", BartenderFbxPath, "Bar_Idle");
             AssetDatabase.SaveAssets();
             return ctrl;
         }

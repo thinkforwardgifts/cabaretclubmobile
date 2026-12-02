@@ -59,8 +59,8 @@ namespace CabaretClub.Floor
             isWalkingOut = false;
             bool isFrontRow = boothTransform.position.z < 0.0f;
             float aisleZ = isFrontRow ? -3.35f : 0.55f;
-            float entryX = boothTransform.position.x - 1.32f; // Left-side opening clear of ottomans & pedestal table
-            float entryZ = boothTransform.position.z - 0.15f;
+            float entryX = boothTransform.position.x - 0.96f; // Clean gap between left ottoman and sofa curve (avoids lamp pedestals!)
+            float entryZ = boothTransform.position.z - 0.25f;
 
             transform.position = new Vector3(entrancePos.x, 0f, aisleZ);
             transform.rotation = Quaternion.LookRotation(Vector3.left);

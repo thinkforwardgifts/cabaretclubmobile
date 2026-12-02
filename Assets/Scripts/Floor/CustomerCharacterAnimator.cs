@@ -42,6 +42,22 @@ namespace CabaretClub.Floor
                 rUpperArm = anim.GetBoneTransform(HumanBodyBones.RightUpperArm);
                 rLowerArm = anim.GetBoneTransform(HumanBodyBones.RightLowerArm);
             }
+            else
+            {
+                // Generic MPFB2 game_engine rig fallback (so glasses, drinking & eye contact work 100%!)
+                foreach (var t in GetComponentsInChildren<Transform>(true))
+                {
+                    switch (t.name)
+                    {
+                        case "spine_01":    spine = t; break;
+                        case "spine_03":    chest = t; break;
+                        case "neck_01":     neck = t; break;
+                        case "head":        head = t; break;
+                        case "upperarm_r":  rUpperArm = t; break;
+                        case "lowerarm_r":  rLowerArm = t; break;
+                    }
+                }
+            }
         }
 
         public void ConfigureForCustomer(CustomerData customer)

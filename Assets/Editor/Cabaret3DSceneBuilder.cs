@@ -965,8 +965,21 @@ namespace CabaretClub.Editor
             // 5. Build 12 Sculpted 3D Velvet Booths (Left Wing 1-6, Right Wing 7-12) with Curved Corner + Straight Center Variety
             var npcCtrl = CabaretAnimatorSetup.BuildOrLoadController();
             var hostessCtrl = CabaretAnimatorSetup.BuildOrLoadHostessController();
-            var mpfbCustomerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.CustomerFbxPath);
-            var mpfbHostessPrefab  = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.HostessFbxPath);
+            var bartenderCtrl = CabaretAnimatorSetup.BuildOrLoadBartenderController();
+            var mpfbCustomerVariants = new List<GameObject>();
+            foreach (var cp in CabaretAnimatorSetup.CustomerFbxPaths)
+            {
+                var go = AssetDatabase.LoadAssetAtPath<GameObject>(cp);
+                if (go != null) mpfbCustomerVariants.Add(go);
+            }
+            var mpfbHostessVariants = new List<GameObject>();
+            foreach (var hp in CabaretAnimatorSetup.HostessFbxPaths)
+            {
+                var go = AssetDatabase.LoadAssetAtPath<GameObject>(hp);
+                if (go != null) mpfbHostessVariants.Add(go);
+            }
+            var mpfbHostessPrefab = mpfbHostessVariants.Count > 0 ? mpfbHostessVariants[0] : AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.HostessFbxPath);
+            var mpfbBartenderPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.BartenderFbxPath);
             var sofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa.glb");
             var cornerSofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa_Corner.glb");
             var tablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table.glb");
@@ -987,7 +1000,7 @@ namespace CabaretClub.Editor
             }
             office.titleDecorRoot = titleDecorRoot;
 
-            var shPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Hostesses/Hostess_h1.glb");
+            var shPrefab = mpfbHostessPrefab != null ? mpfbHostessPrefab : AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Hostesses/Hostess_h1.glb");
             if (shPrefab != null)
             {
                 var shInst = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, titleDecorRoot.transform);
@@ -1001,7 +1014,7 @@ namespace CabaretClub.Editor
                 idle.welcomingStagePose = true;
             }
 
-            // Dedicated Backstage 3D Dress-Up Preview Hostess (kept alive in Gameplay.unity so 3D Dress-Up always works!)
+            // Dedicated Backstage 3D Dress-Up Preview Hostess (realistic MPFB2 3D hostess so 3D Dress-Up tints modular gowns/hair/accessories!)
             if (shPrefab != null)
             {
                 var duHost = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, room.transform);
@@ -1014,45 +1027,20 @@ namespace CabaretClub.Editor
                 duIdle.poseStyle = HostessPoseStyle.ElegantStand;
                 CreatePointLight(duHost.transform, "DressUpKeyLight", new Vector3(0f, 2.0f, 2.0f), new Color(1f, 0.94f, 0.88f), 14f, 8f);
                 fullUI.dressUpPreviewHostess = duHost.transform;
+                var duCtrl = gmObj.GetComponent<DressUp3DController>();
+                if (duCtrl != null) duCtrl.targetHostessRoot = duHost;
             }
 
-            var customerPrefabs = new List<GameObject>();
-            foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Models/Customers" }))
+            // Living 3D Animated MPFB2 Bartender behind the Hero Bar central mirror arch (white shirt, vest, bow tie, Bar_Idle!)
+            if (mpfbBartenderPrefab != null)
             {
-                var p = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
-                if (p != null) customerPrefabs.Add(p);
-            }
-            if (customerPrefabs.Count == 0)
-            {
-                var fallback = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Customers/Customer_Leonard.fbx");
-                if (fallback != null) customerPrefabs.Add(fallback);
-            }
-
-            // Living 3D Animated Bartender behind the Hero Bar central mirror arch!
-            if (customerPrefabs.Count > 0)
-            {
-                var btInst = (GameObject)PrefabUtility.InstantiatePrefab(customerPrefabs[0], room.transform);
+                var btInst = (GameObject)PrefabUtility.InstantiatePrefab(mpfbBartenderPrefab, room.transform);
                 btInst.name = "HeroBartender3D";
                 btInst.transform.localPosition = new Vector3(2.4f, 0.16f, 5.10f);
                 btInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-                var btAnim = btInst.GetComponent<Animator>() ?? btInst.AddComponent<Animator>();
-                btAnim.runtimeAnimatorController = npcCtrl;
-                var btVest = MakeMat(new Color(0.08f, 0.08f, 0.10f), smoothness: 0.25f);
-                var btSkin = MakeMat(new Color(0.82f, 0.65f, 0.54f), smoothness: 0.22f);
-                var btHair = MakeMat(new Color(0.10f, 0.08f, 0.07f), smoothness: 0.30f);
-                foreach (var mr in btInst.GetComponentsInChildren<Renderer>(true))
-                {
-                    var mats = mr.sharedMaterials;
-                    for (int mi = 0; mi < mats.Length; mi++)
-                    {
-                        if (mats[mi] == null || mats[mi].mainTexture == null)
-                        {
-                            string mn = (mats[mi] != null ? mats[mi].name : mr.name).ToLower();
-                            mats[mi] = (mn.Contains("skin") || mn.Contains("head") || mn.Contains("face")) ? btSkin : mn.Contains("hair") ? btHair : btVest;
-                        }
-                    }
-                    mr.sharedMaterials = mats;
-                }
+                var btAnim = btInst.GetComponent<Animator>();
+                if (btAnim == null) btAnim = btInst.AddComponent<Animator>();
+                btAnim.runtimeAnimatorController = bartenderCtrl;
             }
 
             gm.tables = new List<TableController>();
@@ -1184,9 +1172,9 @@ namespace CabaretClub.Editor
                 }
                 propsRoot.SetActive(false);
 
-                // Full-Detail 3D MPFB2 Customer (Walk_Natural, Seated_Idle, Seated_Chatting, Happy_Cheer, Waving, Angry_Rowdy)
+                // Full-Detail 3D MPFB2 Customer (Cycles Base Salaryman / Distinguished VIP / Flashy Spender silhouettes!)
                 GameObject cust;
-                var customerPrefab = mpfbCustomerPrefab != null ? mpfbCustomerPrefab : (customerPrefabs.Count > 0 ? customerPrefabs[i % customerPrefabs.Count] : null);
+                var customerPrefab = mpfbCustomerVariants.Count > 0 ? mpfbCustomerVariants[i % mpfbCustomerVariants.Count] : null;
                 if (customerPrefab != null)
                 {
                     cust = (GameObject)PrefabUtility.InstantiatePrefab(customerPrefab, boothObj.transform);
@@ -1201,9 +1189,9 @@ namespace CabaretClub.Editor
                     cust = CreateCapsule(boothObj.transform, "Customer3D", new Vector3(-0.6f, 0.9f, 0.9f), new Vector3(0.6f, 0.85f, 0.6f), new Color(0.2f, 0.6f, 0.95f));
                 }
 
-                // Full-Detail 3D MPFB2 Hostess (Seated_Idle, Seated_Chatting, Happy_Cheer + ALL 6 Physical 3D Hand Signals!)
+                // Full-Detail 3D MPFB2 Hostess (Cycles Waves / High Chignon Updo / Curled Socialite Bob + ALL 6 Physical 3D Hand Signals!)
                 string hId = $"h{(i % 12) + 1}";
-                var hostessPrefab = mpfbHostessPrefab != null ? mpfbHostessPrefab : AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Hostesses/Hostess_{hId}.glb");
+                var hostessPrefab = mpfbHostessVariants.Count > 0 ? mpfbHostessVariants[i % mpfbHostessVariants.Count] : AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Hostesses/Hostess_{hId}.glb");
                 GameObject host;
                 if (hostessPrefab != null)
                 {

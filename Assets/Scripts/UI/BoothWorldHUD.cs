@@ -95,14 +95,23 @@ namespace CabaretClub.UI
 
                 if (active && useScreenSpaceOverlay && mainCam != null && worldAnchor != null && selfRect != null && parentCanvasRect != null)
                 {
-                    Vector3 sp = mainCam.WorldToScreenPoint(worldAnchor.position + worldOffset);
+                    // Separate back-row vs front-row HUD heights & gently scale down when zoomed out so Booth 2 & 5 never collide!
+                    bool isBackRow = worldAnchor.position.z >= 0.0f;
+                    Vector3 effOffset = new Vector3(worldOffset.x, isBackRow ? 2.62f : 1.98f, worldOffset.z);
+                    Vector3 sp = mainCam.WorldToScreenPoint(worldAnchor.position + effOffset);
                     if (sp.z < 0.1f) active = false;
                     else
                     {
                         // Clamp below the Top HUD bar (Standby / Time Left / Charges) so back-row bubbles never collide with header text
-                        sp.y = Mathf.Min(sp.y, Screen.height * 0.835f);
+                        sp.y = Mathf.Min(sp.y, Screen.height * 0.845f);
                         RectTransformUtility.ScreenPointToLocalPointInRectangle(parentCanvasRect, sp, null, out Vector2 localPt);
                         selfRect.anchoredPosition = localPt;
+                        if (camCtrl != null)
+                        {
+                            float zoomOutT = Mathf.InverseLerp(0f, camCtrl.maxZoomOffset, camCtrl.zoomOffset);
+                            float hudScale = Mathf.Lerp(1.0f, 0.85f, zoomOutT);
+                            selfRect.localScale = Vector3.one * hudScale;
+                        }
                     }
                 }
                 else if (!useScreenSpaceOverlay && mainCam != null)
