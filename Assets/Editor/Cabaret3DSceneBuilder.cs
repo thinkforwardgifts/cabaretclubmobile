@@ -969,13 +969,26 @@ namespace CabaretClub.Editor
                     cust.transform.localPosition = new Vector3(-0.6f, 0f, 0.9f);
                     var anim = cust.GetComponent<Animator>() ?? cust.AddComponent<Animator>();
                     anim.runtimeAnimatorController = npcCtrl;
-                    var suitMat = MakeMat(i % 3 == 0 ? new Color(0.14f, 0.16f, 0.22f) : i % 3 == 1 ? new Color(0.22f, 0.15f, 0.12f) : new Color(0.18f, 0.18f, 0.20f), smoothness: 0.28f);
+                    // Character Material Cohesion: natural warm skin, dark hair, & tailored dark suits under tungsten lighting
+                    var suitMat = MakeMat(i % 3 == 0 ? new Color(0.14f, 0.16f, 0.22f) : i % 3 == 1 ? new Color(0.22f, 0.14f, 0.11f) : new Color(0.17f, 0.17f, 0.19f), smoothness: 0.24f);
+                    var skinMat = MakeMat(new Color(0.82f, 0.65f, 0.54f), smoothness: 0.22f);
+                    var hairMat = MakeMat(new Color(0.11f, 0.08f, 0.07f), smoothness: 0.30f);
                     foreach (var mr in cust.GetComponentsInChildren<Renderer>(true))
                     {
                         var mats = mr.sharedMaterials;
                         for (int mi = 0; mi < mats.Length; mi++)
+                        {
                             if (mats[mi] == null || mats[mi].mainTexture == null)
-                                mats[mi] = suitMat;
+                            {
+                                string mn = (mats[mi] != null ? mats[mi].name : mr.name).ToLower();
+                                if (mn.Contains("skin") || mn.Contains("head") || mn.Contains("face") || mn.Contains("body"))
+                                    mats[mi] = skinMat;
+                                else if (mn.Contains("hair"))
+                                    mats[mi] = hairMat;
+                                else
+                                    mats[mi] = suitMat;
+                            }
+                        }
                         mr.sharedMaterials = mats;
                     }
                 }
@@ -1013,45 +1026,70 @@ namespace CabaretClub.Editor
                 vis.lampRenderer = lamp.GetComponent<Renderer>();
                 vis.tableDrinkProps = propsRoot;
 
-                // Floating World-Space Booth HUD (Crisp, non-overlapping compact Yakuza 0 Speech Bubble)
+                // Authentic Yakuza 0 2-Slot Visual Booth Speech Bubble ([Hostess Portrait] | [Mood Face + Affluence])
                 var whudObj = new GameObject($"BoothHUD_{i + 1}", typeof(RectTransform));
                 whudObj.transform.SetParent(boothObj.transform, false);
-                whudObj.transform.localPosition = new Vector3(0f, 1.62f, 0.25f);
-                whudObj.transform.localScale = Vector3.one * 0.0046f;
+                whudObj.transform.localPosition = new Vector3(0f, 1.65f, 0.25f);
+                whudObj.transform.localScale = Vector3.one * 0.0048f;
                 var wCanvas = whudObj.AddComponent<Canvas>();
                 wCanvas.renderMode = RenderMode.WorldSpace;
                 wCanvas.worldCamera = cam;
-                whudObj.GetComponent<RectTransform>().sizeDelta = new Vector2(220, 96);
+                whudObj.GetComponent<RectTransform>().sizeDelta = new Vector2(210, 108);
 
                 var wPanel = CreatePanel(whudObj.transform, "Bg", Color.white, "UI/Yakuza_Bubble");
                 SetAnchors(wPanel, Vector2.zero, Vector2.one);
                 var tui = boothObj.AddComponent<TableUI>();
-                tui.statusLabel = CreateText(wPanel.transform, "Label", $"Table {tc.tableNumber}", 13, Color.white, new Vector2(0.18f, 0.62f), new Vector2(0.84f, 0.96f));
-                tui.moodBar = CreateSlider(wPanel.transform, "Mood", new Color(0.24f, 0.90f, 0.42f), new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.26f));
-                tui.sessionProgressBar = CreateSlider(wPanel.transform, "Prog", Color.cyan, new Vector2(0.08f, 0.02f), new Vector2(0.92f, 0.08f));
-                tui.sessionProgressBar.gameObject.SetActive(false); // Red radial pie timer replaces linear bar
-                tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 16, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.95f), new Vector2(0.9f, 1.25f));
-                var urgent = CreatePanel(wPanel.transform, "Urgent", Color.red);
-                SetAnchors(urgent, new Vector2(0.85f, 0.68f), new Vector2(0.97f, 0.96f));
-                CreateText(urgent.transform, "Bang", "!", 14, Color.white, Vector2.zero, Vector2.one);
-                tui.urgentBadge = urgent;
+                tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 16, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 1.05f), new Vector2(0.9f, 1.35f));
+
+                // Left Square Slot (Table # badge + Hostess Portrait or "Open")
+                var leftSlot = CreatePanel(wPanel.transform, "LeftSlot", Color.white, "UI/Yakuza_Slot");
+                SetAnchors(leftSlot, new Vector2(0.06f, 0.12f), new Vector2(0.48f, 0.88f));
+                var hPortObj = new GameObject("HostessPortrait", typeof(RectTransform));
+                hPortObj.transform.SetParent(leftSlot.transform, false);
+                SetAnchors(hPortObj, new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.94f));
+                var hPortImg = hPortObj.AddComponent<Image>();
+                hPortImg.preserveAspect = true;
+                hPortObj.SetActive(false);
+                var leftOpen = CreateText(leftSlot.transform, "OpenL", "Open", 15, new Color(0.82f, 0.82f, 0.85f), Vector2.zero, Vector2.one);
+                var numBadge = CreatePanel(leftSlot.transform, "NumBadge", new Color(0.08f, 0.06f, 0.08f, 0.92f), "UI/Studio_HairlineBox");
+                SetAnchors(numBadge, new Vector2(0.04f, 0.72f), new Vector2(0.32f, 0.96f));
+                CreateText(numBadge.transform, "Num", $"{tc.tableNumber}", 12, Color.white, Vector2.zero, Vector2.one);
+
+                // Right Square Slot (Guest Mood Face + Affluence Pill or "Open")
+                var rightSlot = CreatePanel(wPanel.transform, "RightSlot", Color.white, "UI/Yakuza_Slot");
+                SetAnchors(rightSlot, new Vector2(0.52f, 0.12f), new Vector2(0.94f, 0.88f));
+                var moodObj = new GameObject("MoodIcon", typeof(RectTransform));
+                moodObj.transform.SetParent(rightSlot.transform, false);
+                SetAnchors(moodObj, new Vector2(0.18f, 0.30f), new Vector2(0.82f, 0.92f));
+                var moodImg = moodObj.AddComponent<Image>();
+                moodImg.preserveAspect = true;
+                moodObj.SetActive(false);
+                var rightOpen = CreateText(rightSlot.transform, "OpenR", "Open", 15, new Color(0.82f, 0.82f, 0.85f), Vector2.zero, Vector2.one);
+                var affTxt = CreateText(rightSlot.transform, "Affluence", "Average", 11, Color.white, new Vector2(0.04f, 0.02f), new Vector2(0.96f, 0.28f));
+                affTxt.gameObject.SetActive(false);
 
                 var whud = whudObj.AddComponent<BoothWorldHUD>();
                 whud.table = tc;
                 whud.benchUI = bench;
                 whud.tableUI = tui;
                 whud.hudPanelRoot = wPanel;
-                whud.compatibilityBadge = CreateText(wPanel.transform, "Compat", "S", 18, Color.yellow, new Vector2(0.03f, 0.64f), new Vector2(0.18f, 0.96f));
-                whud.preferenceBadge = CreateText(wPanel.transform, "Pref", "SEXY", 11, new Color(1f, 0.18f, 0.34f), new Vector2(0.04f, 0.34f), new Vector2(0.36f, 0.60f));
-                whud.affluenceBadge  = CreateText(wPanel.transform, "Tier", "WEALTHY", 10, new Color(1f, 0.84f, 0f), new Vector2(0.36f, 0.34f), new Vector2(0.70f, 0.60f));
-                whud.moodFaceBadge   = CreateText(wPanel.transform, "MoodFace", "HAPPY", 10, new Color(1f, 0.84f, 0.12f), new Vector2(0.70f, 0.34f), new Vector2(0.97f, 0.60f));
-                whud.helpBannerText  = CreateText(wPanel.transform, "HelpBanner", "Help please!", 14, new Color(1f, 0.86f, 0.15f), new Vector2(0.05f, 1.02f), new Vector2(0.95f, 1.32f));
+                whud.bubbleBg = wPanel.GetComponent<Image>();
+                whud.serviceHeaderText = CreateText(wPanel.transform, "ServiceHdr", "TALK", 16, new Color(0.22f, 0.86f, 0.92f), new Vector2(0.1f, 0.98f), new Vector2(0.9f, 1.24f));
+                whud.serviceHeaderText.gameObject.SetActive(false);
+                whud.hostessPortrait = hPortImg;
+                whud.leftOpenText = leftOpen;
+                whud.guestMoodIcon = moodImg;
+                whud.rightOpenText = rightOpen;
+                whud.affluenceBadge = affTxt;
+                whud.compatibilityBadge = CreateText(leftSlot.transform, "Compat", "S", 22, new Color(1f, 0.84f, 0f), Vector2.zero, Vector2.one);
+                whud.compatibilityBadge.gameObject.SetActive(false);
+                whud.helpBannerText = CreateText(wPanel.transform, "HelpBanner", "Help please!", 15, new Color(1f, 0.86f, 0.15f), new Vector2(0.0f, 1.24f), new Vector2(1.0f, 1.52f));
                 whud.helpBannerText.gameObject.SetActive(false);
 
                 // Circular Red Radial Pie-Chart Session Timer (Yakuza 0 style)
                 var pieObj = new GameObject("RadialPieTimer", typeof(RectTransform));
                 pieObj.transform.SetParent(wPanel.transform, false);
-                SetAnchors(pieObj, new Vector2(0.04f, -0.34f), new Vector2(0.22f, -0.04f));
+                SetAnchors(pieObj, new Vector2(0.06f, -0.34f), new Vector2(0.24f, -0.02f));
                 var pieImg = pieObj.AddComponent<Image>();
                 pieImg.sprite = Resources.Load<Sprite>("UI/Badge_Circle");
                 pieImg.type = Image.Type.Filled;
@@ -1165,7 +1203,7 @@ namespace CabaretClub.Editor
                     if (dirty) imp.SaveAndReimport();
                 }
             }
-            foreach (var icName in new[] { "Icon_Champagne", "Icon_Cocktail", "Icon_Ice", "Icon_Cigar", "Icon_Menu", "Icon_Towel", "Icon_Crown", "Icon_Heart", "Icon_Dress" })
+            foreach (var icName in new[] { "Icon_Champagne", "Icon_Cocktail", "Icon_Ice", "Icon_Cigar", "Icon_Menu", "Icon_Towel", "Icon_Crown", "Icon_Heart", "Icon_Dress", "Mood_PurpleHappy", "Mood_GreenHappy", "Mood_OrangeNeutral", "Mood_RedAngry" })
             {
                 string path = $"Assets/Resources/UI/Icons/{icName}.png";
                 var imp = AssetImporter.GetAtPath(path) as TextureImporter;
