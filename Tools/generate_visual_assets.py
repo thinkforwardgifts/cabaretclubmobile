@@ -148,14 +148,15 @@ def main():
     make_carpet_textures()
     make_wood_textures()
 
-    # 9-slice friendly 128x128 UI sprites (border=28px)
-    make_rounded_ui("Panel_Glass.png", (128, 128), 20, (24, 10, 42, 222), (10, 4, 20, 236), (255, 210, 80, 190), border_w=2)
-    make_rounded_ui("Btn_NeonPink.png", (128, 128), 18, (245, 45, 135, 255), (165, 15, 85, 255), (255, 160, 215, 230), border_w=2)
-    make_rounded_ui("Btn_Gold.png", (128, 128), 18, (245, 190, 50, 255), (175, 115, 15, 255), (255, 240, 160, 240), border_w=2)
-    make_rounded_ui("Btn_DarkGlass.png", (128, 128), 18, (55, 25, 85, 235), (25, 10, 45, 245), (0, 235, 255, 175), border_w=2)
-    make_rounded_ui("Bar_Track.png", (64, 32), 14, (12, 5, 22, 240), (20, 10, 35, 240), (140, 90, 190, 120), border_w=1)
-    make_rounded_ui("Bar_Fill.png", (64, 32), 14, (255, 255, 255, 255), (215, 215, 225, 255), None, border_w=0)
-    make_rounded_ui("Badge_Circle.png", (64, 64), 31, (255, 55, 75, 255), (185, 15, 35, 255), (255, 220, 120, 255), border_w=2)
+    # Studio Yakuza-style 256x256 9-slice UI sprites (thick metallic gold frames + deep crimson velvet)
+    make_rounded_ui("Panel_Glass.png", (256, 256), 28, (30, 10, 18, 240), (14, 5, 10, 246), (255, 215, 64, 245), border_w=5)
+    make_rounded_ui("Card_Velvet.png", (256, 256), 24, (118, 14, 38, 242), (52, 6, 18, 246), (255, 215, 64, 235), border_w=4)
+    make_rounded_ui("Btn_NeonPink.png", (256, 128), 22, (255, 45, 95, 255), (168, 12, 48, 255), (255, 215, 85, 255), border_w=4)
+    make_rounded_ui("Btn_Gold.png", (256, 128), 22, (255, 224, 96, 255), (195, 132, 16, 255), (255, 248, 195, 255), border_w=4)
+    make_rounded_ui("Btn_DarkGlass.png", (256, 128), 22, (48, 18, 30, 242), (22, 8, 14, 248), (218, 170, 52, 215), border_w=3)
+    make_rounded_ui("Bar_Track.png", (64, 32), 14, (12, 5, 10, 245), (22, 10, 16, 245), (195, 148, 45, 160), border_w=2)
+    make_rounded_ui("Bar_Fill.png", (64, 32), 14, (255, 255, 255, 255), (220, 220, 228, 255), None, border_w=0)
+    make_rounded_ui("Badge_Circle.png", (64, 64), 31, (255, 45, 85, 255), (175, 12, 42, 255), (255, 215, 80, 255), border_w=3)
     print("Generated PBR textures and 9-slice UI sprites!")
 
 

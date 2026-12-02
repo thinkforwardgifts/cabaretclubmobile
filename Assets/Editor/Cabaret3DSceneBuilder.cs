@@ -308,31 +308,43 @@ namespace CabaretClub.Editor
             CreateButton(hudObj.transform, "UpgradesBtn", "Club", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.74f, 0.15f), new Vector2(0.79f, 0.85f)).onClick.AddListener(fullUI.OpenClubUpgrades);
             CreateButton(hudObj.transform, "DateBtn", "Date!", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.795f, 0.15f), new Vector2(0.85f, 0.85f)).onClick.AddListener(fullUI.OpenTrainingDate);
 
-            // Club Office Command Dock (Sleek left-side glass panel leaving the live 3D club visible!)
-            var officePanel = CreatePanel(canvasObj.transform, "ClubOfficeScreen", new Color(1f, 1f, 1f, 0.90f), "UI/Panel_Glass");
-            SetAnchors(officePanel, new Vector2(0.02f, 0.06f), new Vector2(0.45f, 0.86f));
+            // Club Office Management Hub (Yakuza Velvet & Gold 2x2 Grid + Bottom Nav, live 3D club on right)
+            var officePanel = CreatePanel(canvasObj.transform, "ClubOfficeScreen", new Color(1f, 1f, 1f, 0.94f), "UI/Panel_Glass");
+            SetAnchors(officePanel, new Vector2(0.015f, 0.04f), new Vector2(0.47f, 0.96f));
             var office = officePanel.AddComponent<ClubOfficeScreen>();
             office.officeRoot = officePanel;
             office.gameManager = gm;
             office.progression = gm.progression;
             office.fullUI = fullUI;
 
-            CreateText(officePanel.transform, "ClubTitle", "KING OF CABARET\n<size=18><color=#00F0FF>VIP MANAGER OFFICE</color></size>", 28, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.97f));
-            office.officeStatsText = CreateText(officePanel.transform, "Stats", "Club Cash: ¥0 · Fans: 100 · Shifts: 0", 19, Color.cyan, new Vector2(0.05f, 0.72f), new Vector2(0.95f, 0.81f));
+            CreateText(officePanel.transform, "ClubTitle", "KING OF CABARET\n<size=16><color=#FFD700>MANAGEMENT HUB</color></size>", 26, new Color(1f, 0.92f, 0.65f), new Vector2(0.04f, 0.86f), new Vector2(0.96f, 0.97f));
+            office.officeStatsText = CreateText(officePanel.transform, "Stats", "Club Cash: ¥0  ·  Fans: 100  ·  Shifts: 0", 19, new Color(1f, 0.84f, 0f), new Vector2(0.04f, 0.78f), new Vector2(0.96f, 0.86f));
 
-            office.openClubBtn = CreateButton(officePanel.transform, "OpenClubBtn", "OPEN FOR BUSINESS!", Color.white, new Vector2(0.08f, 0.56f), new Vector2(0.92f, 0.69f), "UI/Btn_NeonPink");
-            CreateButton(officePanel.transform, "OfficeLineupBtn", "Lineup & Fatigue", Color.white, new Vector2(0.06f, 0.42f), new Vector2(0.48f, 0.53f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenLineup);
-            CreateButton(officePanel.transform, "OfficeDressBtn", "Dress-Up (3D)", Color.white, new Vector2(0.52f, 0.42f), new Vector2(0.94f, 0.53f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenDressUp);
-            CreateButton(officePanel.transform, "OfficeRecruitBtn", "Recruit (¥)", Color.white, new Vector2(0.06f, 0.29f), new Vector2(0.48f, 0.40f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenRecruit);
-            office.barBtn      = CreateButton(officePanel.transform, "OfficeBarBtn", "Bar & Smokes", Color.white, new Vector2(0.52f, 0.29f), new Vector2(0.94f, 0.40f), "UI/Btn_DarkGlass");
-            office.barBtn.onClick.AddListener(fullUI.OpenInventory);
-            office.upgradesBtn = CreateButton(officePanel.transform, "OfficeUpBtn", "Club Upgrades", Color.white, new Vector2(0.06f, 0.16f), new Vector2(0.48f, 0.27f), "UI/Btn_DarkGlass");
-            office.upgradesBtn.onClick.AddListener(fullUI.OpenClubUpgrades);
-            office.leaguesBtn  = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "10 Leagues", Color.white, new Vector2(0.52f, 0.16f), new Vector2(0.94f, 0.27f), "UI/Btn_Gold");
+            // 2x2 Hero Card Grid
+            var prepBtn = CreateButton(officePanel.transform, "OfficeLineupBtn", "PREPARE TO OPEN\n<size=14><color=#FFF5E4>Lineup & Fatigue</color></size>", Color.white, new Vector2(0.05f, 0.48f), new Vector2(0.485f, 0.75f), "UI/Card_Velvet");
+            prepBtn.onClick.AddListener(fullUI.OpenLineup);
+            AddButtonIcon(prepBtn, "Icon_Heart");
+
+            office.openClubBtn = CreateButton(officePanel.transform, "OpenClubBtn", "OPEN FOR BUSINESS\n<size=14><color=#381000>Start Shift!</color></size>", Color.white, new Vector2(0.515f, 0.48f), new Vector2(0.95f, 0.75f), "UI/Btn_Gold");
+            AddButtonIcon(office.openClubBtn, "Icon_Champagne");
+
+            office.leaguesBtn = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "RIVAL BATTLES\n<size=14><color=#FFF5E4>10 Cabaret Leagues</color></size>", Color.white, new Vector2(0.05f, 0.18f), new Vector2(0.485f, 0.45f), "UI/Card_Velvet");
             office.leaguesBtn.onClick.AddListener(fullUI.OpenLeagues);
-            office.dateBtn     = CreateButton(officePanel.transform, "OfficeDateBtn", "3D Date!", Color.white, new Vector2(0.06f, 0.03f), new Vector2(0.48f, 0.14f), "UI/Btn_DarkGlass");
+            AddButtonIcon(office.leaguesBtn, "Icon_Crown");
+
+            var dressBtn = CreateButton(officePanel.transform, "OfficeDressBtn", "HOSTESS MAKEOVER\n<size=14><color=#FFF5E4>3D Dress-Up</color></size>", Color.white, new Vector2(0.515f, 0.18f), new Vector2(0.95f, 0.45f), "UI/Btn_NeonPink");
+            dressBtn.onClick.AddListener(fullUI.OpenDressUp);
+            AddButtonIcon(dressBtn, "Icon_Dress");
+
+            // Bottom 4-Tab Navigation Bar (Recruit, Bar, Club, VIP)
+            CreateButton(officePanel.transform, "OfficeRecruitBtn", "Recruit", Color.white, new Vector2(0.04f, 0.03f), new Vector2(0.22f, 0.14f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenRecruit);
+            office.barBtn = CreateButton(officePanel.transform, "OfficeBarBtn", "Bar", Color.white, new Vector2(0.235f, 0.03f), new Vector2(0.415f, 0.14f), "UI/Btn_DarkGlass");
+            office.barBtn.onClick.AddListener(fullUI.OpenInventory);
+            office.upgradesBtn = CreateButton(officePanel.transform, "OfficeUpBtn", "Club", Color.white, new Vector2(0.43f, 0.03f), new Vector2(0.61f, 0.14f), "UI/Btn_DarkGlass");
+            office.upgradesBtn.onClick.AddListener(fullUI.OpenClubUpgrades);
+            office.dateBtn = CreateButton(officePanel.transform, "OfficeDateBtn", "Date!", Color.white, new Vector2(0.625f, 0.03f), new Vector2(0.79f, 0.14f), "UI/Btn_DarkGlass");
             office.dateBtn.onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenTrainingDate(); });
-            CreateButton(officePanel.transform, "OfficeVipBtn", "VIP + 12 Tables", Color.white, new Vector2(0.52f, 0.03f), new Vector2(0.94f, 0.14f), "UI/Btn_Gold").onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenVipStore(); });
+            CreateButton(officePanel.transform, "OfficeVipBtn", "VIP", Color.white, new Vector2(0.805f, 0.03f), new Vector2(0.96f, 0.14f), "UI/Btn_Gold").onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenVipStore(); });
             fullUI.closeSummaryBtn.onClick.AddListener(office.ShowOffice);
             officePanel.SetActive(false);
 
@@ -406,15 +418,15 @@ namespace CabaretClub.Editor
             var panRightBtn = CreateButton(canvasObj.transform, "PanRightBtn", ">", new Color(0.25f, 0.08f, 0.35f, 0.85f), new Vector2(0.95f, 0.45f), new Vector2(0.99f, 0.55f));
             panRightBtn.onClick.AddListener(camCtrl.PanRight);
 
-            // Bottom Hostess Bench
-            var benchObj = CreatePanel(canvasObj.transform, "HostessBench", new Color(0.11f, 0.03f, 0.16f, 0.92f));
-            SetAnchors(benchObj, new Vector2(0, 0), new Vector2(1, 0.20f));
+            // Left Vertical Hostess Column (Leaves center & right 3D club wide open!)
+            var benchObj = CreatePanel(canvasObj.transform, "HostessBench", new Color(1f, 1f, 1f, 0.90f), "UI/Panel_Glass");
+            SetAnchors(benchObj, new Vector2(0.01f, 0.02f), new Vector2(0.18f, 0.87f));
             var bench = benchObj.AddComponent<HostessBenchUI>();
             bench.gameManager = gm;
             bench.benchSlots = new List<HostessBenchSlot>();
-            var benchGrid = benchObj.AddComponent<HorizontalLayoutGroup>();
-            benchGrid.spacing = 12;
-            benchGrid.padding = new RectOffset(20, 20, 12, 12);
+            var benchGrid = benchObj.AddComponent<VerticalLayoutGroup>();
+            benchGrid.spacing = 8;
+            benchGrid.padding = new RectOffset(10, 10, 10, 10);
             benchGrid.childControlWidth = true;
             benchGrid.childForceExpandWidth = true;
             benchGrid.childForceExpandHeight = true;
@@ -422,19 +434,19 @@ namespace CabaretClub.Editor
             string[] portraitIds = { "h1", "h3", "h5", "h2", "h6", "h4", "h7", "h8" };
             for (int i = 0; i < 8; i++)
             {
-                var cardObj = CreatePanel(benchObj.transform, $"BenchCard_{i + 1}", new Color(0.20f, 0.07f, 0.30f, 1f));
+                var cardObj = CreatePanel(benchObj.transform, $"BenchCard_{i + 1}", Color.white, "UI/Card_Velvet");
                 var btn = cardObj.AddComponent<Button>();
                 var portObj = new GameObject("Portrait", typeof(RectTransform));
                 portObj.transform.SetParent(cardObj.transform, false);
-                SetAnchors(portObj, new Vector2(0.06f, 0.28f), new Vector2(0.38f, 0.92f));
+                SetAnchors(portObj, new Vector2(0.05f, 0.12f), new Vector2(0.32f, 0.88f));
                 var portImg = portObj.AddComponent<Image>();
                 portImg.preserveAspect = true;
                 var sprite = Resources.Load<Sprite>($"Portraits/{portraitIds[i]}");
                 if (sprite != null) portImg.sprite = sprite;
 
-                var nameTxt = CreateText(cardObj.transform, "Name", $"Hostess {i + 1}", 18, Color.white, new Vector2(0.40f, 0.45f), new Vector2(0.95f, 0.92f));
-                var stamBar = CreateSlider(cardObj.transform, "Stamina", Color.green, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.22f));
-                var hl = CreatePanel(cardObj.transform, "SelectedHighlight", new Color(0f, 0.94f, 1f, 0.25f));
+                var nameTxt = CreateText(cardObj.transform, "Name", $"Hostess {i + 1}", 16, new Color(1f, 0.95f, 0.85f), new Vector2(0.34f, 0.45f), new Vector2(0.95f, 0.92f));
+                var stamBar = CreateSlider(cardObj.transform, "Stamina", new Color(0.18f, 0.88f, 0.42f), new Vector2(0.34f, 0.14f), new Vector2(0.94f, 0.36f));
+                var hl = CreatePanel(cardObj.transform, "SelectedHighlight", new Color(1f, 0.84f, 0f, 0.30f), "UI/Panel_Glass");
                 SetAnchors(hl, Vector2.zero, Vector2.one);
                 hl.SetActive(false);
 
@@ -640,7 +652,7 @@ namespace CabaretClub.Editor
                     imp.SaveAndReimport();
                 }
             }
-            foreach (var uiName in new[] { "Panel_Glass", "Btn_NeonPink", "Btn_Gold", "Btn_DarkGlass", "Bar_Track", "Bar_Fill", "Badge_Circle" })
+            foreach (var uiName in new[] { "Panel_Glass", "Card_Velvet", "Btn_NeonPink", "Btn_Gold", "Btn_DarkGlass", "Bar_Track", "Bar_Fill", "Badge_Circle" })
             {
                 string path = $"Assets/Resources/UI/{uiName}.png";
                 var imp = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -648,7 +660,7 @@ namespace CabaretClub.Editor
                 {
                     bool dirty = false;
                     if (imp.textureType != TextureImporterType.Sprite) { imp.textureType = TextureImporterType.Sprite; dirty = true; }
-                    Vector4 border = uiName.StartsWith("Bar_") || uiName == "Badge_Circle" ? new Vector4(14, 14, 14, 14) : new Vector4(24, 24, 24, 24);
+                    Vector4 border = uiName.StartsWith("Bar_") || uiName == "Badge_Circle" ? new Vector4(14, 14, 14, 14) : new Vector4(34, 34, 34, 34);
                     if (imp.spriteBorder != border) { imp.spriteBorder = border; dirty = true; }
                     if (dirty) imp.SaveAndReimport();
                 }
@@ -803,7 +815,11 @@ namespace CabaretClub.Editor
             SetAnchors(obj, min, max);
             var tmp = obj.AddComponent<TextMeshProUGUI>();
             tmp.text = text; tmp.fontSize = size; tmp.color = color;
+            tmp.fontStyle = FontStyles.Bold;
             tmp.alignment = TextAlignmentOptions.Center;
+            var sh = obj.AddComponent<Shadow>();
+            sh.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            sh.effectDistance = new Vector2(2f, -2f);
             return tmp;
         }
         private static void SetAnchors(GameObject obj, Vector2 min, Vector2 max)
