@@ -1207,9 +1207,39 @@ namespace CabaretClub.Editor
                 var custCharAnim = cust.AddComponent<CustomerCharacterAnimator>();
                 custCharAnim.table = tc;
                 custCharAnim.glassesPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Glasses.glb");
+
+                // Path B: High-fidelity 2.5D realistic character presenter (auto-replaces 3D placeholder whenever PNG exists!)
+                var cust2DObj = new GameObject("Character2D_Customer");
+                cust2DObj.transform.SetParent(cust.transform, false);
+                cust2DObj.transform.localPosition = new Vector3(0f, 0.25f, 0f);
+                var custSrObj = new GameObject("Sprite");
+                custSrObj.transform.SetParent(cust2DObj.transform, false);
+                var custSr = custSrObj.AddComponent<SpriteRenderer>();
+                custSr.sortingOrder = 10;
+                custSrObj.SetActive(false);
+                var custSprite3D = cust2DObj.AddComponent<CharacterSprite3D>();
+                custSprite3D.spriteRenderer = custSr;
+                custSprite3D.isCustomer = true;
+                custSprite3D.table = tc;
+                custSprite3D.fallback3DMeshRoot = cust;
+
                 var hostMover = host.AddComponent<ClubNPCMover>();
                 hostMover.isCustomer = false;
                 vis.hostessMover = hostMover;
+
+                var host2DObj = new GameObject("Character2D_Hostess");
+                host2DObj.transform.SetParent(host.transform, false);
+                host2DObj.transform.localPosition = new Vector3(0f, 0.25f, 0f);
+                var hostSrObj = new GameObject("Sprite");
+                hostSrObj.transform.SetParent(host2DObj.transform, false);
+                var hostSr = hostSrObj.AddComponent<SpriteRenderer>();
+                hostSr.sortingOrder = 12;
+                hostSrObj.SetActive(false);
+                var hostSprite3D = host2DObj.AddComponent<CharacterSprite3D>();
+                hostSprite3D.spriteRenderer = hostSr;
+                hostSprite3D.isCustomer = false;
+                hostSprite3D.table = tc;
+                hostSprite3D.fallback3DMeshRoot = host;
                 vis.lampRenderer = lamp.GetComponent<Renderer>();
                 vis.tableDrinkProps = propsRoot;
 
@@ -1436,6 +1466,37 @@ namespace CabaretClub.Editor
                 {
                     imp.textureType = TextureImporterType.Sprite;
                     imp.SaveAndReimport();
+                }
+            }
+
+            // Path B: Auto-import all drop-in 2.5D character & wardrobe PNGs with BottomCenter pivot (PPU 320)
+            string[] charFolders = {
+                "Assets/Resources/Characters/Hostesses",
+                "Assets/Resources/Characters/Customers",
+                "Assets/Resources/Characters/Wardrobe"
+            };
+            foreach (var folder in charFolders)
+            {
+                if (!AssetDatabase.IsValidFolder(folder)) continue;
+                foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { folder }))
+                {
+                    string p = AssetDatabase.GUIDToAssetPath(guid);
+                    var imp = AssetImporter.GetAtPath(p) as TextureImporter;
+                    if (imp == null) continue;
+                    bool dirty = false;
+                    if (imp.textureType != TextureImporterType.Sprite) { imp.textureType = TextureImporterType.Sprite; dirty = true; }
+                    if (Mathf.Abs(imp.spritePixelsPerUnit - 320f) > 0.1f) { imp.spritePixelsPerUnit = 320f; dirty = true; }
+                    if (imp.mipmapEnabled) { imp.mipmapEnabled = false; dirty = true; }
+                    var settings = new TextureImporterSettings();
+                    imp.ReadTextureSettings(settings);
+                    if (settings.spriteAlignment != (int)SpriteAlignment.BottomCenter)
+                    {
+                        settings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
+                        settings.spritePivot = new Vector2(0.5f, 0f);
+                        imp.SetTextureSettings(settings);
+                        dirty = true;
+                    }
+                    if (dirty) imp.SaveAndReimport();
                 }
             }
         }

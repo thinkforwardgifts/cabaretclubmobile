@@ -20,6 +20,7 @@ namespace CabaretClub.Floor
         private MaterialPropertyBlock lampMpb;
         private ClubVFXManager cachedVfx;
         private CabaretClub.Core.ClubGameManager cachedGm;
+        private CabaretClub.Customization.DressUpController cachedDressUp;
         private bool wavedForCheckout = false;
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -30,6 +31,7 @@ namespace CabaretClub.Floor
             lampMpb = new MaterialPropertyBlock();
             cachedVfx = FindAnyObjectByType<ClubVFXManager>();
             cachedGm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
+            cachedDressUp = FindAnyObjectByType<CabaretClub.Customization.DressUpController>();
         }
 
         private void Update()
@@ -48,6 +50,8 @@ namespace CabaretClub.Floor
                 {
                     if (table.currentCustomer != null)
                     {
+                        var cSprite = customerMover.GetComponentInChildren<CharacterSprite3D>(true);
+                        if (cSprite != null) cSprite.ApplyCustomer(table.currentCustomer);
                         customerMover.ApplySuitColor(table.currentCustomer.SuitColor);
                         var cAnim = customerMover.GetComponent<CustomerCharacterAnimator>();
                         if (cAnim != null) cAnim.ConfigureForCustomer(table.currentCustomer);
@@ -65,10 +69,26 @@ namespace CabaretClub.Floor
             {
                 if (hasHostess)
                 {
+                    var hSprite = hostessMover.GetComponentInChildren<CharacterSprite3D>(true);
+                    if (hSprite != null && table.assignedHostess != null)
+                    {
+                        var loadout = cachedDressUp != null ? cachedDressUp.GetLoadout(table.assignedHostess.id) : null;
+                        hSprite.ApplyHostess(
+                            table.assignedHostess,
+                            loadout?.dressId,
+                            loadout?.hairstyleId,
+                            loadout?.makeupId,
+                            loadout?.accessoryId);
+                        hSprite.PlayReaction(table.currentMatchScore >= 62f);
+                    }
                     hostessMover.WalkToSeat(transform, new Vector3(0.50f, 0f, 0.78f));
                     if (cachedVfx != null) cachedVfx.PlayBoothSparkle(transform.position, new Color(1f, 0.85f, 0.2f));
                     if (customerMover != null)
+                    {
                         customerMover.TriggerReaction(table.currentMatchScore >= 62f ? "ReactPos" : "ReactNeg");
+                        var cSprite = customerMover.GetComponentInChildren<CharacterSprite3D>(true);
+                        if (cSprite != null) cSprite.PlayReaction(table.currentMatchScore >= 62f);
+                    }
                 }
                 else
                 {
