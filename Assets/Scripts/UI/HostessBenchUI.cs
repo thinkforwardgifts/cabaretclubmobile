@@ -32,7 +32,6 @@ namespace CabaretClub.UI
     {
         [Header("References")]
         public ClubGameManager gameManager;
-        public DressUpController dressUpController;
         public List<HostessBenchSlot> benchSlots = new List<HostessBenchSlot>();
 
         [Header("Selection State")]

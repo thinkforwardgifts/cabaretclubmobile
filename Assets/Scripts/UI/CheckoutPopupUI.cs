@@ -34,6 +34,17 @@ namespace CabaretClub.UI
             if (apologizeBtn != null) apologizeBtn.onClick.AddListener(OnApologize);
         }
 
+        private static readonly System.Collections.Generic.Dictionary<string, Sprite> CustomerPortraitCache = new System.Collections.Generic.Dictionary<string, Sprite>(16);
+
+        private static Sprite LoadCustomerPortrait(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            if (CustomerPortraitCache.TryGetValue(key, out var cached)) return cached;
+            var sp = Resources.Load<Sprite>($"Portraits/Customers/{key}");
+            CustomerPortraitCache[key] = sp;
+            return sp;
+        }
+
         public void OpenForTable(TableController table)
         {
             if (table == null || table.currentCustomer == null) return;
@@ -50,7 +61,7 @@ namespace CabaretClub.UI
             if (headerText != null) headerText.text = "Time for the check.";
             if (guestPortraitImage != null && !string.IsNullOrEmpty(c.portraitKey))
             {
-                var sp = Resources.Load<Sprite>($"Portraits/Customers/{c.portraitKey}");
+                var sp = LoadCustomerPortrait(c.portraitKey);
                 guestPortraitImage.gameObject.SetActive(sp != null);
                 if (sp != null) guestPortraitImage.sprite = sp;
             }

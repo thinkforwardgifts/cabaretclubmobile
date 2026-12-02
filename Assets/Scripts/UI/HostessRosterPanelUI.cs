@@ -149,7 +149,8 @@ namespace CabaretClub.UI
 
         private static void SetAnchors(GameObject obj, Vector2 min, Vector2 max)
         {
-            var rt = obj.GetComponent<RectTransform>() ?? obj.AddComponent<RectTransform>();
+            var rt = obj.GetComponent<RectTransform>();
+            if (rt == null) rt = obj.AddComponent<RectTransform>();
             rt.anchorMin = min; rt.anchorMax = max;
             rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
         }

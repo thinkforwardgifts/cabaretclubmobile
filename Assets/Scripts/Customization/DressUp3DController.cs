@@ -47,11 +47,15 @@ namespace CabaretClub.Customization
         public List<DressUp3DOption> options = new List<DressUp3DOption>();
         private readonly Dictionary<DressUp3DSlot, GameObject> spawnedProps = new Dictionary<DressUp3DSlot, GameObject>();
 
+        private MaterialPropertyBlock _mpb;
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+
         public void ApplyOption(HostessData hostess, DressUp3DOption opt)
         {
             if (targetHostessRoot == null || opt == null) return;
+            if (_mpb == null) _mpb = new MaterialPropertyBlock();
 
-            // Tint modular 3D MPFB2 (and legacy) materials for Dress / Hairstyle / Stockings / Heels
+            // Zero-leak MaterialPropertyBlock tinting for modular 3D MPFB2 Dress / Hair / Heels
             if (opt.slot == DressUp3DSlot.Dress || opt.slot == DressUp3DSlot.Hairstyle ||
                 opt.slot == DressUp3DSlot.Stockings || opt.slot == DressUp3DSlot.Heels)
             {
@@ -67,15 +71,18 @@ namespace CabaretClub.Customization
                 foreach (var rend in targetHostessRoot.GetComponentsInChildren<Renderer>(true))
                 {
                     string rn = rend.name.ToLower();
-                    foreach (var mat in rend.materials)
+                    var mats = rend.sharedMaterials;
+                    for (int mi = 0; mi < mats.Length; mi++)
                     {
-                        string mn = mat.name.ToLower();
+                        if (mats[mi] == null) continue;
+                        string mn = mats[mi].name.ToLower();
                         foreach (var k in keys)
                         {
                             if (rn.Contains(k) || mn.Contains(k))
                             {
-                                mat.color = opt.tintColor;
-                                if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", opt.tintColor);
+                                rend.GetPropertyBlock(_mpb, mi);
+                                _mpb.SetColor(BaseColorId, opt.tintColor);
+                                rend.SetPropertyBlock(_mpb, mi);
                                 break;
                             }
                         }

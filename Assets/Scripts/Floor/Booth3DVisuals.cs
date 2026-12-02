@@ -20,7 +20,6 @@ namespace CabaretClub.Floor
         private MaterialPropertyBlock lampMpb;
         private ClubVFXManager cachedVfx;
         private CabaretClub.Core.ClubGameManager cachedGm;
-        private CabaretClub.Customization.DressUpController cachedDressUp;
         private bool wavedForCheckout = false;
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -31,7 +30,6 @@ namespace CabaretClub.Floor
             lampMpb = new MaterialPropertyBlock();
             cachedVfx = FindAnyObjectByType<ClubVFXManager>();
             cachedGm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
-            cachedDressUp = FindAnyObjectByType<CabaretClub.Customization.DressUpController>();
         }
 
         private void Start()

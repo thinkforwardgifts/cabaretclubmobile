@@ -19,11 +19,12 @@ namespace CabaretClub.Audio
 
         private AudioClip ambRoomTone, ambGlassware, sfxDoor;
         private AudioClip sfxGuestArrive, sfxAssignConfirm, sfxMatchPos, sfxMatchNeg;
-        private AudioClip sfxCashRegister, sfxFeverBurst, sfxTimerWarn;
+        private AudioClip sfxCashRegister, sfxFeverBurst, sfxFeverTick, sfxTimerWarn;
         private AudioClip sfxUiClick, sfxUiConfirm, sfxUiTransition;
         private AudioClip sfxGlassPour, sfxGlassClink, sfxFabricSeat, sfxFootstep, sfxLeatherCreak;
 
         private bool wasFever = false;
+        private float lastFeverVal = 0f;
         private float glassAmbienceTimer = 7f;
         private float lastTimerWarnSec = 99f;
 
@@ -41,6 +42,7 @@ namespace CabaretClub.Audio
             sfxMatchNeg      = Resources.Load<AudioClip>("Audio/SFX/SFX_Match_Negative_Tone");
             sfxCashRegister  = Resources.Load<AudioClip>("Audio/SFX/SFX_Cash_Checkout_Register");
             sfxFeverBurst    = Resources.Load<AudioClip>("Audio/SFX/SFX_Fever_Activate_Burst");
+            sfxFeverTick     = Resources.Load<AudioClip>("Audio/SFX/SFX_Fever_Gauge_Tick");
             sfxTimerWarn     = Resources.Load<AudioClip>("Audio/SFX/SFX_Timer_Warning_Pulse");
             sfxUiClick       = Resources.Load<AudioClip>("Audio/SFX/SFX_UI_Click_Soft");
             sfxUiConfirm     = Resources.Load<AudioClip>("Audio/SFX/SFX_UI_Confirm_Gold");
@@ -104,6 +106,16 @@ namespace CabaretClub.Audio
             if (gameManager.isFeverActive && !wasFever)
                 Play(sfxFeverBurst, 0.90f);
             wasFever = gameManager.isFeverActive;
+
+            if (gameManager.feverGauge >= lastFeverVal + 10f && !gameManager.isFeverActive)
+            {
+                Play(sfxFeverTick, 0.50f);
+                lastFeverVal = gameManager.feverGauge;
+            }
+            else if (gameManager.feverGauge < lastFeverVal)
+            {
+                lastFeverVal = gameManager.feverGauge;
+            }
 
             // Subtle periodic distant glassware & crystal toast foley during shifts
             if (gameManager.isShiftRunning)

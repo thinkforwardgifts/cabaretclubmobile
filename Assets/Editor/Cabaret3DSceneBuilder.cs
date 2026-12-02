@@ -108,16 +108,20 @@ namespace CabaretClub.Editor
             cam.transform.position = new Vector3(-6f, 11f, -10f);
             cam.transform.rotation = Quaternion.Euler(42f, 0f, 0f);
             cam.backgroundColor = new Color(0.04f, 0.01f, 0.08f);
-            var urpCam = cam.gameObject.GetComponent<UniversalAdditionalCameraData>() ?? cam.gameObject.AddComponent<UniversalAdditionalCameraData>();
+            var urpCam = cam.gameObject.GetComponent<UniversalAdditionalCameraData>();
+            if (urpCam == null) urpCam = cam.gameObject.AddComponent<UniversalAdditionalCameraData>();
             urpCam.renderPostProcessing = true;
             urpCam.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
             if (cam.GetComponent<AudioListener>() == null) cam.gameObject.AddComponent<AudioListener>();
-            var camCtrl = cam.gameObject.GetComponent<Club3DCameraController>() ?? cam.gameObject.AddComponent<Club3DCameraController>();
+            var camCtrl = cam.gameObject.GetComponent<Club3DCameraController>();
+            if (camCtrl == null) camCtrl = cam.gameObject.AddComponent<Club3DCameraController>();
             camCtrl.tierConfig = tierConfig;
             camCtrl.cinematicShowcase = true;
-            var trainCam = cam.gameObject.GetComponent<Training3DCameraController>() ?? cam.gameObject.AddComponent<Training3DCameraController>();
+            var trainCam = cam.gameObject.GetComponent<Training3DCameraController>();
+            if (trainCam == null) trainCam = cam.gameObject.AddComponent<Training3DCameraController>();
             trainCam.floorCamera = camCtrl;
-            var duCam = cam.gameObject.GetComponent<DressUp3DCameraController>() ?? cam.gameObject.AddComponent<DressUp3DCameraController>();
+            var duCam = cam.gameObject.GetComponent<DressUp3DCameraController>();
+            if (duCam == null) duCam = cam.gameObject.AddComponent<DressUp3DCameraController>();
             duCam.floorCamera = camCtrl;
 
             // 2. Build Moody Sotenbori Cabaret Lighting (Practical-only warm pools, killed flat ambient fill)
@@ -469,7 +473,6 @@ namespace CabaretClub.Editor
             gm.tierConfig = tierConfig;
             gm.progression = gmObj.AddComponent<ClubProgressionManager>();
             gmObj.AddComponent<SpecialTrainingManager>();
-            gmObj.AddComponent<DressUpController>();
             var du3d = gmObj.AddComponent<DressUp3DController>();
             du3d.options.Add(new DressUp3DOption { id="tiara_gold", optionName="Golden Tiara", slot=DressUp3DSlot.Tiara, price=45000, beautyMod=20, sexyMod=10, cuteMod=-10, meshPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Tiara.glb") });
             du3d.options.Add(new DressUp3DOption { id="glasses_chic", optionName="Chic Glasses", slot=DressUp3DSlot.Glasses, price=9000, beautyMod=14, funnyMod=8, sexyMod=-6, meshPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Glasses.glb") });
