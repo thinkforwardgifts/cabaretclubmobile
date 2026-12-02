@@ -15,6 +15,9 @@ namespace CabaretClub.UI
         {
             Application.targetFrameRate = 60;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
+            QualitySettings.globalTextureMipmapLimit = 0;
+            QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
+            QualitySettings.antiAliasing = 4;
             ApplySafeArea();
         }
 

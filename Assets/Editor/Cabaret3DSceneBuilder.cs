@@ -399,6 +399,7 @@ namespace CabaretClub.Editor
             var scaler = canvasObj.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
             canvasObj.AddComponent<GraphicRaycaster>();
             canvasObj.AddComponent<MobileSafeAreaAndQuality>();
 
@@ -1020,6 +1021,8 @@ namespace CabaretClub.Editor
                 {
                     bool dirty = false;
                     if (imp.textureType != TextureImporterType.Sprite) { imp.textureType = TextureImporterType.Sprite; dirty = true; }
+                    if (imp.textureCompression != TextureImporterCompression.Uncompressed) { imp.textureCompression = TextureImporterCompression.Uncompressed; dirty = true; }
+                    if (imp.filterMode != FilterMode.Bilinear) { imp.filterMode = FilterMode.Bilinear; dirty = true; }
                     Vector4 border = uiName.StartsWith("Bar_") || uiName == "Badge_Circle" ? new Vector4(14, 14, 14, 14) : new Vector4(34, 34, 34, 34);
                     if (imp.spriteBorder != border) { imp.spriteBorder = border; dirty = true; }
                     if (dirty) imp.SaveAndReimport();
