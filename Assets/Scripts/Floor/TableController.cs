@@ -34,6 +34,8 @@ namespace CabaretClub.Floor
         public CustomerData currentCustomer;
         public HostessData assignedHostess;
         [NonSerialized] public HandSignalType? activeSignal;
+        [NonSerialized] public InventoryItem activeDrinkOrder;
+        public bool isRowdyEvent = false;
 
         [Range(0f, 100f)]
         public float customerMood = 70f;
@@ -80,7 +82,49 @@ namespace CabaretClub.Floor
         {
             if (currentState != TableState.ActiveService) return;
             customerMood = Mathf.Max(10f, customerMood - 28f);
+            isRowdyEvent = true;
             currentState = TableState.NeedsAttention;
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        public void ResolveRowdy(int choiceIndex)
+        {
+            if (!isRowdyEvent) return;
+            isRowdyEvent = false;
+            if (choiceIndex == 0) // Praise
+            {
+                customerMood = Mathf.Min(100f, customerMood + 12f);
+                currentState = TableState.ActiveService;
+            }
+            else if (choiceIndex == 1) // Scold
+            {
+                customerMood = Mathf.Min(100f, customerMood + 25f);
+                currentState = TableState.ActiveService;
+            }
+            else // Security
+            {
+                ClearTable();
+            }
+            requestCooldown = 7f;
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        public void ResolveDrinkOrder(bool served)
+        {
+            if (activeDrinkOrder == null) return;
+            if (served && activeDrinkOrder.stock > 0)
+            {
+                activeDrinkOrder.stock--;
+                customerMood = Mathf.Min(100f, customerMood + 24f);
+                OnTablePayout?.Invoke(this, activeDrinkOrder.sellPrice);
+            }
+            else
+            {
+                customerMood = Mathf.Max(0f, customerMood - 18f);
+            }
+            activeDrinkOrder = null;
+            currentState = TableState.ActiveService;
+            requestCooldown = UnityEngine.Random.Range(7f, 12f);
             OnTableNeedsAttentionChanged?.Invoke(this);
         }
 

@@ -18,7 +18,11 @@ namespace CabaretClub.UI
         public Button ashtrayBtn;
         public Button menuBtn;
         public Button towelBtn;
+        public Button serveDrinkBtn;
+        public Button scoldRowdyBtn;
+        public Button securityBtn;
 
+        public CabaretClub.Core.ClubProgressionManager progression;
         private TableController targetTable;
 
         private void Awake()
@@ -30,6 +34,13 @@ namespace CabaretClub.UI
             Bind(menuBtn, HandSignalType.Menu);
             Bind(towelBtn, HandSignalType.Towel);
 
+            if (serveDrinkBtn != null)
+                serveDrinkBtn.onClick.AddListener(() => { targetTable?.ResolveDrinkOrder(true); Close(); });
+            if (scoldRowdyBtn != null)
+                scoldRowdyBtn.onClick.AddListener(() => { targetTable?.ResolveRowdy(1); Close(); });
+            if (securityBtn != null)
+                securityBtn.onClick.AddListener(() => { targetTable?.ResolveRowdy(2); Close(); });
+
             if (panelRoot != null)
                 panelRoot.SetActive(false);
         }
@@ -40,6 +51,9 @@ namespace CabaretClub.UI
                 return;
 
             targetTable = table;
+            if (serveDrinkBtn != null) serveDrinkBtn.gameObject.SetActive(table.activeDrinkOrder != null);
+            if (scoldRowdyBtn != null) scoldRowdyBtn.gameObject.SetActive(table.isRowdyEvent);
+            if (securityBtn != null)   securityBtn.gameObject.SetActive(table.isRowdyEvent);
             if (panelRoot != null)
                 panelRoot.SetActive(true);
         }

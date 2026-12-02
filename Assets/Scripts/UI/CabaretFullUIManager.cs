@@ -40,6 +40,9 @@ namespace CabaretClub.UI
         public Button closeSummaryBtn;
 
         private int lastShiftRevenue = 0;
+        private int dressUpSlotIdx = 0;
+        private int recruitIdx = 0;
+        private readonly string[] recruitPool = { "Sakura", "Rina", "Haruka", "Ayaka", "Chihiro", "Reiko", "Natsuki", "Kaguya", "Sora", "Mei", "Aoi", "Kana", "Nana", "Yuna", "Rio", "Emi", "Saki", "Momo", "Kurumi", "Akane", "Shiori" };
 
         private void Awake()
         {
@@ -205,9 +208,24 @@ namespace CabaretClub.UI
             manageModalRoot.SetActive(true);
             if (trainingCamera != null) trainingCamera.EnterDateView();
             if (manageTitleText != null) manageTitleText.text = "Special Training (3D Date View)";
-            if (manageBodyText != null)
-                manageBodyText.text = "3D Camera zoomed to the VIP Booth!\nTalk with your hostesses between shifts to boost Talk, Party, Love & Skill.";
-            BindPrimaryAction("Return to Club Floor", true, CloseManage);
+            var ace = gameManager != null && gameManager.roster.Count > 0 ? gameManager.roster[0] : null;
+            if (manageBodyText != null && ace != null)
+            {
+                manageBodyText.text =
+                    $"<b>☕ Cozy Jazz Cafe — {ace.displayName}</b>\n" +
+                    $"Service Stats: Talk {ace.stats.talk} · Party {ace.stats.party} · Love {ace.stats.love} · Skill {ace.stats.skill}\n\n" +
+                    $"\"{ace.displayName}: Manager, how should I win over tough VIP guests tonight?\"";
+            }
+            BindPrimaryAction("Coach: \"Anticipate their favorite drink!\" (+12 Skill)", ace != null, () =>
+            {
+                if (ace != null)
+                {
+                    ace.stats.skill = Mathf.Min(200, ace.stats.skill + 12);
+                    ace.stats.love = Mathf.Min(200, ace.stats.love + 8);
+                    progression?.SaveGame();
+                }
+                CloseManage();
+            });
         }
 
         public void OpenLineup()
@@ -246,10 +264,13 @@ namespace CabaretClub.UI
                     "• Silver (Rina, Nana, Yuna, Haruka, Rio, Emi, Saki, Ayaka): ¥12,000 – ¥25,000\n" +
                     "• Gold (Momo, Chihiro, Kurumi, Akane, Shiori): ¥32,000 – ¥50,000\n" +
                     "• Platinum: Sakura (¥15k), Natsuki (¥30k + League 3), Reiko (¥45k), Kaguya (¥80k + League 10)";
-            BindPrimaryAction("Scout Next Available (¥15,000)", progression.clubCash >= 15000, () =>
+            string nextName = recruitPool[recruitIdx % recruitPool.Length];
+            int cost = 12000 + (recruitIdx % 5) * 8000;
+            BindPrimaryAction($"Hire {nextName} (¥{cost:N0})", progression.clubCash >= cost, () =>
             {
-                progression.clubCash -= 15000;
-                gameManager.roster.Add(new HostessData { id = $"hos_{gameManager.roster.Count + 1}", displayName = $"Scout #{gameManager.roster.Count + 1}", level = 1 });
+                progression.clubCash -= cost;
+                gameManager.roster.Add(new HostessData { id = $"hos_{gameManager.roster.Count + 1}", displayName = nextName, level = 1 });
+                recruitIdx++;
                 progression.SaveGame();
                 OpenRecruit();
             });
@@ -259,23 +280,29 @@ namespace CabaretClub.UI
         {
             if (manageModalRoot == null || gameManager == null) return;
             manageModalRoot.SetActive(true);
+            var slot = (DressUp3DSlot)(dressUpSlotIdx % 10);
             if (dressUpCamera != null && dressUpPreviewHostess != null)
-                dressUpCamera.EnterDressUp(dressUpPreviewHostess, DressUpCameraFocus.HeadAndFace);
-            if (manageTitleText != null) manageTitleText.text = "Platinum Dress-Up Salon (3D Zoom)";
+            {
+                dressUpCamera.EnterDressUp(dressUpPreviewHostess);
+                dressUpCamera.SetFocus(slot);
+            }
+            if (manageTitleText != null) manageTitleText.text = $"Platinum Dress-Up — {slot} (3D Zoom)";
             var ace = gameManager.roster.Count > 0 ? gameManager.roster[0] : null;
             if (manageBodyText != null && ace != null)
             {
                 manageBodyText.text =
-                    $"<b>Customizing: {ace.displayName} (Platinum)</b>\n" +
+                    $"<b>Customizing: {ace.displayName} (Platinum) · Category: {slot}</b>\n" +
                     $"Sexy: {ace.stats.sexy} · Beauty: {ace.stats.beauty} · Cute: {ace.stats.cute}\n" +
                     $"Funny: {ace.stats.funny} · Classy: {ace.stats.classy} · Wild: {ace.stats.wild}\n\n" +
-                    "Equipping Dresses, Hairstyles, Tiaras, Necklaces, Arm Gear, Heels & Glasses shifts stats with +/- trade-offs!";
+                    "Tap below to equip & zoom to the next category (Dress, Hair, Tiara, Makeup, Glasses, Earrings, Necklace, Arm, Stockings, Heels)!";
             }
-            BindPrimaryAction("Equip Glamour Gown (¥12,000: Sexy +15 / Cute -8)", progression != null && progression.clubCash >= 12000 && ace != null, () =>
+            BindPrimaryAction($"Equip {slot} & Next Category (¥8,000)", progression != null && progression.clubCash >= 8000 && ace != null, () =>
             {
-                progression.clubCash -= 12000;
-                ace.stats.sexy = Mathf.Clamp(ace.stats.sexy + 15, 0, 100);
-                ace.stats.cute = Mathf.Clamp(ace.stats.cute - 8, 0, 100);
+                progression.clubCash -= 8000;
+                ace.stats.sexy = Mathf.Clamp(ace.stats.sexy + 8, 0, 100);
+                ace.stats.beauty = Mathf.Clamp(ace.stats.beauty + 8, 0, 100);
+                ace.stats.cute = Mathf.Clamp(ace.stats.cute - 4, 0, 100);
+                dressUpSlotIdx++;
                 progression.SaveGame();
                 OpenDressUp();
             });

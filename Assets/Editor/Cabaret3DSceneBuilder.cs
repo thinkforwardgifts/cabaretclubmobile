@@ -262,8 +262,12 @@ namespace CabaretClub.Editor
             signalPopup.ladysGlassBtn = CreateButton(signalPopupObj.transform, "LadysGlass", "Lady's Glass", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.36f, 0.45f), new Vector2(0.65f, 0.74f));
             signalPopup.iceBtn        = CreateButton(signalPopupObj.transform, "Ice",        "Ice",          new Color(0.32f, 0.12f, 0.45f), new Vector2(0.67f, 0.45f), new Vector2(0.95f, 0.74f));
             signalPopup.ashtrayBtn    = CreateButton(signalPopupObj.transform, "Ashtray",    "Ashtray",      new Color(0.32f, 0.12f, 0.45f), new Vector2(0.05f, 0.10f), new Vector2(0.34f, 0.39f));
-            signalPopup.menuBtn       = CreateButton(signalPopupObj.transform, "Menu",       "Menu",         new Color(0.32f, 0.12f, 0.45f), new Vector2(0.36f, 0.10f), new Vector2(0.65f, 0.39f));
-            signalPopup.towelBtn      = CreateButton(signalPopupObj.transform, "Towel",      "Towel",        new Color(0.32f, 0.12f, 0.45f), new Vector2(0.67f, 0.10f), new Vector2(0.95f, 0.39f));
+            signalPopup.menuBtn       = CreateButton(signalPopupObj.transform, "Menu",       "Menu",         new Color(0.32f, 0.12f, 0.45f), new Vector2(0.36f, 0.22f), new Vector2(0.65f, 0.46f));
+            signalPopup.towelBtn      = CreateButton(signalPopupObj.transform, "Towel",      "Towel",        new Color(0.32f, 0.12f, 0.45f), new Vector2(0.67f, 0.22f), new Vector2(0.95f, 0.46f));
+            signalPopup.serveDrinkBtn = CreateButton(signalPopupObj.transform, "ServeDrink", "Serve Drink/Cigar", new Color(0.85f, 0.60f, 0f), new Vector2(0.05f, 0.04f), new Vector2(0.36f, 0.18f));
+            signalPopup.scoldRowdyBtn = CreateButton(signalPopupObj.transform, "Scold",      "Scold Rowdy",  new Color(0.75f, 0.12f, 0.25f), new Vector2(0.38f, 0.04f), new Vector2(0.66f, 0.18f));
+            signalPopup.securityBtn   = CreateButton(signalPopupObj.transform, "Security",   "Call Security",new Color(0.45f, 0.08f, 0.18f), new Vector2(0.68f, 0.04f), new Vector2(0.95f, 0.18f));
+            signalPopup.progression = gm.progression;
             signalPopupObj.SetActive(false);
 
             // Pan Left / Right 3D Camera Buttons
@@ -309,7 +313,17 @@ namespace CabaretClub.Editor
 
             // 5. Build 12 3D Velvet Booths (Left Wing 1-6, Right Wing 7-12)
             var npcCtrl = CabaretAnimatorSetup.BuildOrLoadController();
-            var customerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Customers/Customer_Leonard.fbx");
+            var customerPrefabs = new List<GameObject>();
+            foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Models/Customers" }))
+            {
+                var p = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
+                if (p != null) customerPrefabs.Add(p);
+            }
+            if (customerPrefabs.Count == 0)
+            {
+                var fallback = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Customers/Customer_Leonard.fbx");
+                if (fallback != null) customerPrefabs.Add(fallback);
+            }
 
             gm.tables = new List<TableController>();
             for (int i = 0; i < 12; i++)
@@ -356,8 +370,9 @@ namespace CabaretClub.Editor
                 CreateBox(propsRoot.transform, "Ashtray", new Vector3(-0.7f, 0.75f, -0.35f), new Vector3(0.18f, 0.06f, 0.18f), new Color(0.25f, 0.25f, 0.28f));
                 propsRoot.SetActive(false);
 
-                // 3D Customer (Mixamo Leonard FBX) & 3D Hostess (VRoid GLB)
+                // 3D Customer (Cycles all Mixamo FBXs in Assets/Models/Customers) & 3D Hostess (VRoid GLB)
                 GameObject cust;
+                var customerPrefab = customerPrefabs.Count > 0 ? customerPrefabs[i % customerPrefabs.Count] : null;
                 if (customerPrefab != null)
                 {
                     cust = (GameObject)PrefabUtility.InstantiatePrefab(customerPrefab, boothObj.transform);
