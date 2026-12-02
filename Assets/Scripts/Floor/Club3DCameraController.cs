@@ -18,6 +18,10 @@ namespace CabaretClub.Floor
         public bool titleEntranceHold = false;
         public float panSpeed = 6f;
 
+        private Transform zoomTargetBooth;
+        public void ZoomToBooth(Transform booth) => zoomTargetBooth = booth;
+        public void ClearBoothZoom() => zoomTargetBooth = null;
+
         private bool viewingRightWing = false;
         private Vector2 swipeStart;
         private bool isSwiping = false;
@@ -34,6 +38,17 @@ namespace CabaretClub.Floor
 
         private void Update()
         {
+            if (zoomTargetBooth != null)
+            {
+                // Yakuza 0 close-up booth view (uses unscaledDeltaTime so it works even while Time.timeScale == 0!)
+                Vector3 targetPos = zoomTargetBooth.position + new Vector3(0f, 1.55f, -2.15f);
+                Vector3 lookAtPos = zoomTargetBooth.position + new Vector3(0f, 1.05f, 0.75f);
+                float dt = Time.unscaledDeltaTime * 7f;
+                transform.position = Vector3.Lerp(transform.position, targetPos, dt);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(lookAtPos - transform.position), dt);
+                return;
+            }
+
             if (cinematicShowcase)
             {
                 if (titleEntranceHold)

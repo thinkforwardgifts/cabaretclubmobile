@@ -736,18 +736,18 @@ namespace CabaretClub.Editor
             signalPopup.progression = gm.progression;
             signalPopupObj.SetActive(false);
 
-            // Yakuza 0 "Time for the check." 4-Choice Checkout Popup
-            var checkoutObj = CreatePanel(canvasObj.transform, "CheckoutPopup", Color.white, "UI/Panel_Glass");
-            SetAnchors(checkoutObj, new Vector2(0.28f, 0.24f), new Vector2(0.72f, 0.78f));
+            // Yakuza 0 "Time for the check." 4-Choice Checkout Menu (Top-Left stack leaving zoomed 3D booth open!)
+            var checkoutObj = CreatePanel(canvasObj.transform, "CheckoutPopup", Color.white, "UI/Yakuza_Frame");
+            SetAnchors(checkoutObj, new Vector2(0.03f, 0.36f), new Vector2(0.36f, 0.92f));
             var checkoutPopup = checkoutObj.AddComponent<CheckoutPopupUI>();
             checkoutPopup.panelRoot = checkoutObj;
             checkoutPopup.gameManager = gm;
-            checkoutPopup.headerText    = CreateText(checkoutObj.transform, "Header", "Time for the check.", 26, new Color(1f, 0.86f, 0.18f), new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.96f));
-            checkoutPopup.guestInfoText = CreateText(checkoutObj.transform, "GuestInfo", "", 19, new Color(1f, 0.96f, 0.90f), new Vector2(0.06f, 0.62f), new Vector2(0.94f, 0.81f));
-            checkoutPopup.extendBtn     = CreateButton(checkoutObj.transform, "ExtendBtn",    "Extend session?  (+Bonus ¥)", Color.white, new Vector2(0.08f, 0.46f), new Vector2(0.92f, 0.59f), "UI/Btn_Gold");
-            checkoutPopup.giftBtn       = CreateButton(checkoutObj.transform, "GiftBtn",      "Give gift.  (+Mood & Fans)",  Color.white, new Vector2(0.08f, 0.31f), new Vector2(0.92f, 0.44f), "UI/Btn_NeonPink");
-            checkoutPopup.thankYouBtn   = CreateButton(checkoutObj.transform, "ThankYouBtn",  "Thank you.  (Checkout)",      Color.white, new Vector2(0.08f, 0.16f), new Vector2(0.92f, 0.29f), "UI/Btn_DarkGlass");
-            checkoutPopup.apologizeBtn  = CreateButton(checkoutObj.transform, "ApologizeBtn", "Our apologies.  (+Hostess HP)",Color.white, new Vector2(0.08f, 0.03f), new Vector2(0.92f, 0.14f), "UI/Btn_DarkGlass");
+            checkoutPopup.headerText    = CreateText(checkoutObj.transform, "Header", "Time for the check.", 22, Color.white, new Vector2(0.05f, 0.84f), new Vector2(0.95f, 0.97f));
+            checkoutPopup.extendBtn     = CreateButton(checkoutObj.transform, "ExtendBtn",    "Extend session?", Color.white, new Vector2(0.05f, 0.67f), new Vector2(0.95f, 0.81f), "UI/Yakuza_Frame");
+            checkoutPopup.giftBtn       = CreateButton(checkoutObj.transform, "GiftBtn",      "Give gift.",      Color.white, new Vector2(0.05f, 0.50f), new Vector2(0.95f, 0.64f), "UI/Btn_NeonPink");
+            checkoutPopup.thankYouBtn   = CreateButton(checkoutObj.transform, "ThankYouBtn",  "Thank you.",      Color.white, new Vector2(0.05f, 0.33f), new Vector2(0.95f, 0.47f), "UI/Yakuza_Frame");
+            checkoutPopup.apologizeBtn  = CreateButton(checkoutObj.transform, "ApologizeBtn", "Our apologies.",  Color.white, new Vector2(0.05f, 0.16f), new Vector2(0.95f, 0.30f), "UI/Yakuza_Frame");
+            checkoutPopup.guestInfoText = CreateText(checkoutObj.transform, "GuestInfo", "", 15, new Color(1f, 0.96f, 0.90f), new Vector2(0.05f, 0.01f), new Vector2(0.95f, 0.15f));
             checkoutObj.SetActive(false);
 
             // Pan Left / Right 3D Camera Buttons (Positioned clear of the Left Hostess Column)

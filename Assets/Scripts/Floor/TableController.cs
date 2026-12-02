@@ -58,6 +58,7 @@ namespace CabaretClub.Floor
             activeSignal = null;
             customerMood = 65f;
             sessionTimer = 0f;
+            sessionDuration = customer.isLongSession ? 50f : 32f;
             requestCooldown = 6f;
             currentState = TableState.WaitingForHostess;
             OnTableNeedsAttentionChanged?.Invoke(this);

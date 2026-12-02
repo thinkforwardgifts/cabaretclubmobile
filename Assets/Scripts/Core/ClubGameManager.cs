@@ -90,8 +90,8 @@ namespace CabaretClub.Core
                 table.ClearTable();
 
             // Immediately seat 2 opening guests so the club is alive from second 0 (like Yakuza 0)
-            SpawnNextCustomer();
-            SpawnNextCustomer();
+            TrySpawnCustomer();
+            TrySpawnCustomer();
             spawnTimer = 4.0f;
 
             OnRevenueChanged?.Invoke(totalShiftRevenue);
@@ -219,12 +219,18 @@ namespace CabaretClub.Core
                 _                     => 900
             };
 
+            int svcCount = Enum.GetValues(typeof(ServiceStat)).Length;
+            ServiceStat prefSvc = (ServiceStat)UnityEngine.Random.Range(0, svcCount);
+            bool longSess = UnityEngine.Random.value > 0.55f;
+
             return new CustomerData
             {
                 customerName = "Guest",
                 tier = tier,
                 preferredTrait = trait,
-                baseSpendPerMinute = baseSpend
+                preferredService = prefSvc,
+                isLongSession = longSess,
+                baseSpendPerMinute = longSess ? Mathf.RoundToInt(baseSpend * 1.4f) : baseSpend
             };
         }
 

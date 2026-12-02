@@ -39,15 +39,18 @@ namespace CabaretClub.UI
             currentTable = table;
             if (panelRoot != null) panelRoot.SetActive(true);
             Time.timeScale = 0f;
+            var camCtrl = FindAnyObjectByType<Club3DCameraController>();
+            if (camCtrl != null) camCtrl.ZoomToBooth(table.transform);
 
             var c = table.currentCustomer;
             int estBill = table.EstimateCurrentBill();
-            if (headerText != null) headerText.text = $"Time for the check.  (Table No. {table.tableNumber})";
+            if (headerText != null) headerText.text = "Time for the check.";
             if (guestInfoText != null)
             {
+                string len = c.isLongSession ? "Long session" : "Short session";
                 guestInfoText.text =
-                    $"<b>{c.tier} Guest</b>  ·  Prefers <b>{c.preferredTrait}</b>\n" +
-                    $"Mood: <b>{Mathf.RoundToInt(table.customerMood)}%</b>  ·  Charges: <color=#FFD700><b>¥{estBill:N0}</b></color>";
+                    $"{c.ServiceDesireText}\n{len}\nPrefers {c.preferredTrait.ToString().ToLower()}\n" +
+                    $"<color=#FFD700>Table No. {table.tableNumber}  ·  {c.tier}  ·  ¥{estBill:N0}</color>";
             }
             if (toastText != null) toastText.text = "";
         }
@@ -90,6 +93,8 @@ namespace CabaretClub.UI
         public void Close()
         {
             Time.timeScale = 1f;
+            var camCtrl = FindAnyObjectByType<Club3DCameraController>();
+            if (camCtrl != null) camCtrl.ClearBoothZoom();
             currentTable = null;
             if (panelRoot != null) panelRoot.SetActive(false);
         }
