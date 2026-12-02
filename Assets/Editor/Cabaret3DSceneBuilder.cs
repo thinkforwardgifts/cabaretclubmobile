@@ -178,7 +178,7 @@ namespace CabaretClub.Editor
             office.progression = gm.progression;
             office.fullUI = fullUI;
 
-            CreateText(officePanel.transform, "ClubTitle", "CLUB VELVET — OFFICE", 44, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.82f), new Vector2(0.9f, 0.96f));
+            CreateText(officePanel.transform, "ClubTitle", "KING OF CABARET — CLUB OFFICE", 40, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.82f), new Vector2(0.9f, 0.96f));
             office.officeStatsText = CreateText(officePanel.transform, "Stats", "Club Cash: ¥0 · Fans: 100 · Shifts: 0", 24, Color.cyan, new Vector2(0.1f, 0.72f), new Vector2(0.9f, 0.81f));
 
             office.openClubBtn = CreateButton(officePanel.transform, "OpenClubBtn", "OPEN FOR BUSINESS!", new Color(0.95f, 0.15f, 0.50f), new Vector2(0.25f, 0.52f), new Vector2(0.75f, 0.68f));
@@ -194,6 +194,27 @@ namespace CabaretClub.Editor
             office.dateBtn     = CreateButton(officePanel.transform, "OfficeDateBtn", "Special Training (3D Date!)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.30f, 0.04f), new Vector2(0.70f, 0.15f));
             office.dateBtn.onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenTrainingDate(); });
             fullUI.closeSummaryBtn.onClick.AddListener(office.ShowOffice);
+            officePanel.SetActive(false);
+
+            // Launch Title Screen & 3-Card Story Intro for "King of Cabaret"
+            var titlePanel = CreatePanel(canvasObj.transform, "TitleScreen", new Color(0.05f, 0.01f, 0.10f, 0.98f));
+            SetAnchors(titlePanel, Vector2.zero, Vector2.one);
+            var titleUI = titlePanel.AddComponent<TitleScreenUI>();
+            titleUI.titleRoot = titlePanel;
+            titleUI.clubOffice = office;
+            titleUI.progression = gm.progression;
+            CreateText(titlePanel.transform, "GameLogo", "★ KING OF CABARET ★", 64, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.62f), new Vector2(0.9f, 0.86f));
+            CreateText(titlePanel.transform, "SubLogo", "NIGHTLIFE EMPIRE EDITION", 24, Color.cyan, new Vector2(0.2f, 0.54f), new Vector2(0.8f, 0.62f));
+            titleUI.continueBtn = CreateButton(titlePanel.transform, "ContinueBtn", "CONTINUE", new Color(0.85f, 0.60f, 0f), new Vector2(0.35f, 0.36f), new Vector2(0.65f, 0.48f));
+            titleUI.newGameBtn  = CreateButton(titlePanel.transform, "NewGameBtn",  "NEW GAME", new Color(0.95f, 0.15f, 0.50f), new Vector2(0.35f, 0.20f), new Vector2(0.65f, 0.32f));
+
+            var introPanel = CreatePanel(canvasObj.transform, "IntroScreen", new Color(0.05f, 0.01f, 0.10f, 0.98f));
+            SetAnchors(introPanel, Vector2.zero, Vector2.one);
+            titleUI.introRoot = introPanel;
+            titleUI.introBodyText = CreateText(introPanel.transform, "IntroText", "", 28, Color.white, new Vector2(0.15f, 0.32f), new Vector2(0.85f, 0.76f));
+            titleUI.nextIntroBtn = CreateButton(introPanel.transform, "NextIntro", "NEXT ▶", new Color(0.95f, 0.15f, 0.50f), new Vector2(0.55f, 0.12f), new Vector2(0.78f, 0.24f));
+            titleUI.skipIntroBtn = CreateButton(introPanel.transform, "SkipIntro", "SKIP", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.22f, 0.12f), new Vector2(0.42f, 0.24f));
+            introPanel.SetActive(false);
 
             // Hand-Signal 6-Button Popup
             var signalPopupObj = CreatePanel(canvasObj.transform, "HandSignalPopup", new Color(0.12f, 0.03f, 0.20f, 0.96f));

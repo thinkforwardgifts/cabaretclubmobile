@@ -10,7 +10,7 @@ namespace CabaretClub.Editor
         public static void ConfigureMobileLandscape()
         {
             PlayerSettings.companyName = "ThinkForwardGifts";
-            PlayerSettings.productName = "Club Velvet";
+            PlayerSettings.productName = "King of Cabaret";
             PlayerSettings.bundleVersion = "1.0.0";
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
             PlayerSettings.allowedAutorotateToPortrait = false;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Club Velvet — Landscape Cabaret Prototype</title>
+<title>King of Cabaret — Mobile Cabaret Sim</title>
 <style>
   :root {
     --bg: #0c0314;
@@ -432,10 +432,35 @@
     </div>
   </div>
 
+  <!-- TITLE SCREEN -->
+  <div class="modal-backdrop open" id="titleModal" style="z-index:70;background:radial-gradient(circle at 50% 35%, #5c0f6b 0%, #1d0426 55%, #07010c 100%)">
+    <div class="modal" style="max-width:560px;text-align:center;border:3px solid #ffd700;box-shadow:0 0 50px rgba(255,46,147,0.6), 0 0 90px rgba(255,215,0,0.3)">
+      <div style="font-size:2.4rem;line-height:1;filter:drop-shadow(0 0 12px #ffd700)">👑</div>
+      <div style="font-size:0.85rem;color:var(--cyan);font-weight:900;letter-spacing:3px;margin-top:4px;text-shadow:0 0 10px var(--cyan)">NIGHTLIFE EMPIRE EDITION</div>
+      <h1 style="margin:8px 0 20px;font-size:2.55rem;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#ffd700,#ff2e93,#ffd700);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.5s linear infinite;filter:drop-shadow(0 0 16px rgba(255,46,147,0.75))">KING OF CABARET</h1>
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:320px;margin:0 auto">
+        <button class="btn btn-gold" id="titleContinueBtn" style="display:none;padding:13px;font-size:1.05rem;letter-spacing:1px" onclick="closeModal('titleModal'); document.getElementById('officeModal').classList.add('open');">▶ CONTINUE EMPIRE</button>
+        <button class="btn btn-fever" style="padding:13px;font-size:1.05rem;letter-spacing:1px" onclick="startNewGameFlow()">★ NEW GAME</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-CARD INTRO -->
+  <div class="modal-backdrop" id="introModal" style="z-index:70">
+    <div class="modal" style="max-width:560px;text-align:center">
+      <h3 style="margin:0;color:var(--gold)">KING OF CABARET — PROLOGUE</h3>
+      <p id="introSlideText" style="margin:18px 0;font-size:0.98rem;line-height:1.65;color:var(--text)"></p>
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <button class="btn" onclick="finishIntro()">Skip</button>
+        <button class="btn btn-primary" onclick="nextIntroSlide()">Next ▶</button>
+      </div>
+    </div>
+  </div>
+
   <!-- CLUB OFFICE START SCREEN -->
-  <div class="modal-backdrop open" id="officeModal">
+  <div class="modal-backdrop" id="officeModal">
     <div class="modal" style="max-width:620px;text-align:center">
-      <h2 style="margin:0;color:var(--gold);letter-spacing:1px">CLUB VELVET — OFFICE</h2>
+      <h2 style="margin:0;color:var(--gold);letter-spacing:1px">KING OF CABARET — OFFICE</h2>
       <p style="color:var(--muted);font-size:0.84rem;margin:6px 0 12px" id="officeStatusLine">Cash: ¥0 · Fans: 100 · Shifts: 0</p>
       <button class="btn btn-primary" style="width:100%;padding:13px;font-size:1.05rem;margin-bottom:12px" onclick="closeModal('officeModal'); startShift();">OPEN FOR BUSINESS! (Start Shift)</button>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
@@ -885,6 +910,31 @@ function quitShiftEarly() {
   if (shiftRunning) endShiftCleanup();
 }
 window.addEventListener('keydown', e => { if (e.key === 'Escape') togglePause(); });
+
+const INTRO_SLIDES = [
+  '<b>A City of Neon & Ambition...</b><br/><br/>Your mentor’s cabaret club was once the crown jewel of the nightlife district—until rival syndicates drove it to the brink.',
+  '<b>Your Mission as Manager:</b><br/><br/>Scout 25 unique hostesses, customize your Platinum aces, stock top-shelf Champagne & Cuban Cigars, and win over the city.',
+  '<b>Claim the Crown!</b><br/><br/>Conquer all 10 Cabaret Leagues—from Rookie Alley to the Grand Prix Final—and become the <b>KING OF CABARET</b>!'
+];
+let introIdx = 0;
+function startNewGameFlow() {
+  if (localStorage.getItem('cabaret_save_v1') && !confirm('Start a New Game? Your current save will be reset.')) return;
+  localStorage.removeItem('cabaret_save_v1');
+  introIdx = 0;
+  closeModal('titleModal');
+  document.getElementById('introSlideText').innerHTML = INTRO_SLIDES[0];
+  document.getElementById('introModal').classList.add('open');
+}
+function nextIntroSlide() {
+  introIdx++;
+  if (introIdx >= INTRO_SLIDES.length) { finishIntro(); return; }
+  document.getElementById('introSlideText').innerHTML = INTRO_SLIDES[introIdx];
+}
+function finishIntro() {
+  closeModal('introModal');
+  refreshOfficeLocks();
+  document.getElementById('officeModal').classList.add('open');
+}
 
 function showToast(msg) {
   const el = document.getElementById('toastBanner');
@@ -2049,6 +2099,7 @@ function loadGame() {
       }
     });
     document.getElementById('moneyDisplay').textContent = `¥${totalMoney.toLocaleString()}`;
+    document.getElementById('titleContinueBtn').style.display = 'block';
     updateFansUI();
   } catch(e) {}
 }
