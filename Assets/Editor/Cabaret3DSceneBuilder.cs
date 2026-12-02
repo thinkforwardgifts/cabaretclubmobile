@@ -52,6 +52,8 @@ namespace CabaretClub.Editor
             camCtrl.tierConfig = tierConfig;
             var trainCam = cam.gameObject.GetComponent<Training3DCameraController>() ?? cam.gameObject.AddComponent<Training3DCameraController>();
             trainCam.floorCamera = camCtrl;
+            var duCam = cam.gameObject.GetComponent<DressUp3DCameraController>() ?? cam.gameObject.AddComponent<DressUp3DCameraController>();
+            duCam.floorCamera = camCtrl;
 
             // 2. Build 3D Club Room & Lighting
             var room = new GameObject("Club3DRoom");
@@ -122,6 +124,7 @@ namespace CabaretClub.Editor
             fullUI.trainingManager = gmObj.GetComponent<SpecialTrainingManager>();
             fullUI.adAndIap = ads;
             fullUI.trainingCamera = trainCam;
+            fullUI.dressUpCamera = duCam;
 
             var manageModal = CreatePanel(canvasObj.transform, "ManageModal", new Color(0.10f, 0.02f, 0.18f, 0.96f));
             SetAnchors(manageModal, new Vector2(0.20f, 0.22f), new Vector2(0.80f, 0.85f));

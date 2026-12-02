@@ -6,6 +6,7 @@ using CabaretClub.Core;
 using CabaretClub.Floor;
 using CabaretClub.Hostesses;
 using CabaretClub.Monetization;
+using CabaretClub.Customization;
 
 namespace CabaretClub.UI
 {
@@ -22,6 +23,8 @@ namespace CabaretClub.UI
         public SpecialTrainingManager trainingManager;
         public AdAndIapManager adAndIap;
         public Training3DCameraController trainingCamera;
+        public DressUp3DCameraController dressUpCamera;
+        public Transform dressUpPreviewHostess;
 
         [Header("Panels")]
         public GameObject manageModalRoot;
@@ -89,6 +92,7 @@ namespace CabaretClub.UI
         {
             if (manageModalRoot != null) manageModalRoot.SetActive(false);
             if (trainingCamera != null) trainingCamera.ExitDateView();
+            if (dressUpCamera != null) dressUpCamera.ExitDressUp();
         }
 
         public void OpenLeagues()
@@ -255,7 +259,9 @@ namespace CabaretClub.UI
         {
             if (manageModalRoot == null || gameManager == null) return;
             manageModalRoot.SetActive(true);
-            if (manageTitleText != null) manageTitleText.text = "Platinum Dress-Up Salon";
+            if (dressUpCamera != null && dressUpPreviewHostess != null)
+                dressUpCamera.EnterDressUp(dressUpPreviewHostess, DressUpCameraFocus.HeadAndFace);
+            if (manageTitleText != null) manageTitleText.text = "Platinum Dress-Up Salon (3D Zoom)";
             var ace = gameManager.roster.Count > 0 ? gameManager.roster[0] : null;
             if (manageBodyText != null && ace != null)
             {
