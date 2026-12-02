@@ -96,6 +96,7 @@ namespace CabaretClub.Editor
             var urpCam = cam.gameObject.GetComponent<UniversalAdditionalCameraData>() ?? cam.gameObject.AddComponent<UniversalAdditionalCameraData>();
             urpCam.renderPostProcessing = true;
             urpCam.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+            if (cam.GetComponent<AudioListener>() == null) cam.gameObject.AddComponent<AudioListener>();
             var camCtrl = cam.gameObject.GetComponent<Club3DCameraController>() ?? cam.gameObject.AddComponent<Club3DCameraController>();
             camCtrl.tierConfig = tierConfig;
             camCtrl.cinematicShowcase = true;
@@ -1091,6 +1092,7 @@ namespace CabaretClub.Editor
             {
                 img.sprite = sp;
                 img.type = Image.Type.Sliced;
+                img.pixelsPerUnitMultiplier = 2.5f;
                 img.color = spritePath == "UI/Panel_Glass" && color.a > 0.85f ? new Color(1f, 1f, 1f, color.a) : color;
             }
             else
