@@ -184,7 +184,8 @@ namespace CabaretClub.Floor
                 }
                 else if (currentState == TableState.NeedsAttention)
                 {
-                    customerMood -= deltaTime * 4.0f * decayMult;
+                    float perkCalm = (assignedHostess != null && assignedHostess.id == "hos_01") ? 0.65f : 1f;
+                    customerMood -= deltaTime * 4.0f * decayMult * perkCalm;
                 }
 
                 if (customerMood <= 0f)
@@ -214,7 +215,8 @@ namespace CabaretClub.Floor
             float activeFeverMult = isFeverActive ? feverMult : 1.0f;
             float svcMult = assignedHostess != null ? 1f + (assignedHostess.stats.party + assignedHostess.stats.skill) / 450f : 1f;
             float nomMult = (assignedHostess != null && currentCustomer.requestedHostessId == assignedHostess.id) ? 2.0f : 1f;
-            int payout = Mathf.RoundToInt(currentCustomer.baseSpendPerMinute * moodMultiplier * activeFeverMult * decorMult * svcMult * nomMult);
+            float perkMult = (assignedHostess != null && (assignedHostess.id == "hos_02" || assignedHostess.id == "hos_04")) ? 1.20f : 1f;
+            int payout = Mathf.RoundToInt(currentCustomer.baseSpendPerMinute * moodMultiplier * activeFeverMult * decorMult * svcMult * nomMult * perkMult);
 
             OnTablePayout?.Invoke(this, payout);
             ClearTable();

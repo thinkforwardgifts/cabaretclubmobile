@@ -230,8 +230,9 @@ namespace CabaretClub.Editor
             office.upgradesBtn.onClick.AddListener(fullUI.OpenClubUpgrades);
             office.leaguesBtn  = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "10 Leagues (Shift 3+)", new Color(0.85f, 0.60f, 0f), new Vector2(0.66f, 0.18f), new Vector2(0.92f, 0.31f));
             office.leaguesBtn.onClick.AddListener(fullUI.OpenLeagues);
-            office.dateBtn     = CreateButton(officePanel.transform, "OfficeDateBtn", "Special Training (3D Date!)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.30f, 0.04f), new Vector2(0.70f, 0.15f));
+            office.dateBtn     = CreateButton(officePanel.transform, "OfficeDateBtn", "Special Training (3D Date!)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.08f, 0.04f), new Vector2(0.48f, 0.15f));
             office.dateBtn.onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenTrainingDate(); });
+            CreateButton(officePanel.transform, "OfficeVipBtn", "VIP No-Ads + 12 Tables", new Color(0.85f, 0.60f, 0f), new Vector2(0.52f, 0.04f), new Vector2(0.92f, 0.15f)).onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenVipStore(); });
             fullUI.closeSummaryBtn.onClick.AddListener(office.ShowOffice);
             officePanel.SetActive(false);
 

@@ -16,6 +16,10 @@ namespace CabaretClub.Floor
         public float panSpeed = 6f;
 
         private bool viewingRightWing = false;
+        private Vector2 swipeStart;
+        private bool isSwiping = false;
+
+        public bool IsViewingRightWing => viewingRightWing;
 
         public void PanLeft()  => viewingRightWing = false;
 
@@ -27,6 +31,20 @@ namespace CabaretClub.Floor
 
         private void Update()
         {
+            // Mobile touch / mouse horizontal swipe to pan between Left & Right Wings
+            if (Input.GetMouseButtonDown(0))
+            {
+                swipeStart = Input.mousePosition;
+                isSwiping = true;
+            }
+            else if (Input.GetMouseButtonUp(0) && isSwiping)
+            {
+                isSwiping = false;
+                float dx = Input.mousePosition.x - swipeStart.x;
+                if (dx < -90f) PanRight();
+                else if (dx > 90f) PanLeft();
+            }
+
             Vector3 target = viewingRightWing ? rightWingCamPos : leftWingCamPos;
             transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * panSpeed);
         }

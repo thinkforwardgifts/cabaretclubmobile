@@ -308,6 +308,29 @@ namespace CabaretClub.UI
             });
         }
 
+        public void OpenVipStore()
+        {
+            if (manageModalRoot == null || adAndIap == null) return;
+            manageModalRoot.SetActive(true);
+            bool owned = adAndIap.IsAdFree;
+            if (manageTitleText != null) manageTitleText.text = "KING OF CABARET — VIP EXPANSION";
+            if (manageBodyText != null)
+            {
+                manageBodyText.text =
+                    "<b>Upgrade to VIP Edition ($3.99 One-Time):</b>\n\n" +
+                    "• <b>Remove All Forced Ads Forever</b>\n" +
+                    "• <b>Unlock 12-Table Second Wing</b> (Double Floor Capacity!)\n" +
+                    "• <b>8-Hostess Shift Lineup</b> & Offscreen (!) Alert Bubbles\n" +
+                    "• <b>Instant 2x Cash & Spa Recovery</b> with zero ad waits";
+            }
+            BindPrimaryAction(owned ? "VIP EXPANSION OWNED!" : "Unlock VIP Expansion ($3.99)", !owned, () =>
+            {
+                adAndIap.PurchaseNoAdsAnd12Tables();
+                gameManager?.ConfigureActiveTables();
+                OpenVipStore();
+            });
+        }
+
         private void BindPrimaryAction(string label, bool interactable, UnityEngine.Events.UnityAction onClick)
         {
             if (actionPrimaryLabel != null) actionPrimaryLabel.text = label;
