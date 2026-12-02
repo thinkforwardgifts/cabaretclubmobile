@@ -332,6 +332,24 @@ namespace CabaretClub.Editor
             l.intensity = 1.25f;
             l.color = new Color(1f, 0.90f, 0.78f);
 
+            // Studio ReflectionProbe + LightProbeGroup (for Baked GI on moving hostesses & customers)
+            var lpObj = new GameObject("ClubLightProbes", typeof(LightProbeGroup));
+            lpObj.transform.SetParent(room.transform, false);
+            var probes = new List<Vector3>();
+            foreach (float px in new[] { -5f, 0f, 5f, 11f, 16f })
+                foreach (float py in new[] { 0.8f, 2.8f })
+                    foreach (float pz in new[] { -3f, 0.5f, 4f })
+                        probes.Add(new Vector3(px, py, pz));
+            lpObj.GetComponent<LightProbeGroup>().probePositions = probes.ToArray();
+
+            // Optional Studio Hand-Modeled Interior Override (Assets/Models/Environment/ClubInterior.glb)
+            var customEnv = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Environment/ClubInterior.glb");
+            if (customEnv != null)
+            {
+                var envInst = (GameObject)PrefabUtility.InstantiatePrefab(customEnv, room.transform);
+                envInst.name = "ClubInterior_StudioGLB";
+            }
+
             // Studio ReflectionProbe for real marble/chrome/glass reflections
             var probeObj = new GameObject("ClubReflectionProbe", typeof(ReflectionProbe));
             probeObj.transform.SetParent(room.transform, false);
@@ -718,6 +736,20 @@ namespace CabaretClub.Editor
             signalPopup.progression = gm.progression;
             signalPopupObj.SetActive(false);
 
+            // Yakuza 0 "Time for the check." 4-Choice Checkout Popup
+            var checkoutObj = CreatePanel(canvasObj.transform, "CheckoutPopup", Color.white, "UI/Panel_Glass");
+            SetAnchors(checkoutObj, new Vector2(0.28f, 0.24f), new Vector2(0.72f, 0.78f));
+            var checkoutPopup = checkoutObj.AddComponent<CheckoutPopupUI>();
+            checkoutPopup.panelRoot = checkoutObj;
+            checkoutPopup.gameManager = gm;
+            checkoutPopup.headerText    = CreateText(checkoutObj.transform, "Header", "Time for the check.", 26, new Color(1f, 0.86f, 0.18f), new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.96f));
+            checkoutPopup.guestInfoText = CreateText(checkoutObj.transform, "GuestInfo", "", 19, new Color(1f, 0.96f, 0.90f), new Vector2(0.06f, 0.62f), new Vector2(0.94f, 0.81f));
+            checkoutPopup.extendBtn     = CreateButton(checkoutObj.transform, "ExtendBtn",    "Extend session?  (+Bonus ¥)", Color.white, new Vector2(0.08f, 0.46f), new Vector2(0.92f, 0.59f), "UI/Btn_Gold");
+            checkoutPopup.giftBtn       = CreateButton(checkoutObj.transform, "GiftBtn",      "Give gift.  (+Mood & Fans)",  Color.white, new Vector2(0.08f, 0.31f), new Vector2(0.92f, 0.44f), "UI/Btn_NeonPink");
+            checkoutPopup.thankYouBtn   = CreateButton(checkoutObj.transform, "ThankYouBtn",  "Thank you.  (Checkout)",      Color.white, new Vector2(0.08f, 0.16f), new Vector2(0.92f, 0.29f), "UI/Btn_DarkGlass");
+            checkoutPopup.apologizeBtn  = CreateButton(checkoutObj.transform, "ApologizeBtn", "Our apologies.  (+Hostess HP)",Color.white, new Vector2(0.08f, 0.03f), new Vector2(0.92f, 0.14f), "UI/Btn_DarkGlass");
+            checkoutObj.SetActive(false);
+
             // Pan Left / Right 3D Camera Buttons (Positioned clear of the Left Hostess Column)
             var panLeftBtn = CreateButton(canvasObj.transform, "PanLeftBtn", "<", Color.white, new Vector2(0.19f, 0.45f), new Vector2(0.225f, 0.55f), "UI/Btn_DarkGlass");
             panLeftBtn.onClick.AddListener(camCtrl.PanLeft);
@@ -874,6 +906,7 @@ namespace CabaretClub.Editor
                 click.table = tc;
                 click.benchUI = bench;
                 click.signalPopup = signalPopup;
+                click.checkoutPopup = checkoutPopup;
 
                 // Sculpted 3D U-Shaped Velvet Sofa + Smoked Glass Table + Art-Deco Lamp + Ornate Carpet
                 CreateTexturedBox(boothObj.transform, "BoothCarpet", new Vector3(0, 0.01f, 0.3f), new Vector3(3.8f, 0.03f, 3.0f), "carpet", new Vector2(1.5f, 1.5f), smoothness: 0.2f);
@@ -1147,6 +1180,7 @@ namespace CabaretClub.Editor
             m.SetFloat("_Metallic", metallic);
             m.SetFloat("_Smoothness", smoothness);
             g.GetComponent<Renderer>().sharedMaterial = m;
+            GameObjectUtility.SetStaticEditorFlags(g, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic);
             return g;
         }
 

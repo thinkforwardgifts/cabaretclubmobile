@@ -44,7 +44,11 @@ namespace CabaretClub.UI
                     else if (t.currentState == TableState.ActiveService && prev == TableState.WaitingForHostess)
                         PushLine($"Hostess seated at table No. {t.tableNumber}.");
                     else if (t.currentState == TableState.NeedsAttention)
-                        PushLine($"<color=#FFD700>Help requested at table No. {t.tableNumber}!</color>");
+                        PushLine(t.isRowdyEvent
+                            ? $"<color=#FF3344>Trouble at table No. {t.tableNumber}!</color>"
+                            : $"<color=#FFD700>Help requested at table No. {t.tableNumber}!</color>");
+                    else if (t.currentState == TableState.ReadyToCheckout)
+                        PushLine($"<color=#FFD700>Check requested for table No. {t.tableNumber}.</color>");
                     lastStates[t.tableNumber] = t.currentState;
                 }
             }

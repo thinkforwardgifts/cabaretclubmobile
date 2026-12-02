@@ -66,12 +66,20 @@ namespace CabaretClub.UI
                 if (helpBannerText != null)
                 {
                     bool needHelp = table.currentState == TableState.NeedsAttention;
+                    bool checkOut = table.currentState == TableState.ReadyToCheckout;
                     bool waiting  = table.currentState == TableState.WaitingForHostess;
-                    helpBannerText.gameObject.SetActive(needHelp || waiting);
-                    if (needHelp)
+                    helpBannerText.gameObject.SetActive(needHelp || checkOut || waiting);
+                    if (checkOut)
                     {
-                        helpBannerText.text = "Help please!";
+                        helpBannerText.text = "Check please!";
                         helpBannerText.color = Mathf.PingPong(Time.time * 4f, 1f) > 0.5f ? new Color(1f, 0.86f, 0.15f) : Color.white;
+                    }
+                    else if (needHelp)
+                    {
+                        helpBannerText.text = table.isRowdyEvent ? "Trouble!" : "Help please!";
+                        helpBannerText.color = table.isRowdyEvent
+                            ? new Color(1f, 0.22f, 0.28f)
+                            : (Mathf.PingPong(Time.time * 4f, 1f) > 0.5f ? new Color(1f, 0.86f, 0.15f) : Color.white);
                     }
                     else if (waiting && table.currentCustomer != null)
                     {

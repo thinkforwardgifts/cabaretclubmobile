@@ -196,9 +196,40 @@ namespace CabaretClub.Floor
 
                 if (sessionTimer >= sessionDuration)
                 {
-                    CompleteSession(isFeverActive, feverMult, decorMult);
+                    pendingFeverMult = isFeverActive ? feverMult : 1.0f;
+                    pendingDecorMult = decorMult;
+                    currentState = TableState.ReadyToCheckout;
+                    OnTableNeedsAttentionChanged?.Invoke(this);
                 }
             }
+        }
+
+        private float pendingFeverMult = 1.0f;
+        private float pendingDecorMult = 1.0f;
+
+        public int EstimateCurrentBill()
+        {
+            if (currentCustomer == null) return 0;
+            float moodMultiplier = Mathf.Lerp(0.5f, 1.8f, customerMood / 100f);
+            float svcMult = assignedHostess != null ? 1f + (assignedHostess.stats.party + assignedHostess.stats.skill) / 450f : 1f;
+            float nomMult = (assignedHostess != null && currentCustomer.requestedHostessId == assignedHostess.id) ? 2.0f : 1f;
+            float perkMult = (assignedHostess != null && (assignedHostess.id == "hos_02" || assignedHostess.id == "hos_04")) ? 1.20f : 1f;
+            return Mathf.RoundToInt(currentCustomer.baseSpendPerMinute * moodMultiplier * pendingFeverMult * pendingDecorMult * svcMult * nomMult * perkMult);
+        }
+
+        public void ExtendSession()
+        {
+            sessionDuration += 25f;
+            pendingDecorMult *= 1.35f;
+            currentState = TableState.ActiveService;
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        public void FinalizeCheckout(float bonusMult = 1.0f)
+        {
+            int payout = Mathf.RoundToInt(EstimateCurrentBill() * bonusMult);
+            OnTablePayout?.Invoke(this, payout);
+            ClearTable();
         }
 
         private void TriggerRandomHandSignal()

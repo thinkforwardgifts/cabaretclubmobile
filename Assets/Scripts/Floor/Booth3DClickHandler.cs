@@ -13,12 +13,17 @@ namespace CabaretClub.Floor
         public TableController table;
         public HostessBenchUI benchUI;
         public HandSignalPopupUI signalPopup;
+        public CheckoutPopupUI checkoutPopup;
 
         private void OnMouseDown()
         {
             if (table == null) return;
 
-            if (table.currentState == TableState.NeedsAttention && signalPopup != null)
+            if (table.currentState == TableState.ReadyToCheckout && checkoutPopup != null)
+            {
+                checkoutPopup.OpenForTable(table);
+            }
+            else if (table.currentState == TableState.NeedsAttention && signalPopup != null)
             {
                 signalPopup.OpenForTable(table);
             }
