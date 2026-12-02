@@ -11,20 +11,9 @@ namespace CabaretClub.Editor
         public static RuntimeAnimatorController BuildOrLoadController()
         {
             // Ensure Customer_Leonard & all Mixamo FBXs are configured as Humanoid rigs
-            string[] fbxPaths =
+            foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Models/Customers", "Assets/Animations" }))
             {
-                "Assets/Models/Customers/Customer_Leonard.fbx",
-                "Assets/Animations/Walking.fbx",
-                "Assets/Animations/Sitting_Idle.fbx",
-                "Assets/Animations/Sitting_Talking.fbx",
-                "Assets/Animations/Talking.fbx",
-                "Assets/Animations/Waving.fbx",
-                "Assets/Animations/Cheering.fbx",
-                "Assets/Animations/Angry.fbx"
-            };
-
-            foreach (var path in fbxPaths)
-            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
                 var importer = AssetImporter.GetAtPath(path) as ModelImporter;
                 if (importer != null && importer.animationType != ModelImporterAnimationType.Human)
                 {
