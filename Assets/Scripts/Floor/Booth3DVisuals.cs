@@ -1,18 +1,20 @@
 using UnityEngine;
-using CabaretClub.Floor;
 
 namespace CabaretClub.Floor
 {
     /// <summary>
-    /// Toggles 3D Customer and 3D Hostess character models at a 3D booth
-    /// based on TableController.currentState. Replace the placeholder meshes with VRoid/FBX prefabs!
+    /// Drives 3D Customer and 3D Hostess walk-in/walk-out movement and booth lamp color
+    /// based on TableController.currentState.
     /// </summary>
     public class Booth3DVisuals : MonoBehaviour
     {
         public TableController table;
-        public GameObject customerModel;
-        public GameObject hostessModel;
+        public ClubNPCMover customerMover;
+        public ClubNPCMover hostessMover;
         public Renderer lampRenderer;
+
+        private bool prevHasGuest = false;
+        private bool prevHasHostess = false;
 
         private void Update()
         {
@@ -21,11 +23,19 @@ namespace CabaretClub.Floor
             bool hasGuest = table.currentState != TableState.Empty;
             bool hasHostess = table.assignedHostess != null && hasGuest;
 
-            if (customerModel != null && customerModel.activeSelf != hasGuest)
-                customerModel.SetActive(hasGuest);
+            if (customerMover != null && hasGuest != prevHasGuest)
+            {
+                if (hasGuest) customerMover.WalkToSeat(transform, new Vector3(-0.6f, 0.9f, 0.9f));
+                else customerMover.WalkOut();
+                prevHasGuest = hasGuest;
+            }
 
-            if (hostessModel != null && hostessModel.activeSelf != hasHostess)
-                hostessModel.SetActive(hasHostess);
+            if (hostessMover != null && hasHostess != prevHasHostess)
+            {
+                if (hasHostess) hostessMover.WalkToSeat(transform, new Vector3(0.6f, 0.9f, 0.9f));
+                else hostessMover.WalkOut();
+                prevHasHostess = hasHostess;
+            }
 
             if (lampRenderer != null)
             {

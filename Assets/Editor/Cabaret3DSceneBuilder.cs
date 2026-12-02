@@ -50,6 +50,8 @@ namespace CabaretClub.Editor
             cam.backgroundColor = new Color(0.05f, 0.01f, 0.09f);
             var camCtrl = cam.gameObject.GetComponent<Club3DCameraController>() ?? cam.gameObject.AddComponent<Club3DCameraController>();
             camCtrl.tierConfig = tierConfig;
+            var trainCam = cam.gameObject.GetComponent<Training3DCameraController>() ?? cam.gameObject.AddComponent<Training3DCameraController>();
+            trainCam.floorCamera = camCtrl;
 
             // 2. Build 3D Club Room & Lighting
             var room = new GameObject("Club3DRoom");
@@ -108,6 +110,20 @@ namespace CabaretClub.Editor
 
             var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start Shift", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.84f, 0.15f), new Vector2(0.98f, 0.85f));
             startBtn.onClick.AddListener(gm.StartShift);
+
+            // Hand-Signal 6-Button Popup
+            var signalPopupObj = CreatePanel(canvasObj.transform, "HandSignalPopup", new Color(0.12f, 0.03f, 0.20f, 0.96f));
+            SetAnchors(signalPopupObj, new Vector2(0.30f, 0.26f), new Vector2(0.70f, 0.78f));
+            var signalPopup = signalPopupObj.AddComponent<HandSignalPopupUI>();
+            signalPopup.panelRoot = signalPopupObj;
+            CreateText(signalPopupObj.transform, "Header", "Table Request!", 30, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.80f), new Vector2(0.95f, 0.96f));
+            signalPopup.guestGlassBtn = CreateButton(signalPopupObj.transform, "GuestGlass", "Guest Glass", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.05f, 0.45f), new Vector2(0.34f, 0.74f));
+            signalPopup.ladysGlassBtn = CreateButton(signalPopupObj.transform, "LadysGlass", "Lady's Glass", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.36f, 0.45f), new Vector2(0.65f, 0.74f));
+            signalPopup.iceBtn        = CreateButton(signalPopupObj.transform, "Ice",        "Ice",          new Color(0.32f, 0.12f, 0.45f), new Vector2(0.67f, 0.45f), new Vector2(0.95f, 0.74f));
+            signalPopup.ashtrayBtn    = CreateButton(signalPopupObj.transform, "Ashtray",    "Ashtray",      new Color(0.32f, 0.12f, 0.45f), new Vector2(0.05f, 0.10f), new Vector2(0.34f, 0.39f));
+            signalPopup.menuBtn       = CreateButton(signalPopupObj.transform, "Menu",       "Menu",         new Color(0.32f, 0.12f, 0.45f), new Vector2(0.36f, 0.10f), new Vector2(0.65f, 0.39f));
+            signalPopup.towelBtn      = CreateButton(signalPopupObj.transform, "Towel",      "Towel",        new Color(0.32f, 0.12f, 0.45f), new Vector2(0.67f, 0.10f), new Vector2(0.95f, 0.39f));
+            signalPopupObj.SetActive(false);
 
             // Pan Left / Right 3D Camera Buttons
             var panLeftBtn = CreateButton(canvasObj.transform, "PanLeftBtn", "◀", new Color(0.25f, 0.08f, 0.35f, 0.85f), new Vector2(0.01f, 0.45f), new Vector2(0.05f, 0.55f));
@@ -170,21 +186,29 @@ namespace CabaretClub.Editor
                 tc.wing = wing;
                 gm.tables.Add(tc);
 
+                var colBox = boothObj.AddComponent<BoxCollider>();
+                colBox.size = new Vector3(3.4f, 1.8f, 2.6f);
+                colBox.center = new Vector3(0, 0.9f, 0.4f);
+                var click = boothObj.AddComponent<Booth3DClickHandler>();
+                click.table = tc;
+                click.benchUI = bench;
+                click.signalPopup = signalPopup;
+
                 // 3D Velvet Sofa + Glass Table + Glowing Lamp
                 CreateBox(boothObj.transform, "VelvetSofa", new Vector3(0, 0.45f, 1.1f), new Vector3(3.2f, 0.9f, 1.0f), new Color(0.55f, 0.05f, 0.25f));
                 CreateBox(boothObj.transform, "GlassTable", new Vector3(0, 0.35f, -0.2f), new Vector3(2.4f, 0.7f, 1.3f), new Color(0.15f, 0.15f, 0.22f));
                 var lamp = CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.85f, -0.2f), new Vector3(0.25f, 0.2f, 0.25f), new Color(1f, 0.8f, 0.2f));
 
-                // 3D Customer & Hostess Placeholders (Replace with VRoid / FBX character prefabs!)
-                var cust = CreateCapsule(boothObj.transform, "Customer3D", new Vector3(-0.6f, 1.1f, 0.9f), new Vector3(0.6f, 0.85f, 0.6f), new Color(0.2f, 0.6f, 0.95f));
-                var host = CreateCapsule(boothObj.transform, "Hostess3D", new Vector3(0.6f, 1.1f, 0.9f), new Vector3(0.55f, 0.85f, 0.55f), new Color(1f, 0.3f, 0.65f));
+                // 3D Customer & Hostess Walk-In Movers (Replace meshes with VRoid / FBX prefabs!)
+                var cust = CreateCapsule(boothObj.transform, "Customer3D", new Vector3(-0.6f, 0.9f, 0.9f), new Vector3(0.6f, 0.85f, 0.6f), new Color(0.2f, 0.6f, 0.95f));
+                var host = CreateCapsule(boothObj.transform, "Hostess3D", new Vector3(0.6f, 0.9f, 0.9f), new Vector3(0.55f, 0.85f, 0.55f), new Color(1f, 0.3f, 0.65f));
                 cust.SetActive(false);
                 host.SetActive(false);
 
                 var vis = boothObj.AddComponent<Booth3DVisuals>();
                 vis.table = tc;
-                vis.customerModel = cust;
-                vis.hostessModel = host;
+                vis.customerMover = cust.AddComponent<ClubNPCMover>();
+                vis.hostessMover = host.AddComponent<ClubNPCMover>();
                 vis.lampRenderer = lamp.GetComponent<Renderer>();
             }
 
