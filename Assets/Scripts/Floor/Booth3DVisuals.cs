@@ -83,7 +83,7 @@ namespace CabaretClub.Floor
                         var cAnim = customerMover.GetComponent<CustomerCharacterAnimator>();
                         if (cAnim != null) cAnim.ConfigureForCustomer(table.currentCustomer);
                     }
-                    customerMover.WalkToSeat(transform, new Vector3(-0.6f, 0f, 0.9f), () =>
+                    customerMover.WalkToSeat(transform, new Vector3(-0.58f, 0f, 0.86f), () =>
                     {
                         if (table != null) table.OnGuestFinishedWalkIn();
                     });
@@ -112,7 +112,7 @@ namespace CabaretClub.Floor
                             CabaretClub.Customization.PlatinumWardrobeCatalog.ApplyPermanentLookTo3D(hostessMover.gameObject, table.assignedHostess.id);
                         }
                     }
-                    hostessMover.WalkToSeat(transform, new Vector3(0.50f, 0f, 0.78f));
+                    hostessMover.WalkToSeat(transform, new Vector3(0.54f, 0f, 0.82f));
                     hostessMover.TriggerReaction("ReactPos");
                     if (cachedVfx != null) cachedVfx.PlayBoothSparkle(transform.position, new Color(1f, 0.85f, 0.2f));
                     if (customerMover != null)

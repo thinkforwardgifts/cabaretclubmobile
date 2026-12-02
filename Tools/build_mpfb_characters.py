@@ -36,7 +36,7 @@ def clear_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def make_pbr_mat(name, base_color, roughness=0.45, metallic=0.0, subsurface=0.0, normal_path=None):
+def make_pbr_mat(name, base_color, roughness=0.45, metallic=0.0, subsurface=0.0, normal_path=None, albedo_path=None):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -46,12 +46,22 @@ def make_pbr_mat(name, base_color, roughness=0.45, metallic=0.0, subsurface=0.0,
     bsdf.inputs["Metallic"].default_value = metallic
     if subsurface > 0.0 and "Subsurface Weight" in bsdf.inputs:
         bsdf.inputs["Subsurface Weight"].default_value = subsurface
+    if albedo_path and os.path.exists(albedo_path):
+        ate = nt.nodes.new("ShaderNodeTexImage")
+        ate.image = bpy.data.images.load(albedo_path, check_existing=True)
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = 0.55
+        mix.inputs[6].default_value = (*base_color, 1.0)
+        nt.links.new(ate.outputs["Color"], mix.inputs[7])
+        nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
     if normal_path and os.path.exists(normal_path):
         tex = nt.nodes.new("ShaderNodeTexImage")
         tex.image = bpy.data.images.load(normal_path, check_existing=True)
         tex.image.colorspace_settings.name = "Non-Color"
         nmap = nt.nodes.new("ShaderNodeNormalMap")
-        nmap.inputs["Strength"].default_value = 0.65
+        nmap.inputs["Strength"].default_value = 0.72
         nt.links.new(tex.outputs["Color"], nmap.inputs["Color"])
         nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
@@ -570,6 +580,44 @@ def export_fbx(path):
     print("Exported:", path)
 
 
+def build_suit_lapels(rig, suit_col):
+    """Adds crisp tailored 3D V-neck suit lapels & white shirt collar points weighted to `spine_03`."""
+    s3 = rig.data.bones.get("spine_03")
+    cz = s3.head_local.z if s3 else 1.32
+    lapel_mat = make_pbr_mat("Mat_Suit_Lapels", tuple(min(1.0, c * 1.15) for c in suit_col), roughness=0.48, normal_path=os.path.join(PBR_DIR, "suit_wool_normal.png"))
+    collar_mat = make_pbr_mat("Mat_Shirt_Collar", (0.94, 0.92, 0.89), roughness=0.55)
+
+    bm = bmesh.new()
+    for side in (-1.0, 1.0):
+        res = bmesh.ops.create_cube(bm, size=1.0)
+        for v in res["verts"]:
+            v.co.x = v.co.x * 0.048 + side * 0.068
+            v.co.y = v.co.y * 0.016 - 0.134
+            v.co.z = v.co.z * 0.24 + (cz - 0.03)
+            # Taper inward toward sternum V
+            v.co.x -= side * (0.12 - (v.co.z - (cz - 0.15))) * 0.14
+    me = bpy.data.meshes.new("Lapels_Mesh")
+    bm.to_mesh(me); bm.free()
+    obj = bpy.data.objects.new("Modular_SuitLapels", me)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(lapel_mat)
+    weight_to_bone(obj, rig, "spine_03")
+
+    bm2 = bmesh.new()
+    for side in (-1.0, 1.0):
+        res = bmesh.ops.create_cube(bm2, size=1.0)
+        for v in res["verts"]:
+            v.co.x = v.co.x * 0.036 + side * 0.046
+            v.co.y = v.co.y * 0.014 - 0.118
+            v.co.z = v.co.z * 0.052 + (cz + 0.088)
+    me2 = bpy.data.meshes.new("Collar_Mesh")
+    bm2.to_mesh(me2); bm2.free()
+    obj2 = bpy.data.objects.new("Modular_ShirtCollar", me2)
+    bpy.context.collection.objects.link(obj2)
+    obj2.data.materials.append(collar_mat)
+    weight_to_bone(obj2, rig, "spine_03")
+
+
 def build_hostess_variant(filename, hair_style, hair_col, dress_col, lip_col, tiara=False, necklace=True):
     clear_scene()
     macro = TargetService.get_default_macro_info_dict()
@@ -578,13 +626,15 @@ def build_hostess_variant(filename, hair_style, hair_col, dress_col, lip_col, ti
     bm_obj = HumanService.create_human(mask_helpers=True, detailed_helpers=False, extra_vertex_groups=False, feet_on_ground=True, scale=0.1, macro_detail_dict=macro)
     bm_obj.name = "Body_Skin"
     bm_obj.data.materials.clear()
-    bm_obj.data.materials.append(make_pbr_mat("Mat_Skin_Hostess", (0.87, 0.68, 0.57), roughness=0.42, subsurface=0.16))
+    bm_obj.data.materials.append(make_pbr_mat("Mat_Skin_Hostess", (0.87, 0.68, 0.57), roughness=0.42, subsurface=0.16,
+                                              normal_path=os.path.join(PBR_DIR, "skin_normal.png"),
+                                              albedo_path=os.path.join(PBR_DIR, "skin_hostess_albedo.png")))
 
     rig = HumanService.add_builtin_rig(bm_obj, "game_engine", import_weights=True)
     rig.name = "Hostess_Rig"
 
-    velvet_norm = os.path.join(PBR_DIR, "velvet_normal.png")
-    gown_mat = make_pbr_mat("Mat_Dress_Velvet", dress_col, roughness=0.46, metallic=0.08, normal_path=velvet_norm)
+    satin_norm = os.path.join(PBR_DIR, "gown_satin_normal.png")
+    gown_mat = make_pbr_mat("Mat_Dress_Velvet", dress_col, roughness=0.40, metallic=0.10, normal_path=satin_norm)
     dress_obj = duplicate_body_region(bm_obj, "Modular_Dress", z_min=0.54, z_max=1.30, inflate=0.011, mat=gown_mat, x_limit=0.22)
     bind_mesh_to_rig(dress_obj, bm_obj, rig)
 
@@ -607,7 +657,9 @@ def build_customer_variant(filename, age, weight, muscle, hair_style, hair_col, 
     bm_obj = HumanService.create_human(mask_helpers=True, detailed_helpers=False, extra_vertex_groups=False, feet_on_ground=True, scale=0.1, macro_detail_dict=macro)
     bm_obj.name = "Body_Skin"
     bm_obj.data.materials.clear()
-    bm_obj.data.materials.append(make_pbr_mat("Mat_Skin_Customer", skin_col, roughness=0.48, subsurface=0.12))
+    bm_obj.data.materials.append(make_pbr_mat("Mat_Skin_Customer", skin_col, roughness=0.48, subsurface=0.12,
+                                              normal_path=os.path.join(PBR_DIR, "skin_normal.png"),
+                                              albedo_path=os.path.join(PBR_DIR, "skin_customer_albedo.png")))
 
     rig = HumanService.add_builtin_rig(bm_obj, "game_engine", import_weights=True)
     rig.name = "Customer_Rig"
@@ -616,12 +668,13 @@ def build_customer_variant(filename, age, weight, muscle, hair_style, hair_col, 
     shirt_obj = duplicate_body_region(bm_obj, "Modular_Shirt", z_min=0.92, z_max=1.44, inflate=0.007, mat=shirt_mat, x_limit=0.22 if not is_bartender else None)
     bind_mesh_to_rig(shirt_obj, bm_obj, rig)
 
-    velvet_norm = os.path.join(PBR_DIR, "velvet_normal.png")
-    suit_mat = make_pbr_mat("Mat_Suit_Jacket", suit_col, roughness=0.66, normal_path=velvet_norm)
+    suit_norm = os.path.join(PBR_DIR, "suit_wool_normal.png")
+    suit_alb  = os.path.join(PBR_DIR, "suit_pinstripe_albedo.png" if "VIP" in filename else "suit_wool_albedo.png")
+    suit_mat = make_pbr_mat("Mat_Suit_Jacket", suit_col, roughness=0.62, normal_path=suit_norm, albedo_path=suit_alb)
     jacket_obj = duplicate_body_region(bm_obj, "Modular_SuitJacket", z_min=0.84 if is_bartender else 0.78, z_max=1.42, inflate=0.015, mat=suit_mat, x_limit=0.23 if is_bartender else None)
     bind_mesh_to_rig(jacket_obj, bm_obj, rig)
 
-    pants_mat = make_pbr_mat("Mat_Suit_Trousers", suit_col, roughness=0.70)
+    pants_mat = make_pbr_mat("Mat_Suit_Trousers", suit_col, roughness=0.66, normal_path=suit_norm, albedo_path=suit_alb)
     pants_obj = duplicate_body_region(bm_obj, "Modular_SuitTrousers", z_min=0.08, z_max=0.94, inflate=0.012, mat=pants_mat)
     bind_mesh_to_rig(pants_obj, bm_obj, rig)
 
@@ -631,6 +684,7 @@ def build_customer_variant(filename, age, weight, muscle, hair_style, hair_col, 
 
     build_facial_features(rig, is_female=False, brow_color=hair_col, lip_color=(0.56, 0.34, 0.30))
     build_sculpted_hair(rig, style=hair_style, hair_color=hair_col)
+    build_suit_lapels(rig, suit_col)
     if not open_collar:
         build_necktie(rig, tie_color=tie_col, bowtie=is_bartender)
 

@@ -21,7 +21,7 @@ namespace CabaretClub.Audio
         private AudioClip sfxGuestArrive, sfxAssignConfirm, sfxMatchPos, sfxMatchNeg;
         private AudioClip sfxCashRegister, sfxFeverBurst, sfxTimerWarn;
         private AudioClip sfxUiClick, sfxUiConfirm, sfxUiTransition;
-        private AudioClip sfxGlassPour, sfxGlassClink, sfxFabricSeat;
+        private AudioClip sfxGlassPour, sfxGlassClink, sfxFabricSeat, sfxFootstep, sfxLeatherCreak;
 
         private bool wasFever = false;
         private float glassAmbienceTimer = 7f;
@@ -48,6 +48,8 @@ namespace CabaretClub.Audio
             sfxGlassPour     = Resources.Load<AudioClip>("Audio/SFX/SFX_Glass_Pour_Whisky");
             sfxGlassClink    = Resources.Load<AudioClip>("Audio/SFX/SFX_Glass_Clink_Toast");
             sfxFabricSeat    = Resources.Load<AudioClip>("Audio/SFX/SFX_Fabric_Seat_Rustle");
+            sfxFootstep      = Resources.Load<AudioClip>("Audio/SFX/SFX_Footstep_Carpet");
+            sfxLeatherCreak  = Resources.Load<AudioClip>("Audio/SFX/SFX_Booth_Leather_Creak");
 
             if (ambRoomTone != null)
             {
@@ -132,9 +134,11 @@ namespace CabaretClub.Audio
             }
         }
 
-        public void PlayUiClick()      => Play(sfxUiClick, 0.60f);
+        public void PlayUiClick()      => Play(sfxUiClick, 0.55f);
         public void PlayUiConfirm()    => Play(sfxUiConfirm, 0.72f);
         public void PlayUiTransition() => Play(sfxUiTransition, 0.50f);
+        public void PlayFootstep()     => Play(sfxFootstep, 0.28f);
+        public void PlaySeatSettle()   { Play(sfxFabricSeat, 0.36f); Play(sfxLeatherCreak, 0.30f); }
 
         private void Play(AudioClip clip, float vol)
         {

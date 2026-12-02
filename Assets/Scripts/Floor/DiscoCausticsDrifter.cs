@@ -13,12 +13,15 @@ namespace CabaretClub.Floor
 
         private Renderer rend;
         private MaterialPropertyBlock mpb;
+        private CabaretClub.Core.ClubGameManager cachedGm;
+        private float accumTime = 0f;
         private static readonly int BaseMapStId = Shader.PropertyToID("_BaseMap_ST");
 
         private void Awake()
         {
             rend = GetComponent<Renderer>();
             mpb = new MaterialPropertyBlock();
+            cachedGm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
         }
 
         private void Update()
@@ -26,9 +29,10 @@ namespace CabaretClub.Floor
             if (rend == null) rend = GetComponent<Renderer>();
             if (rend == null) return;
             if (mpb == null) mpb = new MaterialPropertyBlock();
-            float t = Time.time;
-            float ox = (t * driftSpeed.x) % 1f;
-            float oy = (t * driftSpeed.y) % 1f;
+            float speedMult = (cachedGm != null && cachedGm.isFeverActive) ? 2.4f : 1.0f;
+            accumTime += Time.deltaTime * speedMult;
+            float ox = (accumTime * driftSpeed.x) % 1f;
+            float oy = (accumTime * driftSpeed.y) % 1f;
             rend.GetPropertyBlock(mpb);
             mpb.SetVector(BaseMapStId, new Vector4(tiling.x, tiling.y, ox, oy));
             rend.SetPropertyBlock(mpb);

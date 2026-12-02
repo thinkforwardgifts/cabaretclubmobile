@@ -46,6 +46,10 @@ namespace CabaretClub.UI
         private int dressUpItemIdx = 0;
         private int recruitIdx = 0;
         private GameObject subNavRow;
+        private GameObject visualPreviewRoot;
+        private Image previewPortraitImg;
+        private Image previewBorderImg;
+        private Image previewSwatchImg;
         private readonly DressUp3DSlot[] dressUpSlots = {
             DressUp3DSlot.Dress, DressUp3DSlot.Hairstyle, DressUp3DSlot.Makeup,
             DressUp3DSlot.Tiara, DressUp3DSlot.Glasses, DressUp3DSlot.Earrings, DressUp3DSlot.Necklace
@@ -270,6 +274,41 @@ namespace CabaretClub.UI
         private void ClearSubNav()
         {
             if (subNavRow != null) { Destroy(subNavRow); subNavRow = null; }
+            if (visualPreviewRoot != null) visualPreviewRoot.SetActive(false);
+        }
+
+        private void ShowVisualPreview(string portraitId, Color frameAccent, Color swatchColor)
+        {
+            if (manageModalRoot == null) return;
+            if (visualPreviewRoot == null)
+            {
+                visualPreviewRoot = new GameObject("VisualPreviewCard", typeof(RectTransform));
+                visualPreviewRoot.transform.SetParent(manageModalRoot.transform, false);
+                var rt = visualPreviewRoot.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.73f, 0.56f);
+                rt.anchorMax = new Vector2(0.95f, 0.81f);
+                rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+                previewBorderImg = visualPreviewRoot.AddComponent<Image>();
+
+                var pObj = new GameObject("Portrait", typeof(RectTransform));
+                pObj.transform.SetParent(visualPreviewRoot.transform, false);
+                var prt = pObj.GetComponent<RectTransform>();
+                prt.anchorMin = new Vector2(0.06f, 0.06f); prt.anchorMax = new Vector2(0.94f, 0.94f);
+                prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
+                previewPortraitImg = pObj.AddComponent<Image>();
+                previewPortraitImg.preserveAspect = true;
+
+                var swObj = new GameObject("SwatchChip", typeof(RectTransform));
+                swObj.transform.SetParent(visualPreviewRoot.transform, false);
+                var srt = swObj.GetComponent<RectTransform>();
+                srt.anchorMin = new Vector2(0.72f, 0.04f); srt.anchorMax = new Vector2(0.98f, 0.30f);
+                srt.offsetMin = Vector2.zero; srt.offsetMax = Vector2.zero;
+                previewSwatchImg = swObj.AddComponent<Image>();
+            }
+            visualPreviewRoot.SetActive(true);
+            if (previewPortraitImg != null) previewPortraitImg.sprite = PortraitCache.Get(portraitId);
+            if (previewBorderImg != null) previewBorderImg.color = Color.Lerp(Color.white, frameAccent, 0.65f);
+            if (previewSwatchImg != null) previewSwatchImg.color = swatchColor;
         }
 
         private void BuildSubNav((string label, System.Action onClick)[] buttons)
@@ -328,6 +367,8 @@ namespace CabaretClub.UI
             string priceTag = PlatinumWardrobeCatalog.FreeTestMode ? $"FREE (Reg. ¥{p.hireCost:N0})" : $"¥{p.hireCost:N0}";
 
             if (manageTitleText != null) manageTitleText.text = $"Recruit ({recruitIdx + 1}/{all.Count}) · {p.tier} Tier";
+            Color tierCol = p.tier == RecruitTier.Gold ? new Color(1f, 0.84f, 0.2f) : p.tier == RecruitTier.Silver ? new Color(0.80f, 0.86f, 0.96f) : new Color(0.78f, 0.50f, 0.28f);
+            ShowVisualPreview(p.id, tierCol, p.fixedDressColor);
             if (manageBodyText != null)
             {
                 manageBodyText.text =
@@ -391,6 +432,7 @@ namespace CabaretClub.UI
             string priceTag = PlatinumWardrobeCatalog.FreeTestMode ? $"FREE (Reg. ¥{item.price:N0})" : $"¥{item.price:N0}";
 
             if (manageTitleText != null) manageTitleText.text = $"Dressing Room · {ace.displayName} (Platinum)";
+            ShowVisualPreview(ace.id, PlatinumWardrobeCatalog.GetPortraitAccentColor(ace.id, new Color(1f, 0.84f, 0.25f)), item.primaryColor);
             if (manageBodyText != null)
             {
                 manageBodyText.text =

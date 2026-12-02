@@ -35,6 +35,8 @@ namespace CabaretClub.UI
         {
             if (selectable != null && !selectable.IsInteractable()) return;
             transform.localScale = restScale * pressedScale;
+            if (CabaretClub.Audio.ClubAudioEvents.Instance != null)
+                CabaretClub.Audio.ClubAudioEvents.Instance.PlayUiClick();
         }
 
         public void OnPointerUp(PointerEventData eventData)

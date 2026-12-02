@@ -386,6 +386,21 @@ namespace CabaretClub.Editor
                 }
                 if (Mathf.Abs(cx) > 3.5f || cx > 13f)
                     CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 4.2f, 1.4f), new Color(1f, 0.80f, 0.50f), 11f, 15f);
+                // Soft warm amber volumetric halo orb around each crystal chandelier for Yakuza 0 late-night haze
+                var halo = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                halo.name = "ChandelierHazeHalo";
+                halo.transform.SetParent(chand.transform, false);
+                halo.transform.localPosition = new Vector3(cx, 4.62f, 1.95f);
+                halo.transform.localScale = Vector3.one * 1.45f;
+                Object.DestroyImmediate(halo.GetComponent<Collider>());
+                var hMat = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+                hMat.SetColor("_BaseColor", new Color(1.0f, 0.78f, 0.42f, 0.085f));
+                hMat.SetFloat("_Surface", 1f);
+                hMat.SetFloat("_Blend", 2f);
+                hMat.SetFloat("_ZWrite", 0f);
+                hMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                hMat.renderQueue = 3100;
+                halo.GetComponent<Renderer>().sharedMaterial = hMat;
             }
 
             var lightObj = new GameObject("ClubSpotlight", typeof(Light));
@@ -1122,6 +1137,9 @@ namespace CabaretClub.Editor
                     new Color(1.00f, 0.73f, 0.40f)
                 };
                 CreatePointLight(boothObj.transform, "BoothTablePoolLight", new Vector3(0.35f, 1.22f, -0.15f), boothLampKelvins[i % boothLampKelvins.Length], 2.15f, 3.1f);
+                // Subtle warm back-rim light on back-row booths so seated 3D hostesses & guests separate cleanly from dark velvet backrests
+                if (row == 0)
+                    CreatePointLight(boothObj.transform, "BoothBackRimLight", new Vector3(0f, 1.95f, 1.55f), new Color(1.0f, 0.78f, 0.45f), 1.55f, 3.2f);
 
                 // Grounded furniture contact shadow beneath booth base & pedestal table (anchors booth into high-pile carpet)
                 var csTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/PBR/contact_shadow.png");

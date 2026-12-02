@@ -21,6 +21,7 @@ namespace CabaretClub.Floor
         private bool isSettlingInSeat = false;
         private bool isWalkingOut = false;
         private float currentAnimSpeed = 0f;
+        private float footstepTimer = 0.25f;
         private System.Action onSeatedCallback;
 
         private void Awake()
@@ -112,6 +113,8 @@ namespace CabaretClub.Floor
                     isSettlingInSeat = false;
                     isSeated = true;
                     SetAnim(0f, true);
+                    if (CabaretClub.Audio.ClubAudioEvents.Instance != null)
+                        CabaretClub.Audio.ClubAudioEvents.Instance.PlaySeatSettle();
                     onSeatedCallback?.Invoke();
                     onSeatedCallback = null;
                 }
@@ -150,6 +153,18 @@ namespace CabaretClub.Floor
             float targetSpeed = (waypoints.Count == 0 && dist < 0.9f && !isWalkingOut) ? Mathf.Lerp(0.35f, 1.0f, dist / 0.9f) : 1.0f;
             currentAnimSpeed = Mathf.MoveTowards(currentAnimSpeed, targetSpeed, Time.deltaTime * 4f);
             SetAnim(currentAnimSpeed, false);
+
+            // Subtle carpet footstep foley synced to natural walking cadence
+            if (isCustomer && currentAnimSpeed > 0.25f)
+            {
+                footstepTimer -= Time.deltaTime;
+                if (footstepTimer <= 0f)
+                {
+                    footstepTimer = 0.52f;
+                    if (CabaretClub.Audio.ClubAudioEvents.Instance != null)
+                        CabaretClub.Audio.ClubAudioEvents.Instance.PlayFootstep();
+                }
+            }
 
             Vector3 move = dir.normalized * (walkSpeed * currentAnimSpeed * Time.deltaTime);
             if (move.magnitude > dist) move = dir;
