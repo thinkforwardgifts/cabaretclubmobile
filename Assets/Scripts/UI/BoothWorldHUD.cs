@@ -18,16 +18,27 @@ namespace CabaretClub.UI
         public TMP_Text compatibilityBadge;
 
         private Camera mainCam;
+        private Club3DCameraController camCtrl;
+        public GameObject hudPanelRoot;
 
         private void Start()
         {
             mainCam = Camera.main;
+            if (mainCam != null) camCtrl = mainCam.GetComponent<Club3DCameraController>();
         }
 
         private void LateUpdate()
         {
             if (mainCam != null)
                 transform.rotation = mainCam.transform.rotation;
+
+            if (hudPanelRoot != null && table != null)
+            {
+                bool showcase = camCtrl != null && camCtrl.cinematicShowcase;
+                bool active = !showcase && table.currentState != TableState.Empty;
+                if (hudPanelRoot.activeSelf != active)
+                    hudPanelRoot.SetActive(active);
+            }
 
             if (compatibilityBadge != null && table != null && benchUI != null)
             {

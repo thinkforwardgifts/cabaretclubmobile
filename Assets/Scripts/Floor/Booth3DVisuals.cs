@@ -40,7 +40,12 @@ namespace CabaretClub.Floor
             if (hostessMover != null && hasHostess != prevHasHostess)
             {
                 if (hasHostess) hostessMover.WalkToSeat(transform, new Vector3(0.6f, 0f, 0.9f));
-                else hostessMover.WalkOut();
+                else
+                {
+                    hostessMover.WalkOut();
+                    var vfx = FindAnyObjectByType<ClubVFXManager>();
+                    if (vfx != null) vfx.PlayBoothSparkle(transform.position, new Color(1f, 0.85f, 0.2f));
+                }
                 prevHasHostess = hasHostess;
             }
 

@@ -169,6 +169,35 @@ namespace CabaretClub.Editor
             l.intensity = 0.55f;
             l.color = new Color(0.95f, 0.82f, 0.96f);
 
+            // Studio ReflectionProbe for real marble/chrome/glass reflections
+            var probeObj = new GameObject("ClubReflectionProbe", typeof(ReflectionProbe));
+            probeObj.transform.SetParent(room.transform, false);
+            probeObj.transform.localPosition = new Vector3(3f, 3.5f, 0f);
+            var probe = probeObj.GetComponent<ReflectionProbe>();
+            probe.mode = ReflectionProbeMode.Realtime;
+            probe.refreshMode = ReflectionProbeRefreshMode.OnAwake;
+            probe.size = new Vector3(48f, 12f, 24f);
+            probe.intensity = 1.15f;
+
+            // 2 Fever Disco Spotlight Beams
+            var beamPivots = new Transform[2];
+            for (int bi = 0; bi < 2; bi++)
+            {
+                var bp = new GameObject($"FeverBeamPivot_{bi}");
+                bp.transform.SetParent(room.transform, false);
+                bp.transform.localPosition = new Vector3(bi == 0 ? -6f : 12f, 6.8f, 0f);
+                var beam = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                beam.name = "Beam";
+                Object.DestroyImmediate(beam.GetComponent<Collider>());
+                beam.transform.SetParent(bp.transform, false);
+                beam.transform.localPosition = new Vector3(0f, -3.5f, 0f);
+                beam.transform.localScale = new Vector3(0.45f, 3.8f, 0.45f);
+                var bMat = MakeMat(bi == 0 ? new Color(1f, 0.2f, 0.7f, 0.25f) : new Color(0f, 0.9f, 1f, 0.25f), emission: 2.2f);
+                beam.GetComponent<Renderer>().sharedMaterial = bMat;
+                bp.SetActive(false);
+                beamPivots[bi] = bp.transform;
+            }
+
             // 3. GameManager
             var gmObj = new GameObject("GameManager");
             var gm = gmObj.AddComponent<ClubGameManager>();
@@ -192,6 +221,9 @@ namespace CabaretClub.Editor
             var lightCtrl = gmObj.AddComponent<ClubLightingController>();
             lightCtrl.gameManager = gm;
             lightCtrl.mainClubLight = l;
+            var vfxMgr = gmObj.AddComponent<ClubVFXManager>();
+            vfxMgr.gameManager = gm;
+            vfxMgr.feverBeamPivots = beamPivots;
 
             if (Object.FindAnyObjectByType<EventSystem>() == null)
             {
@@ -349,12 +381,19 @@ namespace CabaretClub.Editor
             signalPopup.panelRoot = signalPopupObj;
             CreateText(signalPopupObj.transform, "Header", "Table Request!", 30, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.80f), new Vector2(0.95f, 0.96f));
             signalPopup.guestGlassBtn = CreateButton(signalPopupObj.transform, "GuestGlass", "Guest Glass", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.05f, 0.45f), new Vector2(0.34f, 0.74f));
+            AddButtonIcon(signalPopup.guestGlassBtn, "Icon_Cocktail");
             signalPopup.ladysGlassBtn = CreateButton(signalPopupObj.transform, "LadysGlass", "Lady's Glass", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.36f, 0.45f), new Vector2(0.65f, 0.74f));
+            AddButtonIcon(signalPopup.ladysGlassBtn, "Icon_Cocktail");
             signalPopup.iceBtn        = CreateButton(signalPopupObj.transform, "Ice",        "Ice",          new Color(0.32f, 0.12f, 0.45f), new Vector2(0.67f, 0.45f), new Vector2(0.95f, 0.74f));
+            AddButtonIcon(signalPopup.iceBtn, "Icon_Ice");
             signalPopup.ashtrayBtn    = CreateButton(signalPopupObj.transform, "Ashtray",    "Ashtray",      new Color(0.32f, 0.12f, 0.45f), new Vector2(0.05f, 0.10f), new Vector2(0.34f, 0.39f));
+            AddButtonIcon(signalPopup.ashtrayBtn, "Icon_Cigar");
             signalPopup.menuBtn       = CreateButton(signalPopupObj.transform, "Menu",       "Menu",         new Color(0.32f, 0.12f, 0.45f), new Vector2(0.36f, 0.22f), new Vector2(0.65f, 0.46f));
+            AddButtonIcon(signalPopup.menuBtn, "Icon_Menu");
             signalPopup.towelBtn      = CreateButton(signalPopupObj.transform, "Towel",      "Towel",        new Color(0.32f, 0.12f, 0.45f), new Vector2(0.67f, 0.22f), new Vector2(0.95f, 0.46f));
+            AddButtonIcon(signalPopup.towelBtn, "Icon_Towel");
             signalPopup.serveDrinkBtn = CreateButton(signalPopupObj.transform, "ServeDrink", "Serve Drink/Cigar", new Color(0.85f, 0.60f, 0f), new Vector2(0.05f, 0.04f), new Vector2(0.36f, 0.18f));
+            AddButtonIcon(signalPopup.serveDrinkBtn, "Icon_Champagne");
             signalPopup.scoldRowdyBtn = CreateButton(signalPopupObj.transform, "Scold",      "Scold Rowdy",  new Color(0.75f, 0.12f, 0.25f), new Vector2(0.38f, 0.04f), new Vector2(0.66f, 0.18f));
             signalPopup.securityBtn   = CreateButton(signalPopupObj.transform, "Security",   "Call Security",new Color(0.45f, 0.08f, 0.18f), new Vector2(0.68f, 0.04f), new Vector2(0.95f, 0.18f));
             signalPopup.progression = gm.progression;
@@ -573,6 +612,7 @@ namespace CabaretClub.Editor
                 whud.table = tc;
                 whud.benchUI = bench;
                 whud.tableUI = tui;
+                whud.hudPanelRoot = wPanel;
                 whud.compatibilityBadge = CreateText(wPanel.transform, "Compat", "◎", 34, Color.yellow, new Vector2(0.02f, 0.68f), new Vector2(0.24f, 0.98f));
             }
 
@@ -604,6 +644,16 @@ namespace CabaretClub.Editor
                     Vector4 border = uiName.StartsWith("Bar_") || uiName == "Badge_Circle" ? new Vector4(14, 14, 14, 14) : new Vector4(24, 24, 24, 24);
                     if (imp.spriteBorder != border) { imp.spriteBorder = border; dirty = true; }
                     if (dirty) imp.SaveAndReimport();
+                }
+            }
+            foreach (var icName in new[] { "Icon_Champagne", "Icon_Cocktail", "Icon_Ice", "Icon_Cigar", "Icon_Menu", "Icon_Towel", "Icon_Crown", "Icon_Heart", "Icon_Dress" })
+            {
+                string path = $"Assets/Resources/UI/Icons/{icName}.png";
+                var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (imp != null && imp.textureType != TextureImporterType.Sprite)
+                {
+                    imp.textureType = TextureImporterType.Sprite;
+                    imp.SaveAndReimport();
                 }
             }
         }
@@ -709,6 +759,21 @@ namespace CabaretClub.Editor
             var btn = obj.AddComponent<Button>();
             CreateText(obj.transform, "Label", label, 20, Color.white, Vector2.zero, Vector2.one);
             return btn;
+        }
+        private static void AddButtonIcon(Button btn, string iconName)
+        {
+            if (btn == null) return;
+            var sp = Resources.Load<Sprite>($"UI/Icons/{iconName}");
+            if (sp == null) return;
+            var iconObj = new GameObject("Icon", typeof(RectTransform));
+            iconObj.transform.SetParent(btn.transform, false);
+            SetAnchors(iconObj, new Vector2(0.06f, 0.16f), new Vector2(0.28f, 0.84f));
+            var img = iconObj.AddComponent<Image>();
+            img.sprite = sp;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            var lbl = btn.transform.Find("Label");
+            if (lbl != null) SetAnchors(lbl.gameObject, new Vector2(0.28f, 0f), new Vector2(0.96f, 1f));
         }
         private static Slider CreateSlider(Transform parent, string name, Color fillColor, Vector2 min, Vector2 max)
         {
