@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using TMPro;
 using CabaretClub.Core;
 
@@ -18,6 +19,7 @@ namespace CabaretClub.UI
         public ClubProgressionManager progression;
         public CinematicIntroDirector introDirector;
         public GameObject[] gameplayHudObjects;
+        public string gameplaySceneName = "";
 
         public Button continueBtn;
         public Button newGameBtn;
@@ -90,6 +92,11 @@ namespace CabaretClub.UI
 
         private void EnterOffice()
         {
+            if (!string.IsNullOrEmpty(gameplaySceneName))
+            {
+                SceneManager.LoadScene(gameplaySceneName);
+                return;
+            }
             if (titleRoot != null) titleRoot.SetActive(false);
             if (titleWorldRoot != null) titleWorldRoot.SetActive(false);
             if (introRoot != null) introRoot.SetActive(false);

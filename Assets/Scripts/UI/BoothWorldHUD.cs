@@ -16,6 +16,9 @@ namespace CabaretClub.UI
         public HostessBenchUI benchUI;
         public TableUI tableUI;
         public TMP_Text compatibilityBadge;
+        public TMP_Text preferenceBadge;
+        public TMP_Text affluenceBadge;
+        public TMP_Text moodFaceBadge;
 
         private Camera mainCam;
         private Club3DCameraController camCtrl;
@@ -38,6 +41,50 @@ namespace CabaretClub.UI
                 bool active = !showcase && table.currentState != TableState.Empty;
                 if (hudPanelRoot.activeSelf != active)
                     hudPanelRoot.SetActive(active);
+                if (!active) return;
+            }
+
+            if (table != null && table.currentCustomer != null)
+            {
+                var c = table.currentCustomer;
+                if (preferenceBadge != null)
+                {
+                    preferenceBadge.text = c.preferredTrait.ToString().ToUpper();
+                    preferenceBadge.color = c.preferredTrait switch
+                    {
+                        CabaretClub.Core.AppealTrait.Sexy   => new Color(1f, 0.18f, 0.34f),
+                        CabaretClub.Core.AppealTrait.Beauty => new Color(1f, 0.84f, 0f),
+                        CabaretClub.Core.AppealTrait.Cute   => new Color(0.22f, 0.72f, 1f),
+                        CabaretClub.Core.AppealTrait.Funny  => new Color(1f, 0.62f, 0.11f),
+                        CabaretClub.Core.AppealTrait.Classy => new Color(0.75f, 0.35f, 0.95f),
+                        _                                   => new Color(0.18f, 0.86f, 0.45f)
+                    };
+                }
+                if (affluenceBadge != null)
+                {
+                    affluenceBadge.text = c.tier switch
+                    {
+                        CabaretClub.Core.CustomerTier.MegaRich => "MEGA-RICH",
+                        CabaretClub.Core.CustomerTier.Wealthy  => "WEALTHY",
+                        CabaretClub.Core.CustomerTier.Poor     => "POOR",
+                        _                                      => "AVERAGE"
+                    };
+                    affluenceBadge.color = c.tier switch
+                    {
+                        CabaretClub.Core.CustomerTier.MegaRich => new Color(1f, 0.84f, 0f),
+                        CabaretClub.Core.CustomerTier.Wealthy  => new Color(0.25f, 0.90f, 1f),
+                        CabaretClub.Core.CustomerTier.Poor     => new Color(0.7f, 0.7f, 0.75f),
+                        _                                      => new Color(1f, 0.95f, 0.88f)
+                    };
+                }
+                if (moodFaceBadge != null)
+                {
+                    float m = table.customerMood;
+                    if (m >= 82f)      { moodFaceBadge.text = "PERFECT"; moodFaceBadge.color = new Color(0.75f, 0.35f, 0.95f); }
+                    else if (m >= 55f) { moodFaceBadge.text = "HAPPY";   moodFaceBadge.color = new Color(1f, 0.84f, 0.12f); }
+                    else if (m >= 32f) { moodFaceBadge.text = "OK";      moodFaceBadge.color = new Color(0.78f, 0.78f, 0.82f); }
+                    else               { moodFaceBadge.text = "ANGRY";   moodFaceBadge.color = new Color(1f, 0.22f, 0.28f); }
+                }
             }
 
             if (compatibilityBadge != null && table != null && benchUI != null)

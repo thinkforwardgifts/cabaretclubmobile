@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -19,10 +20,46 @@ namespace CabaretClub.Editor
 {
     public static class Cabaret3DSceneBuilder
     {
+        [MenuItem("CabaretClub/Build Separate Scenes (TitleScreen + Gameplay)")]
+        public static void BuildSeparateScenes()
+        {
+            const string titlePath = "Assets/Scenes/TitleScreen.unity";
+            const string gameplayPath = "Assets/Scenes/Gameplay.unity";
+
+            // 1. Build & Save Gameplay Scene (starts directly in Club Office Management Hub)
+            var gpScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            Build3DClubScene();
+            var gpTitle = GameObject.Find("TitleScreen");
+            if (gpTitle != null) Object.DestroyImmediate(gpTitle);
+            var gpPlaques = GameObject.Find("TitlePlaques3D");
+            if (gpPlaques != null) Object.DestroyImmediate(gpPlaques);
+            var gpOffice = Object.FindAnyObjectByType<ClubOfficeScreen>(FindObjectsInactive.Include);
+            if (gpOffice != null && gpOffice.officeRoot != null)
+                gpOffice.officeRoot.SetActive(true);
+            EditorSceneManager.SaveScene(gpScene, gameplayPath);
+
+            // 2. Build & Save TitleScreen Scene (loads "Gameplay" on Start Game / Continue)
+            var titleScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            Build3DClubScene();
+            var tUI = Object.FindAnyObjectByType<TitleScreenUI>(FindObjectsInactive.Include);
+            if (tUI != null) tUI.gameplaySceneName = "Gameplay";
+            EditorSceneManager.SaveScene(titleScene, titlePath);
+
+            // 3. Register both scenes in Build Settings (TitleScreen = 0, Gameplay = 1)
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(titlePath, true),
+                new EditorBuildSettingsScene(gameplayPath, true)
+            };
+            AssetDatabase.SaveAssets();
+            Debug.Log("[CabaretClub] Built Separate Scenes: TitleScreen (0) -> Gameplay (1) and registered in Build Settings! Press Play!");
+        }
+
         [MenuItem("CabaretClub/Build 3D Club Scene")]
         public static void Build3DClubScene()
         {
             ConfigureGeneratedTexturesAndSprites();
+            EnsureUrpSSAOEnabled();
 
             foreach (var name in new[] { "GameManager", "Canvas", "Club3DRoom" })
             {
@@ -552,14 +589,34 @@ namespace CabaretClub.Editor
                 var sprite = Resources.Load<Sprite>($"Portraits/{portraitIds[i]}");
                 if (sprite != null) portImg.sprite = sprite;
 
-                var nameTxt = CreateText(cardObj.transform, "Name", $"Hostess {i + 1}", 16, new Color(1f, 0.95f, 0.85f), new Vector2(0.34f, 0.45f), new Vector2(0.95f, 0.92f));
-                var stamBar = CreateSlider(cardObj.transform, "Stamina", new Color(0.18f, 0.88f, 0.42f), new Vector2(0.34f, 0.14f), new Vector2(0.94f, 0.36f));
+                var nameTxt = CreateText(cardObj.transform, "Name", $"Hostess {i + 1}", 15, new Color(1f, 0.95f, 0.85f), new Vector2(0.34f, 0.62f), new Vector2(0.76f, 0.96f));
+                var rankTxt = CreateText(cardObj.transform, "Rank", i < 5 ? "PLAT" : "GOLD", 12, new Color(1f, 0.84f, 0f), new Vector2(0.76f, 0.64f), new Vector2(0.97f, 0.96f));
+                var miniTxt = CreateText(cardObj.transform, "MiniStats", "T:80 P:75 L:85 S:70", 11, Color.white, new Vector2(0.34f, 0.34f), new Vector2(0.96f, 0.62f));
+                var stamBar = CreateSlider(cardObj.transform, "Stamina", new Color(0.92f, 0.22f, 0.28f), new Vector2(0.34f, 0.10f), new Vector2(0.94f, 0.28f));
                 var hl = CreatePanel(cardObj.transform, "SelectedHighlight", new Color(1f, 0.84f, 0f, 0.30f), "UI/Panel_Glass");
                 SetAnchors(hl, Vector2.zero, Vector2.one);
                 hl.SetActive(false);
 
-                bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, nameText = nameTxt, staminaBar = stamBar, selectedHighlight = hl });
+                bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, nameText = nameTxt, rankBadgeText = rankTxt, miniStatsText = miniTxt, staminaBar = stamBar, selectedHighlight = hl });
             }
+
+            // Selected Hostess 5-Stat Detail Drawer (HP Red, Talk Blue, Party Orange, Love Pink, Skill Green + Looks)
+            var detailPanel = CreatePanel(canvasObj.transform, "SelectedHostessDetail", Color.white, "UI/Panel_Glass");
+            SetAnchors(detailPanel, new Vector2(0.20f, 0.02f), new Vector2(0.76f, 0.20f));
+            bench.selectedDetailRoot = detailPanel;
+            bench.detailNameText  = CreateText(detailPanel.transform, "DetailName", "Hostess", 20, new Color(1f, 0.86f, 0.18f), new Vector2(0.02f, 0.68f), new Vector2(0.38f, 0.95f));
+            bench.detailLooksText = CreateText(detailPanel.transform, "DetailLooks", "Sexy: 80 | Elegant: 80 | Cute: 80 | Funny: 80", 15, new Color(1f, 0.95f, 0.85f), new Vector2(0.39f, 0.68f), new Vector2(0.98f, 0.95f));
+            CreateText(detailPanel.transform, "LblHP",    "HP",    13, new Color(0.95f, 0.28f, 0.32f), new Vector2(0.02f, 0.40f), new Vector2(0.18f, 0.62f));
+            bench.detailHpBar    = CreateSlider(detailPanel.transform, "BarHP",    new Color(0.94f, 0.24f, 0.30f), new Vector2(0.02f, 0.12f), new Vector2(0.18f, 0.36f));
+            CreateText(detailPanel.transform, "LblTalk",  "TALK",  13, new Color(0.22f, 0.72f, 1.00f), new Vector2(0.21f, 0.40f), new Vector2(0.38f, 0.62f));
+            bench.detailTalkBar  = CreateSlider(detailPanel.transform, "BarTalk",  new Color(0.22f, 0.72f, 1.00f), new Vector2(0.21f, 0.12f), new Vector2(0.38f, 0.36f));
+            CreateText(detailPanel.transform, "LblParty", "PARTY", 13, new Color(1.00f, 0.62f, 0.11f), new Vector2(0.41f, 0.40f), new Vector2(0.58f, 0.62f));
+            bench.detailPartyBar = CreateSlider(detailPanel.transform, "BarParty", new Color(1.00f, 0.62f, 0.11f), new Vector2(0.41f, 0.12f), new Vector2(0.58f, 0.36f));
+            CreateText(detailPanel.transform, "LblLove",  "LOVE",  13, new Color(1.00f, 0.18f, 0.34f), new Vector2(0.61f, 0.40f), new Vector2(0.78f, 0.62f));
+            bench.detailLoveBar  = CreateSlider(detailPanel.transform, "BarLove",  new Color(1.00f, 0.18f, 0.34f), new Vector2(0.61f, 0.12f), new Vector2(0.78f, 0.36f));
+            CreateText(detailPanel.transform, "LblSkill", "SKILL", 13, new Color(0.18f, 0.86f, 0.45f), new Vector2(0.81f, 0.40f), new Vector2(0.98f, 0.62f));
+            bench.detailSkillBar = CreateSlider(detailPanel.transform, "BarSkill", new Color(0.18f, 0.86f, 0.45f), new Vector2(0.81f, 0.12f), new Vector2(0.98f, 0.36f));
+            detailPanel.SetActive(false);
 
             var hudArr = new[] { hudObj, benchObj, panLeftBtn.gameObject, panRightBtn.gameObject };
             titleUI.gameplayHudObjects = hudArr;
@@ -584,7 +641,9 @@ namespace CabaretClub.Editor
                     shInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
                     var shAnim = shInst.GetComponent<Animator>() ?? shInst.AddComponent<Animator>();
                     shAnim.runtimeAnimatorController = npcCtrl;
-                    RelaxVRoidPose(shInst.transform);
+                    var idle = shInst.AddComponent<StageHostessIdle>();
+                    idle.welcomingStagePose = (sh == 0);
+                    idle.phaseOffset = sh * 1.4f;
                     if (sh == 0) fullUI.dressUpPreviewHostess = shInst.transform;
                 }
             }
@@ -699,6 +758,9 @@ namespace CabaretClub.Editor
                     host.transform.localPosition = new Vector3(0.6f, 0f, 0.9f);
                     var hAnim = host.GetComponent<Animator>() ?? host.AddComponent<Animator>();
                     hAnim.runtimeAnimatorController = npcCtrl;
+                    var hIdle = host.AddComponent<StageHostessIdle>();
+                    hIdle.welcomingStagePose = false;
+                    hIdle.phaseOffset = i * 0.8f;
                 }
                 else
                 {
@@ -740,11 +802,51 @@ namespace CabaretClub.Editor
                 whud.benchUI = bench;
                 whud.tableUI = tui;
                 whud.hudPanelRoot = wPanel;
-                whud.compatibilityBadge = CreateText(wPanel.transform, "Compat", "◎", 34, Color.yellow, new Vector2(0.02f, 0.68f), new Vector2(0.24f, 0.98f));
+                whud.compatibilityBadge = CreateText(wPanel.transform, "Compat", "◎", 30, Color.yellow, new Vector2(0.02f, 0.68f), new Vector2(0.22f, 0.98f));
+                whud.preferenceBadge = CreateText(wPanel.transform, "Pref", "SEXY", 14, new Color(1f, 0.18f, 0.34f), new Vector2(0.04f, 0.40f), new Vector2(0.36f, 0.66f));
+                whud.affluenceBadge  = CreateText(wPanel.transform, "Tier", "WEALTHY", 13, new Color(1f, 0.84f, 0f), new Vector2(0.36f, 0.40f), new Vector2(0.72f, 0.66f));
+                whud.moodFaceBadge   = CreateText(wPanel.transform, "MoodFace", "HAPPY", 13, new Color(1f, 0.84f, 0.12f), new Vector2(0.72f, 0.40f), new Vector2(0.97f, 0.66f));
             }
 
             Selection.activeGameObject = cam.gameObject;
             Debug.Log("[CabaretClub] 3D Club Scene built! 12 3D Velvet Booths + 3D Camera + 2D HUD ready. Press Play!");
+        }
+
+        private static void EnsureUrpSSAOEnabled()
+        {
+            var ssaoType = typeof(UniversalRenderPipelineAsset).Assembly.GetType("UnityEngine.Rendering.Universal.ScreenSpaceAmbientOcclusion");
+            if (ssaoType == null) return;
+            foreach (var guid in AssetDatabase.FindAssets("t:UniversalRendererData", new[] { "Assets" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var rData = AssetDatabase.LoadAssetAtPath<ScriptableRendererData>(path);
+                if (rData == null) continue;
+                bool exists = false;
+                foreach (var f in rData.rendererFeatures)
+                    if (f != null && f.GetType() == ssaoType) { exists = true; break; }
+                if (!exists)
+                {
+                    var feat = ScriptableObject.CreateInstance(ssaoType) as ScriptableRendererFeature;
+                    if (feat != null)
+                    {
+                        feat.name = "ScreenSpaceAmbientOcclusion";
+                        AssetDatabase.AddObjectToAsset(feat, rData);
+                        var so = new SerializedObject(rData);
+                        var prop = so.FindProperty("m_RendererFeatures");
+                        prop.arraySize++;
+                        prop.GetArrayElementAtIndex(prop.arraySize - 1).objectReferenceValue = feat;
+                        var mapProp = so.FindProperty("m_RendererFeatureMap");
+                        if (mapProp != null)
+                        {
+                            mapProp.arraySize++;
+                            mapProp.GetArrayElementAtIndex(mapProp.arraySize - 1).longValue = feat.GetInstanceID();
+                        }
+                        so.ApplyModifiedPropertiesWithoutUndo();
+                        EditorUtility.SetDirty(rData);
+                        AssetDatabase.SaveAssets();
+                    }
+                }
+            }
         }
 
         private static void ConfigureGeneratedTexturesAndSprites()

@@ -14,6 +14,8 @@ namespace CabaretClub.UI
     {
         public Button selectButton;
         public TMP_Text nameText;
+        public TMP_Text rankBadgeText;
+        public TMP_Text miniStatsText;
         public Slider staminaBar;
         public GameObject selectedHighlight;
         public GameObject busyOverlay;
@@ -33,6 +35,16 @@ namespace CabaretClub.UI
 
         [Header("Selection State")]
         public HostessData selectedHostess;
+
+        [Header("Selected Hostess Detail Panel (5 Color-Coded Bars + Looks)")]
+        public GameObject selectedDetailRoot;
+        public TMP_Text detailNameText;
+        public TMP_Text detailLooksText;
+        public Slider detailHpBar;
+        public Slider detailTalkBar;
+        public Slider detailPartyBar;
+        public Slider detailLoveBar;
+        public Slider detailSkillBar;
 
         private void Start()
         {
@@ -74,6 +86,19 @@ namespace CabaretClub.UI
                 if (slot.nameText != null)
                     slot.nameText.text = hostess.displayName;
 
+                if (slot.rankBadgeText != null)
+                {
+                    string rank = i < 5 ? "PLAT" : i < 10 ? "GOLD" : i < 16 ? "SILV" : "BRNZ";
+                    slot.rankBadgeText.text = rank;
+                    slot.rankBadgeText.color = i < 5 ? new Color(0.85f, 0.96f, 1f) : i < 10 ? new Color(1f, 0.84f, 0f) : new Color(0.82f, 0.82f, 0.88f);
+                }
+
+                if (slot.miniStatsText != null && hostess.stats != null)
+                {
+                    var st = hostess.stats;
+                    slot.miniStatsText.text = $"<color=#38B6FF>T:{st.talk}</color> <color=#FF9F1C>P:{st.party}</color> <color=#FF2D55>L:{st.love}</color> <color=#22C55E>S:{st.skill}</color>";
+                }
+
                 if (slot.staminaBar != null && hostess.maxStamina > 0f)
                     slot.staminaBar.value = hostess.currentStamina / hostess.maxStamina;
 
@@ -85,6 +110,25 @@ namespace CabaretClub.UI
 
                 if (slot.selectButton != null)
                     slot.selectButton.interactable = !isBusy && hostess.currentStamina > 5f;
+            }
+
+            if (selectedDetailRoot != null)
+            {
+                bool showDetail = selectedHostess != null;
+                if (selectedDetailRoot.activeSelf != showDetail)
+                    selectedDetailRoot.SetActive(showDetail);
+                if (showDetail && selectedHostess.stats != null)
+                {
+                    var st = selectedHostess.stats;
+                    if (detailNameText != null) detailNameText.text = $"{selectedHostess.displayName}  (Lv.{selectedHostess.level})";
+                    if (detailLooksText != null)
+                        detailLooksText.text = $"Sexy: {st.sexy}  |  Elegant: {st.beauty}  |  Cute: {st.cute}  |  Funny: {st.funny}";
+                    if (detailHpBar != null && selectedHostess.maxStamina > 0f) detailHpBar.value = selectedHostess.currentStamina / selectedHostess.maxStamina;
+                    if (detailTalkBar != null) detailTalkBar.value = Mathf.Clamp01(st.talk / 120f);
+                    if (detailPartyBar != null) detailPartyBar.value = Mathf.Clamp01(st.party / 120f);
+                    if (detailLoveBar != null) detailLoveBar.value = Mathf.Clamp01(st.love / 120f);
+                    if (detailSkillBar != null) detailSkillBar.value = Mathf.Clamp01(st.skill / 120f);
+                }
             }
         }
 
