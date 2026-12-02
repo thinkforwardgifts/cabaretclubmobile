@@ -19,6 +19,8 @@ namespace CabaretClub.Floor
         private TableState lastLampState = (TableState)(-1);
         private MaterialPropertyBlock lampMpb;
         private ClubVFXManager cachedVfx;
+        private CabaretClub.Core.ClubGameManager cachedGm;
+        private bool wavedForCheckout = false;
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
@@ -27,6 +29,7 @@ namespace CabaretClub.Floor
         {
             lampMpb = new MaterialPropertyBlock();
             cachedVfx = FindAnyObjectByType<ClubVFXManager>();
+            cachedGm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
         }
 
         private void Update()
@@ -68,6 +71,25 @@ namespace CabaretClub.Floor
                     hostessMover.WalkOut();
                 }
                 prevHasHostess = hasHostess;
+            }
+
+            // Drive live customer animation states (Sitting_Idle vs Sitting_Talking, Rowdy, Fever, Checkout Wave)
+            if (customerMover != null && hasGuest)
+            {
+                bool fever = cachedGm != null && cachedGm.isFeverActive;
+                customerMover.SetAnimStates(hasHostess, table.isRowdyEvent, fever);
+
+                bool shouldWave = table.currentState == TableState.ReadyToCheckout ||
+                                  (table.currentState == TableState.WaitingForHostess && !table.isGuestWalkingIn && table.patienceRemaining <= 8f);
+                if (shouldWave && !wavedForCheckout)
+                {
+                    wavedForCheckout = true;
+                    customerMover.TriggerReaction("Wave");
+                }
+                else if (!shouldWave)
+                {
+                    wavedForCheckout = false;
+                }
             }
 
             if (lampRenderer != null && table.currentState != lastLampState)

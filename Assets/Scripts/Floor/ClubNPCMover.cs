@@ -24,6 +24,8 @@ namespace CabaretClub.Floor
         private void Awake()
         {
             anim = GetComponentInChildren<Animator>();
+            // Slight natural speed variation (0.92..1.08) so no two guests animate in robotic lockstep
+            if (anim != null) anim.speed = Random.Range(0.92f, 1.08f);
         }
 
         public void WalkToSeat(Transform boothTransform, Vector3 localSeat, System.Action onArrived = null)
@@ -117,6 +119,14 @@ namespace CabaretClub.Floor
             if (anim == null) return;
             anim.SetFloat("Speed", speed);
             anim.SetBool("IsSitting", sitting);
+        }
+
+        public void SetAnimStates(bool talking, bool rowdy, bool fever)
+        {
+            if (anim == null) return;
+            anim.SetBool("IsTalking", talking);
+            anim.SetBool("IsRowdy", rowdy);
+            anim.SetBool("IsFever", fever);
         }
 
         public void TriggerReaction(string triggerName)
