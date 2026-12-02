@@ -19,13 +19,15 @@ namespace CabaretClub.UI
         public float moneyRollSpeed = 25000f;
         private float displayedMoney = 0f;
 
-        [Header("Shift Timer")]
+        [Header("Shift Timer & Standby")]
         public Slider shiftTimerBar;
         public TMP_Text shiftTimerText;
+        public TMP_Text standbyCountText;
 
         [Header("Fever Gauge")]
         public Slider feverBar;
         public Button feverButton;
+        public TMP_Text feverLevelText;
         public GameObject feverActiveBanner;
         public GameObject feverSlashBanner;
         private bool wasFeverActive = false;
@@ -59,15 +61,31 @@ namespace CabaretClub.UI
             if (shiftTimerText != null)
             {
                 int totalSec = Mathf.Max(0, Mathf.CeilToInt(gameManager.shiftTimeRemaining));
-                shiftTimerText.text = $"{totalSec / 60:00}:{totalSec % 60:00}";
+                shiftTimerText.text = $"Time Left  {totalSec / 60:00}:{totalSec % 60:00}";
             }
 
-            // Fever progress bar & button interactability
+            if (standbyCountText != null)
+            {
+                int total = Mathf.Min(8, gameManager.roster.Count);
+                int busy = 0;
+                foreach (var t in gameManager.tables)
+                    if (t != null && t.currentState != CabaretClub.Floor.TableState.Empty && t.assignedHostess != null)
+                        busy++;
+                int avail = Mathf.Max(0, total - busy);
+                standbyCountText.text = $"Standby  {avail} / {total}";
+            }
+
+            // 3-Level Fever progress bar (0..300) & Lv.0-Lv.3 badge
             if (feverBar != null)
             {
                 feverBar.value = gameManager.isFeverActive
-                    ? (gameManager.feverTimeRemaining / 15f)
-                    : (gameManager.feverGauge / 100f);
+                    ? Mathf.Clamp01(gameManager.feverTimeRemaining / 15f)
+                    : Mathf.Clamp01(gameManager.feverGauge / 300f);
+            }
+            if (feverLevelText != null)
+            {
+                int lv = gameManager.feverGauge >= 300f ? 3 : gameManager.feverGauge >= 200f ? 2 : gameManager.feverGauge >= 100f ? 1 : 0;
+                feverLevelText.text = gameManager.isFeverActive ? "FEVER!" : $"Lv.{lv}";
             }
 
             if (feverButton != null)

@@ -27,6 +27,8 @@ namespace CabaretClub.UI
             if (playing) return;
             onComplete = onFinished;
             playing = true;
+            var lc = FindAnyObjectByType<ClubLightingController>();
+            if (lc != null) lc.suspended = true;
             CaptureLights();
             StopAllCoroutines();
             StartCoroutine(RunCutscene());
@@ -58,6 +60,8 @@ namespace CabaretClub.UI
             playing = false;
             StopAllCoroutines();
             SetLightsScale(1f);
+            var lc = FindAnyObjectByType<ClubLightingController>();
+            if (lc != null) lc.suspended = false;
             if (bannerGroup != null) bannerGroup.alpha = 0f;
             if (cameraController != null)
             {

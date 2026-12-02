@@ -38,6 +38,8 @@ namespace CabaretClub.UI
 
         [Header("Selected Hostess Detail Panel (5 Color-Coded Bars + Looks)")]
         public GameObject selectedDetailRoot;
+        public Image detailPortrait;
+        public TMP_Text detailRankText;
         public TMP_Text detailNameText;
         public TMP_Text detailLooksText;
         public Slider detailHpBar;
@@ -120,7 +122,19 @@ namespace CabaretClub.UI
                 if (showDetail && selectedHostess.stats != null)
                 {
                     var st = selectedHostess.stats;
-                    if (detailNameText != null) detailNameText.text = $"{selectedHostess.displayName}  (Lv.{selectedHostess.level})";
+                    int rosterIdx = gameManager.roster.IndexOf(selectedHostess);
+                    if (detailPortrait != null)
+                    {
+                        string pKey = $"h{(Mathf.Max(0, rosterIdx) % 8) + 1}";
+                        var sp = Resources.Load<Sprite>($"Portraits/{selectedHostess.id}") ?? Resources.Load<Sprite>($"Portraits/{pKey}");
+                        if (sp != null) detailPortrait.sprite = sp;
+                    }
+                    if (detailRankText != null)
+                    {
+                        detailRankText.text = rosterIdx < 5 ? "P" : rosterIdx < 10 ? "G" : rosterIdx < 16 ? "S" : "B";
+                        detailRankText.color = rosterIdx < 5 ? new Color(0.88f, 0.96f, 1f) : rosterIdx < 10 ? new Color(1f, 0.84f, 0f) : Color.white;
+                    }
+                    if (detailNameText != null) detailNameText.text = $"{selectedHostess.displayName}";
                     if (detailLooksText != null)
                         detailLooksText.text = $"Sexy: {st.sexy}  |  Elegant: {st.beauty}  |  Cute: {st.cute}  |  Funny: {st.funny}";
                     if (detailHpBar != null && selectedHostess.maxStamina > 0f) detailHpBar.value = selectedHostess.currentStamina / selectedHostess.maxStamina;

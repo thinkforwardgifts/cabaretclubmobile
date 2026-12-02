@@ -53,12 +53,16 @@ namespace CabaretClub.Floor
             {
                 Color lampColor = table.currentState switch
                 {
-                    TableState.WaitingForHostess => Color.cyan,
-                    TableState.NeedsAttention    => Color.yellow,
-                    TableState.ActiveService     => new Color(1f, 0.2f, 0.6f),
-                    _                            => new Color(0.25f, 0.1f, 0.35f)
+                    TableState.WaitingForHostess => new Color(0.25f, 0.85f, 1.00f),
+                    TableState.NeedsAttention    => new Color(1.00f, 0.82f, 0.12f),
+                    TableState.ReadyToCheckout   => new Color(1.00f, 0.72f, 0.15f),
+                    TableState.ActiveService     => new Color(1.00f, 0.78f, 0.42f),
+                    _                            => new Color(0.65f, 0.48f, 0.25f)
                 };
-                lampRenderer.material.color = lampColor;
+                var mat = lampRenderer.material;
+                mat.color = lampColor;
+                mat.EnableKeyword("_EMISSION");
+                mat.SetColor("_EmissionColor", lampColor * (table.currentState == TableState.Empty ? 0.6f : 1.8f));
             }
         }
     }

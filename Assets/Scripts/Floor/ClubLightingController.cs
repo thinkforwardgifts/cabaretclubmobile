@@ -10,24 +10,26 @@ namespace CabaretClub.Floor
     {
         public ClubGameManager gameManager;
         public Light mainClubLight;
-        public Color normalColor = new Color(1f, 0.88f, 0.96f);
+        public bool suspended = false;
+        public Color normalColor = new Color(1f, 0.82f, 0.62f); // Warm 2900K Sotenbori tungsten
+        public float normalIntensity = 0.30f;
         public Color feverGold = new Color(1f, 0.82f, 0.15f);
         public Color feverMagenta = new Color(1f, 0.15f, 0.65f);
 
         private void Update()
         {
-            if (gameManager == null || mainClubLight == null) return;
+            if (suspended || gameManager == null || mainClubLight == null) return;
 
             if (gameManager.isFeverActive)
             {
                 float t = Mathf.PingPong(Time.time * 2.5f, 1f);
                 mainClubLight.color = Color.Lerp(feverGold, feverMagenta, t);
-                mainClubLight.intensity = 1.65f;
+                mainClubLight.intensity = 1.15f;
             }
             else
             {
                 mainClubLight.color = Color.Lerp(mainClubLight.color, normalColor, Time.deltaTime * 4f);
-                mainClubLight.intensity = Mathf.Lerp(mainClubLight.intensity, 1.15f, Time.deltaTime * 4f);
+                mainClubLight.intensity = Mathf.Lerp(mainClubLight.intensity, normalIntensity, Time.deltaTime * 4f);
             }
         }
     }
