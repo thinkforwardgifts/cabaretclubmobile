@@ -33,7 +33,7 @@ namespace CabaretClub.Floor
         public TableState currentState = TableState.Empty;
         public CustomerData currentCustomer;
         public HostessData assignedHostess;
-        public HandSignalType? activeSignal;
+        [NonSerialized] public HandSignalType? activeSignal;
 
         [Range(0f, 100f)]
         public float customerMood = 70f;

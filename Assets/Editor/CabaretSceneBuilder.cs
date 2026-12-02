@@ -45,7 +45,7 @@ namespace CabaretClub.Editor
             ads.progression = prog;
 
             // 2. EventSystem
-            if (Object.FindObjectOfType<EventSystem>() == null)
+            if (Object.FindAnyObjectByType<EventSystem>() == null)
             {
                 var es = new GameObject("EventSystem");
                 es.AddComponent<EventSystem>();
