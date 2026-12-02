@@ -37,6 +37,7 @@ namespace CabaretClub.Core
         public string campaignName;
         public int cost;
         public int fansBonus;
+        public float fanMultiplierPct;   // e.g. 0.15 = +15% Fans earned
         public float spawnBoostSeconds;
         public bool bought;
     }
@@ -48,6 +49,7 @@ namespace CabaretClub.Core
         public string districtName;
         public int cost;
         public int fansBonus;
+        public float revenueBonusPct;    // e.g. 0.05 = +5% Shift Revenue
         public bool owned;
     }
 

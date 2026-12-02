@@ -675,10 +675,12 @@ function bumpChallenge(id, amt = 1) {
 }
 
 const MARKETING = [
-  { id:'m1', name:'Word of Mouth: Street Flyers',  cost:5000,  fans:120, spawnBoost:0.4, bought:false },
-  { id:'m2', name:'Word of Mouth: Nightlife Buzz', cost:15000, fans:280, spawnBoost:0.5, bought:false },
-  { id:'m3', name:'Word of Mouth: Magazine Spot',  cost:35000, fans:600, spawnBoost:0.6, bought:false },
-  { id:'m4', name:'Word of Mouth: VIP Limo Promo', cost:75000, fans:1400,spawnBoost:0.7, bought:false }
+  { id:'m1', name:'Word of Mouth: Street Flyers',   cost:3500,   fans:100,  fanPct:0.10, spawnBoost:0.3, bought:false },
+  { id:'m2', name:'Word of Mouth: Hostess Cards',   cost:9000,   fans:220,  fanPct:0.15, spawnBoost:0.4, bought:false },
+  { id:'m3', name:'Word of Mouth: Nightlife Radio', cost:24000,  fans:480,  fanPct:0.25, spawnBoost:0.5, bought:false },
+  { id:'m4', name:'Word of Mouth: Magazine Spread', cost:55000,  fans:950,  fanPct:0.35, spawnBoost:0.6, bought:false },
+  { id:'m5', name:'Word of Mouth: VIP Limo Fleet',  cost:110000, fans:1800, fanPct:0.50, spawnBoost:0.7, bought:false },
+  { id:'m6', name:'Word of Mouth: Shibuya Neon Ad', cost:220000, fans:3500, fanPct:0.75, spawnBoost:0.8, bought:false }
 ];
 
 let paidUnlocked = false;
@@ -707,10 +709,12 @@ let duHostess = HOSTESSES[0];
 let trainHostess = HOSTESSES[0];
 
 const DISTRICTS = [
-  { id:'d1', name:'Dotonbori Takoyaki Stand', cost:8000, fans:150, owned:false },
-  { id:'d2', name:'Shinsaibashi Boutique', cost:20000, fans:350, owned:false },
-  { id:'d3', name:'Ginza Luxury Watch Lounge', cost:45000, fans:800, owned:false },
-  { id:'d4', name:'Roppongi VIP Penthouse', cost:90000, fans:1800, owned:false }
+  { id:'d1', name:'Dotonbori Takoyaki Stand',   cost:6000,   fans:140,  revPct:0.03, owned:false },
+  { id:'d2', name:'Shinsaibashi Boutique',      cost:18000,  fans:320,  revPct:0.05, owned:false },
+  { id:'d3', name:'Sotenbori Karaoke Palace',   cost:38000,  fans:650,  revPct:0.08, owned:false },
+  { id:'d4', name:'Ginza Luxury Watch Lounge',  cost:75000,  fans:1200, revPct:0.10, owned:false },
+  { id:'d5', name:'Roppongi VIP Penthouse',     cost:145000, fans:2400, revPct:0.14, owned:false },
+  { id:'d6', name:'Tokyo Grand Hotel Syndicate',cost:260000, fans:4500, revPct:0.20, owned:false }
 ];
 
 const RIVALS = [
@@ -1657,7 +1661,7 @@ function openDistricts() {
   MARKETING.forEach(m => {
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b0e3d;padding:10px;border-radius:10px;border:1px solid #592478';
-    row.innerHTML = `<div><div style="font-weight:700">${m.name}</div><div style="font-size:0.75rem;color:var(--cyan)">+${m.fans} Fans · Faster Guest Spawns</div></div>`;
+    row.innerHTML = `<div><div style="font-weight:700">${m.name}</div><div style="font-size:0.75rem;color:var(--cyan)">+${m.fans} Fans · +${Math.round(m.fanPct*100)}% Fan Gain · Faster Spawns</div></div>`;
     const btn = document.createElement('button');
     btn.className = 'btn ' + (m.bought ? '' : 'btn-primary');
     btn.disabled = m.bought;
@@ -1681,7 +1685,7 @@ function openDistricts() {
   DISTRICTS.forEach(d => {
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b183b;padding:10px;border-radius:8px';
-    row.innerHTML = `<div><div style="font-weight:700">${d.name}</div><div style="font-size:0.75rem;color:var(--cyan)">+${d.fans} Fans</div></div>`;
+    row.innerHTML = `<div><div style="font-weight:700">${d.name}</div><div style="font-size:0.75rem;color:var(--cyan)">+${d.fans} Fans · <span style="color:var(--gold)">+${Math.round(d.revPct*100)}% Shift Revenue</span></div></div>`;
     const btn = document.createElement('button');
     btn.className = 'btn ' + (d.owned ? '' : 'btn-gold');
     btn.disabled = d.owned;
@@ -1914,11 +1918,12 @@ function resolveCheckout(choice) {
   const decorMult = 1 + getUpgradeLevel('decor') * 0.15;
   const svcMult = (t.hostess && t.hostess.service) ? 1 + (t.hostess.service.Party + t.hostess.service.Skill) / 450 : 1;
   const vipMult = (t.guest.favHostess && t.hostess && t.guest.favHostess === t.hostess.id) ? 2.0 : 1.0;
-  const pay = Math.round(t.guest.base * (0.5 + (t.mood/100)*1.3) * (feverActive ? feverMult : 1) * decorMult * svcMult * vipMult);
+  const distMult = 1 + DISTRICTS.filter(d=>d.owned).reduce((s,d)=>s+d.revPct, 0);
+  const pay = Math.round(t.guest.base * (0.5 + (t.mood/100)*1.3) * (feverActive ? feverMult : 1) * decorMult * svcMult * vipMult * distMult);
   totalMoney += pay;
   shiftEarnings += pay;
   bumpChallenge('c5', pay);
-  let fanGain = t.guest.tier === 'Mega-Rich' ? 40 : t.guest.tier === 'Wealthy' ? 20 : 10;
+  let fanGain = t.guest.tier === 'Mega-Rich' ? 40 : t.guest.tier === 'Wealthy' ? 20 : t.guest.tier === 'Average' ? 10 : 5;
   let xpGain = 20;
 
   if (choice === 'praise') {
@@ -1928,7 +1933,8 @@ function resolveCheckout(choice) {
     fanGain += 45;
   }
 
-  totalFans += fanGain;
+  const mktFanMult = 1 + MARKETING.filter(m=>m.bought).reduce((s,m)=>s+m.fanPct, 0);
+  totalFans += Math.round(fanGain * mktFanMult);
   grantXp(t.hostess, xpGain);
   if (!feverActive) fever = Math.min(300, fever + Math.round(25 * (1 + getUpgradeLevel('sound') * 0.20)));
   playSfx('cash');
