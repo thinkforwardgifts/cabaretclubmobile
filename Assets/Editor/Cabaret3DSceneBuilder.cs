@@ -990,26 +990,27 @@ namespace CabaretClub.Editor
                 vis.lampRenderer = lamp.GetComponent<Renderer>();
                 vis.tableDrinkProps = propsRoot;
 
-                // Floating World-Space Booth HUD (Compact Yakuza 0 Speech Bubble clear of Standby & Timer!)
+                // Floating World-Space Booth HUD (Crisp, non-overlapping compact Yakuza 0 Speech Bubble)
                 var whudObj = new GameObject($"BoothHUD_{i + 1}", typeof(RectTransform));
                 whudObj.transform.SetParent(boothObj.transform, false);
-                whudObj.transform.localPosition = new Vector3(0f, 1.72f, 0.2f);
-                whudObj.transform.localScale = Vector3.one * 0.0056f;
+                whudObj.transform.localPosition = new Vector3(0f, 1.62f, 0.25f);
+                whudObj.transform.localScale = Vector3.one * 0.0046f;
                 var wCanvas = whudObj.AddComponent<Canvas>();
                 wCanvas.renderMode = RenderMode.WorldSpace;
                 wCanvas.worldCamera = cam;
-                whudObj.GetComponent<RectTransform>().sizeDelta = new Vector2(240, 110);
+                whudObj.GetComponent<RectTransform>().sizeDelta = new Vector2(220, 96);
 
                 var wPanel = CreatePanel(whudObj.transform, "Bg", Color.white, "UI/Yakuza_Bubble");
                 SetAnchors(wPanel, Vector2.zero, Vector2.one);
                 var tui = boothObj.AddComponent<TableUI>();
-                tui.statusLabel = CreateText(wPanel.transform, "Label", $"Booth {tc.tableNumber}", 20, Color.white, new Vector2(0.05f, 0.45f), new Vector2(0.95f, 0.95f));
-                tui.moodBar = CreateSlider(wPanel.transform, "Mood", Color.green, new Vector2(0.06f, 0.24f), new Vector2(0.94f, 0.38f));
-                tui.sessionProgressBar = CreateSlider(wPanel.transform, "Prog", Color.cyan, new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.18f));
-                tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 26, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.8f), new Vector2(0.9f, 1.3f));
+                tui.statusLabel = CreateText(wPanel.transform, "Label", $"Table {tc.tableNumber}", 13, Color.white, new Vector2(0.18f, 0.62f), new Vector2(0.84f, 0.96f));
+                tui.moodBar = CreateSlider(wPanel.transform, "Mood", new Color(0.24f, 0.90f, 0.42f), new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.26f));
+                tui.sessionProgressBar = CreateSlider(wPanel.transform, "Prog", Color.cyan, new Vector2(0.08f, 0.02f), new Vector2(0.92f, 0.08f));
+                tui.sessionProgressBar.gameObject.SetActive(false); // Red radial pie timer replaces linear bar
+                tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 16, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.95f), new Vector2(0.9f, 1.25f));
                 var urgent = CreatePanel(wPanel.transform, "Urgent", Color.red);
-                SetAnchors(urgent, new Vector2(0.84f, 0.72f), new Vector2(0.98f, 0.98f));
-                CreateText(urgent.transform, "Bang", "!", 20, Color.white, Vector2.zero, Vector2.one);
+                SetAnchors(urgent, new Vector2(0.85f, 0.68f), new Vector2(0.97f, 0.96f));
+                CreateText(urgent.transform, "Bang", "!", 14, Color.white, Vector2.zero, Vector2.one);
                 tui.urgentBadge = urgent;
 
                 var whud = whudObj.AddComponent<BoothWorldHUD>();
@@ -1017,11 +1018,11 @@ namespace CabaretClub.Editor
                 whud.benchUI = bench;
                 whud.tableUI = tui;
                 whud.hudPanelRoot = wPanel;
-                whud.compatibilityBadge = CreateText(wPanel.transform, "Compat", "S", 28, Color.yellow, new Vector2(0.02f, 0.68f), new Vector2(0.22f, 0.98f));
-                whud.preferenceBadge = CreateText(wPanel.transform, "Pref", "SEXY", 14, new Color(1f, 0.18f, 0.34f), new Vector2(0.04f, 0.40f), new Vector2(0.36f, 0.66f));
-                whud.affluenceBadge  = CreateText(wPanel.transform, "Tier", "WEALTHY", 13, new Color(1f, 0.84f, 0f), new Vector2(0.36f, 0.40f), new Vector2(0.72f, 0.66f));
-                whud.moodFaceBadge   = CreateText(wPanel.transform, "MoodFace", "HAPPY", 13, new Color(1f, 0.84f, 0.12f), new Vector2(0.72f, 0.40f), new Vector2(0.97f, 0.66f));
-                whud.helpBannerText  = CreateText(wPanel.transform, "HelpBanner", "Help please!", 18, new Color(1f, 0.86f, 0.15f), new Vector2(0.05f, 1.02f), new Vector2(0.95f, 1.32f));
+                whud.compatibilityBadge = CreateText(wPanel.transform, "Compat", "S", 18, Color.yellow, new Vector2(0.03f, 0.64f), new Vector2(0.18f, 0.96f));
+                whud.preferenceBadge = CreateText(wPanel.transform, "Pref", "SEXY", 11, new Color(1f, 0.18f, 0.34f), new Vector2(0.04f, 0.34f), new Vector2(0.36f, 0.60f));
+                whud.affluenceBadge  = CreateText(wPanel.transform, "Tier", "WEALTHY", 10, new Color(1f, 0.84f, 0f), new Vector2(0.36f, 0.34f), new Vector2(0.70f, 0.60f));
+                whud.moodFaceBadge   = CreateText(wPanel.transform, "MoodFace", "HAPPY", 10, new Color(1f, 0.84f, 0.12f), new Vector2(0.70f, 0.34f), new Vector2(0.97f, 0.60f));
+                whud.helpBannerText  = CreateText(wPanel.transform, "HelpBanner", "Help please!", 14, new Color(1f, 0.86f, 0.15f), new Vector2(0.05f, 1.02f), new Vector2(0.95f, 1.32f));
                 whud.helpBannerText.gameObject.SetActive(false);
 
                 // Circular Red Radial Pie-Chart Session Timer (Yakuza 0 style)
