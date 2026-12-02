@@ -217,7 +217,7 @@ namespace CabaretClub.Editor
                     cust = CreateCapsule(boothObj.transform, "Customer3D", new Vector3(-0.6f, 0.9f, 0.9f), new Vector3(0.6f, 0.85f, 0.6f), new Color(0.2f, 0.6f, 0.95f));
                 }
 
-                string hId = $"h{(i % 8) + 1}";
+                string hId = $"h{(i % 12) + 1}";
                 var hostessPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Hostesses/Hostess_{hId}.glb");
                 GameObject host;
                 if (hostessPrefab != null)

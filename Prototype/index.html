@@ -474,7 +474,11 @@ const HOSTESSES = [
   { id:'h6', name:'Ayaka',   jp:'彩香', tier:'Silver',   niche:'Stoic Violinist (Skill/Beauty)', backstory:'Plays classical violin at conservatory by day and reads executive moods by night.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:2500, cost:25000, reqFans:300, reqRival:null, stamina:95,  maxStamina:95,  trainStage:0, wantsTalk:true, service:{Talk:68, Party:50, Love:82, Skill:90}, stats:{Sexy:70, Beauty:85, Cute:55, Funny:35}, dress:'Fixed', hair:'Fixed', hairAcc:'Fixed', makeup:'Fixed', glasses:'Fixed', acc:'Fixed' },
   { id:'h4', name:'Reiko',   jp:'麗子', tier:'Platinum', niche:'Velvet Veteran (Sexy/Love)',     backstory:'Once ran a legendary Ginza bar; came out of retirement for one last Grand Prix run.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:4500, cost:45000, reqFans:600, reqRival:null, stamina:105, maxStamina:105, trainStage:0, wantsTalk:true, service:{Talk:82, Party:68, Love:92, Skill:88}, stats:{Sexy:92, Beauty:82, Cute:30, Funny:50}, dress:'Crimson Silk Gown', hair:'Classic Updo', hairAcc:'None', makeup:'Natural Glow', glasses:'None', acc:'None' },
   { id:'h7', name:'Natsuki', jp:'夏希', tier:'Platinum', niche:'Fierce Ace (Sexy/Party)',        backstory:'Former Club Mars top earner who respects only managers who earn their keep.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:5000, cost:30000, reqFans:0,   reqRival:'r3', stamina:115, maxStamina:115, trainStage:0, wantsTalk:true, service:{Talk:88, Party:85, Love:80, Skill:84}, stats:{Sexy:85, Beauty:75, Cute:78, Funny:70}, dress:'Crimson Silk Gown', hair:'Classic Updo', hairAcc:'None', makeup:'Natural Glow', glasses:'None', acc:'None' },
-  { id:'h8', name:'Kaguya',  jp:'かぐや',tier:'Platinum', niche:'Tea Heiress (All-Round Legend)', backstory:'Heir to a centuries-old tea house seeking freedom from arranged politics.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:8000, cost:80000, reqFans:0,   reqRival:'r10',stamina:120, maxStamina:120, trainStage:0, wantsTalk:true, service:{Talk:95, Party:90, Love:96, Skill:95}, stats:{Sexy:95, Beauty:96, Cute:82, Funny:75}, dress:'Crimson Silk Gown', hair:'Classic Updo', hairAcc:'None', makeup:'Natural Glow', glasses:'None', acc:'None' }
+  { id:'h8', name:'Kaguya',  jp:'かぐや',tier:'Platinum', niche:'Tea Heiress (All-Round Legend)', backstory:'Heir to a centuries-old tea house seeking freedom from arranged politics.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:8000, cost:80000, reqFans:0,   reqRival:'r10',stamina:120, maxStamina:120, trainStage:0, wantsTalk:true, service:{Talk:95, Party:90, Love:96, Skill:95}, stats:{Sexy:95, Beauty:96, Cute:82, Funny:75}, dress:'Crimson Silk Gown', hair:'Classic Updo', hairAcc:'None', makeup:'Natural Glow', glasses:'None', acc:'None' },
+  { id:'h9', name:'Miyu',    jp:'美優', tier:'Bronze',   niche:'Bookstore Clerk (Cute/Talk)',    backstory:'Quiet literature fan who charms guests with thoughtful, gentle listening.', unlocked:true,  inLineup:false, tired:false, level:1, xp:0, wage:1100, cost:0,     reqFans:0,   reqRival:null, stamina:100, maxStamina:100, trainStage:0, wantsTalk:true, service:{Talk:78, Party:45, Love:72, Skill:62}, stats:{Sexy:35, Beauty:58, Cute:84, Funny:45}, dress:'Fixed', hair:'Fixed', hairAcc:'Fixed', makeup:'Fixed', glasses:'Fixed', acc:'Fixed' },
+  { id:'h10',name:'Rina',    jp:'里奈', tier:'Silver',   niche:'Ex-Bartender (Skill/Party)',     backstory:'Knows every whiskey vintage by scent and pours faster than anyone on the floor.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:2200, cost:12000, reqFans:120, reqRival:null, stamina:105, maxStamina:105, trainStage:0, wantsTalk:true, service:{Talk:72, Party:82, Love:55, Skill:88}, stats:{Sexy:62, Beauty:68, Cute:50, Funny:75}, dress:'Fixed', hair:'Fixed', hairAcc:'Fixed', makeup:'Fixed', glasses:'Fixed', acc:'Fixed' },
+  { id:'h11',name:'Haruka',  jp:'遥',   tier:'Silver',   niche:'Dance Coach (Funny/Party)',      backstory:'High-energy choreographer who turns every booth into a celebration.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:2400, cost:18000, reqFans:220, reqRival:null, stamina:115, maxStamina:115, trainStage:0, wantsTalk:true, service:{Talk:70, Party:92, Love:60, Skill:72}, stats:{Sexy:55, Beauty:60, Cute:74, Funny:88}, dress:'Fixed', hair:'Fixed', hairAcc:'Fixed', makeup:'Fixed', glasses:'Fixed', acc:'Fixed' },
+  { id:'h12',name:'Chihiro', jp:'千尋', tier:'Gold',     niche:'Piano Teacher (Beauty/Love)',    backstory:'Graceful pianist whose soothing voice melts away corporate stress.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:3800, cost:35000, reqFans:450, reqRival:null, stamina:100, maxStamina:100, trainStage:0, wantsTalk:true, service:{Talk:82, Party:60, Love:88, Skill:84}, stats:{Sexy:74, Beauty:88, Cute:62, Funny:40}, dress:'Fixed', hair:'Fixed', hairAcc:'Fixed', makeup:'Fixed', glasses:'Fixed', acc:'Fixed' }
 ];
 function activeRoster() { return HOSTESSES.filter(h => h.unlocked); }
 function shiftLineup() { return HOSTESSES.filter(h => h.unlocked && h.inLineup); }
@@ -700,6 +704,26 @@ const TRAINING_ARCS = {
     ]},
     { loc:'🌃 Tokyo Tower Night Walk', prompt:'Kaguya: "With you, this club has no limits."', choices:[
       { text:'"Let’s set a record no one can touch!"', stat:'Talk', bonus:18, reply:'"To eternity, Manager."' }
+    ]}
+  ],
+  h9: [
+    { loc:'📚 Jimbocho Book Cafe', prompt:'Miyu: "I get shy at loud tables—what should I do?"', choices:[
+      { text:'"Be the gentle listener who lets guests talk about their day."', stat:'Talk', bonus:14, reply:'"Listening... I’m good at that!"' }
+    ]}
+  ],
+  h10: [
+    { loc:'🍸 Craft Cocktail Bar', prompt:'Rina: "I’m faster behind a bar than chatting—how do I shine?"', choices:[
+      { text:'"Impress VIPs with your drink knowledge and lightning-fast pours!"', stat:'Skill', bonus:15, reply:'"Watch me pour like a pro!"' }
+    ]}
+  ],
+  h11: [
+    { loc:'🎶 Dance Studio Lounge', prompt:'Haruka: "How do I bring my stage energy to a booth?"', choices:[
+      { text:'"Lead the toasts and keep the party vibe rolling!"', stat:'Party', bonus:16, reply:'"Let’s turn this booth into a festival!"' }
+    ]}
+  ],
+  h12: [
+    { loc:'🎹 Classical Piano Bar', prompt:'Chihiro: "How can a piano teacher stand out in nightlife?"', choices:[
+      { text:'"Your calm grace soothes stressed executives better than anyone."', stat:'Love', bonus:16, reply:'"Like a gentle nocturne... thank you."' }
     ]}
   ]
 };
