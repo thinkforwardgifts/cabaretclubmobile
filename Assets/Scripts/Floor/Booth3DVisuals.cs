@@ -98,8 +98,19 @@ namespace CabaretClub.Floor
                 {
                     if (table.assignedHostess != null)
                     {
-                        var (dressCol, hairCol) = GetHostessSignatureColors(table.assignedHostess.id);
-                        hostessMover.ApplyHostessLook(dressCol, hairCol);
+                        var recruit = CabaretClub.Core.RecruitRosterCatalog.FindById(table.assignedHostess.id);
+                        if (recruit != null)
+                        {
+                            // Non-Platinum Recruit: fixed signature dress & hair color
+                            hostessMover.ApplyHostessLook(recruit.fixedDressColor, recruit.fixedHairColor);
+                        }
+                        else
+                        {
+                            var (dressCol, hairCol) = GetHostessSignatureColors(table.assignedHostess.id);
+                            hostessMover.ApplyHostessLook(dressCol, hairCol);
+                            // Platinum Hostess: permanently apply all equipped Dressing Room items (dress, hair, makeup, tiara, glasses, earrings, necklace)!
+                            CabaretClub.Customization.PlatinumWardrobeCatalog.ApplyPermanentLookTo3D(hostessMover.gameObject, table.assignedHostess.id);
+                        }
                     }
                     hostessMover.WalkToSeat(transform, new Vector3(0.50f, 0f, 0.78f));
                     hostessMover.TriggerReaction("ReactPos");

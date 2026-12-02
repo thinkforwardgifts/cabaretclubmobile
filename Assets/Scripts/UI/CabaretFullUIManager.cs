@@ -41,9 +41,15 @@ namespace CabaretClub.UI
         public Button closeSummaryBtn;
 
         private int lastShiftRevenue = 0;
+        private int dressUpHostessIdx = 0;
         private int dressUpSlotIdx = 0;
+        private int dressUpItemIdx = 0;
         private int recruitIdx = 0;
-        private readonly string[] recruitPool = { "Sakura", "Rina", "Haruka", "Ayaka", "Chihiro", "Reiko", "Natsuki", "Kaguya", "Sora", "Mei", "Aoi", "Kana", "Nana", "Yuna", "Rio", "Emi", "Saki", "Momo", "Kurumi", "Akane", "Shiori" };
+        private GameObject subNavRow;
+        private readonly DressUp3DSlot[] dressUpSlots = {
+            DressUp3DSlot.Dress, DressUp3DSlot.Hairstyle, DressUp3DSlot.Makeup,
+            DressUp3DSlot.Tiara, DressUp3DSlot.Glasses, DressUp3DSlot.Earrings, DressUp3DSlot.Necklace
+        };
 
         private void Awake()
         {
@@ -94,6 +100,7 @@ namespace CabaretClub.UI
 
         public void CloseManage()
         {
+            ClearSubNav();
             if (manageModalRoot != null) manageModalRoot.SetActive(false);
             if (trainingCamera != null) trainingCamera.ExitDateView();
             if (dressUpCamera != null) dressUpCamera.ExitDressUp();
@@ -101,6 +108,7 @@ namespace CabaretClub.UI
 
         public void OpenLeagues()
         {
+            ClearSubNav();
             if (manageModalRoot == null || progression == null) return;
             manageModalRoot.SetActive(true);
             if (manageTitleText != null) manageTitleText.text = "10 Cabaret Leagues";
@@ -259,25 +267,90 @@ namespace CabaretClub.UI
             });
         }
 
+        private void ClearSubNav()
+        {
+            if (subNavRow != null) { Destroy(subNavRow); subNavRow = null; }
+        }
+
+        private void BuildSubNav((string label, System.Action onClick)[] buttons)
+        {
+            ClearSubNav();
+            if (manageModalRoot == null) return;
+            subNavRow = new GameObject("SubNavRow", typeof(RectTransform));
+            subNavRow.transform.SetParent(manageModalRoot.transform, false);
+            var rt = subNavRow.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.05f, 0.17f);
+            rt.anchorMax = new Vector2(0.95f, 0.26f);
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+
+            var hlg = subNavRow.AddComponent<HorizontalLayoutGroup>();
+            hlg.spacing = 8f;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = true;
+            hlg.childForceExpandHeight = true;
+
+            foreach (var (lbl, cb) in buttons)
+            {
+                var btnObj = new GameObject("NavBtn", typeof(RectTransform));
+                btnObj.transform.SetParent(subNavRow.transform, false);
+                var img = btnObj.AddComponent<Image>();
+                img.color = new Color(0.18f, 0.08f, 0.14f, 0.96f);
+                var btn = btnObj.AddComponent<Button>();
+                var act = cb;
+                btn.onClick.AddListener(() => act?.Invoke());
+
+                var txtObj = new GameObject("Txt", typeof(RectTransform));
+                txtObj.transform.SetParent(btnObj.transform, false);
+                var trt = txtObj.GetComponent<RectTransform>();
+                trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one;
+                trt.offsetMin = new Vector2(4, 2); trt.offsetMax = new Vector2(-4, -2);
+                var tmp = txtObj.AddComponent<TextMeshProUGUI>();
+                tmp.text = lbl;
+                tmp.fontSize = 18;
+                tmp.fontStyle = FontStyles.Bold;
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.color = new Color(1f, 0.90f, 0.55f);
+            }
+        }
+
         public void OpenRecruit()
         {
-            if (manageModalRoot == null || progression == null) return;
+            if (manageModalRoot == null || progression == null || gameManager == null) return;
             manageModalRoot.SetActive(true);
-            if (manageTitleText != null) manageTitleText.text = $"Recruit Hostesses (Cash: ¥{progression.clubCash:N0})";
+            var all = RecruitRosterCatalog.AllRecruits;
+            if (recruitIdx < 0) recruitIdx = all.Count - 1;
+            recruitIdx %= all.Count;
+            var p = all[recruitIdx];
+            bool alreadyHired = gameManager.roster.Exists(h => h.id == p.id);
+            int effCost = PlatinumWardrobeCatalog.FreeTestMode ? 0 : p.hireCost;
+            string priceTag = PlatinumWardrobeCatalog.FreeTestMode ? $"FREE (Reg. ¥{p.hireCost:N0})" : $"¥{p.hireCost:N0}";
+
+            if (manageTitleText != null) manageTitleText.text = $"Recruit ({recruitIdx + 1}/{all.Count}) · {p.tier} Tier";
             if (manageBodyText != null)
-                manageBodyText.text =
-                    "<b>Scouting Pool (In-Game ¥):</b>\n" +
-                    "• Bronze (Sora, Mei, Aoi, Kana): ¥4,000 – ¥7,000\n" +
-                    "• Silver (Rina, Nana, Yuna, Haruka, Rio, Emi, Saki, Ayaka): ¥12,000 – ¥25,000\n" +
-                    "• Gold (Momo, Chihiro, Kurumi, Akane, Shiori): ¥32,000 – ¥50,000\n" +
-                    "• Platinum: Sakura (¥15k), Natsuki (¥30k + League 3), Reiko (¥45k), Kaguya (¥80k + League 10)";
-            string nextName = recruitPool[recruitIdx % recruitPool.Length];
-            int cost = 12000 + (recruitIdx % 5) * 8000;
-            BindPrimaryAction($"Hire {nextName} (¥{cost:N0})", progression.clubCash >= cost, () =>
             {
-                progression.clubCash -= cost;
-                gameManager.roster.Add(new HostessData { id = $"hos_{gameManager.roster.Count + 1}", displayName = nextName, level = 1 });
-                recruitIdx++;
+                manageBodyText.text =
+                    $"<b>{p.displayName}</b>  <color=#FFD766>Lv.{p.startLevel} · {p.tier}</color>\n" +
+                    $"<color=#C8B8A8><i>Non-Platinum (Fixed Outfit — No Dressing Room)</i></color>\n\n" +
+                    $"<b>Fixed Outfit:</b> {p.outfitSummary}\n" +
+                    $"<b>Bio:</b> {p.bio}\n\n" +
+                    $"<b>Looks:</b> Sexy {p.sexy} · Beauty {p.beauty} · Cute {p.cute} · Funny {p.funny}\n" +
+                    $"<b>Skills:</b> Talk {p.talk} · Party {p.party} · Love {p.love} · Skill {p.skill}\n" +
+                    $"<b>Hiring Fee:</b> {priceTag}   |   <b>Club Cash:</b> ¥{progression.clubCash:N0}";
+            }
+
+            BuildSubNav(new (string, System.Action)[] {
+                ("< Prev Recruit", () => { recruitIdx = (recruitIdx - 1 + all.Count) % all.Count; OpenRecruit(); }),
+                ("Next Recruit >", () => { recruitIdx = (recruitIdx + 1) % all.Count; OpenRecruit(); }),
+                ("Jump Gold", () => { recruitIdx = 20; OpenRecruit(); })
+            });
+
+            BindPrimaryAction(alreadyHired ? $"{p.displayName} Already on Roster" : $"Recruit {p.displayName} ({priceTag})",
+                !alreadyHired && progression.clubCash >= effCost, () =>
+            {
+                if (effCost > 0) progression.clubCash -= effCost;
+                gameManager.roster.Add(RecruitRosterCatalog.CreateHostessData(p));
                 progression.SaveGame();
                 OpenRecruit();
             });
@@ -287,31 +360,63 @@ namespace CabaretClub.UI
         {
             if (manageModalRoot == null || gameManager == null) return;
             manageModalRoot.SetActive(true);
-            var slot = (DressUp3DSlot)(dressUpSlotIdx % 10);
+
+            // Strictly Platinum Hostesses ONLY (h1, h2, h3, h4, h5, h8)!
+            var platinums = gameManager.roster.FindAll(h => PlatinumWardrobeCatalog.IsPlatinum(h.id));
+            if (platinums.Count == 0)
+            {
+                ClearSubNav();
+                if (manageTitleText != null) manageTitleText.text = "Platinum Dressing Room";
+                if (manageBodyText != null) manageBodyText.text = "Only Platinum Hostesses can enter the Dressing Room.";
+                return;
+            }
+
+            dressUpHostessIdx = (dressUpHostessIdx + platinums.Count) % platinums.Count;
+            var ace = platinums[dressUpHostessIdx];
+            var slot = dressUpSlots[dressUpSlotIdx % dressUpSlots.Length];
+            var items = PlatinumWardrobeCatalog.GetBySlot(slot);
+            dressUpItemIdx = (dressUpItemIdx + items.Count) % items.Count;
+            var item = items[dressUpItemIdx];
+
+            // Zoom 3D Camera directly onto the body region being customized + apply live permanent look!
             if (dressUpCamera != null && dressUpPreviewHostess != null)
             {
                 dressUpCamera.EnterDressUp(dressUpPreviewHostess);
                 dressUpCamera.SetFocus(slot);
+                PlatinumWardrobeCatalog.ApplyPermanentLookTo3D(dressUpPreviewHostess.gameObject, ace.id);
             }
-            if (manageTitleText != null) manageTitleText.text = $"Platinum Dress-Up — {slot} (3D Zoom)";
-            var ace = gameManager.roster.Count > 0 ? gameManager.roster[0] : null;
-            if (manageBodyText != null && ace != null)
+
+            var outfit = PlatinumWardrobeCatalog.GetOrCreateOutfit(ace.id);
+            bool isEquipped = outfit.GetSlot(slot) == item.id;
+            string priceTag = PlatinumWardrobeCatalog.FreeTestMode ? $"FREE (Reg. ¥{item.price:N0})" : $"¥{item.price:N0}";
+
+            if (manageTitleText != null) manageTitleText.text = $"Dressing Room · {ace.displayName} (Platinum)";
+            if (manageBodyText != null)
             {
                 manageBodyText.text =
-                    $"<b>Customizing: {ace.displayName} (Platinum) · Category: {slot}</b>\n" +
-                    $"Sexy: {ace.stats.sexy} · Beauty: {ace.stats.beauty} · Cute: {ace.stats.cute}\n" +
-                    $"Funny: {ace.stats.funny} · Classy: {ace.stats.classy} · Wild: {ace.stats.wild}\n\n" +
-                    "Tap below to equip & zoom to the next category (Dress, Hair, Tiara, Makeup, Glasses, Earrings, Necklace, Arm, Stockings, Heels)!";
+                    $"<b>Category:</b> <color=#FFD766>{slot}</color> ({dressUpItemIdx + 1}/{items.Count} · 48 Total Items)\n" +
+                    $"<b>Item:</b> {item.itemName}  {(isEquipped ? "<color=#44FF88>[EQUIPPED]</color>" : "")}\n" +
+                    $"<b>Price:</b> {priceTag}   |   <i>Drag left screen to rotate 360°</i>\n\n" +
+                    $"<b>Item Bonuses:</b> Sexy {item.sexyMod:+#;-#;0} · Beauty {item.beautyMod:+#;-#;0} · Cute {item.cuteMod:+#;-#;0} · Funny {item.funnyMod:+#;-#;0}\n" +
+                    $"<b>Current {ace.displayName}:</b> Sexy {ace.stats.sexy} · Beauty {ace.stats.beauty} · Cute {ace.stats.cute} · Funny {ace.stats.funny}\n" +
+                    $"<i>Equipped items save permanently on her 3D booth model & portrait!</i>";
             }
-            BindPrimaryAction($"Equip {slot} & Next Category (¥8,000)", progression != null && progression.clubCash >= 8000 && ace != null, () =>
+
+            BuildSubNav(new (string, System.Action)[] {
+                ("Next Girl", () => { dressUpHostessIdx++; OpenDressUp(); }),
+                ($"Slot: {slot} >", () => { dressUpSlotIdx = (dressUpSlotIdx + 1) % dressUpSlots.Length; dressUpItemIdx = 0; OpenDressUp(); }),
+                ("< Item", () => { dressUpItemIdx = (dressUpItemIdx - 1 + items.Count) % items.Count; OpenDressUp(); }),
+                ("Item >", () => { dressUpItemIdx = (dressUpItemIdx + 1) % items.Count; OpenDressUp(); })
+            });
+
+            BindPrimaryAction(isEquipped ? $"Equipped: {item.itemName}" : $"Equip {item.itemName} ({priceTag})", !isEquipped, () =>
             {
-                progression.clubCash -= 8000;
-                ace.stats.sexy = Mathf.Clamp(ace.stats.sexy + 8, 0, 100);
-                ace.stats.beauty = Mathf.Clamp(ace.stats.beauty + 8, 0, 100);
-                ace.stats.cute = Mathf.Clamp(ace.stats.cute - 4, 0, 100);
-                dressUpSlotIdx++;
-                progression.SaveGame();
-                OpenDressUp();
+                if (PlatinumWardrobeCatalog.BuyAndEquip(ace, item, progression))
+                {
+                    if (dressUpPreviewHostess != null)
+                        PlatinumWardrobeCatalog.ApplyPermanentLookTo3D(dressUpPreviewHostess.gameObject, ace.id);
+                    OpenDressUp();
+                }
             });
         }
 

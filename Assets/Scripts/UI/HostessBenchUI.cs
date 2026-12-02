@@ -143,7 +143,14 @@ namespace CabaretClub.UI
                     slot.busyBadgeText.text = isBusy ? $"No.{assignedTableNum}" : isResting ? "Rest" : "";
 
                 if (slot.selectButton != null)
+                {
                     slot.selectButton.interactable = !isBusy && !isResting;
+                    if (slot.selectButton.targetGraphic != null)
+                    {
+                        Color accent = CabaretClub.Customization.PlatinumWardrobeCatalog.GetPortraitAccentColor(hostess.id, Color.white);
+                        slot.selectButton.targetGraphic.color = Color.Lerp(Color.white, accent, 0.35f);
+                    }
+                }
             }
 
             if (selectedDetailRoot != null)

@@ -30,11 +30,15 @@ namespace CabaretClub.Core
         private static string ResolveKey(string id, int fallbackIndex)
         {
             if (string.IsNullOrEmpty(id))
-                return $"h{(Mathf.Abs(fallbackIndex) % 8) + 1}";
+                return $"h{(Mathf.Abs(fallbackIndex) % 12) + 1}";
+            // Non-Platinum Recruit lookup (r01..r26 -> assigned realistic portrait)
+            var recruit = RecruitRosterCatalog.FindById(id);
+            if (recruit != null && !string.IsNullOrEmpty(recruit.portraitKey))
+                return recruit.portraitKey;
             if (id.StartsWith("h") && !id.StartsWith("hos_"))
                 return id;
             if (id.StartsWith("hos_") && int.TryParse(id.Substring(4), out int n))
-                return $"h{((Mathf.Max(1, n) - 1) % 8) + 1}";
+                return $"h{((Mathf.Max(1, n) - 1) % 12) + 1}";
             return id;
         }
     }
