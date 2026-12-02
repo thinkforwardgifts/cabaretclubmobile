@@ -12,7 +12,7 @@ namespace CabaretClub.Floor
         public Light mainClubLight;
         public bool suspended = false;
         public Color normalColor = new Color(1f, 0.82f, 0.62f); // Warm 2900K Sotenbori tungsten
-        public float normalIntensity = 0.30f;
+        public float normalIntensity = 0.14f; // Subtle shadow caster; practical lights drive 85%+ of room illumination
         public Color feverGold = new Color(1f, 0.82f, 0.15f);
         public Color feverMagenta = new Color(1f, 0.15f, 0.65f);
 

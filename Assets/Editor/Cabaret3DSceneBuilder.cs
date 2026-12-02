@@ -120,13 +120,13 @@ namespace CabaretClub.Editor
             var duCam = cam.gameObject.GetComponent<DressUp3DCameraController>() ?? cam.gameObject.AddComponent<DressUp3DCameraController>();
             duCam.floorCamera = camCtrl;
 
-            // 2. Build Moody Sotenbori Cabaret Lighting (Yakuza 0 Club Sunshine intimate warm palette)
+            // 2. Build Moody Sotenbori Cabaret Lighting (Practical-only warm pools, killed flat ambient fill)
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.11f, 0.07f, 0.06f);
+            RenderSettings.ambientLight = new Color(0.045f, 0.022f, 0.024f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.06f, 0.02f, 0.025f);
-            RenderSettings.fogDensity = 0.016f;
+            RenderSettings.fogColor = new Color(0.045f, 0.015f, 0.020f);
+            RenderSettings.fogDensity = 0.014f;
 
             var room = new GameObject("Club3DRoom");
             var vol = room.AddComponent<Volume>();
@@ -135,25 +135,33 @@ namespace CabaretClub.Editor
             var tonemap = profile.Add<Tonemapping>(true);
             tonemap.mode.Override(TonemappingMode.ACES);
             var bloom = profile.Add<Bloom>(true);
-            bloom.intensity.Override(0.55f);
-            bloom.threshold.Override(1.18f);
-            bloom.scatter.Override(0.58f);
+            bloom.intensity.Override(0.48f);
+            bloom.threshold.Override(1.25f);
+            bloom.scatter.Override(0.55f);
             var colorAdj = profile.Add<ColorAdjustments>(true);
+            colorAdj.postExposure.Override(-0.08f);
             colorAdj.contrast.Override(10f);
-            colorAdj.saturation.Override(12f);
+            colorAdj.saturation.Override(10f);
             var vig = profile.Add<Vignette>(true);
-            vig.intensity.Override(0.26f);
+            vig.intensity.Override(0.32f);
             vol.sharedProfile = profile;
 
-            // Yakuza 0 Club Sunshine Dark Espresso & Gold Diamond Carpet Floor + Warm Wood Walls
-            var floorObj = CreateBox(room.transform, "YakuzaDiamondFloor", new Vector3(6f, -0.25f, 0.5f), new Vector3(44f, 0.5f, 20f), new Color(0.95f, 0.90f, 0.85f), metallic: 0.05f, smoothness: 0.25f);
+            // Yakuza 0 Club Sunshine High-Pile Crimson Damask Carpet Floor + Normal Map
+            var floorObj = CreateBox(room.transform, "YakuzaDiamondFloor", new Vector3(6f, -0.25f, 0.5f), new Vector3(44f, 0.5f, 20f), Color.white, metallic: 0.0f, smoothness: 0.08f);
             var yCarpet = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/yakuza_carpet.png");
+            var yCarpetN = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/carpet_normal.png");
             if (yCarpet != null)
             {
                 var fm = floorObj.GetComponent<Renderer>().sharedMaterial;
                 fm.SetTexture("_BaseMap", yCarpet);
                 fm.mainTexture = yCarpet;
-                fm.mainTextureScale = new Vector2(14f, 7f);
+                fm.mainTextureScale = new Vector2(16f, 8f);
+                if (yCarpetN != null)
+                {
+                    fm.EnableKeyword("_NORMALMAP");
+                    fm.SetTexture("_BumpMap", yCarpetN);
+                    fm.SetFloat("_BumpScale", 0.65f);
+                }
             }
             CreateTexturedBox(room.transform, "RedCarpetAisle", new Vector3(0f, -0.01f, -3.2f), new Vector3(2.8f, 0.04f, 10.5f), "carpet", new Vector2(1f, 3.5f), metallic: 0.02f, smoothness: 0.20f);
             CreateBox(room.transform, "CarpetGoldTrimL", new Vector3(-1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
@@ -335,8 +343,8 @@ namespace CabaretClub.Editor
             lightObj.transform.rotation = Quaternion.Euler(65f, 0f, 0f);
             var l = lightObj.GetComponent<Light>();
             l.type = LightType.Directional;
-            l.intensity = 0.28f;
-            l.color = new Color(1f, 0.86f, 0.70f);
+            l.intensity = 0.14f;
+            l.color = new Color(1f, 0.84f, 0.66f);
 
             // Studio ReflectionProbe + LightProbeGroup (for Baked GI on moving hostesses & customers)
             var lpObj = new GameObject("ClubLightProbes", typeof(LightProbeGroup));
@@ -896,6 +904,7 @@ namespace CabaretClub.Editor
             var sofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa.glb");
             var cornerSofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa_Corner.glb");
             var tablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table.glb");
+            var vipTablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table_VIP.glb");
             var champagnePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Champagne_Set.glb");
 
             // Spawn 1 Center Stage Ace inside TitleDecorRoot (hidden automatically when gameplay shifts begin!)
@@ -996,9 +1005,10 @@ namespace CabaretClub.Editor
                 }
 
                 GameObject lamp;
-                if (tablePrefab != null)
+                var chosenTable = (col != 1 && vipTablePrefab != null) ? vipTablePrefab : tablePrefab;
+                if (chosenTable != null)
                 {
-                    var tblInst = (GameObject)PrefabUtility.InstantiatePrefab(tablePrefab, boothObj.transform);
+                    var tblInst = (GameObject)PrefabUtility.InstantiatePrefab(chosenTable, boothObj.transform);
                     tblInst.name = "CocktailTable3D";
                     var shade = tblInst.transform.Find("LampShade");
                     lamp = shade != null ? shade.gameObject : CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.92f, -0.25f), new Vector3(0.16f, 0.14f, 0.16f), new Color(1f, 0.8f, 0.2f), emission: 1.5f);
@@ -1008,6 +1018,8 @@ namespace CabaretClub.Editor
                     CreateBox(boothObj.transform, "GlassTable", new Vector3(0, 0.35f, -0.2f), new Vector3(2.1f, 0.68f, 1.2f), new Color(0.12f, 0.14f, 0.22f));
                     lamp = CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.85f, -0.2f), new Vector3(0.25f, 0.2f, 0.25f), new Color(1f, 0.8f, 0.2f));
                 }
+                // Tight 2650K intimate practical light pool over every booth tabletop (creates 6 warm islands separated by dark aisles)
+                CreatePointLight(boothObj.transform, "BoothTablePoolLight", new Vector3(0.35f, 1.15f, -0.15f), new Color(1.00f, 0.78f, 0.46f), 4.5f, 3.4f);
 
                 // Sculpted 3D Bar & Smokes Table Props (Ice Bucket, Champagne Bottle, Flutes, Crystal Ashtray)
                 GameObject propsRoot;
