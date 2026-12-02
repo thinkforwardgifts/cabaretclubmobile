@@ -35,5 +35,18 @@ namespace CabaretClub.UI
         {
             onClick?.Invoke();
         }
+
+        private void Update()
+        {
+            if (Input.GetMouseButtonDown(0) && Camera.main != null)
+            {
+                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+                if (Physics.Raycast(ray, out RaycastHit hit, 100f))
+                {
+                    if (hit.transform == transform || hit.transform.IsChildOf(transform))
+                        onClick?.Invoke();
+                }
+            }
+        }
     }
 }

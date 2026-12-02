@@ -68,11 +68,7 @@ namespace CabaretClub.UI
         {
             PlayerPrefs.DeleteKey("CabaretClub_UnitySave_v1");
             PlayerPrefs.Save();
-            introStep = 0;
-            if (titleRoot != null) titleRoot.SetActive(false);
-            if (titleWorldRoot != null) titleWorldRoot.SetActive(false);
-            if (introRoot != null) introRoot.SetActive(true);
-            ShowIntroSlide();
+            EnterOffice();
         }
 
         private void AdvanceIntro()

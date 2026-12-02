@@ -1322,8 +1322,10 @@ namespace CabaretClub.Editor
             root.transform.localPosition = pos;
             root.transform.localRotation = Quaternion.Euler(24f, 0f, 0f);
             var body = CreateBox(root.transform, "PlaqueBody", Vector3.zero, size, bodyCol, metallic: 0.35f, smoothness: 0.65f, emission: 0.18f);
-            CreateBox(root.transform, "PlaqueGoldRim", new Vector3(0f, 0f, 0.02f), new Vector3(size.x + 0.12f, size.y + 0.12f, size.z * 0.7f), new Color(1f, 0.84f, 0.2f), metallic: 0.92f, smoothness: 0.82f, emission: 0.35f);
-            CreateWorldText(root.transform, "Label", label, new Vector3(0f, 0f, -size.z * 0.6f), 2.4f, textCol);
+            Object.DestroyImmediate(body.GetComponent<Collider>());
+            var rim = CreateBox(root.transform, "PlaqueGoldRim", new Vector3(0f, 0f, 0.02f), new Vector3(size.x + 0.12f, size.y + 0.12f, size.z * 0.7f), new Color(1f, 0.84f, 0.2f), metallic: 0.92f, smoothness: 0.82f, emission: 0.35f);
+            Object.DestroyImmediate(rim.GetComponent<Collider>());
+            CreateWorldText(root.transform, "Label", label, new Vector3(0f, 0f, -size.z * 0.6f), label.Length > 12 ? 1.45f : 2.2f, textCol);
             var col = root.AddComponent<BoxCollider>();
             col.size = new Vector3(size.x + 0.2f, size.y + 0.2f, 0.3f);
             var wb = root.AddComponent<WorldButton3D>();
