@@ -59,8 +59,8 @@ def add_cyl(name, loc, radius, depth, mat, rot=(0, 0, 0), verts=28):
 def build_yakuza_booth_sofa_glb():
     """High-detail curved Yakuza 0 Club Sunshine velvet booth + stained-glass divider + Tiffany orb lamp."""
     clear_scene()
-    velvet = make_mat("CrimsonVelvet", (0.42, 0.025, 0.08, 1.0), metallic=0.02, roughness=0.78)
-    velvet_cushion = make_mat("VelvetCushion", (0.52, 0.035, 0.11, 1.0), metallic=0.02, roughness=0.72)
+    velvet = make_mat("CrimsonVelvet", (0.19, 0.008, 0.018, 1.0), metallic=0.02, roughness=0.84)
+    velvet_cushion = make_mat("VelvetCushion", (0.25, 0.012, 0.026, 1.0), metallic=0.02, roughness=0.78)
     mahogany = make_mat("DarkMahogany", (0.12, 0.045, 0.028, 1.0), metallic=0.05, roughness=0.35)
     brass = make_mat("BrushedBrass", (0.88, 0.68, 0.22, 1.0), metallic=0.92, roughness=0.22)
     stone = make_mat("PedestalStone", (0.24, 0.18, 0.15, 1.0), metallic=0.05, roughness=0.55)

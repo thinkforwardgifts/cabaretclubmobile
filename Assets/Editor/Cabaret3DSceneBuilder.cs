@@ -109,13 +109,13 @@ namespace CabaretClub.Editor
             var duCam = cam.gameObject.GetComponent<DressUp3DCameraController>() ?? cam.gameObject.AddComponent<DressUp3DCameraController>();
             duCam.floorCamera = camCtrl;
 
-            // 2. Build Warm Sotenbori Cabaret Lighting (Yakuza 0 Club Sunshine palette)
+            // 2. Build Moody Sotenbori Cabaret Lighting (Yakuza 0 Club Sunshine intimate warm palette)
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.32f, 0.22f, 0.18f);
+            RenderSettings.ambientLight = new Color(0.11f, 0.07f, 0.06f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.09f, 0.03f, 0.04f);
-            RenderSettings.fogDensity = 0.011f;
+            RenderSettings.fogColor = new Color(0.06f, 0.02f, 0.025f);
+            RenderSettings.fogDensity = 0.016f;
 
             var room = new GameObject("Club3DRoom");
             var vol = room.AddComponent<Volume>();
@@ -163,7 +163,7 @@ namespace CabaretClub.Editor
             var dTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/disco_mosaic.png");
             if (dTex != null) { dMat.SetTexture("_BaseMap", dTex); dMat.mainTexture = dTex; dMat.SetTexture("_EmissionMap", dTex); }
             discoBall.GetComponent<Renderer>().sharedMaterial = dMat;
-            CreatePointLight(room.transform, "DiscoWarmGlow", new Vector3(0f, 3.8f, 2.2f), new Color(1f, 0.80f, 0.46f), 28f, 16f);
+            CreatePointLight(room.transform, "DiscoWarmGlow", new Vector3(0f, 3.8f, 2.2f), new Color(1f, 0.78f, 0.42f), 14f, 14f);
 
             // Center Cabaret Stage Podium (Polished Wood + Gold Rim + Footlights + Pleated Velvet Curtains)
             var stageFloor = CreateCylinder(room.transform, "TitleStage", new Vector3(0f, 0.14f, 2.8f), new Vector3(4.4f, 0.14f, 4.4f), new Color(0.32f, 0.14f, 0.09f), metallic: 0.20f, smoothness: 0.90f);
@@ -320,7 +320,7 @@ namespace CabaretClub.Editor
                     CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 6.8f, 0f), new Vector3(2.8f, 0.15f, 2.8f), new Color(1f, 0.84f, 0.2f), emission: 2.0f);
                     CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 6.2f, 0f), new Vector3(1.4f, 0.45f, 1.4f), new Color(0.85f, 0.96f, 1f), emission: 1.6f);
                 }
-                CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 5.5f, 0f), new Color(1f, 0.84f, 0.58f), 42f, 24f);
+                CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 5.5f, 0f), new Color(1f, 0.82f, 0.52f), 18f, 20f);
             }
 
             var lightObj = new GameObject("ClubSpotlight", typeof(Light));
@@ -329,8 +329,8 @@ namespace CabaretClub.Editor
             lightObj.transform.rotation = Quaternion.Euler(65f, 0f, 0f);
             var l = lightObj.GetComponent<Light>();
             l.type = LightType.Directional;
-            l.intensity = 1.25f;
-            l.color = new Color(1f, 0.90f, 0.78f);
+            l.intensity = 0.28f;
+            l.color = new Color(1f, 0.86f, 0.70f);
 
             // Studio ReflectionProbe + LightProbeGroup (for Baked GI on moving hostesses & customers)
             var lpObj = new GameObject("ClubLightProbes", typeof(LightProbeGroup));
@@ -425,23 +425,21 @@ namespace CabaretClub.Editor
             canvasObj.AddComponent<GraphicRaycaster>();
             canvasObj.AddComponent<MobileSafeAreaAndQuality>();
 
-            // Yakuza 0 Minimalist Transparent Top Bar (Floating directly over the 3D club!)
+            // Yakuza 0 Pure Minimalist Top Bar (ONLY Standby, Time Left, Charges — zero management button clutter!)
             var hudObj = new GameObject("TopHUD", typeof(RectTransform));
             hudObj.transform.SetParent(canvasObj.transform, false);
             SetAnchors(hudObj, new Vector2(0.015f, 0.90f), new Vector2(0.985f, 0.985f));
             var hud = hudObj.AddComponent<ShiftHudUI>();
             hud.gameManager = gm;
             CreateText(hudObj.transform, "StandbyLbl", "Standby", 20, new Color(1f, 0.95f, 0.85f), new Vector2(0.00f, 0.15f), new Vector2(0.11f, 0.88f));
-            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "Time Left  02:00", 24, Color.white, new Vector2(0.38f, 0.20f), new Vector2(0.60f, 0.92f));
+            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "Time Left  03:00", 24, Color.white, new Vector2(0.38f, 0.20f), new Vector2(0.60f, 0.92f));
             hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", new Color(1f, 0.84f, 0.25f), new Vector2(0.41f, 0.04f), new Vector2(0.57f, 0.18f));
+            CreateText(hudObj.transform, "ChargesLbl", "Charges", 18, new Color(1f, 0.95f, 0.85f), new Vector2(0.65f, 0.16f), new Vector2(0.74f, 0.88f));
             var chargesBox = CreatePanel(hudObj.transform, "ChargesBox", Color.white, "UI/Yakuza_Frame");
-            SetAnchors(chargesBox, new Vector2(0.64f, 0.16f), new Vector2(0.84f, 0.88f));
+            SetAnchors(chargesBox, new Vector2(0.75f, 0.16f), new Vector2(0.98f, 0.88f));
             hud.moneyText = CreateText(chargesBox.transform, "MoneyText", "¥0", 26, new Color(1f, 0.92f, 0.65f), new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.95f));
             hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.78f, 0.18f), new Vector2(0.62f, -8.4f), new Vector2(0.86f, -8.0f));
             hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER!", Color.white, new Vector2(0.87f, -8.5f), new Vector2(0.97f, -7.8f), "UI/Btn_Gold");
-
-            var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start", Color.white, new Vector2(0.91f, 0.16f), new Vector2(0.99f, 0.86f), "UI/Btn_NeonPink");
-            startBtn.onClick.AddListener(() => { camCtrl.cinematicShowcase = false; gm.StartShift(); });
 
             // FEVER TIME!! Slash Banner (1.8s celebration)
             var slashBanner = CreatePanel(canvasObj.transform, "FeverSlashBanner", new Color(1f, 0.15f, 0.55f, 0.94f));
@@ -523,14 +521,7 @@ namespace CabaretClub.Editor
             fullUI.closeSummaryBtn = CreateButton(summaryModal.transform, "CloseSummary", "Continue", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.60f, 0.06f), new Vector2(0.92f, 0.22f));
             summaryModal.SetActive(false);
 
-            // Top HUD Compact Quick Buttons (kept subtle on right)
-            CreateButton(hudObj.transform, "LeaguesBtn", "Rivals", Color.white, new Vector2(0.845f, 0.16f), new Vector2(0.905f, 0.86f), "UI/Yakuza_Frame").onClick.AddListener(fullUI.OpenLeagues);
-            var barQuick = CreateButton(hudObj.transform, "BarBtn", "Bar", Color.white, new Vector2(0.14f, 0.16f), new Vector2(0.20f, 0.86f), "UI/Yakuza_Frame");
-            barQuick.onClick.AddListener(fullUI.OpenInventory);
-            var clubQuick = CreateButton(hudObj.transform, "UpgradesBtn", "Club", Color.white, new Vector2(0.21f, 0.16f), new Vector2(0.27f, 0.86f), "UI/Yakuza_Frame");
-            clubQuick.onClick.AddListener(fullUI.OpenClubUpgrades);
-            var dateQuick = CreateButton(hudObj.transform, "DateBtn", "Date", Color.white, new Vector2(0.28f, 0.16f), new Vector2(0.34f, 0.86f), "UI/Yakuza_Frame");
-            dateQuick.onClick.AddListener(fullUI.OpenTrainingDate);
+            // Top HUD kept 100% pure (Bar/Club/Date/Rivals live in Management Hub between shifts)
 
             // Club Office Management Hub (Yakuza Velvet & Gold 2x2 Grid + Bottom Nav, live 3D club on right)
             var officePanel = CreatePanel(canvasObj.transform, "ClubOfficeScreen", new Color(1f, 1f, 1f, 0.94f), "UI/Panel_Glass");
@@ -790,25 +781,29 @@ namespace CabaretClub.Editor
                 bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, staminaBar = stamBar, selectedHighlight = hl });
             }
 
-            // Selected Hostess 5-Stat Detail Card (Exact Yakuza 0 bottom-left card next to Standby column)
+            // Selected Hostess 5-Stat Detail Card (Exact Yakuza 0 stacked razor-thin bars: HP/TALK/PARTY/LOVE/SKILL)
             var detailPanel = CreatePanel(canvasObj.transform, "SelectedHostessDetail", Color.white, "UI/Yakuza_Frame");
-            SetAnchors(detailPanel, new Vector2(0.11f, 0.04f), new Vector2(0.46f, 0.27f));
+            SetAnchors(detailPanel, new Vector2(0.11f, 0.03f), new Vector2(0.42f, 0.28f));
             bench.selectedDetailRoot = detailPanel;
-            bench.detailNameText  = CreateText(detailPanel.transform, "DetailName", "Hostess", 20, new Color(1f, 0.86f, 0.18f), new Vector2(0.02f, 0.68f), new Vector2(0.38f, 0.95f));
-            bench.detailLooksText = CreateText(detailPanel.transform, "DetailLooks", "Sexy: 80 | Elegant: 80 | Cute: 80 | Funny: 80", 15, new Color(1f, 0.95f, 0.85f), new Vector2(0.39f, 0.68f), new Vector2(0.98f, 0.95f));
-            CreateText(detailPanel.transform, "LblHP",    "HP",    13, new Color(0.95f, 0.28f, 0.32f), new Vector2(0.02f, 0.40f), new Vector2(0.18f, 0.62f));
-            bench.detailHpBar    = CreateSlider(detailPanel.transform, "BarHP",    new Color(0.94f, 0.24f, 0.30f), new Vector2(0.02f, 0.12f), new Vector2(0.18f, 0.36f));
-            CreateText(detailPanel.transform, "LblTalk",  "TALK",  13, new Color(0.22f, 0.72f, 1.00f), new Vector2(0.21f, 0.40f), new Vector2(0.38f, 0.62f));
-            bench.detailTalkBar  = CreateSlider(detailPanel.transform, "BarTalk",  new Color(0.22f, 0.72f, 1.00f), new Vector2(0.21f, 0.12f), new Vector2(0.38f, 0.36f));
-            CreateText(detailPanel.transform, "LblParty", "PARTY", 13, new Color(1.00f, 0.62f, 0.11f), new Vector2(0.41f, 0.40f), new Vector2(0.58f, 0.62f));
-            bench.detailPartyBar = CreateSlider(detailPanel.transform, "BarParty", new Color(1.00f, 0.62f, 0.11f), new Vector2(0.41f, 0.12f), new Vector2(0.58f, 0.36f));
-            CreateText(detailPanel.transform, "LblLove",  "LOVE",  13, new Color(1.00f, 0.18f, 0.34f), new Vector2(0.61f, 0.40f), new Vector2(0.78f, 0.62f));
-            bench.detailLoveBar  = CreateSlider(detailPanel.transform, "BarLove",  new Color(1.00f, 0.18f, 0.34f), new Vector2(0.61f, 0.12f), new Vector2(0.78f, 0.36f));
-            CreateText(detailPanel.transform, "LblSkill", "SKILL", 13, new Color(0.18f, 0.86f, 0.45f), new Vector2(0.81f, 0.40f), new Vector2(0.98f, 0.62f));
-            bench.detailSkillBar = CreateSlider(detailPanel.transform, "BarSkill", new Color(0.18f, 0.86f, 0.45f), new Vector2(0.81f, 0.12f), new Vector2(0.98f, 0.36f));
+            bench.detailNameText  = CreateText(detailPanel.transform, "DetailName", "Hostess", 18, Color.white, new Vector2(0.04f, 0.80f), new Vector2(0.96f, 0.96f));
+            bench.detailNameText.alignment = TextAlignmentOptions.Left;
+            CreateText(detailPanel.transform, "LblHP",    "HP",    12, new Color(1.00f, 0.62f, 0.22f), new Vector2(0.04f, 0.68f), new Vector2(0.24f, 0.80f)).alignment = TextAlignmentOptions.Left;
+            bench.detailHpBar    = CreateSlider(detailPanel.transform, "BarHP",    new Color(1.00f, 0.52f, 0.14f), new Vector2(0.25f, 0.72f), new Vector2(0.96f, 0.76f));
+            CreateText(detailPanel.transform, "LblTalk",  "TALK",  12, new Color(0.22f, 0.78f, 1.00f), new Vector2(0.04f, 0.56f), new Vector2(0.24f, 0.68f)).alignment = TextAlignmentOptions.Left;
+            bench.detailTalkBar  = CreateSlider(detailPanel.transform, "BarTalk",  new Color(0.22f, 0.78f, 1.00f), new Vector2(0.25f, 0.60f), new Vector2(0.96f, 0.64f));
+            CreateText(detailPanel.transform, "LblParty", "PARTY", 12, new Color(1.00f, 0.86f, 0.22f), new Vector2(0.04f, 0.44f), new Vector2(0.24f, 0.56f)).alignment = TextAlignmentOptions.Left;
+            bench.detailPartyBar = CreateSlider(detailPanel.transform, "BarParty", new Color(1.00f, 0.86f, 0.22f), new Vector2(0.25f, 0.48f), new Vector2(0.96f, 0.52f));
+            CreateText(detailPanel.transform, "LblLove",  "LOVE",  12, new Color(1.00f, 0.24f, 0.62f), new Vector2(0.04f, 0.32f), new Vector2(0.24f, 0.44f)).alignment = TextAlignmentOptions.Left;
+            bench.detailLoveBar  = CreateSlider(detailPanel.transform, "BarLove",  new Color(1.00f, 0.24f, 0.62f), new Vector2(0.25f, 0.36f), new Vector2(0.96f, 0.40f));
+            CreateText(detailPanel.transform, "LblSkill", "SKILL", 12, new Color(0.24f, 0.90f, 0.42f), new Vector2(0.04f, 0.20f), new Vector2(0.24f, 0.32f)).alignment = TextAlignmentOptions.Left;
+            bench.detailSkillBar = CreateSlider(detailPanel.transform, "BarSkill", new Color(0.24f, 0.90f, 0.42f), new Vector2(0.25f, 0.24f), new Vector2(0.96f, 0.28f));
+            bench.detailLooksText = CreateText(detailPanel.transform, "DetailLooks", "Sexy: 80  |  Beauty: 80  |  Cute: 80  |  Funny: 80", 13, new Color(1f, 0.95f, 0.85f), new Vector2(0.04f, 0.03f), new Vector2(0.96f, 0.18f));
             detailPanel.SetActive(false);
 
-            var hudArr = new[] { hudObj, benchObj, panLeftBtn.gameObject, panRightBtn.gameObject, logPanel };
+            // Only include PanLeft/PanRight arrows when VIP 12-table second wing is unlocked (no floating arrows in 6-table mode!)
+            panLeftBtn.gameObject.SetActive(false);
+            panRightBtn.gameObject.SetActive(false);
+            var hudArr = new[] { hudObj, benchObj, logPanel };
             titleUI.gameplayHudObjects = hudArr;
             office.gameplayHudObjects = hudArr;
             foreach (var g in hudArr) g.SetActive(false);
@@ -977,8 +972,8 @@ namespace CabaretClub.Editor
                     host = (GameObject)PrefabUtility.InstantiatePrefab(hostessPrefab, boothObj.transform);
                     host.name = $"Hostess3D_{hId}";
                     host.transform.localPosition = new Vector3(0.6f, 0f, 0.9f);
-                    var hAnim = host.GetComponent<Animator>() ?? host.AddComponent<Animator>();
-                    hAnim.runtimeAnimatorController = npcCtrl;
+                    var hAnim = host.GetComponent<Animator>();
+                    if (hAnim != null) Object.DestroyImmediate(hAnim);
                     var hIdle = host.AddComponent<StageHostessIdle>();
                     hIdle.poseStyle = HostessPoseStyle.SeatedBooth;
                     hIdle.welcomingStagePose = false;
@@ -998,14 +993,15 @@ namespace CabaretClub.Editor
                 vis.lampRenderer = lamp.GetComponent<Renderer>();
                 vis.tableDrinkProps = propsRoot;
 
-                // Floating World-Space Booth HUD (Mood, Timer, ◎/○/△/✕, ! Bubble, +¥ Cash)
+                // Floating World-Space Booth HUD (Clean Yakuza 0 Speech Bubble above every booth!)
                 var whudObj = new GameObject($"BoothHUD_{i + 1}", typeof(RectTransform));
                 whudObj.transform.SetParent(boothObj.transform, false);
-                whudObj.transform.localPosition = new Vector3(0f, 2.5f, 0f);
-                whudObj.transform.localScale = Vector3.one * 0.012f;
+                whudObj.transform.localPosition = new Vector3(0f, 1.95f, 0.2f);
+                whudObj.transform.localScale = Vector3.one * 0.0085f;
                 var wCanvas = whudObj.AddComponent<Canvas>();
                 wCanvas.renderMode = RenderMode.WorldSpace;
-                whudObj.GetComponent<RectTransform>().sizeDelta = new Vector2(260, 130);
+                wCanvas.worldCamera = cam;
+                whudObj.GetComponent<RectTransform>().sizeDelta = new Vector2(260, 120);
 
                 var wPanel = CreatePanel(whudObj.transform, "Bg", Color.white, "UI/Yakuza_Bubble");
                 SetAnchors(wPanel, Vector2.zero, Vector2.one);
