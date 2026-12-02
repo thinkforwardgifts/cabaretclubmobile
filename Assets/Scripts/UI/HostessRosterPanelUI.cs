@@ -1,0 +1,153 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using CabaretClub.Core;
+
+namespace CabaretClub.UI
+{
+    /// <summary>
+    /// Scrollable vertical Hostess Roster & Stats UI (Yakuza 0 Cabaret Club Czar style).
+    /// Displays framed portraits, Platinum/Gold/Silver/Bronze rank badges,
+    /// 5 color-coded stat bars (HP, Talk, Party, Love, Skill), and 4 Looks ratings.
+    /// </summary>
+    public class HostessRosterPanelUI : MonoBehaviour
+    {
+        public GameObject panelRoot;
+        public Transform contentContainer;
+        public ClubGameManager gameManager;
+        public CabaretFullUIManager fullUI;
+
+        public void OpenRoster()
+        {
+            if (panelRoot != null) panelRoot.SetActive(true);
+            RebuildCards();
+        }
+
+        public void CloseRoster()
+        {
+            if (panelRoot != null) panelRoot.SetActive(false);
+        }
+
+        public void RebuildCards()
+        {
+            if (contentContainer == null || gameManager == null) return;
+            for (int i = contentContainer.childCount - 1; i >= 0; i--)
+                Destroy(contentContainer.GetChild(i).gameObject);
+
+            var cardSprite = Resources.Load<Sprite>("UI/Card_Velvet");
+            var trackSprite = Resources.Load<Sprite>("UI/Bar_Track");
+            var fillSprite = Resources.Load<Sprite>("UI/Bar_Fill");
+            var btnGold = Resources.Load<Sprite>("UI/Btn_Gold");
+
+            for (int i = 0; i < gameManager.roster.Count; i++)
+            {
+                var h = gameManager.roster[i];
+                var card = new GameObject($"RosterCard_{h.id}", typeof(RectTransform));
+                card.transform.SetParent(contentContainer, false);
+                var le = card.AddComponent<LayoutElement>();
+                le.minHeight = 148f;
+                le.preferredHeight = 148f;
+
+                var bg = card.AddComponent<Image>();
+                if (cardSprite != null) { bg.sprite = cardSprite; bg.type = Image.Type.Sliced; bg.color = Color.white; }
+                else bg.color = new Color(0.28f, 0.04f, 0.12f, 0.95f);
+
+                // Portrait
+                var portObj = new GameObject("Portrait", typeof(RectTransform));
+                portObj.transform.SetParent(card.transform, false);
+                SetAnchors(portObj, new Vector2(0.02f, 0.10f), new Vector2(0.16f, 0.90f));
+                var pImg = portObj.AddComponent<Image>();
+                pImg.preserveAspect = true;
+                var sp = Resources.Load<Sprite>($"Portraits/{h.id}");
+                if (sp != null) pImg.sprite = sp;
+
+                // Name + Rank Badge
+                string rank = i < 5 ? "PLATINUM" : i < 10 ? "GOLD" : i < 16 ? "SILVER" : "BRONZE";
+                Color rankCol = i < 5 ? new Color(0.85f, 0.96f, 1f) : i < 10 ? new Color(1f, 0.84f, 0f) : i < 16 ? new Color(0.82f, 0.84f, 0.90f) : new Color(0.85f, 0.58f, 0.35f);
+                MakeText(card.transform, $"{h.displayName}  <size=14><color=#FFF5E4>Lv.{h.level}</color></size>", 22, new Color(1f, 0.92f, 0.65f), new Vector2(0.18f, 0.72f), new Vector2(0.56f, 0.96f), TextAlignmentOptions.Left);
+                MakeText(card.transform, rank, 15, rankCol, new Vector2(0.57f, 0.74f), new Vector2(0.76f, 0.94f), TextAlignmentOptions.Center);
+
+                // 5 Horizontal Color-Coded Stat Bars
+                var st = h.stats ?? new HostessStats();
+                MakeStatBar(card.transform, "HP",    h.maxStamina > 0 ? h.currentStamina / h.maxStamina : 1f, new Color(0.94f, 0.24f, 0.30f), new Vector2(0.18f, 0.52f), new Vector2(0.46f, 0.68f), trackSprite, fillSprite);
+                MakeStatBar(card.transform, "TALK",  st.talk / 120f,  new Color(0.22f, 0.72f, 1.00f), new Vector2(0.48f, 0.52f), new Vector2(0.76f, 0.68f), trackSprite, fillSprite);
+                MakeStatBar(card.transform, "PARTY", st.party / 120f, new Color(1.00f, 0.62f, 0.11f), new Vector2(0.18f, 0.32f), new Vector2(0.46f, 0.48f), trackSprite, fillSprite);
+                MakeStatBar(card.transform, "LOVE",  st.love / 120f,  new Color(1.00f, 0.18f, 0.34f), new Vector2(0.48f, 0.32f), new Vector2(0.76f, 0.48f), trackSprite, fillSprite);
+                MakeStatBar(card.transform, "SKILL", st.skill / 120f, new Color(0.18f, 0.86f, 0.45f), new Vector2(0.18f, 0.12f), new Vector2(0.46f, 0.28f), trackSprite, fillSprite);
+
+                // 4 Looks Ratings
+                string looks = $"<color=#FF2D55>Sexy {Rating(st.sexy)}</color>  <color=#FFD700>Eleg {Rating(st.beauty)}</color>  <color=#38B6FF>Cute {Rating(st.cute)}</color>  <color=#FF9F1C>Fun {Rating(st.funny)}</color>";
+                MakeText(card.transform, looks, 13, Color.white, new Vector2(0.48f, 0.08f), new Vector2(0.78f, 0.28f), TextAlignmentOptions.Left);
+
+                // Quick Dress-Up / Rest Action Button
+                var btnObj = new GameObject("ActionBtn", typeof(RectTransform));
+                btnObj.transform.SetParent(card.transform, false);
+                SetAnchors(btnObj, new Vector2(0.80f, 0.24f), new Vector2(0.97f, 0.76f));
+                var bImg = btnObj.AddComponent<Image>();
+                if (btnGold != null) { bImg.sprite = btnGold; bImg.type = Image.Type.Sliced; bImg.color = Color.white; }
+                else bImg.color = new Color(0.9f, 0.68f, 0.12f);
+                var btn = btnObj.AddComponent<Button>();
+                bool needsRest = h.currentStamina < h.maxStamina * 0.9f;
+                MakeText(btnObj.transform, needsRest ? "REST" : "DRESS", 16, Color.white, Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
+                var captured = h;
+                btn.onClick.AddListener(() =>
+                {
+                    if (needsRest)
+                    {
+                        captured.currentStamina = captured.maxStamina;
+                        RebuildCards();
+                    }
+                    else if (fullUI != null)
+                    {
+                        CloseRoster();
+                        fullUI.OpenDressUp();
+                    }
+                });
+            }
+        }
+
+        private static string Rating(int val) => val >= 85 ? "◎" : val >= 68 ? "○" : val >= 50 ? "△" : "×";
+
+        private static void MakeStatBar(Transform parent, string label, float norm, Color col, Vector2 min, Vector2 max, Sprite track, Sprite fill)
+        {
+            var row = new GameObject($"Stat_{label}", typeof(RectTransform));
+            row.transform.SetParent(parent, false);
+            SetAnchors(row, min, max);
+            MakeText(row.transform, label, 12, col, new Vector2(0f, 0f), new Vector2(0.28f, 1f), TextAlignmentOptions.Left);
+
+            var bgObj = new GameObject("Track", typeof(RectTransform));
+            bgObj.transform.SetParent(row.transform, false);
+            SetAnchors(bgObj, new Vector2(0.30f, 0.18f), new Vector2(1f, 0.82f));
+            var bgImg = bgObj.AddComponent<Image>();
+            if (track != null) { bgImg.sprite = track; bgImg.type = Image.Type.Sliced; }
+            else bgImg.color = new Color(0.08f, 0.03f, 0.06f, 0.95f);
+
+            var fillObj = new GameObject("Fill", typeof(RectTransform));
+            fillObj.transform.SetParent(bgObj.transform, false);
+            SetAnchors(fillObj, Vector2.zero, new Vector2(Mathf.Clamp01(norm), 1f));
+            var fImg = fillObj.AddComponent<Image>();
+            if (fill != null) { fImg.sprite = fill; fImg.type = Image.Type.Sliced; }
+            fImg.color = col;
+        }
+
+        private static void MakeText(Transform parent, string text, float size, Color col, Vector2 min, Vector2 max, TextAlignmentOptions align)
+        {
+            var obj = new GameObject("Txt", typeof(RectTransform));
+            obj.transform.SetParent(parent, false);
+            SetAnchors(obj, min, max);
+            var tmp = obj.AddComponent<TextMeshProUGUI>();
+            tmp.text = text;
+            tmp.fontSize = size;
+            tmp.color = col;
+            tmp.fontStyle = FontStyles.Bold;
+            tmp.alignment = align;
+        }
+
+        private static void SetAnchors(GameObject obj, Vector2 min, Vector2 max)
+        {
+            var rt = obj.GetComponent<RectTransform>() ?? obj.AddComponent<RectTransform>();
+            rt.anchorMin = min; rt.anchorMax = max;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+        }
+    }
+}

@@ -28,6 +28,7 @@ namespace CabaretClub.UI
 
         [Header("Panels")]
         public GameObject manageModalRoot;
+        public HostessRosterPanelUI rosterPanel;
         public TMP_Text manageTitleText;
         public TMP_Text manageBodyText;
         public Button actionPrimaryBtn;
@@ -230,6 +231,12 @@ namespace CabaretClub.UI
 
         public void OpenLineup()
         {
+            if (rosterPanel != null)
+            {
+                if (manageModalRoot != null) manageModalRoot.SetActive(false);
+                rosterPanel.OpenRoster();
+                return;
+            }
             if (manageModalRoot == null || gameManager == null) return;
             manageModalRoot.SetActive(true);
             if (manageTitleText != null) manageTitleText.text = "Shift Lineup & Fatigue";

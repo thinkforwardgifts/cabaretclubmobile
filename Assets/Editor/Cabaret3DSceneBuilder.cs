@@ -433,6 +433,40 @@ namespace CabaretClub.Editor
             fullUI.actionPrimaryLabel = fullUI.actionPrimaryBtn.GetComponentInChildren<TMP_Text>();
             manageModal.SetActive(false);
 
+            // Scrollable Visual Hostess Roster Modal (Yakuza 0 Portrait Cards + 5 Stat Bars + Looks)
+            var rosterModal = CreatePanel(canvasObj.transform, "HostessRosterModal", Color.white, "UI/Panel_Glass");
+            SetAnchors(rosterModal, new Vector2(0.48f, 0.05f), new Vector2(0.985f, 0.95f));
+            var rosterUI = rosterModal.AddComponent<HostessRosterPanelUI>();
+            rosterUI.panelRoot = rosterModal;
+            rosterUI.gameManager = gm;
+            rosterUI.fullUI = fullUI;
+            fullUI.rosterPanel = rosterUI;
+            CreateText(rosterModal.transform, "RosterTitle", "HOSTESS ROSTER & STATS", 26, new Color(1f, 0.84f, 0f), new Vector2(0.04f, 0.90f), new Vector2(0.86f, 0.98f));
+            CreateButton(rosterModal.transform, "CloseRosterBtn", "X", Color.white, new Vector2(0.88f, 0.905f), new Vector2(0.97f, 0.975f), "UI/Btn_NeonPink").onClick.AddListener(rosterUI.CloseRoster);
+            var scrollObj = new GameObject("ScrollView", typeof(RectTransform));
+            scrollObj.transform.SetParent(rosterModal.transform, false);
+            SetAnchors(scrollObj, new Vector2(0.03f, 0.03f), new Vector2(0.97f, 0.89f));
+            var sr = scrollObj.AddComponent<ScrollRect>();
+            sr.horizontal = false; sr.vertical = true; sr.scrollSensitivity = 35f;
+            var vp = new GameObject("Viewport", typeof(RectTransform));
+            vp.transform.SetParent(scrollObj.transform, false);
+            SetAnchors(vp, Vector2.zero, Vector2.one);
+            vp.AddComponent<Image>().color = new Color(0, 0, 0, 0.01f);
+            vp.AddComponent<Mask>().showMaskGraphic = false;
+            var content = new GameObject("Content", typeof(RectTransform));
+            content.transform.SetParent(vp.transform, false);
+            SetAnchors(content, new Vector2(0, 1), new Vector2(1, 1));
+            content.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 1f);
+            var vlg = content.AddComponent<VerticalLayoutGroup>();
+            vlg.spacing = 10; vlg.padding = new RectOffset(6, 6, 6, 6);
+            vlg.childControlWidth = true; vlg.childForceExpandWidth = true; vlg.childControlHeight = true; vlg.childForceExpandHeight = false;
+            var csf = content.AddComponent<ContentSizeFitter>();
+            csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            sr.viewport = vp.GetComponent<RectTransform>();
+            sr.content = content.GetComponent<RectTransform>();
+            rosterUI.contentContainer = content.transform;
+            rosterModal.SetActive(false);
+
             var summaryModal = CreatePanel(canvasObj.transform, "ShiftSummaryModal", new Color(0.10f, 0.02f, 0.18f, 0.96f));
             SetAnchors(summaryModal, new Vector2(0.28f, 0.25f), new Vector2(0.72f, 0.80f));
             fullUI.summaryModalRoot = summaryModal;
