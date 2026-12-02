@@ -122,10 +122,10 @@ namespace CabaretClub.Editor
 
             // 2. Build Moody Sotenbori Cabaret Lighting (Practical-only warm pools, killed flat ambient fill)
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.032f, 0.014f, 0.018f);
+            RenderSettings.ambientLight = new Color(0.024f, 0.010f, 0.014f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.038f, 0.012f, 0.018f);
+            RenderSettings.fogColor = new Color(0.030f, 0.010f, 0.015f);
             RenderSettings.fogDensity = 0.013f;
 
             var room = new GameObject("Club3DRoom");
@@ -192,8 +192,8 @@ namespace CabaretClub.Editor
             var dTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/disco_mosaic.png");
             if (dTex != null) { dMat.SetTexture("_BaseMap", dTex); dMat.mainTexture = dTex; dMat.SetTexture("_EmissionMap", dTex); }
             discoBall.GetComponent<Renderer>().sharedMaterial = dMat;
-            CreatePointLight(room.transform, "DiscoWarmGlow", new Vector3(0f, 4.2f, 2.5f), new Color(1f, 0.78f, 0.42f), 16f, 15f);
-            CreatePointLight(room.transform, "EntranceFoyerGlow", new Vector3(-7.0f, 2.9f, 1.6f), new Color(1f, 0.82f, 0.48f), 16f, 10f);
+            CreatePointLight(room.transform, "DiscoWarmGlow", new Vector3(0f, 4.2f, 2.5f), new Color(1f, 0.78f, 0.42f), 9.5f, 13f);
+            CreatePointLight(room.transform, "EntranceFoyerGlow", new Vector3(-7.0f, 2.9f, 1.6f), new Color(1f, 0.82f, 0.48f), 11f, 9f);
 
             // Center Cabaret Stage Podium (Polished Wood + Gold Rim + Footlights + Pleated Velvet Curtains)
             var stageFloor = CreateCylinder(room.transform, "TitleStage", new Vector3(0f, 0.14f, 2.8f), new Vector3(4.4f, 0.14f, 4.4f), new Color(0.32f, 0.14f, 0.09f), metallic: 0.20f, smoothness: 0.90f);
@@ -301,8 +301,8 @@ namespace CabaretClub.Editor
             foreach (float dx in new[] { -8.5f, 9.5f })
             {
                 CreateTexturedBox(room.transform, "RowDividerWood", new Vector3(dx, 0.42f, 0.4f), new Vector3(11.5f, 0.84f, 0.22f), "wood", new Vector2(4f, 1f), smoothness: 0.55f);
-                CreateBox(room.transform, "RowDividerGold", new Vector3(dx, 0.88f, 0.4f), new Vector3(11.6f, 0.08f, 0.26f), new Color(1f, 0.84f, 0.22f), metallic: 0.92f, smoothness: 0.82f);
-                CreatePointLight(room.transform, "BoothWarmFill", new Vector3(dx, 2.8f, 0.4f), new Color(1f, 0.78f, 0.48f), 16f, 12f);
+                CreateBox(room.transform, "RowDividerGold", new Vector3(dx, 0.88f, 0.4f), new Vector3(11.6f, 0.08f, 0.26f), new Color(0.62f, 0.48f, 0.18f), metallic: 0.85f, smoothness: 0.62f);
+                CreatePointLight(room.transform, "BoothWarmFill", new Vector3(dx, 2.8f, 0.4f), new Color(1f, 0.76f, 0.44f), 7.5f, 10f);
             }
 
             // In-World 3D Marquee Sign above Stage
@@ -1118,8 +1118,45 @@ namespace CabaretClub.Editor
                     CreateBox(boothObj.transform, "GlassTable", new Vector3(0, 0.35f, -0.2f), new Vector3(2.1f, 0.68f, 1.2f), new Color(0.12f, 0.14f, 0.22f));
                     lamp = CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.85f, -0.2f), new Vector3(0.25f, 0.2f, 0.25f), new Color(1f, 0.8f, 0.2f));
                 }
-                // Soft attenuated 2600K intimate tabletop pool (intensity 2.4 prevents ottoman & brass blowout!)
-                CreatePointLight(boothObj.transform, "BoothTablePoolLight", new Vector3(0.35f, 1.05f, -0.15f), new Color(1.00f, 0.74f, 0.42f), 2.4f, 2.8f);
+                // Per-booth practical 2600K-2900K table lamp pool (dominant light source with tight intimate falloff!)
+                Color[] boothLampKelvins = {
+                    new Color(1.00f, 0.72f, 0.38f),
+                    new Color(1.00f, 0.78f, 0.46f),
+                    new Color(1.00f, 0.74f, 0.42f),
+                    new Color(1.00f, 0.70f, 0.36f),
+                    new Color(1.00f, 0.79f, 0.48f),
+                    new Color(1.00f, 0.73f, 0.40f)
+                };
+                CreatePointLight(boothObj.transform, "BoothTablePoolLight", new Vector3(0.35f, 1.05f, -0.15f), boothLampKelvins[i % boothLampKelvins.Length], 2.95f, 3.3f);
+
+                // Grounded furniture contact shadow beneath booth base & pedestal table (anchors booth into high-pile carpet)
+                var csTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/PBR/contact_shadow.png");
+                if (csTex != null)
+                {
+                    var csMat = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+                    csMat.SetTexture("_BaseMap", csTex);
+                    csMat.SetColor("_BaseColor", new Color(0.02f, 0.005f, 0.01f, 0.78f));
+                    csMat.SetFloat("_Surface", 1f);
+                    csMat.SetFloat("_Blend", 0f);
+                    csMat.SetFloat("_ZWrite", 0f);
+                    csMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                    csMat.renderQueue = 3000;
+                    var csQuad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                    csQuad.name = "BoothContactShadow";
+                    csQuad.transform.SetParent(boothObj.transform, false);
+                    csQuad.transform.localPosition = new Vector3(0f, 0.012f, 0.15f);
+                    csQuad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                    csQuad.transform.localScale = new Vector3(4.1f, 3.1f, 1f);
+                    Object.DestroyImmediate(csQuad.GetComponent<Collider>());
+                    csQuad.GetComponent<Renderer>().sharedMaterial = csMat;
+                }
+
+                // Subtle lived-in floor detail: folded cocktail napkin near select booth entries
+                if (i % 3 == 1)
+                {
+                    var napkin = CreateBox(boothObj.transform, "FloorNapkin", new Vector3(-1.35f, 0.018f, -1.15f), new Vector3(0.14f, 0.006f, 0.14f), new Color(0.86f, 0.80f, 0.72f), metallic: 0f, smoothness: 0.08f);
+                    napkin.transform.localRotation = Quaternion.Euler(0f, 28f + i * 19f, 0f);
+                }
 
                 // Sculpted 3D Bar & Smokes Table Props (Ice Bucket, Champagne Bottle, Flutes, Crystal Ashtray)
                 GameObject propsRoot;

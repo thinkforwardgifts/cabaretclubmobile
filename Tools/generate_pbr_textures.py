@@ -84,20 +84,21 @@ def gen_mahogany():
 
 
 def gen_brushed_brass():
-    # Muted aged champagne-brass (#9E7A2C, Roughness 0.30-0.44) — kills plastic yellow blowout!
-    row_noise = rng.normal(0.0, 0.06, (SZ, 1)).astype(np.float32)
-    streaks = np.repeat(row_noise, SZ, axis=1) + rng.normal(0.0, 0.02, (SZ, SZ)).astype(np.float32)
+    # Muted aged brushed brass (#9E7A2C) with fine horizontal grain, bright edge wear & oxidized crevices (Roughness 0.24-0.46)
+    row_noise = rng.normal(0.0, 0.075, (SZ, 1)).astype(np.float32)
+    streaks = np.repeat(row_noise, SZ, axis=1) + rng.normal(0.0, 0.024, (SZ, SZ)).astype(np.float32)
     patina = smooth_noise((SZ, SZ), 3, 3)
-    h = np.clip(0.5 + streaks * 1.2, 0, 1)
+    edge_band = (np.abs(np.linspace(-1, 1, SZ))[:, None] > 0.86).astype(np.float32)
+    h = np.clip(0.5 + streaks * 1.5 - patina * 0.15, 0, 1)
 
     albedo = np.zeros((SZ, SZ, 3), dtype=np.float32)
-    albedo[:, :, 0] = 158 + streaks * 30 - patina * 34
-    albedo[:, :, 1] = 122 + streaks * 24 - patina * 30
-    albedo[:, :, 2] = 44 + streaks * 12 - patina * 14
-    rough = np.clip(0.32 + patina * 0.12 + np.abs(streaks) * 0.22, 0.28, 0.46)
+    albedo[:, :, 0] = 156 + streaks * 34 - patina * 40 + edge_band * 22
+    albedo[:, :, 1] = 120 + streaks * 26 - patina * 34 + edge_band * 18
+    albedo[:, :, 2] = 42 + streaks * 12 - patina * 16 + edge_band * 8
+    rough = np.clip(0.30 + patina * 0.16 + np.abs(streaks) * 0.22 - edge_band * 0.08, 0.22, 0.48)
 
     save_rgb(albedo, os.path.join(PBR_DIR, "brass_albedo.png"))
-    save_rgb(height_to_normal(h, 1.5), os.path.join(PBR_DIR, "brass_normal.png"))
+    save_rgb(height_to_normal(h, 1.9), os.path.join(PBR_DIR, "brass_normal.png"))
     save_gray(rough, os.path.join(PBR_DIR, "brass_rough.png"))
 
 
@@ -124,24 +125,32 @@ def gen_nero_stone():
 
 
 def gen_high_pile_carpet():
-    # High-contrast crimson damask carpet (#4C0A10 field, #260407 diamond scroll, #7A5622 antique gold thread)
+    # Shipping Yakuza 0 high-pile tufted damask carpet with visible loop weave, nap variation, & walk-path matting
     y = np.linspace(0, 6 * math.pi, SZ, endpoint=False)
     x = np.linspace(0, 6 * math.pi, SZ, endpoint=False)
     xx, yy = np.meshgrid(x, y)
     diamond = np.abs(np.sin(xx * 0.5 + yy * 0.5)) * np.abs(np.sin(xx * 0.5 - yy * 0.5))
     gold_border = (np.abs(diamond - 0.22) < 0.042).astype(np.float32)
     medallion = (diamond > 0.58).astype(np.float32)
-    fiber = rng.normal(0.0, 0.065, (SZ, SZ)).astype(np.float32)
-    wear = smooth_noise((SZ, SZ), 2, 2) * 0.10
+
+    # Multi-frequency tufted loop pile + subtle directional brushing + organic dye variation
+    tuft_x = np.sin(np.linspace(0, 128 * math.pi, SZ, endpoint=False))[None, :]
+    tuft_y = np.sin(np.linspace(0, 128 * math.pi, SZ, endpoint=False))[:, None]
+    loop_weave = (tuft_x * tuft_y) * 0.045
+    fiber = rng.normal(0.0, 0.075, (SZ, SZ)).astype(np.float32) + loop_weave
+    dye_var = smooth_noise((SZ, SZ), 2, 3) * 0.12 - 0.06
+    walk_wear = smooth_noise((SZ, SZ), 1, 4) * 0.14  # subtle matted traffic lane wear
 
     albedo = np.zeros((SZ, SZ, 3), dtype=np.float32)
-    albedo[:, :, 0] = 68 + diamond * 28 + gold_border * 58 + medallion * 18 + fiber * 20 - wear * 16
-    albedo[:, :, 1] = 10 + diamond * 6 + gold_border * 42 + medallion * 4 + fiber * 7
-    albedo[:, :, 2] = 15 + diamond * 8 + gold_border * 12 + medallion * 5 + fiber * 7
-    h = np.clip(0.5 + diamond * 0.28 + gold_border * 0.18 + fiber * 1.8, 0, 1)
+    albedo[:, :, 0] = 68 + diamond * 30 + gold_border * 60 + medallion * 20 + fiber * 24 + dye_var * 32 - walk_wear * 18
+    albedo[:, :, 1] = 10 + diamond * 6 + gold_border * 44 + medallion * 4 + fiber * 8 + dye_var * 8
+    albedo[:, :, 2] = 15 + diamond * 8 + gold_border * 13 + medallion * 5 + fiber * 8 + dye_var * 10
+    h = np.clip(0.5 + diamond * 0.28 + gold_border * 0.20 + fiber * 2.2 - walk_wear * 0.35, 0, 1)
+    rough = np.clip(0.86 + walk_wear * 0.07 + fiber * 0.06, 0.84, 0.96)
 
     save_rgb(albedo, os.path.join(TEX_DIR, "yakuza_carpet.png"))
-    save_rgb(height_to_normal(h, 3.2), os.path.join(TEX_DIR, "carpet_normal.png"))
+    save_rgb(height_to_normal(h, 3.8), os.path.join(TEX_DIR, "carpet_normal.png"))
+    save_gray(rough, os.path.join(PBR_DIR, "carpet_rough.png"))
 
 
 def gen_tiffany_mosaic():
