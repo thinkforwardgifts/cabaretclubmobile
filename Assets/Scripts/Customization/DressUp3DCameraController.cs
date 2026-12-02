@@ -39,9 +39,12 @@ namespace CabaretClub.Customization
             {
                 DressUp3DSlot.Hairstyle    => DressUpCameraFocus.HeadAndFace,
                 DressUp3DSlot.Tiara        => DressUpCameraFocus.HeadAndFace,
+                DressUp3DSlot.Makeup       => DressUpCameraFocus.HeadAndFace,
                 DressUp3DSlot.Glasses      => DressUpCameraFocus.HeadAndFace,
+                DressUp3DSlot.Earrings     => DressUpCameraFocus.HeadAndFace,
                 DressUp3DSlot.Necklace     => DressUpCameraFocus.NeckAndChest,
                 DressUp3DSlot.ArmAccessory => DressUpCameraFocus.ArmAndWrist,
+                DressUp3DSlot.Stockings    => DressUpCameraFocus.Heels,
                 DressUp3DSlot.Heels        => DressUpCameraFocus.Heels,
                 _                          => DressUpCameraFocus.FullBody
             };

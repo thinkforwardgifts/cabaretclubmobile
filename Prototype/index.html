@@ -543,10 +543,18 @@ const WARDROBE = [
   { name:'Heart Ribbon Choker',   slot:'acc',     price:14000,  mod:{Sexy:-10, Beauty:-4,  Cute:20,  Funny:8}   },
   { name:'Gold Hoop Earrings',    slot:'acc',     price:38000,  mod:{Sexy:20,  Beauty:10,  Cute:-12, Funny:-6}  },
   { name:'Royal Sapphire Choker', slot:'acc',     price:160000, mod:{Sexy:-18, Beauty:18,  Cute:26,  Funny:-8}  },
-  // Hair Accessories
-  { name:'Silk Camellia Clip',    slot:'hairAcc', price:7000,   mod:{Sexy:-4,  Beauty:8,   Cute:14,  Funny:4}   },
-  { name:'Crystal Star Hairpin',  slot:'hairAcc', price:19000,  mod:{Sexy:6,   Beauty:14,  Cute:12,  Funny:-8}  },
-  { name:'Gold Butterfly Comb',   slot:'hairAcc', price:48000,  mod:{Sexy:22,  Beauty:20,  Cute:-14, Funny:-12} }
+  // Hair Accessories & Tiaras
+  { name:'Silk Camellia Clip',    slot:'hairAcc',   price:7000,   mod:{Sexy:-4,  Beauty:8,   Cute:14,  Funny:4}   },
+  { name:'Crystal Star Hairpin',  slot:'hairAcc',   price:19000,  mod:{Sexy:6,   Beauty:14,  Cute:12,  Funny:-8}  },
+  { name:'Gold Butterfly Comb',   slot:'hairAcc',   price:48000,  mod:{Sexy:22,  Beauty:20,  Cute:-14, Funny:-12} },
+  // Stockings / Socks
+  { name:'Sheer Black Tights',    slot:'stockings', price:5000,   mod:{Sexy:14,  Beauty:10,  Cute:-6,  Funny:-6,  Classy:10} },
+  { name:'Lace Fishnet Stockings',slot:'stockings', price:16000,  mod:{Sexy:24,  Beauty:4,   Cute:-12, Funny:0,   Wild:18}   },
+  { name:'White Ribbon Knee-Highs',slot:'stockings',price:9000,   mod:{Sexy:-10, Beauty:4,   Cute:22,  Funny:10}  },
+  // Heels / Shoes
+  { name:'Red Stiletto Heels',    slot:'heels',     price:11000,  mod:{Sexy:18,  Beauty:12,  Cute:-8,  Funny:-8,  Wild:10}   },
+  { name:'Crystal Cinderella Pumps',slot:'heels',   price:32000,  mod:{Sexy:6,   Beauty:22,  Cute:14,  Funny:-10, Classy:20} },
+  { name:'Pastel Platform Heels', slot:'heels',     price:14000,  mod:{Sexy:-8,  Beauty:4,   Cute:20,  Funny:14,  Wild:8}    }
 ];
 const unlockedItems = new Set(['Crimson Silk Gown', 'Classic Updo', 'Natural Glow']);
 let duSlotFilter = 'all';
@@ -1199,7 +1207,7 @@ function renderDressUp() {
 
   const catBar = document.createElement('div');
   catBar.style.cssText = 'display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px';
-  [['all','All'],['dress','Dresses'],['hair','Hair'],['hairAcc','Hair Acc'],['makeup','Makeup'],['glasses','Glasses'],['acc','Jewelry']].forEach(([key, label]) => {
+  [['all','All'],['dress','Dresses'],['hair','Hair'],['hairAcc','Tiaras/Clips'],['makeup','Makeup'],['glasses','Glasses'],['acc','Jewelry'],['stockings','Socks/Tights'],['heels','Heels']].forEach(([key, label]) => {
     const cb = document.createElement('button');
     cb.className = 'btn ' + (duSlotFilter === key ? 'btn-gold' : '');
     cb.style.padding = '4px 8px'; cb.style.fontSize = '0.72rem';

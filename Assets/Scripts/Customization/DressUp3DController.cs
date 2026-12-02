@@ -10,10 +10,13 @@ namespace CabaretClub.Customization
         Dress,
         Hairstyle,
         Tiara,
+        Makeup,
+        Glasses,
+        Earrings,
         Necklace,
         ArmAccessory,
-        Heels,
-        Glasses
+        Stockings,
+        Heels
     }
 
     [Serializable]
@@ -48,13 +51,15 @@ namespace CabaretClub.Customization
         {
             if (targetHostessRoot == null || opt == null) return;
 
-            // Tint built-in VRoid materials for Dress / Hairstyle / Heels
-            if (opt.slot == DressUp3DSlot.Dress || opt.slot == DressUp3DSlot.Hairstyle || opt.slot == DressUp3DSlot.Heels)
+            // Tint built-in VRoid materials for Dress / Hairstyle / Stockings / Heels
+            if (opt.slot == DressUp3DSlot.Dress || opt.slot == DressUp3DSlot.Hairstyle ||
+                opt.slot == DressUp3DSlot.Stockings || opt.slot == DressUp3DSlot.Heels)
             {
                 string key = opt.slot switch
                 {
                     DressUp3DSlot.Dress     => "Onepiece",
                     DressUp3DSlot.Hairstyle => "HAIR",
+                    DressUp3DSlot.Stockings => "Socks",
                     DressUp3DSlot.Heels     => "Shoes",
                     _ => ""
                 };
