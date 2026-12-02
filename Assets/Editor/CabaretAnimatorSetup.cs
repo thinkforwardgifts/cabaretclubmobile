@@ -11,12 +11,19 @@ namespace CabaretClub.Editor
         public static readonly string[] CustomerFbxPaths = {
             "Assets/Models/Customers/Customer_MPFB_Base.fbx",
             "Assets/Models/Customers/Customer_MPFB_VIP.fbx",
-            "Assets/Models/Customers/Customer_MPFB_Flashy.fbx"
+            "Assets/Models/Customers/Customer_MPFB_Flashy.fbx",
+            "Assets/Models/Customers/Customer_MPFB_YoungSlim.fbx",
+            "Assets/Models/Customers/Customer_MPFB_HeavyBoss.fbx",
+            "Assets/Models/Customers/Customer_MPFB_TiredRumpled.fbx"
         };
         public static readonly string[] HostessFbxPaths = {
             "Assets/Models/Hostesses/Hostess_MPFB_Base.fbx",
             "Assets/Models/Hostesses/Hostess_MPFB_Updo.fbx",
-            "Assets/Models/Hostesses/Hostess_MPFB_Bob.fbx"
+            "Assets/Models/Hostesses/Hostess_MPFB_Bob.fbx",
+            "Assets/Models/Hostesses/Recruit_CuteMini.fbx",
+            "Assets/Models/Hostesses/Recruit_ClassicWrap.fbx",
+            "Assets/Models/Hostesses/Recruit_KimonoGown.fbx",
+            "Assets/Models/Hostesses/Recruit_LuxuryCouture.fbx"
         };
         public const string CustomerFbxPath  = "Assets/Models/Customers/Customer_MPFB_Base.fbx";
         public const string HostessFbxPath   = "Assets/Models/Hostesses/Hostess_MPFB_Base.fbx";

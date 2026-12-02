@@ -1059,6 +1059,31 @@ namespace CabaretClub.Editor
                 btAnim.runtimeAnimatorController = bartenderCtrl;
             }
 
+            // Sculpted Hero Club Props: 4-Tier Champagne Tower, Brass Floor Menu Stand & Foyer Coat Rack
+            var towerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_ChampagneTower.glb");
+            if (towerPrefab != null)
+            {
+                var tw = (GameObject)PrefabUtility.InstantiatePrefab(towerPrefab, room.transform);
+                tw.name = "HeroChampagneTower3D";
+                tw.transform.localPosition = new Vector3(-6.8f, 0.16f, 3.85f);
+                CreatePointLight(tw.transform, "ChampagneTowerGlow", new Vector3(0f, 1.35f, -0.35f), new Color(1.0f, 0.84f, 0.42f), 2.8f, 3.6f);
+            }
+            var menuStandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Floor_MenuStand.glb");
+            if (menuStandPrefab != null)
+            {
+                var ms = (GameObject)PrefabUtility.InstantiatePrefab(menuStandPrefab, room.transform);
+                ms.name = "FoyerMenuStand3D";
+                ms.transform.localPosition = new Vector3(7.15f, 0f, -2.55f);
+                ms.transform.localRotation = Quaternion.Euler(0f, -35f, 0f);
+            }
+            var coatRackPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Foyer_CoatRack.glb");
+            if (coatRackPrefab != null)
+            {
+                var cr = (GameObject)PrefabUtility.InstantiatePrefab(coatRackPrefab, room.transform);
+                cr.name = "FoyerCoatRack3D";
+                cr.transform.localPosition = new Vector3(7.55f, 0f, 1.85f);
+            }
+
             gm.tables = new List<TableController>();
             for (int i = 0; i < 12; i++)
             {

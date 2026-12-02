@@ -210,9 +210,12 @@ namespace CabaretClub.Customization
             var earrings = FindItem(outfit.earringsId);
             var necklace = FindItem(outfit.necklaceId);
 
-            Transform headBone = null;
+            Transform headBone = null, chestBone = null;
             foreach (var t in root.GetComponentsInChildren<Transform>(true))
-                if (t.name == "head") { headBone = t; break; }
+            {
+                if (t.name == "head") headBone = t;
+                else if (t.name == "spine_03") chestBone = t;
+            }
 
             foreach (var r in root.GetComponentsInChildren<Renderer>(true))
             {
@@ -223,65 +226,61 @@ namespace CabaretClub.Customization
                     TintRenderer(r, hair.primaryColor);
                 else if (makeup != null && rn.Contains("lip"))
                     TintRenderer(r, makeup.primaryColor);
-                else if (rn.Contains("tiara"))
-                {
-                    r.enabled = tiara != null;
-                    if (tiara != null) TintRenderer(r, tiara.primaryColor);
-                }
-                else if (rn.Contains("necklace"))
-                {
-                    r.enabled = necklace != null;
-                    if (necklace != null) TintRenderer(r, necklace.primaryColor);
-                }
+                else if (rn.Contains("modular_acc_tiara"))
+                    r.enabled = false; // Replaced by real sculpted 3D Props3D/ mesh!
+                else if (rn.Contains("modular_acc_necklace"))
+                    r.enabled = false; // Replaced by real sculpted 3D Props3D/ mesh!
             }
 
-            // Runtime 3D Tiara fallback if this hostess variant didn't ship with a baked Tiara mesh
+            // Spawn real sculpted 3D GLB accessories from Resources/Props3D/ (zero primitive fallbacks!)
             if (headBone != null)
             {
-                EnsureSimpleAccessory(headBone, "Runtime_Tiara", tiara != null && !HasNamedMesh(root, "tiara"),
-                    new Vector3(0f, 0.165f, 0.01f), new Vector3(0.11f, 0.025f, 0.08f), tiara != null ? tiara.primaryColor : Color.yellow);
-                EnsureSimpleAccessory(headBone, "Runtime_Glasses", glasses != null,
-                    new Vector3(0f, 0.072f, -0.106f), new Vector3(0.115f, 0.024f, 0.018f), glasses != null ? glasses.primaryColor : Color.black);
-                EnsureSimpleAccessory(headBone, "Runtime_EarringsL", earrings != null,
-                    new Vector3(-0.086f, 0.018f, -0.005f), new Vector3(0.014f, 0.032f, 0.014f), earrings != null ? earrings.primaryColor : Color.yellow);
-                EnsureSimpleAccessory(headBone, "Runtime_EarringsR", earrings != null,
-                    new Vector3(0.086f, 0.018f, -0.005f), new Vector3(0.014f, 0.032f, 0.014f), earrings != null ? earrings.primaryColor : Color.yellow);
+                SwapSculptedProp(headBone, "Slot3D_Tiara",    tiara    != null ? MapPropPrefab(tiara.id)    : null, new Vector3(0f, 0.165f, 0.01f),   tiara    != null ? tiara.primaryColor    : Color.white);
+                SwapSculptedProp(headBone, "Slot3D_Glasses",  glasses  != null ? MapPropPrefab(glasses.id)  : null, new Vector3(0f, 0.072f, -0.098f), glasses  != null ? glasses.primaryColor  : Color.white);
+                SwapSculptedProp(headBone, "Slot3D_Earrings", earrings != null ? MapPropPrefab(earrings.id) : null, new Vector3(0f, 0.022f, -0.004f), earrings != null ? earrings.primaryColor : Color.white);
+            }
+            if (chestBone != null)
+            {
+                SwapSculptedProp(chestBone, "Slot3D_Necklace", necklace != null ? MapPropPrefab(necklace.id) : null, new Vector3(0f, 0.072f, -0.01f), necklace != null ? necklace.primaryColor : Color.white);
             }
         }
 
-        private static bool HasNamedMesh(GameObject root, string token)
+        private static string MapPropPrefab(string itemId) => itemId switch
         {
-            foreach (var r in root.GetComponentsInChildren<Renderer>(true))
-                if (r.name.ToLower().Contains(token)) return true;
-            return false;
-        }
+            "tr_01" or "tr_06" => "Props3D/Prop_Tiara_Diamond",
+            "tr_02"            => "Props3D/Prop_Tiara_Crown",
+            "tr_03"            => "Props3D/Prop_Hair_Comb",
+            "tr_04"            => "Props3D/Prop_Hair_RosePin",
+            "tr_05"            => "Props3D/Prop_Hair_Butterfly",
+            "gl_01"            => "Props3D/Prop_Glasses_Classic",
+            "gl_02" or "gl_04" => "Props3D/Prop_Glasses_CatEye",
+            "gl_03"            => "Props3D/Prop_Glasses_Round",
+            "gl_05"            => "Props3D/Prop_Glasses_VIPShades",
+            "er_01" or "er_04" or "er_05" => "Props3D/Prop_Earrings_Drops",
+            "er_02"            => "Props3D/Prop_Earrings_Studs",
+            "er_03"            => "Props3D/Prop_Earrings_Hoops",
+            "nk_01" or "nk_06" => "Props3D/Prop_Necklace_Pearl",
+            "nk_02"            => "Props3D/Prop_Necklace_Tennis",
+            "nk_03" or "nk_05" => "Props3D/Prop_Necklace_Pendant",
+            "nk_04"            => "Props3D/Prop_Necklace_Choker",
+            _ => null
+        };
 
-        private static void EnsureSimpleAccessory(Transform parent, string objName, bool active, Vector3 localPos, Vector3 localScale, Color col)
+        private static void SwapSculptedProp(Transform parent, string slotName, string resourcePath, Vector3 localPos, Color tint)
         {
-            var existing = parent.Find(objName);
-            if (!active)
-            {
-                if (existing != null) existing.gameObject.SetActive(false);
-                return;
-            }
-            GameObject go;
-            if (existing != null)
-            {
-                go = existing.gameObject;
-                go.SetActive(true);
-            }
-            else
-            {
-                go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                go.name = objName;
-                var colComp = go.GetComponent<Collider>();
-                if (colComp != null) UnityEngine.Object.Destroy(colComp);
-                go.transform.SetParent(parent, false);
-                go.transform.localPosition = localPos;
-                go.transform.localScale = localScale;
-            }
-            var r = go.GetComponent<Renderer>();
-            if (r != null) TintRenderer(r, col);
+            var existing = parent.Find(slotName);
+            if (existing != null) UnityEngine.Object.Destroy(existing.gameObject);
+            if (string.IsNullOrEmpty(resourcePath)) return;
+
+            var prefab = Resources.Load<GameObject>(resourcePath);
+            if (prefab == null) return;
+            var inst = UnityEngine.Object.Instantiate(prefab, parent, false);
+            inst.name = slotName;
+            inst.transform.localPosition = localPos;
+            inst.transform.localRotation = Quaternion.identity;
+            inst.transform.localScale = Vector3.one;
+            foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
+                TintRenderer(r, tint);
         }
 
         private static void TintRenderer(Renderer r, Color col)
