@@ -648,19 +648,40 @@ namespace CabaretClub.Editor
             var tablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table.glb");
             var champagnePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Champagne_Set.glb");
 
-            // Spawn 3D Showcase Hostesses in the VIP Lounge so the 3D club is alive on Title & Office screens
-            for (int sh = 0; sh < 3; sh++)
+            // Spawn 5 Distinct Platinum Hostesses posed naturally on Stage & VIP Lounge with soft Rim & Key Lighting
+            Vector3[] showcasePositions =
+            {
+                new Vector3(0f, 0.28f, 2.8f),     // Center Stage Ace
+                new Vector3(-1.55f, 0.28f, 3.3f), // Stage Left
+                new Vector3(1.55f, 0.28f, 3.3f),  // Stage Right
+                new Vector3(-3.8f, 0f, 4.6f),     // Left VIP Lounge
+                new Vector3(4.8f, 0f, 4.9f)       // Near VIP Bar
+            };
+            float[] showcaseYaws = { 180f, 162f, 198f, 150f, 205f };
+            HostessPoseStyle[] showcasePoses =
+            {
+                HostessPoseStyle.WelcomingStage,
+                HostessPoseStyle.LoungePoise,
+                HostessPoseStyle.ElegantStand,
+                HostessPoseStyle.LoungePoise,
+                HostessPoseStyle.ElegantStand
+            };
+            CreatePointLight(room.transform, "StageBeautyKey", new Vector3(0f, 2.3f, 0.4f), new Color(1f, 0.94f, 0.88f), 14f, 8f);
+            CreatePointLight(room.transform, "StageGoldRim",   new Vector3(0f, 2.6f, 4.6f), new Color(1f, 0.82f, 0.42f), 18f, 9f);
+
+            for (int sh = 0; sh < showcasePositions.Length; sh++)
             {
                 var shPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Hostesses/Hostess_h{sh + 1}.glb");
                 if (shPrefab != null)
                 {
                     var shInst = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, room.transform);
                     shInst.name = $"ShowcaseHostess_{sh + 1}";
-                    shInst.transform.localPosition = sh == 0 ? new Vector3(0f, 0.28f, 2.8f) : new Vector3(-2.6f + sh * 2.6f, 0f, 4.2f);
-                    shInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                    shInst.transform.localPosition = showcasePositions[sh];
+                    shInst.transform.localRotation = Quaternion.Euler(0f, showcaseYaws[sh], 0f);
                     var shAnim = shInst.GetComponent<Animator>() ?? shInst.AddComponent<Animator>();
                     shAnim.runtimeAnimatorController = npcCtrl;
                     var idle = shInst.AddComponent<StageHostessIdle>();
+                    idle.poseStyle = showcasePoses[sh];
                     idle.welcomingStagePose = (sh == 0);
                     idle.phaseOffset = sh * 1.4f;
                     if (sh == 0) fullUI.dressUpPreviewHostess = shInst.transform;
@@ -778,6 +799,7 @@ namespace CabaretClub.Editor
                     var hAnim = host.GetComponent<Animator>() ?? host.AddComponent<Animator>();
                     hAnim.runtimeAnimatorController = npcCtrl;
                     var hIdle = host.AddComponent<StageHostessIdle>();
+                    hIdle.poseStyle = HostessPoseStyle.SeatedBooth;
                     hIdle.welcomingStagePose = false;
                     hIdle.phaseOffset = i * 0.8f;
                 }

@@ -1,29 +1,41 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace CabaretClub.Floor
 {
+    public enum HostessPoseStyle { WelcomingStage, ElegantStand, LoungePoise, SeatedBooth }
+
     /// <summary>
-    /// Procedural natural idle breathing, welcoming posture, and gentle sway
-    /// for glTFast-imported VRoid 3D hostesses on stage and in the VIP lounge.
+    /// Procedural natural posture, seated booth pose, breathing, head look, and shadow setup
+    /// for glTFast-imported VRoid 3D hostesses.
     /// </summary>
     public class StageHostessIdle : MonoBehaviour
     {
-        public bool welcomingStagePose = true;
+        public HostessPoseStyle poseStyle = HostessPoseStyle.WelcomingStage;
+        public bool welcomingStagePose = true; // legacy flag
         public float phaseOffset = 0f;
 
-        private Transform hips;
-        private Transform chest;
-        private Transform head;
-        private Transform leftArm;
-        private Transform rightArm;
-        private Transform leftForearm;
-        private Transform rightForearm;
+        private Transform hips, chest, head;
+        private Transform lUpperArm, rUpperArm, lLowerArm, rLowerArm;
+        private Transform lUpperLeg, rUpperLeg, lLowerLeg, rLowerLeg;
 
-        private Quaternion hipsBase, chestBase, headBase, leftArmBase, rightArmBase, leftForeBase, rightForeBase;
+        private Quaternion hipsBase, chestBase, headBase;
+        private Quaternion lArmBase, rArmBase, lForeBase, rForeBase;
+        private Quaternion lLegBase, rLegBase, lKneeBase, rKneeBase;
         private bool initialized = false;
 
         private void Start()
         {
+            if (!welcomingStagePose && poseStyle == HostessPoseStyle.WelcomingStage)
+                poseStyle = HostessPoseStyle.SeatedBooth;
+
+            // Ensure every hostess mesh casts & receives soft club shadows
+            foreach (var r in GetComponentsInChildren<Renderer>(true))
+            {
+                r.shadowCastingMode = ShadowCastingMode.On;
+                r.receiveShadows = true;
+            }
+
             foreach (var t in GetComponentsInChildren<Transform>(true))
             {
                 switch (t.name)
@@ -34,10 +46,14 @@ namespace CabaretClub.Floor
                         if (chest == null) { chest = t; chestBase = t.localRotation; }
                         break;
                     case "J_Bip_C_Head": head = t; headBase = t.localRotation; break;
-                    case "J_Bip_L_UpperArm": leftArm = t; leftArmBase = t.localRotation; break;
-                    case "J_Bip_R_UpperArm": rightArm = t; rightArmBase = t.localRotation; break;
-                    case "J_Bip_L_LowerArm": leftForearm = t; leftForeBase = t.localRotation; break;
-                    case "J_Bip_R_LowerArm": rightForearm = t; rightForeBase = t.localRotation; break;
+                    case "J_Bip_L_UpperArm": lUpperArm = t; lArmBase = t.localRotation; break;
+                    case "J_Bip_R_UpperArm": rUpperArm = t; rArmBase = t.localRotation; break;
+                    case "J_Bip_L_LowerArm": lLowerArm = t; lForeBase = t.localRotation; break;
+                    case "J_Bip_R_LowerArm": rLowerArm = t; rForeBase = t.localRotation; break;
+                    case "J_Bip_L_UpperLeg": lUpperLeg = t; lLegBase = t.localRotation; break;
+                    case "J_Bip_R_UpperLeg": rUpperLeg = t; rLegBase = t.localRotation; break;
+                    case "J_Bip_L_LowerLeg": lLowerLeg = t; lKneeBase = t.localRotation; break;
+                    case "J_Bip_R_LowerLeg": rLowerLeg = t; rKneeBase = t.localRotation; break;
                 }
             }
             initialized = true;
@@ -48,27 +64,49 @@ namespace CabaretClub.Floor
             if (!initialized) return;
             float t = Time.time + phaseOffset;
 
-            // Gentle weight shift & breathing
             if (hips != null)
-                hips.localRotation = hipsBase * Quaternion.Euler(0f, Mathf.Sin(t * 0.7f) * 3.5f, Mathf.Sin(t * 0.65f) * 1.8f);
+                hips.localRotation = hipsBase * Quaternion.Euler(0f, Mathf.Sin(t * 0.65f) * 3.5f, Mathf.Sin(t * 0.6f) * 1.5f);
 
             if (chest != null)
-                chest.localRotation = chestBase * Quaternion.Euler(Mathf.Sin(t * 1.4f) * 2.2f, Mathf.Sin(t * 0.5f) * 2.5f, 0f);
+                chest.localRotation = chestBase * Quaternion.Euler(Mathf.Sin(t * 1.35f) * 2.2f, Mathf.Sin(t * 0.5f) * 2.5f, 0f);
 
             if (head != null)
-                head.localRotation = headBase * Quaternion.Euler(Mathf.Sin(t * 0.9f) * 2.8f, Mathf.Sin(t * 0.45f) * 6.5f, Mathf.Sin(t * 0.6f) * 2.5f);
+                head.localRotation = headBase * Quaternion.Euler(Mathf.Sin(t * 0.85f) * 2.8f, Mathf.Sin(t * 0.45f) * 7f, Mathf.Sin(t * 0.55f) * 2.5f);
 
-            // Graceful welcoming arms (not stiff T-pose)
-            float armDown = welcomingStagePose ? 54f : 66f;
-            float armSway = Mathf.Sin(t * 1.1f) * 3.5f;
-            if (leftArm != null)
-                leftArm.localRotation = leftArmBase * Quaternion.Euler(6f, welcomingStagePose ? -10f : 0f, armDown + armSway);
-            if (rightArm != null)
-                rightArm.localRotation = rightArmBase * Quaternion.Euler(6f, welcomingStagePose ? 10f : 0f, -(armDown + armSway));
-            if (leftForearm != null)
-                leftForearm.localRotation = leftForeBase * Quaternion.Euler(0f, welcomingStagePose ? -18f : -8f, 0f);
-            if (rightForearm != null)
-                rightForearm.localRotation = rightForeBase * Quaternion.Euler(0f, welcomingStagePose ? 18f : 8f, 0f);
+            float sway = Mathf.Sin(t * 1.05f) * 3f;
+
+            if (poseStyle == HostessPoseStyle.SeatedBooth)
+            {
+                if (lUpperLeg != null) lUpperLeg.localRotation = lLegBase * Quaternion.Euler(-82f, 4f, 0f);
+                if (rUpperLeg != null) rUpperLeg.localRotation = rLegBase * Quaternion.Euler(-82f, -4f, 0f);
+                if (lLowerLeg != null) lLowerLeg.localRotation = lKneeBase * Quaternion.Euler(82f, 0f, 0f);
+                if (rLowerLeg != null) rLowerLeg.localRotation = rKneeBase * Quaternion.Euler(82f, 0f, 0f);
+                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(-14f, 0f, 64f + sway);
+                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(-14f, 0f, -(64f + sway));
+                if (lLowerArm != null) lLowerArm.localRotation = lForeBase * Quaternion.Euler(0f, -24f, 0f);
+                if (rLowerArm != null) rLowerArm.localRotation = rForeBase * Quaternion.Euler(0f, 24f, 0f);
+            }
+            else if (poseStyle == HostessPoseStyle.WelcomingStage)
+            {
+                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(8f, -12f, 52f + sway);
+                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(8f, 12f, -(52f + sway));
+                if (lLowerArm != null) lLowerArm.localRotation = lForeBase * Quaternion.Euler(0f, -22f, 0f);
+                if (rLowerArm != null) rLowerArm.localRotation = rForeBase * Quaternion.Euler(0f, 22f, 0f);
+            }
+            else if (poseStyle == HostessPoseStyle.LoungePoise)
+            {
+                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(4f, 0f, 68f + sway);
+                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(-10f, 18f, -48f - sway);
+                if (lLowerArm != null) lLowerArm.localRotation = lForeBase * Quaternion.Euler(0f, -10f, 0f);
+                if (rLowerArm != null) rLowerArm.localRotation = rForeBase * Quaternion.Euler(0f, 38f, 0f);
+            }
+            else
+            {
+                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(6f, 0f, 66f + sway);
+                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(6f, 0f, -(66f + sway));
+                if (lLowerArm != null) lLowerArm.localRotation = lForeBase * Quaternion.Euler(0f, -12f, 0f);
+                if (rLowerArm != null) rLowerArm.localRotation = rForeBase * Quaternion.Euler(0f, 12f, 0f);
+            }
         }
     }
 }
