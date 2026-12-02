@@ -69,6 +69,7 @@ namespace CabaretClub.Core
             int maxTables = tierConfig != null ? tierConfig.ActiveMaxTables : 6;
             for (int i = 0; i < tables.Count; i++)
             {
+                if (tables[i] == null) continue;
                 bool shouldEnable = i < maxTables;
                 tables[i].gameObject.SetActive(shouldEnable);
                 tables[i].OnTablePayout -= HandleTablePayout;
@@ -88,7 +89,7 @@ namespace CabaretClub.Core
             spawnTimer = 1.5f; // Spawn first guest quickly
 
             foreach (var table in tables)
-                table.ClearTable();
+                if (table != null) table.ClearTable();
 
             // Immediately seat 2 opening guests so the club is alive from second 0 (like Yakuza 0)
             TrySpawnCustomer();

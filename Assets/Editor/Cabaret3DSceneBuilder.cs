@@ -1397,6 +1397,32 @@ namespace CabaretClub.Editor
             if (!string.IsNullOrEmpty(iconName)) AddButtonIcon(btn, iconName);
             return btn;
         }
+        private static Material cachedCrispTmpMat;
+        private static Material GetCrispTMPMaterial(TMP_FontAsset font)
+        {
+            if (cachedCrispTmpMat != null) return cachedCrispTmpMat;
+            if (font == null || font.material == null) return null;
+            const string matPath = "Assets/Resources/UI/Studio_TMP_Crisp.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null)
+            {
+                mat = new Material(font.material);
+                AssetDatabase.CreateAsset(mat, matPath);
+            }
+            mat.SetFloat("_FaceDilate", 0.04f);
+            mat.EnableKeyword("OUTLINE_ON");
+            mat.SetFloat("_OutlineWidth", 0.08f);
+            mat.SetColor("_OutlineColor", new Color(0f, 0f, 0f, 0.88f));
+            mat.EnableKeyword("UNDERLAY_ON");
+            mat.SetColor("_UnderlayColor", new Color(0f, 0f, 0f, 0.72f));
+            mat.SetFloat("_UnderlayOffsetX", 0.35f);
+            mat.SetFloat("_UnderlayOffsetY", -0.35f);
+            mat.SetFloat("_UnderlayDilate", 0.04f);
+            mat.SetFloat("_UnderlaySoftness", 0.06f);
+            EditorUtility.SetDirty(mat);
+            cachedCrispTmpMat = mat;
+            return mat;
+        }
         private static TMP_Text CreateText(Transform parent, string name, string text, float size, Color color, Vector2 min, Vector2 max)
         {
             var obj = new GameObject(name, typeof(RectTransform));
@@ -1409,6 +1435,9 @@ namespace CabaretClub.Editor
             tmp.fontStyle = FontStyles.Bold;
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.extraPadding = true;
+            tmp.enableWordWrapping = true;
+            var crispMat = GetCrispTMPMaterial(tmp.font);
+            if (crispMat != null) tmp.fontSharedMaterial = crispMat;
             return tmp;
         }
         private static void SetAnchors(GameObject obj, Vector2 min, Vector2 max)

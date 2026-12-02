@@ -30,6 +30,7 @@ namespace CabaretClub.Audio
             gameManager.OnRevenueChanged += _ => Play(cashClip, 0.8f);
             foreach (var t in gameManager.tables)
             {
+                if (t == null) continue;
                 t.OnTableNeedsAttentionChanged += tbl =>
                 {
                     if (tbl.currentState == TableState.NeedsAttention)

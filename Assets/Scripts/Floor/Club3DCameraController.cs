@@ -72,9 +72,10 @@ namespace CabaretClub.Floor
                     return;
                 }
 
-                float ot = Time.time * 0.22f;
-                Vector3 oFocus = new Vector3(1.5f + Mathf.Sin(ot * 0.7f) * 3.5f, 1.4f, 1.5f);
-                Vector3 oPos   = new Vector3(1.5f + Mathf.Sin(ot) * 7.5f, 3.6f + Mathf.Sin(ot * 0.5f) * 0.6f, -7.8f + Mathf.Cos(ot) * 1.6f);
+                float ot = Time.time * 0.20f;
+                // Keep Management Hub showcase framing the lit booths, Hero Bar, chandeliers & disco ball (never empty floor!)
+                Vector3 oFocus = new Vector3(1.2f + Mathf.Sin(ot * 0.6f) * 1.4f, 1.9f, 2.4f);
+                Vector3 oPos   = new Vector3(0.4f + Mathf.Sin(ot) * 2.4f, 3.85f + Mathf.Sin(ot * 0.5f) * 0.35f, -7.8f + Mathf.Cos(ot) * 0.8f);
                 transform.position = Vector3.Lerp(transform.position, oPos, Time.deltaTime * 2.5f);
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(oFocus - transform.position), Time.deltaTime * 2.5f);
                 return;
