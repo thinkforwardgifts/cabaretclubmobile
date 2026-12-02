@@ -20,6 +20,12 @@ namespace CabaretClub.Editor
         [MenuItem("CabaretClub/Build Landscape Scene")]
         public static void BuildLandscapeScene()
         {
+            // Clean up previous generated objects so re-running is safe
+            var oldGm = GameObject.Find("GameManager");
+            if (oldGm != null) Object.DestroyImmediate(oldGm);
+            var oldCanvas = GameObject.Find("Canvas");
+            if (oldCanvas != null) Object.DestroyImmediate(oldCanvas);
+
             string configPath = "Assets/ClubTierConfig.asset";
             var tierConfig = AssetDatabase.LoadAssetAtPath<ClubTierConfig>(configPath);
             if (tierConfig == null)
@@ -254,7 +260,7 @@ namespace CabaretClub.Editor
 
         private static GameObject CreatePanel(Transform parent, string name, Color color)
         {
-            var obj = new GameObject(name);
+            var obj = new GameObject(name, typeof(RectTransform));
             obj.transform.SetParent(parent, false);
             var img = obj.AddComponent<Image>();
             img.color = color;
@@ -275,7 +281,7 @@ namespace CabaretClub.Editor
             var obj = CreatePanel(parent, name, new Color(0.05f, 0.02f, 0.08f, 1f));
             SetAnchors(obj, min, max);
             var slider = obj.AddComponent<Slider>();
-            var fillArea = new GameObject("FillArea");
+            var fillArea = new GameObject("FillArea", typeof(RectTransform));
             fillArea.transform.SetParent(obj.transform, false);
             SetAnchors(fillArea, Vector2.zero, Vector2.one);
             var fill = CreatePanel(fillArea.transform, "Fill", fillColor);
@@ -287,7 +293,7 @@ namespace CabaretClub.Editor
 
         private static TMP_Text CreateText(Transform parent, string name, string text, float size, Color color, Vector2 min, Vector2 max)
         {
-            var obj = new GameObject(name);
+            var obj = new GameObject(name, typeof(RectTransform));
             obj.transform.SetParent(parent, false);
             SetAnchors(obj, min, max);
             var tmp = obj.AddComponent<TextMeshProUGUI>();
@@ -300,7 +306,8 @@ namespace CabaretClub.Editor
 
         private static void SetAnchors(GameObject obj, Vector2 min, Vector2 max)
         {
-            var rt = obj.GetComponent<RectTransform>() ?? obj.AddComponent<RectTransform>();
+            if (!obj.TryGetComponent<RectTransform>(out var rt))
+                rt = obj.AddComponent<RectTransform>();
             rt.anchorMin = min;
             rt.anchorMax = max;
             rt.offsetMin = Vector2.zero;
