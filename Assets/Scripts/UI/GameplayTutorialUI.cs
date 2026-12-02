@@ -29,7 +29,7 @@ namespace CabaretClub.UI
              "<b>3. MAKEOVER & RIVAL BATTLES:</b> Customize Platinum hostesses in 3D Dress-Up and challenge all 10 Rival Leagues!"),
 
             ("Cabaret Club: Matching & HP",
-             "<b>SEATING GUESTS:</b> Tap a hostess in the left <b>Standby</b> column, preview her compatibility symbol (<b>◎ Perfect / ○ Good / △ OK / × Poor</b>) above each booth, then tap the booth to seat her.\n\n" +
+             "<b>SEATING GUESTS:</b> Tap a hostess in the left <b>Standby</b> column, preview her match grade (<b>S Perfect / A Good / B OK / C Poor</b>) above each booth, then tap the booth to seat her.\n\n" +
              "<b>HOSPITALITY POINTS (HP):</b> Serving drains HP. Low-HP hostesses earn less—rotate your lineup and rest them between shifts!"),
 
             ("Cabaret Club: Hand Signals & Help",

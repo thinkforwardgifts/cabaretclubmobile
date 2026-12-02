@@ -58,7 +58,8 @@ namespace CabaretClub.UI
                 SetAnchors(portObj, new Vector2(0.02f, 0.10f), new Vector2(0.16f, 0.90f));
                 var pImg = portObj.AddComponent<Image>();
                 pImg.preserveAspect = true;
-                var sp = Resources.Load<Sprite>($"Portraits/{h.id}");
+                string portKey = $"h{(i % 8) + 1}";
+                var sp = Resources.Load<Sprite>($"Portraits/{h.id}") ?? Resources.Load<Sprite>($"Portraits/{portKey}");
                 if (sp != null) pImg.sprite = sp;
 
                 // Name + Rank Badge
@@ -106,7 +107,7 @@ namespace CabaretClub.UI
             }
         }
 
-        private static string Rating(int val) => val >= 85 ? "◎" : val >= 68 ? "○" : val >= 50 ? "△" : "×";
+        private static string Rating(int val) => val >= 85 ? "S" : val >= 68 ? "A" : val >= 50 ? "B" : "C";
 
         private static void MakeStatBar(Transform parent, string label, float norm, Color col, Vector2 min, Vector2 max, Sprite track, Sprite fill)
         {

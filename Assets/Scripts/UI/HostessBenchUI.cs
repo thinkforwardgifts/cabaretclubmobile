@@ -168,10 +168,10 @@ namespace CabaretClub.UI
             HostessStats effective = HostessStatsCalculator.GetEffectiveStats(hostess, loadout, catalog);
             int score = effective.GetAppeal(customer.preferredTrait);
 
-            if (score >= 80) return "◎";
-            if (score >= 60) return "○";
-            if (score >= 40) return "△";
-            return "✕";
+            if (score >= 80) return "S";
+            if (score >= 60) return "A";
+            if (score >= 40) return "B";
+            return "C";
         }
 
         private bool IsHostessAssigned(HostessData hostess)

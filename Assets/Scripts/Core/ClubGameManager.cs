@@ -42,6 +42,7 @@ namespace CabaretClub.Core
 
         private void Awake()
         {
+            Time.timeScale = 1f;
             // Enforce landscape orientation on mobile devices
             Screen.orientation = ScreenOrientation.LandscapeLeft;
             Screen.autorotateToLandscapeLeft = true;

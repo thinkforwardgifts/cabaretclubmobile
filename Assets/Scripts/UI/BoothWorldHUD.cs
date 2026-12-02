@@ -141,9 +141,9 @@ namespace CabaretClub.UI
                 {
                     string sym = benchUI.GetCompatibilitySymbol(benchUI.selectedHostess, table.currentCustomer);
                     compatibilityBadge.text = sym;
-                    compatibilityBadge.color = sym == "◎" ? new Color(1f, 0.84f, 0f) :
-                                               sym == "○" ? Color.green :
-                                               sym == "△" ? Color.cyan : Color.red;
+                    compatibilityBadge.color = sym == "S" ? new Color(1f, 0.84f, 0f) :
+                                               sym == "A" ? Color.green :
+                                               sym == "B" ? Color.cyan : Color.red;
                 }
             }
         }

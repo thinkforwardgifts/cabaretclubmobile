@@ -449,7 +449,7 @@ namespace CabaretClub.Editor
             // FEVER TIME!! Slash Banner (1.8s celebration)
             var slashBanner = CreatePanel(canvasObj.transform, "FeverSlashBanner", new Color(1f, 0.15f, 0.55f, 0.94f));
             SetAnchors(slashBanner, new Vector2(0.15f, 0.42f), new Vector2(0.85f, 0.58f));
-            CreateText(slashBanner.transform, "Txt", "★  FEVER TIME!!  ★", 52, new Color(1f, 0.86f, 0.1f), Vector2.zero, Vector2.one);
+            CreateText(slashBanner.transform, "Txt", "FEVER TIME!!", 52, new Color(1f, 0.86f, 0.1f), Vector2.zero, Vector2.one);
             slashBanner.SetActive(false);
             hud.feverSlashBanner = slashBanner;
 
@@ -1013,7 +1013,7 @@ namespace CabaretClub.Editor
                 whud.benchUI = bench;
                 whud.tableUI = tui;
                 whud.hudPanelRoot = wPanel;
-                whud.compatibilityBadge = CreateText(wPanel.transform, "Compat", "◎", 30, Color.yellow, new Vector2(0.02f, 0.68f), new Vector2(0.22f, 0.98f));
+                whud.compatibilityBadge = CreateText(wPanel.transform, "Compat", "S", 28, Color.yellow, new Vector2(0.02f, 0.68f), new Vector2(0.22f, 0.98f));
                 whud.preferenceBadge = CreateText(wPanel.transform, "Pref", "SEXY", 14, new Color(1f, 0.18f, 0.34f), new Vector2(0.04f, 0.40f), new Vector2(0.36f, 0.66f));
                 whud.affluenceBadge  = CreateText(wPanel.transform, "Tier", "WEALTHY", 13, new Color(1f, 0.84f, 0f), new Vector2(0.36f, 0.40f), new Vector2(0.72f, 0.66f));
                 whud.moodFaceBadge   = CreateText(wPanel.transform, "MoodFace", "HAPPY", 13, new Color(1f, 0.84f, 0.12f), new Vector2(0.72f, 0.40f), new Vector2(0.97f, 0.66f));
