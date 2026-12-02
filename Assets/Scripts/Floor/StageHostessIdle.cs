@@ -94,14 +94,22 @@ namespace CabaretClub.Floor
 
             if (poseStyle == HostessPoseStyle.SeatedBooth)
             {
-                // Positive X bends legs FORWARD onto the sofa; auto-detected sign lowers arms DOWN naturally
+                // Interactive booth performance: turn warmly toward guest (-X), nod, and perform periodic drink-pour/toast gestures!
+                float pourCycle = Mathf.PingPong(t * 0.22f, 1f);
+                float pourK = pourCycle > 0.78f ? Mathf.SmoothStep(0f, 1f, (pourCycle - 0.78f) / 0.22f) : 0f;
+
+                if (chest != null)
+                    chest.localRotation = chestBase * Quaternion.Euler(4f + pourK * 7f + Mathf.Sin(t * 1.35f) * 2f, -14f + Mathf.Sin(t * 0.6f) * 4f, 0f);
+                if (head != null)
+                    head.localRotation = headBase * Quaternion.Euler(Mathf.Sin(t * 2.1f) * 4.5f, -18f + Mathf.Sin(t * 0.75f) * 6f, Mathf.Sin(t * 0.6f) * 3f);
+
                 if (lUpperLeg != null) lUpperLeg.localRotation = lLegBase * Quaternion.Euler(70f, 4f, 0f);
                 if (rUpperLeg != null) rUpperLeg.localRotation = rLegBase * Quaternion.Euler(70f, -4f, 0f);
                 if (lLowerLeg != null) lLowerLeg.localRotation = lKneeBase * Quaternion.Euler(-70f, 0f, 0f);
                 if (rLowerLeg != null) rLowerLeg.localRotation = rKneeBase * Quaternion.Euler(-70f, 0f, 0f);
-                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(14f, 0f, lArmDownSign * (64f + sway));
+                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(14f + pourK * 22f, pourK * 14f, lArmDownSign * (62f - pourK * 18f + sway));
                 if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(14f, 0f, rArmDownSign * (64f + sway));
-                if (lLowerArm != null) lLowerArm.localRotation = lForeBase * Quaternion.Euler(0f, 22f, 0f);
+                if (lLowerArm != null) lLowerArm.localRotation = lForeBase * Quaternion.Euler(0f, 22f + pourK * 28f, 0f);
                 if (rLowerArm != null) rLowerArm.localRotation = rForeBase * Quaternion.Euler(0f, -22f, 0f);
             }
             else if (poseStyle == HostessPoseStyle.WelcomingStage)

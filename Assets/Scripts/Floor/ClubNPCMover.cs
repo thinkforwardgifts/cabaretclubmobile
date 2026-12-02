@@ -11,14 +11,16 @@ namespace CabaretClub.Floor
         public bool isCustomer = false;
         public Vector3 entrancePos = new Vector3(7.85f, 0f, 0.55f); // Grand Entrance doorway on East/Right foyer
         public Vector3 seatLocalPos = Vector3.zero;
-        public float walkSpeed = 5.4f;
+        public float walkSpeed = 4.4f; // Stride-matched to Mixamo Walking.fbx so feet never skate!
 
         private Animator anim;
         private readonly System.Collections.Generic.Queue<Vector3> waypoints = new System.Collections.Generic.Queue<Vector3>();
         private Vector3 targetWorldPos;
         private float seatTargetY = 0f;
         private bool isSeated = false;
+        private bool isSettlingInSeat = false;
         private bool isWalkingOut = false;
+        private float currentAnimSpeed = 0f;
         private System.Action onSeatedCallback;
 
         private void Awake()
@@ -68,21 +70,53 @@ namespace CabaretClub.Floor
         public void WalkOut()
         {
             isSeated = false;
-            isWalkingOut = false;
+            isSettlingInSeat = false;
             waypoints.Clear();
-            SetAnim(0f, false);
-            gameObject.SetActive(false);
+
+            if (!isCustomer || !gameObject.activeInHierarchy)
+            {
+                isWalkingOut = false;
+                SetAnim(0f, false);
+                gameObject.SetActive(false);
+                return;
+            }
+
+            // Smooth stand-up & walk-out back through the center cross-aisle to the Grand Entrance doorway!
+            isWalkingOut = true;
+            float aisleZ = 0.55f;
+            waypoints.Enqueue(new Vector3(transform.position.x, seatTargetY, aisleZ));
+            waypoints.Enqueue(new Vector3(entrancePos.x, 0f, aisleZ));
+            targetWorldPos = waypoints.Dequeue();
+            SetAnim(0.85f, false);
         }
 
         private void Update()
         {
+            if (isSettlingInSeat)
+            {
+                // Smoothly pivot 180° into seated orientation while decelerating walk blend
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(Vector3.back), Time.deltaTime * 10f);
+                currentAnimSpeed = Mathf.MoveTowards(currentAnimSpeed, 0f, Time.deltaTime * 3.5f);
+                SetAnim(currentAnimSpeed, true);
+                if (Quaternion.Angle(transform.rotation, Quaternion.LookRotation(Vector3.back)) < 4f && currentAnimSpeed <= 0.02f)
+                {
+                    transform.rotation = Quaternion.LookRotation(Vector3.back);
+                    isSettlingInSeat = false;
+                    isSeated = true;
+                    SetAnim(0f, true);
+                    onSeatedCallback?.Invoke();
+                    onSeatedCallback = null;
+                }
+                return;
+            }
+
             if (isSeated) return;
 
             Vector3 dir = targetWorldPos - transform.position;
             dir.y = 0f;
             float dist = dir.magnitude;
 
-            if (dist <= 0.14f)
+            if (dist <= 0.16f)
             {
                 transform.position = targetWorldPos;
                 if (waypoints.Count > 0)
@@ -94,24 +128,27 @@ namespace CabaretClub.Floor
                 {
                     gameObject.SetActive(false);
                     isWalkingOut = false;
+                    SetAnim(0f, false);
                 }
                 else
                 {
-                    isSeated = true;
-                    transform.rotation = Quaternion.LookRotation(Vector3.back);
-                    SetAnim(0f, true);
-                    onSeatedCallback?.Invoke();
-                    onSeatedCallback = null;
+                    isSettlingInSeat = true;
+                    SetAnim(0.25f, true);
                 }
                 return;
             }
 
-            Vector3 move = dir.normalized * (walkSpeed * Time.deltaTime);
+            // Smooth stride deceleration as guest approaches their final booth seat
+            float targetSpeed = (waypoints.Count == 0 && dist < 0.9f && !isWalkingOut) ? Mathf.Lerp(0.35f, 1.0f, dist / 0.9f) : 1.0f;
+            currentAnimSpeed = Mathf.MoveTowards(currentAnimSpeed, targetSpeed, Time.deltaTime * 4f);
+            SetAnim(currentAnimSpeed, false);
+
+            Vector3 move = dir.normalized * (walkSpeed * currentAnimSpeed * Time.deltaTime);
             if (move.magnitude > dist) move = dir;
             float nextY = Mathf.Lerp(transform.position.y, targetWorldPos.y, Time.deltaTime * 8f);
             transform.position = new Vector3(transform.position.x + move.x, nextY, transform.position.z + move.z);
             if (dir.sqrMagnitude > 0.001f)
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(new Vector3(dir.x, 0, dir.z)), Time.deltaTime * 12f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(new Vector3(dir.x, 0, dir.z)), Time.deltaTime * 11f);
         }
 
         private void SetAnim(float speed, bool sitting)

@@ -47,7 +47,11 @@ namespace CabaretClub.Floor
                 if (hasGuest)
                 {
                     if (table.currentCustomer != null)
+                    {
                         customerMover.ApplySuitColor(table.currentCustomer.SuitColor);
+                        var cAnim = customerMover.GetComponent<CustomerCharacterAnimator>();
+                        if (cAnim != null) cAnim.ConfigureForCustomer(table.currentCustomer);
+                    }
                     customerMover.WalkToSeat(transform, new Vector3(-0.6f, 0f, 0.9f), () =>
                     {
                         if (table != null) table.OnGuestFinishedWalkIn();

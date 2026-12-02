@@ -242,27 +242,50 @@ namespace CabaretClub.Core
             else if (fans >= 250 && roll > 0.55f)  tier = CustomerTier.Wealthy;
             else if (roll > 0.45f)                 tier = CustomerTier.Average;
 
-            // Pick authentic Yakuza 0 archetype matching the guest's wealth tier
+            // Pick from all 20 authentic Yakuza 0 customer archetypes matching wealth tier
             CustomerArchetype arch = tier switch
             {
-                CustomerTier.MegaRich => UnityEngine.Random.value > 0.5f ? CustomerArchetype.SternHighRoller : CustomerArchetype.FlashySpender,
-                CustomerTier.Wealthy  => UnityEngine.Random.value > 0.5f ? CustomerArchetype.OlderDistinguished : CustomerArchetype.FlashySpender,
-                CustomerTier.Average  => (CustomerArchetype)(new[] { 0, 1, 5 }[UnityEngine.Random.Range(0, 3)]),
-                _                     => UnityEngine.Random.value > 0.5f ? CustomerArchetype.TiredOfficeWorker : CustomerArchetype.DrunkRegular
+                CustomerTier.MegaRich => (CustomerArchetype)(new[] { 11, 12, 13, 15 }[UnityEngine.Random.Range(0, 4)]),
+                CustomerTier.Wealthy  => (CustomerArchetype)(new[] { 7, 9, 14, 16, 17 }[UnityEngine.Random.Range(0, 5)]),
+                CustomerTier.Average  => (CustomerArchetype)(new[] { 0, 2, 3, 5, 6, 8, 10, 19 }[UnityEngine.Random.Range(0, 8)]),
+                _                     => (CustomerArchetype)(new[] { 1, 4, 18 }[UnityEngine.Random.Range(0, 3)])
             };
             string archName = arch switch
             {
                 CustomerArchetype.YoungSalaryman     => "Young Salaryman",
-                CustomerArchetype.Mid30sBusinessman  => "Mid-30s Businessman",
-                CustomerArchetype.FlashySpender      => "Flashy Spender",
-                CustomerArchetype.OlderDistinguished => "Distinguished Guest",
+                CustomerArchetype.OverworkedClerk    => "Overworked Clerk",
+                CustomerArchetype.CheerfulSalesRep   => "Cheerful Sales Rep",
+                CustomerArchetype.QuietAccountant    => "Quiet Accountant",
                 CustomerArchetype.TiredOfficeWorker  => "Tired Office Worker",
                 CustomerArchetype.FriendlyParty      => "Friendly Party Guest",
+                CustomerArchetype.Mid30sBusinessman  => "Section Chief",
+                CustomerArchetype.RealEstateBroker   => "Real Estate Broker",
+                CustomerArchetype.MediaProducer      => "Media Producer",
+                CustomerArchetype.BankingManager     => "Banking Manager",
+                CustomerArchetype.RegionalBuyer      => "Regional Buyer",
+                CustomerArchetype.FlashySpender      => "Flashy Spender",
+                CustomerArchetype.IvoryPlayboy       => "Nightlife Playboy",
                 CustomerArchetype.SternHighRoller    => "Stern High-Roller",
+                CustomerArchetype.NightclubInvestor  => "Club Investor",
+                CustomerArchetype.OlderDistinguished => "Corporate Chairman",
+                CustomerArchetype.ArtsPatron         => "Arts Patron",
+                CustomerArchetype.RetiredPresident   => "Retired President",
                 CustomerArchetype.DrunkRegular       => "Relaxed Regular",
+                CustomerArchetype.HardboiledRegular  => "Hard-Boiled Regular",
                 _                                    => "Guest"
             };
-            string portKey = $"cust_{(int)arch + 1:00}";
+            int portIdx = arch switch
+            {
+                CustomerArchetype.YoungSalaryman or CustomerArchetype.CheerfulSalesRep or CustomerArchetype.QuietAccountant => 1,
+                CustomerArchetype.Mid30sBusinessman or CustomerArchetype.RealEstateBroker or CustomerArchetype.MediaProducer or CustomerArchetype.BankingManager or CustomerArchetype.RegionalBuyer => 2,
+                CustomerArchetype.FlashySpender or CustomerArchetype.IvoryPlayboy or CustomerArchetype.NightclubInvestor => 3,
+                CustomerArchetype.OlderDistinguished or CustomerArchetype.ArtsPatron or CustomerArchetype.RetiredPresident => 4,
+                CustomerArchetype.TiredOfficeWorker or CustomerArchetype.OverworkedClerk => 5,
+                CustomerArchetype.FriendlyParty => 6,
+                CustomerArchetype.SternHighRoller or CustomerArchetype.HardboiledRegular => 7,
+                _ => 8
+            };
+            string portKey = $"cust_{portIdx:00}";
 
             int baseSpend = tier switch
             {

@@ -1188,6 +1188,9 @@ namespace CabaretClub.Editor
                 var custMover = cust.AddComponent<ClubNPCMover>();
                 custMover.isCustomer = true;
                 vis.customerMover = custMover;
+                var custCharAnim = cust.AddComponent<CustomerCharacterAnimator>();
+                custCharAnim.table = tc;
+                custCharAnim.AttachGlassesPrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Glasses.glb"));
                 var hostMover = host.AddComponent<ClubNPCMover>();
                 hostMover.isCustomer = false;
                 vis.hostessMover = hostMover;

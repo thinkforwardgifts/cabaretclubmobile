@@ -33,13 +33,25 @@ namespace CabaretClub.Core
     public enum CustomerArchetype
     {
         YoungSalaryman = 0,
-        Mid30sBusinessman = 1,
-        FlashySpender = 2,
-        OlderDistinguished = 3,
+        OverworkedClerk = 1,
+        CheerfulSalesRep = 2,
+        QuietAccountant = 3,
         TiredOfficeWorker = 4,
         FriendlyParty = 5,
-        SternHighRoller = 6,
-        DrunkRegular = 7
+        Mid30sBusinessman = 6,
+        RealEstateBroker = 7,
+        MediaProducer = 8,
+        BankingManager = 9,
+        RegionalBuyer = 10,
+        FlashySpender = 11,
+        IvoryPlayboy = 12,
+        SternHighRoller = 13,
+        NightclubInvestor = 14,
+        OlderDistinguished = 15,
+        ArtsPatron = 16,
+        RetiredPresident = 17,
+        DrunkRegular = 18,
+        HardboiledRegular = 19
     }
 
     public enum HandSignalType
@@ -118,16 +130,41 @@ namespace CabaretClub.Core
 
         public Color SuitColor => archetype switch
         {
-            CustomerArchetype.YoungSalaryman     => new Color(0.11f, 0.13f, 0.19f), // #1D2230 Charcoal-navy
-            CustomerArchetype.Mid30sBusinessman  => new Color(0.13f, 0.14f, 0.16f), // #222428 Charcoal pinstripe
-            CustomerArchetype.FlashySpender      => new Color(0.29f, 0.06f, 0.12f), // #4A101E Bubble-era burgundy
-            CustomerArchetype.OlderDistinguished => new Color(0.12f, 0.09f, 0.08f), // #1E1815 Espresso bespoke
-            CustomerArchetype.TiredOfficeWorker  => new Color(0.20f, 0.21f, 0.23f), // #34363A Rumpled slate-grey
-            CustomerArchetype.FriendlyParty      => new Color(0.12f, 0.17f, 0.27f), // #1E2B44 Smart navy blazer
-            CustomerArchetype.SternHighRoller    => new Color(0.08f, 0.08f, 0.09f), // #141416 Matte black bespoke
-            CustomerArchetype.DrunkRegular       => new Color(0.23f, 0.16f, 0.12f), // #3B281E Warm brown tweed
+            CustomerArchetype.YoungSalaryman     => new Color(0.11f, 0.13f, 0.19f),
+            CustomerArchetype.OverworkedClerk    => new Color(0.20f, 0.22f, 0.25f),
+            CustomerArchetype.CheerfulSalesRep   => new Color(0.10f, 0.14f, 0.22f),
+            CustomerArchetype.QuietAccountant    => new Color(0.15f, 0.13f, 0.12f),
+            CustomerArchetype.TiredOfficeWorker  => new Color(0.19f, 0.20f, 0.21f),
+            CustomerArchetype.FriendlyParty      => new Color(0.12f, 0.17f, 0.27f),
+            CustomerArchetype.Mid30sBusinessman  => new Color(0.13f, 0.14f, 0.16f),
+            CustomerArchetype.RealEstateBroker   => new Color(0.08f, 0.11f, 0.18f),
+            CustomerArchetype.MediaProducer      => new Color(0.15f, 0.11f, 0.09f),
+            CustomerArchetype.BankingManager     => new Color(0.11f, 0.12f, 0.13f),
+            CustomerArchetype.RegionalBuyer      => new Color(0.25f, 0.23f, 0.21f),
+            CustomerArchetype.FlashySpender      => new Color(0.29f, 0.06f, 0.12f),
+            CustomerArchetype.IvoryPlayboy       => new Color(0.84f, 0.80f, 0.74f),
+            CustomerArchetype.SternHighRoller    => new Color(0.08f, 0.08f, 0.09f),
+            CustomerArchetype.NightclubInvestor  => new Color(0.06f, 0.19f, 0.17f),
+            CustomerArchetype.OlderDistinguished => new Color(0.12f, 0.09f, 0.08f),
+            CustomerArchetype.ArtsPatron         => new Color(0.17f, 0.13f, 0.16f),
+            CustomerArchetype.RetiredPresident   => new Color(0.09f, 0.13f, 0.20f),
+            CustomerArchetype.DrunkRegular       => new Color(0.23f, 0.16f, 0.12f),
+            CustomerArchetype.HardboiledRegular  => new Color(0.15f, 0.16f, 0.14f),
             _                                    => new Color(0.14f, 0.15f, 0.20f)
         };
+
+        public float HeightScale => archetype switch
+        {
+            CustomerArchetype.SternHighRoller or CustomerArchetype.IvoryPlayboy => 1.04f,
+            CustomerArchetype.FlashySpender or CustomerArchetype.RealEstateBroker => 1.02f,
+            CustomerArchetype.TiredOfficeWorker or CustomerArchetype.OverworkedClerk or CustomerArchetype.RetiredPresident => 0.96f,
+            _ => 1.00f
+        };
+
+        public bool WearsGlasses => archetype is
+            CustomerArchetype.OverworkedClerk or CustomerArchetype.QuietAccountant or
+            CustomerArchetype.Mid30sBusinessman or CustomerArchetype.MediaProducer or
+            CustomerArchetype.FlashySpender or CustomerArchetype.OlderDistinguished or CustomerArchetype.ArtsPatron;
 
         public string ServiceDesireText => preferredService switch
         {
