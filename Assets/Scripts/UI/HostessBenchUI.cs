@@ -20,6 +20,7 @@ namespace CabaretClub.UI
         public GameObject selectedHighlight;
         public GameObject busyOverlay;
         public TMP_Text busyBadgeText;
+        public Image matchPreviewBadge;
     }
 
     /// <summary>
@@ -50,9 +51,14 @@ namespace CabaretClub.UI
         public Slider detailLoveBar;
         public Slider detailSkillBar;
         private HostessData lastDetailHostess;
+        private Sprite spMatchDouble, spMatchCircle, spMatchTri, spMatchCross;
 
         private void Start()
         {
+            spMatchDouble = Resources.Load<Sprite>("UI/Icons/Match_DoubleCircle");
+            spMatchCircle = Resources.Load<Sprite>("UI/Icons/Match_Circle");
+            spMatchTri    = Resources.Load<Sprite>("UI/Icons/Match_Triangle");
+            spMatchCross  = Resources.Load<Sprite>("UI/Icons/Match_Cross");
             RefreshBenchBindings();
         }
 
@@ -109,8 +115,26 @@ namespace CabaretClub.UI
                 if (slot.staminaBar != null && hostess.maxStamina > 0f)
                     slot.staminaBar.value = hostess.currentStamina / hostess.maxStamina;
 
+                bool waitingTableFocused = selectedWaitingTable != null &&
+                                           selectedWaitingTable.currentState == TableState.WaitingForHostess &&
+                                           selectedWaitingTable.currentCustomer != null;
+
                 if (slot.selectedHighlight != null)
-                    slot.selectedHighlight.SetActive(selectedHostess == hostess);
+                    slot.selectedHighlight.SetActive(selectedHostess == hostess || (waitingTableFocused && !isBusy && !isResting));
+
+                if (slot.matchPreviewBadge != null)
+                {
+                    bool showBenchMatch = waitingTableFocused && !isBusy && !isResting;
+                    slot.matchPreviewBadge.gameObject.SetActive(showBenchMatch);
+                    if (showBenchMatch)
+                    {
+                        float score = TableController.EvaluateMatchScore(hostess, selectedWaitingTable.currentCustomer, i);
+                        slot.matchPreviewBadge.sprite = score >= 82f ? spMatchDouble
+                                                      : score >= 62f ? spMatchCircle
+                                                      : score >= 40f ? spMatchTri
+                                                      : spMatchCross;
+                    }
+                }
 
                 if (slot.busyOverlay != null)
                     slot.busyOverlay.SetActive(isBusy || isResting);

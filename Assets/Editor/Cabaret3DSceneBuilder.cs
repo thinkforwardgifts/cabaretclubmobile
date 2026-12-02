@@ -49,7 +49,7 @@ namespace CabaretClub.Editor
             // 2. Build & Save TitleScreen Scene (clear center booths 2 & 5 so red carpet -> stage -> 3D marquee is 100% unobstructed!)
             var titleScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Build3DClubScene();
-            foreach (var blockBooth in new[] { "Booth3D_2", "Booth3D_5", "RowDividerWood", "RowDividerGold" })
+            foreach (var blockBooth in new[] { "Booth3D_2", "Booth3D_5", "RowDividerWood", "RowDividerGold", "BoothHUDLayer" })
             {
                 GameObject found;
                 while ((found = GameObject.Find(blockBooth)) != null)
@@ -429,16 +429,16 @@ namespace CabaretClub.Editor
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
             canvasObj.AddComponent<GraphicRaycaster>();
+            // Crisp Screen-Space Layer for Booth Speech Bubbles (Child 0 so SafeAreaRoot, Bench & Modals always sit on top)
+            var boothHudLayer = new GameObject("BoothHUDLayer", typeof(RectTransform));
+            boothHudLayer.transform.SetParent(canvasObj.transform, false);
+            SetAnchors(boothHudLayer, Vector2.zero, Vector2.one);
+
             var safeArea = canvasObj.AddComponent<MobileSafeAreaAndQuality>();
             var safeRootObj = new GameObject("SafeAreaRoot", typeof(RectTransform));
             safeRootObj.transform.SetParent(canvasObj.transform, false);
             SetAnchors(safeRootObj, Vector2.zero, Vector2.one);
             safeArea.safeAreaRoot = safeRootObj.GetComponent<RectTransform>();
-
-            // Crisp Screen-Space Layer for Booth Speech Bubbles (placed first so modals & bench sit cleanly on top)
-            var boothHudLayer = new GameObject("BoothHUDLayer", typeof(RectTransform));
-            boothHudLayer.transform.SetParent(canvasObj.transform, false);
-            SetAnchors(boothHudLayer, Vector2.zero, Vector2.one);
 
             // Drag-and-Drop Hostess Controller (drag Standby -> Booth, or Booth -> Standby)
             var dragCtrl = canvasObj.AddComponent<HostessDragDropController>();
@@ -834,11 +834,20 @@ namespace CabaretClub.Editor
                 busyTxt.raycastTarget = false;
                 busyOv.SetActive(false);
 
+                // Live Match Preview Badge on Standby Slot (appears when player taps a Waiting table first!)
+                var matchBadgeObj = new GameObject("MatchBadge", typeof(RectTransform));
+                matchBadgeObj.transform.SetParent(cardObj.transform, false);
+                SetAnchors(matchBadgeObj, new Vector2(0.56f, 0.54f), new Vector2(0.98f, 0.96f));
+                var matchBadgeImg = matchBadgeObj.AddComponent<Image>();
+                matchBadgeImg.preserveAspect = true;
+                matchBadgeImg.raycastTarget = false;
+                matchBadgeObj.SetActive(false);
+
                 var slotDrag = cardObj.AddComponent<BenchSlotDragHandler>();
                 slotDrag.benchUI = bench;
                 slotDrag.slotIndex = i;
 
-                bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, staminaBar = stamBar, selectedHighlight = hl, busyOverlay = busyOv, busyBadgeText = busyTxt });
+                bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, staminaBar = stamBar, selectedHighlight = hl, busyOverlay = busyOv, busyBadgeText = busyTxt, matchPreviewBadge = matchBadgeImg });
             }
             dragCtrl.benchUI = bench;
             dragCtrl.standbyDropZone = benchObj.GetComponent<RectTransform>();

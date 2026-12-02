@@ -56,6 +56,7 @@ namespace CabaretClub.UI
 
         public void EnterShift()
         {
+            Time.timeScale = 1f;
             if (officeRoot != null) officeRoot.SetActive(false);
             if (openingCutscene != null)
             {
