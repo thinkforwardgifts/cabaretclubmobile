@@ -95,7 +95,8 @@ namespace CabaretClub.Floor
             go.transform.localPosition = new Vector3(localPos.x, localPos.y, zOffset);
             go.transform.localRotation = Quaternion.identity;
             go.transform.localScale = localScale;
-            var sr = go.GetComponent<SpriteRenderer>() ?? go.AddComponent<SpriteRenderer>();
+            var sr = go.GetComponent<SpriteRenderer>();
+            if (sr == null) sr = go.AddComponent<SpriteRenderer>();
             sr.sortingOrder = sortingOrder;
             sr.enabled = false;
             return sr;

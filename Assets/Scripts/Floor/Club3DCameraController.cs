@@ -23,12 +23,21 @@ namespace CabaretClub.Floor
         [Header("Pinch, Pan & Double-Tap")]
         public float zoomOffset = 0f;
         public float minZoomOffset = -2.4f; // Zoomed in closer
-        public float maxZoomOffset = 3.8f;  // Zoomed out wider
-        public float scrollZoomSpeed = 3.2f;
-        public float pinchZoomSpeed = 0.015f;
+        public float maxZoomOffset = 0.95f; // Safely inside club ceiling & south wall (never clips blank!)
+        public float scrollZoomSpeed = 2.4f;
+        public float pinchZoomSpeed = 0.012f;
         public float panOffsetX = 0f;
         public float minPanX = -2.2f;
         public float maxPanX = 2.0f;
+
+        private Camera cachedCam;
+        private float baseFov = 46f;
+
+        private void Awake()
+        {
+            cachedCam = GetComponent<Camera>();
+            if (cachedCam != null) baseFov = cachedCam.fieldOfView;
+        }
 
         private Transform zoomTargetBooth;
         public bool IsZoomedIntoBooth => zoomTargetBooth != null;
@@ -167,8 +176,19 @@ namespace CabaretClub.Floor
             Vector3 baseTarget = (viewingRightWing ? rightWingCamPos : leftWingCamPos) + new Vector3(panOffsetX, 0f, 0f);
             Vector3 forwardDir = gameplayRot * Vector3.forward;
             Vector3 target = baseTarget - forwardDir * zoomOffset;
+            // Hard interior safety clamp: never clip above the coffered ceiling (y=5.65) or behind the South wall (z=-10.2)
+            target.y = Mathf.Clamp(target.y, 2.8f, 5.25f);
+            target.z = Mathf.Clamp(target.z, -9.85f, -3.2f);
             transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * panSpeed);
             transform.rotation = Quaternion.Slerp(transform.rotation, gameplayRot, Time.deltaTime * panSpeed);
+
+            // Smooth wide-angle FOV boost when zoomed out so full 6-booth floor stays visible without clipping walls
+            if (cachedCam != null)
+            {
+                float zoomOutT = Mathf.InverseLerp(0f, maxZoomOffset, zoomOffset);
+                float targetFov = Mathf.Lerp(baseFov, Mathf.Min(baseFov + 10f, 58f), zoomOutT);
+                cachedCam.fieldOfView = Mathf.Lerp(cachedCam.fieldOfView, targetFov, Time.deltaTime * panSpeed);
+            }
         }
     }
 }
