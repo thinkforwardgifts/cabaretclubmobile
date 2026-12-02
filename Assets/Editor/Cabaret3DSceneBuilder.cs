@@ -4,6 +4,8 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using TMPro;
 using CabaretClub.Core;
 using CabaretClub.Floor;
@@ -55,46 +57,65 @@ namespace CabaretClub.Editor
             var duCam = cam.gameObject.GetComponent<DressUp3DCameraController>() ?? cam.gameObject.AddComponent<DressUp3DCameraController>();
             duCam.floorCamera = camCtrl;
 
-            // 2. Build Rich 3D Cabaret Club Interior & Lighting
+            // 2. Build Moody Yakuza Nightclub Lighting, URP Bloom & Interior
+            RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(0.08f, 0.03f, 0.14f);
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogColor = new Color(0.05f, 0.01f, 0.09f);
+            RenderSettings.fogDensity = 0.022f;
+
             var room = new GameObject("Club3DRoom");
-            CreateBox(room.transform, "MarbleVelvetFloor", new Vector3(3f, -0.25f, 0f), new Vector3(46f, 0.5f, 20f), new Color(0.11f, 0.02f, 0.16f));
-            CreateBox(room.transform, "RedCarpetAisle", new Vector3(-2f, -0.01f, -3.5f), new Vector3(3.2f, 0.04f, 11f), new Color(0.55f, 0.04f, 0.14f));
-            CreateBox(room.transform, "BackWall", new Vector3(3f, 3.2f, 9.2f), new Vector3(46f, 7.2f, 0.5f), new Color(0.07f, 0.015f, 0.11f));
-            CreateBox(room.transform, "LeftWall", new Vector3(-19.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), new Color(0.07f, 0.015f, 0.11f));
-            CreateBox(room.transform, "RightWall", new Vector3(25.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), new Color(0.07f, 0.015f, 0.11f));
-            CreateBox(room.transform, "NeonGoldTrim", new Vector3(3f, 5.2f, 8.9f), new Vector3(44f, 0.22f, 0.2f), new Color(1f, 0.82f, 0.1f));
-            CreateBox(room.transform, "NeonMagentaTrim", new Vector3(3f, 1.8f, 8.9f), new Vector3(44f, 0.14f, 0.2f), new Color(1f, 0.15f, 0.6f));
+            var vol = room.AddComponent<Volume>();
+            vol.isGlobal = true;
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            var bloom = profile.Add<Bloom>(true);
+            bloom.intensity.Override(1.8f);
+            bloom.threshold.Override(0.75f);
+            var vig = profile.Add<Vignette>(true);
+            vig.intensity.Override(0.32f);
+            vol.sharedProfile = profile;
+
+            CreateBox(room.transform, "MarbleVelvetFloor", new Vector3(3f, -0.25f, 0f), new Vector3(46f, 0.5f, 20f), new Color(0.07f, 0.02f, 0.11f), metallic: 0.35f, smoothness: 0.88f);
+            CreateBox(room.transform, "RedCarpetAisle", new Vector3(-2f, -0.01f, -3.5f), new Vector3(3.2f, 0.04f, 11f), new Color(0.45f, 0.02f, 0.10f), smoothness: 0.25f);
+            CreateBox(room.transform, "BackWall", new Vector3(3f, 3.2f, 9.2f), new Vector3(46f, 7.2f, 0.5f), new Color(0.04f, 0.01f, 0.07f));
+            CreateBox(room.transform, "LeftWall", new Vector3(-19.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), new Color(0.04f, 0.01f, 0.07f));
+            CreateBox(room.transform, "RightWall", new Vector3(25.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), new Color(0.04f, 0.01f, 0.07f));
+            CreateBox(room.transform, "NeonGoldTrim", new Vector3(3f, 5.2f, 8.9f), new Vector3(44f, 0.22f, 0.2f), new Color(1f, 0.82f, 0.1f), emission: 2.8f);
+            CreateBox(room.transform, "NeonMagentaTrim", new Vector3(3f, 1.8f, 8.9f), new Vector3(44f, 0.14f, 0.2f), new Color(1f, 0.15f, 0.6f), emission: 2.5f);
 
             // Glowing Neon Pillars framing Left & Right Wings
             foreach (float px in new[] { -15.5f, -3.5f, 2.5f, 14.5f, 21.5f })
             {
-                CreateBox(room.transform, "Pillar", new Vector3(px, 3f, 8.6f), new Vector3(0.7f, 6.5f, 0.7f), new Color(0.16f, 0.04f, 0.24f));
-                CreateBox(room.transform, "PillarNeon", new Vector3(px, 3f, 8.2f), new Vector3(0.15f, 6.0f, 0.12f), new Color(0f, 0.92f, 1f));
+                CreateBox(room.transform, "Pillar", new Vector3(px, 3f, 8.6f), new Vector3(0.7f, 6.5f, 0.7f), new Color(0.10f, 0.03f, 0.16f), metallic: 0.4f, smoothness: 0.7f);
+                CreateBox(room.transform, "PillarNeon", new Vector3(px, 3f, 8.2f), new Vector3(0.15f, 6.0f, 0.12f), new Color(0f, 0.92f, 1f), emission: 2.6f);
             }
 
             // 3D Bar Counter & Lit Bottle Shelf
             var bar = new GameObject("VIPBarCounter");
             bar.transform.SetParent(room.transform);
-            CreateBox(bar.transform, "BarBase", new Vector3(3f, 0.55f, 6.8f), new Vector3(11f, 1.1f, 1.2f), new Color(0.18f, 0.05f, 0.12f));
-            CreateBox(bar.transform, "BarMarbleTop", new Vector3(3f, 1.14f, 6.8f), new Vector3(11.3f, 0.12f, 1.4f), new Color(0.88f, 0.84f, 0.78f));
-            CreateBox(bar.transform, "BottleShelf", new Vector3(3f, 2.5f, 8.6f), new Vector3(9f, 2.2f, 0.4f), new Color(0.14f, 0.04f, 0.20f));
+            CreateBox(bar.transform, "BarBase", new Vector3(3f, 0.55f, 6.8f), new Vector3(11f, 1.1f, 1.2f), new Color(0.12f, 0.03f, 0.08f), smoothness: 0.5f);
+            CreateBox(bar.transform, "BarMarbleTop", new Vector3(3f, 1.14f, 6.8f), new Vector3(11.3f, 0.12f, 1.4f), new Color(0.82f, 0.78f, 0.72f), metallic: 0.2f, smoothness: 0.92f);
+            CreateBox(bar.transform, "BottleShelf", new Vector3(3f, 2.5f, 8.6f), new Vector3(9f, 2.2f, 0.4f), new Color(0.10f, 0.03f, 0.15f));
             for (int b = -4; b <= 4; b++)
             {
                 Color bCol = (b % 3 == 0) ? new Color(1f, 0.8f, 0.15f) : (b % 2 == 0) ? new Color(0.15f, 0.75f, 0.35f) : new Color(0.95f, 0.2f, 0.55f);
-                CreateCylinder(bar.transform, $"ShelfBottle_{b}", new Vector3(3f + b * 0.9f, 2.8f, 8.3f), new Vector3(0.14f, 0.32f, 0.14f), bCol);
+                CreateCylinder(bar.transform, $"ShelfBottle_{b}", new Vector3(3f + b * 0.9f, 2.8f, 8.3f), new Vector3(0.14f, 0.32f, 0.14f), bCol, emission: 1.4f);
             }
             for (int s = -3; s <= 3; s++)
             {
-                CreateCylinder(bar.transform, $"BarStool_{s}", new Vector3(3f + s * 1.4f, 0.4f, 5.7f), new Vector3(0.42f, 0.4f, 0.42f), new Color(0.65f, 0.08f, 0.28f));
+                CreateCylinder(bar.transform, $"BarStool_{s}", new Vector3(3f + s * 1.4f, 0.4f, 5.7f), new Vector3(0.42f, 0.4f, 0.42f), new Color(0.55f, 0.05f, 0.22f));
             }
+            CreatePointLight(bar.transform, "BarLight", new Vector3(3f, 3.6f, 6.8f), new Color(1f, 0.78f, 0.35f), 8f, 12f);
 
-            // Crystal Chandeliers over Left & Right Wings
+            // Crystal Chandeliers + Warm Point Lights over Left & Right Wings
             foreach (float cx in new[] { -6f, 12f })
             {
                 var chand = new GameObject("Chandelier");
                 chand.transform.SetParent(room.transform);
-                CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 6.8f, 0f), new Vector3(2.8f, 0.15f, 2.8f), new Color(1f, 0.84f, 0.2f));
-                CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 6.2f, 0f), new Vector3(1.4f, 0.45f, 1.4f), new Color(0.85f, 0.96f, 1f));
+                CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 6.8f, 0f), new Vector3(2.8f, 0.15f, 2.8f), new Color(1f, 0.84f, 0.2f), emission: 2.0f);
+                CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 6.2f, 0f), new Vector3(1.4f, 0.45f, 1.4f), new Color(0.85f, 0.96f, 1f), emission: 1.6f);
+                CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 5.5f, 0f), new Color(1f, 0.72f, 0.88f), 14f, 18f);
             }
 
             var lightObj = new GameObject("ClubSpotlight", typeof(Light));
@@ -103,8 +124,8 @@ namespace CabaretClub.Editor
             lightObj.transform.rotation = Quaternion.Euler(65f, 0f, 0f);
             var l = lightObj.GetComponent<Light>();
             l.type = LightType.Directional;
-            l.intensity = 1.15f;
-            l.color = new Color(1f, 0.88f, 0.96f);
+            l.intensity = 0.55f;
+            l.color = new Color(0.95f, 0.82f, 0.96f);
 
             // 3. GameManager
             var gmObj = new GameObject("GameManager");
@@ -467,21 +488,32 @@ namespace CabaretClub.Editor
             Debug.Log("[CabaretClub] 3D Club Scene built! 12 3D Velvet Booths + 3D Camera + 2D HUD ready. Press Play!");
         }
 
-        private static GameObject CreateBox(Transform p, string n, Vector3 pos, Vector3 scale, Color c)
+        private static GameObject CreateBox(Transform p, string n, Vector3 pos, Vector3 scale, Color c, float metallic = 0f, float smoothness = 0.35f, float emission = 0f)
         {
             var g = GameObject.CreatePrimitive(PrimitiveType.Cube);
             g.name = n; g.transform.SetParent(p, false);
             g.transform.localPosition = pos; g.transform.localScale = scale;
-            g.GetComponent<Renderer>().sharedMaterial = MakeMat(c);
+            g.GetComponent<Renderer>().sharedMaterial = MakeMat(c, metallic, smoothness, emission);
             return g;
         }
-        private static GameObject CreateCylinder(Transform p, string n, Vector3 pos, Vector3 scale, Color c)
+        private static GameObject CreateCylinder(Transform p, string n, Vector3 pos, Vector3 scale, Color c, float metallic = 0.2f, float smoothness = 0.6f, float emission = 0f)
         {
             var g = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             g.name = n; g.transform.SetParent(p, false);
             g.transform.localPosition = pos; g.transform.localScale = scale;
-            g.GetComponent<Renderer>().sharedMaterial = MakeMat(c);
+            g.GetComponent<Renderer>().sharedMaterial = MakeMat(c, metallic, smoothness, emission);
             return g;
+        }
+        private static void CreatePointLight(Transform p, string n, Vector3 pos, Color c, float intensity, float range)
+        {
+            var g = new GameObject(n, typeof(Light));
+            g.transform.SetParent(p, false);
+            g.transform.localPosition = pos;
+            var lt = g.GetComponent<Light>();
+            lt.type = LightType.Point;
+            lt.color = c;
+            lt.intensity = intensity;
+            lt.range = range;
         }
         private static GameObject CreateCapsule(Transform p, string n, Vector3 pos, Vector3 scale, Color c)
         {
@@ -491,11 +523,18 @@ namespace CabaretClub.Editor
             g.GetComponent<Renderer>().sharedMaterial = MakeMat(c);
             return g;
         }
-        private static Material MakeMat(Color c)
+        private static Material MakeMat(Color c, float metallic = 0f, float smoothness = 0.35f, float emission = 0f)
         {
             var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
             var m = new Material(shader);
             m.color = c;
+            m.SetFloat("_Metallic", metallic);
+            m.SetFloat("_Smoothness", smoothness);
+            if (emission > 0f)
+            {
+                m.EnableKeyword("_EMISSION");
+                m.SetColor("_EmissionColor", c * emission);
+            }
             return m;
         }
         private static GameObject CreatePanel(Transform parent, string name, Color color)
