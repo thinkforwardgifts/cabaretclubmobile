@@ -15,6 +15,7 @@ namespace CabaretClub.Floor
         public Vector3 rightWingCamPos = new Vector3(10.5f, 8.6f, -9.8f);
         public Quaternion gameplayRot = Quaternion.Euler(34f, 6f, 0f);
         public bool cinematicShowcase = true;
+        public bool titleEntranceHold = false;
         public float panSpeed = 6f;
 
         private bool viewingRightWing = false;
@@ -35,11 +36,22 @@ namespace CabaretClub.Floor
         {
             if (cinematicShowcase)
             {
-                float t = Time.time * 0.22f;
-                Vector3 focus = new Vector3(1.5f + Mathf.Sin(t * 0.7f) * 3.5f, 1.4f, 1.5f);
-                Vector3 camPos = new Vector3(1.5f + Mathf.Sin(t) * 7.5f, 3.6f + Mathf.Sin(t * 0.5f) * 0.6f, -7.8f + Mathf.Cos(t) * 1.6f);
-                transform.position = Vector3.Lerp(transform.position, camPos, Time.deltaTime * 2.5f);
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(focus - transform.position), Time.deltaTime * 2.5f);
+                if (titleEntranceHold)
+                {
+                    // Centered entrance view down the red carpet: plaques foreground, stage hostess midground, 3D marquee above
+                    float t = Time.time;
+                    Vector3 camPos = new Vector3(Mathf.Sin(t * 0.35f) * 0.38f, 2.25f + Mathf.Sin(t * 0.55f) * 0.08f, -5.6f);
+                    Vector3 focus  = new Vector3(0f, 1.85f, 3.0f);
+                    transform.position = Vector3.Lerp(transform.position, camPos, Time.deltaTime * 2.5f);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(focus - transform.position), Time.deltaTime * 2.5f);
+                    return;
+                }
+
+                float ot = Time.time * 0.22f;
+                Vector3 oFocus = new Vector3(1.5f + Mathf.Sin(ot * 0.7f) * 3.5f, 1.4f, 1.5f);
+                Vector3 oPos   = new Vector3(1.5f + Mathf.Sin(ot) * 7.5f, 3.6f + Mathf.Sin(ot * 0.5f) * 0.6f, -7.8f + Mathf.Cos(ot) * 1.6f);
+                transform.position = Vector3.Lerp(transform.position, oPos, Time.deltaTime * 2.5f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(oFocus - transform.position), Time.deltaTime * 2.5f);
                 return;
             }
 

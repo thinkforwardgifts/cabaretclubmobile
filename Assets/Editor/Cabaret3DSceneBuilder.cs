@@ -43,6 +43,8 @@ namespace CabaretClub.Editor
             Build3DClubScene();
             var tUI = Object.FindAnyObjectByType<TitleScreenUI>(FindObjectsInactive.Include);
             if (tUI != null) tUI.gameplaySceneName = "Gameplay";
+            var tCamCtrl = Object.FindAnyObjectByType<Club3DCameraController>(FindObjectsInactive.Include);
+            if (tCamCtrl != null) tCamCtrl.titleEntranceHold = true;
             EditorSceneManager.SaveScene(titleScene, titlePath);
 
             // 3. Register both scenes in Build Settings (TitleScreen = 0, Gameplay = 1)
@@ -538,6 +540,7 @@ namespace CabaretClub.Editor
             var titleWorldRoot = new GameObject("TitlePlaques3D");
             titleWorldRoot.transform.SetParent(room.transform, false);
             titleUI.titleWorldRoot = titleWorldRoot;
+            CreatePointLight(titleWorldRoot.transform, "PlaqueWarmLight", new Vector3(0f, 1.9f, -2.5f), new Color(1f, 0.86f, 0.55f), 14f, 8f);
             titleUI.continuePlaque3D = Create3DPlaque(titleWorldRoot.transform, "ContinuePlaque3D", "CONTINUE", new Vector3(0f, 0.20f, -1.1f), new Vector3(2.3f, 0.55f, 0.12f), new Color(0.88f, 0.66f, 0.10f), Color.white);
             titleUI.newGamePlaque3D  = Create3DPlaque(titleWorldRoot.transform, "StartPlaque3D", "START GAME", new Vector3(0f, 0.20f, -2.0f), new Vector3(2.5f, 0.62f, 0.14f), new Color(0.75f, 0.08f, 0.26f), new Color(1f, 0.88f, 0.25f));
             var creditsPlaque3D      = Create3DPlaque(titleWorldRoot.transform, "CreditsPlaque3D", "CREDITS & LICENSES", new Vector3(0f, 0.16f, -2.9f), new Vector3(2.1f, 0.42f, 0.10f), new Color(0.14f, 0.05f, 0.10f), new Color(1f, 0.92f, 0.72f));
