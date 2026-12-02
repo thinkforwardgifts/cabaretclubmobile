@@ -75,12 +75,16 @@ namespace CabaretClub.Editor
             gm.progression = gmObj.AddComponent<ClubProgressionManager>();
             gmObj.AddComponent<SpecialTrainingManager>();
             gmObj.AddComponent<DressUpController>();
+            gmObj.AddComponent<DressUp3DController>();
             gmObj.AddComponent<AudioSource>();
             gmObj.AddComponent<MusicManager>();
             gmObj.AddComponent<HostessVoiceManager>();
             var ads = gmObj.AddComponent<AdAndIapManager>();
             ads.tierConfig = tierConfig;
             ads.progression = gm.progression;
+            var lightCtrl = gmObj.AddComponent<ClubLightingController>();
+            lightCtrl.gameManager = gm;
+            lightCtrl.mainClubLight = l;
 
             if (Object.FindAnyObjectByType<EventSystem>() == null)
             {
@@ -108,8 +112,42 @@ namespace CabaretClub.Editor
             hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.18f, 0.58f), new Vector2(0.34f, 0.15f), new Vector2(0.50f, 0.55f));
             hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER!", new Color(1f, 0.72f, 0f), new Vector2(0.51f, 0.15f), new Vector2(0.61f, 0.85f));
 
-            var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start Shift", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.84f, 0.15f), new Vector2(0.98f, 0.85f));
+            var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start Shift", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.86f, 0.15f), new Vector2(0.98f, 0.85f));
             startBtn.onClick.AddListener(gm.StartShift);
+
+            // Management Hub & End-of-Shift Summary UI
+            var fullUI = gmObj.AddComponent<CabaretFullUIManager>();
+            fullUI.gameManager = gm;
+            fullUI.progression = gm.progression;
+            fullUI.trainingManager = gmObj.GetComponent<SpecialTrainingManager>();
+            fullUI.adAndIap = ads;
+            fullUI.trainingCamera = trainCam;
+
+            var manageModal = CreatePanel(canvasObj.transform, "ManageModal", new Color(0.10f, 0.02f, 0.18f, 0.96f));
+            SetAnchors(manageModal, new Vector2(0.20f, 0.22f), new Vector2(0.80f, 0.85f));
+            fullUI.manageModalRoot = manageModal;
+            fullUI.manageTitleText = CreateText(manageModal.transform, "Title", "Management", 30, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.84f), new Vector2(0.85f, 0.96f));
+            fullUI.manageBodyText = CreateText(manageModal.transform, "Body", "", 20, Color.white, new Vector2(0.05f, 0.20f), new Vector2(0.95f, 0.82f));
+            var closeManage = CreateButton(manageModal.transform, "CloseBtn", "X", new Color(0.5f, 0.1f, 0.2f), new Vector2(0.90f, 0.86f), new Vector2(0.97f, 0.96f));
+            closeManage.onClick.AddListener(fullUI.CloseManage);
+            fullUI.actionPrimaryBtn = CreateButton(manageModal.transform, "PrimaryAction", "Action", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.25f, 0.04f), new Vector2(0.75f, 0.16f));
+            fullUI.actionPrimaryLabel = fullUI.actionPrimaryBtn.GetComponentInChildren<TMP_Text>();
+            manageModal.SetActive(false);
+
+            var summaryModal = CreatePanel(canvasObj.transform, "ShiftSummaryModal", new Color(0.10f, 0.02f, 0.18f, 0.96f));
+            SetAnchors(summaryModal, new Vector2(0.28f, 0.25f), new Vector2(0.72f, 0.80f));
+            fullUI.summaryModalRoot = summaryModal;
+            CreateText(summaryModal.transform, "Title", "Shift Complete!", 34, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.80f), new Vector2(0.9f, 0.95f));
+            fullUI.summaryBodyText = CreateText(summaryModal.transform, "Body", "", 22, Color.white, new Vector2(0.08f, 0.30f), new Vector2(0.92f, 0.78f));
+            fullUI.doubleCashAdBtn = CreateButton(summaryModal.transform, "DoubleAdBtn", "2x Cash (Ad / VIP)", new Color(0.85f, 0.60f, 0f), new Vector2(0.08f, 0.06f), new Vector2(0.56f, 0.22f));
+            fullUI.closeSummaryBtn = CreateButton(summaryModal.transform, "CloseSummary", "Continue", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.60f, 0.06f), new Vector2(0.92f, 0.22f));
+            summaryModal.SetActive(false);
+
+            // Top HUD Management Buttons (Leagues, Bar, Upgrades, Date)
+            CreateButton(hudObj.transform, "LeaguesBtn", "Leagues", new Color(0.85f, 0.60f, 0f), new Vector2(0.62f, 0.15f), new Vector2(0.68f, 0.85f)).onClick.AddListener(fullUI.OpenLeagues);
+            CreateButton(hudObj.transform, "BarBtn", "Bar", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.685f, 0.15f), new Vector2(0.735f, 0.85f)).onClick.AddListener(fullUI.OpenInventory);
+            CreateButton(hudObj.transform, "UpgradesBtn", "Club", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.74f, 0.15f), new Vector2(0.79f, 0.85f)).onClick.AddListener(fullUI.OpenClubUpgrades);
+            CreateButton(hudObj.transform, "DateBtn", "Date!", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.795f, 0.15f), new Vector2(0.85f, 0.85f)).onClick.AddListener(fullUI.OpenTrainingDate);
 
             // Hand-Signal 6-Button Popup
             var signalPopupObj = CreatePanel(canvasObj.transform, "HandSignalPopup", new Color(0.12f, 0.03f, 0.20f, 0.96f));
