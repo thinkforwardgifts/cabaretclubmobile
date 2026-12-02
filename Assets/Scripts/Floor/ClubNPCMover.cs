@@ -54,14 +54,19 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // Customers walk visibly through the Grand Entrance doorway along the clear center cross-aisle (z = 0.55) into their booth!
+            // Customers walk visibly through the Grand Entrance doorway along clear aisles and AROUND the table into the open booth entry (NEVER through sofa backrests or tables!)
             isSeated = false;
             isWalkingOut = false;
-            float aisleZ = 0.55f;
+            bool isFrontRow = boothTransform.position.z < 0.0f;
+            float aisleZ = isFrontRow ? -3.35f : 0.55f;
+            float entryX = boothTransform.position.x - 1.32f; // Left-side opening clear of ottomans & pedestal table
+            float entryZ = boothTransform.position.z - 0.15f;
+
             transform.position = new Vector3(entrancePos.x, 0f, aisleZ);
             transform.rotation = Quaternion.LookRotation(Vector3.left);
-            waypoints.Enqueue(new Vector3(entrancePos.x - 1.4f, 0f, aisleZ));
-            waypoints.Enqueue(new Vector3(seatWorld.x, seatTargetY, aisleZ));
+            waypoints.Enqueue(new Vector3(entrancePos.x - 1.2f, 0f, aisleZ));
+            waypoints.Enqueue(new Vector3(entryX, seatTargetY, aisleZ));
+            waypoints.Enqueue(new Vector3(entryX, seatTargetY, entryZ));
             waypoints.Enqueue(seatWorld);
             targetWorldPos = waypoints.Dequeue();
             SetAnim(1f, false);
@@ -81,10 +86,13 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // Smooth stand-up & walk-out back through the center cross-aisle to the Grand Entrance doorway!
+            // Smooth stand-up & walk-out AROUND the table back to the clear aisle and out the Grand Entrance!
             isWalkingOut = true;
-            float aisleZ = 0.55f;
-            waypoints.Enqueue(new Vector3(transform.position.x, seatTargetY, aisleZ));
+            bool isFrontRow = transform.position.z < 0.0f;
+            float aisleZ = isFrontRow ? -3.35f : 0.55f;
+            float exitX = transform.position.x - 0.72f;
+            waypoints.Enqueue(new Vector3(exitX, seatTargetY, transform.position.z - 0.85f));
+            waypoints.Enqueue(new Vector3(exitX, seatTargetY, aisleZ));
             waypoints.Enqueue(new Vector3(entrancePos.x, 0f, aisleZ));
             targetWorldPos = waypoints.Dequeue();
             SetAnim(0.85f, false);
