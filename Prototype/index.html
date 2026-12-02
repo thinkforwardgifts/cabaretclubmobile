@@ -478,6 +478,19 @@
     </div>
   </div>
 
+  <!-- IN-PLAY PARTNERSHIP / MARKETING OFFER MODAL -->
+  <div class="modal-backdrop" id="offerModal">
+    <div class="modal" style="max-width:440px;text-align:center">
+      <div style="font-size:0.8rem;color:var(--cyan);font-weight:800">💼 BUSINESS OFFER FROM A GUEST!</div>
+      <h3 style="margin:6px 0;color:var(--gold)" id="offerTitle">Dotonbori Takoyaki Stand</h3>
+      <p style="color:var(--muted);font-size:0.86rem;margin:6px 0 14px" id="offerDesc"></p>
+      <div style="display:flex;gap:8px">
+        <button class="btn" style="flex:1" onclick="closeModal('offerModal'); isPaused=false;">Not Now</button>
+        <button class="btn btn-gold" style="flex:1" id="offerAcceptBtn">Accept Offer!</button>
+      </div>
+    </div>
+  </div>
+
   <!-- VIP & CASH STORE MODAL -->
   <div class="modal-backdrop" id="storeModal">
     <div class="modal" style="max-width:480px">
@@ -1954,6 +1967,46 @@ function resolveCheckout(choice) {
   updateFansUI();
   saveGame();
   renderTables(); renderBench();
+
+  // 22% chance a satisfied guest pitches a Partnership or Marketing Offer!
+  if (shiftRunning && Math.random() < 0.22) {
+    maybeTriggerBusinessOffer();
+  }
+}
+
+function maybeTriggerBusinessOffer() {
+  const availDist = DISTRICTS.filter(d => !d.owned);
+  const availMkt = MARKETING.filter(m => !m.bought);
+  const pool = [
+    ...availDist.map(d => ({ type:'dist', obj:d })),
+    ...availMkt.map(m => ({ type:'mkt', obj:m }))
+  ];
+  if (!pool.length) return;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  const item = pick.obj;
+
+  isPaused = true;
+  document.getElementById('offerTitle').textContent = item.name;
+  document.getElementById('offerDesc').innerHTML =
+    `A guest loves your club and wants to partner up!<br/><br/>` +
+    `<b>Upfront:</b> ¥${item.cost.toLocaleString()} · <b>Cut:</b> ${Math.round(item.cutPct*100)}% of Day's Sales<br/>` +
+    `<span style="color:var(--cyan)"><b>Permanent Boost:</b> +${item.fans} Fans!</span>`;
+
+  const btn = document.getElementById('offerAcceptBtn');
+  btn.disabled = totalMoney < item.cost;
+  btn.textContent = totalMoney >= item.cost ? `Accept (¥${item.cost.toLocaleString()})` : `Need ¥${item.cost.toLocaleString()}`;
+  btn.onclick = () => {
+    if (totalMoney < item.cost) return;
+    totalMoney -= item.cost;
+    if (pick.type === 'dist') item.owned = true;
+    else { item.bought = true; item.active = true; }
+    totalFans += item.fans;
+    playSfx('cash');
+    updateFansUI(); saveGame();
+    closeModal('offerModal');
+    isPaused = false;
+  };
+  document.getElementById('offerModal').classList.add('open');
 }
 
 function endShiftCleanup() {
