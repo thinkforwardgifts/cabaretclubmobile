@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.SceneManagement;
+using CabaretClub.Core;
 
 namespace CabaretClub.Audio
 {
@@ -16,53 +18,155 @@ namespace CabaretClub.Audio
         [HideInInspector] public string externalFilePath;
     }
 
+    public enum MusicMood { Title, ClubMain, ShiftFloor, FeverParty }
+
     /// <summary>
-    /// Swappable BGM manager. Defaults to built-in Japanese lounge/city-pop tracks,
-    /// and automatically scans persistentDataPath/AIMusic so players/creators can swap in
-    /// new AI-generated .mp3, .wav, or .ogg tracks without rebuilding the app.
+    /// Adaptive, crossfading BGM manager powered by our 100% original copyright-free Music Suite:
+    ///   - BGM_Title_Atmosphere (Title Screen)
+    ///   - BGM_Club_Main        (Office / Dressing Room / Recruitment)
+    ///   - BGM_Shift_FloorLoop  (Active Shift Gameplay)
+    ///   - BGM_Fever_PartyTime  (FEVER TIME!! celebratory lift)
+    ///   - STING_Shift_Results  (Golden victory resolution on Shift End)
+    /// Also scans persistentDataPath/AIMusic for user-dropped custom tracks.
     /// </summary>
     [RequireComponent(typeof(AudioSource))]
     public class MusicManager : MonoBehaviour
     {
-        [Header("Default Built-in Playlist (Japanese Lounge / Jazz-Funk)")]
+        public static MusicManager Instance { get; private set; }
+
+        [Header("Default Built-in Playlist")]
         public List<MusicTrackInfo> playlist = new List<MusicTrackInfo>();
 
         [Header("Settings")]
-        [Range(0f, 1f)] public float volume = 0.75f;
+        [Range(0f, 1f)] public float volume = 0.68f;
         public bool autoScanExternalAIMusic = true;
 
         private AudioSource audioSource;
+        private AudioSource crossfadeSource;
+        private AudioClip clipTitle, clipClubMain, clipShiftFloor, clipFever, clipResultsSting;
+        private MusicMood currentMood = (MusicMood)(-1);
         private int currentTrackIndex = 0;
+        private ClubGameManager cachedGm;
+        private Coroutine fadeRoutine;
+
         public string ExternalMusicFolder => Path.Combine(Application.persistentDataPath, "AIMusic");
 
         private void Awake()
         {
+            Instance = this;
             audioSource = GetComponent<AudioSource>();
             audioSource.loop = true;
             audioSource.volume = volume;
 
+            var xfObj = new GameObject("MusicCrossfadeSource");
+            xfObj.transform.SetParent(transform, false);
+            crossfadeSource = xfObj.AddComponent<AudioSource>();
+            crossfadeSource.loop = true;
+            crossfadeSource.volume = 0f;
+
+            clipTitle        = Resources.Load<AudioClip>("Audio/Music/BGM_Title_Atmosphere");
+            clipClubMain     = Resources.Load<AudioClip>("Audio/Music/BGM_Club_Main");
+            clipShiftFloor   = Resources.Load<AudioClip>("Audio/Music/BGM_Shift_FloorLoop");
+            clipFever        = Resources.Load<AudioClip>("Audio/Music/BGM_Fever_PartyTime");
+            clipResultsSting = Resources.Load<AudioClip>("Audio/Music/STING_Shift_Results");
+
             if (playlist.Count == 0)
             {
-                TryAddResourceTrack("Japanese City-Pop Lounge", "Japanese City-Pop", "Audio/lounge_citypop");
-                TryAddResourceTrack("Ginza Jazz Lounge", "Japanese Jazz", "Audio/ginza_jazz");
-                TryAddResourceTrack("Fever Time Disco", "Fever Synth", "Audio/fever_disco");
+                if (clipClubMain != null)   playlist.Add(new MusicTrackInfo { trackTitle = "Velvet Night (Main Theme)", genreTag = "Japanese Lounge", builtInClip = clipClubMain });
+                if (clipShiftFloor != null) playlist.Add(new MusicTrackInfo { trackTitle = "Floor Groove (Shift)", genreTag = "Jazz-House", builtInClip = clipShiftFloor });
+                if (clipFever != null)      playlist.Add(new MusicTrackInfo { trackTitle = "Champagne Fever", genreTag = "Disco-Jazz", builtInClip = clipFever });
+                if (clipTitle != null)      playlist.Add(new MusicTrackInfo { trackTitle = "Midnight Lobby (Title)", genreTag = "Ambient Lounge", builtInClip = clipTitle });
             }
 
             if (autoScanExternalAIMusic)
                 ScanExternalMusicFolder();
         }
 
-        private void TryAddResourceTrack(string title, string genre, string resourcePath)
-        {
-            var clip = Resources.Load<AudioClip>(resourcePath);
-            if (clip != null)
-                playlist.Add(new MusicTrackInfo { trackTitle = title, genreTag = genre, builtInClip = clip });
-        }
-
         private void Start()
         {
-            if (playlist.Count > 0)
-                PlayTrack(0);
+            cachedGm = FindAnyObjectByType<ClubGameManager>();
+            if (cachedGm != null)
+                cachedGm.OnShiftEnded += _ => PlayResultsSting();
+
+            string sceneName = SceneManager.GetActiveScene().name;
+            if (sceneName.Contains("Title"))
+                SetMood(MusicMood.Title);
+            else
+                SetMood(MusicMood.ClubMain);
+        }
+
+        private void Update()
+        {
+            if (cachedGm == null) return;
+            if (cachedGm.isShiftRunning)
+            {
+                SetMood(cachedGm.isFeverActive ? MusicMood.FeverParty : MusicMood.ShiftFloor);
+            }
+            else if (currentMood == MusicMood.ShiftFloor || currentMood == MusicMood.FeverParty)
+            {
+                SetMood(MusicMood.ClubMain);
+            }
+        }
+
+        public void SetMood(MusicMood mood)
+        {
+            if (currentMood == mood) return;
+            currentMood = mood;
+            AudioClip target = mood switch
+            {
+                MusicMood.Title      => clipTitle != null ? clipTitle : clipClubMain,
+                MusicMood.ShiftFloor => clipShiftFloor != null ? clipShiftFloor : clipClubMain,
+                MusicMood.FeverParty => clipFever != null ? clipFever : clipShiftFloor,
+                _                    => clipClubMain != null ? clipClubMain : clipTitle
+            };
+            if (target == null) return;
+            float targetVol = mood == MusicMood.FeverParty ? Mathf.Min(1f, volume * 1.15f) : volume;
+            if (fadeRoutine != null) StopCoroutine(fadeRoutine);
+            fadeRoutine = StartCoroutine(CrossfadeTo(target, targetVol, mood == MusicMood.FeverParty ? 0.35f : 0.85f));
+        }
+
+        public void PlayResultsSting()
+        {
+            if (clipResultsSting == null) return;
+            StartCoroutine(DuckAndPlaySting(clipResultsSting));
+        }
+
+        private IEnumerator DuckAndPlaySting(AudioClip sting)
+        {
+            float orig = audioSource.volume;
+            audioSource.volume = orig * 0.25f;
+            audioSource.PlayOneShot(sting, 0.9f);
+            yield return new WaitForSecondsRealtime(Mathf.Min(4.5f, sting.length));
+            audioSource.volume = orig;
+        }
+
+        private IEnumerator CrossfadeTo(AudioClip nextClip, float targetVol, float duration)
+        {
+            if (audioSource.clip == nextClip && audioSource.isPlaying)
+            {
+                audioSource.volume = targetVol;
+                yield break;
+            }
+            crossfadeSource.clip = nextClip;
+            crossfadeSource.volume = 0f;
+            crossfadeSource.Play();
+
+            float startVol = audioSource.volume;
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                audioSource.volume = Mathf.Lerp(startVol, 0f, t);
+                crossfadeSource.volume = Mathf.Lerp(0f, targetVol, t);
+                yield return null;
+            }
+
+            audioSource.Stop();
+            var tmp = audioSource;
+            audioSource = crossfadeSource;
+            crossfadeSource = tmp;
+            audioSource.volume = targetVol;
         }
 
         public void ScanExternalMusicFolder()
@@ -72,23 +176,13 @@ namespace CabaretClub.Audio
                 Directory.CreateDirectory(ExternalMusicFolder);
                 return;
             }
-
-            string[] extensions = { "*.mp3", "*.wav", "*.ogg" };
-            foreach (string ext in extensions)
+            foreach (string ext in new[] { "*.mp3", "*.wav", "*.ogg" })
             {
                 foreach (string filePath in Directory.GetFiles(ExternalMusicFolder, ext))
                 {
                     string fileName = Path.GetFileNameWithoutExtension(filePath);
-                    bool alreadyAdded = playlist.Exists(t => t.externalFilePath == filePath);
-                    if (!alreadyAdded)
-                    {
-                        playlist.Add(new MusicTrackInfo
-                        {
-                            trackTitle = fileName,
-                            genreTag = "AI Custom",
-                            externalFilePath = filePath
-                        });
-                    }
+                    if (!playlist.Exists(t => t.externalFilePath == filePath))
+                        playlist.Add(new MusicTrackInfo { trackTitle = fileName, genreTag = "Custom", externalFilePath = filePath });
                 }
             }
         }
@@ -105,10 +199,10 @@ namespace CabaretClub.Audio
             if (index < 0 || index >= playlist.Count) return;
             currentTrackIndex = index;
             MusicTrackInfo track = playlist[index];
-
             if (track.builtInClip != null)
             {
                 audioSource.clip = track.builtInClip;
+                audioSource.volume = volume;
                 audioSource.Play();
             }
             else if (!string.IsNullOrEmpty(track.externalFilePath))
@@ -122,28 +216,18 @@ namespace CabaretClub.Audio
             AudioType audioType = GetAudioType(filePath);
             using UnityWebRequest req = UnityWebRequestMultimedia.GetAudioClip("file://" + filePath, audioType);
             yield return req.SendWebRequest();
-
             if (req.result == UnityWebRequest.Result.Success)
             {
-                AudioClip clip = DownloadHandlerAudioClip.GetContent(req);
-                audioSource.clip = clip;
+                audioSource.clip = DownloadHandlerAudioClip.GetContent(req);
                 audioSource.Play();
-            }
-            else
-            {
-                Debug.LogWarning($"[MusicManager] Failed to load AI track '{filePath}': {req.error}");
             }
         }
 
-        private static AudioType GetAudioType(string path)
+        private static AudioType GetAudioType(string path) => Path.GetExtension(path).ToLowerInvariant() switch
         {
-            string ext = Path.GetExtension(path).ToLowerInvariant();
-            return ext switch
-            {
-                ".mp3" => AudioType.MPEG,
-                ".ogg" => AudioType.OGGVORBIS,
-                _ => AudioType.WAV
-            };
-        }
+            ".mp3" => AudioType.MPEG,
+            ".ogg" => AudioType.OGGVORBIS,
+            _ => AudioType.WAV
+        };
     }
 }

@@ -5,36 +5,92 @@ using CabaretClub.Floor;
 namespace CabaretClub.Audio
 {
     /// <summary>
-    /// Automatically plays synthesized SFX (sfx_cash, sfx_ding, sfx_fever) from Resources/Audio
-    /// on table payouts, urgent requests, and Fever Time activation.
+    /// Plays our complete original copyright-free Environment Ambience, Gameplay Action,
+    /// UI, and Character/Table Foley SFX library from Resources/Audio/SFX/.
     /// </summary>
     [RequireComponent(typeof(AudioSource))]
     public class ClubAudioEvents : MonoBehaviour
     {
+        public static ClubAudioEvents Instance { get; private set; }
         public ClubGameManager gameManager;
+
         private AudioSource sfx;
-        private AudioClip cashClip, dingClip, feverClip;
+        private AudioSource ambienceSource;
+
+        private AudioClip ambRoomTone, ambGlassware, sfxDoor;
+        private AudioClip sfxGuestArrive, sfxAssignConfirm, sfxMatchPos, sfxMatchNeg;
+        private AudioClip sfxCashRegister, sfxFeverBurst, sfxTimerWarn;
+        private AudioClip sfxUiClick, sfxUiConfirm, sfxUiTransition;
+        private AudioClip sfxGlassPour, sfxGlassClink, sfxFabricSeat;
+
         private bool wasFever = false;
+        private float glassAmbienceTimer = 7f;
+        private float lastTimerWarnSec = 99f;
 
         private void Awake()
         {
+            Instance = this;
             sfx = GetComponent<AudioSource>();
-            cashClip  = Resources.Load<AudioClip>("Audio/sfx_cash");
-            dingClip  = Resources.Load<AudioClip>("Audio/sfx_ding");
-            feverClip = Resources.Load<AudioClip>("Audio/sfx_fever");
+
+            ambRoomTone      = Resources.Load<AudioClip>("Audio/SFX/AMB_Club_RoomTone_Loop");
+            ambGlassware     = Resources.Load<AudioClip>("Audio/SFX/AMB_Distant_Glassware");
+            sfxDoor          = Resources.Load<AudioClip>("Audio/SFX/SFX_Door_GrandEntrance");
+            sfxGuestArrive   = Resources.Load<AudioClip>("Audio/SFX/SFX_Guest_Arrive_Chime");
+            sfxAssignConfirm = Resources.Load<AudioClip>("Audio/SFX/SFX_Hostess_Assign_Confirm");
+            sfxMatchPos      = Resources.Load<AudioClip>("Audio/SFX/SFX_Match_Positive_Sting");
+            sfxMatchNeg      = Resources.Load<AudioClip>("Audio/SFX/SFX_Match_Negative_Tone");
+            sfxCashRegister  = Resources.Load<AudioClip>("Audio/SFX/SFX_Cash_Checkout_Register");
+            sfxFeverBurst    = Resources.Load<AudioClip>("Audio/SFX/SFX_Fever_Activate_Burst");
+            sfxTimerWarn     = Resources.Load<AudioClip>("Audio/SFX/SFX_Timer_Warning_Pulse");
+            sfxUiClick       = Resources.Load<AudioClip>("Audio/SFX/SFX_UI_Click_Soft");
+            sfxUiConfirm     = Resources.Load<AudioClip>("Audio/SFX/SFX_UI_Confirm_Gold");
+            sfxUiTransition  = Resources.Load<AudioClip>("Audio/SFX/SFX_UI_Panel_Transition");
+            sfxGlassPour     = Resources.Load<AudioClip>("Audio/SFX/SFX_Glass_Pour_Whisky");
+            sfxGlassClink    = Resources.Load<AudioClip>("Audio/SFX/SFX_Glass_Clink_Toast");
+            sfxFabricSeat    = Resources.Load<AudioClip>("Audio/SFX/SFX_Fabric_Seat_Rustle");
+
+            if (ambRoomTone != null)
+            {
+                var ambObj = new GameObject("ClubAmbienceLoop");
+                ambObj.transform.SetParent(transform, false);
+                ambienceSource = ambObj.AddComponent<AudioSource>();
+                ambienceSource.clip = ambRoomTone;
+                ambienceSource.loop = true;
+                ambienceSource.volume = 0.22f;
+                ambienceSource.Play();
+            }
         }
 
         private void Start()
         {
             if (gameManager == null) return;
-            gameManager.OnRevenueChanged += _ => Play(cashClip, 0.8f);
+            gameManager.OnRevenueChanged += _ => Play(sfxCashRegister, 0.78f);
+
             foreach (var t in gameManager.tables)
             {
                 if (t == null) continue;
                 t.OnTableNeedsAttentionChanged += tbl =>
                 {
-                    if (tbl.currentState == TableState.NeedsAttention)
-                        Play(dingClip, 0.7f);
+                    if (tbl.currentState == TableState.WaitingForHostess)
+                    {
+                        Play(sfxDoor, 0.45f);
+                        Play(sfxGuestArrive, 0.65f);
+                    }
+                    else if (tbl.currentState == TableState.NeedsAttention)
+                    {
+                        Play(sfxGuestArrive, 0.72f);
+                    }
+                    else if (tbl.currentState == TableState.ActiveService && tbl.assignedHostess != null)
+                    {
+                        Play(sfxAssignConfirm, 0.70f);
+                        Play(sfxFabricSeat, 0.42f);
+                        Play(tbl.currentMatchScore >= 62f ? sfxMatchPos : sfxMatchNeg, 0.68f);
+                    }
+                };
+                t.OnHandSignalCorrect += _ =>
+                {
+                    Play(sfxMatchPos, 0.80f);
+                    Play(sfxGlassPour, 0.48f);
                 };
             }
         }
@@ -42,10 +98,43 @@ namespace CabaretClub.Audio
         private void Update()
         {
             if (gameManager == null) return;
+
             if (gameManager.isFeverActive && !wasFever)
-                Play(feverClip, 0.9f);
+                Play(sfxFeverBurst, 0.90f);
             wasFever = gameManager.isFeverActive;
+
+            // Subtle periodic distant glassware & crystal toast foley during shifts
+            if (gameManager.isShiftRunning)
+            {
+                glassAmbienceTimer -= Time.deltaTime;
+                if (glassAmbienceTimer <= 0f)
+                {
+                    glassAmbienceTimer = Random.Range(7.5f, 15.0f);
+                    Play(Random.value > 0.5f ? ambGlassware : sfxGlassClink, Random.Range(0.22f, 0.36f));
+                }
+
+                // Final 15-second subtle timer warning pulse
+                float rem = gameManager.shiftTimeRemaining;
+                if (rem > 0f && rem <= 15f)
+                {
+                    float sec = Mathf.Floor(rem);
+                    if (sec < lastTimerWarnSec)
+                    {
+                        lastTimerWarnSec = sec;
+                        if (sec <= 10f || sec == 15f)
+                            Play(sfxTimerWarn, 0.55f);
+                    }
+                }
+                else
+                {
+                    lastTimerWarnSec = 99f;
+                }
+            }
         }
+
+        public void PlayUiClick()      => Play(sfxUiClick, 0.60f);
+        public void PlayUiConfirm()    => Play(sfxUiConfirm, 0.72f);
+        public void PlayUiTransition() => Play(sfxUiTransition, 0.50f);
 
         private void Play(AudioClip clip, float vol)
         {
