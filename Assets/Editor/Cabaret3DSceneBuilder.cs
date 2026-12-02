@@ -202,7 +202,7 @@ namespace CabaretClub.Editor
                 CreateBox(boothObj.transform, "GlassTable", new Vector3(0, 0.35f, -0.2f), new Vector3(2.4f, 0.7f, 1.3f), new Color(0.15f, 0.15f, 0.22f));
                 var lamp = CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.85f, -0.2f), new Vector3(0.25f, 0.2f, 0.25f), new Color(1f, 0.8f, 0.2f));
 
-                // 3D Customer (Mixamo Leonard FBX) & Hostess Walk-In Movers
+                // 3D Customer (Mixamo Leonard FBX) & 3D Hostess (VRoid GLB)
                 GameObject cust;
                 if (customerPrefab != null)
                 {
@@ -216,7 +216,22 @@ namespace CabaretClub.Editor
                 {
                     cust = CreateCapsule(boothObj.transform, "Customer3D", new Vector3(-0.6f, 0.9f, 0.9f), new Vector3(0.6f, 0.85f, 0.6f), new Color(0.2f, 0.6f, 0.95f));
                 }
-                var host = CreateCapsule(boothObj.transform, "Hostess3D", new Vector3(0.6f, 0.9f, 0.9f), new Vector3(0.55f, 0.85f, 0.55f), new Color(1f, 0.3f, 0.65f));
+
+                string hId = $"h{(i % 8) + 1}";
+                var hostessPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Hostesses/Hostess_{hId}.glb");
+                GameObject host;
+                if (hostessPrefab != null)
+                {
+                    host = (GameObject)PrefabUtility.InstantiatePrefab(hostessPrefab, boothObj.transform);
+                    host.name = $"Hostess3D_{hId}";
+                    host.transform.localPosition = new Vector3(0.6f, 0f, 0.9f);
+                    var hAnim = host.GetComponent<Animator>() ?? host.AddComponent<Animator>();
+                    hAnim.runtimeAnimatorController = npcCtrl;
+                }
+                else
+                {
+                    host = CreateCapsule(boothObj.transform, "Hostess3D", new Vector3(0.6f, 0.9f, 0.9f), new Vector3(0.55f, 0.85f, 0.55f), new Color(1f, 0.3f, 0.65f));
+                }
                 cust.SetActive(false);
                 host.SetActive(false);
 

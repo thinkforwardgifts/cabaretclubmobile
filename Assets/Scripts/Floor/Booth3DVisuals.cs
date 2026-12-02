@@ -32,7 +32,7 @@ namespace CabaretClub.Floor
 
             if (hostessMover != null && hasHostess != prevHasHostess)
             {
-                if (hasHostess) hostessMover.WalkToSeat(transform, new Vector3(0.6f, 0.9f, 0.9f));
+                if (hasHostess) hostessMover.WalkToSeat(transform, new Vector3(0.6f, 0f, 0.9f));
                 else hostessMover.WalkOut();
                 prevHasHostess = hasHostess;
             }
