@@ -11,21 +11,30 @@ namespace CabaretClub.Floor
     public class Club3DCameraController : MonoBehaviour
     {
         public ClubTierConfig tierConfig;
-        public Vector3 leftWingCamPos = new Vector3(-0.85f, 5.15f, -6.75f);
-        public Vector3 rightWingCamPos = new Vector3(13.65f, 5.15f, -6.75f);
-        public Quaternion gameplayRot = Quaternion.Euler(28f, 0f, 0f);
+        public Vector3 leftWingCamPos = new Vector3(-0.15f, 5.65f, -9.35f);
+        public Vector3 rightWingCamPos = new Vector3(14.35f, 5.65f, -9.35f);
+        public Quaternion gameplayRot = Quaternion.Euler(23.5f, 0f, 0f);
         public bool cinematicShowcase = true;
         public bool titleEntranceHold = false;
         public float panSpeed = 6f;
+
+        [Header("Pinch & Scroll Zoom")]
+        public float zoomOffset = 0f;
+        public float minZoomOffset = -2.4f; // Zoomed in closer
+        public float maxZoomOffset = 3.8f;  // Zoomed out wider
+        public float scrollZoomSpeed = 3.2f;
+        public float pinchZoomSpeed = 0.015f;
 
         private Transform zoomTargetBooth;
         public bool IsZoomedIntoBooth => zoomTargetBooth != null;
         public void ZoomToBooth(Transform booth) => zoomTargetBooth = booth;
         public void ClearBoothZoom() => zoomTargetBooth = null;
+        public void ResetZoom() => zoomOffset = 0f;
 
         private bool viewingRightWing = false;
         private Vector2 swipeStart;
         private bool isSwiping = false;
+        private bool wasPinching = false;
 
         public bool IsViewingRightWing => viewingRightWing;
 
@@ -71,21 +80,49 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // Mobile touch / mouse horizontal swipe to pan between Left & Right Wings
-            if (Input.GetMouseButtonDown(0))
-            {
-                swipeStart = Input.mousePosition;
-                isSwiping = true;
-            }
-            else if (Input.GetMouseButtonUp(0) && isSwiping)
+            // Mobile 2-finger pinch-to-zoom
+            if (Input.touchCount == 2)
             {
                 isSwiping = false;
-                float dx = Input.mousePosition.x - swipeStart.x;
-                if (dx < -90f) PanRight();
-                else if (dx > 90f) PanLeft();
+                wasPinching = true;
+                Touch t0 = Input.GetTouch(0);
+                Touch t1 = Input.GetTouch(1);
+                Vector2 prev0 = t0.position - t0.deltaPosition;
+                Vector2 prev1 = t1.position - t1.deltaPosition;
+                float prevDist = Vector2.Distance(prev0, prev1);
+                float currDist = Vector2.Distance(t0.position, t1.position);
+                float delta = currDist - prevDist;
+                // Spreading fingers apart zooms in (decreases zoomOffset); pinching together zooms out
+                zoomOffset = Mathf.Clamp(zoomOffset - delta * pinchZoomSpeed, minZoomOffset, maxZoomOffset);
+            }
+            else
+            {
+                // Desktop / Editor mouse scroll wheel zoom
+                float scroll = Input.mouseScrollDelta.y;
+                if (Mathf.Abs(scroll) > 0.01f)
+                    zoomOffset = Mathf.Clamp(zoomOffset - scroll * scrollZoomSpeed * 0.35f, minZoomOffset, maxZoomOffset);
+
+                // Mobile single-finger / mouse horizontal swipe to pan between Left & Right Wings
+                if (Input.touchCount == 0 && wasPinching)
+                    wasPinching = false;
+
+                if (!wasPinching && Input.GetMouseButtonDown(0))
+                {
+                    swipeStart = Input.mousePosition;
+                    isSwiping = true;
+                }
+                else if (Input.GetMouseButtonUp(0) && isSwiping)
+                {
+                    isSwiping = false;
+                    float dx = Input.mousePosition.x - swipeStart.x;
+                    if (dx < -90f) PanRight();
+                    else if (dx > 90f) PanLeft();
+                }
             }
 
-            Vector3 target = viewingRightWing ? rightWingCamPos : leftWingCamPos;
+            Vector3 baseTarget = viewingRightWing ? rightWingCamPos : leftWingCamPos;
+            Vector3 forwardDir = gameplayRot * Vector3.forward;
+            Vector3 target = baseTarget - forwardDir * zoomOffset;
             transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * panSpeed);
             transform.rotation = Quaternion.Slerp(transform.rotation, gameplayRot, Time.deltaTime * panSpeed);
         }

@@ -164,17 +164,18 @@ namespace CabaretClub.Editor
             CreateBox(room.transform, "CarpetGoldTrimL", new Vector3(-1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
             CreateBox(room.transform, "CarpetGoldTrimR", new Vector3(1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
 
-            // Giant Center Mosaic Disco Ball (Iconic Yakuza 0 Club Sunshine centerpiece!)
+            // Giant Center Mosaic Disco Ball (Iconic Yakuza 0 Club Sunshine centerpiece — framed prominently in upper-center!)
             var discoBall = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             discoBall.name = "MosaicDiscoBall";
             discoBall.transform.SetParent(room.transform, false);
-            discoBall.transform.localPosition = new Vector3(0f, 4.35f, 2.5f);
-            discoBall.transform.localScale = Vector3.one * 1.65f;
-            var dMat = MakeMat(Color.white, metallic: 0.55f, smoothness: 0.85f, emission: 0.45f);
+            discoBall.transform.localPosition = new Vector3(0f, 5.10f, 3.15f);
+            discoBall.transform.localScale = Vector3.one * 1.85f;
+            var dMat = MakeMat(Color.white, metallic: 0.55f, smoothness: 0.85f, emission: 0.55f);
             var dTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/disco_mosaic.png");
             if (dTex != null) { dMat.SetTexture("_BaseMap", dTex); dMat.mainTexture = dTex; dMat.SetTexture("_EmissionMap", dTex); }
             discoBall.GetComponent<Renderer>().sharedMaterial = dMat;
-            CreatePointLight(room.transform, "DiscoWarmGlow", new Vector3(0f, 3.8f, 2.2f), new Color(1f, 0.78f, 0.42f), 14f, 14f);
+            CreatePointLight(room.transform, "DiscoWarmGlow", new Vector3(0f, 4.2f, 2.5f), new Color(1f, 0.78f, 0.42f), 16f, 15f);
+            CreatePointLight(room.transform, "EntranceFoyerGlow", new Vector3(-7.0f, 2.9f, 1.6f), new Color(1f, 0.82f, 0.48f), 16f, 10f);
 
             // Center Cabaret Stage Podium (Polished Wood + Gold Rim + Footlights + Pleated Velvet Curtains)
             var stageFloor = CreateCylinder(room.transform, "TitleStage", new Vector3(0f, 0.14f, 2.8f), new Vector3(4.4f, 0.14f, 4.4f), new Color(0.32f, 0.14f, 0.09f), metallic: 0.20f, smoothness: 0.90f);
@@ -315,23 +316,25 @@ namespace CabaretClub.Editor
             ss.intensity = 45f;
             ss.color = new Color(1f, 0.88f, 0.72f);
 
-            // Sculpted Crystal Chandeliers + Warm Point Lights over Left & Right Wings
+            // Sculpted Crystal Chandeliers framed clearly across the upper club ceiling flanking the Disco Ball (Yakuza 0 style!)
             var chandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Chandelier.glb");
-            foreach (float cx in new[] { -6f, 12f })
+            foreach (float cx in new[] { -4.6f, -1.75f, 2.05f, 4.85f, 10.2f, 14.5f, 18.8f })
             {
-                var chand = new GameObject("Chandelier");
+                var chand = new GameObject($"Chandelier_{cx:0.0}");
                 chand.transform.SetParent(room.transform);
                 if (chandPrefab != null)
                 {
                     var chInst = (GameObject)PrefabUtility.InstantiatePrefab(chandPrefab, chand.transform);
-                    chInst.transform.localPosition = new Vector3(cx, 6.6f, 0f);
+                    chInst.transform.localPosition = new Vector3(cx, 5.45f, 1.55f);
+                    chInst.transform.localScale = Vector3.one * 0.78f;
                 }
                 else
                 {
-                    CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 6.8f, 0f), new Vector3(2.8f, 0.15f, 2.8f), new Color(1f, 0.84f, 0.2f), emission: 2.0f);
-                    CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 6.2f, 0f), new Vector3(1.4f, 0.45f, 1.4f), new Color(0.85f, 0.96f, 1f), emission: 1.6f);
+                    CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 5.45f, 1.55f), new Vector3(1.8f, 0.14f, 1.8f), new Color(1f, 0.84f, 0.2f), emission: 2.0f);
+                    CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 5.05f, 1.55f), new Vector3(1.1f, 0.42f, 1.1f), new Color(1f, 0.94f, 0.78f), emission: 1.8f);
                 }
-                CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 5.5f, 0f), new Color(1f, 0.82f, 0.52f), 18f, 20f);
+                if (Mathf.Abs(cx) > 3.5f || cx > 13f)
+                    CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 4.6f, 1.2f), new Color(1f, 0.82f, 0.52f), 14f, 16f);
             }
 
             var lightObj = new GameObject("ClubSpotlight", typeof(Light));
@@ -852,9 +855,10 @@ namespace CabaretClub.Editor
             office.gameplayHudObjects = hudArr;
             foreach (var g in hudArr) g.SetActive(false);
 
-            // 5. Build 12 Sculpted 3D Velvet Booths (Left Wing 1-6, Right Wing 7-12)
+            // 5. Build 12 Sculpted 3D Velvet Booths (Left Wing 1-6, Right Wing 7-12) with Curved Corner + Straight Center Variety
             var npcCtrl = CabaretAnimatorSetup.BuildOrLoadController();
             var sofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa.glb");
+            var cornerSofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa_Corner.glb");
             var tablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table.glb");
             var champagnePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Champagne_Set.glb");
 
@@ -949,11 +953,11 @@ namespace CabaretClub.Editor
                 click.signalPopup = signalPopup;
                 click.checkoutPopup = checkoutPopup;
 
-                // Sculpted 3D U-Shaped Velvet Sofa + Smoked Glass Table + Art-Deco Lamp + Ornate Carpet
-                CreateTexturedBox(boothObj.transform, "BoothCarpet", new Vector3(0, 0.01f, 0.3f), new Vector3(3.8f, 0.03f, 3.0f), "carpet", new Vector2(1.5f, 1.5f), smoothness: 0.2f);
-                if (sofaPrefab != null)
+                // Sculpted 3D Velvet Sofa (Curved Corner Booths on outer columns, Straight U-Booths in center) + Ottomans
+                var chosenSofa = (col != 1 && cornerSofaPrefab != null) ? cornerSofaPrefab : sofaPrefab;
+                if (chosenSofa != null)
                 {
-                    var sofaInst = (GameObject)PrefabUtility.InstantiatePrefab(sofaPrefab, boothObj.transform);
+                    var sofaInst = (GameObject)PrefabUtility.InstantiatePrefab(chosenSofa, boothObj.transform);
                     sofaInst.name = "VelvetSofa3D";
                 }
                 else
@@ -1017,7 +1021,7 @@ namespace CabaretClub.Editor
                             if (mats[mi] == null || mats[mi].mainTexture == null)
                             {
                                 string mn = (mats[mi] != null ? mats[mi].name : mr.name).ToLower();
-                                if (mn.Contains("skin") || mn.Contains("head") || mn.Contains("face") || mn.Contains("body"))
+                                if (mn.Contains("skin") || mn.Contains("head") || mn.Contains("face"))
                                     mats[mi] = skinMat;
                                 else if (mn.Contains("hair"))
                                     mats[mi] = hairMat;

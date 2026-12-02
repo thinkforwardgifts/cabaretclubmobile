@@ -22,6 +22,8 @@ namespace CabaretClub.Floor
         private Quaternion hipsBase, chestBase, headBase;
         private Quaternion lArmBase, rArmBase, lForeBase, rForeBase;
         private Quaternion lLegBase, rLegBase, lKneeBase, rKneeBase;
+        private float lArmDownSign = -1f;
+        private float rArmDownSign = 1f;
         private bool initialized = false;
 
         private void Start()
@@ -56,7 +58,22 @@ namespace CabaretClub.Floor
                     case "J_Bip_R_LowerLeg": rLowerLeg = t; rKneeBase = t.localRotation; break;
                 }
             }
+
+            // Auto-detect which Z rotation sign lowers each VRoid hostess's arm (prevents arms-up bug across different VRoid rigs)
+            lArmDownSign = DetectArmDownSign(lUpperArm, lLowerArm, lArmBase, -1f);
+            rArmDownSign = DetectArmDownSign(rUpperArm, rLowerArm, rArmBase, 1f);
             initialized = true;
+        }
+
+        private float DetectArmDownSign(Transform upper, Transform lower, Quaternion baseRot, float fallback)
+        {
+            if (upper == null || lower == null) return fallback;
+            upper.localRotation = baseRot * Quaternion.Euler(0f, 0f, 60f);
+            float yPos = lower.position.y;
+            upper.localRotation = baseRot * Quaternion.Euler(0f, 0f, -60f);
+            float yNeg = lower.position.y;
+            upper.localRotation = baseRot;
+            return yNeg < yPos ? -1f : 1f;
         }
 
         private void LateUpdate()
@@ -77,34 +94,34 @@ namespace CabaretClub.Floor
 
             if (poseStyle == HostessPoseStyle.SeatedBooth)
             {
-                // Positive X bends legs FORWARD onto the sofa; negative L / positive R lowers arms DOWN naturally
+                // Positive X bends legs FORWARD onto the sofa; auto-detected sign lowers arms DOWN naturally
                 if (lUpperLeg != null) lUpperLeg.localRotation = lLegBase * Quaternion.Euler(70f, 4f, 0f);
                 if (rUpperLeg != null) rUpperLeg.localRotation = rLegBase * Quaternion.Euler(70f, -4f, 0f);
                 if (lLowerLeg != null) lLowerLeg.localRotation = lKneeBase * Quaternion.Euler(-70f, 0f, 0f);
                 if (rLowerLeg != null) rLowerLeg.localRotation = rKneeBase * Quaternion.Euler(-70f, 0f, 0f);
-                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(14f, 0f, -(64f + sway));
-                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(14f, 0f, (64f + sway));
+                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(14f, 0f, lArmDownSign * (64f + sway));
+                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(14f, 0f, rArmDownSign * (64f + sway));
                 if (lLowerArm != null) lLowerArm.localRotation = lForeBase * Quaternion.Euler(0f, 22f, 0f);
                 if (rLowerArm != null) rLowerArm.localRotation = rForeBase * Quaternion.Euler(0f, -22f, 0f);
             }
             else if (poseStyle == HostessPoseStyle.WelcomingStage)
             {
-                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(6f, 10f, -(54f + sway));
-                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(6f, -10f, (54f + sway));
+                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(6f, 10f, lArmDownSign * (54f + sway));
+                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(6f, -10f, rArmDownSign * (54f + sway));
                 if (lLowerArm != null) lLowerArm.localRotation = lForeBase * Quaternion.Euler(0f, 18f, 0f);
                 if (rLowerArm != null) rLowerArm.localRotation = rForeBase * Quaternion.Euler(0f, -18f, 0f);
             }
             else if (poseStyle == HostessPoseStyle.LoungePoise)
             {
-                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(4f, 0f, -(66f + sway));
-                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(8f, -14f, (52f + sway));
+                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(4f, 0f, lArmDownSign * (66f + sway));
+                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(8f, -14f, rArmDownSign * (52f + sway));
                 if (lLowerArm != null) lLowerArm.localRotation = lForeBase * Quaternion.Euler(0f, 10f, 0f);
                 if (rLowerArm != null) rLowerArm.localRotation = rForeBase * Quaternion.Euler(0f, -32f, 0f);
             }
             else
             {
-                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(6f, 0f, -(66f + sway));
-                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(6f, 0f, (66f + sway));
+                if (lUpperArm != null) lUpperArm.localRotation = lArmBase * Quaternion.Euler(6f, 0f, lArmDownSign * (66f + sway));
+                if (rUpperArm != null) rUpperArm.localRotation = rArmBase * Quaternion.Euler(6f, 0f, rArmDownSign * (66f + sway));
                 if (lLowerArm != null) lLowerArm.localRotation = lForeBase * Quaternion.Euler(0f, 12f, 0f);
                 if (rLowerArm != null) rLowerArm.localRotation = rForeBase * Quaternion.Euler(0f, -12f, 0f);
             }

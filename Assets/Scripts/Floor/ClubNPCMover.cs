@@ -26,32 +26,25 @@ namespace CabaretClub.Floor
         public void WalkToSeat(Transform boothTransform, Vector3 localSeat)
         {
             seatLocalPos = localSeat;
-            isSeated = false;
+            isSeated = true;
             isWalkingOut = false;
-            gameObject.SetActive(true);
             waypoints.Clear();
+            gameObject.SetActive(true);
 
+            // Instant clean booth seating (no awkward walk-in through tables/sofas)
             Vector3 seatWorld = boothTransform.TransformPoint(new Vector3(localSeat.x, 0f, localSeat.z));
-            // Walk along the aisle at y=0 (never floating, never cutting diagonally through booths)
-            float aisleZ = boothTransform.position.z - 1.55f;
-            Vector3 startPos = new Vector3(boothTransform.position.x, 0f, aisleZ - 1.1f);
-            transform.position = startPos;
-            waypoints.Enqueue(new Vector3(seatWorld.x, 0f, aisleZ));
-            waypoints.Enqueue(seatWorld);
-            targetWorldPos = waypoints.Dequeue();
-            SetAnim(1f, false);
+            transform.position = new Vector3(seatWorld.x, 0f, seatWorld.z);
+            transform.rotation = Quaternion.LookRotation(Vector3.back);
+            SetAnim(0f, true);
         }
 
         public void WalkOut()
         {
             isSeated = false;
-            isWalkingOut = true;
+            isWalkingOut = false;
             waypoints.Clear();
-            Vector3 stepOut = new Vector3(transform.position.x, 0f, transform.position.z - 1.6f);
-            waypoints.Enqueue(stepOut);
-            waypoints.Enqueue(new Vector3(stepOut.x, 0f, stepOut.z - 1.8f));
-            targetWorldPos = waypoints.Dequeue();
-            SetAnim(1f, false);
+            SetAnim(0f, false);
+            gameObject.SetActive(false);
         }
 
         private void Update()

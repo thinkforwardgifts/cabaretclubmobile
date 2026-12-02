@@ -86,7 +86,16 @@ namespace CabaretClub.Floor
             var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Particles/Standard Unlit") ?? Shader.Find("Sprites/Default");
             var m = new Material(shader);
             m.mainTexture = tex;
+            m.SetTexture("_BaseMap", tex);
             m.SetColor("_BaseColor", Color.white);
+            // Force Transparent Additive blending in URP so radial bokeh never renders as opaque squares
+            m.SetFloat("_Surface", 1f);
+            m.SetFloat("_Blend", 2f); // Additive
+            m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
+            m.SetFloat("_ZWrite", 0f);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = 3000;
             return m;
         }
 
@@ -100,9 +109,9 @@ namespace CabaretClub.Floor
             main.loop = true;
             main.startLifetime = 6f;
             main.startSpeed = 0.15f;
-            main.startSize = new ParticleSystem.MinMaxCurve(0.04f, 0.11f);
-            main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.85f, 0.3f, 0.45f), new Color(1f, 0.35f, 0.75f, 0.35f));
-            main.maxParticles = 120;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.03f, 0.07f);
+            main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.86f, 0.45f, 0.28f), new Color(1f, 0.72f, 0.35f, 0.18f));
+            main.maxParticles = 60;
 
             var shape = ps.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
