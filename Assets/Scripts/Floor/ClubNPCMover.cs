@@ -31,9 +31,9 @@ namespace CabaretClub.Floor
             waypoints.Clear();
             gameObject.SetActive(true);
 
-            // Instant clean booth seating (no awkward walk-in through tables/sofas)
+            // Instant clean booth seating (respects +0.16m elevated back tier height)
             Vector3 seatWorld = boothTransform.TransformPoint(new Vector3(localSeat.x, 0f, localSeat.z));
-            transform.position = new Vector3(seatWorld.x, 0f, seatWorld.z);
+            transform.position = new Vector3(seatWorld.x, boothTransform.position.y, seatWorld.z);
             transform.rotation = Quaternion.LookRotation(Vector3.back);
             SetAnim(0f, true);
         }

@@ -269,41 +269,38 @@ namespace CabaretClub.Editor
             foreach (float px in new[] { -6.0f, -2.0f, 2.0f, 6.0f, 10.5f, 14.5f, 18.5f })
                 CreateTexturedBox(room.transform, "Pilaster", new Vector3(px, 3f, 5.85f), new Vector3(0.45f, 6.5f, 0.45f), "wood", new Vector2(1f, 3f), metallic: 0.1f, smoothness: 0.5f);
 
-            // 3D Sculpted Bar Counter & Lit Bottle Shelf
+            // 3D Sculpted Hero Bar Counter, Illuminated 3-Tier Back Bar & 6 Oxblood Velvet Bar Stools (on +0.16m Elevated Tier)
             var bar = new GameObject("VIPBarCounter");
             bar.transform.SetParent(room.transform);
             var barPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Bar_Counter.glb");
             if (barPrefab != null)
             {
                 var barInst = (GameObject)PrefabUtility.InstantiatePrefab(barPrefab, bar.transform);
-                barInst.transform.localPosition = new Vector3(3f, 0f, 6.8f);
+                barInst.name = "HeroBarAndBackBar3D";
+                barInst.transform.localPosition = new Vector3(2.4f, 0.16f, 4.35f);
             }
             else
             {
-                CreateBox(bar.transform, "BarBase", new Vector3(3f, 0.55f, 6.8f), new Vector3(11f, 1.1f, 1.2f), new Color(0.12f, 0.03f, 0.08f), smoothness: 0.5f);
-                CreateBox(bar.transform, "BarMarbleTop", new Vector3(3f, 1.14f, 6.8f), new Vector3(11.3f, 0.12f, 1.4f), new Color(0.82f, 0.78f, 0.72f), metallic: 0.2f, smoothness: 0.92f);
-            }
-            CreateTexturedBox(bar.transform, "BottleShelf", new Vector3(3f, 2.5f, 8.6f), new Vector3(9f, 2.2f, 0.4f), "wood", new Vector2(3f, 1f), smoothness: 0.55f);
-            for (int b = -4; b <= 4; b++)
-            {
-                Color bCol = (b % 3 == 0) ? new Color(1f, 0.8f, 0.15f) : (b % 2 == 0) ? new Color(0.15f, 0.75f, 0.35f) : new Color(0.95f, 0.2f, 0.55f);
-                CreateCylinder(bar.transform, $"ShelfBottle_{b}", new Vector3(3f + b * 0.9f, 2.8f, 8.3f), new Vector3(0.14f, 0.32f, 0.14f), bCol, emission: 1.4f);
+                CreateBox(bar.transform, "BarBase", new Vector3(2.4f, 0.71f, 4.35f), new Vector3(7.6f, 1.1f, 0.9f), new Color(0.12f, 0.03f, 0.08f), smoothness: 0.5f);
+                CreateBox(bar.transform, "BarMarbleTop", new Vector3(2.4f, 1.28f, 4.35f), new Vector3(7.8f, 0.10f, 1.0f), new Color(0.10f, 0.09f, 0.09f), metallic: 0.1f, smoothness: 0.85f);
             }
             var stoolPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Bar_Stool.glb");
-            for (int s = -3; s <= 3; s++)
+            for (int s = 0; s < 6; s++)
             {
+                float sx = -0.225f + s * 1.05f;
                 if (stoolPrefab != null)
                 {
                     var st = (GameObject)PrefabUtility.InstantiatePrefab(stoolPrefab, bar.transform);
-                    st.name = $"BarStool_{s}";
-                    st.transform.localPosition = new Vector3(3f + s * 1.4f, 0f, 5.65f);
+                    st.name = $"BarStool_{s + 1}";
+                    st.transform.localPosition = new Vector3(sx, 0.16f, 3.62f);
                 }
                 else
                 {
-                    CreateCylinder(bar.transform, $"BarStool_{s}", new Vector3(3f + s * 1.4f, 0.4f, 5.7f), new Vector3(0.42f, 0.4f, 0.42f), new Color(0.55f, 0.05f, 0.22f));
+                    CreateCylinder(bar.transform, $"BarStool_{s + 1}", new Vector3(sx, 0.56f, 3.62f), new Vector3(0.42f, 0.4f, 0.42f), new Color(0.27f, 0.014f, 0.028f));
                 }
             }
-            CreatePointLight(bar.transform, "BarLight", new Vector3(3f, 3.6f, 6.8f), new Color(1f, 0.82f, 0.45f), 28f, 18f);
+            CreatePointLight(bar.transform, "BarLightL", new Vector3(0.4f, 3.1f, 4.7f), new Color(1f, 0.82f, 0.48f), 22f, 12f);
+            CreatePointLight(bar.transform, "BarLightR", new Vector3(4.4f, 3.1f, 4.7f), new Color(1f, 0.82f, 0.48f), 22f, 12f);
             CreatePointLight(bar.transform, "ShowcaseLight", new Vector3(0.5f, 3.2f, 2.2f), new Color(1f, 0.90f, 0.96f), 22f, 14f);
             var stageSpotObj = new GameObject("StageOverheadSpot", typeof(Light));
             stageSpotObj.transform.SetParent(room.transform, false);
@@ -924,20 +921,12 @@ namespace CabaretClub.Editor
                 int col = localIdx % 3;
                 int row = localIdx / 3;
                 float wingOffsetX = wing == ClubWing.Left ? -3.85f : 10.65f;
-                Vector3 pos = new Vector3(wingOffsetX + col * 3.85f, 0f, 2.4f - row * 3.75f);
+                float tierY = (row == 0) ? 0.16f : 0f; // +0.16m elevated back tier so back booths are never occluded!
+                Vector3 pos = new Vector3(wingOffsetX + col * 3.85f, tierY, 2.15f - row * 3.65f);
 
                 var boothObj = new GameObject($"Booth3D_{i + 1}");
                 boothObj.transform.SetParent(room.transform);
                 boothObj.transform.position = pos;
-
-                // Iconic Yakuza 0 Glowing Round Orb Lamp on dark wood corner post
-                CreateBox(boothObj.transform, "OrbPost", new Vector3(-1.82f, 0.52f, -0.65f), new Vector3(0.22f, 1.04f, 0.22f), new Color(0.14f, 0.06f, 0.04f), smoothness: 0.5f);
-                var orb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                orb.name = "OrbLamp";
-                orb.transform.SetParent(boothObj.transform, false);
-                orb.transform.localPosition = new Vector3(-1.82f, 1.18f, -0.65f);
-                orb.transform.localScale = Vector3.one * 0.28f;
-                orb.GetComponent<Renderer>().sharedMaterial = MakeMat(new Color(1f, 0.88f, 0.55f), emission: 2.2f);
 
                 var tc = boothObj.AddComponent<TableController>();
                 tc.tableNumber = i + 1;
