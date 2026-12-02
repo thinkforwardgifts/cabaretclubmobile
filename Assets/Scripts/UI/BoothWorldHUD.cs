@@ -33,7 +33,7 @@ namespace CabaretClub.UI
 
         [Header("Screen-Space Tracking")]
         public Transform worldAnchor;
-        public Vector3 worldOffset = new Vector3(0f, 1.55f, 0.25f);
+        public Vector3 worldOffset = new Vector3(0f, 2.38f, 0.55f); // Floats cleanly ABOVE characters' heads!
         public bool useScreenSpaceOverlay = false;
 
         private Camera mainCam;

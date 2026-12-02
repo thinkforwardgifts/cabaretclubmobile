@@ -600,9 +600,9 @@ namespace CabaretClub.Editor
             office.areaLabelText = office.areaCycleBtn.GetComponentInChildren<TMP_Text>();
             CreateButton(officePanel.transform, "TutHelpBtn", "? Guide", Color.white, new Vector2(0.73f, 0.695f), new Vector2(0.96f, 0.752f), "UI/Studio_SelectedRow", 19).onClick.AddListener(tutUI.OpenTutorial);
 
-            // Bottom-Center 3-Line Rolling Event Log (Yakuza 0 Shift Activity Feed)
+            // Bottom-Center 3-Line Rolling Event Log (Positioned cleanly clear of FeverBar!)
             var logPanel = CreatePanel(canvasObj.transform, "ClubEventLog", Color.white, "UI/Studio_HairlineBox");
-            SetAnchors(logPanel, new Vector2(0.47f, 0.03f), new Vector2(0.76f, 0.15f));
+            SetAnchors(logPanel, new Vector2(0.30f, 0.025f), new Vector2(0.60f, 0.145f));
             var logUI = logPanel.AddComponent<ClubEventLogUI>();
             logUI.gameManager = gm;
             logUI.logText = CreateText(logPanel.transform, "LogTxt", "Club is open for business!", 16, new Color(1f, 0.97f, 0.92f), new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f));
@@ -1124,7 +1124,7 @@ namespace CabaretClub.Editor
                 whudRt.anchorMin = new Vector2(0.5f, 0.5f);
                 whudRt.anchorMax = new Vector2(0.5f, 0.5f);
                 whudRt.pivot = new Vector2(0.5f, 0.5f);
-                whudRt.sizeDelta = new Vector2(216f, 112f);
+                whudRt.sizeDelta = new Vector2(182f, 94f);
 
                 var wPanel = CreatePanel(whudObj.transform, "Bg", Color.white, "UI/Studio_HairlineBox");
                 SetAnchors(wPanel, Vector2.zero, Vector2.one);
