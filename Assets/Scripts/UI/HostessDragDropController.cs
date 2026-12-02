@@ -23,6 +23,9 @@ namespace CabaretClub.UI
         private Image dragGhostImage;
         private HostessData draggingHostess;
         private TableController dragSourceTable;
+        private BoothWorldHUD[] cachedBoothHuds;
+        private BoothWorldHUD hoveredBoothHud;
+        private static readonly Vector2 FingerOffset = new Vector2(0f, 48f); // Keep portrait clearly visible above thumb
         public bool IsDragging => draggingHostess != null;
 
         private void Awake()
@@ -37,6 +40,7 @@ namespace CabaretClub.UI
             if (standbyDropZone == null && benchUI != null)
                 standbyDropZone = benchUI.GetComponent<RectTransform>();
 
+            cachedBoothHuds = FindObjectsByType<BoothWorldHUD>(FindObjectsSortMode.None);
             BuildDragGhost();
         }
 
@@ -98,12 +102,27 @@ namespace CabaretClub.UI
         public void UpdateDrag(Vector2 screenPos)
         {
             if (!IsDragging || dragGhostRect == null) return;
-            dragGhostRect.position = screenPos;
+            dragGhostRect.position = screenPos + FingerOffset;
+
+            // Live tactile hover lock-on: scale hovered booth HUD to 1.12x so player feels target lock before release
+            BoothWorldHUD nextHover = FindBoothHudAtScreenPoint(screenPos);
+            if (nextHover != hoveredBoothHud)
+            {
+                if (hoveredBoothHud != null && hoveredBoothHud.hudPanelRoot != null)
+                    hoveredBoothHud.hudPanelRoot.transform.localScale = Vector3.one;
+                hoveredBoothHud = nextHover;
+                if (hoveredBoothHud != null && hoveredBoothHud.hudPanelRoot != null)
+                    hoveredBoothHud.hudPanelRoot.transform.localScale = Vector3.one * 1.12f;
+            }
         }
 
         public void EndDrag(Vector2 screenPos)
         {
             if (!IsDragging) return;
+            if (hoveredBoothHud != null && hoveredBoothHud.hudPanelRoot != null)
+                hoveredBoothHud.hudPanelRoot.transform.localScale = Vector3.one;
+            hoveredBoothHud = null;
+
             HostessData h = draggingHostess;
             TableController src = dragSourceTable;
             draggingHostess = null;
@@ -140,18 +159,25 @@ namespace CabaretClub.UI
             if (benchUI != null) benchUI.selectedHostess = null;
         }
 
-        private TableController FindBoothAtScreenPoint(Vector2 screenPos)
+        private BoothWorldHUD FindBoothHudAtScreenPoint(Vector2 screenPos)
         {
-            // Check Screen-Space BoothWorldHUD bubbles first (generous touch target!)
-            var huds = FindObjectsByType<BoothWorldHUD>(FindObjectsSortMode.None);
-            for (int i = 0; i < huds.Length; i++)
+            if (cachedBoothHuds == null) return null;
+            for (int i = 0; i < cachedBoothHuds.Length; i++)
             {
-                var h = huds[i];
+                var h = cachedBoothHuds[i];
                 if (h == null || h.table == null || h.hudPanelRoot == null || !h.hudPanelRoot.activeInHierarchy) continue;
                 var rt = h.hudPanelRoot.GetComponent<RectTransform>();
                 if (rt != null && RectTransformUtility.RectangleContainsScreenPoint(rt, screenPos))
-                    return h.table;
+                    return h;
             }
+            return null;
+        }
+
+        private TableController FindBoothAtScreenPoint(Vector2 screenPos)
+        {
+            // Zero-GC check against cached Screen-Space BoothWorldHUD bubbles first
+            var hud = FindBoothHudAtScreenPoint(screenPos);
+            if (hud != null) return hud.table;
 
             // Fallback: 3D Physics Raycast onto Booth3DClickHandler colliders
             Camera cam = Camera.main;
@@ -174,7 +200,7 @@ namespace CabaretClub.UI
             if (dragGhostRect == null || dragGhostImage == null) return;
             dragGhostImage.sprite = PortraitCache.Get(hostess.id, rosterIndex);
             dragGhostRect.SetAsLastSibling();
-            dragGhostRect.position = screenPos;
+            dragGhostRect.position = screenPos + FingerOffset;
             dragGhostRect.gameObject.SetActive(true);
         }
     }

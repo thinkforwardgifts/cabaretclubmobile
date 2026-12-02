@@ -19,16 +19,18 @@ namespace CabaretClub.Floor
         private float seatTargetY = 0f;
         private bool isSeated = false;
         private bool isWalkingOut = false;
+        private System.Action onSeatedCallback;
 
         private void Awake()
         {
             anim = GetComponentInChildren<Animator>();
         }
 
-        public void WalkToSeat(Transform boothTransform, Vector3 localSeat)
+        public void WalkToSeat(Transform boothTransform, Vector3 localSeat, System.Action onArrived = null)
         {
             seatLocalPos = localSeat;
             seatTargetY = boothTransform.position.y;
+            onSeatedCallback = onArrived;
             waypoints.Clear();
             gameObject.SetActive(true);
 
@@ -43,6 +45,8 @@ namespace CabaretClub.Floor
                 transform.position = seatWorld;
                 transform.rotation = Quaternion.LookRotation(Vector3.back);
                 SetAnim(0f, true);
+                onSeatedCallback?.Invoke();
+                onSeatedCallback = null;
                 return;
             }
 
@@ -94,6 +98,8 @@ namespace CabaretClub.Floor
                     isSeated = true;
                     transform.rotation = Quaternion.LookRotation(Vector3.back);
                     SetAnim(0f, true);
+                    onSeatedCallback?.Invoke();
+                    onSeatedCallback = null;
                 }
                 return;
             }

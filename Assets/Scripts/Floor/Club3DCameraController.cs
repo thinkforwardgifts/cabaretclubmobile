@@ -1,6 +1,8 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using CabaretClub.Floor;
 using CabaretClub.Monetization;
+using CabaretClub.UI;
 
 namespace CabaretClub.Floor
 {
@@ -18,23 +20,28 @@ namespace CabaretClub.Floor
         public bool titleEntranceHold = false;
         public float panSpeed = 6f;
 
-        [Header("Pinch & Scroll Zoom")]
+        [Header("Pinch, Pan & Double-Tap")]
         public float zoomOffset = 0f;
         public float minZoomOffset = -2.4f; // Zoomed in closer
         public float maxZoomOffset = 3.8f;  // Zoomed out wider
         public float scrollZoomSpeed = 3.2f;
         public float pinchZoomSpeed = 0.015f;
+        public float panOffsetX = 0f;
+        public float minPanX = -2.2f;
+        public float maxPanX = 2.0f;
 
         private Transform zoomTargetBooth;
         public bool IsZoomedIntoBooth => zoomTargetBooth != null;
         public void ZoomToBooth(Transform booth) => zoomTargetBooth = booth;
         public void ClearBoothZoom() => zoomTargetBooth = null;
-        public void ResetZoom() => zoomOffset = 0f;
+        public void ResetZoom() { zoomOffset = 0f; panOffsetX = 0f; }
 
         private bool viewingRightWing = false;
         private Vector2 swipeStart;
+        private Vector2 lastDragPos;
         private bool isSwiping = false;
         private bool wasPinching = false;
+        private float lastEmptyTapTime = -10f;
 
         public bool IsViewingRightWing => viewingRightWing;
 
@@ -103,25 +110,61 @@ namespace CabaretClub.Floor
                 if (Mathf.Abs(scroll) > 0.01f)
                     zoomOffset = Mathf.Clamp(zoomOffset - scroll * scrollZoomSpeed * 0.35f, minZoomOffset, maxZoomOffset);
 
-                // Mobile single-finger / mouse horizontal swipe to pan between Left & Right Wings
-                if (Input.touchCount == 0 && wasPinching)
-                    wasPinching = false;
+                // Suppress all camera pan/swipe while dragging a hostess or interacting with UI
+                bool draggingHostess = HostessDragDropController.Instance != null && HostessDragDropController.Instance.IsDragging;
+                bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
 
-                if (!wasPinching && Input.GetMouseButtonDown(0))
-                {
-                    swipeStart = Input.mousePosition;
-                    isSwiping = true;
-                }
-                else if (Input.GetMouseButtonUp(0) && isSwiping)
+                if (draggingHostess)
                 {
                     isSwiping = false;
-                    float dx = Input.mousePosition.x - swipeStart.x;
-                    if (dx < -90f) PanRight();
-                    else if (dx > 90f) PanLeft();
+                }
+                else
+                {
+                    if (Input.touchCount == 0 && wasPinching)
+                        wasPinching = false;
+
+                    if (!wasPinching && !overUI && Input.GetMouseButtonDown(0))
+                    {
+                        swipeStart = Input.mousePosition;
+                        lastDragPos = Input.mousePosition;
+                        isSwiping = true;
+                    }
+                    else if (isSwiping && Input.GetMouseButton(0))
+                    {
+                        Vector2 cur = Input.mousePosition;
+                        float deltaX = cur.x - lastDragPos.x;
+                        lastDragPos = cur;
+                        if (Mathf.Abs(deltaX) > 0.5f)
+                            panOffsetX = Mathf.Clamp(panOffsetX - deltaX * 0.0085f, minPanX, maxPanX);
+                    }
+                    else if (Input.GetMouseButtonUp(0) && isSwiping)
+                    {
+                        isSwiping = false;
+                        float totalMove = Vector2.Distance((Vector2)Input.mousePosition, swipeStart);
+                        float dx = Input.mousePosition.x - swipeStart.x;
+                        if (totalMove < 18f)
+                        {
+                            // Double-tap empty floor to smoothly reset zoom & pan
+                            if (Time.unscaledTime - lastEmptyTapTime < 0.32f)
+                            {
+                                ResetZoom();
+                                lastEmptyTapTime = -10f;
+                            }
+                            else
+                            {
+                                lastEmptyTapTime = Time.unscaledTime;
+                            }
+                        }
+                        else if (tierConfig != null && tierConfig.CanScrollSecondWing)
+                        {
+                            if (dx < -140f) { PanRight(); panOffsetX = 0f; }
+                            else if (dx > 140f) { PanLeft(); panOffsetX = 0f; }
+                        }
+                    }
                 }
             }
 
-            Vector3 baseTarget = viewingRightWing ? rightWingCamPos : leftWingCamPos;
+            Vector3 baseTarget = (viewingRightWing ? rightWingCamPos : leftWingCamPos) + new Vector3(panOffsetX, 0f, 0f);
             Vector3 forwardDir = gameplayRot * Vector3.forward;
             Vector3 target = baseTarget - forwardDir * zoomOffset;
             transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * panSpeed);

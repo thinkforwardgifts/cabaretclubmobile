@@ -43,7 +43,10 @@ namespace CabaretClub.Floor
             {
                 if (hasGuest)
                 {
-                    customerMover.WalkToSeat(transform, new Vector3(-0.6f, 0f, 0.9f));
+                    customerMover.WalkToSeat(transform, new Vector3(-0.6f, 0f, 0.9f), () =>
+                    {
+                        if (table != null) table.OnGuestFinishedWalkIn();
+                    });
                 }
                 else customerMover.WalkOut();
                 prevHasGuest = hasGuest;
@@ -51,11 +54,14 @@ namespace CabaretClub.Floor
 
             if (hostessMover != null && hasHostess != prevHasHostess)
             {
-                if (hasHostess) hostessMover.WalkToSeat(transform, new Vector3(0.50f, 0f, 0.78f));
+                if (hasHostess)
+                {
+                    hostessMover.WalkToSeat(transform, new Vector3(0.50f, 0f, 0.78f));
+                    if (cachedVfx != null) cachedVfx.PlayBoothSparkle(transform.position, new Color(1f, 0.85f, 0.2f));
+                }
                 else
                 {
                     hostessMover.WalkOut();
-                    if (cachedVfx != null) cachedVfx.PlayBoothSparkle(transform.position, new Color(1f, 0.85f, 0.2f));
                 }
                 prevHasHostess = hasHostess;
             }
@@ -63,12 +69,13 @@ namespace CabaretClub.Floor
             if (lampRenderer != null && table.currentState != lastLampState)
             {
                 lastLampState = table.currentState;
+                // Keep all 3D table lamps strictly within warm 2650K-2900K practical tungsten palette (no neon cyan!)
                 Color lampColor = table.currentState switch
                 {
-                    TableState.WaitingForHostess => new Color(0.25f, 0.85f, 1.00f),
-                    TableState.NeedsAttention    => new Color(1.00f, 0.82f, 0.12f),
-                    TableState.ReadyToCheckout   => new Color(1.00f, 0.72f, 0.15f),
-                    TableState.ActiveService     => new Color(1.00f, 0.78f, 0.42f),
+                    TableState.WaitingForHostess => new Color(1.00f, 0.84f, 0.48f),
+                    TableState.NeedsAttention    => new Color(1.00f, 0.76f, 0.18f),
+                    TableState.ReadyToCheckout   => new Color(1.00f, 0.70f, 0.20f),
+                    TableState.ActiveService     => new Color(1.00f, 0.80f, 0.44f),
                     _                            => new Color(0.65f, 0.48f, 0.25f)
                 };
                 lampRenderer.GetPropertyBlock(lampMpb);

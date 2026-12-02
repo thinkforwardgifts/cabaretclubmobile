@@ -429,7 +429,11 @@ namespace CabaretClub.Editor
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
             canvasObj.AddComponent<GraphicRaycaster>();
-            canvasObj.AddComponent<MobileSafeAreaAndQuality>();
+            var safeArea = canvasObj.AddComponent<MobileSafeAreaAndQuality>();
+            var safeRootObj = new GameObject("SafeAreaRoot", typeof(RectTransform));
+            safeRootObj.transform.SetParent(canvasObj.transform, false);
+            SetAnchors(safeRootObj, Vector2.zero, Vector2.one);
+            safeArea.safeAreaRoot = safeRootObj.GetComponent<RectTransform>();
 
             // Crisp Screen-Space Layer for Booth Speech Bubbles (placed first so modals & bench sit cleanly on top)
             var boothHudLayer = new GameObject("BoothHUDLayer", typeof(RectTransform));
@@ -442,7 +446,7 @@ namespace CabaretClub.Editor
 
             // Yakuza 0 Pure Minimalist Top Bar with subtle dark contrast scrim so text stays 100% legible over backlit Bar
             var hudObj = new GameObject("TopHUD", typeof(RectTransform));
-            hudObj.transform.SetParent(canvasObj.transform, false);
+            hudObj.transform.SetParent(safeRootObj.transform, false);
             SetAnchors(hudObj, new Vector2(0.0f, 0.90f), new Vector2(1.0f, 1.0f));
             var topScrim = hudObj.AddComponent<Image>();
             topScrim.color = new Color(0.03f, 0.01f, 0.02f, 0.72f);
@@ -787,7 +791,7 @@ namespace CabaretClub.Editor
             panRightBtn.onClick.AddListener(camCtrl.PanRight);
 
             // Ultra-Slim Yakuza 0 Left Standby Portrait Column (Clean portraits + thin HP bar)
-            var benchObj = CreatePanel(canvasObj.transform, "HostessBench", Color.white, "UI/Yakuza_Frame");
+            var benchObj = CreatePanel(safeRootObj.transform, "HostessBench", Color.white, "UI/Yakuza_Frame");
             SetAnchors(benchObj, new Vector2(0.015f, 0.04f), new Vector2(0.095f, 0.89f));
             var bench = benchObj.AddComponent<HostessBenchUI>();
             bench.gameManager = gm;
@@ -817,11 +821,22 @@ namespace CabaretClub.Editor
                 SetAnchors(hl, Vector2.zero, Vector2.one);
                 hl.SetActive(false);
 
+                // Dimmed Standby Busy/Resting Overlay ("No. X" when seated, "Rest" when exhausted)
+                var busyOv = new GameObject("BusyOverlay", typeof(RectTransform));
+                busyOv.transform.SetParent(cardObj.transform, false);
+                SetAnchors(busyOv, Vector2.zero, Vector2.one);
+                var busyImg = busyOv.AddComponent<Image>();
+                busyImg.color = new Color(0.04f, 0.02f, 0.05f, 0.68f);
+                busyImg.raycastTarget = false;
+                var busyTxt = CreateText(busyOv.transform, "BusyTxt", "No.1", 16, new Color(1f, 0.88f, 0.35f), Vector2.zero, Vector2.one);
+                busyTxt.raycastTarget = false;
+                busyOv.SetActive(false);
+
                 var slotDrag = cardObj.AddComponent<BenchSlotDragHandler>();
                 slotDrag.benchUI = bench;
                 slotDrag.slotIndex = i;
 
-                bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, staminaBar = stamBar, selectedHighlight = hl });
+                bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, staminaBar = stamBar, selectedHighlight = hl, busyOverlay = busyOv, busyBadgeText = busyTxt });
             }
             dragCtrl.benchUI = bench;
             dragCtrl.standbyDropZone = benchObj.GetComponent<RectTransform>();

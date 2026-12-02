@@ -19,6 +19,7 @@ namespace CabaretClub.UI
         public Slider staminaBar;
         public GameObject selectedHighlight;
         public GameObject busyOverlay;
+        public TMP_Text busyBadgeText;
     }
 
     /// <summary>
@@ -85,7 +86,9 @@ namespace CabaretClub.UI
             {
                 HostessBenchSlot slot = benchSlots[i];
                 HostessData hostess = gameManager.roster[i];
-                bool isBusy = IsHostessAssigned(hostess);
+                int assignedTableNum = GetAssignedTableNumber(hostess);
+                bool isBusy = assignedTableNum > 0;
+                bool isResting = !isBusy && hostess.currentStamina <= 10f;
 
                 if (slot.nameText != null)
                     slot.nameText.text = hostess.displayName;
@@ -110,10 +113,13 @@ namespace CabaretClub.UI
                     slot.selectedHighlight.SetActive(selectedHostess == hostess);
 
                 if (slot.busyOverlay != null)
-                    slot.busyOverlay.SetActive(isBusy);
+                    slot.busyOverlay.SetActive(isBusy || isResting);
+
+                if (slot.busyBadgeText != null)
+                    slot.busyBadgeText.text = isBusy ? $"No.{assignedTableNum}" : isResting ? "Rest" : "";
 
                 if (slot.selectButton != null)
-                    slot.selectButton.interactable = !isBusy && hostess.currentStamina > 10f;
+                    slot.selectButton.interactable = !isBusy && !isResting;
             }
 
             if (selectedDetailRoot != null)
@@ -218,20 +224,20 @@ namespace CabaretClub.UI
             return "C";
         }
 
-        public bool IsHostessBusy(HostessData hostess) => IsHostessAssigned(hostess);
+        public bool IsHostessBusy(HostessData hostess) => GetAssignedTableNumber(hostess) > 0;
 
-        private bool IsHostessAssigned(HostessData hostess)
+        private int GetAssignedTableNumber(HostessData hostess)
         {
             foreach (var table in gameManager.tables)
             {
-                if (table.gameObject.activeInHierarchy &&
+                if (table != null && table.gameObject.activeInHierarchy &&
                     table.currentState != TableState.Empty &&
                     table.assignedHostess == hostess)
                 {
-                    return true;
+                    return table.tableNumber;
                 }
             }
-            return false;
+            return 0;
         }
     }
 }

@@ -45,6 +45,7 @@ namespace CabaretClub.Floor
         public float requestCooldown = 0f;
         public float lastClearedTime = -100f;
         public float currentMatchScore = 65f;
+        public bool isGuestWalkingIn = false;
 
         public event Action<TableController, int> OnTablePayout;
         public event Action<TableController> OnTableNeedsAttentionChanged;
@@ -96,8 +97,14 @@ namespace CabaretClub.Floor
             sessionDuration = customer.isLongSession ? 65f : 45f;
             requestCooldown = 8f;
             currentMatchScore = 65f;
+            isGuestWalkingIn = true;
             currentState = TableState.WaitingForHostess;
             OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        public void OnGuestFinishedWalkIn()
+        {
+            isGuestWalkingIn = false;
         }
 
         public bool AssignHostess(HostessData hostess, int rosterIndex = 0)
@@ -211,6 +218,8 @@ namespace CabaretClub.Floor
 
             if (currentState == TableState.WaitingForHostess)
             {
+                // Do not penalize patience while guest is still walking in from the Grand Entrance doorway!
+                if (isGuestWalkingIn) return;
                 patienceRemaining -= deltaTime * decayMult;
                 if (patienceRemaining <= 10f)
                     customerMood = Mathf.Max(20f, customerMood - deltaTime * 2.2f);

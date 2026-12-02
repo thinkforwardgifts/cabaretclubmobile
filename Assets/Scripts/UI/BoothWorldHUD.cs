@@ -108,7 +108,7 @@ namespace CabaretClub.UI
             }
             if (table == null) return;
 
-            bool isEmpty = table.currentState == TableState.Empty || table.currentCustomer == null;
+            bool isEmpty = table.currentState == TableState.Empty || table.currentCustomer == null || table.isGuestWalkingIn;
             bool hasHostess = !isEmpty && table.assignedHostess != null;
 
             // 1. Bubble Tint & Service Desire Header (TALK teal / PARTY gold / LOVE magenta / SKILL lime)
@@ -182,7 +182,7 @@ namespace CabaretClub.UI
             // 4. Red Circular Radial Pie Timer (Patience countdown while Waiting, Session timer while Active)
             if (radialPieTimer != null)
             {
-                bool waitingPie = table.currentState == TableState.WaitingForHostess && table.currentCustomer != null;
+                bool waitingPie = !table.isGuestWalkingIn && table.currentState == TableState.WaitingForHostess && table.currentCustomer != null;
                 bool activePie  = table.currentState == TableState.ActiveService || table.currentState == TableState.NeedsAttention;
                 bool showPie    = waitingPie || activePie;
                 radialPieTimer.gameObject.SetActive(showPie);
@@ -197,7 +197,7 @@ namespace CabaretClub.UI
             {
                 bool checkOut = table.currentState == TableState.ReadyToCheckout;
                 bool needHelp = table.currentState == TableState.NeedsAttention;
-                bool waiting  = table.currentState == TableState.WaitingForHostess;
+                bool waiting  = !table.isGuestWalkingIn && table.currentState == TableState.WaitingForHostess;
                 helpBannerText.gameObject.SetActive(checkOut || needHelp || waiting);
                 if (checkOut)
                 {
