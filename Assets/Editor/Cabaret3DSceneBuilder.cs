@@ -117,6 +117,8 @@ namespace CabaretClub.Editor
             gmObj.AddComponent<AudioSource>();
             gmObj.AddComponent<MusicManager>();
             gmObj.AddComponent<HostessVoiceManager>();
+            var audioEvents = gmObj.AddComponent<ClubAudioEvents>();
+            audioEvents.gameManager = gm;
             var ads = gmObj.AddComponent<AdAndIapManager>();
             ads.tierConfig = tierConfig;
             ads.progression = gm.progression;
@@ -139,6 +141,7 @@ namespace CabaretClub.Editor
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             canvasObj.AddComponent<GraphicRaycaster>();
+            canvasObj.AddComponent<MobileSafeAreaAndQuality>();
 
             var hudObj = CreatePanel(canvasObj.transform, "TopHUD", new Color(0.11f, 0.03f, 0.16f, 0.90f));
             SetAnchors(hudObj, new Vector2(0, 0.88f), new Vector2(1, 1));
@@ -243,6 +246,22 @@ namespace CabaretClub.Editor
             CreateText(titlePanel.transform, "SubLogo", "NIGHTLIFE EMPIRE EDITION", 24, Color.cyan, new Vector2(0.2f, 0.54f), new Vector2(0.8f, 0.62f));
             titleUI.continueBtn = CreateButton(titlePanel.transform, "ContinueBtn", "CONTINUE", new Color(0.85f, 0.60f, 0f), new Vector2(0.35f, 0.36f), new Vector2(0.65f, 0.48f));
             titleUI.newGameBtn  = CreateButton(titlePanel.transform, "NewGameBtn",  "NEW GAME", new Color(0.95f, 0.15f, 0.50f), new Vector2(0.35f, 0.20f), new Vector2(0.65f, 0.32f));
+
+            // Credits & Attribution Modal (Required for VRoid Hub Commercial Compliance)
+            var creditsPanel = CreatePanel(canvasObj.transform, "CreditsModal", new Color(0.08f, 0.02f, 0.14f, 0.97f));
+            SetAnchors(creditsPanel, new Vector2(0.18f, 0.18f), new Vector2(0.82f, 0.82f));
+            CreateText(creditsPanel.transform, "Title", "CREDITS & ATTRIBUTIONS", 30, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.95f));
+            CreateText(creditsPanel.transform, "Body",
+                "King of Cabaret — ThinkForwardGifts\n\n" +
+                "3D Hostess Models (VRoid Hub Commercial Licenses):\n" +
+                "• re-re by Deku Mine  • Kayla by Eagle_Sky52  • Sophy by nao_chan2\n" +
+                "• Lavender Muya by KECHUPLVR_s4trn  • Serafina by Mukto\n" +
+                "• Chiie, Saratoga, Luna, Witch, Kimono, Maid, Anzu, Opium & more.\n\n" +
+                "Animations & Customer Models: Mixamo",
+                19, Color.white, new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.80f));
+            CreateButton(creditsPanel.transform, "CloseCredits", "Close", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.35f, 0.05f), new Vector2(0.65f, 0.17f)).onClick.AddListener(() => creditsPanel.SetActive(false));
+            creditsPanel.SetActive(false);
+            CreateButton(titlePanel.transform, "CreditsBtn", "Credits & Licenses", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.38f, 0.06f), new Vector2(0.62f, 0.15f)).onClick.AddListener(() => creditsPanel.SetActive(true));
 
             var introPanel = CreatePanel(canvasObj.transform, "IntroScreen", new Color(0.05f, 0.01f, 0.10f, 0.98f));
             SetAnchors(introPanel, Vector2.zero, Vector2.one);
