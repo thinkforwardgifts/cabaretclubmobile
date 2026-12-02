@@ -252,6 +252,7 @@
   <!-- FLOOR (LEFT WING 1-6, RIGHT WING 7-12) -->
   <div class="floor-container">
     <div id="sabotageBanner" style="display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:20;background:linear-gradient(90deg,#9e0028,#ff2e63);color:#fff;padding:6px 16px;border-radius:99px;font-weight:900;font-size:0.85rem;box-shadow:0 0 18px rgba(255,46,99,0.8)">RIVAL SABOTAGE!</div>
+    <div id="toastBanner" style="display:none;position:absolute;top:46px;left:50%;transform:translateX(-50%);z-index:22;background:linear-gradient(90deg,#d48c00,#ffd700);color:#190500;padding:8px 20px;border-radius:99px;font-weight:900;font-size:0.95rem;box-shadow:0 0 22px rgba(255,215,0,0.9)">LEVEL UP!</div>
     <div class="edge-nav edge-left" id="leftNav" style="display:none">
       <div class="thought-bubble" id="leftAlert" style="display:none" onclick="scrollWing(0)">!</div>
       <button class="btn" onclick="scrollWing(0)">◀</button>
@@ -451,6 +452,16 @@
     </div>
   </div>
 
+  <!-- RIVAL VS INTRO MODAL -->
+  <div class="modal-backdrop" id="vsModal">
+    <div class="modal" style="max-width:520px;text-align:center">
+      <div style="font-size:0.85rem;color:var(--cyan);font-weight:800" id="vsLeague">LEAGUE BATTLE</div>
+      <h2 style="margin:6px 0;color:var(--gold);font-size:1.6rem" id="vsTitle">CLUB VELVET vs CLUB MARS</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin:6px 0 14px" id="vsDesc"></p>
+      <button class="btn btn-primary" style="width:100%;padding:12px;font-size:1rem" onclick="confirmVsBattle()">BRING IT ON! (Start Battle)</button>
+    </div>
+  </div>
+
   <!-- PAUSE MENU MODAL -->
   <div class="modal-backdrop" id="pauseModal">
     <div class="modal" style="max-width:400px;text-align:center">
@@ -630,6 +641,8 @@ const MARKETING = [
 
 let paidUnlocked = false;
 let shiftRunning = false;
+let lastOrderMode = false;
+let pendingVsRival = null;
 let isPaused = false;
 let shiftTime = 120;
 let totalMoney = 0;
@@ -873,6 +886,28 @@ function quitShiftEarly() {
 }
 window.addEventListener('keydown', e => { if (e.key === 'Escape') togglePause(); });
 
+function showToast(msg) {
+  const el = document.getElementById('toastBanner');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+function openVsScreen(rival) {
+  pendingVsRival = rival;
+  document.getElementById('vsLeague').textContent = `${rival.league} (${rival.tier})`;
+  document.getElementById('vsTitle').textContent = `CLUB VELVET  VS  ${rival.club.toUpperCase()}`;
+  document.getElementById('vsDesc').textContent = `Boss: ${rival.boss} · ${rival.stable} · Target: ¥${rival.target.toLocaleString()}`;
+  document.getElementById('vsModal').classList.add('open');
+}
+
+function confirmVsBattle() {
+  document.getElementById('vsModal').classList.remove('open');
+  if (pendingVsRival) startShift(pendingVsRival);
+  pendingVsRival = null;
+}
+
 function startShift(rival = null) {
   if (shiftLineup().length === 0) {
     alert('Select at least 1 hostess in Lineup before starting!');
@@ -880,11 +915,14 @@ function startShift(rival = null) {
     return;
   }
   activeRival = rival;
+  lastOrderMode = false;
   sabotageTimer = 20;
   shiftRunning = true;
   shiftTime = 120;
   shiftEarnings = 0;
   fever = 0; feverActive = false; feverMult = 1.5; spawnTimer = 1;
+  showToast('🔔 OPEN FOR BUSINESS!');
+  playSfx('ding');
   tables.forEach(t => { t.state = 'empty'; t.guest = null; t.hostess = null; t.signal = null; });
   HOSTESSES.forEach(h => {
     h.stamina = h.tired ? Math.round(h.maxStamina * 0.7) : h.maxStamina;
@@ -1372,16 +1410,26 @@ function loop(now) {
   }
 
   if (shiftRunning && !isPaused) {
-    shiftTime -= dt;
+    if (!lastOrderMode) {
+      shiftTime -= dt;
+      if (shiftTime <= 0) {
+        shiftTime = 0;
+        lastOrderMode = true;
+        showToast('🔔 LAST ORDER! Finishing remaining tables...');
+        playSfx('ding');
+      }
+    }
     if (feverActive) {
       feverTime -= dt;
       if (feverTime <= 0) feverActive = false;
     }
-    spawnTimer -= dt;
-    if (spawnTimer <= 0) {
-      spawnGuest();
-      const mktBoost = MARKETING.filter(m=>m.bought).reduce((s,m)=>s+m.spawnBoost, 0);
-      spawnTimer = Math.max(2.0, (paidUnlocked ? 4.5 : 6.5) - mktBoost);
+    if (!lastOrderMode) {
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        spawnGuest();
+        const mktBoost = MARKETING.filter(m=>m.bought).reduce((s,m)=>s+m.spawnBoost, 0);
+        spawnTimer = Math.max(2.0, (paidUnlocked ? 4.5 : 6.5) - mktBoost);
+      }
     }
 
     tables.forEach(t => {
@@ -1448,12 +1496,12 @@ function loop(now) {
       }
     }
 
-    if (shiftTime <= 0) {
+    if (lastOrderMode && tables.every(t => t.state === 'empty')) {
       endShiftCleanup();
     }
 
     const sec = Math.max(0, Math.ceil(shiftTime));
-    document.getElementById('timerText').textContent = `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+    document.getElementById('timerText').textContent = lastOrderMode ? 'LAST ORDER' : `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
     document.getElementById('timerFill').style.width = `${(shiftTime/120)*100}%`;
     const feverLv = fever >= 300 ? 'Lv.3 MAX' : fever >= 200 ? 'Lv.2' : fever >= 100 ? 'Lv.1' : `${Math.round(fever)}%`;
     document.getElementById('feverText').textContent = feverActive ? `FEVER x${feverMult}!` : feverLv;
@@ -1636,7 +1684,7 @@ function openRivals() {
     btn.className = 'btn ' + (r.defeated ? '' : prevBeaten ? 'btn-primary' : '');
     btn.disabled = !prevBeaten;
     btn.textContent = r.defeated ? 'Conquered (Rematch)' : prevBeaten ? 'Challenge!' : 'Locked';
-    btn.onclick = () => { closeModal('rivalsModal'); startShift(r); };
+    btn.onclick = () => { closeModal('rivalsModal'); closeModal('officeModal'); openVsScreen(r); };
     row.appendChild(btn);
     list.appendChild(row);
   });
@@ -1784,6 +1832,9 @@ function grantXp(h, amount) {
     h.xp -= 100;
     h.level += 1;
     TRAITS.forEach(t => h.stats[t] = Math.min(100, h.stats[t] + 2));
+    if (h.service) Object.keys(h.service).forEach(k => h.service[k] = Math.min(200, h.service[k] + 4));
+    playSfx('fever');
+    showToast(`✨ LEVEL UP! ${h.name} reached Lv.${h.level}! (+2 Look, +4 Service)`);
   }
 }
 
@@ -1859,7 +1910,7 @@ function endShiftCleanup() {
       if (activeRival.id === 'endless') endlessWins += 1;
       else activeRival.defeated = true;
       totalMoney += activeRival.bonus;
-      rivalText = `<div style="color:var(--green);font-weight:800">VICTORY over ${activeRival.club}! +¥${activeRival.bonus.toLocaleString()} Bonus!</div>`;
+      rivalText = `<div style="color:var(--green);font-weight:900;font-size:1.05rem">🏆 TERRITORY CONQUERED! Beat ${activeRival.club}! (+¥${activeRival.bonus.toLocaleString()} Bonus!)</div>`;
     } else {
       rivalText = `<div style="color:var(--red);font-weight:800">Defeated by ${activeRival.club} (${shiftEarnings.toLocaleString()} / ${activeRival.target.toLocaleString()})</div>`;
     }

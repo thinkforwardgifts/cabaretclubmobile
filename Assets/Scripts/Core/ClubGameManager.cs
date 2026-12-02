@@ -24,6 +24,7 @@ namespace CabaretClub.Core
 
         [Header("Runtime State")]
         public bool isShiftRunning = false;
+        public bool isLastOrderMode = false;
         public float shiftTimeRemaining = 0f;
         public int totalShiftRevenue = 0;
         public float feverGauge = 0f; // 0..300 (Lv.1 / Lv.2 / Lv.3)
@@ -78,6 +79,7 @@ namespace CabaretClub.Core
         public void StartShift()
         {
             isShiftRunning = true;
+            isLastOrderMode = false;
             shiftTimeRemaining = shiftDurationSeconds;
             totalShiftRevenue = 0;
             feverGauge = 0f;
@@ -96,7 +98,15 @@ namespace CabaretClub.Core
                 return;
 
             float dt = Time.deltaTime;
-            shiftTimeRemaining -= dt;
+            if (!isLastOrderMode)
+            {
+                shiftTimeRemaining -= dt;
+                if (shiftTimeRemaining <= 0f)
+                {
+                    shiftTimeRemaining = 0f;
+                    isLastOrderMode = true;
+                }
+            }
 
             if (isFeverActive)
             {
@@ -105,12 +115,14 @@ namespace CabaretClub.Core
                     isFeverActive = false;
             }
 
-            // Spawn customers into empty active tables
-            spawnTimer -= dt;
-            if (spawnTimer <= 0f)
+            if (!isLastOrderMode)
             {
-                TrySpawnCustomer();
-                spawnTimer = customerSpawnInterval;
+                spawnTimer -= dt;
+                if (spawnTimer <= 0f)
+                {
+                    TrySpawnCustomer();
+                    spawnTimer = customerSpawnInterval;
+                }
             }
 
             float decorMult = progression != null ? 1f + progression.GetUpgradeLevel("decor") * 0.15f : 1f;
@@ -138,7 +150,7 @@ namespace CabaretClub.Core
             if (floorScrollController != null)
                 floorScrollController.UpdateOffscreenAlerts();
 
-            if (shiftTimeRemaining <= 0f)
+            if (isLastOrderMode && !tables.Exists(t => t.gameObject.activeInHierarchy && t.currentState != TableState.Empty))
             {
                 EndShift();
             }

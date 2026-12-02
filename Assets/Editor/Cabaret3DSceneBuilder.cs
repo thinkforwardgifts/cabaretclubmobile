@@ -269,6 +269,16 @@ namespace CabaretClub.Editor
                 CreateBox(boothObj.transform, "GlassTable", new Vector3(0, 0.35f, -0.2f), new Vector3(2.4f, 0.7f, 1.3f), new Color(0.15f, 0.15f, 0.22f));
                 var lamp = CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.85f, -0.2f), new Vector3(0.25f, 0.2f, 0.25f), new Color(1f, 0.8f, 0.2f));
 
+                // 3D Bar & Smokes Table Props (Ice Bucket, Champagne Bottle, Glasses, Ashtray)
+                var propsRoot = new GameObject("TableDrinkProps");
+                propsRoot.transform.SetParent(boothObj.transform, false);
+                CreateCylinder(propsRoot.transform, "IceBucket", new Vector3(-0.3f, 0.84f, -0.2f), new Vector3(0.24f, 0.16f, 0.24f), new Color(0.82f, 0.86f, 0.92f));
+                CreateCylinder(propsRoot.transform, "ChampagneBottle", new Vector3(-0.3f, 0.98f, -0.2f), new Vector3(0.09f, 0.22f, 0.09f), new Color(0.12f, 0.45f, 0.18f));
+                CreateCylinder(propsRoot.transform, "GuestGlass", new Vector3(0.05f, 0.80f, -0.4f), new Vector3(0.08f, 0.10f, 0.08f), new Color(0.95f, 0.82f, 0.45f));
+                CreateCylinder(propsRoot.transform, "HostessGlass", new Vector3(0.35f, 0.80f, -0.4f), new Vector3(0.07f, 0.11f, 0.07f), new Color(1f, 0.35f, 0.65f));
+                CreateBox(propsRoot.transform, "Ashtray", new Vector3(-0.7f, 0.75f, -0.35f), new Vector3(0.18f, 0.06f, 0.18f), new Color(0.25f, 0.25f, 0.28f));
+                propsRoot.SetActive(false);
+
                 // 3D Customer (Mixamo Leonard FBX) & 3D Hostess (VRoid GLB)
                 GameObject cust;
                 if (customerPrefab != null)
@@ -307,6 +317,7 @@ namespace CabaretClub.Editor
                 vis.customerMover = cust.AddComponent<ClubNPCMover>();
                 vis.hostessMover = host.AddComponent<ClubNPCMover>();
                 vis.lampRenderer = lamp.GetComponent<Renderer>();
+                vis.tableDrinkProps = propsRoot;
 
                 // Floating World-Space Booth HUD (Mood, Timer, ◎/○/△/✕, ! Bubble, +¥ Cash)
                 var whudObj = new GameObject($"BoothHUD_{i + 1}", typeof(RectTransform));
