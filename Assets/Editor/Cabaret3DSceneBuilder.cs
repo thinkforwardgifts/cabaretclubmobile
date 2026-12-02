@@ -161,14 +161,17 @@ namespace CabaretClub.Editor
             CreateText(officePanel.transform, "ClubTitle", "CLUB VELVET — OFFICE", 44, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.82f), new Vector2(0.9f, 0.96f));
             office.officeStatsText = CreateText(officePanel.transform, "Stats", "Club Cash: ¥0 · Fans: 100 · Shifts: 0", 24, Color.cyan, new Vector2(0.1f, 0.72f), new Vector2(0.9f, 0.81f));
 
-            office.openClubBtn = CreateButton(officePanel.transform, "OpenClubBtn", "OPEN FOR BUSINESS!", new Color(0.95f, 0.15f, 0.50f), new Vector2(0.25f, 0.48f), new Vector2(0.75f, 0.66f));
-            office.barBtn      = CreateButton(officePanel.transform, "OfficeBarBtn", "Bar & Smokes (Shift 1+)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.10f, 0.24f), new Vector2(0.35f, 0.40f));
+            office.openClubBtn = CreateButton(officePanel.transform, "OpenClubBtn", "OPEN FOR BUSINESS!", new Color(0.95f, 0.15f, 0.50f), new Vector2(0.25f, 0.52f), new Vector2(0.75f, 0.68f));
+            CreateButton(officePanel.transform, "OfficeLineupBtn", "Lineup & Fatigue", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.08f, 0.34f), new Vector2(0.34f, 0.47f)).onClick.AddListener(fullUI.OpenLineup);
+            CreateButton(officePanel.transform, "OfficeDressBtn", "Dress-Up (Platinum)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.37f, 0.34f), new Vector2(0.63f, 0.47f)).onClick.AddListener(fullUI.OpenDressUp);
+            CreateButton(officePanel.transform, "OfficeRecruitBtn", "Recruit (¥)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.66f, 0.34f), new Vector2(0.92f, 0.47f)).onClick.AddListener(fullUI.OpenRecruit);
+            office.barBtn      = CreateButton(officePanel.transform, "OfficeBarBtn", "Bar & Smokes (Shift 1+)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.08f, 0.18f), new Vector2(0.34f, 0.31f));
             office.barBtn.onClick.AddListener(fullUI.OpenInventory);
-            office.upgradesBtn = CreateButton(officePanel.transform, "OfficeUpBtn", "Club Upgrades (Shift 2+)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.375f, 0.24f), new Vector2(0.625f, 0.40f));
+            office.upgradesBtn = CreateButton(officePanel.transform, "OfficeUpBtn", "Club Upgrades (Shift 2+)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.37f, 0.18f), new Vector2(0.63f, 0.31f));
             office.upgradesBtn.onClick.AddListener(fullUI.OpenClubUpgrades);
-            office.leaguesBtn  = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "10 Leagues (Shift 3+)", new Color(0.85f, 0.60f, 0f), new Vector2(0.65f, 0.24f), new Vector2(0.90f, 0.40f));
+            office.leaguesBtn  = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "10 Leagues (Shift 3+)", new Color(0.85f, 0.60f, 0f), new Vector2(0.66f, 0.18f), new Vector2(0.92f, 0.31f));
             office.leaguesBtn.onClick.AddListener(fullUI.OpenLeagues);
-            office.dateBtn     = CreateButton(officePanel.transform, "OfficeDateBtn", "Special Training (3D Date!)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.30f, 0.06f), new Vector2(0.70f, 0.20f));
+            office.dateBtn     = CreateButton(officePanel.transform, "OfficeDateBtn", "Special Training (3D Date!)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.30f, 0.04f), new Vector2(0.70f, 0.15f));
             office.dateBtn.onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenTrainingDate(); });
             fullUI.closeSummaryBtn.onClick.AddListener(office.ShowOffice);
 

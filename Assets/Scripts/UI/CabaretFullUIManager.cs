@@ -206,6 +206,75 @@ namespace CabaretClub.UI
             BindPrimaryAction("Return to Club Floor", true, CloseManage);
         }
 
+        public void OpenLineup()
+        {
+            if (manageModalRoot == null || gameManager == null) return;
+            manageModalRoot.SetActive(true);
+            if (manageTitleText != null) manageTitleText.text = "Shift Lineup & Fatigue";
+            var sb = new StringBuilder();
+            HostessData firstLow = null;
+            foreach (var h in gameManager.roster)
+            {
+                string cond = h.currentStamina < 40f ? "<color=#FF4466>[TIRED]</color>" : "<color=#00FF99>[GOOD]</color>";
+                sb.AppendLine($"• <b>{h.displayName}</b> Lv.{h.level} — Stamina: {Mathf.RoundToInt(h.currentStamina)}/{Mathf.RoundToInt(h.maxStamina)} {cond}");
+                if (h.currentStamina < 40f && firstLow == null) firstLow = h;
+            }
+            if (manageBodyText != null) manageBodyText.text = sb.ToString();
+            BindPrimaryAction(firstLow != null ? $"Spa Rest {firstLow.displayName} (Ad/VIP)" : "All Hostesses Ready!", firstLow != null, () =>
+            {
+                adAndIap?.ShowRewardedAd(RewardedAdType.InstantSpaRecovery, () =>
+                {
+                    foreach (var h in gameManager.roster) h.currentStamina = h.maxStamina;
+                    OpenLineup();
+                });
+            });
+        }
+
+        public void OpenRecruit()
+        {
+            if (manageModalRoot == null || progression == null) return;
+            manageModalRoot.SetActive(true);
+            if (manageTitleText != null) manageTitleText.text = $"Recruit Hostesses (Cash: ¥{progression.clubCash:N0})";
+            if (manageBodyText != null)
+                manageBodyText.text =
+                    "<b>Scouting Pool (In-Game ¥):</b>\n" +
+                    "• Bronze (Sora, Mei, Aoi, Kana): ¥4,000 – ¥7,000\n" +
+                    "• Silver (Rina, Nana, Yuna, Haruka, Rio, Emi, Saki, Ayaka): ¥12,000 – ¥25,000\n" +
+                    "• Gold (Momo, Chihiro, Kurumi, Akane, Shiori): ¥32,000 – ¥50,000\n" +
+                    "• Platinum: Sakura (¥15k), Natsuki (¥30k + League 3), Reiko (¥45k), Kaguya (¥80k + League 10)";
+            BindPrimaryAction("Scout Next Available (¥15,000)", progression.clubCash >= 15000, () =>
+            {
+                progression.clubCash -= 15000;
+                gameManager.roster.Add(new HostessData { id = $"hos_{gameManager.roster.Count + 1}", displayName = $"Scout #{gameManager.roster.Count + 1}", level = 1 });
+                progression.SaveGame();
+                OpenRecruit();
+            });
+        }
+
+        public void OpenDressUp()
+        {
+            if (manageModalRoot == null || gameManager == null) return;
+            manageModalRoot.SetActive(true);
+            if (manageTitleText != null) manageTitleText.text = "Platinum Dress-Up Salon";
+            var ace = gameManager.roster.Count > 0 ? gameManager.roster[0] : null;
+            if (manageBodyText != null && ace != null)
+            {
+                manageBodyText.text =
+                    $"<b>Customizing: {ace.displayName} (Platinum)</b>\n" +
+                    $"Sexy: {ace.stats.sexy} · Beauty: {ace.stats.beauty} · Cute: {ace.stats.cute}\n" +
+                    $"Funny: {ace.stats.funny} · Classy: {ace.stats.classy} · Wild: {ace.stats.wild}\n\n" +
+                    "Equipping Dresses, Hairstyles, Tiaras, Necklaces, Arm Gear, Heels & Glasses shifts stats with +/- trade-offs!";
+            }
+            BindPrimaryAction("Equip Glamour Gown (¥12,000: Sexy +15 / Cute -8)", progression != null && progression.clubCash >= 12000 && ace != null, () =>
+            {
+                progression.clubCash -= 12000;
+                ace.stats.sexy = Mathf.Clamp(ace.stats.sexy + 15, 0, 100);
+                ace.stats.cute = Mathf.Clamp(ace.stats.cute - 8, 0, 100);
+                progression.SaveGame();
+                OpenDressUp();
+            });
+        }
+
         private void BindPrimaryAction(string label, bool interactable, UnityEngine.Events.UnityAction onClick)
         {
             if (actionPrimaryLabel != null) actionPrimaryLabel.text = label;
