@@ -30,7 +30,7 @@ namespace CabaretClub.Editor
             // 1. Build & Save Gameplay Scene (clean Yakuza 0 6-booth floor, NO TitleStage/aisle blocking booths!)
             var gpScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Build3DClubScene();
-            foreach (var removeName in new[] { "TitleScreen", "TitlePlaques3D", "TitleStage", "StageGoldRim", "RedCarpetAisle", "CarpetGoldTrimL", "CarpetGoldTrimR", "AislePartitionBase", "AisleGoldRail", "ShowcaseHostess_1", "ShowcaseHostess_2", "ShowcaseHostess_3", "ShowcaseHostess_4", "ShowcaseHostess_5" })
+            foreach (var removeName in new[] { "TitleScreen", "TitlePlaques3D", "TitleDecorRoot" })
             {
                 GameObject found;
                 while ((found = GameObject.Find(removeName)) != null)
@@ -814,44 +814,32 @@ namespace CabaretClub.Editor
             var tablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table.glb");
             var champagnePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Champagne_Set.glb");
 
-            // Spawn 5 Distinct Platinum Hostesses posed naturally on Stage & VIP Lounge with soft Rim & Key Lighting
-            Vector3[] showcasePositions =
+            // Spawn 1 Center Stage Ace inside TitleDecorRoot (hidden automatically when gameplay shifts begin!)
+            var titleDecorRoot = new GameObject("TitleDecorRoot");
+            titleDecorRoot.transform.SetParent(room.transform, false);
+            foreach (var moveName in new[] { "TitleStage", "StageGoldRim", "RedCarpetAisle", "CarpetGoldTrimL", "CarpetGoldTrimR", "AislePartitionBase", "AisleGoldRail", "RailPost", "StageFootlight_0", "StageFootlight_1", "StageFootlight_2", "StageFootlight_3", "StageFootlight_4", "TitleSign3D" })
             {
-                new Vector3(0f, 0.28f, 2.8f),     // Center Stage Ace
-                new Vector3(-1.55f, 0.28f, 3.3f), // Stage Left
-                new Vector3(1.55f, 0.28f, 3.3f),  // Stage Right
-                new Vector3(-3.8f, 0f, 4.6f),     // Left VIP Lounge
-                new Vector3(4.8f, 0f, 4.9f)       // Near VIP Bar
-            };
-            float[] showcaseYaws = { 180f, 162f, 198f, 150f, 205f };
-            HostessPoseStyle[] showcasePoses =
-            {
-                HostessPoseStyle.WelcomingStage,
-                HostessPoseStyle.LoungePoise,
-                HostessPoseStyle.ElegantStand,
-                HostessPoseStyle.LoungePoise,
-                HostessPoseStyle.ElegantStand
-            };
-            CreatePointLight(room.transform, "StageBeautyKey", new Vector3(0f, 2.3f, 0.4f), new Color(1f, 0.94f, 0.88f), 14f, 8f);
-            CreatePointLight(room.transform, "StageGoldRim",   new Vector3(0f, 2.6f, 4.6f), new Color(1f, 0.82f, 0.42f), 18f, 9f);
-
-            for (int sh = 0; sh < showcasePositions.Length; sh++)
-            {
-                var shPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Hostesses/Hostess_h{sh + 1}.glb");
-                if (shPrefab != null)
+                for (int ci = room.transform.childCount - 1; ci >= 0; ci--)
                 {
-                    var shInst = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, room.transform);
-                    shInst.name = $"ShowcaseHostess_{sh + 1}";
-                    shInst.transform.localPosition = showcasePositions[sh];
-                    shInst.transform.localRotation = Quaternion.Euler(0f, showcaseYaws[sh], 0f);
-                    var existingAnim = shInst.GetComponent<Animator>();
-                    if (existingAnim != null) Object.DestroyImmediate(existingAnim);
-                    var idle = shInst.AddComponent<StageHostessIdle>();
-                    idle.poseStyle = showcasePoses[sh];
-                    idle.welcomingStagePose = (sh == 0);
-                    idle.phaseOffset = sh * 1.4f;
-                    if (sh == 0) fullUI.dressUpPreviewHostess = shInst.transform;
+                    var ch = room.transform.GetChild(ci);
+                    if (ch.name == moveName) ch.SetParent(titleDecorRoot.transform, true);
                 }
+            }
+            office.titleDecorRoot = titleDecorRoot;
+
+            var shPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Hostesses/Hostess_h1.glb");
+            if (shPrefab != null)
+            {
+                var shInst = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, titleDecorRoot.transform);
+                shInst.name = "ShowcaseHostess_1";
+                shInst.transform.localPosition = new Vector3(0f, 0.28f, 2.8f);
+                shInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                var existingAnim = shInst.GetComponent<Animator>();
+                if (existingAnim != null) Object.DestroyImmediate(existingAnim);
+                var idle = shInst.AddComponent<StageHostessIdle>();
+                idle.poseStyle = HostessPoseStyle.WelcomingStage;
+                idle.welcomingStagePose = true;
+                fullUI.dressUpPreviewHostess = shInst.transform;
             }
 
             var customerPrefabs = new List<GameObject>();
