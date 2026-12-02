@@ -1500,7 +1500,7 @@ function loop(now) {
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
         spawnGuest();
-        const mktBoost = MARKETING.filter(m=>m.bought).reduce((s,m)=>s+m.spawnBoost, 0);
+        const mktBoost = MARKETING.filter(m=>m.bought && m.active !== false).reduce((s,m)=>s+m.spawnBoost, 0);
         spawnTimer = Math.max(2.0, (paidUnlocked ? 4.5 : 6.5) - mktBoost);
       }
     }
@@ -1663,16 +1663,26 @@ function openDistricts() {
     row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b0e3d;padding:10px;border-radius:10px;border:1px solid #592478';
     row.innerHTML = `<div><div style="font-weight:700">${m.name}</div><div style="font-size:0.75rem;color:var(--cyan)">+${m.fans} Fans · Faster Spawns · <span style="color:var(--red)">Costs ${Math.round(m.cutPct*100)}% of Day's Sales</span></div></div>`;
     const btn = document.createElement('button');
-    btn.className = 'btn ' + (m.bought ? '' : 'btn-primary');
-    btn.disabled = m.bought;
-    btn.textContent = m.bought ? 'Active' : `Run ¥${m.cost.toLocaleString()}`;
-    btn.onclick = () => {
-      if (totalMoney < m.cost) return alert('Not enough club cash!');
-      totalMoney -= m.cost;
-      m.bought = true;
-      totalFans += m.fans;
-      updateFansUI(); saveGame(); openDistricts();
-    };
+    if (!m.bought) {
+      btn.className = 'btn btn-primary';
+      btn.textContent = `Run ¥${m.cost.toLocaleString()}`;
+      btn.onclick = () => {
+        if (totalMoney < m.cost) return alert('Not enough club cash!');
+        totalMoney -= m.cost;
+        m.bought = true;
+        m.active = true;
+        totalFans += m.fans; // Permanent Fan / Word-of-Mouth boost!
+        updateFansUI(); saveGame(); openDistricts();
+      };
+    } else {
+      if (m.active === undefined) m.active = true;
+      btn.className = 'btn ' + (m.active ? 'btn-gold' : '');
+      btn.textContent = m.active ? `Active (${Math.round(m.cutPct*100)}% Cut) · Pause` : 'Paused (Fans Kept) · Resume';
+      btn.onclick = () => {
+        m.active = !m.active;
+        saveGame(); openDistricts();
+      };
+    }
     row.appendChild(btn);
     list.appendChild(row);
   });
@@ -1974,7 +1984,7 @@ function endShiftCleanup() {
     if (!h.inLineup) h.tired = false; // Benched hostesses rest
   });
   const totalCutPct = Math.min(0.65,
-    MARKETING.filter(m=>m.bought).reduce((s,m)=>s+m.cutPct, 0) +
+    MARKETING.filter(m=>m.bought && m.active !== false).reduce((s,m)=>s+m.cutPct, 0) +
     DISTRICTS.filter(d=>d.owned).reduce((s,d)=>s+d.cutPct, 0)
   );
   const partnerFee = Math.round(shiftEarnings * totalCutPct);
