@@ -34,6 +34,8 @@ namespace CabaretClub.UI
         private Camera mainCam;
         private Club3DCameraController camCtrl;
         private Sprite spPurple, spGreen, spOrange, spRed;
+        private Sprite spMatchDouble, spMatchCircle, spMatchTri, spMatchCross;
+        private Image matchPreviewIcon;
         private string lastPortraitId;
         private int lastWaitSec = -1;
 
@@ -45,6 +47,26 @@ namespace CabaretClub.UI
             spGreen  = Resources.Load<Sprite>("UI/Icons/Mood_GreenHappy");
             spOrange = Resources.Load<Sprite>("UI/Icons/Mood_OrangeNeutral");
             spRed    = Resources.Load<Sprite>("UI/Icons/Mood_RedAngry");
+
+            spMatchDouble = Resources.Load<Sprite>("UI/Icons/Match_DoubleCircle");
+            spMatchCircle = Resources.Load<Sprite>("UI/Icons/Match_Circle");
+            spMatchTri    = Resources.Load<Sprite>("UI/Icons/Match_Triangle");
+            spMatchCross  = Resources.Load<Sprite>("UI/Icons/Match_Cross");
+
+            if (hudPanelRoot != null && spMatchDouble != null)
+            {
+                var iconObj = new GameObject("MatchPreviewIcon", typeof(RectTransform));
+                iconObj.transform.SetParent(hudPanelRoot.transform, false);
+                var rt = iconObj.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.06f, 0.14f);
+                rt.anchorMax = new Vector2(0.46f, 0.86f);
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
+                matchPreviewIcon = iconObj.AddComponent<Image>();
+                matchPreviewIcon.preserveAspect = true;
+                matchPreviewIcon.raycastTarget = false;
+                iconObj.SetActive(false);
+            }
         }
 
         private void LateUpdate()
@@ -74,18 +96,23 @@ namespace CabaretClub.UI
             }
             else
             {
-                Color svcCol = table.currentCustomer.preferredService switch
+                bool isReq = !string.IsNullOrEmpty(table.currentCustomer.requestedHostessName);
+                bool isFocused = benchUI != null && benchUI.selectedWaitingTable == table;
+                Color svcCol = isReq ? new Color(1.00f, 0.84f, 0.10f) : table.currentCustomer.preferredService switch
                 {
                     ServiceStat.Party => new Color(1.00f, 0.84f, 0.20f),
                     ServiceStat.Love  => new Color(0.95f, 0.30f, 0.78f),
                     ServiceStat.Skill => new Color(0.32f, 0.92f, 0.30f),
                     _                 => new Color(0.22f, 0.86f, 0.92f)
                 };
-                if (bubbleBg != null) bubbleBg.color = Color.Lerp(Color.white, svcCol, 0.55f);
+                if (bubbleBg != null)
+                    bubbleBg.color = isFocused ? new Color(1f, 0.90f, 0.28f, 1f) : Color.Lerp(Color.white, svcCol, 0.55f);
                 if (serviceHeaderText != null)
                 {
                     serviceHeaderText.gameObject.SetActive(true);
-                    serviceHeaderText.text = table.currentCustomer.preferredService.ToString().ToUpper();
+                    serviceHeaderText.text = isReq
+                        ? $"REQUEST! {table.currentCustomer.requestedHostessName}"
+                        : table.currentCustomer.preferredService.ToString().ToUpper();
                     serviceHeaderText.color = svcCol;
                 }
             }
@@ -129,12 +156,16 @@ namespace CabaretClub.UI
                 }
             }
 
-            // 4. Red Circular Radial Pie Timer
+            // 4. Red Circular Radial Pie Timer (Patience countdown while Waiting, Session timer while Active)
             if (radialPieTimer != null)
             {
-                bool showPie = table.currentState == TableState.ActiveService || table.currentState == TableState.NeedsAttention;
+                bool waitingPie = table.currentState == TableState.WaitingForHostess && table.currentCustomer != null;
+                bool activePie  = table.currentState == TableState.ActiveService || table.currentState == TableState.NeedsAttention;
+                bool showPie    = waitingPie || activePie;
                 radialPieTimer.gameObject.SetActive(showPie);
-                if (showPie && table.sessionDuration > 0f)
+                if (waitingPie && table.currentCustomer.patienceSeconds > 0f)
+                    radialPieTimer.fillAmount = Mathf.Clamp01(table.patienceRemaining / table.currentCustomer.patienceSeconds);
+                else if (activePie && table.sessionDuration > 0f)
                     radialPieTimer.fillAmount = Mathf.Clamp01(1f - (table.sessionTimer / table.sessionDuration));
             }
 
@@ -157,30 +188,36 @@ namespace CabaretClub.UI
                 }
                 else if (waiting)
                 {
-                    int sec = Mathf.Max(1, Mathf.CeilToInt(table.currentCustomer.patienceSeconds - table.sessionTimer));
+                    int sec = Mathf.Max(1, Mathf.CeilToInt(table.patienceRemaining));
                     if (sec != lastWaitSec)
                     {
                         lastWaitSec = sec;
                         helpBannerText.text = $"{sec}s";
                     }
-                    helpBannerText.color = new Color(1f, 0.30f, 0.35f);
+                    helpBannerText.color = sec <= 5
+                        ? (Mathf.PingPong(Time.time * 6f, 1f) > 0.5f ? new Color(1f, 0.20f, 0.25f) : Color.white)
+                        : new Color(1f, 0.35f, 0.35f);
                 }
             }
 
-            // 6. Compatibility Match Grade Preview when a Standby hostess is selected
-            if (compatibilityBadge != null && benchUI != null)
+            // 6. Live Yakuza 0 Vector Match Quality Preview (DoubleCircle / Circle / Triangle / Cross)
+            bool showCompat = benchUI != null && benchUI.selectedHostess != null &&
+                              (table.currentState == TableState.WaitingForHostess || table.currentState == TableState.ActiveService) &&
+                              table.currentCustomer != null;
+            if (matchPreviewIcon != null)
             {
-                bool showCompat = table.currentState == TableState.WaitingForHostess && benchUI.selectedHostess != null;
-                compatibilityBadge.gameObject.SetActive(showCompat);
+                matchPreviewIcon.gameObject.SetActive(showCompat);
                 if (showCompat)
                 {
-                    string sym = benchUI.GetCompatibilitySymbol(benchUI.selectedHostess, table.currentCustomer);
-                    compatibilityBadge.text = sym;
-                    compatibilityBadge.color = sym == "S" ? new Color(1f, 0.84f, 0f) :
-                                               sym == "A" ? Color.green :
-                                               sym == "B" ? Color.cyan : Color.red;
+                    float score = benchUI.GetMatchScore(benchUI.selectedHostess, table.currentCustomer);
+                    matchPreviewIcon.sprite = score >= 82f ? spMatchDouble
+                                            : score >= 62f ? spMatchCircle
+                                            : score >= 40f ? spMatchTri
+                                            : spMatchCross;
                 }
             }
+            if (compatibilityBadge != null)
+                compatibilityBadge.gameObject.SetActive(false);
         }
 
         private static string MapPortraitKey(string id)

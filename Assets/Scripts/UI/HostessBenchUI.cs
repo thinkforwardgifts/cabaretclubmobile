@@ -35,6 +35,7 @@ namespace CabaretClub.UI
 
         [Header("Selection State")]
         [NonSerialized] public HostessData selectedHostess;
+        [NonSerialized] public TableController selectedWaitingTable;
 
         [Header("Selected Hostess Detail Panel (5 Color-Coded Bars + Looks)")]
         public GameObject selectedDetailRoot;
@@ -112,7 +113,7 @@ namespace CabaretClub.UI
                     slot.busyOverlay.SetActive(isBusy);
 
                 if (slot.selectButton != null)
-                    slot.selectButton.interactable = !isBusy && hostess.currentStamina > 5f;
+                    slot.selectButton.interactable = !isBusy && hostess.currentStamina > 10f;
             }
 
             if (selectedDetailRoot != null)
@@ -154,43 +155,66 @@ namespace CabaretClub.UI
 
         public void SelectHostess(HostessData hostess)
         {
+            if (hostess == null) return;
+            // Table-First Flow: if a waiting table is already locked in focus, assign immediately!
+            if (selectedWaitingTable != null &&
+                (selectedWaitingTable.currentState == TableState.WaitingForHostess || selectedWaitingTable.currentState == TableState.ActiveService))
+            {
+                int idx = gameManager != null ? Mathf.Max(0, gameManager.roster.IndexOf(hostess)) : 0;
+                if (selectedWaitingTable.AssignHostess(hostess, idx))
+                {
+                    selectedWaitingTable = null;
+                    selectedHostess = null;
+                    return;
+                }
+            }
             selectedHostess = (selectedHostess == hostess) ? null : hostess;
         }
 
         /// <summary>
-        /// Called when the player taps a table while a hostess is selected.
+        /// Supports BOTH Bench-First (hostess selected -> tap table) AND Table-First (tap waiting table -> tap hostess),
+        /// plus Mid-Session Swap when a fresh standby hostess is tapped onto an active table.
         /// </summary>
         public void OnTableTapped(TableController table)
         {
-            if (table == null || selectedHostess == null)
-                return;
+            if (table == null) return;
 
-            if (table.currentState == TableState.WaitingForHostess)
+            if (selectedHostess != null)
             {
-                if (table.AssignHostess(selectedHostess))
+                if (table.currentState == TableState.WaitingForHostess || table.currentState == TableState.ActiveService)
                 {
-                    selectedHostess = null;
+                    int idx = gameManager != null ? Mathf.Max(0, gameManager.roster.IndexOf(selectedHostess)) : 0;
+                    if (table.AssignHostess(selectedHostess, idx))
+                    {
+                        selectedHostess = null;
+                        selectedWaitingTable = null;
+                    }
                 }
+                return;
             }
+
+            // Table-First Flow: tapping a waiting table locks it in focus so tapping a standby hostess assigns her
+            if (table.currentState == TableState.WaitingForHostess)
+                selectedWaitingTable = (selectedWaitingTable == table) ? null : table;
+            else
+                selectedWaitingTable = null;
+        }
+
+        public float GetMatchScore(HostessData hostess, CustomerData customer)
+        {
+            int idx = (gameManager != null && hostess != null) ? Mathf.Max(0, gameManager.roster.IndexOf(hostess)) : 0;
+            return TableController.EvaluateMatchScore(hostess, customer, idx);
         }
 
         /// <summary>
-        /// Returns Yakuza-style compatibility symbol (◎, ○, △, ✕) factoring in equipped outfits.
+        /// Returns Yakuza-style compatibility tier using the exact 55% Service / 45% Looks formula.
         /// </summary>
         public string GetCompatibilitySymbol(HostessData hostess, CustomerData customer)
         {
-            if (hostess == null || customer == null)
-                return string.Empty;
-
-            HostessLoadout loadout = dressUpController != null ? dressUpController.GetLoadout(hostess.id) : null;
-            List<WardrobeItem> catalog = dressUpController != null ? dressUpController.catalog : null;
-
-            HostessStats effective = HostessStatsCalculator.GetEffectiveStats(hostess, loadout, catalog);
-            int score = effective.GetAppeal(customer.preferredTrait);
-
-            if (score >= 80) return "S";
-            if (score >= 60) return "A";
-            if (score >= 40) return "B";
+            float score = GetMatchScore(hostess, customer);
+            if (score >= 82f) return "S";
+            if (score >= 62f) return "A";
+            if (score >= 40f) return "B";
             return "C";
         }
 

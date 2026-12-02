@@ -56,8 +56,11 @@ namespace CabaretClub.Core
             LoadRosterFromJson();
         }
 
+        private Club3DCameraController cachedCamCtrl;
+
         private void Start()
         {
+            cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
             ConfigureActiveTables();
 
             if (floorScrollController != null)
@@ -104,6 +107,10 @@ namespace CabaretClub.Core
             if (!isShiftRunning)
                 return;
 
+            // Exact Yakuza 0 rule: pause shift clock & table timers while zoomed into a Hand Signal or Checkout menu
+            if (cachedCamCtrl != null && cachedCamCtrl.IsZoomedIntoBooth)
+                return;
+
             float dt = Time.deltaTime;
             if (!isLastOrderMode)
             {
@@ -122,7 +129,8 @@ namespace CabaretClub.Core
                     isFeverActive = false;
             }
 
-            if (!isLastOrderMode)
+            // Last Order arrival cutoff: halt new guest arrivals with <= 25s remaining
+            if (!isLastOrderMode && shiftTimeRemaining > 25f)
             {
                 spawnTimer -= dt;
                 if (spawnTimer <= 0f)
@@ -130,6 +138,24 @@ namespace CabaretClub.Core
                     TrySpawnCustomer();
                     spawnTimer = customerSpawnInterval;
                 }
+            }
+
+            // Standby hostess passive HP recovery (+4.5% HP / sec while resting on bench)
+            for (int ri = 0; ri < roster.Count; ri++)
+            {
+                var h = roster[ri];
+                if (h == null || h.currentStamina >= h.maxStamina) continue;
+                bool seated = false;
+                for (int ti = 0; ti < tables.Count; ti++)
+                {
+                    if (tables[ti] != null && tables[ti].currentState != TableState.Empty && tables[ti].assignedHostess == h)
+                    {
+                        seated = true;
+                        break;
+                    }
+                }
+                if (!seated)
+                    h.currentStamina = Mathf.Min(h.maxStamina, h.currentStamina + dt * 4.5f);
             }
 
             float decorMult = progression != null ? 1f + progression.GetUpgradeLevel("decor") * 0.15f : 1f;
@@ -190,14 +216,17 @@ namespace CabaretClub.Core
 
         private void TrySpawnCustomer()
         {
-            foreach (var table in tables)
+            // Prefer the empty table that has been empty longest for even floor distribution
+            TableController best = null;
+            for (int i = 0; i < tables.Count; i++)
             {
-                if (table.gameObject.activeInHierarchy && table.currentState == TableState.Empty)
-                {
-                    table.SeatCustomer(GenerateRandomCustomer());
-                    return;
-                }
+                var t = tables[i];
+                if (t == null || !t.gameObject.activeInHierarchy || t.currentState != TableState.Empty) continue;
+                if (best == null || t.lastClearedTime < best.lastClearedTime)
+                    best = t;
             }
+            if (best != null)
+                best.SeatCustomer(GenerateRandomCustomer());
         }
 
         private CustomerData GenerateRandomCustomer()
@@ -225,6 +254,16 @@ namespace CabaretClub.Core
             ServiceStat prefSvc = (ServiceStat)UnityEngine.Random.Range(0, svcCount);
             bool longSess = UnityEngine.Random.value > 0.55f;
 
+            // 12% chance for a Specific Hostess REQUEST! guest nominating a roster hostess
+            string reqId = null;
+            string reqName = null;
+            if (roster.Count > 0 && UnityEngine.Random.value < 0.12f)
+            {
+                int pick = UnityEngine.Random.Range(0, Mathf.Min(8, roster.Count));
+                reqId = roster[pick].id;
+                reqName = roster[pick].displayName;
+            }
+
             return new CustomerData
             {
                 customerName = "Guest",
@@ -232,6 +271,9 @@ namespace CabaretClub.Core
                 preferredTrait = trait,
                 preferredService = prefSvc,
                 isLongSession = longSess,
+                requestedHostessId = reqId,
+                requestedHostessName = reqName,
+                patienceSeconds = tier == CustomerTier.MegaRich ? 16f : 20f,
                 baseSpendPerMinute = longSess ? Mathf.RoundToInt(baseSpend * 1.4f) : baseSpend
             };
         }

@@ -39,9 +39,12 @@ namespace CabaretClub.Floor
 
         [Range(0f, 100f)]
         public float customerMood = 70f;
+        public float patienceRemaining = 20f;
         public float sessionTimer = 0f;
-        public float sessionDuration = 35f;
+        public float sessionDuration = 45f;
         public float requestCooldown = 0f;
+        public float lastClearedTime = -100f;
+        public float currentMatchScore = 65f;
 
         public event Action<TableController, int> OnTablePayout;
         public event Action<TableController> OnTableNeedsAttentionChanged;
@@ -51,38 +54,65 @@ namespace CabaretClub.Floor
             currentState == TableState.NeedsAttention ||
             (currentState == TableState.ActiveService && customerMood < 35f);
 
-        public void SeatCustomer(CustomerData customer)
+        /// <summary>
+        /// Exact Yakuza 0 faithful match evaluation (55% Service / 45% Looks + Request + Rank + HP Fatigue).
+        /// Returns 0..100 (>=82 DoubleCircle, 62..81 Circle, 40..61 Triangle, <40 Cross).
+        /// </summary>
+        public static float EvaluateMatchScore(HostessData hostess, CustomerData customer, int rosterIndex = 0)
         {
-            currentCustomer = customer;
-            assignedHostess = null;
-            activeSignal = null;
-            customerMood = 65f;
-            sessionTimer = 0f;
-            sessionDuration = customer.isLongSession ? 50f : 32f;
-            requestCooldown = 6f;
-            currentState = TableState.WaitingForHostess;
-            OnTableNeedsAttentionChanged?.Invoke(this);
-        }
+            if (hostess == null || customer == null || hostess.stats == null) return 0f;
 
-        public bool AssignHostess(HostessData hostess)
-        {
-            if ((currentState != TableState.WaitingForHostess && currentState != TableState.ActiveService) || hostess == null)
-                return false;
-
-            assignedHostess = hostess;
-            currentState = TableState.ActiveService;
-
-            int looksScore = hostess.stats.GetAppeal(currentCustomer.preferredTrait);
-            int svcScore = currentCustomer.preferredService switch
+            float looksScore = Mathf.Clamp(hostess.stats.GetAppeal(customer.preferredTrait), 0f, 100f);
+            float rawSvc = customer.preferredService switch
             {
                 ServiceStat.Party => hostess.stats.party,
                 ServiceStat.Love  => hostess.stats.love,
                 ServiceStat.Skill => hostess.stats.skill,
                 _                 => hostess.stats.talk
             };
-            float combined = (looksScore * 0.6f) + (svcScore * 0.4f);
-            // Match Yakuza 0 reactions: ◎ -> Purple Happy (90+), ○ -> Happy (75), △ -> Neutral (56), × -> Sad/Angry (32)
-            float moodDelta = combined >= 82f ? +28f : combined >= 66f ? +12f : combined >= 50f ? -6f : -32f;
+            float svcScore = Mathf.Clamp((rawSvc / 90f) * 100f, 0f, 120f);
+            float baseMatch = (0.55f * svcScore) + (0.45f * looksScore);
+
+            float rankBonus = rosterIndex < 5 ? 14f : rosterIndex < 10 ? 8f : rosterIndex < 16 ? 4f : 0f;
+            float reqBonus = (!string.IsNullOrEmpty(customer.requestedHostessId) && customer.requestedHostessId == hostess.id) ? 35f : 0f;
+            float hpRatio = hostess.maxStamina > 0f ? hostess.currentStamina / hostess.maxStamina : 1f;
+            float hpFactor = hpRatio >= 0.50f ? 1.0f : hpRatio >= 0.25f ? 0.85f : 0.65f;
+
+            float finalScore = Mathf.Clamp((baseMatch + rankBonus + reqBonus) * hpFactor, 0f, 100f);
+            // Extreme Looks mismatch cap unless specifically requested
+            if (reqBonus <= 0f && looksScore < 30f)
+                finalScore = Mathf.Min(finalScore, 58f);
+            return finalScore;
+        }
+
+        public void SeatCustomer(CustomerData customer)
+        {
+            currentCustomer = customer;
+            assignedHostess = null;
+            activeSignal = null;
+            customerMood = 68f;
+            patienceRemaining = customer.patienceSeconds > 0f ? customer.patienceSeconds : 20f;
+            sessionTimer = 0f;
+            sessionDuration = customer.isLongSession ? 65f : 45f;
+            requestCooldown = 8f;
+            currentMatchScore = 65f;
+            currentState = TableState.WaitingForHostess;
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        public bool AssignHostess(HostessData hostess, int rosterIndex = 0)
+        {
+            if ((currentState != TableState.WaitingForHostess && currentState != TableState.ActiveService) || hostess == null)
+                return false;
+
+            bool wasWaiting = currentState == TableState.WaitingForHostess;
+            assignedHostess = hostess;
+            currentState = TableState.ActiveService;
+
+            currentMatchScore = EvaluateMatchScore(hostess, currentCustomer, rosterIndex);
+            // Yakuza 0 reaction thresholds: >=82 Purple Ecstatic, 62..81 Green/Pink Happy, 40..61 Orange Neutral, <40 Red Angry
+            float moodDelta = currentMatchScore >= 82f ? +28f : currentMatchScore >= 62f ? +12f : currentMatchScore >= 40f ? -8f : -32f;
+            if (wasWaiting && patienceRemaining < 10f) moodDelta -= 8f; // Late-response patience penalty
             customerMood = Mathf.Clamp(customerMood + moodDelta, 10f, 100f);
 
             OnTableNeedsAttentionChanged?.Invoke(this);
@@ -160,9 +190,12 @@ namespace CabaretClub.Floor
 
             if (currentState == TableState.WaitingForHostess)
             {
-                customerMood -= deltaTime * 3.5f * decayMult;
-                if (customerMood <= 0f)
+                patienceRemaining -= deltaTime * decayMult;
+                if (patienceRemaining <= 10f)
+                    customerMood = Mathf.Max(20f, customerMood - deltaTime * 2.2f);
+                if (patienceRemaining <= 0f)
                 {
+                    patienceRemaining = 0f;
                     LeaveUnhappy();
                 }
                 return;
@@ -172,10 +205,11 @@ namespace CabaretClub.Floor
             {
                 sessionTimer += deltaTime;
 
-                // Fever pauses hostess stamina drain!
+                // Fever pauses hostess stamina drain; otherwise drain scales with Match Quality (1.1 / 1.6 / 2.4 / 3.4 per sec)
                 if (assignedHostess != null && !isFeverActive)
                 {
-                    assignedHostess.currentStamina = Mathf.Max(0f, assignedHostess.currentStamina - deltaTime * 1.4f * stamMult);
+                    float matchDrain = currentMatchScore >= 82f ? 1.1f : currentMatchScore >= 62f ? 1.6f : currentMatchScore >= 40f ? 2.4f : 3.4f;
+                    assignedHostess.currentStamina = Mathf.Max(0f, assignedHostess.currentStamina - deltaTime * matchDrain * stamMult);
                 }
 
                 // Talk & Love Service Stats passively build mood
@@ -276,6 +310,7 @@ namespace CabaretClub.Floor
             assignedHostess = null;
             activeSignal = null;
             currentState = TableState.Empty;
+            lastClearedTime = Time.time;
             OnTableNeedsAttentionChanged?.Invoke(this);
         }
     }

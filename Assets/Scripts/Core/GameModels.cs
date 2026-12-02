@@ -98,7 +98,8 @@ namespace CabaretClub.Core
         public ServiceStat preferredService = ServiceStat.Talk;
         public bool isLongSession = false;
         public string requestedHostessId; // Optional nomination / VIP regular
-        public float patienceSeconds = 18f;
+        public string requestedHostessName;
+        public float patienceSeconds = 20f;
         public int baseSpendPerMinute = 5000;
 
         public string ServiceDesireText => preferredService switch
