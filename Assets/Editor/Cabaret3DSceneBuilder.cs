@@ -46,9 +46,15 @@ namespace CabaretClub.Editor
                 gpOffice.officeRoot.SetActive(true);
             EditorSceneManager.SaveScene(gpScene, gameplayPath);
 
-            // 2. Build & Save TitleScreen Scene (loads "Gameplay" on Start Game / Continue)
+            // 2. Build & Save TitleScreen Scene (clear center booths 2 & 5 so red carpet -> stage -> 3D marquee is 100% unobstructed!)
             var titleScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Build3DClubScene();
+            foreach (var blockBooth in new[] { "Booth3D_2", "Booth3D_5", "RowDividerWood", "RowDividerGold" })
+            {
+                GameObject found;
+                while ((found = GameObject.Find(blockBooth)) != null)
+                    Object.DestroyImmediate(found);
+            }
             var tUI = Object.FindAnyObjectByType<TitleScreenUI>(FindObjectsInactive.Include);
             if (tUI != null) tUI.gameplaySceneName = "Gameplay";
             var tCamCtrl = Object.FindAnyObjectByType<Club3DCameraController>(FindObjectsInactive.Include);

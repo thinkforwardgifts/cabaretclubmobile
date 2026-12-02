@@ -54,10 +54,10 @@ namespace CabaretClub.Floor
             {
                 if (titleEntranceHold)
                 {
-                    // Centered entrance view down the red carpet: plaques foreground, stage hostess midground, 3D marquee above
+                    // Full 3-layer Title composition: 3D carpet plaques foreground, full-body stage hostess midground, 3D gold marquee upper-center
                     float t = Time.time;
-                    Vector3 camPos = new Vector3(Mathf.Sin(t * 0.35f) * 0.38f, 2.25f + Mathf.Sin(t * 0.55f) * 0.08f, -5.6f);
-                    Vector3 focus  = new Vector3(0f, 1.85f, 3.0f);
+                    Vector3 camPos = new Vector3(Mathf.Sin(t * 0.35f) * 0.28f, 2.35f + Mathf.Sin(t * 0.5f) * 0.06f, -7.2f);
+                    Vector3 focus  = new Vector3(0f, 2.25f, 3.8f);
                     transform.position = Vector3.Lerp(transform.position, camPos, Time.deltaTime * 2.5f);
                     transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(focus - transform.position), Time.deltaTime * 2.5f);
                     return;
