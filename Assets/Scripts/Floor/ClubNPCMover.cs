@@ -58,7 +58,7 @@ namespace CabaretClub.Floor
             isSeated = false;
             isWalkingOut = false;
             bool isFrontRow = boothTransform.position.z < 0.0f;
-            float aisleZ = isFrontRow ? -3.35f : 0.55f;
+            float aisleZ = isFrontRow ? -3.75f : 0.55f;
             float entryX = boothTransform.position.x - 0.96f; // Clean gap between left ottoman and sofa curve (avoids lamp pedestals!)
             float entryZ = boothTransform.position.z - 0.25f;
 
@@ -89,7 +89,7 @@ namespace CabaretClub.Floor
             // Smooth stand-up & walk-out AROUND the table back to the clear aisle and out the Grand Entrance!
             isWalkingOut = true;
             bool isFrontRow = transform.position.z < 0.0f;
-            float aisleZ = isFrontRow ? -3.35f : 0.55f;
+            float aisleZ = isFrontRow ? -3.75f : 0.55f;
             float exitX = transform.position.x - 0.72f;
             waypoints.Enqueue(new Vector3(exitX, seatTargetY, transform.position.z - 0.85f));
             waypoints.Enqueue(new Vector3(exitX, seatTargetY, aisleZ));

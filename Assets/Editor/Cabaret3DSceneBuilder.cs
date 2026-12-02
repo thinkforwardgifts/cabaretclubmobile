@@ -766,11 +766,9 @@ namespace CabaretClub.Editor
             CreateText(creditsPanel.transform, "Title", "CREDITS & ATTRIBUTIONS", 30, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.95f));
             CreateText(creditsPanel.transform, "Body",
                 "King of Cabaret — ThinkForwardGifts\n\n" +
-                "3D Hostess Models (VRoid Hub Commercial Licenses):\n" +
-                "• re-re by Deku Mine  • Kayla by Eagle_Sky52  • Sophy by nao_chan2\n" +
-                "• Lavender Muya by KECHUPLVR_s4trn  • Serafina by Mukto\n" +
-                "• Chiie, Saratoga, Luna, Witch, Kimono, Maid, Anzu, Opium & more.\n\n" +
-                "Animations & Customer Models: Mixamo",
+                "3D Character Pipeline: MPFB2 (MakeHuman for Blender — CC0) & Custom Blender 5.3 Rigging\n" +
+                "Environment & PBR Materials: Original Procedural Blender 5.3 + Unity URP Lighting\n" +
+                "UI & Typography: Studio Crisp Cabaret HUD System",
                 19, Color.white, new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.80f));
             CreateButton(creditsPanel.transform, "CloseCredits", "Close", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.35f, 0.05f), new Vector2(0.65f, 0.17f)).onClick.AddListener(() => creditsPanel.SetActive(false));
             creditsPanel.SetActive(false);
@@ -1050,9 +1048,9 @@ namespace CabaretClub.Editor
                 int localIdx = i % 6;
                 int col = localIdx % 3;
                 int row = localIdx / 3;
-                float wingOffsetX = wing == ClubWing.Left ? -3.85f : 10.65f;
+                float wingOffsetX = wing == ClubWing.Left ? -4.95f : 10.55f;
                 float tierY = (row == 0) ? 0.16f : 0f; // +0.16m elevated back tier so back booths are never occluded!
-                Vector3 pos = new Vector3(wingOffsetX + col * 3.85f, tierY, 2.15f - row * 3.65f);
+                Vector3 pos = new Vector3(wingOffsetX + col * 4.95f, tierY, 2.35f - row * 4.20f);
 
                 var boothObj = new GameObject($"Booth3D_{i + 1}");
                 boothObj.transform.SetParent(room.transform);

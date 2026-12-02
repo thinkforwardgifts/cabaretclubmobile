@@ -79,8 +79,6 @@ namespace CabaretClub.Floor
                 {
                     if (table.currentCustomer != null)
                     {
-                        var cSprite = customerMover.GetComponentInChildren<CharacterSprite3D>(true);
-                        if (cSprite != null) cSprite.ApplyCustomer(table.currentCustomer);
                         customerMover.ApplySuitColor(table.currentCustomer.SuitColor);
                         var cAnim = customerMover.GetComponent<CustomerCharacterAnimator>();
                         if (cAnim != null) cAnim.ConfigureForCustomer(table.currentCustomer);
