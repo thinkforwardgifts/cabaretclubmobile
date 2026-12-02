@@ -1435,7 +1435,6 @@ namespace CabaretClub.Editor
             tmp.fontStyle = FontStyles.Bold;
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.extraPadding = true;
-            tmp.enableWordWrapping = true;
             var crispMat = GetCrispTMPMaterial(tmp.font);
             if (crispMat != null) tmp.fontSharedMaterial = crispMat;
             return tmp;
