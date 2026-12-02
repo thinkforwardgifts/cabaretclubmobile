@@ -366,12 +366,13 @@ namespace CabaretClub.Editor
             vfxMgr.gameManager = gm;
             vfxMgr.feverBeamPivots = beamPivots;
 
-            if (Object.FindAnyObjectByType<EventSystem>() == null)
-            {
-                var es = new GameObject("EventSystem");
-                es.AddComponent<EventSystem>();
-                es.AddComponent<StandaloneInputModule>();
-            }
+            var existingEs = Object.FindAnyObjectByType<EventSystem>();
+            if (existingEs != null) Object.DestroyImmediate(existingEs.gameObject);
+            var es = new GameObject("EventSystem");
+            es.AddComponent<EventSystem>();
+            var inputSysType = System.Type.GetType("UnityEngine.InputSystem.UI.InputSystemUIInputModule, Unity.InputSystem");
+            if (inputSysType != null) es.AddComponent(inputSysType);
+            else es.AddComponent<StandaloneInputModule>();
 
             // 4. 2D HUD Overlay
             var canvasObj = new GameObject("Canvas");
