@@ -25,7 +25,7 @@ namespace CabaretClub.Floor
 
             if (customerMover != null && hasGuest != prevHasGuest)
             {
-                if (hasGuest) customerMover.WalkToSeat(transform, new Vector3(-0.6f, 0.9f, 0.9f));
+                if (hasGuest) customerMover.WalkToSeat(transform, new Vector3(-0.6f, 0f, 0.9f));
                 else customerMover.WalkOut();
                 prevHasGuest = hasGuest;
             }

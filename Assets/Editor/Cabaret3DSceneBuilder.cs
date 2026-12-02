@@ -167,6 +167,9 @@ namespace CabaretClub.Editor
             }
 
             // 5. Build 12 3D Velvet Booths (Left Wing 1-6, Right Wing 7-12)
+            var npcCtrl = CabaretAnimatorSetup.BuildOrLoadController();
+            var customerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Customers/Customer_Leonard.fbx");
+
             gm.tables = new List<TableController>();
             for (int i = 0; i < 12; i++)
             {
@@ -199,8 +202,20 @@ namespace CabaretClub.Editor
                 CreateBox(boothObj.transform, "GlassTable", new Vector3(0, 0.35f, -0.2f), new Vector3(2.4f, 0.7f, 1.3f), new Color(0.15f, 0.15f, 0.22f));
                 var lamp = CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.85f, -0.2f), new Vector3(0.25f, 0.2f, 0.25f), new Color(1f, 0.8f, 0.2f));
 
-                // 3D Customer & Hostess Walk-In Movers (Replace meshes with VRoid / FBX prefabs!)
-                var cust = CreateCapsule(boothObj.transform, "Customer3D", new Vector3(-0.6f, 0.9f, 0.9f), new Vector3(0.6f, 0.85f, 0.6f), new Color(0.2f, 0.6f, 0.95f));
+                // 3D Customer (Mixamo Leonard FBX) & Hostess Walk-In Movers
+                GameObject cust;
+                if (customerPrefab != null)
+                {
+                    cust = (GameObject)PrefabUtility.InstantiatePrefab(customerPrefab, boothObj.transform);
+                    cust.name = "Customer3D";
+                    cust.transform.localPosition = new Vector3(-0.6f, 0f, 0.9f);
+                    var anim = cust.GetComponent<Animator>() ?? cust.AddComponent<Animator>();
+                    anim.runtimeAnimatorController = npcCtrl;
+                }
+                else
+                {
+                    cust = CreateCapsule(boothObj.transform, "Customer3D", new Vector3(-0.6f, 0.9f, 0.9f), new Vector3(0.6f, 0.85f, 0.6f), new Color(0.2f, 0.6f, 0.95f));
+                }
                 var host = CreateCapsule(boothObj.transform, "Hostess3D", new Vector3(0.6f, 0.9f, 0.9f), new Vector3(0.55f, 0.85f, 0.55f), new Color(1f, 0.3f, 0.65f));
                 cust.SetActive(false);
                 host.SetActive(false);
