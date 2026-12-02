@@ -573,9 +573,9 @@ namespace CabaretClub.Editor
             office.tutorialUI = tutUI;
 
             // Target Area Selector + Tutorial Help Button inside Management Hub
-            office.areaCycleBtn = CreateButton(officePanel.transform, "TargetAreaBtn", "Area: Sotenbori East", Color.white, new Vector2(0.05f, 0.755f), new Vector2(0.72f, 0.81f), "UI/Btn_DarkGlass");
+            office.areaCycleBtn = CreateButton(officePanel.transform, "TargetAreaBtn", "Area: Sotenbori East", Color.white, new Vector2(0.04f, 0.695f), new Vector2(0.71f, 0.752f), "UI/Studio_HairlineBox", 19);
             office.areaLabelText = office.areaCycleBtn.GetComponentInChildren<TMP_Text>();
-            CreateButton(officePanel.transform, "TutHelpBtn", "? Guide", Color.white, new Vector2(0.74f, 0.755f), new Vector2(0.95f, 0.81f), "UI/Btn_Gold").onClick.AddListener(tutUI.OpenTutorial);
+            CreateButton(officePanel.transform, "TutHelpBtn", "? Guide", Color.white, new Vector2(0.73f, 0.695f), new Vector2(0.96f, 0.752f), "UI/Studio_SelectedRow", 19).onClick.AddListener(tutUI.OpenTutorial);
 
             // Bottom-Center 3-Line Rolling Event Log (Yakuza 0 Shift Activity Feed)
             var logPanel = CreatePanel(canvasObj.transform, "ClubEventLog", Color.white, "UI/Yakuza_Frame");
@@ -1344,12 +1344,12 @@ namespace CabaretClub.Editor
             }
             return obj;
         }
-        private static Button CreateButton(Transform parent, string name, string label, Color bg, Vector2 min, Vector2 max, string spritePath = "UI/Btn_DarkGlass")
+        private static Button CreateButton(Transform parent, string name, string label, Color bg, Vector2 min, Vector2 max, string spritePath = "UI/Studio_HairlineBox", float fontSize = 20f)
         {
             var obj = CreatePanel(parent, name, bg, spritePath);
             SetAnchors(obj, min, max);
             var btn = obj.AddComponent<Button>();
-            CreateText(obj.transform, "Label", label, 20, Color.white, Vector2.zero, Vector2.one);
+            CreateText(obj.transform, "Label", label, fontSize, Color.white, Vector2.zero, Vector2.one);
             return btn;
         }
         private static void AddButtonIcon(Button btn, string iconName)
@@ -1407,12 +1407,12 @@ namespace CabaretClub.Editor
             obj.transform.SetParent(parent, false);
             SetAnchors(obj, min, max);
             var tmp = obj.AddComponent<TextMeshProUGUI>();
-            tmp.text = text; tmp.fontSize = size; tmp.color = color;
+            tmp.text = text;
+            tmp.fontSize = size;
+            tmp.color = color;
             tmp.fontStyle = FontStyles.Bold;
             tmp.alignment = TextAlignmentOptions.Center;
-            var sh = obj.AddComponent<Shadow>();
-            sh.effectColor = new Color(0f, 0f, 0f, 0.85f);
-            sh.effectDistance = new Vector2(2f, -2f);
+            tmp.extraPadding = true;
             return tmp;
         }
         private static void SetAnchors(GameObject obj, Vector2 min, Vector2 max)
