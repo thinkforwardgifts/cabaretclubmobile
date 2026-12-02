@@ -47,6 +47,7 @@ namespace CabaretClub.UI
         public Slider detailPartyBar;
         public Slider detailLoveBar;
         public Slider detailSkillBar;
+        private HostessData lastDetailHostess;
 
         private void Start()
         {
@@ -121,27 +122,32 @@ namespace CabaretClub.UI
                     selectedDetailRoot.SetActive(showDetail);
                 if (showDetail && selectedHostess.stats != null)
                 {
-                    var st = selectedHostess.stats;
-                    int rosterIdx = gameManager.roster.IndexOf(selectedHostess);
-                    if (detailPortrait != null)
+                    if (selectedHostess != lastDetailHostess)
                     {
-                        string pKey = $"h{(Mathf.Max(0, rosterIdx) % 8) + 1}";
-                        var sp = Resources.Load<Sprite>($"Portraits/{selectedHostess.id}") ?? Resources.Load<Sprite>($"Portraits/{pKey}");
-                        if (sp != null) detailPortrait.sprite = sp;
+                        lastDetailHostess = selectedHostess;
+                        var st = selectedHostess.stats;
+                        int rosterIdx = gameManager.roster.IndexOf(selectedHostess);
+                        if (detailPortrait != null)
+                            detailPortrait.sprite = PortraitCache.Get(selectedHostess.id, Mathf.Max(0, rosterIdx));
+                        if (detailRankText != null)
+                        {
+                            detailRankText.text = rosterIdx < 5 ? "P" : rosterIdx < 10 ? "G" : rosterIdx < 16 ? "S" : "B";
+                            detailRankText.color = rosterIdx < 5 ? new Color(0.88f, 0.96f, 1f) : rosterIdx < 10 ? new Color(1f, 0.84f, 0f) : Color.white;
+                        }
+                        if (detailNameText != null) detailNameText.text = selectedHostess.displayName;
+                        if (detailLooksText != null)
+                            detailLooksText.text = $"Sexy: {st.sexy}  |  Beauty: {st.beauty}  |  Cute: {st.cute}  |  Funny: {st.funny}";
+                        if (detailTalkBar != null) detailTalkBar.value = Mathf.Clamp01(st.talk / 120f);
+                        if (detailPartyBar != null) detailPartyBar.value = Mathf.Clamp01(st.party / 120f);
+                        if (detailLoveBar != null) detailLoveBar.value = Mathf.Clamp01(st.love / 120f);
+                        if (detailSkillBar != null) detailSkillBar.value = Mathf.Clamp01(st.skill / 120f);
                     }
-                    if (detailRankText != null)
-                    {
-                        detailRankText.text = rosterIdx < 5 ? "P" : rosterIdx < 10 ? "G" : rosterIdx < 16 ? "S" : "B";
-                        detailRankText.color = rosterIdx < 5 ? new Color(0.88f, 0.96f, 1f) : rosterIdx < 10 ? new Color(1f, 0.84f, 0f) : Color.white;
-                    }
-                    if (detailNameText != null) detailNameText.text = $"{selectedHostess.displayName}";
-                    if (detailLooksText != null)
-                        detailLooksText.text = $"Sexy: {st.sexy}  |  Elegant: {st.beauty}  |  Cute: {st.cute}  |  Funny: {st.funny}";
-                    if (detailHpBar != null && selectedHostess.maxStamina > 0f) detailHpBar.value = selectedHostess.currentStamina / selectedHostess.maxStamina;
-                    if (detailTalkBar != null) detailTalkBar.value = Mathf.Clamp01(st.talk / 120f);
-                    if (detailPartyBar != null) detailPartyBar.value = Mathf.Clamp01(st.party / 120f);
-                    if (detailLoveBar != null) detailLoveBar.value = Mathf.Clamp01(st.love / 120f);
-                    if (detailSkillBar != null) detailSkillBar.value = Mathf.Clamp01(st.skill / 120f);
+                    if (detailHpBar != null && selectedHostess.maxStamina > 0f)
+                        detailHpBar.value = selectedHostess.currentStamina / selectedHostess.maxStamina;
+                }
+                else if (!showDetail)
+                {
+                    lastDetailHostess = null;
                 }
             }
         }

@@ -32,6 +32,10 @@ namespace CabaretClub.UI
         public GameObject feverSlashBanner;
         private bool wasFeverActive = false;
         private float slashTimer = 0f;
+        private int lastShownYen = -1;
+        private int lastShownSec = -1;
+        private int lastShownStandby = -1;
+        private int lastShownFeverLv = -1;
 
         private void Start()
         {
@@ -51,17 +55,25 @@ namespace CabaretClub.UI
                 Mathf.Max(moneyRollSpeed, Mathf.Abs(gameManager.totalShiftRevenue - displayedMoney) * 5f) * Time.deltaTime
             );
 
-            if (moneyText != null)
-                moneyText.text = $"¥{Mathf.RoundToInt(displayedMoney):N0}";
+            int roundedYen = Mathf.RoundToInt(displayedMoney);
+            if (moneyText != null && roundedYen != lastShownYen)
+            {
+                lastShownYen = roundedYen;
+                moneyText.text = $"¥{roundedYen:N0}";
+            }
 
-            // Shift timer bar & MM:SS text
+            // Shift timer bar & MM:SS text (dirty-checked — zero per-frame string GC)
             if (shiftTimerBar != null && gameManager.shiftDurationSeconds > 0f)
                 shiftTimerBar.value = gameManager.shiftTimeRemaining / gameManager.shiftDurationSeconds;
 
             if (shiftTimerText != null)
             {
                 int totalSec = Mathf.Max(0, Mathf.CeilToInt(gameManager.shiftTimeRemaining));
-                shiftTimerText.text = $"Time Left  {totalSec / 60:00}:{totalSec % 60:00}";
+                if (totalSec != lastShownSec)
+                {
+                    lastShownSec = totalSec;
+                    shiftTimerText.text = $"Time Left  {totalSec / 60:00}:{totalSec % 60:00}";
+                }
             }
 
             if (standbyCountText != null)
@@ -72,7 +84,11 @@ namespace CabaretClub.UI
                     if (t != null && t.currentState != CabaretClub.Floor.TableState.Empty && t.assignedHostess != null)
                         busy++;
                 int avail = Mathf.Max(0, total - busy);
-                standbyCountText.text = $"Standby  {avail} / {total}";
+                if (avail != lastShownStandby)
+                {
+                    lastShownStandby = avail;
+                    standbyCountText.text = $"Standby  {avail} / {total}";
+                }
             }
 
             // 3-Level Fever progress bar (0..300) & Lv.0-Lv.3 badge
@@ -84,8 +100,12 @@ namespace CabaretClub.UI
             }
             if (feverLevelText != null)
             {
-                int lv = gameManager.feverGauge >= 300f ? 3 : gameManager.feverGauge >= 200f ? 2 : gameManager.feverGauge >= 100f ? 1 : 0;
-                feverLevelText.text = gameManager.isFeverActive ? "FEVER!" : $"Lv.{lv}";
+                int lv = gameManager.isFeverActive ? 99 : (gameManager.feverGauge >= 300f ? 3 : gameManager.feverGauge >= 200f ? 2 : gameManager.feverGauge >= 100f ? 1 : 0);
+                if (lv != lastShownFeverLv)
+                {
+                    lastShownFeverLv = lv;
+                    feverLevelText.text = lv == 99 ? "FEVER!" : $"Lv.{lv}";
+                }
             }
 
             if (feverButton != null)

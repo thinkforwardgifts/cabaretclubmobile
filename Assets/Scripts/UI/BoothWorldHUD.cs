@@ -34,6 +34,8 @@ namespace CabaretClub.UI
         private Camera mainCam;
         private Club3DCameraController camCtrl;
         private Sprite spPurple, spGreen, spOrange, spRed;
+        private string lastPortraitId;
+        private int lastWaitSec = -1;
 
         private void Start()
         {
@@ -88,15 +90,15 @@ namespace CabaretClub.UI
                 }
             }
 
-            // 2. Left Slot (Hostess Portrait vs "Open")
+            // 2. Left Slot (Hostess Portrait vs "Open" — zero-GC via PortraitCache)
             if (hostessPortrait != null)
             {
-                hostessPortrait.gameObject.SetActive(hasHostess);
-                if (hasHostess)
+                if (hostessPortrait.gameObject.activeSelf != hasHostess)
+                    hostessPortrait.gameObject.SetActive(hasHostess);
+                if (hasHostess && table.assignedHostess.id != lastPortraitId)
                 {
-                    string hKey = MapPortraitKey(table.assignedHostess.id);
-                    var sp = Resources.Load<Sprite>($"Portraits/{hKey}");
-                    if (sp != null) hostessPortrait.sprite = sp;
+                    lastPortraitId = table.assignedHostess.id;
+                    hostessPortrait.sprite = PortraitCache.Get(lastPortraitId);
                 }
             }
             if (leftOpenText != null) leftOpenText.gameObject.SetActive(!hasHostess);
@@ -156,7 +158,11 @@ namespace CabaretClub.UI
                 else if (waiting)
                 {
                     int sec = Mathf.Max(1, Mathf.CeilToInt(table.currentCustomer.patienceSeconds - table.sessionTimer));
-                    helpBannerText.text = $"{sec}s";
+                    if (sec != lastWaitSec)
+                    {
+                        lastWaitSec = sec;
+                        helpBannerText.text = $"{sec}s";
+                    }
                     helpBannerText.color = new Color(1f, 0.30f, 0.35f);
                 }
             }

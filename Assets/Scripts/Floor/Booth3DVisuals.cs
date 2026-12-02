@@ -16,6 +16,18 @@ namespace CabaretClub.Floor
 
         private bool prevHasGuest = false;
         private bool prevHasHostess = false;
+        private TableState lastLampState = (TableState)(-1);
+        private MaterialPropertyBlock lampMpb;
+        private ClubVFXManager cachedVfx;
+
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+
+        private void Awake()
+        {
+            lampMpb = new MaterialPropertyBlock();
+            cachedVfx = FindAnyObjectByType<ClubVFXManager>();
+        }
 
         private void Update()
         {
@@ -39,18 +51,18 @@ namespace CabaretClub.Floor
 
             if (hostessMover != null && hasHostess != prevHasHostess)
             {
-                if (hasHostess) hostessMover.WalkToSeat(transform, new Vector3(0.6f, 0f, 0.9f));
+                if (hasHostess) hostessMover.WalkToSeat(transform, new Vector3(0.50f, 0f, 0.78f));
                 else
                 {
                     hostessMover.WalkOut();
-                    var vfx = FindAnyObjectByType<ClubVFXManager>();
-                    if (vfx != null) vfx.PlayBoothSparkle(transform.position, new Color(1f, 0.85f, 0.2f));
+                    if (cachedVfx != null) cachedVfx.PlayBoothSparkle(transform.position, new Color(1f, 0.85f, 0.2f));
                 }
                 prevHasHostess = hasHostess;
             }
 
-            if (lampRenderer != null)
+            if (lampRenderer != null && table.currentState != lastLampState)
             {
+                lastLampState = table.currentState;
                 Color lampColor = table.currentState switch
                 {
                     TableState.WaitingForHostess => new Color(0.25f, 0.85f, 1.00f),
@@ -59,10 +71,10 @@ namespace CabaretClub.Floor
                     TableState.ActiveService     => new Color(1.00f, 0.78f, 0.42f),
                     _                            => new Color(0.65f, 0.48f, 0.25f)
                 };
-                var mat = lampRenderer.material;
-                mat.color = lampColor;
-                mat.EnableKeyword("_EMISSION");
-                mat.SetColor("_EmissionColor", lampColor * (table.currentState == TableState.Empty ? 0.6f : 1.8f));
+                lampRenderer.GetPropertyBlock(lampMpb);
+                lampMpb.SetColor(BaseColorId, lampColor);
+                lampMpb.SetColor(EmissionColorId, lampColor * (table.currentState == TableState.Empty ? 0.6f : 1.8f));
+                lampRenderer.SetPropertyBlock(lampMpb);
             }
         }
     }
