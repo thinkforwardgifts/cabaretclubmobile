@@ -1108,6 +1108,8 @@ namespace CabaretClub.Editor
 
                 var tui = boothObj.AddComponent<TableUI>();
                 tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 18, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 1.05f), new Vector2(0.9f, 1.35f));
+                tui.floatingCashText.gameObject.SetActive(false);
+                wPanel.SetActive(false); // Hidden by default until gameplay shift begins (never floats on TitleScreen!)
 
                 // Left Square Slot (Table # badge + Hostess Portrait or "Open")
                 var leftSlot = CreatePanel(wPanel.transform, "LeftSlot", Color.white, "UI/Studio_HairlineBox");

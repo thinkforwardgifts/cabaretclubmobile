@@ -81,8 +81,14 @@ namespace CabaretClub.UI
 
         private void LateUpdate()
         {
-            if (hudPanelRoot != null && table != null)
+            if (hudPanelRoot != null)
             {
+                if (table == null)
+                {
+                    if (hudPanelRoot.activeSelf) hudPanelRoot.SetActive(false);
+                    return;
+                }
+
                 bool showcase = camCtrl != null && camCtrl.cinematicShowcase;
                 bool zoomed   = camCtrl != null && camCtrl.IsZoomedIntoBooth;
                 bool active   = !showcase && !zoomed && table.gameObject.activeInHierarchy;
