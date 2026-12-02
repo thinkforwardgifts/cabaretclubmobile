@@ -64,13 +64,13 @@ namespace CabaretClub.UI
             finished = true;
             StopAllCoroutines();
 
-            if (fadeOverlay != null) fadeOverlay.alpha = 0f;
-            if (characterGroup != null) characterGroup.alpha = 0f;
-            if (logoGroup != null) logoGroup.alpha = 1f;
+            if (fadeOverlay != null) { fadeOverlay.alpha = 0f; fadeOverlay.blocksRaycasts = false; fadeOverlay.interactable = false; }
+            if (characterGroup != null) { characterGroup.alpha = 0f; characterGroup.blocksRaycasts = false; characterGroup.interactable = false; }
+            if (logoGroup != null) { logoGroup.alpha = 1f; logoGroup.blocksRaycasts = false; }
             if (logoTransform != null) logoTransform.localScale = Vector3.one;
             if (menuGroup != null) { menuGroup.alpha = 1f; menuGroup.interactable = true; menuGroup.blocksRaycasts = true; }
-            if (studioGroup != null) studioGroup.alpha = 0.85f;
-            if (skipHintText != null) skipHintText.gameObject.SetActive(false);
+            if (studioGroup != null) { studioGroup.alpha = 0.85f; studioGroup.blocksRaycasts = false; }
+            if (skipHintText != null) { skipHintText.raycastTarget = false; skipHintText.gameObject.SetActive(false); }
             if (cameraController != null)
             {
                 cameraController.enabled = true;
@@ -81,12 +81,12 @@ namespace CabaretClub.UI
         private IEnumerator RunSequence()
         {
             if (cameraController != null) cameraController.enabled = false;
-            if (fadeOverlay != null) fadeOverlay.alpha = 1f;
-            if (characterGroup != null) characterGroup.alpha = 0f;
-            if (logoGroup != null) logoGroup.alpha = 0f;
+            if (fadeOverlay != null) { fadeOverlay.alpha = 1f; fadeOverlay.blocksRaycasts = false; fadeOverlay.interactable = false; }
+            if (characterGroup != null) { characterGroup.alpha = 0f; characterGroup.blocksRaycasts = false; characterGroup.interactable = false; }
+            if (logoGroup != null) { logoGroup.alpha = 0f; logoGroup.blocksRaycasts = false; }
             if (menuGroup != null) { menuGroup.alpha = 0f; menuGroup.interactable = false; menuGroup.blocksRaycasts = false; }
-            if (studioGroup != null) studioGroup.alpha = 0f;
-            if (skipHintText != null) skipHintText.gameObject.SetActive(true);
+            if (studioGroup != null) { studioGroup.alpha = 0f; studioGroup.blocksRaycasts = false; }
+            if (skipHintText != null) { skipHintText.raycastTarget = false; skipHintText.gameObject.SetActive(true); }
 
             // 1. Cold Open (0 - 3.5s): Fade from black, slow push-in toward glowing bar & neon entrance
             yield return MoveCameraAndFade(

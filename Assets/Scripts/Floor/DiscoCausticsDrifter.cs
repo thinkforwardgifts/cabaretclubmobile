@@ -23,7 +23,9 @@ namespace CabaretClub.Floor
 
         private void Update()
         {
+            if (rend == null) rend = GetComponent<Renderer>();
             if (rend == null) return;
+            if (mpb == null) mpb = new MaterialPropertyBlock();
             float t = Time.time;
             float ox = (t * driftSpeed.x) % 1f;
             float oy = (t * driftSpeed.y) % 1f;

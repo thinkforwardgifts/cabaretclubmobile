@@ -34,13 +34,47 @@ namespace CabaretClub.UI
                 glowTarget.material.color = baseColor;
         }
 
+        private static readonly System.Collections.Generic.List<RaycastResult> uiHits = new System.Collections.Generic.List<RaycastResult>();
+
+        private static bool IsPointerOverVisibleUI(Vector2 screenPos)
+        {
+            if (EventSystem.current == null) return false;
+            var ped = new PointerEventData(EventSystem.current) { position = screenPos };
+            uiHits.Clear();
+            EventSystem.current.RaycastAll(ped, uiHits);
+            for (int i = 0; i < uiHits.Count; i++)
+            {
+                var go = uiHits[i].gameObject;
+                if (go == null || !go.activeInHierarchy) continue;
+                // Ignore invisible CanvasGroup overlays (e.g., alpha==0 intro cards/fades)
+                bool hiddenByGroup = false;
+                foreach (var cg in go.GetComponentsInParent<CanvasGroup>())
+                {
+                    if (cg.alpha <= 0.05f || !cg.blocksRaycasts) { hiddenByGroup = true; break; }
+                }
+                if (hiddenByGroup) continue;
+                var g = go.GetComponent<UnityEngine.UI.Graphic>();
+                if (g != null && g.color.a <= 0.05f) continue;
+                return true;
+            }
+            return false;
+        }
+
         private void Update()
         {
-            if (Input.GetMouseButtonDown(0) && Camera.main != null && Time.unscaledTime - lastClickTime > 0.25f)
+            bool pressed = Input.GetMouseButtonDown(0);
+            Vector2 screenPos = Input.mousePosition;
+            if (!pressed && Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
             {
-                if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+                pressed = true;
+                screenPos = Input.GetTouch(0).position;
+            }
+
+            if (pressed && Camera.main != null && Time.unscaledTime - lastClickTime > 0.25f)
+            {
+                if (IsPointerOverVisibleUI(screenPos))
                     return;
-                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+                Ray ray = Camera.main.ScreenPointToRay(screenPos);
                 foreach (var hit in Physics.RaycastAll(ray, 100f))
                 {
                     if (hit.transform == transform || hit.transform.IsChildOf(transform))
