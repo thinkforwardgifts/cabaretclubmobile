@@ -1,0 +1,274 @@
+#if UNITY_EDITOR
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using TMPro;
+using CabaretClub.Core;
+using CabaretClub.Floor;
+using CabaretClub.Audio;
+using CabaretClub.Monetization;
+using CabaretClub.UI;
+using CabaretClub.Hostesses;
+using CabaretClub.Customization;
+
+namespace CabaretClub.Editor
+{
+    public static class Cabaret3DSceneBuilder
+    {
+        [MenuItem("CabaretClub/Build 3D Club Scene")]
+        public static void Build3DClubScene()
+        {
+            foreach (var name in new[] { "GameManager", "Canvas", "Club3DRoom" })
+            {
+                var old = GameObject.Find(name);
+                if (old != null) Object.DestroyImmediate(old);
+            }
+
+            string configPath = "Assets/ClubTierConfig.asset";
+            var tierConfig = AssetDatabase.LoadAssetAtPath<ClubTierConfig>(configPath);
+            if (tierConfig == null)
+            {
+                tierConfig = ScriptableObject.CreateInstance<ClubTierConfig>();
+                AssetDatabase.CreateAsset(tierConfig, configPath);
+                AssetDatabase.SaveAssets();
+            }
+
+            // 1. Setup 3D Perspective Camera
+            var cam = Camera.main;
+            if (cam == null)
+            {
+                var camObj = new GameObject("Main Camera", typeof(Camera));
+                camObj.tag = "MainCamera";
+                cam = camObj.GetComponent<Camera>();
+            }
+            cam.orthographic = false;
+            cam.fieldOfView = 45f;
+            cam.transform.position = new Vector3(-6f, 11f, -10f);
+            cam.transform.rotation = Quaternion.Euler(42f, 0f, 0f);
+            cam.backgroundColor = new Color(0.05f, 0.01f, 0.09f);
+            var camCtrl = cam.gameObject.GetComponent<Club3DCameraController>() ?? cam.gameObject.AddComponent<Club3DCameraController>();
+            camCtrl.tierConfig = tierConfig;
+
+            // 2. Build 3D Club Room & Lighting
+            var room = new GameObject("Club3DRoom");
+            var floor = CreateBox(room.transform, "VelvetFloor", new Vector3(3f, -0.25f, 0f), new Vector3(44f, 0.5f, 18f), new Color(0.14f, 0.03f, 0.18f));
+            CreateBox(room.transform, "BackWall", new Vector3(3f, 3f, 8.5f), new Vector3(44f, 7f, 0.5f), new Color(0.08f, 0.02f, 0.12f));
+            CreateBox(room.transform, "NeonGoldTrim", new Vector3(3f, 4.5f, 8.2f), new Vector3(42f, 0.25f, 0.2f), new Color(1f, 0.82f, 0.1f));
+
+            var lightObj = new GameObject("ClubSpotlight", typeof(Light));
+            lightObj.transform.SetParent(room.transform);
+            lightObj.transform.position = new Vector3(3f, 12f, -2f);
+            lightObj.transform.rotation = Quaternion.Euler(65f, 0f, 0f);
+            var l = lightObj.GetComponent<Light>();
+            l.type = LightType.Directional;
+            l.intensity = 1.15f;
+            l.color = new Color(1f, 0.88f, 0.96f);
+
+            // 3. GameManager
+            var gmObj = new GameObject("GameManager");
+            var gm = gmObj.AddComponent<ClubGameManager>();
+            gm.tierConfig = tierConfig;
+            gm.progression = gmObj.AddComponent<ClubProgressionManager>();
+            gmObj.AddComponent<SpecialTrainingManager>();
+            gmObj.AddComponent<DressUpController>();
+            gmObj.AddComponent<AudioSource>();
+            gmObj.AddComponent<MusicManager>();
+            gmObj.AddComponent<HostessVoiceManager>();
+            var ads = gmObj.AddComponent<AdAndIapManager>();
+            ads.tierConfig = tierConfig;
+            ads.progression = gm.progression;
+
+            if (Object.FindAnyObjectByType<EventSystem>() == null)
+            {
+                var es = new GameObject("EventSystem");
+                es.AddComponent<EventSystem>();
+                es.AddComponent<StandaloneInputModule>();
+            }
+
+            // 4. 2D HUD Overlay
+            var canvasObj = new GameObject("Canvas");
+            var canvas = canvasObj.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = canvasObj.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            canvasObj.AddComponent<GraphicRaycaster>();
+
+            var hudObj = CreatePanel(canvasObj.transform, "TopHUD", new Color(0.11f, 0.03f, 0.16f, 0.90f));
+            SetAnchors(hudObj, new Vector2(0, 0.88f), new Vector2(1, 1));
+            var hud = hudObj.AddComponent<ShiftHudUI>();
+            hud.gameManager = gm;
+            hud.moneyText = CreateText(hudObj.transform, "MoneyText", "¥0", 38, new Color(1f, 0.84f, 0f), new Vector2(0.02f, 0.1f), new Vector2(0.18f, 0.9f));
+            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "02:00", 24, Color.cyan, new Vector2(0.19f, 0.5f), new Vector2(0.32f, 0.95f));
+            hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", Color.cyan, new Vector2(0.19f, 0.15f), new Vector2(0.32f, 0.45f));
+            hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.18f, 0.58f), new Vector2(0.34f, 0.15f), new Vector2(0.50f, 0.55f));
+            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER!", new Color(1f, 0.72f, 0f), new Vector2(0.51f, 0.15f), new Vector2(0.61f, 0.85f));
+
+            var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start Shift", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.84f, 0.15f), new Vector2(0.98f, 0.85f));
+            startBtn.onClick.AddListener(gm.StartShift);
+
+            // Pan Left / Right 3D Camera Buttons
+            var panLeftBtn = CreateButton(canvasObj.transform, "PanLeftBtn", "◀", new Color(0.25f, 0.08f, 0.35f, 0.85f), new Vector2(0.01f, 0.45f), new Vector2(0.05f, 0.55f));
+            panLeftBtn.onClick.AddListener(camCtrl.PanLeft);
+            var panRightBtn = CreateButton(canvasObj.transform, "PanRightBtn", "▶", new Color(0.25f, 0.08f, 0.35f, 0.85f), new Vector2(0.95f, 0.45f), new Vector2(0.99f, 0.55f));
+            panRightBtn.onClick.AddListener(camCtrl.PanRight);
+
+            // Bottom Hostess Bench
+            var benchObj = CreatePanel(canvasObj.transform, "HostessBench", new Color(0.11f, 0.03f, 0.16f, 0.92f));
+            SetAnchors(benchObj, new Vector2(0, 0), new Vector2(1, 0.20f));
+            var bench = benchObj.AddComponent<HostessBenchUI>();
+            bench.gameManager = gm;
+            bench.benchSlots = new List<HostessBenchSlot>();
+            var benchGrid = benchObj.AddComponent<HorizontalLayoutGroup>();
+            benchGrid.spacing = 12;
+            benchGrid.padding = new RectOffset(20, 20, 12, 12);
+            benchGrid.childControlWidth = true;
+            benchGrid.childForceExpandWidth = true;
+            benchGrid.childForceExpandHeight = true;
+
+            string[] portraitIds = { "h1", "h3", "h5", "h2", "h6", "h4", "h7", "h8" };
+            for (int i = 0; i < 8; i++)
+            {
+                var cardObj = CreatePanel(benchObj.transform, $"BenchCard_{i + 1}", new Color(0.20f, 0.07f, 0.30f, 1f));
+                var btn = cardObj.AddComponent<Button>();
+                var portObj = new GameObject("Portrait", typeof(RectTransform));
+                portObj.transform.SetParent(cardObj.transform, false);
+                SetAnchors(portObj, new Vector2(0.06f, 0.28f), new Vector2(0.38f, 0.92f));
+                var portImg = portObj.AddComponent<Image>();
+                portImg.preserveAspect = true;
+                var sprite = Resources.Load<Sprite>($"Portraits/{portraitIds[i]}");
+                if (sprite != null) portImg.sprite = sprite;
+
+                var nameTxt = CreateText(cardObj.transform, "Name", $"Hostess {i + 1}", 18, Color.white, new Vector2(0.40f, 0.45f), new Vector2(0.95f, 0.92f));
+                var stamBar = CreateSlider(cardObj.transform, "Stamina", Color.green, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.22f));
+                var hl = CreatePanel(cardObj.transform, "SelectedHighlight", new Color(0f, 0.94f, 1f, 0.25f));
+                SetAnchors(hl, Vector2.zero, Vector2.one);
+                hl.SetActive(false);
+
+                bench.benchSlots.Add(new HostessBenchSlot { selectButton = btn, nameText = nameTxt, staminaBar = stamBar, selectedHighlight = hl });
+            }
+
+            // 5. Build 12 3D Velvet Booths (Left Wing 1-6, Right Wing 7-12)
+            gm.tables = new List<TableController>();
+            for (int i = 0; i < 12; i++)
+            {
+                ClubWing wing = i < 6 ? ClubWing.Left : ClubWing.Right;
+                int localIdx = i % 6;
+                int col = localIdx % 3;
+                int row = localIdx / 3;
+                float wingOffsetX = wing == ClubWing.Left ? -11f : 7f;
+                Vector3 pos = new Vector3(wingOffsetX + col * 5f, 0f, 3f - row * 5.2f);
+
+                var boothObj = new GameObject($"Booth3D_{i + 1}");
+                boothObj.transform.SetParent(room.transform);
+                boothObj.transform.position = pos;
+
+                var tc = boothObj.AddComponent<TableController>();
+                tc.tableNumber = i + 1;
+                tc.wing = wing;
+                gm.tables.Add(tc);
+
+                // 3D Velvet Sofa + Glass Table + Glowing Lamp
+                CreateBox(boothObj.transform, "VelvetSofa", new Vector3(0, 0.45f, 1.1f), new Vector3(3.2f, 0.9f, 1.0f), new Color(0.55f, 0.05f, 0.25f));
+                CreateBox(boothObj.transform, "GlassTable", new Vector3(0, 0.35f, -0.2f), new Vector3(2.4f, 0.7f, 1.3f), new Color(0.15f, 0.15f, 0.22f));
+                var lamp = CreateCylinder(boothObj.transform, "TableLamp", new Vector3(0.8f, 0.85f, -0.2f), new Vector3(0.25f, 0.2f, 0.25f), new Color(1f, 0.8f, 0.2f));
+
+                // 3D Customer & Hostess Placeholders (Replace with VRoid / FBX character prefabs!)
+                var cust = CreateCapsule(boothObj.transform, "Customer3D", new Vector3(-0.6f, 1.1f, 0.9f), new Vector3(0.6f, 0.85f, 0.6f), new Color(0.2f, 0.6f, 0.95f));
+                var host = CreateCapsule(boothObj.transform, "Hostess3D", new Vector3(0.6f, 1.1f, 0.9f), new Vector3(0.55f, 0.85f, 0.55f), new Color(1f, 0.3f, 0.65f));
+                cust.SetActive(false);
+                host.SetActive(false);
+
+                var vis = boothObj.AddComponent<Booth3DVisuals>();
+                vis.table = tc;
+                vis.customerModel = cust;
+                vis.hostessModel = host;
+                vis.lampRenderer = lamp.GetComponent<Renderer>();
+            }
+
+            Selection.activeGameObject = cam.gameObject;
+            Debug.Log("[CabaretClub] 3D Club Scene built! 12 3D Velvet Booths + 3D Camera + 2D HUD ready. Press Play!");
+        }
+
+        private static GameObject CreateBox(Transform p, string n, Vector3 pos, Vector3 scale, Color c)
+        {
+            var g = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name = n; g.transform.SetParent(p, false);
+            g.transform.localPosition = pos; g.transform.localScale = scale;
+            g.GetComponent<Renderer>().sharedMaterial = MakeMat(c);
+            return g;
+        }
+        private static GameObject CreateCylinder(Transform p, string n, Vector3 pos, Vector3 scale, Color c)
+        {
+            var g = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            g.name = n; g.transform.SetParent(p, false);
+            g.transform.localPosition = pos; g.transform.localScale = scale;
+            g.GetComponent<Renderer>().sharedMaterial = MakeMat(c);
+            return g;
+        }
+        private static GameObject CreateCapsule(Transform p, string n, Vector3 pos, Vector3 scale, Color c)
+        {
+            var g = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            g.name = n; g.transform.SetParent(p, false);
+            g.transform.localPosition = pos; g.transform.localScale = scale;
+            g.GetComponent<Renderer>().sharedMaterial = MakeMat(c);
+            return g;
+        }
+        private static Material MakeMat(Color c)
+        {
+            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            var m = new Material(shader);
+            m.color = c;
+            return m;
+        }
+        private static GameObject CreatePanel(Transform parent, string name, Color color)
+        {
+            var obj = new GameObject(name, typeof(RectTransform));
+            obj.transform.SetParent(parent, false);
+            obj.AddComponent<Image>().color = color;
+            return obj;
+        }
+        private static Button CreateButton(Transform parent, string name, string label, Color bg, Vector2 min, Vector2 max)
+        {
+            var obj = CreatePanel(parent, name, bg);
+            SetAnchors(obj, min, max);
+            var btn = obj.AddComponent<Button>();
+            CreateText(obj.transform, "Label", label, 20, Color.white, Vector2.zero, Vector2.one);
+            return btn;
+        }
+        private static Slider CreateSlider(Transform parent, string name, Color fillColor, Vector2 min, Vector2 max)
+        {
+            var obj = CreatePanel(parent, name, new Color(0.05f, 0.02f, 0.08f, 1f));
+            SetAnchors(obj, min, max);
+            var slider = obj.AddComponent<Slider>();
+            var fillArea = new GameObject("FillArea", typeof(RectTransform));
+            fillArea.transform.SetParent(obj.transform, false);
+            SetAnchors(fillArea, Vector2.zero, Vector2.one);
+            var fill = CreatePanel(fillArea.transform, "Fill", fillColor);
+            SetAnchors(fill, Vector2.zero, Vector2.one);
+            slider.fillRect = fill.GetComponent<RectTransform>();
+            slider.value = 1f;
+            return slider;
+        }
+        private static TMP_Text CreateText(Transform parent, string name, string text, float size, Color color, Vector2 min, Vector2 max)
+        {
+            var obj = new GameObject(name, typeof(RectTransform));
+            obj.transform.SetParent(parent, false);
+            SetAnchors(obj, min, max);
+            var tmp = obj.AddComponent<TextMeshProUGUI>();
+            tmp.text = text; tmp.fontSize = size; tmp.color = color;
+            tmp.alignment = TextAlignmentOptions.Center;
+            return tmp;
+        }
+        private static void SetAnchors(GameObject obj, Vector2 min, Vector2 max)
+        {
+            if (!obj.TryGetComponent<RectTransform>(out var rt))
+                rt = obj.AddComponent<RectTransform>();
+            rt.anchorMin = min; rt.anchorMax = max;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+        }
+    }
+}
+#endif
