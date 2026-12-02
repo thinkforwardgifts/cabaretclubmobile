@@ -227,6 +227,7 @@ namespace CabaretClub.Core
             isShiftRunning = false;
             if (progression != null)
             {
+                progression.shiftsCompleted++;
                 progression.BumpChallenge("c2", 1);
                 if (totalShiftRevenue > progression.bestShiftRecord)
                     progression.bestShiftRecord = totalShiftRevenue;

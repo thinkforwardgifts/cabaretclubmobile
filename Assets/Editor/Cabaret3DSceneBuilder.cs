@@ -149,6 +149,29 @@ namespace CabaretClub.Editor
             CreateButton(hudObj.transform, "UpgradesBtn", "Club", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.74f, 0.15f), new Vector2(0.79f, 0.85f)).onClick.AddListener(fullUI.OpenClubUpgrades);
             CreateButton(hudObj.transform, "DateBtn", "Date!", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.795f, 0.15f), new Vector2(0.85f, 0.85f)).onClick.AddListener(fullUI.OpenTrainingDate);
 
+            // Club Office Start Screen (Players start here before opening the 3D floor)
+            var officePanel = CreatePanel(canvasObj.transform, "ClubOfficeScreen", new Color(0.08f, 0.02f, 0.14f, 0.94f));
+            SetAnchors(officePanel, new Vector2(0.08f, 0.10f), new Vector2(0.92f, 0.90f));
+            var office = officePanel.AddComponent<ClubOfficeScreen>();
+            office.officeRoot = officePanel;
+            office.gameManager = gm;
+            office.progression = gm.progression;
+            office.fullUI = fullUI;
+
+            CreateText(officePanel.transform, "ClubTitle", "CLUB VELVET — OFFICE", 44, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.82f), new Vector2(0.9f, 0.96f));
+            office.officeStatsText = CreateText(officePanel.transform, "Stats", "Club Cash: ¥0 · Fans: 100 · Shifts: 0", 24, Color.cyan, new Vector2(0.1f, 0.72f), new Vector2(0.9f, 0.81f));
+
+            office.openClubBtn = CreateButton(officePanel.transform, "OpenClubBtn", "OPEN FOR BUSINESS!", new Color(0.95f, 0.15f, 0.50f), new Vector2(0.25f, 0.48f), new Vector2(0.75f, 0.66f));
+            office.barBtn      = CreateButton(officePanel.transform, "OfficeBarBtn", "Bar & Smokes (Shift 1+)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.10f, 0.24f), new Vector2(0.35f, 0.40f));
+            office.barBtn.onClick.AddListener(fullUI.OpenInventory);
+            office.upgradesBtn = CreateButton(officePanel.transform, "OfficeUpBtn", "Club Upgrades (Shift 2+)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.375f, 0.24f), new Vector2(0.625f, 0.40f));
+            office.upgradesBtn.onClick.AddListener(fullUI.OpenClubUpgrades);
+            office.leaguesBtn  = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "10 Leagues (Shift 3+)", new Color(0.85f, 0.60f, 0f), new Vector2(0.65f, 0.24f), new Vector2(0.90f, 0.40f));
+            office.leaguesBtn.onClick.AddListener(fullUI.OpenLeagues);
+            office.dateBtn     = CreateButton(officePanel.transform, "OfficeDateBtn", "Special Training (3D Date!)", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.30f, 0.06f), new Vector2(0.70f, 0.20f));
+            office.dateBtn.onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenTrainingDate(); });
+            fullUI.closeSummaryBtn.onClick.AddListener(office.ShowOffice);
+
             // Hand-Signal 6-Button Popup
             var signalPopupObj = CreatePanel(canvasObj.transform, "HandSignalPopup", new Color(0.12f, 0.03f, 0.20f, 0.96f));
             SetAnchors(signalPopupObj, new Vector2(0.30f, 0.26f), new Vector2(0.70f, 0.78f));
@@ -278,6 +301,33 @@ namespace CabaretClub.Editor
                 vis.customerMover = cust.AddComponent<ClubNPCMover>();
                 vis.hostessMover = host.AddComponent<ClubNPCMover>();
                 vis.lampRenderer = lamp.GetComponent<Renderer>();
+
+                // Floating World-Space Booth HUD (Mood, Timer, ◎/○/△/✕, ! Bubble, +¥ Cash)
+                var whudObj = new GameObject($"BoothHUD_{i + 1}", typeof(RectTransform));
+                whudObj.transform.SetParent(boothObj.transform, false);
+                whudObj.transform.localPosition = new Vector3(0f, 2.5f, 0f);
+                whudObj.transform.localScale = Vector3.one * 0.012f;
+                var wCanvas = whudObj.AddComponent<Canvas>();
+                wCanvas.renderMode = RenderMode.WorldSpace;
+                whudObj.GetComponent<RectTransform>().sizeDelta = new Vector2(260, 130);
+
+                var wPanel = CreatePanel(whudObj.transform, "Bg", new Color(0.10f, 0.03f, 0.18f, 0.85f));
+                SetAnchors(wPanel, Vector2.zero, Vector2.one);
+                var tui = boothObj.AddComponent<TableUI>();
+                tui.statusLabel = CreateText(wPanel.transform, "Label", $"Booth {tc.tableNumber}", 20, Color.white, new Vector2(0.05f, 0.45f), new Vector2(0.95f, 0.95f));
+                tui.moodBar = CreateSlider(wPanel.transform, "Mood", Color.green, new Vector2(0.06f, 0.24f), new Vector2(0.94f, 0.38f));
+                tui.sessionProgressBar = CreateSlider(wPanel.transform, "Prog", Color.cyan, new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.18f));
+                tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 26, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.8f), new Vector2(0.9f, 1.3f));
+                var urgent = CreatePanel(wPanel.transform, "Urgent", Color.red);
+                SetAnchors(urgent, new Vector2(0.84f, 0.72f), new Vector2(0.98f, 0.98f));
+                CreateText(urgent.transform, "Bang", "!", 20, Color.white, Vector2.zero, Vector2.one);
+                tui.urgentBadge = urgent;
+
+                var whud = whudObj.AddComponent<BoothWorldHUD>();
+                whud.table = tc;
+                whud.benchUI = bench;
+                whud.tableUI = tui;
+                whud.compatibilityBadge = CreateText(wPanel.transform, "Compat", "◎", 34, Color.yellow, new Vector2(0.02f, 0.68f), new Vector2(0.24f, 0.98f));
             }
 
             Selection.activeGameObject = cam.gameObject;

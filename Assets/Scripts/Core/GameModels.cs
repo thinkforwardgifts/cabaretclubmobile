@@ -9,7 +9,9 @@ namespace CabaretClub.Core
         Sexy,
         Beauty,
         Cute,
-        Funny
+        Funny,
+        Classy,
+        Wild
     }
 
     public enum ServiceStat
@@ -44,6 +46,8 @@ namespace CabaretClub.Core
         public int beauty;
         public int cute;
         public int funny;
+        public int classy = 60;
+        public int wild = 60;
 
         public int talk;
         public int party;
@@ -56,6 +60,8 @@ namespace CabaretClub.Core
             AppealTrait.Beauty => beauty,
             AppealTrait.Cute => cute,
             AppealTrait.Funny => funny,
+            AppealTrait.Classy => classy,
+            AppealTrait.Wild => wild,
             _ => 0
         };
     }

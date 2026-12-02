@@ -403,7 +403,7 @@
       <h3 style="margin:0;color:var(--gold)" id="summaryTitle">Shift Complete!</h3>
       <div id="summaryBody" style="margin:12px 0;line-height:1.7;font-size:0.9rem"></div>
       <div style="display:flex;justify-content:flex-end">
-        <button class="btn btn-primary" onclick="closeModal('shiftSummaryModal')">Continue</button>
+        <button class="btn btn-primary" onclick="closeModal('shiftSummaryModal'); refreshOfficeLocks(); document.getElementById('officeModal').classList.add('open');">Back to Club Office</button>
       </div>
     </div>
   </div>
@@ -428,6 +428,26 @@
         <button class="btn" onclick="closeModal('challengesModal')">Done</button>
       </div>
       <div id="challengesList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- CLUB OFFICE START SCREEN -->
+  <div class="modal-backdrop open" id="officeModal">
+    <div class="modal" style="max-width:620px;text-align:center">
+      <h2 style="margin:0;color:var(--gold);letter-spacing:1px">CLUB VELVET — OFFICE</h2>
+      <p style="color:var(--muted);font-size:0.84rem;margin:6px 0 12px" id="officeStatusLine">Cash: ¥0 · Fans: 100 · Shifts: 0</p>
+      <button class="btn btn-primary" style="width:100%;padding:13px;font-size:1.05rem;margin-bottom:12px" onclick="closeModal('officeModal'); startShift();">OPEN FOR BUSINESS! (Start Shift)</button>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        <button class="btn" onclick="openLineup()">Lineup</button>
+        <button class="btn" onclick="openDressUp()">Dress-Up (Platinum)</button>
+        <button class="btn" id="offBarBtn" onclick="openInventory()">Bar & Smokes</button>
+        <button class="btn" id="offTrainBtn" onclick="openTraining()">Training</button>
+        <button class="btn" id="offUpBtn" onclick="openClubUpgrades()">Club Upgrades</button>
+        <button class="btn" id="offMktBtn" onclick="openDistricts()">Marketing & Fans</button>
+        <button class="btn" id="offRecruitBtn" onclick="openRecruit()">Recruit (25 Girls)</button>
+        <button class="btn" id="offChalBtn" onclick="openChallenges()">Challenges</button>
+        <button class="btn btn-gold" id="offLeagueBtn" onclick="openRivals()">10 Leagues</button>
+      </div>
     </div>
   </div>
 
@@ -459,7 +479,7 @@
   </div>
 
 <script>
-const TRAITS = ['Sexy', 'Beauty', 'Cute', 'Funny'];
+const TRAITS = ['Sexy', 'Beauty', 'Cute', 'Funny', 'Classy', 'Wild'];
 const SIGNALS = ['Guest Glass', "Lady's Glass", 'Ice', 'Ashtray', 'Menu', 'Towel'];
 const SIGNAL_ICONS = {
   'Guest Glass': '🥃', "Lady's Glass": '🍸', 'Ice': '🧊',
@@ -567,6 +587,26 @@ const VIP_REGULARS = [
 
 let endlessWins = 0;
 let bestShiftRecord = 0;
+let shiftsCompleted = 0;
+
+function refreshOfficeLocks() {
+  const setLock = (id, unlocked, reqLabel) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.disabled = !unlocked;
+    if (!unlocked && !el.dataset.base) el.dataset.base = el.textContent;
+    if (el.dataset.base) el.textContent = unlocked ? el.dataset.base : `${el.dataset.base} (${reqLabel})`;
+  };
+  setLock('offBarBtn', shiftsCompleted >= 1, 'Shift 1+');
+  setLock('offTrainBtn', shiftsCompleted >= 1, 'Shift 1+');
+  setLock('offUpBtn', shiftsCompleted >= 2, 'Shift 2+');
+  setLock('offMktBtn', shiftsCompleted >= 2, 'Shift 2+');
+  setLock('offRecruitBtn', shiftsCompleted >= 3, 'Shift 3+');
+  setLock('offChalBtn', shiftsCompleted >= 3, 'Shift 3+');
+  setLock('offLeagueBtn', shiftsCompleted >= 3, 'Shift 3+');
+  const st = document.getElementById('officeStatusLine');
+  if (st) st.textContent = `Cash: ¥${totalMoney.toLocaleString()} · Fans: ${totalFans.toLocaleString()} · Shifts: ${shiftsCompleted}`;
+}
 
 function bumpChallenge(id, amt = 1) {
   const c = CHALLENGES.find(x => x.id === id);
@@ -755,11 +795,11 @@ const tables = Array.from({ length: 12 }, (_, i) => ({
 }));
 
 function effectiveStats(h) {
-  const s = { ...h.stats };
+  const s = { Classy: 55, Wild: 55, ...h.stats };
   if (h.tier !== 'Platinum') return s;
   WARDROBE.forEach(item => {
     if (h[item.slot] === item.name) {
-      TRAITS.forEach(t => s[t] = Math.max(0, Math.min(100, s[t] + item.mod[t])));
+      TRAITS.forEach(t => s[t] = Math.max(0, Math.min(100, s[t] + (item.mod[t] || 0))));
     }
   });
   return s;
@@ -895,7 +935,7 @@ function spawnGuest() {
   const base = tier === 'Mega-Rich' ? 25000 : tier === 'Wealthy' ? 12000 : 5000;
   const trait = (activeRival && Math.random() < 0.6)
     ? activeRival.specialty
-    : TRAITS[Math.floor(Math.random()*4)];
+    : TRAITS[Math.floor(Math.random()*TRAITS.length)];
   // 25% chance any guest specifically requests (nominates) a hostess in your lineup!
   const lineup = shiftLineup();
   const reqHostess = (lineup.length > 0 && Math.random() < 0.25)
@@ -1802,6 +1842,7 @@ function endShiftCleanup() {
   });
   totalMoney = Math.max(0, totalMoney - payroll);
 
+  shiftsCompleted += 1;
   bumpChallenge('c2', 1);
   if (shiftEarnings > bestShiftRecord) bestShiftRecord = shiftEarnings;
   let rivalText = '';
@@ -1901,7 +1942,7 @@ function openRecruit() {
 
 function saveGame() {
   localStorage.setItem('cabaret_save_v1', JSON.stringify({
-    totalMoney, totalFans, paidUnlocked,
+    totalMoney, totalFans, paidUnlocked, shiftsCompleted, endlessWins, bestShiftRecord,
     unlocked: Array.from(unlockedItems),
     ownedDistricts: DISTRICTS.filter(d=>d.owned).map(d=>d.id),
     boughtMarketing: MARKETING.filter(m=>m.bought).map(m=>m.id),
@@ -1919,6 +1960,9 @@ function loadGame() {
     const d = JSON.parse(raw);
     totalMoney = d.totalMoney || 0; displayedMoney = totalMoney;
     totalFans = d.totalFans || 100;
+    shiftsCompleted = d.shiftsCompleted || 0;
+    endlessWins = d.endlessWins || 0;
+    bestShiftRecord = d.bestShiftRecord || 0;
     if (d.paidUnlocked) togglePaidTier();
     (d.unlocked || []).forEach(u => unlockedItems.add(u));
     (d.ownedDistricts || []).forEach(id => { const dist = DISTRICTS.find(x=>x.id===id); if (dist) dist.owned = true; });
@@ -1956,6 +2000,7 @@ function resetSave() {
 }
 
 loadGame();
+refreshOfficeLocks();
 updateTrainingAlert();
 buildTableGrid(); renderTables(); renderBench();
 requestAnimationFrame(loop);

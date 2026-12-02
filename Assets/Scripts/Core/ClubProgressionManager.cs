@@ -15,8 +15,13 @@ namespace CabaretClub.Core
         [Header("Economy & Fans")]
         public int clubCash = 0;
         public int totalFans = 100;
+        public int shiftsCompleted = 0;
         public int endlessWins = 0;
         public int bestShiftRecord = 0;
+
+        public bool IsBarUnlocked => shiftsCompleted >= 1;
+        public bool IsUpgradesUnlocked => shiftsCompleted >= 2;
+        public bool IsLeaguesUnlocked => shiftsCompleted >= 3;
 
         [Header("Systems")]
         public List<InventoryItem> inventory = new List<InventoryItem>();
