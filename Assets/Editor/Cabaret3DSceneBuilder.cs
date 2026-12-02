@@ -349,17 +349,17 @@ namespace CabaretClub.Editor
             canvasObj.AddComponent<GraphicRaycaster>();
             canvasObj.AddComponent<MobileSafeAreaAndQuality>();
 
-            var hudObj = CreatePanel(canvasObj.transform, "TopHUD", new Color(0.11f, 0.03f, 0.16f, 0.90f));
-            SetAnchors(hudObj, new Vector2(0, 0.88f), new Vector2(1, 1));
+            var hudObj = CreatePanel(canvasObj.transform, "TopHUD", new Color(1f, 1f, 1f, 0.92f), "UI/Panel_Glass");
+            SetAnchors(hudObj, new Vector2(0.01f, 0.885f), new Vector2(0.99f, 0.985f));
             var hud = hudObj.AddComponent<ShiftHudUI>();
             hud.gameManager = gm;
-            hud.moneyText = CreateText(hudObj.transform, "MoneyText", "¥0", 38, new Color(1f, 0.84f, 0f), new Vector2(0.02f, 0.1f), new Vector2(0.18f, 0.9f));
-            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "02:00", 24, Color.cyan, new Vector2(0.19f, 0.5f), new Vector2(0.32f, 0.95f));
-            hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", Color.cyan, new Vector2(0.19f, 0.15f), new Vector2(0.32f, 0.45f));
-            hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.18f, 0.58f), new Vector2(0.34f, 0.15f), new Vector2(0.50f, 0.55f));
-            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER!", new Color(1f, 0.72f, 0f), new Vector2(0.51f, 0.15f), new Vector2(0.61f, 0.85f));
+            hud.moneyText = CreateText(hudObj.transform, "MoneyText", "¥0", 36, new Color(1f, 0.84f, 0f), new Vector2(0.015f, 0.08f), new Vector2(0.17f, 0.92f));
+            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "02:00", 22, new Color(1f, 0.95f, 0.85f), new Vector2(0.18f, 0.48f), new Vector2(0.30f, 0.94f));
+            hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", new Color(0.22f, 0.82f, 1f), new Vector2(0.18f, 0.14f), new Vector2(0.30f, 0.44f));
+            hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.18f, 0.34f), new Vector2(0.32f, 0.18f), new Vector2(0.49f, 0.56f));
+            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER!", Color.white, new Vector2(0.50f, 0.14f), new Vector2(0.60f, 0.86f), "UI/Btn_Gold");
 
-            var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start Shift", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.86f, 0.15f), new Vector2(0.98f, 0.85f));
+            var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start Shift", Color.white, new Vector2(0.86f, 0.14f), new Vector2(0.985f, 0.86f), "UI/Btn_NeonPink");
             startBtn.onClick.AddListener(() => { camCtrl.cinematicShowcase = false; gm.StartShift(); });
 
             // FEVER TIME!! Slash Banner (1.8s celebration)
@@ -409,10 +409,10 @@ namespace CabaretClub.Editor
             summaryModal.SetActive(false);
 
             // Top HUD Management Buttons (Leagues, Bar, Upgrades, Date)
-            CreateButton(hudObj.transform, "LeaguesBtn", "Leagues", new Color(0.85f, 0.60f, 0f), new Vector2(0.62f, 0.15f), new Vector2(0.68f, 0.85f)).onClick.AddListener(fullUI.OpenLeagues);
-            CreateButton(hudObj.transform, "BarBtn", "Bar", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.685f, 0.15f), new Vector2(0.735f, 0.85f)).onClick.AddListener(fullUI.OpenInventory);
-            CreateButton(hudObj.transform, "UpgradesBtn", "Club", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.74f, 0.15f), new Vector2(0.79f, 0.85f)).onClick.AddListener(fullUI.OpenClubUpgrades);
-            CreateButton(hudObj.transform, "DateBtn", "Date!", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.795f, 0.15f), new Vector2(0.85f, 0.85f)).onClick.AddListener(fullUI.OpenTrainingDate);
+            CreateButton(hudObj.transform, "LeaguesBtn", "Leagues", Color.white, new Vector2(0.615f, 0.14f), new Vector2(0.675f, 0.86f), "UI/Btn_Gold").onClick.AddListener(fullUI.OpenLeagues);
+            CreateButton(hudObj.transform, "BarBtn", "Bar", Color.white, new Vector2(0.68f, 0.14f), new Vector2(0.732f, 0.86f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenInventory);
+            CreateButton(hudObj.transform, "UpgradesBtn", "Club", Color.white, new Vector2(0.737f, 0.14f), new Vector2(0.79f, 0.86f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenClubUpgrades);
+            CreateButton(hudObj.transform, "DateBtn", "Date!", Color.white, new Vector2(0.795f, 0.14f), new Vector2(0.852f, 0.86f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenTrainingDate);
 
             // Club Office Management Hub (Yakuza Velvet & Gold 2x2 Grid + Bottom Nav, live 3D club on right)
             var officePanel = CreatePanel(canvasObj.transform, "ClubOfficeScreen", new Color(1f, 1f, 1f, 0.94f), "UI/Panel_Glass");
@@ -576,10 +576,10 @@ namespace CabaretClub.Editor
             signalPopup.progression = gm.progression;
             signalPopupObj.SetActive(false);
 
-            // Pan Left / Right 3D Camera Buttons
-            var panLeftBtn = CreateButton(canvasObj.transform, "PanLeftBtn", "<", new Color(0.25f, 0.08f, 0.35f, 0.85f), new Vector2(0.01f, 0.45f), new Vector2(0.05f, 0.55f));
+            // Pan Left / Right 3D Camera Buttons (Positioned clear of the Left Hostess Column)
+            var panLeftBtn = CreateButton(canvasObj.transform, "PanLeftBtn", "<", Color.white, new Vector2(0.19f, 0.45f), new Vector2(0.225f, 0.55f), "UI/Btn_DarkGlass");
             panLeftBtn.onClick.AddListener(camCtrl.PanLeft);
-            var panRightBtn = CreateButton(canvasObj.transform, "PanRightBtn", ">", new Color(0.25f, 0.08f, 0.35f, 0.85f), new Vector2(0.95f, 0.45f), new Vector2(0.99f, 0.55f));
+            var panRightBtn = CreateButton(canvasObj.transform, "PanRightBtn", ">", Color.white, new Vector2(0.955f, 0.45f), new Vector2(0.99f, 0.55f), "UI/Btn_DarkGlass");
             panRightBtn.onClick.AddListener(camCtrl.PanRight);
 
             // Left Vertical Hostess Column (Leaves center & right 3D club wide open!)

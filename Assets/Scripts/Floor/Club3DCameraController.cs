@@ -11,9 +11,9 @@ namespace CabaretClub.Floor
     public class Club3DCameraController : MonoBehaviour
     {
         public ClubTierConfig tierConfig;
-        public Vector3 leftWingCamPos = new Vector3(-6f, 11f, -10f);
-        public Vector3 rightWingCamPos = new Vector3(12f, 11f, -10f);
-        public Quaternion gameplayRot = Quaternion.Euler(42f, 0f, 0f);
+        public Vector3 leftWingCamPos = new Vector3(-7.8f, 8.6f, -9.8f);
+        public Vector3 rightWingCamPos = new Vector3(10.5f, 8.6f, -9.8f);
+        public Quaternion gameplayRot = Quaternion.Euler(34f, 6f, 0f);
         public bool cinematicShowcase = true;
         public float panSpeed = 6f;
 
