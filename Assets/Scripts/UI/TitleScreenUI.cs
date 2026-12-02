@@ -12,6 +12,7 @@ namespace CabaretClub.UI
     public class TitleScreenUI : MonoBehaviour
     {
         public GameObject titleRoot;
+        public GameObject titleWorldRoot;
         public GameObject introRoot;
         public ClubOfficeScreen clubOffice;
         public ClubProgressionManager progression;
@@ -20,6 +21,8 @@ namespace CabaretClub.UI
 
         public Button continueBtn;
         public Button newGameBtn;
+        public WorldButton3D continuePlaque3D;
+        public WorldButton3D newGamePlaque3D;
         public Button nextIntroBtn;
         public Button skipIntroBtn;
         public TMP_Text introBodyText;
@@ -46,7 +49,13 @@ namespace CabaretClub.UI
                 continueBtn.gameObject.SetActive(hasSave);
                 continueBtn.onClick.AddListener(EnterOffice);
             }
+            if (continuePlaque3D != null)
+            {
+                continuePlaque3D.gameObject.SetActive(hasSave);
+                continuePlaque3D.onClick.AddListener(EnterOffice);
+            }
             if (newGameBtn != null) newGameBtn.onClick.AddListener(StartNewGame);
+            if (newGamePlaque3D != null) newGamePlaque3D.onClick.AddListener(StartNewGame);
             if (nextIntroBtn != null) nextIntroBtn.onClick.AddListener(AdvanceIntro);
             if (skipIntroBtn != null) skipIntroBtn.onClick.AddListener(EnterOffice);
 
@@ -59,6 +68,7 @@ namespace CabaretClub.UI
             PlayerPrefs.Save();
             introStep = 0;
             if (titleRoot != null) titleRoot.SetActive(false);
+            if (titleWorldRoot != null) titleWorldRoot.SetActive(false);
             if (introRoot != null) introRoot.SetActive(true);
             ShowIntroSlide();
         }
@@ -81,6 +91,7 @@ namespace CabaretClub.UI
         private void EnterOffice()
         {
             if (titleRoot != null) titleRoot.SetActive(false);
+            if (titleWorldRoot != null) titleWorldRoot.SetActive(false);
             if (introRoot != null) introRoot.SetActive(false);
             if (clubOffice != null) clubOffice.ShowOffice();
         }

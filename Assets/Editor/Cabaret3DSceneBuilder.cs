@@ -105,6 +105,15 @@ namespace CabaretClub.Editor
             CreateCylinder(room.transform, "StageGoldRim", new Vector3(0f, 0.06f, 2.8f), new Vector3(4.65f, 0.06f, 4.65f), new Color(1f, 0.82f, 0.18f), metallic: 0.92f, smoothness: 0.82f, emission: 0.35f);
             CreateTexturedBox(room.transform, "StageCurtainL", new Vector3(-3.8f, 3.2f, 8.2f), new Vector3(2.4f, 6.4f, 0.6f), "velvet", new Vector2(2f, 4f), smoothness: 0.25f);
             CreateTexturedBox(room.transform, "StageCurtainR", new Vector3(9.8f, 3.2f, 8.2f), new Vector3(2.4f, 6.4f, 0.6f), "velvet", new Vector2(2f, 4f), smoothness: 0.25f);
+
+            // In-World 3D Marquee Sign above Stage
+            var marquee = new GameObject("TitleSign3D");
+            marquee.transform.SetParent(room.transform, false);
+            marquee.transform.localPosition = new Vector3(0f, 4.15f, 6.2f);
+            CreateBox(marquee.transform, "MarqueeBacking", Vector3.zero, new Vector3(7.6f, 1.85f, 0.22f), new Color(0.12f, 0.02f, 0.06f), metallic: 0.25f, smoothness: 0.6f);
+            CreateBox(marquee.transform, "MarqueeGoldFrame", new Vector3(0f, 0f, 0.03f), new Vector3(7.85f, 2.08f, 0.14f), new Color(1f, 0.82f, 0.18f), metallic: 0.92f, smoothness: 0.82f, emission: 0.45f);
+            CreateWorldText(marquee.transform, "SignTitle", "KING OF CABARET", new Vector3(0f, 0.28f, -0.14f), 6.2f, new Color(1f, 0.86f, 0.18f));
+            CreateWorldText(marquee.transform, "SignSub", "NIGHTLIFE EMPIRE 3D", new Vector3(0f, -0.45f, -0.14f), 2.8f, new Color(1f, 0.95f, 0.85f));
             CreateTexturedBox(room.transform, "BackWall", new Vector3(3f, 3.2f, 9.2f), new Vector3(46f, 7.2f, 0.5f), "wood", new Vector2(12f, 2f), metallic: 0.05f, smoothness: 0.45f);
             CreateTexturedBox(room.transform, "LeftWall", new Vector3(-19.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.45f);
             CreateTexturedBox(room.transform, "RightWall", new Vector3(25.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.45f);
@@ -438,7 +447,17 @@ namespace CabaretClub.Editor
                 19, Color.white, new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.80f));
             CreateButton(creditsPanel.transform, "CloseCredits", "Close", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.35f, 0.05f), new Vector2(0.65f, 0.17f)).onClick.AddListener(() => creditsPanel.SetActive(false));
             creditsPanel.SetActive(false);
-            CreateButton(menuGroupObj.transform, "CreditsBtn", "Credits & Licenses", Color.white, new Vector2(0.40f, 0.03f), new Vector2(0.60f, 0.09f), "UI/Btn_DarkGlass").onClick.AddListener(() => creditsPanel.SetActive(true));
+            // Hide flat 2D title overlays so the 3D Marquee & 3D Carpet Plaques present the menu in-world!
+            logoBanner.SetActive(false);
+            menuGroupObj.SetActive(false);
+
+            var titleWorldRoot = new GameObject("TitlePlaques3D");
+            titleWorldRoot.transform.SetParent(room.transform, false);
+            titleUI.titleWorldRoot = titleWorldRoot;
+            titleUI.continuePlaque3D = Create3DPlaque(titleWorldRoot.transform, "ContinuePlaque3D", "CONTINUE", new Vector3(0f, 0.20f, -1.1f), new Vector3(2.3f, 0.55f, 0.12f), new Color(0.88f, 0.66f, 0.10f), Color.white);
+            titleUI.newGamePlaque3D  = Create3DPlaque(titleWorldRoot.transform, "StartPlaque3D", "START GAME", new Vector3(0f, 0.20f, -2.0f), new Vector3(2.5f, 0.62f, 0.14f), new Color(0.75f, 0.08f, 0.26f), new Color(1f, 0.88f, 0.25f));
+            var creditsPlaque3D      = Create3DPlaque(titleWorldRoot.transform, "CreditsPlaque3D", "CREDITS & LICENSES", new Vector3(0f, 0.16f, -2.9f), new Vector3(2.1f, 0.42f, 0.10f), new Color(0.14f, 0.05f, 0.10f), new Color(1f, 0.92f, 0.72f));
+            creditsPlaque3D.onClick.AddListener(() => creditsPanel.SetActive(true));
 
             var introPanel = CreatePanel(canvasObj.transform, "IntroScreen", new Color(1f, 1f, 1f, 0.88f), "UI/Panel_Glass");
             SetAnchors(introPanel, new Vector2(0.08f, 0.05f), new Vector2(0.92f, 0.36f));
@@ -897,6 +916,34 @@ namespace CabaretClub.Editor
                 if (t.name == "J_Bip_L_UpperArm") t.localRotation *= Quaternion.Euler(0f, 0f, 65f);
                 else if (t.name == "J_Bip_R_UpperArm") t.localRotation *= Quaternion.Euler(0f, 0f, -65f);
             }
+        }
+        private static void CreateWorldText(Transform p, string n, string txt, Vector3 pos, float size, Color c)
+        {
+            var go = new GameObject(n);
+            go.transform.SetParent(p, false);
+            go.transform.localPosition = pos;
+            var tmp = go.AddComponent<TextMeshPro>();
+            tmp.text = txt;
+            tmp.fontSize = size;
+            tmp.color = c;
+            tmp.fontStyle = FontStyles.Bold;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.rectTransform.sizeDelta = new Vector2(7.4f, 1.2f);
+        }
+        private static WorldButton3D Create3DPlaque(Transform p, string n, string label, Vector3 pos, Vector3 size, Color bodyCol, Color textCol)
+        {
+            var root = new GameObject(n);
+            root.transform.SetParent(p, false);
+            root.transform.localPosition = pos;
+            root.transform.localRotation = Quaternion.Euler(24f, 0f, 0f);
+            var body = CreateBox(root.transform, "PlaqueBody", Vector3.zero, size, bodyCol, metallic: 0.35f, smoothness: 0.65f, emission: 0.18f);
+            CreateBox(root.transform, "PlaqueGoldRim", new Vector3(0f, 0f, 0.02f), new Vector3(size.x + 0.12f, size.y + 0.12f, size.z * 0.7f), new Color(1f, 0.84f, 0.2f), metallic: 0.92f, smoothness: 0.82f, emission: 0.35f);
+            CreateWorldText(root.transform, "Label", label, new Vector3(0f, 0f, -size.z * 0.6f), 2.4f, textCol);
+            var col = root.AddComponent<BoxCollider>();
+            col.size = new Vector3(size.x + 0.2f, size.y + 0.2f, 0.3f);
+            var wb = root.AddComponent<WorldButton3D>();
+            wb.glowTarget = body.GetComponent<Renderer>();
+            return wb;
         }
     }
 }
