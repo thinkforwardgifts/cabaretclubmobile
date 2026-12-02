@@ -526,20 +526,21 @@ namespace CabaretClub.Editor
             rosterUI.contentContainer = content.transform;
             rosterModal.SetActive(false);
 
-            var summaryModal = CreatePanel(canvasObj.transform, "ShiftSummaryModal", new Color(0.10f, 0.02f, 0.18f, 0.96f));
-            SetAnchors(summaryModal, new Vector2(0.28f, 0.25f), new Vector2(0.72f, 0.80f));
+            var summaryModal = CreatePanel(canvasObj.transform, "ShiftSummaryModal", Color.white, "UI/Studio_HairlineBox");
+            SetAnchors(summaryModal, new Vector2(0.26f, 0.22f), new Vector2(0.74f, 0.82f));
             fullUI.summaryModalRoot = summaryModal;
-            CreateText(summaryModal.transform, "Title", "Shift Complete!", 34, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.80f), new Vector2(0.9f, 0.95f));
-            fullUI.summaryBodyText = CreateText(summaryModal.transform, "Body", "", 22, Color.white, new Vector2(0.08f, 0.30f), new Vector2(0.92f, 0.78f));
-            fullUI.doubleCashAdBtn = CreateButton(summaryModal.transform, "DoubleAdBtn", "2x Cash (Ad / VIP)", new Color(0.85f, 0.60f, 0f), new Vector2(0.08f, 0.06f), new Vector2(0.56f, 0.22f));
-            fullUI.closeSummaryBtn = CreateButton(summaryModal.transform, "CloseSummary", "Continue", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.60f, 0.06f), new Vector2(0.92f, 0.22f));
+            CreateText(summaryModal.transform, "Title", "SHIFT COMPLETE", 36, new Color(1f, 0.86f, 0.18f), new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.96f));
+            CreateGoldRule(summaryModal.transform, "SumRule", new Vector2(0.10f, 0.80f), new Vector2(0.90f, 0.815f));
+            fullUI.summaryBodyText = CreateText(summaryModal.transform, "Body", "", 24, new Color(1f, 0.97f, 0.92f), new Vector2(0.08f, 0.28f), new Vector2(0.92f, 0.78f));
+            fullUI.doubleCashAdBtn = CreateButton(summaryModal.transform, "DoubleAdBtn", "2x Cash (Ad / VIP)", Color.white, new Vector2(0.06f, 0.06f), new Vector2(0.55f, 0.21f), "UI/Studio_SelectedRow", 21);
+            fullUI.closeSummaryBtn = CreateButton(summaryModal.transform, "CloseSummary", "Continue", Color.white, new Vector2(0.58f, 0.06f), new Vector2(0.94f, 0.21f), "UI/Studio_HairlineBox", 21);
             summaryModal.SetActive(false);
 
             // Top HUD kept 100% pure (Bar/Club/Date/Rivals live in Management Hub between shifts)
 
-            // Club Office Management Hub (Yakuza Velvet & Gold 2x2 Grid + Bottom Nav, live 3D club on right)
-            var officePanel = CreatePanel(canvasObj.transform, "ClubOfficeScreen", new Color(1f, 1f, 1f, 0.94f), "UI/Panel_Glass");
-            SetAnchors(officePanel, new Vector2(0.015f, 0.04f), new Vector2(0.47f, 0.96f));
+            // Club Office Management Hub (Crisp 1px Studio Hairline Box — zero smeared yellow borders!)
+            var officePanel = CreatePanel(canvasObj.transform, "ClubOfficeScreen", Color.white, "UI/Studio_HairlineBox");
+            SetAnchors(officePanel, new Vector2(0.02f, 0.04f), new Vector2(0.46f, 0.96f));
             var office = officePanel.AddComponent<ClubOfficeScreen>();
             office.officeRoot = officePanel;
             office.gameManager = gm;
@@ -547,7 +548,7 @@ namespace CabaretClub.Editor
             office.fullUI = fullUI;
 
             // Shift-Opening Cutscene ("Lights On -> Floor Sweep -> OPEN FOR BUSINESS!")
-            var openBanner = CreatePanel(canvasObj.transform, "OpenShiftBanner", Color.white, "UI/Panel_Glass");
+            var openBanner = CreatePanel(canvasObj.transform, "OpenShiftBanner", Color.white, "UI/Studio_HairlineBox");
             SetAnchors(openBanner, new Vector2(0.18f, 0.42f), new Vector2(0.82f, 0.58f));
             var obCg = openBanner.AddComponent<CanvasGroup>();
             obCg.alpha = 0f;
@@ -557,18 +558,19 @@ namespace CabaretClub.Editor
             openCut.cameraController = camCtrl;
             openCut.bannerGroup = obCg;
             openCut.bannerText = obTxt;
-            // First-Time Interactive Gameplay Tutorial Modal (Yakuza 0 Style — pure gameplay, no story dialogue)
-            var tutModal = CreatePanel(canvasObj.transform, "GameplayTutorialModal", Color.white, "UI/Panel_Glass");
-            SetAnchors(tutModal, new Vector2(0.18f, 0.14f), new Vector2(0.82f, 0.86f));
+            // First-Time Interactive Gameplay Tutorial Modal (Yakuza 0 Style — crisp Studio frame & 24px readable text)
+            var tutModal = CreatePanel(canvasObj.transform, "GameplayTutorialModal", Color.white, "UI/Studio_HairlineBox");
+            SetAnchors(tutModal, new Vector2(0.16f, 0.12f), new Vector2(0.84f, 0.88f));
             var tutUI = tutModal.AddComponent<GameplayTutorialUI>();
             tutUI.panelRoot = tutModal;
-            tutUI.titleText = CreateText(tutModal.transform, "TutTitle", "Cabaret Club: Management Hub", 28, new Color(1f, 0.86f, 0.18f), new Vector2(0.05f, 0.84f), new Vector2(0.86f, 0.96f));
-            tutUI.closeBtn  = CreateButton(tutModal.transform, "CloseTut", "X", Color.white, new Vector2(0.89f, 0.86f), new Vector2(0.96f, 0.95f), "UI/Btn_NeonPink");
-            tutUI.bodyText  = CreateText(tutModal.transform, "TutBody", "", 21, new Color(1f, 0.96f, 0.90f), new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.82f));
+            tutUI.titleText = CreateText(tutModal.transform, "TutTitle", "Cabaret Club: Management Hub", 32, new Color(1f, 0.86f, 0.18f), new Vector2(0.05f, 0.84f), new Vector2(0.86f, 0.96f));
+            CreateGoldRule(tutModal.transform, "TutRule", new Vector2(0.05f, 0.825f), new Vector2(0.95f, 0.838f));
+            tutUI.closeBtn  = CreateButton(tutModal.transform, "CloseTut", "X", Color.white, new Vector2(0.90f, 0.86f), new Vector2(0.96f, 0.95f), "UI/Studio_SelectedRow", 22);
+            tutUI.bodyText  = CreateText(tutModal.transform, "TutBody", "", 24, new Color(1f, 0.97f, 0.92f), new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.80f));
             tutUI.bodyText.alignment = TextAlignmentOptions.TopLeft;
-            tutUI.prevBtn   = CreateButton(tutModal.transform, "PrevTut", "< PREV", Color.white, new Vector2(0.06f, 0.05f), new Vector2(0.28f, 0.17f), "UI/Btn_DarkGlass");
-            tutUI.pageText  = CreateText(tutModal.transform, "TutPage", "1 / 4", 18, new Color(1f, 0.84f, 0f), new Vector2(0.38f, 0.06f), new Vector2(0.62f, 0.16f));
-            tutUI.nextBtn   = CreateButton(tutModal.transform, "NextTut", "NEXT >", Color.white, new Vector2(0.72f, 0.05f), new Vector2(0.94f, 0.17f), "UI/Btn_Gold");
+            tutUI.prevBtn   = CreateButton(tutModal.transform, "PrevTut", "< PREV", Color.white, new Vector2(0.06f, 0.05f), new Vector2(0.28f, 0.17f), "UI/Studio_HairlineBox", 22);
+            tutUI.pageText  = CreateText(tutModal.transform, "TutPage", "1 / 4", 22, new Color(1f, 0.86f, 0.20f), new Vector2(0.38f, 0.06f), new Vector2(0.62f, 0.16f));
+            tutUI.nextBtn   = CreateButton(tutModal.transform, "NextTut", "NEXT >", Color.white, new Vector2(0.72f, 0.05f), new Vector2(0.94f, 0.17f), "UI/Studio_SelectedRow", 22);
             tutModal.SetActive(false);
             office.tutorialUI = tutUI;
 
@@ -578,43 +580,44 @@ namespace CabaretClub.Editor
             CreateButton(officePanel.transform, "TutHelpBtn", "? Guide", Color.white, new Vector2(0.73f, 0.695f), new Vector2(0.96f, 0.752f), "UI/Studio_SelectedRow", 19).onClick.AddListener(tutUI.OpenTutorial);
 
             // Bottom-Center 3-Line Rolling Event Log (Yakuza 0 Shift Activity Feed)
-            var logPanel = CreatePanel(canvasObj.transform, "ClubEventLog", Color.white, "UI/Yakuza_Frame");
-            SetAnchors(logPanel, new Vector2(0.47f, 0.03f), new Vector2(0.76f, 0.14f));
+            var logPanel = CreatePanel(canvasObj.transform, "ClubEventLog", Color.white, "UI/Studio_HairlineBox");
+            SetAnchors(logPanel, new Vector2(0.47f, 0.03f), new Vector2(0.76f, 0.15f));
             var logUI = logPanel.AddComponent<ClubEventLogUI>();
             logUI.gameManager = gm;
-            logUI.logText = CreateText(logPanel.transform, "LogTxt", "Club is open for business!", 14, new Color(1f, 0.96f, 0.90f), new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f));
+            logUI.logText = CreateText(logPanel.transform, "LogTxt", "Club is open for business!", 16, new Color(1f, 0.97f, 0.92f), new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f));
             logUI.logText.alignment = TextAlignmentOptions.TopLeft;
 
             office.openingCutscene = openCut;
 
-            CreateText(officePanel.transform, "ClubTitle", "KING OF CABARET\n<size=16><color=#FFD700>MANAGEMENT HUB</color></size>", 26, new Color(1f, 0.92f, 0.65f), new Vector2(0.04f, 0.86f), new Vector2(0.96f, 0.97f));
-            office.officeStatsText = CreateText(officePanel.transform, "Stats", "Club Cash: ¥0  ·  Fans: 100  ·  Shifts: 0", 19, new Color(1f, 0.84f, 0f), new Vector2(0.04f, 0.78f), new Vector2(0.96f, 0.86f));
+            CreateText(officePanel.transform, "ClubTitle", "KING OF CABARET\n<size=20><color=#FFD700>MANAGEMENT HUB</color></size>", 38, new Color(1f, 0.95f, 0.80f), new Vector2(0.04f, 0.84f), new Vector2(0.96f, 0.97f));
+            CreateGoldRule(officePanel.transform, "HubTitleRule", new Vector2(0.08f, 0.825f), new Vector2(0.92f, 0.835f));
+            office.officeStatsText = CreateText(officePanel.transform, "Stats", "Club Cash: ¥0  ·  Fans: 100  ·  Shifts: 0", 22, new Color(1f, 0.86f, 0.20f), new Vector2(0.04f, 0.76f), new Vector2(0.96f, 0.82f));
 
-            // 2x2 Hero Card Grid
-            var prepBtn = CreateButton(officePanel.transform, "OfficeLineupBtn", "PREPARE TO OPEN\n<size=14><color=#FFF5E4>Lineup & Fatigue</color></size>", Color.white, new Vector2(0.05f, 0.48f), new Vector2(0.485f, 0.75f), "UI/Card_Velvet");
+            // 2x2 Hero Card Grid (Crisp Studio_HairlineBox & Studio_SelectedRow + 24px/17px typography)
+            var prepBtn = CreateButton(officePanel.transform, "OfficeLineupBtn", "PREPARE TO OPEN\n<size=17><color=#E8D8C8>Lineup & Fatigue</color></size>", Color.white, new Vector2(0.04f, 0.45f), new Vector2(0.485f, 0.68f), "UI/Studio_HairlineBox", 23);
             prepBtn.onClick.AddListener(fullUI.OpenLineup);
             AddButtonIcon(prepBtn, "Icon_Heart");
 
-            office.openClubBtn = CreateButton(officePanel.transform, "OpenClubBtn", "OPEN FOR BUSINESS\n<size=14><color=#381000>Start Shift!</color></size>", Color.white, new Vector2(0.515f, 0.48f), new Vector2(0.95f, 0.75f), "UI/Btn_Gold");
+            office.openClubBtn = CreateButton(officePanel.transform, "OpenClubBtn", "OPEN FOR BUSINESS\n<size=17><color=#FFE8A0>Start 3-Min Shift</color></size>", Color.white, new Vector2(0.515f, 0.45f), new Vector2(0.96f, 0.68f), "UI/Studio_SelectedRow", 23);
             AddButtonIcon(office.openClubBtn, "Icon_Champagne");
 
-            office.leaguesBtn = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "RIVAL BATTLES\n<size=14><color=#FFF5E4>10 Cabaret Leagues</color></size>", Color.white, new Vector2(0.05f, 0.18f), new Vector2(0.485f, 0.45f), "UI/Card_Velvet");
+            office.leaguesBtn = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "RIVAL BATTLES\n<size=17><color=#E8D8C8>10 Cabaret Leagues</color></size>", Color.white, new Vector2(0.04f, 0.19f), new Vector2(0.485f, 0.42f), "UI/Studio_HairlineBox", 23);
             office.leaguesBtn.onClick.AddListener(fullUI.OpenLeagues);
             AddButtonIcon(office.leaguesBtn, "Icon_Crown");
 
-            var dressBtn = CreateButton(officePanel.transform, "OfficeDressBtn", "HOSTESS MAKEOVER\n<size=14><color=#FFF5E4>3D Dress-Up</color></size>", Color.white, new Vector2(0.515f, 0.18f), new Vector2(0.95f, 0.45f), "UI/Btn_NeonPink");
+            var dressBtn = CreateButton(officePanel.transform, "OfficeDressBtn", "HOSTESS MAKEOVER\n<size=17><color=#E8D8C8>3D Dress-Up</color></size>", Color.white, new Vector2(0.515f, 0.19f), new Vector2(0.96f, 0.42f), "UI/Studio_HairlineBox", 23);
             dressBtn.onClick.AddListener(fullUI.OpenDressUp);
             AddButtonIcon(dressBtn, "Icon_Dress");
 
-            // Bottom 4-Tab Navigation Bar (Recruit, Bar, Club, VIP)
-            CreateButton(officePanel.transform, "OfficeRecruitBtn", "Recruit", Color.white, new Vector2(0.04f, 0.03f), new Vector2(0.22f, 0.14f), "UI/Btn_DarkGlass").onClick.AddListener(fullUI.OpenRecruit);
-            office.barBtn = CreateButton(officePanel.transform, "OfficeBarBtn", "Bar", Color.white, new Vector2(0.235f, 0.03f), new Vector2(0.415f, 0.14f), "UI/Btn_DarkGlass");
+            // Bottom Navigation Bar (Clean 20px bold tabs)
+            CreateButton(officePanel.transform, "OfficeRecruitBtn", "Recruit", Color.white, new Vector2(0.04f, 0.03f), new Vector2(0.21f, 0.15f), "UI/Studio_HairlineBox", 20).onClick.AddListener(fullUI.OpenRecruit);
+            office.barBtn = CreateButton(officePanel.transform, "OfficeBarBtn", "Bar", Color.white, new Vector2(0.225f, 0.03f), new Vector2(0.395f, 0.15f), "UI/Studio_HairlineBox", 20);
             office.barBtn.onClick.AddListener(fullUI.OpenInventory);
-            office.upgradesBtn = CreateButton(officePanel.transform, "OfficeUpBtn", "Club", Color.white, new Vector2(0.43f, 0.03f), new Vector2(0.61f, 0.14f), "UI/Btn_DarkGlass");
+            office.upgradesBtn = CreateButton(officePanel.transform, "OfficeUpBtn", "Club", Color.white, new Vector2(0.41f, 0.03f), new Vector2(0.58f, 0.15f), "UI/Studio_HairlineBox", 20);
             office.upgradesBtn.onClick.AddListener(fullUI.OpenClubUpgrades);
-            office.dateBtn = CreateButton(officePanel.transform, "OfficeDateBtn", "Date!", Color.white, new Vector2(0.625f, 0.03f), new Vector2(0.79f, 0.14f), "UI/Btn_DarkGlass");
+            office.dateBtn = CreateButton(officePanel.transform, "OfficeDateBtn", "Date!", Color.white, new Vector2(0.595f, 0.03f), new Vector2(0.765f, 0.15f), "UI/Studio_HairlineBox", 20);
             office.dateBtn.onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenTrainingDate(); });
-            CreateButton(officePanel.transform, "OfficeVipBtn", "VIP", Color.white, new Vector2(0.805f, 0.03f), new Vector2(0.96f, 0.14f), "UI/Btn_Gold").onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenVipStore(); });
+            CreateButton(officePanel.transform, "OfficeVipBtn", "VIP", Color.white, new Vector2(0.78f, 0.03f), new Vector2(0.96f, 0.15f), "UI/Studio_SelectedRow", 20).onClick.AddListener(() => { officePanel.SetActive(false); fullUI.OpenVipStore(); });
             fullUI.closeSummaryBtn.onClick.AddListener(office.ShowOffice);
             officePanel.SetActive(false);
 
