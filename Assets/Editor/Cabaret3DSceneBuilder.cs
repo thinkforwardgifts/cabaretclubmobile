@@ -102,13 +102,13 @@ namespace CabaretClub.Editor
             var duCam = cam.gameObject.GetComponent<DressUp3DCameraController>() ?? cam.gameObject.AddComponent<DressUp3DCameraController>();
             duCam.floorCamera = camCtrl;
 
-            // 2. Build Moody Yakuza Nightclub Lighting, URP Bloom & Interior
+            // 2. Build Warm Sotenbori Cabaret Lighting (Yakuza 0 Club Sunshine palette)
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.28f, 0.16f, 0.38f);
+            RenderSettings.ambientLight = new Color(0.32f, 0.22f, 0.18f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.08f, 0.02f, 0.14f);
-            RenderSettings.fogDensity = 0.014f;
+            RenderSettings.fogColor = new Color(0.09f, 0.03f, 0.04f);
+            RenderSettings.fogDensity = 0.011f;
 
             var room = new GameObject("Club3DRoom");
             var vol = room.AddComponent<Volume>();
@@ -154,11 +154,30 @@ namespace CabaretClub.Editor
                     CreateCylinder(room.transform, "RailPost", new Vector3(rx, 0.42f, rz), new Vector3(0.09f, 0.42f, 0.09f), new Color(1f, 0.84f, 0.22f), metallic: 0.92f, smoothness: 0.82f);
             }
 
-            // Warm Wall Sconces along Back & Side Walls
+            // Warm Wall Sconces along Back & Side Walls + Coffered Ceiling + Side Velvet Drapes (Zero empty void!)
+            CreateTexturedBox(room.transform, "CofferedCeiling", new Vector3(3f, 7.1f, 0f), new Vector3(46f, 0.4f, 22f), "wood", new Vector2(10f, 5f), smoothness: 0.35f);
+            foreach (float bz in new[] { -6f, -1f, 4f })
+                CreateBox(room.transform, "CeilingGoldBeam", new Vector3(3f, 6.82f, bz), new Vector3(45f, 0.18f, 0.28f), new Color(0.95f, 0.78f, 0.22f), metallic: 0.85f, smoothness: 0.75f);
+
             foreach (float sx in new[] { -12.5f, -6.5f, -0.5f, 6.5f, 11.5f, 18.0f })
             {
                 CreateCylinder(room.transform, "SconceBracket", new Vector3(sx, 3.4f, 8.85f), new Vector3(0.16f, 0.10f, 0.16f), new Color(1f, 0.82f, 0.2f), metallic: 0.9f, smoothness: 0.8f);
                 CreateCylinder(room.transform, "SconceShade", new Vector3(sx, 3.65f, 8.75f), new Vector3(0.24f, 0.22f, 0.24f), new Color(1f, 0.85f, 0.48f), emission: 1.8f);
+            }
+            foreach (float sz in new[] { -5.5f, 0f, 5.5f })
+            {
+                CreateTexturedBox(room.transform, "LeftDrape", new Vector3(-19.1f, 3.4f, sz), new Vector3(0.35f, 6.2f, 2.2f), "velvet", new Vector2(1f, 3f), smoothness: 0.25f);
+                CreateTexturedBox(room.transform, "RightDrape", new Vector3(25.1f, 3.4f, sz), new Vector3(0.35f, 6.2f, 2.2f), "velvet", new Vector2(1f, 3f), smoothness: 0.25f);
+                CreateCylinder(room.transform, "SideSconceL", new Vector3(-18.9f, 3.5f, sz + 2.4f), new Vector3(0.22f, 0.24f, 0.22f), new Color(1f, 0.85f, 0.48f), emission: 1.7f);
+                CreateCylinder(room.transform, "SideSconceR", new Vector3(24.9f, 3.5f, sz + 2.4f), new Vector3(0.22f, 0.24f, 0.22f), new Color(1f, 0.85f, 0.48f), emission: 1.7f);
+            }
+
+            // Low Mahogany & Gold Booth Row Dividers (between front & back booth rows)
+            foreach (float dx in new[] { -8.5f, 9.5f })
+            {
+                CreateTexturedBox(room.transform, "RowDividerWood", new Vector3(dx, 0.42f, 0.4f), new Vector3(11.5f, 0.84f, 0.22f), "wood", new Vector2(4f, 1f), smoothness: 0.55f);
+                CreateBox(room.transform, "RowDividerGold", new Vector3(dx, 0.88f, 0.4f), new Vector3(11.6f, 0.08f, 0.26f), new Color(1f, 0.84f, 0.22f), metallic: 0.92f, smoothness: 0.82f);
+                CreatePointLight(room.transform, "BoothWarmFill", new Vector3(dx, 2.8f, 0.4f), new Color(1f, 0.78f, 0.48f), 16f, 12f);
             }
 
             // In-World 3D Marquee Sign above Stage
@@ -245,7 +264,7 @@ namespace CabaretClub.Editor
                     CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 6.8f, 0f), new Vector3(2.8f, 0.15f, 2.8f), new Color(1f, 0.84f, 0.2f), emission: 2.0f);
                     CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 6.2f, 0f), new Vector3(1.4f, 0.45f, 1.4f), new Color(0.85f, 0.96f, 1f), emission: 1.6f);
                 }
-                CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 5.5f, 0f), new Color(1f, 0.76f, 0.90f), 40f, 24f);
+                CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 5.5f, 0f), new Color(1f, 0.84f, 0.58f), 42f, 24f);
             }
 
             var lightObj = new GameObject("ClubSpotlight", typeof(Light));
@@ -254,8 +273,8 @@ namespace CabaretClub.Editor
             lightObj.transform.rotation = Quaternion.Euler(65f, 0f, 0f);
             var l = lightObj.GetComponent<Light>();
             l.type = LightType.Directional;
-            l.intensity = 1.35f;
-            l.color = new Color(1f, 0.90f, 0.98f);
+            l.intensity = 1.25f;
+            l.color = new Color(1f, 0.90f, 0.78f);
 
             // Studio ReflectionProbe for real marble/chrome/glass reflections
             var probeObj = new GameObject("ClubReflectionProbe", typeof(ReflectionProbe));
