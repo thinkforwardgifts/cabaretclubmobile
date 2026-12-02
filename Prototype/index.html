@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Club Velvet — Landscape Cabaret Prototype</title>
+<style>
+  :root {
+    --bg: #0c0314;
+    --panel: #190724;
+    --card: linear-gradient(145deg, #2b0e3d, #1a0729);
+    --accent: #ff2e93;
+    --gold: #ffd700;
+    --cyan: #00f0ff;
+    --green: #00f59b;
+    --red: #ff3366;
+    --text: #fff8ff;
+    --muted: #d4b8eb;
+  }
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg); color: var(--text);
+    height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+    transition: box-shadow 0.3s ease;
+  }
+  body.fever-mode .floor-container {
+    box-shadow: inset 0 0 65px rgba(255, 215, 0, 0.45), inset 0 0 120px rgba(255, 46, 147, 0.35);
+    animation: feverBg 1.2s infinite alternate;
+  }
+  body.fever-mode .money {
+    text-shadow: 0 0 14px #ffd700, 0 0 28px #ff2e93;
+    transform: scale(1.06);
+  }
+  @keyframes feverBg {
+    0% { background: radial-gradient(circle at 30% 40%, #4b0d49 0%, #15031e 75%); }
+    100% { background: radial-gradient(circle at 70% 60%, #5e173a 0%, #1d0426 75%); }
+  }
+
+  /* TOP HUD */
+  .hud {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px;
+    background: linear-gradient(90deg, #1b0529 0%, #3a0c47 50%, #1b0529 100%);
+    border-bottom: 2px solid #ffd700;
+    box-shadow: 0 4px 18px rgba(255, 46, 147, 0.25);
+    gap: 10px; flex-shrink: 0;
+  }
+  .hud-group { display: flex; align-items: center; gap: 10px; }
+  .money {
+    font-size: 1.45rem; font-weight: 900; color: var(--gold); min-width: 135px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.55); transition: transform 0.15s;
+  }
+  .bar-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 120px; }
+  .bar-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; }
+  .bar { height: 11px; background: #090210; border-radius: 99px; overflow: hidden; border: 1px solid #6c2d8a; }
+  .bar-fill { height: 100%; width: 0%; transition: width 0.12s linear; box-shadow: 0 0 8px currentColor; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 7px 12px; font-weight: 800;
+    cursor: pointer; color: #fff; background: linear-gradient(180deg, #561f73, #37104d);
+    font-size: 0.8rem; transition: transform 0.08s, filter 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { filter: brightness(1.18); box-shadow: 0 0 10px rgba(255, 46, 147, 0.4); }
+  .btn:active { transform: scale(0.94); }
+  .btn-primary { background: linear-gradient(180deg, #ff47a3, #d1006b); border-color: #ff99cc; box-shadow: 0 0 12px rgba(255, 46, 147, 0.45); }
+  .btn-gold { background: linear-gradient(180deg, #ffe047, #d48c00); color: #1f0c00; border-color: #fff099; box-shadow: 0 0 12px rgba(255, 215, 0, 0.4); }
+  .btn-fever {
+    background: linear-gradient(90deg, #ff2e93, #ffd700, #ff2e93); background-size: 200% auto;
+    color: #1a0310; border-color: #fff; animation: pulse 0.75s infinite, shine 1.8s linear infinite;
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.75);
+  }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; animation: none; box-shadow: none; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  /* FLOOR AREA */
+  .floor-container {
+    position: relative; flex: 1; overflow: hidden; display: flex;
+    background: radial-gradient(circle at center, #38104a 0%, #14041f 65%, #090210 100%);
+  }
+  .floor-scroll {
+    display: flex; width: 100%; height: 100%;
+    overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory;
+  }
+  .floor-scroll::-webkit-scrollbar { height: 6px; }
+  .floor-scroll::-webkit-scrollbar-thumb { background: #ff2e93; border-radius: 99px; }
+  .wing {
+    min-width: 100%; height: 100%; scroll-snap-align: start;
+    padding: 12px 48px; display: grid;
+    grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr);
+    gap: 12px; position: relative;
+  }
+  .wing.locked { display: none; }
+
+  /* TABLE CARD */
+  .table-card {
+    background: var(--card); border: 2px solid #592478; border-radius: 14px;
+    padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+  }
+  .table-card:hover { border-color: #ff2e93; transform: translateY(-2px); }
+  .table-card.waiting {
+    border-color: var(--cyan);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
+    animation: guestPop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  .table-card.attention {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.55);
+    animation: cardShake 0.45s ease-in-out;
+  }
+  @keyframes guestPop { 0%{transform:scale(0.92)} 100%{transform:scale(1)} }
+  @keyframes cardShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
+
+  .table-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 800; }
+  .tag { padding: 2px 8px; border-radius: 99px; font-size: 0.7rem; font-weight: 800; background: #4b1d66; }
+  .tag-rich { background: linear-gradient(90deg, #d48c00, #ffd700); color: #1c0b00; box-shadow: 0 0 8px rgba(255,215,0,0.5); }
+  .tag-mega { background: linear-gradient(90deg, #ff2e93, #ffd700); color: #190310; box-shadow: 0 0 12px rgba(255,46,147,0.7); }
+  .compat-badge {
+    position: absolute; top: 8px; right: 8px; font-size: 1.35rem; font-weight: 900;
+    background: #10031a; padding: 2px 10px; border-radius: 10px; border: 2px solid var(--cyan);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.5); z-index: 2;
+  }
+  .signal-pill {
+    background: linear-gradient(90deg, #ffd700, #ff9900); color: #1c0a00; font-weight: 900; font-size: 0.8rem;
+    padding: 4px 10px; border-radius: 8px; text-align: center;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.65); animation: pulse 0.65s infinite;
+  }
+  .float-cash {
+    position: absolute; left: 50%; top: 32%; transform: translateX(-50%);
+    font-weight: 900; font-size: 1.35rem; color: var(--gold); pointer-events: none;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.9), 0 2px 4px #000;
+    animation: floatUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards; z-index: 5;
+  }
+  @keyframes floatUp {
+    0%{opacity:0; transform:translate(-50%,10px) scale(0.7)}
+    20%{opacity:1; transform:translate(-50%,-6px) scale(1.2)}
+    100%{opacity:0; transform:translate(-50%,-48px) scale(1)}
+  }
+
+  /* OFFSCREEN (!) THOUGHT BUBBLE */
+  .edge-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .edge-left { left: 6px; }
+  .edge-right { right: 6px; }
+  .thought-bubble {
+    background: radial-gradient(circle at 30% 30%, #ffffff, #ffe6eb);
+    color: #e60039; font-weight: 900; font-size: 1.25rem;
+    width: 38px; height: 38px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    box-shadow: 0 0 16px rgba(255, 46, 147, 0.85), 0 3px 10px rgba(0,0,0,0.6);
+    border: 3px solid #ff2e93; animation: bounce 0.55s infinite alternate; cursor: pointer;
+  }
+  @keyframes bounce { from{transform:translateY(0) scale(1)} to{transform:translateY(-7px) scale(1.1)} }
+
+  /* HOSTESS BENCH */
+  .bench {
+    display: flex; gap: 10px; padding: 9px 14px;
+    background: linear-gradient(180deg, #1b0629, #0e0316);
+    border-top: 2px solid #ff2e93; overflow-x: auto; flex-shrink: 0;
+  }
+  .hostess-card {
+    min-width: 136px; background: var(--card); border: 2px solid #592478;
+    border-radius: 12px; padding: 8px 10px; cursor: pointer; position: relative;
+    transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .hostess-card:hover { border-color: #ff2e93; transform: translateY(-2px); }
+  .hostess-card.selected {
+    border-color: var(--cyan);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.65);
+    transform: translateY(-4px);
+  }
+  .hostess-card.busy { opacity: 0.42; cursor: not-allowed; transform: none; }
+  .hostess-name { font-weight: 800; font-size: 0.86rem; display: flex; justify-content: space-between; }
+  .hostess-traits { font-size: 0.69rem; color: var(--muted); margin: 4px 0; }
+
+  /* MODALS */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(8,2,14,0.84); backdrop-filter: blur(4px); z-index: 50;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; animation: guestPop 0.2s ease-out; }
+  .modal {
+    background: linear-gradient(160deg, #240b36, #14041f);
+    border: 2px solid #ffd700; box-shadow: 0 0 30px rgba(255, 46, 147, 0.35);
+    border-radius: 16px; padding: 18px; max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto;
+  }
+  .signal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .dressup-grid { display: grid; grid-template-columns: 220px 1fr; gap: 16px; margin-top: 10px; }
+  .portrait-box {
+    background: #10031a; border: 2px solid #ff2e93; border-radius: 12px;
+    padding: 12px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .avatar-circle {
+    width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 2.1rem; font-weight: 900;
+    border: 3px solid var(--gold); background: radial-gradient(circle, #4a1566, #1a0529);
+    box-shadow: 0 0 18px rgba(255, 46, 147, 0.55); overflow: hidden;
+  }
+  .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait-thumb {
+    width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--gold); flex-shrink: 0; background: #2b0e3d;
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOP HUD -->
+  <div class="hud">
+    <div class="hud-group">
+      <div class="money" id="moneyDisplay">¥0</div>
+      <div class="tag" id="fansDisplay" style="background:#3a1d52;color:var(--cyan)">Fans: 100</div>
+      <div class="tag" id="rivalGoalDisplay" style="display:none;background:#780028;color:#fff">Rival Goal: ¥0</div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Shift</span><span id="timerText">02:00</span></div>
+        <div class="bar"><div class="bar-fill" id="timerFill" style="background:var(--cyan);width:100%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Fever</span><span id="feverText">0%</span></div>
+        <div class="bar"><div class="bar-fill" id="feverFill" style="background:var(--accent);width:0%"></div></div>
+      </div>
+      <button class="btn btn-fever" id="feverBtn" disabled onclick="activateFever()">FEVER!</button>
+    </div>
+
+    <div class="hud-group" style="flex-wrap:wrap;justify-content:flex-end">
+      <button class="btn" id="tierBtn" onclick="togglePaidTier()">Free: 6 Tables</button>
+      <button class="btn" onclick="openLineup()">Lineup</button>
+      <button class="btn" onclick="openRecruit()">Recruit</button>
+      <button class="btn" onclick="openDressUp()">Dress-Up</button>
+      <button class="btn" onclick="openInventory()">Bar & Smokes</button>
+      <button class="btn" onclick="openClubUpgrades()">Club Upgrades</button>
+      <button class="btn" onclick="openDistricts()">Marketing & Fans</button>
+      <button class="btn" onclick="openTraining()" id="trainingBtn">Training <span id="trainingAlert" style="display:none;background:var(--red);color:#fff;border-radius:99px;padding:0 5px;margin-left:3px;font-weight:900">!</span></button>
+      <button class="btn" onclick="openChallenges()">Challenges</button>
+      <button class="btn btn-gold" onclick="openRivals()">10 Leagues</button>
+      <button class="btn" id="musicBtn" onclick="toggleMusic()">Music: Off</button>
+      <button class="btn" id="voiceBtn" onclick="toggleVoices()">Voices: On</button>
+      <label class="btn" title="Load your own AI-generated Japanese MP3/WAV">
+        Load AI Track
+        <input type="file" accept="audio/*" style="display:none" onchange="loadCustomAudio(event)" />
+      </label>
+      <button class="btn btn-primary" id="startBtn" onclick="startShift()">Start Shift</button>
+    </div>
+  </div>
+
+  <!-- FLOOR (LEFT WING 1-6, RIGHT WING 7-12) -->
+  <div class="floor-container">
+    <div id="sabotageBanner" style="display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:20;background:linear-gradient(90deg,#9e0028,#ff2e63);color:#fff;padding:6px 16px;border-radius:99px;font-weight:900;font-size:0.85rem;box-shadow:0 0 18px rgba(255,46,99,0.8)">RIVAL SABOTAGE!</div>
+    <div class="edge-nav edge-left" id="leftNav" style="display:none">
+      <div class="thought-bubble" id="leftAlert" style="display:none" onclick="scrollWing(0)">!</div>
+      <button class="btn" onclick="scrollWing(0)">◀</button>
+    </div>
+
+    <div class="floor-scroll" id="floorScroll" onscroll="onFloorScroll()">
+      <div class="wing" id="wingLeft"></div>
+      <div class="wing locked" id="wingRight"></div>
+    </div>
+
+    <div class="edge-nav edge-right" id="rightNav" style="display:none">
+      <div class="thought-bubble" id="rightAlert" style="display:none" onclick="scrollWing(1)">!</div>
+      <button class="btn" onclick="scrollWing(1)">▶</button>
+    </div>
+  </div>
+
+  <!-- HOSTESS BENCH -->
+  <div class="bench" id="hostessBench"></div>
+
+  <!-- HAND SIGNAL MODAL -->
+  <div class="modal-backdrop" id="signalModal">
+    <div class="modal" style="max-width:420px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0" id="signalTitle">Table Request</h3>
+        <button class="btn" onclick="closeSignalModal()">✕</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.85rem;margin:6px 0">Pick the matching service action (or extend the guest's stay for ¥2,000):</p>
+      <div class="signal-grid" id="signalButtons"></div>
+      <div style="margin-top:10px;display:flex;justify-content:flex-end">
+        <button class="btn btn-gold" onclick="extendTableSession()">Extend +15s & Mood (+¥2,000 cost)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRESS-UP MODAL -->
+  <div class="modal-backdrop" id="dressUpModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Hostess Dress-Up & Loadout</h3>
+        <button class="btn" onclick="closeDressUp()">Done</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap" id="dressUpHostessTabs"></div>
+      <div class="dressup-grid">
+        <div class="portrait-box">
+          <div>
+            <div class="avatar-circle" id="duAvatar">柚</div>
+            <div style="font-weight:800;font-size:1.05rem" id="duName">Yuzuki</div>
+            <div style="font-size:0.75rem;color:var(--muted)" id="duOutfitSummary"></div>
+          </div>
+          <div style="font-size:0.78rem;text-align:left;margin-top:10px;line-height:1.5" id="duStats"></div>
+        </div>
+        <div id="duWardrobeList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TROUBLEMAKER MODAL -->
+  <div class="modal-backdrop" id="troubleModal">
+    <div class="modal" style="max-width:440px">
+      <h3 style="margin:0;color:var(--red)" id="troubleTitle">Rowdy Guest at Table 1!</h3>
+      <p style="color:var(--muted);font-size:0.86rem;margin:8px 0" id="troubleDesc">A drunk patron is bothering the hostess. How do you handle it?</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+        <button class="btn" onclick="resolveTrouble('praise')">Praise & Smooth Things Over (Safe, small mood gain)</button>
+        <button class="btn btn-gold" onclick="resolveTrouble('scold')">Firmly Scold Patron (Big mood + tip if Wealthy, risky if Mega-Rich)</button>
+        <button class="btn btn-primary" onclick="resolveTrouble('security')">Call Security / Apologize (Clears trouble, guest leaves)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISTRICTS & PARTNERSHIPS MODAL -->
+  <div class="modal-backdrop" id="districtsModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">District Partnerships & Fan Growth</h3>
+        <button class="btn" onclick="closeModal('districtsModal')">Done</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.82rem;margin:6px 0">Invest club cash into local businesses to grow your Fan Count and attract Wealthy & Mega-Rich guests.</p>
+      <div id="districtsList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+      <div style="margin-top:14px;display:flex;justify-content:flex-end">
+        <button class="btn" style="background:#591529" onclick="resetSave()">Reset All Save Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIVAL CLUB BATTLES MODAL -->
+  <div class="modal-backdrop" id="rivalsModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Rival Club Battles</h3>
+        <button class="btn" onclick="closeModal('rivalsModal')">Close</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.82rem;margin:6px 0">Out-earn a rival club in a single shift to conquer their territory and win a cash bonus!</p>
+      <div id="rivalsList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- SPECIAL TRAINING (VN DIALOGUE) MODAL -->
+  <div class="modal-backdrop" id="trainingModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Special Training (1-on-1 Date)</h3>
+        <button class="btn" onclick="closeModal('trainingModal')">Close</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap" id="trainingTabs"></div>
+      <div id="trainingBody" style="margin-top:12px;background:#120918;padding:14px;border-radius:10px;border:1px solid #45235e"></div>
+    </div>
+  </div>
+
+  <!-- RECRUIT / SCOUT MODAL -->
+  <div class="modal-backdrop" id="recruitModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Scout & Recruit Hostesses</h3>
+        <button class="btn" onclick="closeModal('recruitModal')">Done</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.82rem;margin:6px 0">Pay scouting fees to hire new hostesses, or defeat Rival Clubs to recruit their aces!</p>
+      <div id="recruitList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- LINEUP SELECTION MODAL -->
+  <div class="modal-backdrop" id="lineupModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Shift Lineup & Fatigue Rotation</h3>
+        <button class="btn" onclick="closeModal('lineupModal')">Done</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.82rem;margin:6px 0" id="lineupHint">Select up to 6 hostesses for the next shift. Benched hostesses rest and recover from Tiredness!</p>
+      <div id="lineupList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT CHOICE MODAL -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal" style="max-width:420px">
+      <h3 style="margin:0;color:var(--gold)" id="checkoutTitle">Guest Ready to Pay!</h3>
+      <p style="color:var(--muted);font-size:0.86rem;margin:8px 0" id="checkoutDesc">Choose a closing bonus:</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+        <button class="btn btn-primary" onclick="resolveCheckout('praise')">Praise Hostess (+35 XP toward Level Up)</button>
+        <button class="btn btn-gold" onclick="resolveCheckout('gift')">Give Guest Gift (-¥1,000, +45 Bonus Fans)</button>
+        <button class="btn" onclick="resolveCheckout('normal')">Standard Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- END OF SHIFT SUMMARY MODAL -->
+  <div class="modal-backdrop" id="shiftSummaryModal">
+    <div class="modal" style="max-width:460px">
+      <h3 style="margin:0;color:var(--gold)" id="summaryTitle">Shift Complete!</h3>
+      <div id="summaryBody" style="margin:12px 0;line-height:1.7;font-size:0.9rem"></div>
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn btn-primary" onclick="closeModal('shiftSummaryModal')">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLUB UPGRADES MODAL -->
+  <div class="modal-backdrop" id="clubUpgradesModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Club Upgrades & Renovations</h3>
+        <button class="btn" onclick="closeModal('clubUpgradesModal')">Done</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.82rem;margin:6px 0">Reinvest club profits into permanent upgrades to beat higher-skill Rival Leagues!</p>
+      <div id="clubUpgradesList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- CHALLENGES & VIP REGULARS MODAL -->
+  <div class="modal-backdrop" id="challengesModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Club Challenges & VIP Regulars</h3>
+        <button class="btn" onclick="closeModal('challengesModal')">Done</button>
+      </div>
+      <div id="challengesList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- BAR & SMOKES INVENTORY MODAL -->
+  <div class="modal-backdrop" id="inventoryModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Bar & Smokes Inventory</h3>
+        <button class="btn" onclick="closeModal('inventoryModal')">Done</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.82rem;margin:6px 0">Unlock higher-tier Liquor & Cigars and keep them stocked! Customers request unlocked items during shifts for big extra profit.</p>
+      <div id="inventoryList" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+    </div>
+  </div>
+
+<script>
+const TRAITS = ['Sexy', 'Beauty', 'Cute', 'Funny'];
+const SIGNALS = ['Guest Glass', "Lady's Glass", 'Ice', 'Ashtray', 'Menu', 'Towel'];
+const SIGNAL_ICONS = {
+  'Guest Glass': '🥃', "Lady's Glass": '🍸', 'Ice': '🧊',
+  'Ashtray': '🚬', 'Menu': '📖', 'Towel': '🧻'
+};
+
+const HOSTESSES = [
+  { id:'h1', name:'Yuzuki',  jp:'柚月', tier:'Platinum', niche:'Warm Confidante (Love/Cute)',    backstory:'Moved from Kyoto to support her family bakery; remembers every regular’s story.', unlocked:true,  inLineup:true,  tired:false, level:1, xp:0, wage:1500, cost:0,     reqFans:0,   reqRival:null, stamina:105, maxStamina:105, trainStage:0, wantsTalk:true, service:{Talk:75, Party:70, Love:80, Skill:70}, stats:{Sexy:55, Beauty:65, Cute:80, Funny:60}, dress:'Crimson Silk Gown', hair:'Classic Updo', hairAcc:'None', makeup:'Natural Glow', glasses:'None', acc:'None' },
+  { id:'h3', name:'Hinata',  jp:'日向', tier:'Bronze',   niche:'Osaka Comedian (Party/Funny)',   backstory:'Failed her manzai audition twice, now turns quiet booths into roaring comedy clubs.', unlocked:true,  inLineup:true,  tired:false, level:1, xp:0, wage:1200, cost:0,     reqFans:0,   reqRival:null, stamina:110, maxStamina:110, trainStage:0, wantsTalk:true, service:{Talk:70, Party:88, Love:55, Skill:60}, stats:{Sexy:30, Beauty:45, Cute:65, Funny:95}, dress:'Fixed', hair:'Fixed', hairAcc:'Fixed', makeup:'Fixed', glasses:'Fixed', acc:'Fixed' },
+  { id:'h5', name:'Koharu',  jp:'小春', tier:'Bronze',   niche:'Bubbly Ex-Idol (Cute/Party)',    backstory:'Former underground idol who still signs coasters with little heart doodles.', unlocked:true,  inLineup:true,  tired:false, level:1, xp:0, wage:1200, cost:0,     reqFans:0,   reqRival:null, stamina:105, maxStamina:105, trainStage:0, wantsTalk:true, service:{Talk:65, Party:80, Love:75, Skill:58}, stats:{Sexy:35, Beauty:60, Cute:92, Funny:70}, dress:'Fixed', hair:'Fixed', hairAcc:'Fixed', makeup:'Fixed', glasses:'Fixed', acc:'Fixed' },
+  { id:'h2', name:'Sakura',  jp:'桜',   tier:'Platinum', niche:'Cool Ginza Model (Beauty/Talk)', backstory:'Walked Tokyo Fashion Week before leaving the agency life for real human connection.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:3000, cost:15000, reqFans:150, reqRival:null, stamina:110, maxStamina:110, trainStage:0, wantsTalk:true, service:{Talk:85, Party:55, Love:75, Skill:85}, stats:{Sexy:75, Beauty:90, Cute:40, Funny:45}, dress:'Crimson Silk Gown', hair:'Classic Updo', hairAcc:'None', makeup:'Natural Glow', glasses:'None', acc:'None' },
+  { id:'h6', name:'Ayaka',   jp:'彩香', tier:'Silver',   niche:'Stoic Violinist (Skill/Beauty)', backstory:'Plays classical violin at conservatory by day and reads executive moods by night.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:2500, cost:25000, reqFans:300, reqRival:null, stamina:95,  maxStamina:95,  trainStage:0, wantsTalk:true, service:{Talk:68, Party:50, Love:82, Skill:90}, stats:{Sexy:70, Beauty:85, Cute:55, Funny:35}, dress:'Fixed', hair:'Fixed', hairAcc:'Fixed', makeup:'Fixed', glasses:'Fixed', acc:'Fixed' },
+  { id:'h4', name:'Reiko',   jp:'麗子', tier:'Platinum', niche:'Velvet Veteran (Sexy/Love)',     backstory:'Once ran a legendary Ginza bar; came out of retirement for one last Grand Prix run.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:4500, cost:45000, reqFans:600, reqRival:null, stamina:105, maxStamina:105, trainStage:0, wantsTalk:true, service:{Talk:82, Party:68, Love:92, Skill:88}, stats:{Sexy:92, Beauty:82, Cute:30, Funny:50}, dress:'Crimson Silk Gown', hair:'Classic Updo', hairAcc:'None', makeup:'Natural Glow', glasses:'None', acc:'None' },
+  { id:'h7', name:'Natsuki', jp:'夏希', tier:'Platinum', niche:'Fierce Ace (Sexy/Party)',        backstory:'Former Club Mars top earner who respects only managers who earn their keep.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:5000, cost:30000, reqFans:0,   reqRival:'r3', stamina:115, maxStamina:115, trainStage:0, wantsTalk:true, service:{Talk:88, Party:85, Love:80, Skill:84}, stats:{Sexy:85, Beauty:75, Cute:78, Funny:70}, dress:'Crimson Silk Gown', hair:'Classic Updo', hairAcc:'None', makeup:'Natural Glow', glasses:'None', acc:'None' },
+  { id:'h8', name:'Kaguya',  jp:'かぐや',tier:'Platinum', niche:'Tea Heiress (All-Round Legend)', backstory:'Heir to a centuries-old tea house seeking freedom from arranged politics.', unlocked:false, inLineup:false, tired:false, level:1, xp:0, wage:8000, cost:80000, reqFans:0,   reqRival:'r10',stamina:120, maxStamina:120, trainStage:0, wantsTalk:true, service:{Talk:95, Party:90, Love:96, Skill:95}, stats:{Sexy:95, Beauty:96, Cute:82, Funny:75}, dress:'Crimson Silk Gown', hair:'Classic Updo', hairAcc:'None', makeup:'Natural Glow', glasses:'None', acc:'None' }
+];
+function activeRoster() { return HOSTESSES.filter(h => h.unlocked); }
+function shiftLineup() { return HOSTESSES.filter(h => h.unlocked && h.inLineup); }
+function platinumRoster() { return HOSTESSES.filter(h => h.unlocked && h.tier === 'Platinum'); }
+
+const WARDROBE = [
+  // Dresses
+  { name:'Crimson Silk Gown',     slot:'dress',   price:0,      mod:{Sexy:12,  Beauty:8,   Cute:-8,  Funny:-5}  },
+  { name:'Harajuku Pastel Dress', slot:'dress',   price:15000,  mod:{Sexy:-16, Beauty:-6,  Cute:24,  Funny:12}  },
+  { name:'Ginza Noir Velvet',     slot:'dress',   price:45000,  mod:{Sexy:16,  Beauty:26,  Cute:-18, Funny:-12} },
+  { name:'Imperial Gold Kimono',  slot:'dress',   price:120000, mod:{Sexy:30,  Beauty:24,  Cute:-20, Funny:-18} },
+  { name:'Legend Empress Gown',   slot:'dress',   price:220000, mod:{Sexy:35,  Beauty:32,  Cute:-22, Funny:-20} },
+  // Hairstyles
+  { name:'Classic Updo',          slot:'hair',    price:0,      mod:{Sexy:4,   Beauty:8,   Cute:-4,  Funny:-4}  },
+  { name:'Idol Twin-Tails',       slot:'hair',    price:8000,   mod:{Sexy:-12, Beauty:-4,  Cute:18,  Funny:8}   },
+  { name:'Playful Bob Cut',       slot:'hair',    price:18000,  mod:{Sexy:-8,  Beauty:4,   Cute:12,  Funny:16}  },
+  { name:'Diamond Tiara Updo',    slot:'hair',    price:75000,  mod:{Sexy:14,  Beauty:28,  Cute:-10, Funny:-16} },
+  // Makeup
+  { name:'Natural Glow',          slot:'makeup',  price:0,      mod:{Sexy:-4,  Beauty:4,   Cute:8,   Funny:4}   },
+  { name:'Glamour Crimson Lip',   slot:'makeup',  price:12000,  mod:{Sexy:18,  Beauty:10,  Cute:-10, Funny:-8}  },
+  { name:'Shibuya Glitter Eye',   slot:'makeup',  price:22000,  mod:{Sexy:-8,  Beauty:6,   Cute:20,  Funny:10}  },
+  { name:'Smoky Ginza Noir',      slot:'makeup',  price:55000,  mod:{Sexy:20,  Beauty:22,  Cute:-16, Funny:-14} },
+  // Glasses
+  { name:'Rimless Chic Glasses',  slot:'glasses', price:9000,   mod:{Sexy:-6,  Beauty:14,  Cute:-4,  Funny:8}   },
+  { name:'Playful Star Glasses',  slot:'glasses', price:6000,   mod:{Sexy:-10, Beauty:-6,  Cute:10,  Funny:20}  },
+  { name:'Rose-Tint Shades',      slot:'glasses', price:28000,  mod:{Sexy:14,  Beauty:10,  Cute:-8,  Funny:-6}  },
+  // Accessories
+  { name:'Akoya Pearl Earrings',  slot:'acc',     price:25000,  mod:{Sexy:6,   Beauty:18,  Cute:-4,  Funny:-10} },
+  { name:'Heart Ribbon Choker',   slot:'acc',     price:14000,  mod:{Sexy:-10, Beauty:-4,  Cute:20,  Funny:8}   },
+  { name:'Gold Hoop Earrings',    slot:'acc',     price:38000,  mod:{Sexy:20,  Beauty:10,  Cute:-12, Funny:-6}  },
+  { name:'Royal Sapphire Choker', slot:'acc',     price:160000, mod:{Sexy:-18, Beauty:18,  Cute:26,  Funny:-8}  },
+  // Hair Accessories
+  { name:'Silk Camellia Clip',    slot:'hairAcc', price:7000,   mod:{Sexy:-4,  Beauty:8,   Cute:14,  Funny:4}   },
+  { name:'Crystal Star Hairpin',  slot:'hairAcc', price:19000,  mod:{Sexy:6,   Beauty:14,  Cute:12,  Funny:-8}  },
+  { name:'Gold Butterfly Comb',   slot:'hairAcc', price:48000,  mod:{Sexy:22,  Beauty:20,  Cute:-14, Funny:-12} }
+];
+const unlockedItems = new Set(['Crimson Silk Gown', 'Classic Updo', 'Natural Glow']);
+let duSlotFilter = 'all';
+
+const CLUB_UPGRADES = [
+  { id:'decor',   name:'Velvet Booths & Tables',     desc:'+15% Guest Spend per level',                  level:0, max:5, baseCost:10000 },
+  { id:'ambiance',name:'Marble Flooring & Lighting', desc:'15% slower guest mood decay per level',       level:0, max:5, baseCost:8000  },
+  { id:'sound',   name:'Crystal Chandelier & Sound', desc:'+20% faster Fever charge & +3s duration/lvl', level:0, max:5, baseCost:12000 },
+  { id:'spa',     name:'Backstage Spa & Bar',        desc:'15% slower hostess stamina drain per level',  level:0, max:5, baseCost:9000  }
+];
+function getUpgradeCost(u) { return Math.round(u.baseCost * Math.pow(2.1, u.level)); }
+function getUpgradeLevel(id) { return (CLUB_UPGRADES.find(u=>u.id===id)?.level) || 0; }
+
+const INVENTORY = [
+  { id:'beer',       name:'Draft Beer',    cat:'Liquor', unlocked:true,  unlockCost:0,     stock:8, unitCost:500,  sellPrice:1500 },
+  { id:'sake',       name:'Junmai Sake',   cat:'Liquor', unlocked:false, unlockCost:8000,  stock:0, unitCost:1200, sellPrice:3500 },
+  { id:'wine',       name:'Vintage Wine',  cat:'Liquor', unlocked:false, unlockCost:20000, stock:0, unitCost:2500, sellPrice:7500 },
+  { id:'tequila',    name:'Gold Tequila',  cat:'Liquor', unlocked:false, unlockCost:45000, stock:0, unitCost:4500, sellPrice:14000 },
+  { id:'champagne',  name:'Dom Champagne', cat:'Liquor', unlocked:false, unlockCost:90000, stock:0, unitCost:8000, sellPrice:26000 },
+  { id:'cigs',       name:'Cigarettes',    cat:'Smokes', unlocked:true,  unlockCost:0,     stock:8, unitCost:400,  sellPrice:1200 },
+  { id:'clove',      name:'Clove Cigars',  cat:'Smokes', unlocked:false, unlockCost:15000, stock:0, unitCost:1500, sellPrice:4500 },
+  { id:'cuban',      name:'Cuban Cigars',  cat:'Smokes', unlocked:false, unlockCost:60000, stock:0, unitCost:4000, sellPrice:12000 }
+];
+const CHALLENGES = [
+  { id:'c1', name:'Master Bartender',   desc:'Serve 10 Liquor/Cigar orders',     goal:10, progress:0, reward:15000,  claimed:false },
+  { id:'c2', name:'Dedicated Manager',  desc:'Complete 5 full shifts',           goal:5,  progress:0, reward:25000,  claimed:false },
+  { id:'c3', name:'High-Roller Night',  desc:'Serve 3 Champagne or Cuban Cigars',goal:3,  progress:0, reward:45000,  claimed:false },
+  { id:'c4', name:'Fever Conductor',    desc:'Activate Lv.2 or Lv.3 Fever',      goal:1,  progress:0, reward:30000,  claimed:false },
+  { id:'c5', name:'Millionaire Club',   desc:'Earn ¥1,000,000 lifetime',         goal:1000000, progress:0, reward:100000, claimed:false }
+];
+
+const VIP_REGULARS = [
+  { name:'President Tanaka',   favHostess:'h1', trait:'Cute',   base:32000, visits:0 },
+  { name:'Director Kobayashi', favHostess:'h2', trait:'Beauty', base:42000, visits:0 },
+  { name:'Chairman Fujimoto',  favHostess:'h4', trait:'Sexy',   base:55000, visits:0 },
+  { name:'Producer Sato',      favHostess:'h3', trait:'Funny',  base:36000, visits:0 }
+];
+
+let endlessWins = 0;
+let bestShiftRecord = 0;
+
+function bumpChallenge(id, amt = 1) {
+  const c = CHALLENGES.find(x => x.id === id);
+  if (c && !c.claimed) c.progress = Math.min(c.goal, c.progress + amt);
+}
+
+const MARKETING = [
+  { id:'m1', name:'Word of Mouth: Street Flyers',  cost:5000,  fans:120, spawnBoost:0.4, bought:false },
+  { id:'m2', name:'Word of Mouth: Nightlife Buzz', cost:15000, fans:280, spawnBoost:0.5, bought:false },
+  { id:'m3', name:'Word of Mouth: Magazine Spot',  cost:35000, fans:600, spawnBoost:0.6, bought:false },
+  { id:'m4', name:'Word of Mouth: VIP Limo Promo', cost:75000, fans:1400,spawnBoost:0.7, bought:false }
+];
+
+let paidUnlocked = false;
+let shiftRunning = false;
+let shiftTime = 120;
+let totalMoney = 0;
+let displayedMoney = 0;
+let shiftEarnings = 0;
+let totalFans = 100;
+let fever = 0;
+let feverActive = false;
+let feverTime = 0;
+let spawnTimer = 1.5;
+let selectedHostess = null;
+let activeSignalTable = null;
+let activeTroubleTable = null;
+let activeCheckoutTable = null;
+let activeRival = null;
+let sabotageTimer = 22;
+let feverMult = 1.5;
+let currentWing = 0;
+let duHostess = HOSTESSES[0];
+let trainHostess = HOSTESSES[0];
+
+const DISTRICTS = [
+  { id:'d1', name:'Dotonbori Takoyaki Stand', cost:8000, fans:150, owned:false },
+  { id:'d2', name:'Shinsaibashi Boutique', cost:20000, fans:350, owned:false },
+  { id:'d3', name:'Ginza Luxury Watch Lounge', cost:45000, fans:800, owned:false },
+  { id:'d4', name:'Roppongi VIP Penthouse', cost:90000, fans:1800, owned:false }
+];
+
+const RIVALS = [
+  { id:'r1',  league:'League 1 · Rookie Alley',     tier:'Bronze',   club:'Club Ember',    boss:'Taro',    specialty:'Funny',  skillReq:55, stable:'Rookie Comedians (Avg Skill 55)',   target:35000,  bonus:20000,  defeated:false },
+  { id:'r2',  league:'League 2 · Neon Backstreet',  tier:'Bronze',   club:'Club Neon',     boss:'Kenji',   specialty:'Cute',   skillReq:62, stable:'Street Idols (Avg Skill 62)',       target:55000,  bonus:30000,  defeated:false },
+  { id:'r3',  league:'League 3 · Dotonbori Canal',  tier:'Silver',   club:'Club Mars',     boss:'Kuroki',  specialty:'Sexy',   skillReq:68, stable:'Glamour Squad (Avg Skill 68)',      target:80000,  bonus:45000,  defeated:false },
+  { id:'r4',  league:'League 4 · Shinsaibashi',     tier:'Silver',   club:'Club Sapphire', boss:'Haruto',  specialty:'Beauty', skillReq:74, stable:'Runway Models (Avg Skill 74)',      target:110000, bonus:65000,  defeated:false },
+  { id:'r5',  league:'League 5 · Kabukicho North',  tier:'Gold',     club:'Club Jupiter',  boss:'Kanzaki', specialty:'Funny',  skillReq:80, stable:'Osaka Entertainers (Avg Skill 80)', target:150000, bonus:90000,  defeated:false },
+  { id:'r6',  league:'League 6 · Roppongi Velvet',  tier:'Gold',     club:'Club Mirage',   boss:'Ren',     specialty:'Sexy',   skillReq:85, stable:'Velvet Sirens (Avg Skill 85)',      target:200000, bonus:120000, defeated:false },
+  { id:'r7',  league:'League 7 · Ginza Prestige',   tier:'Platinum', club:'Club Imperial', boss:'Saeki',   specialty:'Beauty', skillReq:90, stable:'Ginza Aristocrats (Avg Skill 90)',  target:260000, bonus:160000, defeated:false },
+  { id:'r8',  league:'League 8 · Sovereign Lounge', tier:'Platinum', club:'Club Eclipse',  boss:'Ryota',   specialty:'Cute',   skillReq:93, stable:'Pop Stars (Avg Skill 93)',          target:330000, bonus:210000, defeated:false },
+  { id:'r9',  league:'League 9 · Grand Prix Semi',  tier:'Diamond',  club:'Club Orion',    boss:'Daigo',   specialty:'Sexy',   skillReq:96, stable:'Elite All-Stars (Avg Skill 96)',    target:420000, bonus:280000, defeated:false },
+  { id:'r10', league:'League 10 · Grand Prix Final',tier:'Legend',   club:'Club Moon',     boss:'Mizuno',  specialty:'Beauty', skillReq:99, stable:'Legendary Queens (Avg Skill 99)',   target:550000, bonus:400000, defeated:false }
+];
+
+const TRAINING_ARCS = {
+  h1: [
+    { loc:'☕ Cozy Jazz Cafe', prompt:'Yuzuki sips her iced coffee: "How do I calm nervous first-time guests?"', choices:[
+      { text:'"Remember their favorite drink and ask about their day."', stat:'Talk', bonus:12, reply:'"Got it! Making them feel heard is everything."' },
+      { text:'"Keep the table lively with a warm laugh."', stat:'Party', bonus:10, reply:'"Haha, I’ll practice my timing!"' },
+      { text:'"Lean in gently and keep eye contact."', stat:'Love', bonus:12, reply:'"Oh! That’ll definitely make their heart race."' }
+    ]},
+    { loc:'🍸 Rooftop Cocktail Bar', prompt:'Yuzuki asks how to handle high-rolling executives.', choices:[
+      { text:'"Pour their glass smoothly before they even ask."', stat:'Skill', bonus:14, reply:'"Precision service! Leave it to me."' },
+      { text:'"Match their pace and toast like an old friend."', stat:'Party', bonus:12, reply:'"Kanpai! Let’s raise the roof!"' },
+      { text:'"Compliment their watch or suit sincerely."', stat:'Talk', bonus:12, reply:'"People love genuine compliments."' }
+    ]},
+    { loc:'🌃 Night Walk by the Canal', prompt:'Yuzuki smiles under the neon lights: "Thanks for believing in me, Manager."', choices:[
+      { text:'"You’re the heart of this club, Yuzuki."', stat:'Love', bonus:16, reply:'"I’ll give every shift my absolute best!"' },
+      { text:'"Together we’re taking #1 in the Grand Prix!"', stat:'Skill', bonus:15, reply:'"Yes! Nobody can stop us now!"' }
+    ]}
+  ],
+  h2: [
+    { loc:'🥩 Yakiniku Restaurant', prompt:'Sakura laughs over grilling meat: "I want to loosen up at party tables."', choices:[
+      { text:'"Lead a group cheers—your poise makes it charming."', stat:'Party', bonus:14, reply:'"A classy toast? I can do that!"' },
+      { text:'"Tell a quick story from your modeling days."', stat:'Talk', bonus:12, reply:'"They’ll love the behind-the-scenes gossip."' }
+    ]},
+    { loc:'☕ Ginza Espresso Bar', prompt:'Sakura asks how to turn a regular into a Mega-Rich VIP.', choices:[
+      { text:'"Flawless table etiquette—never let a glass go empty."', stat:'Skill', bonus:15, reply:'"Details separate good from legendary."' },
+      { text:'"Make them feel like the only person in the room."', stat:'Love', bonus:14, reply:'"Leave the romance to me."' }
+    ]},
+    { loc:'🌃 Midnight River Walk', prompt:'Sakura: "I never thought cabaret work could be this fulfilling."', choices:[
+      { text:'"You’ve grown into a true Ginza Queen."', stat:'Talk', bonus:16, reply:'"Thank you, Manager. Let’s aim for Legend!"' }
+    ]}
+  ],
+  h3: [
+    { loc:'🍜 Dotonbori Takoyaki Stand', prompt:'Hinata grins with a toothpick: "Boss, how do I turn a dead-silent booth into a party?"', choices:[
+      { text:'"Hit them with rapid-fire Osaka banter and a loud cheers!"', stat:'Party', bonus:16, reply:'"BOOM! That’s my bread and butter!"' },
+      { text:'"Stay quiet and pour tea."', stat:'Skill', bonus:6, reply:'"Uh... I can try, though I’ll probably crack a joke anyway."' }
+    ]},
+    { loc:'🎤 Karaoke Bar', prompt:'Hinata grabs the mic: "What makes comedy work on wealthy guests?"', choices:[
+      { text:'"Self-deprecating punchlines—let them laugh with you!"', stat:'Talk', bonus:15, reply:'"Genius! Punch up, never down!"' },
+      { text:'"Read the room and hype up their stories!"', stat:'Party', bonus:15, reply:'"I’ll be their #1 hype woman!"' }
+    ]}
+  ],
+  h5: [
+    { loc:'🍰 Harajuku Crepe Cafe', prompt:'Koharu: "My idol fans expect me to be cute 24/7, but cabaret is different!"', choices:[
+      { text:'"Keep that idol sparkle—make every table feel like a front-row VIP!"', stat:'Party', bonus:15, reply:'"Yay! Front-row fan service, coming right up!"' },
+      { text:'"Remember small personal details like you do at handshake events."', stat:'Love', bonus:15, reply:'"Ooh! Just like my handshake lines!"' }
+    ]},
+    { loc:'🌃 Arcade Street Walk', prompt:'Koharu: "What should my signature closer be?"', choices:[
+      { text:'"A cheerful wink and a handwritten thank-you!"', stat:'Love', bonus:16, reply:'"Sold! They’ll come back every week!"' },
+      { text:'"Fast drink refills with a big smile."', stat:'Skill', bonus:14, reply:'"Idol stamina will carry me through!"' }
+    ]}
+  ],
+  h6: [
+    { loc:'☕ Classical Tea Salon', prompt:'Ayaka adjusts her violin case: "I’m not good at loud small talk..."', choices:[
+      { text:'"You don’t need to be loud—your calm attentiveness and flawless pours are your niche."', stat:'Skill', bonus:16, reply:'"That’s a relief. Precision is my language."' },
+      { text:'"Let your quiet mystery draw guests into opening up."', stat:'Love', bonus:15, reply:'"Listening closely... I can do that well."' }
+    ]},
+    { loc:'🍸 Quiet Jazz Bar', prompt:'Ayaka: "How do I handle high-strung executives?"', choices:[
+      { text:'"Speak softly and anticipate their glass before they ask."', stat:'Skill', bonus:16, reply:'"Like reading sheet music two bars ahead."' }
+    ]}
+  ],
+  h4: [
+    { loc:'🍸 Velvet Lounge Bar', prompt:'Reiko swirls her glass: "What’s our club’s next big edge?"', choices:[
+      { text:'"Unmatched hospitality and sharp conversation."', stat:'Talk', bonus:14, reply:'"Smart. Words are sharper than looks."' },
+      { text:'"Pure allure that keeps VIPs extending."', stat:'Love', bonus:15, reply:'"Fufu, my specialty."' }
+    ]},
+    { loc:'🥩 Teppanyaki Steakhouse', prompt:'Reiko: "Even veterans need to sharpen their craft."', choices:[
+      { text:'"Master lightning-fast glass & cigar service."', stat:'Skill', bonus:15, reply:'"Watch my hands fly next shift."' },
+      { text:'"Bring that infectious energy to big booths!"', stat:'Party', bonus:14, reply:'"I’ll show the rookies how it’s done."' }
+    ]},
+    { loc:'🌃 Neon Boulevard Walk', prompt:'Reiko: "I’m glad I joined your club, Manager."', choices:[
+      { text:'"We’re unstoppable with you on the floor."', stat:'Love', bonus:16, reply:'"Then let’s paint the town gold."' }
+    ]}
+  ],
+  h7: [
+    { loc:'☕ Retro Kissaten Cafe', prompt:'Natsuki: "After Club Mars, I want to prove I belong at the top!"', choices:[
+      { text:'"Channel that competitive fire into table party vibes!"', stat:'Party', bonus:15, reply:'"You got it! Nobody out-parties me!"' },
+      { text:'"Focus on reading each guest’s mood instantly."', stat:'Skill', bonus:14, reply:'"Good call—I’ll watch every signal!"' }
+    ]},
+    { loc:'🍸 Skybar Lounge', prompt:'Natsuki asks what makes a Legend hostess.', choices:[
+      { text:'"Warmth, wit, and unforgettable charm."', stat:'Love', bonus:15, reply:'"I’ll make every guest remember my name!"' }
+    ]},
+    { loc:'🌃 Bridge Over Dotonbori', prompt:'Natsuki grins: "Ready to crush the next league?"', choices:[
+      { text:'"Always. Let’s win it all!"', stat:'Talk', bonus:16, reply:'"That’s my Manager!"' }
+    ]}
+  ],
+  h8: [
+    { loc:'🥩 Private Kaiseki Dining', prompt:'Kaguya: "Even at the pinnacle, I want to learn your style."', choices:[
+      { text:'"Balance elegance with genuine fun."', stat:'Party', bonus:15, reply:'"A refreshing philosophy—I like it."' },
+      { text:'"Show them perfection in every pour."', stat:'Skill', bonus:15, reply:'"Perfection is my baseline."' }
+    ]},
+    { loc:'🍸 Penthouse Bar', prompt:'Kaguya: "What do you value most in a partner?"', choices:[
+      { text:'"Trust and heart on the floor."', stat:'Love', bonus:16, reply:'"Then you have both from me."' }
+    ]},
+    { loc:'🌃 Tokyo Tower Night Walk', prompt:'Kaguya: "With you, this club has no limits."', choices:[
+      { text:'"Let’s set a record no one can touch!"', stat:'Talk', bonus:18, reply:'"To eternity, Manager."' }
+    ]}
+  ]
+};
+
+const tables = Array.from({ length: 12 }, (_, i) => ({
+  num: i + 1,
+  wing: i < 6 ? 0 : 1,
+  state: 'empty', // empty | waiting | active | attention
+  guest: null,
+  hostess: null,
+  mood: 70,
+  timer: 0,
+  duration: 28,
+  signal: null,
+  reqCd: 6
+}));
+
+function effectiveStats(h) {
+  const s = { ...h.stats };
+  if (h.tier !== 'Platinum') return s;
+  WARDROBE.forEach(item => {
+    if (h[item.slot] === item.name) {
+      TRAITS.forEach(t => s[t] = Math.max(0, Math.min(100, s[t] + item.mod[t])));
+    }
+  });
+  return s;
+}
+
+function compatSymbol(h, trait) {
+  const val = effectiveStats(h)[trait];
+  if (val >= 80) return '◎';
+  if (val >= 60) return '○';
+  if (val >= 40) return '△';
+  return '✕';
+}
+
+function togglePaidTier() {
+  paidUnlocked = !paidUnlocked;
+  document.getElementById('tierBtn').textContent = paidUnlocked ? 'Paid: 12 Tables' : 'Free: 6 Tables';
+  document.getElementById('wingRight').classList.toggle('locked', !paidUnlocked);
+  document.getElementById('leftNav').style.display = paidUnlocked ? 'flex' : 'none';
+  document.getElementById('rightNav').style.display = paidUnlocked ? 'flex' : 'none';
+  if (!paidUnlocked) scrollWing(0);
+  renderTables();
+}
+
+function scrollWing(w) {
+  currentWing = w;
+  const sc = document.getElementById('floorScroll');
+  sc.scrollTo({ left: w * sc.clientWidth, behavior: 'smooth' });
+  updateAlerts();
+}
+
+function onFloorScroll() {
+  const sc = document.getElementById('floorScroll');
+  if (sc.clientWidth > 0) currentWing = sc.scrollLeft > sc.clientWidth * 0.5 ? 1 : 0;
+  updateAlerts();
+}
+
+function updateAlerts() {
+  if (!paidUnlocked) {
+    document.getElementById('leftAlert').style.display = 'none';
+    document.getElementById('rightAlert').style.display = 'none';
+    return;
+  }
+  const hasUrgent = (w) => tables.some(t => t.wing === w && (t.state === 'waiting' || t.state === 'attention' || t.state === 'trouble' || t.state === 'checkout' || (t.state === 'active' && t.mood < 35)));
+  document.getElementById('leftAlert').style.display = (currentWing === 1 && hasUrgent(0)) ? 'flex' : 'none';
+  document.getElementById('rightAlert').style.display = (currentWing === 0 && hasUrgent(1)) ? 'flex' : 'none';
+}
+
+function startShift(rival = null) {
+  if (shiftLineup().length === 0) {
+    alert('Select at least 1 hostess in Lineup before starting!');
+    openLineup();
+    return;
+  }
+  activeRival = rival;
+  sabotageTimer = 20;
+  shiftRunning = true;
+  shiftTime = 120;
+  shiftEarnings = 0;
+  fever = 0; feverActive = false; feverMult = 1.5; spawnTimer = 1;
+  tables.forEach(t => { t.state = 'empty'; t.guest = null; t.hostess = null; t.signal = null; });
+  HOSTESSES.forEach(h => {
+    h.stamina = h.tired ? Math.round(h.maxStamina * 0.7) : h.maxStamina;
+  });
+  document.getElementById('startBtn').textContent = 'Restart Shift';
+  const rg = document.getElementById('rivalGoalDisplay');
+  if (activeRival) {
+    rg.style.display = 'inline-block';
+    rg.textContent = `${activeRival.club}: ¥0 / ¥${activeRival.target.toLocaleString()}`;
+  } else {
+    rg.style.display = 'none';
+  }
+  renderTables(); renderBench();
+}
+
+function activateFever() {
+  if (fever < 100 || feverActive) return;
+  const lv = fever >= 300 ? 3 : fever >= 200 ? 2 : 1;
+  fever = 0;
+  feverActive = true;
+  feverMult = lv === 3 ? 2.2 : lv === 2 ? 1.8 : 1.5;
+  feverTime = 15 + getUpgradeLevel('sound') * 3;
+  // Max out mood on 2 / 4 / ALL active tables just like Yakuza!
+  let maxTables = lv === 3 ? 12 : lv === 2 ? 4 : 2;
+  tables.forEach(t => {
+    if (maxTables > 0 && (t.state === 'active' || t.state === 'attention')) {
+      t.mood = 100;
+      t.state = 'active';
+      t.signal = null;
+      t.orderItem = null;
+      maxTables--;
+    }
+  });
+  playSfx('fever');
+  speakJP('フィーバータイム！', 1.25);
+  if (lv >= 2) bumpChallenge('c4', 1);
+}
+
+function spawnGuest() {
+  const max = paidUnlocked ? 12 : 6;
+  const open = tables.slice(0, max).filter(t => t.state === 'empty');
+  if (!open.length) return;
+  const t = open[Math.floor(Math.random() * open.length)];
+  const fanBonus = Math.min(0.35, totalFans / 6000);
+  const r = Math.random() + fanBonus;
+
+  // 18% chance to spawn a Named VIP Regular once you have 250+ Fans!
+  if (totalFans >= 250 && Math.random() < 0.18) {
+    const vip = VIP_REGULARS[Math.floor(Math.random() * VIP_REGULARS.length)];
+    t.guest = { tier:'VIP Regular', name:vip.name, favHostess:vip.favHostess, trait:vip.trait, base:vip.base, vipRef:vip };
+    t.state = 'waiting'; t.mood = 72; t.timer = 0; t.duration = 30; t.reqCd = 5 + Math.random()*4;
+    return;
+  }
+
+  const tier = r > 0.92 ? 'Mega-Rich' : r > 0.55 ? 'Wealthy' : 'Average';
+  const base = tier === 'Mega-Rich' ? 25000 : tier === 'Wealthy' ? 12000 : 5000;
+  const trait = (activeRival && Math.random() < 0.6)
+    ? activeRival.specialty
+    : TRAITS[Math.floor(Math.random()*4)];
+  // 25% chance any guest specifically requests (nominates) a hostess in your lineup!
+  const lineup = shiftLineup();
+  const reqHostess = (lineup.length > 0 && Math.random() < 0.25)
+    ? lineup[Math.floor(Math.random() * lineup.length)].id
+    : null;
+  t.guest = { tier, trait, base, favHostess: reqHostess };
+  t.state = 'waiting'; t.mood = 68; t.timer = 0; t.duration = 28; t.reqCd = 5 + Math.random()*4;
+}
+
+function onTableClick(t) {
+  if (t.state === 'waiting' && selectedHostess) {
+    t.hostess = selectedHostess;
+    t.state = 'active';
+    const match = effectiveStats(selectedHostess)[t.guest.trait];
+    t.mood = Math.min(100, t.mood + match * 0.22);
+    speakJP('いらっしゃいませ！', 1.15);
+    selectedHostess = null;
+    renderBench(); renderTables();
+  } else if (t.state === 'active' && selectedHostess) {
+    // Swap Hostess mid-session without losing the guest!
+    t.hostess = selectedHostess;
+    const match = effectiveStats(selectedHostess)[t.guest.trait];
+    t.mood = Math.min(100, t.mood + match * 0.12);
+    speakJP('よろしくね！', 1.15);
+    selectedHostess = null;
+    renderBench(); renderTables();
+  } else if (t.state === 'active' && !selectedHostess) {
+    // Quick Manager Gift mid-session
+    if (totalMoney >= 2000 && confirm(`Send VIP Gift to Table ${t.num} for ¥2,000? (+30 Mood & +10s)`)) {
+      totalMoney -= 2000;
+      t.mood = Math.min(100, t.mood + 30);
+      t.duration += 10;
+      playSfx('cash');
+      renderTables();
+    }
+  } else if (t.state === 'attention') {
+    activeSignalTable = t;
+    const grid = document.getElementById('signalButtons');
+    grid.innerHTML = '';
+    if (t.orderItem) {
+      document.getElementById('signalTitle').textContent = `Table ${t.num} Orders: ${t.orderItem.name}!`;
+      const serveBtn = document.createElement('button');
+      serveBtn.className = 'btn btn-gold';
+      serveBtn.style.gridColumn = 'span 2';
+      serveBtn.disabled = t.orderItem.stock <= 0;
+      serveBtn.textContent = t.orderItem.stock > 0
+        ? `Serve ${t.orderItem.name} (+¥${t.orderItem.sellPrice.toLocaleString()} · Stock: ${t.orderItem.stock})`
+        : `Out of Stock! (Restock in Bar & Smokes)`;
+      serveBtn.onclick = () => resolveOrder(true);
+      grid.appendChild(serveBtn);
+
+      const apolBtn = document.createElement('button');
+      apolBtn.className = 'btn';
+      apolBtn.textContent = 'Apologize (-Mood)';
+      apolBtn.onclick = () => resolveOrder(false);
+      grid.appendChild(apolBtn);
+    } else {
+      document.getElementById('signalTitle').textContent = `Table ${t.num}: ${SIGNAL_ICONS[t.signal] || ''} ${t.signal}!`;
+      SIGNALS.forEach(sig => {
+        const b = document.createElement('button');
+        b.className = 'btn';
+        b.textContent = `${SIGNAL_ICONS[sig] || ''} ${sig}`;
+        b.onclick = () => resolveSignal(sig);
+        grid.appendChild(b);
+      });
+    }
+    document.getElementById('signalModal').classList.add('open');
+  } else if (t.state === 'trouble') {
+    activeTroubleTable = t;
+    document.getElementById('troubleTitle').textContent = `Rowdy Guest at Table ${t.num}!`;
+    document.getElementById('troubleModal').classList.add('open');
+  } else if (t.state === 'checkout') {
+    activeCheckoutTable = t;
+    document.getElementById('checkoutTitle').textContent = `Table ${t.num} Ready to Pay!`;
+    document.getElementById('checkoutDesc').textContent = `${t.hostess.name} finished serving (${t.guest.tier} Guest). Choose a closing bonus:`;
+    document.getElementById('checkoutModal').classList.add('open');
+  }
+}
+
+function resolveSignal(sig) {
+  if (!activeSignalTable) return;
+  const ok = sig === activeSignalTable.signal;
+  activeSignalTable.mood = Math.max(0, Math.min(100, activeSignalTable.mood + (ok ? 20 : -15)));
+  activeSignalTable.state = 'active';
+  activeSignalTable.signal = null;
+  activeSignalTable.orderItem = null;
+  activeSignalTable.reqCd = 6 + Math.random()*5;
+  closeSignalModal();
+  renderTables();
+}
+
+function resolveOrder(served) {
+  if (!activeSignalTable || !activeSignalTable.orderItem) return;
+  const item = activeSignalTable.orderItem;
+  if (served && item.stock > 0) {
+    item.stock -= 1;
+    totalMoney += item.sellPrice;
+    shiftEarnings += item.sellPrice;
+    bumpChallenge('c1', 1);
+    if (item.id === 'champagne' || item.id === 'cuban') bumpChallenge('c3', 1);
+    bumpChallenge('c5', item.sellPrice);
+    activeSignalTable.mood = Math.min(100, activeSignalTable.mood + 24);
+    playSfx('cash');
+    showFloatingCash(activeSignalTable.num, item.sellPrice);
+  } else {
+    activeSignalTable.mood = Math.max(0, activeSignalTable.mood - 18);
+  }
+  activeSignalTable.state = 'active';
+  activeSignalTable.signal = null;
+  activeSignalTable.orderItem = null;
+  activeSignalTable.reqCd = 6 + Math.random()*5;
+  saveGame();
+  closeSignalModal();
+  renderTables();
+}
+
+function extendTableSession() {
+  if (!activeSignalTable || totalMoney < 2000) return;
+  totalMoney -= 2000;
+  activeSignalTable.duration += 15;
+  activeSignalTable.mood = Math.min(100, activeSignalTable.mood + 20);
+  closeSignalModal();
+}
+
+function closeSignalModal() {
+  activeSignalTable = null;
+  document.getElementById('signalModal').classList.remove('open');
+}
+
+function showFloatingCash(tableNum, amount) {
+  const el = document.getElementById(`table-${tableNum}`);
+  if (!el) return;
+  const pop = document.createElement('div');
+  pop.className = 'float-cash';
+  pop.textContent = amount > 0 ? `+¥${amount.toLocaleString()}` : 'Guest Left!';
+  if (amount <= 0) pop.style.color = 'var(--red)';
+  el.appendChild(pop);
+  setTimeout(() => pop.remove(), 1000);
+}
+
+/* RENDERING */
+function buildTableGrid() {
+  const left = document.getElementById('wingLeft');
+  const right = document.getElementById('wingRight');
+  left.innerHTML = ''; right.innerHTML = '';
+  tables.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'table-card';
+    card.id = `table-${t.num}`;
+    card.onclick = () => onTableClick(t);
+    (t.wing === 0 ? left : right).appendChild(card);
+  });
+}
+
+function renderTables() {
+  tables.forEach(t => {
+    const card = document.getElementById(`table-${t.num}`);
+    if (!card) return;
+    card.className = 'table-card' +
+      (t.state === 'waiting' ? ' waiting' : '') +
+      ((t.state === 'attention' || t.state === 'trouble' || t.state === 'checkout') ? ' attention' : '');
+
+    if (t.state === 'empty') {
+      card.innerHTML = `<div class="table-head"><span>Table ${t.num}</span><span class="tag">Empty</span></div>
+                        <div style="color:var(--muted);font-size:0.8rem;text-align:center">Waiting for guest...</div><div></div>`;
+      return;
+    }
+
+    const tierClass = (t.guest.tier === 'Mega-Rich' || t.guest.tier === 'VIP Regular') ? 'tag-mega' : t.guest.tier === 'Wealthy' ? 'tag-rich' : '';
+    const guestLabel = t.guest.name ? `${t.guest.name} (${t.guest.trait})` : `Table ${t.num} · ${t.guest.trait}`;
+    const sym = (t.state === 'waiting' && selectedHostess) ? compatSymbol(selectedHostess, t.guest.trait) : '';
+    const symColor = sym === '◎' ? 'var(--gold)' : sym === '○' ? 'var(--green)' : sym === '△' ? 'var(--cyan)' : 'var(--red)';
+    const compat = sym ? `<div class="compat-badge" style="color:${symColor};border-color:${symColor}">${sym}</div>` : '';
+    const moodColor = t.mood > 60 ? 'var(--green)' : t.mood > 30 ? 'var(--gold)' : 'var(--red)';
+    const prog = Math.min(100, (t.timer / t.duration) * 100);
+
+    const favName = t.guest.favHostess ? (HOSTESSES.find(x=>x.id===t.guest.favHostess)?.name || '') : '';
+    const waitingText = favName
+      ? `<div style="color:var(--gold);font-weight:800;font-size:0.84rem">★ Requests: ${favName}!</div>`
+      : `<div style="color:var(--cyan);font-weight:700;font-size:0.85rem">Tap a Hostess below!</div>`;
+
+    card.innerHTML = `
+      ${compat}
+      <div class="table-head">
+        <span>${guestLabel}</span>
+        <span class="tag ${tierClass}">${t.guest.tier}</span>
+      </div>
+      ${t.state === 'waiting' ? waitingText :
+        t.state === 'trouble' ? `<div class="signal-pill" style="background:var(--red);color:#fff">! ROWDY GUEST — Handle!</div>` :
+        t.state === 'checkout' ? `<div class="signal-pill" style="background:var(--green);color:#061a12">¥ CHECK OUT — Tap!</div>` :
+        t.state === 'attention' ? `<div class="signal-pill">! ${t.orderItem ? '🍷 ' : (SIGNAL_ICONS[t.signal]||'') + ' '}${t.signal} — Tap!</div>` :
+        `<div style="font-size:0.85rem;font-weight:700">${t.hostess.name} (${t.hostess.jp})</div>`}
+      <div>
+        <div class="bar-label"><span>Mood</span><span>${Math.round(t.mood)}%</span></div>
+        <div class="bar" style="margin-bottom:4px"><div class="bar-fill" style="width:${t.mood}%;background:${moodColor}"></div></div>
+        <div class="bar"><div class="bar-fill" style="width:${prog}%;background:var(--cyan)"></div></div>
+      </div>`;
+  });
+  updateAlerts();
+}
+
+function renderBench() {
+  const bench = document.getElementById('hostessBench');
+  bench.innerHTML = '';
+  shiftLineup().forEach(h => {
+    const busy = tables.some(t => t.state !== 'empty' && t.hostess === h);
+    const card = document.createElement('div');
+    card.className = 'hostess-card' + (selectedHostess === h ? ' selected' : '') + (busy ? ' busy' : '');
+    card.onclick = () => {
+      if (busy || h.stamina < 5) return;
+      selectedHostess = selectedHostess === h ? null : h;
+      renderBench(); renderTables();
+    };
+    const st = effectiveStats(h);
+    card.innerHTML = `
+      <div style="display:flex;align-items:center;gap:7px">
+        <img class="portrait-thumb" src="assets/portraits/${h.id}.jpg" onerror="this.style.display='none'" />
+        <div style="flex:1">
+          <div class="hostess-name"><span>${h.name} <small style="color:var(--gold)">Lv.${h.level}</small></span><span style="color:var(--muted)">${h.tired ? '△' : '◎'}</span></div>
+          <div class="hostess-traits">Sx:${st.Sexy} Bt:${st.Beauty} Ct:${st.Cute} Fn:${st.Funny}</div>
+        </div>
+      </div>
+      <div class="bar" style="margin-top:4px"><div class="bar-fill" style="width:${(h.stamina/h.maxStamina)*100}%;background:var(--green)"></div></div>`;
+    bench.appendChild(card);
+  });
+}
+
+/* DRESS UP */
+function openDressUp() {
+  document.getElementById('dressUpModal').classList.add('open');
+  renderDressUp();
+}
+function closeDressUp() {
+  document.getElementById('dressUpModal').classList.remove('open');
+  renderBench(); renderTables();
+}
+function renderDressUp() {
+  const plats = platinumRoster();
+  if (!plats.includes(duHostess)) duHostess = plats[0];
+  const tabs = document.getElementById('dressUpHostessTabs');
+  tabs.innerHTML = '';
+  plats.forEach(h => {
+    const b = document.createElement('button');
+    b.className = 'btn' + (duHostess === h ? ' btn-primary' : '');
+    b.textContent = `${h.name} (${h.jp}) · Platinum`;
+    b.onclick = () => { duHostess = h; renderDressUp(); };
+    tabs.appendChild(b);
+  });
+  document.getElementById('duAvatar').innerHTML = `<img src="assets/portraits/${duHostess.id}.jpg" onerror="this.parentElement.textContent='${duHostess.jp[0]}'" />`;
+  document.getElementById('duName').textContent = `${duHostess.name} (${duHostess.jp}) — Platinum`;
+  document.getElementById('duOutfitSummary').textContent = `${duHostess.dress} · ${duHostess.hair} · ${duHostess.makeup} · ${duHostess.glasses} · ${duHostess.acc}`;
+  const st = effectiveStats(duHostess);
+  document.getElementById('duStats').innerHTML = TRAITS.map(t => {
+    const sym = compatSymbol(duHostess, t);
+    const col = sym === '◎' ? 'var(--gold)' : sym === '○' ? 'var(--green)' : sym === '△' ? 'var(--cyan)' : 'var(--red)';
+    return `<b>${t}:</b> ${st[t]} <span style="color:${col};font-weight:900">${sym}</span>`;
+  }).join('<br/>');
+
+  const list = document.getElementById('duWardrobeList');
+  list.innerHTML = '';
+
+  const catBar = document.createElement('div');
+  catBar.style.cssText = 'display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px';
+  [['all','All'],['dress','Dresses'],['hair','Hair'],['hairAcc','Hair Acc'],['makeup','Makeup'],['glasses','Glasses'],['acc','Jewelry']].forEach(([key, label]) => {
+    const cb = document.createElement('button');
+    cb.className = 'btn ' + (duSlotFilter === key ? 'btn-gold' : '');
+    cb.style.padding = '4px 8px'; cb.style.fontSize = '0.72rem';
+    cb.textContent = label;
+    cb.onclick = () => { duSlotFilter = key; renderDressUp(); };
+    catBar.appendChild(cb);
+  });
+  list.appendChild(catBar);
+
+  WARDROBE.filter(i => duSlotFilter === 'all' || i.slot === duSlotFilter).forEach(item => {
+    const unlocked = unlockedItems.has(item.name);
+    const equipped = duHostess[item.slot] === item.name;
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b183b;padding:8px 10px;border-radius:8px';
+    const mods = TRAITS.filter(t => item.mod[t] !== 0).map(t => {
+      const val = item.mod[t];
+      const col = val > 0 ? 'var(--green)' : 'var(--red)';
+      return `<span style="color:${col};font-weight:700">${t} ${val>0?'+':''}${val}</span>`;
+    }).join(' · ');
+    row.innerHTML = `<div><div style="font-weight:700;font-size:0.85rem">${item.name}</div><div style="font-size:0.72rem;color:var(--muted)">${mods}</div></div>`;
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (equipped ? 'btn-primary' : unlocked ? '' : 'btn-gold');
+    btn.textContent = equipped ? 'Equipped' : unlocked ? 'Equip' : `Buy ¥${item.price.toLocaleString()}`;
+    btn.onclick = () => {
+      if (!unlocked) {
+        if (totalMoney < item.price) return alert('Not enough club cash!');
+        totalMoney -= item.price;
+        unlockedItems.add(item.name);
+      }
+      duHostess[item.slot] = item.name;
+      renderDressUp();
+    };
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+}
+
+/* SIMPLE JAPANESE LOUNGE SYNTH + CUSTOM AI AUDIO + JAPANESE VOICES */
+let voicesOn = true;
+function toggleVoices() {
+  voicesOn = !voicesOn;
+  document.getElementById('voiceBtn').textContent = voicesOn ? 'Voices: On' : 'Voices: Off';
+}
+function speakJP(text, pitch = 1.15) {
+  if (!voicesOn || !('speechSynthesis' in window)) return;
+  try {
+    if (window.speechSynthesis.speaking) return; // Avoid overlapping spam
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP';
+    u.pitch = pitch;
+    u.rate = 1.05;
+    u.volume = 0.85;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function playSfx(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    if (type === 'cash') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(1046, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(1318, audioCtx.currentTime + 0.06);
+      g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.24);
+    } else if (type === 'ding') {
+      osc.type = 'triangle'; osc.frequency.value = 880;
+      g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.18);
+    } else if (type === 'fever') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.35);
+      g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.42);
+    }
+  } catch(e) {}
+}
+let audioCtx = null, synthTimer = null, customAudio = null, musicOn = false;
+function toggleMusic() {
+  musicOn = !musicOn;
+  document.getElementById('musicBtn').textContent = musicOn ? 'Music: On' : 'Music: Off';
+  if (customAudio) { musicOn ? customAudio.play() : customAudio.pause(); return; }
+  if (musicOn) startSynthLoop(); else clearInterval(synthTimer);
+}
+function loadCustomAudio(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (customAudio) customAudio.pause();
+  clearInterval(synthTimer);
+  customAudio = new Audio(URL.createObjectURL(file));
+  customAudio.loop = true;
+  musicOn = true;
+  document.getElementById('musicBtn').textContent = 'Music: AI Track';
+  customAudio.play();
+}
+function startSynthLoop() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const chords = [[261.6,329.6,392,493.9], [293.7,349.2,440,523.3], [246.9,293.7,392,440], [220,261.6,329.6,392]];
+  let step = 0;
+  synthTimer = setInterval(() => {
+    if (!musicOn) return;
+    chords[step % chords.length].forEach(freq => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.7);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.72);
+    });
+    step++;
+  }, 850);
+}
+
+/* GAME LOOP */
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.1, (now - lastTs) / 1000);
+  lastTs = now;
+
+  // Smooth money roll
+  if (displayedMoney !== totalMoney) {
+    const diff = totalMoney - displayedMoney;
+    displayedMoney += Math.sign(diff) * Math.min(Math.abs(diff), Math.max(18000, Math.abs(diff)*6) * dt);
+    document.getElementById('moneyDisplay').textContent = `¥${Math.round(displayedMoney).toLocaleString()}`;
+  }
+
+  if (shiftRunning) {
+    shiftTime -= dt;
+    if (feverActive) {
+      feverTime -= dt;
+      if (feverTime <= 0) feverActive = false;
+    }
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) {
+      spawnGuest();
+      const mktBoost = MARKETING.filter(m=>m.bought).reduce((s,m)=>s+m.spawnBoost, 0);
+      spawnTimer = Math.max(2.0, (paidUnlocked ? 4.5 : 6.5) - mktBoost);
+    }
+
+    tables.forEach(t => {
+      if (t.state === 'empty') return;
+      const decayMult = Math.max(0.25, 1 - getUpgradeLevel('ambiance') * 0.15);
+      const stamMult = Math.max(0.25, 1 - getUpgradeLevel('spa') * 0.15);
+      if (t.state === 'waiting') {
+        t.mood -= dt * 3.5 * decayMult;
+        if (t.mood <= 0) { showFloatingCash(t.num, 0); t.state = 'empty'; }
+      } else {
+        t.timer += dt;
+        if (t.hostess && !feverActive) {
+          t.hostess.stamina = Math.max(0, t.hostess.stamina - dt * 1.1 * stamMult);
+        }
+        if (t.state === 'active') {
+          // Talk & Love Service Stats steadily build guest mood!
+          if (t.hostess && t.hostess.service) {
+            const svcBoost = (t.hostess.service.Talk + t.hostess.service.Love) / 95;
+            t.mood = Math.min(100, t.mood + dt * svcBoost);
+          }
+          t.reqCd -= dt;
+          if (t.reqCd <= 0) {
+            const roll = Math.random();
+            if (roll < 0.20) {
+              t.state = 'trouble';
+              t.orderItem = null;
+              playSfx('ding');
+              speakJP('ちょっと！', 0.95);
+            } else if (roll < 0.65) {
+              const pool = INVENTORY.filter(i => i.unlocked);
+              const pick = pool[Math.floor(Math.random() * pool.length)];
+              t.orderItem = pick;
+              t.signal = `${pick.name} (${pick.stock} left)`;
+              t.state = 'attention';
+              playSfx('ding');
+              speakJP('すみません！', 1.2);
+            } else {
+              t.orderItem = null;
+              t.signal = SIGNALS[Math.floor(Math.random()*SIGNALS.length)];
+              t.state = 'attention';
+              playSfx('ding');
+              speakJP('すみません！', 1.2);
+            }
+          }
+        } else if (t.state === 'attention' || t.state === 'trouble') {
+          t.mood -= dt * 4.2 * decayMult;
+        }
+        if (t.state !== 'checkout' && t.mood <= 0) {
+          showFloatingCash(t.num, 0); t.state = 'empty'; t.hostess = null;
+        } else if (t.state !== 'checkout' && t.timer >= t.duration) {
+          t.state = 'checkout';
+          playSfx('ding');
+        }
+      }
+    });
+
+    if (activeRival) {
+      document.getElementById('rivalGoalDisplay').textContent =
+        `${activeRival.club}: ¥${shiftEarnings.toLocaleString()} / ¥${activeRival.target.toLocaleString()}`;
+      sabotageTimer -= dt;
+      if (sabotageTimer <= 0) {
+        sabotageTimer = 20 + Math.random() * 8;
+        triggerRivalSabotage();
+      }
+    }
+
+    if (shiftTime <= 0) {
+      endShiftCleanup();
+    }
+
+    const sec = Math.max(0, Math.ceil(shiftTime));
+    document.getElementById('timerText').textContent = `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+    document.getElementById('timerFill').style.width = `${(shiftTime/120)*100}%`;
+    const feverLv = fever >= 300 ? 'Lv.3 MAX' : fever >= 200 ? 'Lv.2' : fever >= 100 ? 'Lv.1' : `${Math.round(fever)}%`;
+    document.getElementById('feverText').textContent = feverActive ? `FEVER x${feverMult}!` : feverLv;
+    document.getElementById('feverFill').style.width = `${feverActive ? (feverTime/(15+getUpgradeLevel('sound')*3))*100 : Math.min(100, (fever/300)*100)}%`;
+    document.getElementById('feverBtn').disabled = feverActive || fever < 100;
+    document.getElementById('feverBtn').textContent = fever >= 300 ? 'FEVER LV.3!' : fever >= 200 ? 'FEVER LV.2!' : 'FEVER!';
+    document.body.classList.toggle('fever-mode', feverActive);
+    renderTables(); renderBench();
+  }
+  requestAnimationFrame(loop);
+}
+
+/* TROUBLEMAKER, DISTRICTS, RIVALS, TRAINING, SAVE/LOAD */
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function updateFansUI() { document.getElementById('fansDisplay').textContent = `Fans: ${totalFans.toLocaleString()}`; }
+
+function resolveTrouble(choice) {
+  if (!activeTroubleTable) return;
+  const t = activeTroubleTable;
+  if (choice === 'praise') {
+    t.mood = Math.min(100, t.mood + 12);
+    t.state = 'active';
+  } else if (choice === 'scold') {
+    if (t.guest.tier === 'Mega-Rich' && Math.random() < 0.45) {
+      showFloatingCash(t.num, 0);
+      t.state = 'empty'; t.hostess = null;
+    } else {
+      t.mood = Math.min(100, t.mood + 28);
+      totalMoney += 3000; shiftEarnings += 3000;
+      showFloatingCash(t.num, 3000);
+      t.state = 'active';
+    }
+  } else {
+    t.state = 'empty'; t.hostess = null;
+  }
+  t.reqCd = 7;
+  activeTroubleTable = null;
+  closeModal('troubleModal');
+  renderTables();
+}
+
+function openInventory() {
+  const list = document.getElementById('inventoryList');
+  list.innerHTML = '';
+  INVENTORY.forEach(item => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b0e3d;padding:10px;border-radius:10px;border:1px solid #592478';
+    row.innerHTML = `<div>
+      <div style="font-weight:800">${item.name} <span class="tag">${item.cat}</span></div>
+      <div style="font-size:0.75rem;color:var(--gold)">Sells for ¥${item.sellPrice.toLocaleString()} · Cost: ¥${item.unitCost.toLocaleString()}/ea</div>
+      <div style="font-size:0.75rem;color:var(--cyan)">In Stock: <b>${item.stock}</b></div>
+    </div>`;
+    const btn = document.createElement('button');
+    if (!item.unlocked) {
+      btn.className = 'btn btn-primary';
+      btn.textContent = `Unlock ¥${item.unlockCost.toLocaleString()}`;
+      btn.onclick = () => {
+        if (totalMoney < item.unlockCost) return alert('Not enough club cash!');
+        totalMoney -= item.unlockCost;
+        item.unlocked = true;
+        item.stock += 5;
+        playSfx('cash'); saveGame(); openInventory();
+      };
+    } else {
+      btn.className = 'btn btn-gold';
+      const packCost = item.unitCost * 5;
+      btn.textContent = `Buy +5 (¥${packCost.toLocaleString()})`;
+      btn.onclick = () => {
+        if (totalMoney < packCost) return alert('Not enough club cash!');
+        totalMoney -= packCost;
+        item.stock += 5;
+        playSfx('cash'); saveGame(); openInventory();
+      };
+    }
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+  document.getElementById('inventoryModal').classList.add('open');
+}
+
+function openDistricts() {
+  const list = document.getElementById('districtsList');
+  list.innerHTML = '<div style="font-weight:800;color:var(--gold);margin-bottom:4px">Word-of-Mouth Marketing (Faster Guests + Fans)</div>';
+  MARKETING.forEach(m => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b0e3d;padding:10px;border-radius:10px;border:1px solid #592478';
+    row.innerHTML = `<div><div style="font-weight:700">${m.name}</div><div style="font-size:0.75rem;color:var(--cyan)">+${m.fans} Fans · Faster Guest Spawns</div></div>`;
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (m.bought ? '' : 'btn-primary');
+    btn.disabled = m.bought;
+    btn.textContent = m.bought ? 'Active' : `Run ¥${m.cost.toLocaleString()}`;
+    btn.onclick = () => {
+      if (totalMoney < m.cost) return alert('Not enough club cash!');
+      totalMoney -= m.cost;
+      m.bought = true;
+      totalFans += m.fans;
+      updateFansUI(); saveGame(); openDistricts();
+    };
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+
+  const hdr = document.createElement('div');
+  hdr.style.cssText = 'font-weight:800;color:var(--gold);margin:8px 0 4px';
+  hdr.textContent = 'District Partnerships';
+  list.appendChild(hdr);
+
+  DISTRICTS.forEach(d => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b183b;padding:10px;border-radius:8px';
+    row.innerHTML = `<div><div style="font-weight:700">${d.name}</div><div style="font-size:0.75rem;color:var(--cyan)">+${d.fans} Fans</div></div>`;
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (d.owned ? '' : 'btn-gold');
+    btn.disabled = d.owned;
+    btn.textContent = d.owned ? 'Partnered' : `Invest ¥${d.cost.toLocaleString()}`;
+    btn.onclick = () => {
+      if (totalMoney < d.cost) return alert('Not enough club cash!');
+      totalMoney -= d.cost;
+      d.owned = true;
+      totalFans += d.fans;
+      updateFansUI();
+      saveGame();
+      openDistricts();
+    };
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+  document.getElementById('districtsModal').classList.add('open');
+}
+
+function openClubUpgrades() {
+  const list = document.getElementById('clubUpgradesList');
+  list.innerHTML = '';
+  CLUB_UPGRADES.forEach(u => {
+    const cost = getUpgradeCost(u);
+    const isMax = u.level >= u.max;
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b0e3d;padding:10px;border-radius:10px;border:1px solid #592478';
+    row.innerHTML = `<div>
+      <div style="font-weight:800">${u.name} <span class="tag">Lv.${u.level}/${u.max}</span></div>
+      <div style="font-size:0.75rem;color:var(--muted)">${u.desc}</div>
+    </div>`;
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (isMax ? '' : 'btn-gold');
+    btn.disabled = isMax;
+    btn.textContent = isMax ? 'MAXED' : `Upgrade ¥${cost.toLocaleString()}`;
+    btn.onclick = () => {
+      if (totalMoney < cost) return alert('Not enough club cash!');
+      totalMoney -= cost;
+      u.level += 1;
+      playSfx('cash');
+      saveGame();
+      openClubUpgrades();
+    };
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+  document.getElementById('clubUpgradesModal').classList.add('open');
+}
+
+function openRivals() {
+  const list = document.getElementById('rivalsList');
+  list.innerHTML = '';
+  const lineup = shiftLineup();
+  RIVALS.forEach((r, idx) => {
+    const prevBeaten = idx === 0 || RIVALS[idx - 1].defeated;
+    const avgSkill = lineup.length
+      ? Math.round(lineup.reduce((sum, h) => sum + effectiveStats(h)[r.specialty], 0) / lineup.length)
+      : 0;
+    const skillColor = avgSkill >= r.skillReq ? 'var(--green)' : 'var(--red)';
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b0e3d;padding:10px;border-radius:10px;border:1px solid #592478';
+    row.innerHTML = `<div>
+      <div style="font-weight:800">${r.league} <span class="tag">${r.tier}</span></div>
+      <div style="font-size:0.78rem;color:var(--muted)">${r.club} (Boss: ${r.boss}) · <b>${r.stable}</b></div>
+      <div style="font-size:0.75rem;color:var(--cyan)">Specialty: ${r.specialty} · Your Avg ${r.specialty}: <b style="color:${skillColor}">${avgSkill}</b> / ${r.skillReq}</div>
+      <div style="font-size:0.75rem;color:var(--gold)">Target: ¥${r.target.toLocaleString()} · Bonus: ¥${r.bonus.toLocaleString()}</div>
+    </div>`;
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (r.defeated ? '' : prevBeaten ? 'btn-primary' : '');
+    btn.disabled = !prevBeaten;
+    btn.textContent = r.defeated ? 'Conquered (Rematch)' : prevBeaten ? 'Challenge!' : 'Locked';
+    btn.onclick = () => { closeModal('rivalsModal'); startShift(r); };
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+
+  if (RIVALS[9].defeated) {
+    const endTarget = 700000 + endlessWins * 150000;
+    const endBonus = 500000 + endlessWins * 100000;
+    const erow = document.createElement('div');
+    erow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#3b0a45,#591529);padding:10px;border-radius:10px;border:2px solid var(--gold)';
+    erow.innerHTML = `<div>
+      <div style="font-weight:900;color:var(--gold)">ENDLESS PRESTIGE · Tokyo Grand Prix (Wins: ${endlessWins})</div>
+      <div style="font-size:0.75rem;color:var(--cyan)">Best Shift Record: ¥${bestShiftRecord.toLocaleString()}</div>
+      <div style="font-size:0.75rem;color:var(--gold)">Target: ¥${endTarget.toLocaleString()} · Bonus: ¥${endBonus.toLocaleString()}</div>
+    </div>`;
+    const ebtn = document.createElement('button');
+    ebtn.className = 'btn btn-gold';
+    ebtn.textContent = 'Enter Endless!';
+    ebtn.onclick = () => {
+      closeModal('rivalsModal');
+      startShift({ id:'endless', club:'All-Star Grand Prix', boss:'Legend Council', specialty:'Beauty', target:endTarget, bonus:endBonus });
+    };
+    erow.appendChild(ebtn);
+    list.appendChild(erow);
+  }
+  document.getElementById('rivalsModal').classList.add('open');
+}
+
+function openChallenges() {
+  const list = document.getElementById('challengesList');
+  list.innerHTML = '<div style="font-weight:800;color:var(--gold)">Club Challenges</div>';
+  CHALLENGES.forEach(c => {
+    const done = c.progress >= c.goal;
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b0e3d;padding:10px;border-radius:10px;border:1px solid #592478';
+    row.innerHTML = `<div>
+      <div style="font-weight:800">${c.name} <span class="tag">${Math.min(c.progress,c.goal).toLocaleString()} / ${c.goal.toLocaleString()}</span></div>
+      <div style="font-size:0.75rem;color:var(--muted)">${c.desc} · Reward: ¥${c.reward.toLocaleString()}</div>
+    </div>`;
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (c.claimed ? '' : done ? 'btn-gold' : '');
+    btn.disabled = c.claimed || !done;
+    btn.textContent = c.claimed ? 'Claimed' : done ? 'Claim!' : 'In Progress';
+    btn.onclick = () => {
+      c.claimed = true;
+      totalMoney += c.reward;
+      playSfx('cash'); saveGame(); openChallenges();
+    };
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+
+  const hdr = document.createElement('div');
+  hdr.style.cssText = 'font-weight:800;color:var(--gold);margin-top:8px';
+  hdr.textContent = 'VIP Regulars (2x Tip when paired with favorite hostess!)';
+  list.appendChild(hdr);
+  VIP_REGULARS.forEach(v => {
+    const fav = HOSTESSES.find(h=>h.id===v.favHostess);
+    const vr = document.createElement('div');
+    vr.style.cssText = 'background:#2b0e3d;padding:8px 10px;border-radius:8px;font-size:0.8rem';
+    vr.innerHTML = `<b>${v.name}</b> · Prefers: <span style="color:var(--cyan)">${v.trait}</span> · Favorite Hostess: <span style="color:var(--gold)">${fav?.name}</span>`;
+    list.appendChild(vr);
+  });
+  document.getElementById('challengesModal').classList.add('open');
+}
+
+function triggerRivalSabotage() {
+  if (!activeRival) return;
+  const activeTables = tables.filter(t => t.state === 'active');
+  if (!activeTables.length) return;
+  const target = activeTables[Math.floor(Math.random() * activeTables.length)];
+  target.mood = Math.max(10, target.mood - 28);
+  target.state = 'trouble';
+  playSfx('ding');
+  speakJP('ちょっと！', 0.9);
+  const banner = document.getElementById('sabotageBanner');
+  banner.textContent = `${activeRival.boss} SABOTAGE on Table ${target.num}!`;
+  banner.style.display = 'block';
+  setTimeout(() => { banner.style.display = 'none'; }, 3000);
+}
+
+function updateTrainingAlert() {
+  const anyWant = activeRoster().some(h => h.wantsTalk && TRAINING_ARCS[h.id] && h.trainStage < TRAINING_ARCS[h.id].length);
+  const el = document.getElementById('trainingAlert');
+  if (el) el.style.display = anyWant ? 'inline-block' : 'none';
+}
+
+function openTraining() {
+  const roster = activeRoster();
+  if (!roster.includes(trainHostess)) trainHostess = roster[0];
+  const tabs = document.getElementById('trainingTabs');
+  tabs.innerHTML = '';
+  roster.forEach(h => {
+    const arc = TRAINING_ARCS[h.id] || [];
+    const hasTalk = h.wantsTalk && h.trainStage < arc.length;
+    const b = document.createElement('button');
+    b.className = 'btn' + (trainHostess === h ? ' btn-primary' : '');
+    b.innerHTML = `${h.name} (${h.jp}) ${hasTalk ? '<span style="background:var(--red);color:#fff;border-radius:99px;padding:0 5px;margin-left:3px">!</span>' : ''}`;
+    b.onclick = () => { trainHostess = h; openTraining(); };
+    tabs.appendChild(b);
+  });
+
+  const arc = TRAINING_ARCS[trainHostess.id] || [];
+  const body = document.getElementById('trainingBody');
+  const svc = trainHostess.service;
+  const bioHtml = `<div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #45235e">
+    <div style="font-weight:800;color:var(--gold)">${trainHostess.name} (${trainHostess.jp}) · ${trainHostess.niche}</div>
+    <div style="font-size:0.78rem;color:var(--muted);margin:3px 0">${trainHostess.backstory}</div>
+    <div style="font-size:0.75rem;color:var(--cyan)">Service Stats — Talk:${svc.Talk} · Party:${svc.Party} · Love:${svc.Love} · Skill:${svc.Skill}</div>
+  </div>`;
+
+  if (trainHostess.trainStage >= arc.length) {
+    body.innerHTML = `${bioHtml}<p style="color:var(--gold);font-weight:700;margin:0">${trainHostess.name} has mastered her niche and completed all Special Training!</p>`;
+  } else if (!trainHostess.wantsTalk) {
+    body.innerHTML = `${bioHtml}<p style="color:var(--muted);margin:0">${trainHostess.name} doesn't have a request right now. Work another shift to unlock her next conversation!</p>`;
+  } else {
+    const ev = arc[trainHostess.trainStage];
+    body.innerHTML = `${bioHtml}
+      <div class="tag" style="background:#4b1d66;color:var(--gold);margin-bottom:6px;display:inline-block">${ev.loc} · Chapter ${trainHostess.trainStage + 1}/${arc.length}</div>
+      <p style="margin-top:4px;font-weight:700">${ev.prompt}</p>`;
+    ev.choices.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.style.cssText = 'display:block;width:100%;text-align:left;margin-top:6px';
+      b.textContent = `${c.text} (+${c.bonus} ${c.stat})`;
+      b.onclick = () => {
+        trainHostess.service[c.stat] = Math.min(200, trainHostess.service[c.stat] + c.bonus);
+        trainHostess.trainStage += 1;
+        trainHostess.wantsTalk = false;
+        saveGame();
+        updateTrainingAlert();
+        renderBench();
+        body.innerHTML = `<p style="color:var(--gold);font-weight:700">${trainHostess.name}: ${c.reply}</p>
+          <p style="color:var(--green)">${c.stat} permanently increased by +${c.bonus}! (Now ${trainHostess.service[c.stat]})</p>`;
+      };
+      body.appendChild(b);
+    });
+  }
+  document.getElementById('trainingModal').classList.add('open');
+}
+
+function grantXp(h, amount) {
+  if (!h) return;
+  h.xp += amount;
+  while (h.xp >= 100) {
+    h.xp -= 100;
+    h.level += 1;
+    TRAITS.forEach(t => h.stats[t] = Math.min(100, h.stats[t] + 2));
+  }
+}
+
+function resolveCheckout(choice) {
+  if (!activeCheckoutTable) return;
+  const t = activeCheckoutTable;
+  const decorMult = 1 + getUpgradeLevel('decor') * 0.15;
+  const svcMult = (t.hostess && t.hostess.service) ? 1 + (t.hostess.service.Party + t.hostess.service.Skill) / 450 : 1;
+  const vipMult = (t.guest.favHostess && t.hostess && t.guest.favHostess === t.hostess.id) ? 2.0 : 1.0;
+  const pay = Math.round(t.guest.base * (0.5 + (t.mood/100)*1.3) * (feverActive ? feverMult : 1) * decorMult * svcMult * vipMult);
+  totalMoney += pay;
+  shiftEarnings += pay;
+  bumpChallenge('c5', pay);
+  let fanGain = t.guest.tier === 'Mega-Rich' ? 40 : t.guest.tier === 'Wealthy' ? 20 : 10;
+  let xpGain = 20;
+
+  if (choice === 'praise') {
+    xpGain += 35;
+  } else if (choice === 'gift' && totalMoney >= 1000) {
+    totalMoney -= 1000;
+    fanGain += 45;
+  }
+
+  totalFans += fanGain;
+  grantXp(t.hostess, xpGain);
+  if (!feverActive) fever = Math.min(300, fever + Math.round(25 * (1 + getUpgradeLevel('sound') * 0.20)));
+  playSfx('cash');
+  speakJP('ありがとうございます！', 1.2);
+  showFloatingCash(t.num, pay);
+  t.state = 'empty'; t.hostess = null; t.signal = null;
+  activeCheckoutTable = null;
+  closeModal('checkoutModal');
+  updateFansUI();
+  saveGame();
+  renderTables(); renderBench();
+}
+
+function endShiftCleanup() {
+  shiftRunning = false;
+  feverActive = false;
+  document.body.classList.remove('fever-mode');
+  // Auto-settle any remaining checkout tables
+  tables.forEach(t => {
+    if (t.state === 'checkout') {
+      const pay = Math.round(t.guest.base * (0.5 + (t.mood/100)*1.3));
+      totalMoney += pay; shiftEarnings += pay;
+      grantXp(t.hostess, 20);
+      t.state = 'empty'; t.hostess = null;
+    }
+  });
+
+  // Calculate payroll & update fatigue/rest + unlock next Special Training talk
+  let payroll = 0;
+  shiftLineup().forEach(h => {
+    payroll += h.wage;
+    h.tired = (h.stamina / h.maxStamina) < 0.40;
+    if (TRAINING_ARCS[h.id] && h.trainStage < TRAINING_ARCS[h.id].length) {
+      h.wantsTalk = true;
+    }
+  });
+  updateTrainingAlert();
+  activeRoster().forEach(h => {
+    if (!h.inLineup) h.tired = false; // Benched hostesses rest
+  });
+  totalMoney = Math.max(0, totalMoney - payroll);
+
+  bumpChallenge('c2', 1);
+  if (shiftEarnings > bestShiftRecord) bestShiftRecord = shiftEarnings;
+  let rivalText = '';
+  if (activeRival) {
+    if (shiftEarnings >= activeRival.target) {
+      if (activeRival.id === 'endless') endlessWins += 1;
+      else activeRival.defeated = true;
+      totalMoney += activeRival.bonus;
+      rivalText = `<div style="color:var(--green);font-weight:800">VICTORY over ${activeRival.club}! +¥${activeRival.bonus.toLocaleString()} Bonus!</div>`;
+    } else {
+      rivalText = `<div style="color:var(--red);font-weight:800">Defeated by ${activeRival.club} (${shiftEarnings.toLocaleString()} / ${activeRival.target.toLocaleString()})</div>`;
+    }
+    activeRival = null;
+    document.getElementById('rivalGoalDisplay').style.display = 'none';
+  }
+
+  const net = shiftEarnings - payroll;
+  document.getElementById('summaryBody').innerHTML = `
+    ${rivalText}
+    <div><b>Shift Revenue:</b> ¥${shiftEarnings.toLocaleString()}</div>
+    <div><b>Hostess Payroll:</b> <span style="color:var(--red)">-¥${payroll.toLocaleString()}</span></div>
+    <div><b>Net Profit:</b> <span style="color:var(--gold)">¥${net.toLocaleString()}</span></div>
+    <hr style="border-color:#45235e;margin:8px 0"/>
+    <div style="font-size:0.8rem;color:var(--muted)">Hostesses under 40% stamina are now <b>Tired (△)</b>. Bench them in <b>Lineup</b> next shift to recover!</div>
+  `;
+  saveGame();
+  document.getElementById('shiftSummaryModal').classList.add('open');
+}
+
+function openLineup() {
+  const maxSlots = paidUnlocked ? 8 : 6;
+  document.getElementById('lineupHint').textContent = `Select up to ${maxSlots} hostesses for the next shift (${shiftLineup().length}/${maxSlots} selected). Benched hostesses rest!`;
+  const list = document.getElementById('lineupList');
+  list.innerHTML = '';
+  activeRoster().forEach(h => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b183b;padding:9px 10px;border-radius:8px';
+    const cond = h.tired ? '<span style="color:var(--red)">△ Tired (70% Stamina)</span>' : '<span style="color:var(--green)">◎ Good</span>';
+    row.innerHTML = `<div>
+      <div style="font-weight:700">${h.name} (${h.jp}) · Lv.${h.level} <span class="tag">${h.tier}</span></div>
+      <div style="font-size:0.75rem;color:var(--muted)">Wage: ¥${h.wage.toLocaleString()} · ${cond}</div>
+    </div>`;
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (h.inLineup ? 'btn-primary' : '');
+    btn.textContent = h.inLineup ? 'In Lineup' : 'Resting';
+    btn.onclick = () => {
+      if (!h.inLineup && shiftLineup().length >= maxSlots) return alert(`Max ${maxSlots} hostesses in lineup!`);
+      h.inLineup = !h.inLineup;
+      saveGame();
+      renderBench();
+      openLineup();
+    };
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+  document.getElementById('lineupModal').classList.add('open');
+}
+
+function openRecruit() {
+  const list = document.getElementById('recruitList');
+  list.innerHTML = '';
+  HOSTESSES.forEach(h => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#2b183b;padding:10px;border-radius:8px';
+    const rivalObj = h.reqRival ? RIVALS.find(r => r.id === h.reqRival) : null;
+    const rivalMet = !rivalObj || rivalObj.defeated;
+    const fansMet = totalFans >= h.reqFans;
+    const reqText = [
+      h.reqFans > 0 ? `${h.reqFans} Fans` : '',
+      rivalObj ? `Defeat ${rivalObj.club}` : ''
+    ].filter(Boolean).join(' · ') || 'Starter';
+
+    row.innerHTML = `<div>
+      <div style="font-weight:700">${h.name} (${h.jp}) <span class="tag">${h.tier}</span></div>
+      <div style="font-size:0.75rem;color:var(--muted)">Req: ${reqText} · Sx:${h.stats.Sexy} Bt:${h.stats.Beauty} Ct:${h.stats.Cute} Fn:${h.stats.Funny}</div>
+    </div>`;
+
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (h.unlocked ? '' : (rivalMet && fansMet ? 'btn-gold' : ''));
+    btn.disabled = h.unlocked || !rivalMet || !fansMet;
+    btn.textContent = h.unlocked ? 'Hired' : (!rivalMet || !fansMet) ? 'Locked' : `Hire ¥${h.cost.toLocaleString()}`;
+    btn.onclick = () => {
+      if (totalMoney < h.cost) return alert('Not enough club cash!');
+      totalMoney -= h.cost;
+      h.unlocked = true;
+      if (shiftLineup().length < (paidUnlocked ? 8 : 6)) h.inLineup = true;
+      speakJP('よろしくね！', 1.2);
+      saveGame();
+      renderBench();
+      openRecruit();
+    };
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+  document.getElementById('recruitModal').classList.add('open');
+}
+
+function saveGame() {
+  localStorage.setItem('cabaret_save_v1', JSON.stringify({
+    totalMoney, totalFans, paidUnlocked,
+    unlocked: Array.from(unlockedItems),
+    ownedDistricts: DISTRICTS.filter(d=>d.owned).map(d=>d.id),
+    boughtMarketing: MARKETING.filter(m=>m.bought).map(m=>m.id),
+    inventory: INVENTORY.map(i=>({ id:i.id, unlocked:i.unlocked, stock:i.stock })),
+    defeatedRivals: RIVALS.filter(r=>r.defeated).map(r=>r.id),
+    clubUpgrades: CLUB_UPGRADES.map(u=>({ id:u.id, level:u.level })),
+    hostesses: HOSTESSES.map(h => ({ id:h.id, unlocked:h.unlocked, inLineup:h.inLineup, tired:h.tired, level:h.level, xp:h.xp, trainStage:h.trainStage, wantsTalk:h.wantsTalk, service:h.service, stats:h.stats, dress:h.dress, hair:h.hair, hairAcc:h.hairAcc, makeup:h.makeup, glasses:h.glasses, acc:h.acc }))
+  }));
+}
+
+function loadGame() {
+  const raw = localStorage.getItem('cabaret_save_v1');
+  if (!raw) return;
+  try {
+    const d = JSON.parse(raw);
+    totalMoney = d.totalMoney || 0; displayedMoney = totalMoney;
+    totalFans = d.totalFans || 100;
+    if (d.paidUnlocked) togglePaidTier();
+    (d.unlocked || []).forEach(u => unlockedItems.add(u));
+    (d.ownedDistricts || []).forEach(id => { const dist = DISTRICTS.find(x=>x.id===id); if (dist) dist.owned = true; });
+    (d.boughtMarketing || []).forEach(id => { const mkt = MARKETING.find(x=>x.id===id); if (mkt) mkt.bought = true; });
+    (d.inventory || []).forEach(inv => { const it = INVENTORY.find(x=>x.id===inv.id); if (it) { it.unlocked = inv.unlocked; it.stock = inv.stock; } });
+    (d.defeatedRivals || []).forEach(id => { const riv = RIVALS.find(x=>x.id===id); if (riv) riv.defeated = true; });
+    (d.clubUpgrades || []).forEach(cu => { const u = CLUB_UPGRADES.find(x=>x.id===cu.id); if (u) u.level = cu.level; });
+    (d.hostesses || []).forEach(hs => {
+      const target = HOSTESSES.find(x=>x.id===hs.id);
+      if (target) {
+        if (typeof hs.unlocked === 'boolean') target.unlocked = hs.unlocked;
+        if (typeof hs.inLineup === 'boolean') target.inLineup = hs.inLineup;
+        if (typeof hs.tired === 'boolean') target.tired = hs.tired;
+        if (hs.level) target.level = hs.level;
+        if (typeof hs.xp === 'number') target.xp = hs.xp;
+        if (typeof hs.trainStage === 'number') target.trainStage = hs.trainStage;
+        if (typeof hs.wantsTalk === 'boolean') target.wantsTalk = hs.wantsTalk;
+        if (hs.service) target.service = hs.service;
+        target.stats = hs.stats;
+        target.dress = hs.dress; target.hair = hs.hair;
+        if (hs.hairAcc) target.hairAcc = hs.hairAcc;
+        if (hs.makeup) target.makeup = hs.makeup;
+        if (hs.glasses) target.glasses = hs.glasses;
+        target.acc = hs.acc;
+      }
+    });
+    document.getElementById('moneyDisplay').textContent = `¥${totalMoney.toLocaleString()}`;
+    updateFansUI();
+  } catch(e) {}
+}
+
+function resetSave() {
+  localStorage.removeItem('cabaret_save_v1');
+  location.reload();
+}
+
+loadGame();
+updateTrainingAlert();
+buildTableGrid(); renderTables(); renderBench();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

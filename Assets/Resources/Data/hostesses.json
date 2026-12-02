@@ -1,0 +1,136 @@
+{
+  "hostesses": [
+    {
+      "id": "hos_01",
+      "displayName": "Yuzuki",
+      "japaneseName": "柚月",
+      "archetype": "Warm Ace (All-Rounder)",
+      "bio": "Cheerful and dependable hostess who puts nervous first-timers at ease.",
+      "level": 1,
+      "xp": 0,
+      "maxStamina": 100,
+      "currentStamina": 100,
+      "hourlyWage": 1800,
+      "stats": {
+        "sexy": 55,
+        "beauty": 65,
+        "cute": 80,
+        "funny": 60,
+        "talk": 75,
+        "party": 70,
+        "love": 80,
+        "skill": 70
+      }
+    },
+    {
+      "id": "hos_02",
+      "displayName": "Sakura",
+      "japaneseName": "桜",
+      "archetype": "Cool Beauty",
+      "bio": "Former Ginza model with effortless poise and sharp wit.",
+      "level": 1,
+      "xp": 0,
+      "maxStamina": 100,
+      "currentStamina": 100,
+      "hourlyWage": 2200,
+      "stats": {
+        "sexy": 75,
+        "beauty": 90,
+        "cute": 40,
+        "funny": 45,
+        "talk": 85,
+        "party": 50,
+        "love": 70,
+        "skill": 85
+      }
+    },
+    {
+      "id": "hos_03",
+      "displayName": "Hinata",
+      "japaneseName": "日向",
+      "archetype": "Osaka Comedian",
+      "bio": "Turns every quiet table into a roaring party with rapid-fire jokes.",
+      "level": 1,
+      "xp": 0,
+      "maxStamina": 110,
+      "currentStamina": 110,
+      "hourlyWage": 1500,
+      "stats": {
+        "sexy": 30,
+        "beauty": 45,
+        "cute": 65,
+        "funny": 95,
+        "talk": 80,
+        "party": 95,
+        "love": 50,
+        "skill": 65
+      }
+    },
+    {
+      "id": "hos_04",
+      "displayName": "Reiko",
+      "japaneseName": "麗子",
+      "archetype": "Glamorous Veteran",
+      "bio": "Knows every VIP's favorite vintage before they even sit down.",
+      "level": 1,
+      "xp": 0,
+      "maxStamina": 95,
+      "currentStamina": 95,
+      "hourlyWage": 2500,
+      "stats": {
+        "sexy": 92,
+        "beauty": 82,
+        "cute": 30,
+        "funny": 50,
+        "talk": 80,
+        "party": 65,
+        "love": 90,
+        "skill": 88
+      }
+    },
+    {
+      "id": "hos_05",
+      "displayName": "Koharu",
+      "japaneseName": "小春",
+      "archetype": "Pop Idol Hopeful",
+      "bio": "Energetic, bubbly, and always smiling—a hit with younger crowds.",
+      "level": 1,
+      "xp": 0,
+      "maxStamina": 105,
+      "currentStamina": 105,
+      "hourlyWage": 1600,
+      "stats": {
+        "sexy": 35,
+        "beauty": 60,
+        "cute": 92,
+        "funny": 70,
+        "talk": 70,
+        "party": 85,
+        "love": 75,
+        "skill": 60
+      }
+    },
+    {
+      "id": "hos_06",
+      "displayName": "Ayaka",
+      "japaneseName": "彩香",
+      "archetype": "Mysterious Violinist",
+      "bio": "Quietly captivating; charms high-rolling executives with subtle grace.",
+      "level": 1,
+      "xp": 0,
+      "maxStamina": 90,
+      "currentStamina": 90,
+      "hourlyWage": 2100,
+      "stats": {
+        "sexy": 70,
+        "beauty": 85,
+        "cute": 55,
+        "funny": 35,
+        "talk": 65,
+        "party": 45,
+        "love": 85,
+        "skill": 92
+      }
+    }
+  ]
+}

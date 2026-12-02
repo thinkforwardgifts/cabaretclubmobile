@@ -1,0 +1,255 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using CabaretClub.Floor;
+using CabaretClub.Monetization;
+
+namespace CabaretClub.Core
+{
+    /// <summary>
+    /// Orchestrates the 3-minute cabaret shift: customer spawning, table updates,
+    /// Fever Time gauge, payouts, and Paid/Free table activation.
+    /// </summary>
+    public class ClubGameManager : MonoBehaviour
+    {
+        [Header("Configuration")]
+        public ClubTierConfig tierConfig;
+        public float shiftDurationSeconds = 180f;
+        public float customerSpawnInterval = 7f;
+
+        [Header("Scene References")]
+        public FloorScrollController floorScrollController;
+        public ClubProgressionManager progression;
+        public List<TableController> tables = new List<TableController>();
+
+        [Header("Runtime State")]
+        public bool isShiftRunning = false;
+        public float shiftTimeRemaining = 0f;
+        public int totalShiftRevenue = 0;
+        public float feverGauge = 0f; // 0..300 (Lv.1 / Lv.2 / Lv.3)
+        public bool isFeverActive = false;
+        public float feverTimeRemaining = 0f;
+        public float activeFeverMult = 1.5f;
+        public RivalLeagueData activeRival;
+        private float sabotageTimer = 20f;
+
+        public List<HostessData> roster = new List<HostessData>();
+        private float spawnTimer = 0f;
+
+        public event Action<int> OnRevenueChanged;
+        public event Action<float> OnShiftEnded;
+
+        private void Awake()
+        {
+            // Enforce landscape orientation on mobile devices
+            Screen.orientation = ScreenOrientation.LandscapeLeft;
+            Screen.autorotateToLandscapeLeft = true;
+            Screen.autorotateToLandscapeRight = true;
+            Screen.autorotateToPortrait = false;
+            Screen.autorotateToPortraitUpsideDown = false;
+
+            if (tierConfig != null)
+                tierConfig.LoadSavedTier();
+
+            LoadRosterFromJson();
+        }
+
+        private void Start()
+        {
+            ConfigureActiveTables();
+
+            if (floorScrollController != null)
+                floorScrollController.RegisterTables(tables);
+        }
+
+        public void ConfigureActiveTables()
+        {
+            int maxTables = tierConfig != null ? tierConfig.ActiveMaxTables : 6;
+            for (int i = 0; i < tables.Count; i++)
+            {
+                bool shouldEnable = i < maxTables;
+                tables[i].gameObject.SetActive(shouldEnable);
+                tables[i].OnTablePayout -= HandleTablePayout;
+                if (shouldEnable)
+                    tables[i].OnTablePayout += HandleTablePayout;
+            }
+        }
+
+        public void StartShift()
+        {
+            isShiftRunning = true;
+            shiftTimeRemaining = shiftDurationSeconds;
+            totalShiftRevenue = 0;
+            feverGauge = 0f;
+            isFeverActive = false;
+            spawnTimer = 1.5f; // Spawn first guest quickly
+
+            foreach (var table in tables)
+                table.ClearTable();
+
+            OnRevenueChanged?.Invoke(totalShiftRevenue);
+        }
+
+        private void Update()
+        {
+            if (!isShiftRunning)
+                return;
+
+            float dt = Time.deltaTime;
+            shiftTimeRemaining -= dt;
+
+            if (isFeverActive)
+            {
+                feverTimeRemaining -= dt;
+                if (feverTimeRemaining <= 0f)
+                    isFeverActive = false;
+            }
+
+            // Spawn customers into empty active tables
+            spawnTimer -= dt;
+            if (spawnTimer <= 0f)
+            {
+                TrySpawnCustomer();
+                spawnTimer = customerSpawnInterval;
+            }
+
+            float decorMult = progression != null ? 1f + progression.GetUpgradeLevel("decor") * 0.15f : 1f;
+            float decayMult = progression != null ? Mathf.Max(0.25f, 1f - progression.GetUpgradeLevel("ambiance") * 0.15f) : 1f;
+            float stamMult  = progression != null ? Mathf.Max(0.25f, 1f - progression.GetUpgradeLevel("spa") * 0.15f) : 1f;
+
+            if (activeRival != null)
+            {
+                sabotageTimer -= dt;
+                if (sabotageTimer <= 0f)
+                {
+                    sabotageTimer = 22f;
+                    var active = tables.FindAll(t => t.gameObject.activeInHierarchy && t.currentState == TableState.ActiveService);
+                    if (active.Count > 0)
+                        active[UnityEngine.Random.Range(0, active.Count)].TriggerSabotage();
+                }
+            }
+
+            foreach (var table in tables)
+            {
+                if (table.gameObject.activeInHierarchy)
+                    table.Tick(dt, isFeverActive, activeFeverMult, decorMult, decayMult, stamMult);
+            }
+
+            if (floorScrollController != null)
+                floorScrollController.UpdateOffscreenAlerts();
+
+            if (shiftTimeRemaining <= 0f)
+            {
+                EndShift();
+            }
+        }
+
+        public void ActivateFever()
+        {
+            if (feverGauge < 100f || isFeverActive)
+                return;
+
+            int lv = feverGauge >= 300f ? 3 : feverGauge >= 200f ? 2 : 1;
+            activeFeverMult = lv == 3 ? 2.2f : lv == 2 ? 1.8f : 1.5f;
+            feverGauge = 0f;
+            isFeverActive = true;
+            int soundLvl = progression != null ? progression.GetUpgradeLevel("sound") : 0;
+            feverTimeRemaining = 15f + soundLvl * 3f;
+
+            int maxTables = lv == 3 ? 12 : lv == 2 ? 4 : 2;
+            foreach (var table in tables)
+            {
+                if (maxTables > 0 && table.gameObject.activeInHierarchy &&
+                    (table.currentState == TableState.ActiveService || table.currentState == TableState.NeedsAttention))
+                {
+                    table.customerMood = 100f;
+                    table.currentState = TableState.ActiveService;
+                    maxTables--;
+                }
+            }
+        }
+
+        private void TrySpawnCustomer()
+        {
+            foreach (var table in tables)
+            {
+                if (table.gameObject.activeInHierarchy && table.currentState == TableState.Empty)
+                {
+                    table.SeatCustomer(GenerateRandomCustomer());
+                    return;
+                }
+            }
+        }
+
+        private CustomerData GenerateRandomCustomer()
+        {
+            int traitCount = Enum.GetValues(typeof(AppealTrait)).Length;
+            AppealTrait trait = (AppealTrait)UnityEngine.Random.Range(0, traitCount);
+
+            float roll = UnityEngine.Random.value;
+            CustomerTier tier = roll > 0.85f ? CustomerTier.MegaRich :
+                                roll > 0.50f ? CustomerTier.Wealthy : CustomerTier.Average;
+
+            int baseSpend = tier switch
+            {
+                CustomerTier.MegaRich => 25000,
+                CustomerTier.Wealthy => 12000,
+                _ => 5000
+            };
+
+            return new CustomerData
+            {
+                customerName = "Guest",
+                tier = tier,
+                preferredTrait = trait,
+                baseSpendPerMinute = baseSpend
+            };
+        }
+
+        private void HandleTablePayout(TableController table, int amount)
+        {
+            totalShiftRevenue += amount;
+            if (progression != null)
+            {
+                progression.clubCash += amount;
+                progression.BumpChallenge("c5", amount);
+            }
+            if (amount > 0 && !isFeverActive)
+            {
+                int soundLvl = progression != null ? progression.GetUpgradeLevel("sound") : 0;
+                feverGauge = Mathf.Min(300f, feverGauge + 25f * (1f + soundLvl * 0.2f));
+            }
+            OnRevenueChanged?.Invoke(totalShiftRevenue);
+        }
+
+        private void EndShift()
+        {
+            isShiftRunning = false;
+            if (progression != null)
+            {
+                progression.BumpChallenge("c2", 1);
+                if (totalShiftRevenue > progression.bestShiftRecord)
+                    progression.bestShiftRecord = totalShiftRevenue;
+                if (activeRival != null && totalShiftRevenue >= activeRival.targetRevenue)
+                {
+                    activeRival.defeated = true;
+                    progression.clubCash += activeRival.winBonus;
+                }
+                activeRival = null;
+                progression.SaveGame();
+            }
+            OnShiftEnded?.Invoke(totalShiftRevenue);
+        }
+
+        private void LoadRosterFromJson()
+        {
+            TextAsset jsonFile = Resources.Load<TextAsset>("Data/hostesses");
+            if (jsonFile == null)
+                return;
+
+            var wrapper = JsonUtility.FromJson<HostessRosterWrapper>(jsonFile.text);
+            if (wrapper != null && wrapper.hostesses != null)
+                roster = wrapper.hostesses;
+        }
+    }
+}

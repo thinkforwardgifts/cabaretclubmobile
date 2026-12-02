@@ -1,0 +1,194 @@
+using System;
+using UnityEngine;
+using CabaretClub.Core;
+
+namespace CabaretClub.Floor
+{
+    public enum TableState
+    {
+        Empty,
+        WaitingForHostess,
+        ActiveService,
+        NeedsAttention, // Hand signal or trouble
+        ReadyToCheckout
+    }
+
+    public enum ClubWing
+    {
+        Left = 0,  // Tables 1-6 (Free + Paid)
+        Right = 1  // Tables 7-12 (Paid Expansion)
+    }
+
+    /// <summary>
+    /// Represents a single table on the club floor.
+    /// Tracks customer patience, assigned hostess, hand-signal requests, and alert state.
+    /// </summary>
+    public class TableController : MonoBehaviour
+    {
+        [Header("Table Identity")]
+        public int tableNumber = 1;
+        public ClubWing wing = ClubWing.Left;
+
+        [Header("Runtime State")]
+        public TableState currentState = TableState.Empty;
+        public CustomerData currentCustomer;
+        public HostessData assignedHostess;
+        public HandSignalType? activeSignal;
+
+        [Range(0f, 100f)]
+        public float customerMood = 70f;
+        public float sessionTimer = 0f;
+        public float sessionDuration = 35f;
+        public float requestCooldown = 0f;
+
+        public event Action<TableController, int> OnTablePayout;
+        public event Action<TableController> OnTableNeedsAttentionChanged;
+
+        public bool HasUrgentIssue =>
+            currentState == TableState.WaitingForHostess ||
+            currentState == TableState.NeedsAttention ||
+            (currentState == TableState.ActiveService && customerMood < 35f);
+
+        public void SeatCustomer(CustomerData customer)
+        {
+            currentCustomer = customer;
+            assignedHostess = null;
+            activeSignal = null;
+            customerMood = 65f;
+            sessionTimer = 0f;
+            requestCooldown = 6f;
+            currentState = TableState.WaitingForHostess;
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        public bool AssignHostess(HostessData hostess)
+        {
+            if ((currentState != TableState.WaitingForHostess && currentState != TableState.ActiveService) || hostess == null)
+                return false;
+
+            assignedHostess = hostess;
+            currentState = TableState.ActiveService;
+
+            int matchScore = hostess.stats.GetAppeal(currentCustomer.preferredTrait);
+            customerMood = Mathf.Clamp(customerMood + (matchScore * 0.2f), 0f, 100f);
+
+            OnTableNeedsAttentionChanged?.Invoke(this);
+            return true;
+        }
+
+        public void TriggerSabotage()
+        {
+            if (currentState != TableState.ActiveService) return;
+            customerMood = Mathf.Max(10f, customerMood - 28f);
+            currentState = TableState.NeedsAttention;
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        public void ResolveHandSignal(HandSignalType chosenSignal)
+        {
+            if (currentState != TableState.NeedsAttention || !activeSignal.HasValue)
+                return;
+
+            bool isCorrect = chosenSignal == activeSignal.Value;
+            customerMood = Mathf.Clamp(customerMood + (isCorrect ? 18f : -15f), 0f, 100f);
+            activeSignal = null;
+            currentState = TableState.ActiveService;
+            requestCooldown = UnityEngine.Random.Range(7f, 12f);
+
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        public void Tick(float deltaTime, bool isFeverActive, float feverMult = 1.5f, float decorMult = 1f, float decayMult = 1f, float stamMult = 1f)
+        {
+            if (currentState == TableState.Empty)
+                return;
+
+            if (currentState == TableState.WaitingForHostess)
+            {
+                customerMood -= deltaTime * 3.5f * decayMult;
+                if (customerMood <= 0f)
+                {
+                    LeaveUnhappy();
+                }
+                return;
+            }
+
+            if (currentState == TableState.ActiveService || currentState == TableState.NeedsAttention)
+            {
+                sessionTimer += deltaTime;
+
+                // Fever pauses hostess stamina drain!
+                if (assignedHostess != null && !isFeverActive)
+                {
+                    assignedHostess.currentStamina = Mathf.Max(0f, assignedHostess.currentStamina - deltaTime * 1.4f * stamMult);
+                }
+
+                // Talk & Love Service Stats passively build mood
+                if (currentState == TableState.ActiveService)
+                {
+                    if (assignedHostess != null)
+                    {
+                        float svcBoost = (assignedHostess.stats.talk + assignedHostess.stats.love) / 95f;
+                        customerMood = Mathf.Min(100f, customerMood + deltaTime * svcBoost);
+                    }
+
+                    requestCooldown -= deltaTime;
+                    if (requestCooldown <= 0f)
+                    {
+                        TriggerRandomHandSignal();
+                    }
+                }
+                else if (currentState == TableState.NeedsAttention)
+                {
+                    customerMood -= deltaTime * 4.0f * decayMult;
+                }
+
+                if (customerMood <= 0f)
+                {
+                    LeaveUnhappy();
+                    return;
+                }
+
+                if (sessionTimer >= sessionDuration)
+                {
+                    CompleteSession(isFeverActive, feverMult, decorMult);
+                }
+            }
+        }
+
+        private void TriggerRandomHandSignal()
+        {
+            int count = Enum.GetValues(typeof(HandSignalType)).Length;
+            activeSignal = (HandSignalType)UnityEngine.Random.Range(0, count);
+            currentState = TableState.NeedsAttention;
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        private void CompleteSession(bool isFeverActive, float feverMult, float decorMult)
+        {
+            float moodMultiplier = Mathf.Lerp(0.5f, 1.8f, customerMood / 100f);
+            float activeFeverMult = isFeverActive ? feverMult : 1.0f;
+            float svcMult = assignedHostess != null ? 1f + (assignedHostess.stats.party + assignedHostess.stats.skill) / 450f : 1f;
+            float nomMult = (assignedHostess != null && currentCustomer.requestedHostessId == assignedHostess.id) ? 2.0f : 1f;
+            int payout = Mathf.RoundToInt(currentCustomer.baseSpendPerMinute * moodMultiplier * activeFeverMult * decorMult * svcMult * nomMult);
+
+            OnTablePayout?.Invoke(this, payout);
+            ClearTable();
+        }
+
+        private void LeaveUnhappy()
+        {
+            OnTablePayout?.Invoke(this, 0);
+            ClearTable();
+        }
+
+        public void ClearTable()
+        {
+            currentCustomer = null;
+            assignedHostess = null;
+            activeSignal = null;
+            currentState = TableState.Empty;
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+    }
+}
