@@ -245,6 +245,7 @@
         <input type="file" accept="audio/*" style="display:none" onchange="loadCustomAudio(event)" />
       </label>
       <button class="btn btn-primary" id="startBtn" onclick="startShift()">Start Shift</button>
+      <button class="btn" id="pauseBtn" onclick="togglePause()">⏸ Pause</button>
     </div>
   </div>
 
@@ -430,6 +431,21 @@
     </div>
   </div>
 
+  <!-- PAUSE MENU MODAL -->
+  <div class="modal-backdrop" id="pauseModal">
+    <div class="modal" style="max-width:400px;text-align:center">
+      <h3 style="margin:0;color:var(--gold)">⏸ Game Paused</h3>
+      <p style="color:var(--muted);font-size:0.82rem;margin:6px 0 14px">Shift timer and floor activity are paused.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn btn-primary" onclick="togglePause()">Resume Shift</button>
+        <button class="btn" onclick="nextMusicTrack()">Next Music Track</button>
+        <button class="btn" onclick="toggleVoices()">Toggle Japanese Voices</button>
+        <button class="btn btn-gold" onclick="togglePause(); startShift(activeRival);">Restart Shift</button>
+        <button class="btn" style="background:#591529" onclick="quitShiftEarly()">End Shift Early</button>
+      </div>
+    </div>
+  </div>
+
   <!-- BAR & SMOKES INVENTORY MODAL -->
   <div class="modal-backdrop" id="inventoryModal">
     <div class="modal">
@@ -549,6 +565,7 @@ const MARKETING = [
 
 let paidUnlocked = false;
 let shiftRunning = false;
+let isPaused = false;
 let shiftTime = 120;
 let totalMoney = 0;
 let displayedMoney = 0;
@@ -752,6 +769,24 @@ function updateAlerts() {
   document.getElementById('leftAlert').style.display = (currentWing === 1 && hasUrgent(0)) ? 'flex' : 'none';
   document.getElementById('rightAlert').style.display = (currentWing === 0 && hasUrgent(1)) ? 'flex' : 'none';
 }
+
+function togglePause() {
+  if (!shiftRunning && !isPaused) return;
+  isPaused = !isPaused;
+  document.getElementById('pauseModal').classList.toggle('open', isPaused);
+}
+function nextMusicTrack() {
+  trackIdx = (trackIdx + 1) % BUILTIN_TRACKS.length;
+  if (customAudio) { customAudio.pause(); customAudio = null; }
+  musicOn = false;
+  toggleMusic();
+}
+function quitShiftEarly() {
+  isPaused = false;
+  document.getElementById('pauseModal').classList.remove('open');
+  if (shiftRunning) endShiftCleanup();
+}
+window.addEventListener('keydown', e => { if (e.key === 'Escape') togglePause(); });
 
 function startShift(rival = null) {
   if (shiftLineup().length === 0) {
@@ -1251,7 +1286,7 @@ function loop(now) {
     document.getElementById('moneyDisplay').textContent = `¥${Math.round(displayedMoney).toLocaleString()}`;
   }
 
-  if (shiftRunning) {
+  if (shiftRunning && !isPaused) {
     shiftTime -= dt;
     if (feverActive) {
       feverTime -= dt;

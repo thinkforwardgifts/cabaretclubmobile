@@ -79,8 +79,26 @@ namespace CabaretClub.Editor
             feverBanner.SetActive(false);
             hud.feverActiveBanner = feverBanner;
 
-            var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start Shift", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.84f, 0.15f), new Vector2(0.98f, 0.85f));
+            var startBtn = CreateButton(hudObj.transform, "StartShiftBtn", "Start Shift", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.76f, 0.15f), new Vector2(0.88f, 0.85f));
             startBtn.onClick.AddListener(gm.StartShift);
+
+            // Pause Menu & Pause Button
+            var pausePanel = CreatePanel(canvasObj.transform, "PauseMenu", new Color(0.08f, 0.02f, 0.14f, 0.96f));
+            SetAnchors(pausePanel, new Vector2(0.35f, 0.22f), new Vector2(0.65f, 0.78f));
+            var pauseUI = pausePanel.AddComponent<PauseMenuUI>();
+            pauseUI.panelRoot = pausePanel;
+            pauseUI.gameManager = gm;
+            pauseUI.musicManager = gmObj.GetComponent<MusicManager>();
+            CreateText(pausePanel.transform, "Title", "PAUSED", 34, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 0.80f), new Vector2(0.9f, 0.96f));
+            pauseUI.resumeButton = CreateButton(pausePanel.transform, "Resume", "Resume Shift", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.15f, 0.62f), new Vector2(0.85f, 0.76f));
+            pauseUI.nextTrackButton = CreateButton(pausePanel.transform, "NextTrack", "Next Music Track", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.15f, 0.45f), new Vector2(0.85f, 0.59f));
+            pauseUI.volumeSlider = CreateSlider(pausePanel.transform, "Volume", Color.cyan, new Vector2(0.15f, 0.34f), new Vector2(0.85f, 0.41f));
+            pauseUI.restartButton = CreateButton(pausePanel.transform, "Restart", "Restart Shift", new Color(0.85f, 0.60f, 0f), new Vector2(0.15f, 0.18f), new Vector2(0.85f, 0.31f));
+            pauseUI.quitShiftButton = CreateButton(pausePanel.transform, "Quit", "End Shift Early", new Color(0.45f, 0.08f, 0.18f), new Vector2(0.15f, 0.03f), new Vector2(0.85f, 0.15f));
+            pausePanel.SetActive(false);
+
+            var pauseBtn = CreateButton(hudObj.transform, "PauseBtn", "Pause", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.89f, 0.15f), new Vector2(0.98f, 0.85f));
+            pauseBtn.onClick.AddListener(pauseUI.TogglePause);
 
             // 5. Scrollable 12-Table Floor
             var scrollObj = CreatePanel(canvasObj.transform, "FloorScroll", new Color(0.06f, 0.02f, 0.10f, 1f));
