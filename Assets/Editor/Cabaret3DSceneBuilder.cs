@@ -348,7 +348,7 @@ namespace CabaretClub.Editor
             fullUI.closeSummaryBtn.onClick.AddListener(office.ShowOffice);
             officePanel.SetActive(false);
 
-            // Live 3D Launch Title Screen (Transparent overlay over the live 3D Cabaret Club!)
+            // Live 3D Cinematic Intro & Title Screen
             var titlePanel = new GameObject("TitleScreen", typeof(RectTransform));
             titlePanel.transform.SetParent(canvasObj.transform, false);
             SetAnchors(titlePanel, Vector2.zero, Vector2.one);
@@ -356,12 +356,52 @@ namespace CabaretClub.Editor
             titleUI.titleRoot = titlePanel;
             titleUI.clubOffice = office;
             titleUI.progression = gm.progression;
-            var logoBanner = CreatePanel(titlePanel.transform, "LogoBanner", new Color(1f, 1f, 1f, 0.84f), "UI/Panel_Glass");
-            SetAnchors(logoBanner, new Vector2(0.22f, 0.72f), new Vector2(0.78f, 0.94f));
-            CreateText(logoBanner.transform, "GameLogo", "KING OF CABARET", 52, new Color(1f, 0.86f, 0.15f), new Vector2(0.04f, 0.34f), new Vector2(0.96f, 0.94f));
-            CreateText(logoBanner.transform, "SubLogo", "NIGHTLIFE EMPIRE 3D", 22, Color.cyan, new Vector2(0.1f, 0.06f), new Vector2(0.9f, 0.36f));
-            titleUI.continueBtn = CreateButton(titlePanel.transform, "ContinueBtn", "CONTINUE", Color.white, new Vector2(0.36f, 0.22f), new Vector2(0.64f, 0.33f), "UI/Btn_Gold");
-            titleUI.newGameBtn  = CreateButton(titlePanel.transform, "NewGameBtn",  "NEW GAME", Color.white, new Vector2(0.36f, 0.09f), new Vector2(0.64f, 0.20f), "UI/Btn_NeonPink");
+
+            var director = titlePanel.AddComponent<CinematicIntroDirector>();
+            director.cameraController = camCtrl;
+            titleUI.introDirector = director;
+
+            var fadeObj = new GameObject("IntroFadeOverlay", typeof(RectTransform));
+            fadeObj.transform.SetParent(titlePanel.transform, false);
+            SetAnchors(fadeObj, Vector2.zero, Vector2.one);
+            var fadeImg = fadeObj.AddComponent<Image>();
+            fadeImg.color = Color.black;
+            fadeImg.raycastTarget = false;
+            director.fadeOverlay = fadeObj.AddComponent<CanvasGroup>();
+            director.fadeOverlay.alpha = 0f;
+
+            var charCard = CreatePanel(titlePanel.transform, "CharacterFocusCard", Color.white, "UI/Card_Velvet");
+            SetAnchors(charCard, new Vector2(0.06f, 0.14f), new Vector2(0.42f, 0.62f));
+            director.characterGroup = charCard.AddComponent<CanvasGroup>();
+            director.characterGroup.alpha = 0f;
+            var charPortObj = new GameObject("Portrait", typeof(RectTransform));
+            charPortObj.transform.SetParent(charCard.transform, false);
+            SetAnchors(charPortObj, new Vector2(0.15f, 0.28f), new Vector2(0.85f, 0.92f));
+            director.characterPortrait = charPortObj.AddComponent<Image>();
+            director.characterPortrait.preserveAspect = true;
+            director.characterNameText = CreateText(charCard.transform, "CharName", "SAKURA", 28, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.14f), new Vector2(0.95f, 0.28f));
+            director.characterRoleText = CreateText(charCard.transform, "CharRole", "Platinum Ace", 16, new Color(1f, 0.95f, 0.85f), new Vector2(0.05f, 0.04f), new Vector2(0.95f, 0.15f));
+
+            var logoBanner = CreatePanel(titlePanel.transform, "LogoBanner", new Color(1f, 1f, 1f, 0.92f), "UI/Panel_Glass");
+            SetAnchors(logoBanner, new Vector2(0.24f, 0.66f), new Vector2(0.76f, 0.90f));
+            director.logoGroup = logoBanner.AddComponent<CanvasGroup>();
+            director.logoTransform = logoBanner.GetComponent<RectTransform>();
+            CreateText(logoBanner.transform, "GameLogo", "KING OF CABARET", 54, new Color(1f, 0.86f, 0.15f), new Vector2(0.04f, 0.34f), new Vector2(0.96f, 0.94f));
+            CreateText(logoBanner.transform, "SubLogo", "NIGHTLIFE EMPIRE 3D", 22, new Color(1f, 0.95f, 0.85f), new Vector2(0.1f, 0.06f), new Vector2(0.9f, 0.36f));
+
+            var menuGroupObj = new GameObject("TitleMenuGroup", typeof(RectTransform));
+            menuGroupObj.transform.SetParent(titlePanel.transform, false);
+            SetAnchors(menuGroupObj, Vector2.zero, Vector2.one);
+            director.menuGroup = menuGroupObj.AddComponent<CanvasGroup>();
+            titleUI.continueBtn = CreateButton(menuGroupObj.transform, "ContinueBtn", "CONTINUE", Color.white, new Vector2(0.36f, 0.26f), new Vector2(0.64f, 0.37f), "UI/Btn_Gold");
+            titleUI.newGameBtn  = CreateButton(menuGroupObj.transform, "NewGameBtn",  "START GAME", Color.white, new Vector2(0.36f, 0.13f), new Vector2(0.64f, 0.24f), "UI/Btn_NeonPink");
+
+            var studioObj = new GameObject("StudioMark", typeof(RectTransform));
+            studioObj.transform.SetParent(titlePanel.transform, false);
+            SetAnchors(studioObj, new Vector2(0.76f, 0.02f), new Vector2(0.98f, 0.08f));
+            director.studioGroup = studioObj.AddComponent<CanvasGroup>();
+            CreateText(studioObj.transform, "Txt", "ThinkForwardGifts", 16, new Color(1f, 0.84f, 0f, 0.85f), Vector2.zero, Vector2.one);
+            director.skipHintText = CreateText(titlePanel.transform, "SkipHint", "Tap anywhere to skip intro...", 16, new Color(1f, 1f, 1f, 0.65f), new Vector2(0.02f, 0.02f), new Vector2(0.28f, 0.07f));
 
             // Credits & Attribution Modal (Required for VRoid Hub Commercial Compliance)
             var creditsPanel = CreatePanel(canvasObj.transform, "CreditsModal", new Color(0.08f, 0.02f, 0.14f, 0.97f));
@@ -377,7 +417,7 @@ namespace CabaretClub.Editor
                 19, Color.white, new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.80f));
             CreateButton(creditsPanel.transform, "CloseCredits", "Close", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.35f, 0.05f), new Vector2(0.65f, 0.17f)).onClick.AddListener(() => creditsPanel.SetActive(false));
             creditsPanel.SetActive(false);
-            CreateButton(titlePanel.transform, "CreditsBtn", "Credits & Licenses", Color.white, new Vector2(0.40f, 0.02f), new Vector2(0.60f, 0.075f), "UI/Btn_DarkGlass").onClick.AddListener(() => creditsPanel.SetActive(true));
+            CreateButton(menuGroupObj.transform, "CreditsBtn", "Credits & Licenses", Color.white, new Vector2(0.40f, 0.03f), new Vector2(0.60f, 0.09f), "UI/Btn_DarkGlass").onClick.AddListener(() => creditsPanel.SetActive(true));
 
             var introPanel = CreatePanel(canvasObj.transform, "IntroScreen", new Color(1f, 1f, 1f, 0.88f), "UI/Panel_Glass");
             SetAnchors(introPanel, new Vector2(0.08f, 0.05f), new Vector2(0.92f, 0.36f));

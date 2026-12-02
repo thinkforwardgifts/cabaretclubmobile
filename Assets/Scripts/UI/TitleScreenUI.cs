@@ -15,6 +15,7 @@ namespace CabaretClub.UI
         public GameObject introRoot;
         public ClubOfficeScreen clubOffice;
         public ClubProgressionManager progression;
+        public CinematicIntroDirector introDirector;
         public GameObject[] gameplayHudObjects;
 
         public Button continueBtn;
@@ -48,6 +49,8 @@ namespace CabaretClub.UI
             if (newGameBtn != null) newGameBtn.onClick.AddListener(StartNewGame);
             if (nextIntroBtn != null) nextIntroBtn.onClick.AddListener(AdvanceIntro);
             if (skipIntroBtn != null) skipIntroBtn.onClick.AddListener(EnterOffice);
+
+            if (introDirector != null) introDirector.PlayIntro();
         }
 
         private void StartNewGame()
