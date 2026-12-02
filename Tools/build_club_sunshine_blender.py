@@ -614,11 +614,25 @@ def build_club_sunshine_interior_glb():
     add_box("FoyerArtFrame", (ex + 0.14, ey + 2.55, 2.45), (0.08, 1.10, 1.45), m["brass"], bevel=0.012)
     add_box("FoyerArtCanvas", (ex + 0.17, ey + 2.55, 2.45), (0.04, 0.94, 1.28), damask, bevel=0.004)
 
-    # 4 LOW WALNUT & BRASS PARLOR-PALM PLANTERS + SIDE AISLE SERVICE CREDENZA
-    add_palm_planter("PlanterForeR", -6.45, 3.05, m)
-    add_palm_planter("PlanterForeL", 6.25, 3.05, m)
+    # 4 LOW WALNUT & BRASS PARLOR-PALM PLANTERS + FOREGROUND CHAMPAGNE DISPLAY + CARPET RUNNER BORDERS
+    add_palm_planter("PlanterForeR", -5.85, 3.05, m)  # Foreground right (pulled cleanly into frame!)
+    add_palm_planter("PlanterForeL", 5.85, 3.05, m)   # Foreground left
     add_palm_planter("PlanterEntN", -6.85, -2.55, m)
     add_palm_planter("PlanterMidL", 6.55, -0.55, m)
+
+    # Foreground Foyer Champagne Display Stand (fills lower-right space between Host Podium & Planter!)
+    add_contact_shadow("ChampStandShadow", -6.45, 1.85, 0.42, 0.42, m["contact_shadow"])
+    add_cyl("ChampStandBase", (-6.45, 1.85, 0.04), 0.34, 0.08, m["mahogany"], verts=24)
+    add_cyl("ChampStandCol", (-6.45, 1.85, 0.46), 0.14, 0.80, m["mahogany"], verts=20)
+    add_cyl("ChampStandRim", (-6.45, 1.85, 0.88), 0.36, 0.05, m["brass"], verts=24)
+    add_cyl("ChampStandTop", (-6.45, 1.85, 0.91), 0.33, 0.03, m["nero"], verts=24)
+    add_cyl("ChampStandBucket", (-6.45, 1.85, 1.05), 0.14, 0.24, m["silver"], verts=20)
+    add_cyl("ChampStandBottleA", (-6.42, 1.88, 1.20), 0.045, 0.24, m["emerald"], rot=(0.18, 0.12, 0), verts=16)
+    add_cyl("ChampStandBottleB", (-6.50, 1.82, 1.20), 0.045, 0.24, m["brass"], rot=(-0.15, -0.10, 0), verts=16)
+
+    # Foreground Architectural Brass-Bordered Carpet Runner framing the lower walkway (Unity z = -3.35m -> Blender y = +3.35m)
+    add_box("ForeRunnerBrassN", (0.0, 2.95, 0.012), (14.2, 0.055, 0.014), m["brass"], bevel=0.003)
+    add_box("ForeRunnerBrassS", (0.0, 4.15, 0.012), (14.2, 0.055, 0.014), m["brass"], bevel=0.003)
 
     # Side-Aisle Mahogany Service Credenza (spare ice bucket & folded linen)
     add_box("ServiceCredenza", (6.55, 1.45, 0.44), (0.62, 1.35, 0.88), m["mahogany"], bevel=0.016)
