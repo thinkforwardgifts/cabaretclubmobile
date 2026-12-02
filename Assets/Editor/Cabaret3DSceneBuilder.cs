@@ -139,13 +139,45 @@ namespace CabaretClub.Editor
             CreateBox(room.transform, "CarpetGoldTrimL", new Vector3(-1.62f, 0.01f, -3.2f), new Vector3(0.08f, 0.045f, 11.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
             CreateBox(room.transform, "CarpetGoldTrimR", new Vector3(1.62f, 0.01f, -3.2f), new Vector3(0.08f, 0.045f, 11.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
 
-            // Center Cabaret Stage Podium (Polished Wood + Gold Rim + Red Velvet Curtains + Overhead Stage Spot)
-            var stageFloor = CreateCylinder(room.transform, "TitleStage", new Vector3(0f, 0.14f, 2.8f), new Vector3(4.4f, 0.14f, 4.4f), new Color(0.28f, 0.12f, 0.08f), metallic: 0.15f, smoothness: 0.85f);
+            // Center Cabaret Stage Podium (Polished Wood + Gold Rim + Footlights + Pleated Velvet Curtains)
+            var stageFloor = CreateCylinder(room.transform, "TitleStage", new Vector3(0f, 0.14f, 2.8f), new Vector3(4.4f, 0.14f, 4.4f), new Color(0.32f, 0.14f, 0.09f), metallic: 0.20f, smoothness: 0.90f);
             var woodAlbedo = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/wood_albedo.png");
+            var woodNormal = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/wood_normal.png");
             if (woodAlbedo != null) stageFloor.GetComponent<Renderer>().sharedMaterial.mainTexture = woodAlbedo;
-            CreateCylinder(room.transform, "StageGoldRim", new Vector3(0f, 0.06f, 2.8f), new Vector3(4.65f, 0.06f, 4.65f), new Color(1f, 0.82f, 0.18f), metallic: 0.92f, smoothness: 0.82f, emission: 0.35f);
-            CreateTexturedBox(room.transform, "StageCurtainL", new Vector3(-3.8f, 3.2f, 8.2f), new Vector3(2.4f, 6.4f, 0.6f), "velvet", new Vector2(2f, 4f), smoothness: 0.25f);
-            CreateTexturedBox(room.transform, "StageCurtainR", new Vector3(9.8f, 3.2f, 8.2f), new Vector3(2.4f, 6.4f, 0.6f), "velvet", new Vector2(2f, 4f), smoothness: 0.25f);
+            if (woodNormal != null)
+            {
+                var sm = stageFloor.GetComponent<Renderer>().sharedMaterial;
+                sm.EnableKeyword("_NORMALMAP");
+                sm.SetTexture("_BumpMap", woodNormal);
+                sm.SetFloat("_BumpScale", 0.5f);
+            }
+            CreateCylinder(room.transform, "StageGoldRim", new Vector3(0f, 0.06f, 2.8f), new Vector3(4.65f, 0.06f, 4.65f), new Color(1f, 0.82f, 0.18f), metallic: 0.92f, smoothness: 0.85f, emission: 0.35f);
+            for (int fl = -2; fl <= 2; fl++)
+            {
+                float ang = fl * 0.36f;
+                Vector3 fPos = new Vector3(Mathf.Sin(ang) * 2.25f, 0.18f, 2.8f - Mathf.Cos(ang) * 2.25f);
+                CreateCylinder(room.transform, $"StageFootlight_{fl + 2}", fPos, new Vector3(0.14f, 0.06f, 0.14f), new Color(1f, 0.86f, 0.45f), emission: 2.2f);
+            }
+            // Pleated Red Velvet Curtains & Gold-Trimmed Top Valance
+            for (int cf = -2; cf <= 2; cf++)
+                CreateCylinder(room.transform, $"VelvetFoldL_{cf + 2}", new Vector3(-3.8f + cf * 0.38f, 3.2f, 7.9f + Mathf.Abs(cf) * 0.06f), new Vector3(0.55f, 3.2f, 0.55f), new Color(0.48f, 0.04f, 0.14f), smoothness: 0.25f);
+            for (int cf = -2; cf <= 2; cf++)
+                CreateCylinder(room.transform, $"VelvetFoldR_{cf + 2}", new Vector3(3.8f + cf * 0.38f, 3.2f, 7.9f + Mathf.Abs(cf) * 0.06f), new Vector3(0.55f, 3.2f, 0.55f), new Color(0.48f, 0.04f, 0.14f), smoothness: 0.25f);
+            CreateTexturedBox(room.transform, "StageValance", new Vector3(0f, 6.25f, 7.65f), new Vector3(9.4f, 0.85f, 0.45f), "velvet", new Vector2(4f, 1f), smoothness: 0.25f);
+            CreateBox(room.transform, "StageValanceGold", new Vector3(0f, 5.80f, 7.45f), new Vector3(9.45f, 0.10f, 0.12f), new Color(1f, 0.84f, 0.22f), metallic: 0.92f, smoothness: 0.82f, emission: 0.3f);
+
+            // Overhead Stage Lighting Truss + Soft Pink Accent Spot
+            CreateBox(room.transform, "StageLightTruss", new Vector3(0f, 6.45f, 2.2f), new Vector3(5.2f, 0.12f, 0.16f), new Color(0.12f, 0.12f, 0.14f), metallic: 0.85f, smoothness: 0.65f);
+            var pinkSpotObj = new GameObject("StagePinkSpot", typeof(Light));
+            pinkSpotObj.transform.SetParent(room.transform, false);
+            pinkSpotObj.transform.localPosition = new Vector3(-2.4f, 6.1f, 1.8f);
+            pinkSpotObj.transform.LookAt(new Vector3(0f, 1.3f, 2.8f));
+            var ps = pinkSpotObj.GetComponent<Light>();
+            ps.type = LightType.Spot;
+            ps.spotAngle = 48f;
+            ps.range = 12f;
+            ps.intensity = 28f;
+            ps.color = new Color(1f, 0.45f, 0.72f);
 
             // Yakuza 0 Brass Railings & Mahogany Low Partitions framing the Red Carpet Aisle
             foreach (float rx in new[] { -2.25f, 2.25f })
