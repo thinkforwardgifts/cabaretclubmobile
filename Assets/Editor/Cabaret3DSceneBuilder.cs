@@ -176,8 +176,8 @@ namespace CabaretClub.Editor
                 EditorUtility.SetDirty(fm);
                 floorObj.GetComponent<Renderer>().sharedMaterial = fm;
             }
-            // Soft warm foreground aisle fill so the woven crimson damask carpet & disco caustics read richly in front of Booths 4-6
-            CreatePointLight(room.transform, "ForegroundCarpetFill", new Vector3(0f, 3.4f, -3.6f), new Color(1.0f, 0.76f, 0.48f), 7.5f, 11f);
+            // Soft warm foreground aisle fill (kept subtle so center Booth 5 never gets white glare blowout)
+            CreatePointLight(room.transform, "ForegroundCarpetFill", new Vector3(0f, 3.6f, -5.2f), new Color(1.0f, 0.74f, 0.44f), 1.8f, 9.0f);
             CreateTexturedBox(room.transform, "RedCarpetAisle", new Vector3(0f, -0.01f, -3.2f), new Vector3(2.8f, 0.04f, 10.5f), "carpet", new Vector2(1f, 3.5f), metallic: 0.02f, smoothness: 0.20f);
             CreateBox(room.transform, "CarpetGoldTrimL", new Vector3(-1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
             CreateBox(room.transform, "CarpetGoldTrimR", new Vector3(1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
@@ -192,8 +192,8 @@ namespace CabaretClub.Editor
             var dTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/disco_mosaic.png");
             if (dTex != null) { dMat.SetTexture("_BaseMap", dTex); dMat.mainTexture = dTex; dMat.SetTexture("_EmissionMap", dTex); }
             discoBall.GetComponent<Renderer>().sharedMaterial = dMat;
-            CreatePointLight(room.transform, "DiscoWarmGlow", new Vector3(0f, 4.2f, 2.5f), new Color(1f, 0.78f, 0.42f), 9.5f, 13f);
-            CreatePointLight(room.transform, "EntranceFoyerGlow", new Vector3(-7.0f, 2.9f, 1.6f), new Color(1f, 0.82f, 0.48f), 11f, 9f);
+            CreatePointLight(room.transform, "DiscoWarmGlow", new Vector3(0f, 4.2f, 2.5f), new Color(1f, 0.78f, 0.42f), 4.5f, 10f, castShadows: true);
+            CreatePointLight(room.transform, "EntranceFoyerGlow", new Vector3(-7.0f, 2.9f, 1.6f), new Color(1f, 0.82f, 0.48f), 9.5f, 9f, castShadows: true);
 
             // Center Cabaret Stage Podium (Polished Wood + Gold Rim + Footlights + Pleated Velvet Curtains)
             var stageFloor = CreateCylinder(room.transform, "TitleStage", new Vector3(0f, 0.14f, 2.8f), new Vector3(4.4f, 0.14f, 4.4f), new Color(0.32f, 0.14f, 0.09f), metallic: 0.20f, smoothness: 0.90f);
@@ -302,7 +302,7 @@ namespace CabaretClub.Editor
             {
                 CreateTexturedBox(room.transform, "RowDividerWood", new Vector3(dx, 0.42f, 0.4f), new Vector3(11.5f, 0.84f, 0.22f), "wood", new Vector2(4f, 1f), smoothness: 0.55f);
                 CreateBox(room.transform, "RowDividerGold", new Vector3(dx, 0.88f, 0.4f), new Vector3(11.6f, 0.08f, 0.26f), new Color(0.62f, 0.48f, 0.18f), metallic: 0.85f, smoothness: 0.62f);
-                CreatePointLight(room.transform, "BoothWarmFill", new Vector3(dx, 2.8f, 0.4f), new Color(1f, 0.76f, 0.44f), 7.5f, 10f);
+                CreatePointLight(room.transform, "BoothWarmFill", new Vector3(dx, 3.1f, 0.4f), new Color(1f, 0.76f, 0.44f), 3.4f, 9f);
             }
 
             // In-World 3D Marquee Sign above Stage
@@ -352,9 +352,10 @@ namespace CabaretClub.Editor
                     CreateCylinder(bar.transform, $"BarStool_{s + 1}", new Vector3(sx, 0.56f, 3.62f), new Vector3(0.42f, 0.4f, 0.42f), new Color(0.27f, 0.014f, 0.028f));
                 }
             }
-            CreatePointLight(bar.transform, "BarLightL", new Vector3(0.4f, 3.1f, 4.7f), new Color(1f, 0.82f, 0.48f), 22f, 12f);
-            CreatePointLight(bar.transform, "BarLightR", new Vector3(4.4f, 3.1f, 4.7f), new Color(1f, 0.82f, 0.48f), 22f, 12f);
-            CreatePointLight(bar.transform, "ShowcaseLight", new Vector3(0.5f, 3.2f, 2.2f), new Color(1f, 0.90f, 0.96f), 22f, 14f);
+            CreatePointLight(bar.transform, "BarLightL", new Vector3(0.4f, 3.1f, 5.1f), new Color(1f, 0.82f, 0.48f), 12f, 9f, castShadows: true);
+            CreatePointLight(bar.transform, "BarLightR", new Vector3(4.4f, 3.1f, 5.1f), new Color(1f, 0.82f, 0.48f), 14f, 10f, castShadows: true);
+            // Put Title-Screen stage showcase lights directly on room.transform so TitleDecorRoot hides them during Gameplay (eliminates Booth 2/5 glare!)
+            CreatePointLight(room.transform, "ShowcaseLight", new Vector3(0.5f, 3.2f, 2.2f), new Color(1f, 0.90f, 0.96f), 22f, 14f);
             var stageSpotObj = new GameObject("StageOverheadSpot", typeof(Light));
             stageSpotObj.transform.SetParent(room.transform, false);
             stageSpotObj.transform.localPosition = new Vector3(0f, 6.4f, 2.2f);
@@ -390,11 +391,15 @@ namespace CabaretClub.Editor
             var lightObj = new GameObject("ClubSpotlight", typeof(Light));
             lightObj.transform.SetParent(room.transform);
             lightObj.transform.position = new Vector3(3f, 12f, -2f);
-            lightObj.transform.rotation = Quaternion.Euler(65f, 0f, 0f);
+            lightObj.transform.rotation = Quaternion.Euler(52f, -24f, 0f);
             var l = lightObj.GetComponent<Light>();
             l.type = LightType.Directional;
-            l.intensity = 0.10f;
+            l.intensity = 0.42f;
             l.color = new Color(1f, 0.84f, 0.66f);
+            l.shadows = LightShadows.Soft;
+            l.shadowStrength = 0.78f;
+            l.shadowBias = 0.04f;
+            l.shadowNormalBias = 0.35f;
 
             // Studio ReflectionProbe + LightProbeGroup (for Baked GI on moving hostesses & customers)
             var lpObj = new GameObject("ClubLightProbes", typeof(LightProbeGroup));
@@ -959,6 +964,9 @@ namespace CabaretClub.Editor
 
             // 5. Build 12 Sculpted 3D Velvet Booths (Left Wing 1-6, Right Wing 7-12) with Curved Corner + Straight Center Variety
             var npcCtrl = CabaretAnimatorSetup.BuildOrLoadController();
+            var hostessCtrl = CabaretAnimatorSetup.BuildOrLoadHostessController();
+            var mpfbCustomerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.CustomerFbxPath);
+            var mpfbHostessPrefab  = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.HostessFbxPath);
             var sofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa.glb");
             var cornerSofaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Sofa_Corner.glb");
             var tablePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Booth_Table.glb");
@@ -969,7 +977,7 @@ namespace CabaretClub.Editor
             // Spawn 1 Center Stage Ace inside TitleDecorRoot (hidden automatically when gameplay shifts begin!)
             var titleDecorRoot = new GameObject("TitleDecorRoot");
             titleDecorRoot.transform.SetParent(room.transform, false);
-            foreach (var moveName in new[] { "TitleStage", "StageGoldRim", "RedCarpetAisle", "CarpetGoldTrimL", "CarpetGoldTrimR", "AislePartitionBase", "AisleGoldRail", "RailPost", "StageFootlight_0", "StageFootlight_1", "StageFootlight_2", "StageFootlight_3", "StageFootlight_4", "TitleSign3D" })
+            foreach (var moveName in new[] { "TitleStage", "StageGoldRim", "RedCarpetAisle", "CarpetGoldTrimL", "CarpetGoldTrimR", "AislePartitionBase", "AisleGoldRail", "RailPost", "StageFootlight_0", "StageFootlight_1", "StageFootlight_2", "StageFootlight_3", "StageFootlight_4", "TitleSign3D", "StageOverheadSpot", "StagePinkSpot", "ShowcaseLight" })
             {
                 for (int ci = room.transform.childCount - 1; ci >= 0; ci--)
                 {
@@ -1127,7 +1135,7 @@ namespace CabaretClub.Editor
                     new Color(1.00f, 0.79f, 0.48f),
                     new Color(1.00f, 0.73f, 0.40f)
                 };
-                CreatePointLight(boothObj.transform, "BoothTablePoolLight", new Vector3(0.35f, 1.05f, -0.15f), boothLampKelvins[i % boothLampKelvins.Length], 2.95f, 3.3f);
+                CreatePointLight(boothObj.transform, "BoothTablePoolLight", new Vector3(0.35f, 1.22f, -0.15f), boothLampKelvins[i % boothLampKelvins.Length], 2.15f, 3.1f);
 
                 // Grounded furniture contact shadow beneath booth base & pedestal table (anchors booth into high-pile carpet)
                 var csTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/PBR/contact_shadow.png");
@@ -1176,46 +1184,26 @@ namespace CabaretClub.Editor
                 }
                 propsRoot.SetActive(false);
 
-                // 3D Customer (Cycles all Mixamo FBXs in Assets/Models/Customers) & 3D Hostess (VRoid GLB)
+                // Full-Detail 3D MPFB2 Customer (Walk_Natural, Seated_Idle, Seated_Chatting, Happy_Cheer, Waving, Angry_Rowdy)
                 GameObject cust;
-                var customerPrefab = customerPrefabs.Count > 0 ? customerPrefabs[i % customerPrefabs.Count] : null;
+                var customerPrefab = mpfbCustomerPrefab != null ? mpfbCustomerPrefab : (customerPrefabs.Count > 0 ? customerPrefabs[i % customerPrefabs.Count] : null);
                 if (customerPrefab != null)
                 {
                     cust = (GameObject)PrefabUtility.InstantiatePrefab(customerPrefab, boothObj.transform);
                     cust.name = "Customer3D";
                     cust.transform.localPosition = new Vector3(-0.6f, 0f, 0.9f);
-                    var anim = cust.GetComponent<Animator>() ?? cust.AddComponent<Animator>();
+                    var anim = cust.GetComponent<Animator>();
+                    if (anim == null) anim = cust.AddComponent<Animator>();
                     anim.runtimeAnimatorController = npcCtrl;
-                    // Character Material Cohesion: natural warm skin, dark hair, & tailored dark suits under tungsten lighting
-                    var suitMat = MakeMat(i % 3 == 0 ? new Color(0.14f, 0.16f, 0.22f) : i % 3 == 1 ? new Color(0.22f, 0.14f, 0.11f) : new Color(0.17f, 0.17f, 0.19f), smoothness: 0.24f);
-                    var skinMat = MakeMat(new Color(0.82f, 0.65f, 0.54f), smoothness: 0.22f);
-                    var hairMat = MakeMat(new Color(0.11f, 0.08f, 0.07f), smoothness: 0.30f);
-                    foreach (var mr in cust.GetComponentsInChildren<Renderer>(true))
-                    {
-                        var mats = mr.sharedMaterials;
-                        for (int mi = 0; mi < mats.Length; mi++)
-                        {
-                            if (mats[mi] == null || mats[mi].mainTexture == null)
-                            {
-                                string mn = (mats[mi] != null ? mats[mi].name : mr.name).ToLower();
-                                if (mn.Contains("skin") || mn.Contains("head") || mn.Contains("face"))
-                                    mats[mi] = skinMat;
-                                else if (mn.Contains("hair"))
-                                    mats[mi] = hairMat;
-                                else
-                                    mats[mi] = suitMat;
-                            }
-                        }
-                        mr.sharedMaterials = mats;
-                    }
                 }
                 else
                 {
                     cust = CreateCapsule(boothObj.transform, "Customer3D", new Vector3(-0.6f, 0.9f, 0.9f), new Vector3(0.6f, 0.85f, 0.6f), new Color(0.2f, 0.6f, 0.95f));
                 }
 
+                // Full-Detail 3D MPFB2 Hostess (Seated_Idle, Seated_Chatting, Happy_Cheer + ALL 6 Physical 3D Hand Signals!)
                 string hId = $"h{(i % 12) + 1}";
-                var hostessPrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Hostesses/Hostess_{hId}.glb");
+                var hostessPrefab = mpfbHostessPrefab != null ? mpfbHostessPrefab : AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Hostesses/Hostess_{hId}.glb");
                 GameObject host;
                 if (hostessPrefab != null)
                 {
@@ -1223,11 +1211,8 @@ namespace CabaretClub.Editor
                     host.name = $"Hostess3D_{hId}";
                     host.transform.localPosition = new Vector3(0.6f, 0f, 0.9f);
                     var hAnim = host.GetComponent<Animator>();
-                    if (hAnim != null) Object.DestroyImmediate(hAnim);
-                    var hIdle = host.AddComponent<StageHostessIdle>();
-                    hIdle.poseStyle = HostessPoseStyle.SeatedBooth;
-                    hIdle.welcomingStagePose = false;
-                    hIdle.phaseOffset = i * 0.8f;
+                    if (hAnim == null) hAnim = host.AddComponent<Animator>();
+                    hAnim.runtimeAnimatorController = hostessCtrl;
                 }
                 else
                 {
@@ -1245,38 +1230,9 @@ namespace CabaretClub.Editor
                 custCharAnim.table = tc;
                 custCharAnim.glassesPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Glasses.glb");
 
-                // Path B: High-fidelity 2.5D realistic character presenter (auto-replaces 3D placeholder whenever PNG exists!)
-                var cust2DObj = new GameObject("Character2D_Customer");
-                cust2DObj.transform.SetParent(cust.transform, false);
-                cust2DObj.transform.localPosition = new Vector3(0f, 0.25f, 0f);
-                var custSrObj = new GameObject("Sprite");
-                custSrObj.transform.SetParent(cust2DObj.transform, false);
-                var custSr = custSrObj.AddComponent<SpriteRenderer>();
-                custSr.sortingOrder = 10;
-                custSrObj.SetActive(false);
-                var custSprite3D = cust2DObj.AddComponent<CharacterSprite3D>();
-                custSprite3D.spriteRenderer = custSr;
-                custSprite3D.isCustomer = true;
-                custSprite3D.table = tc;
-                custSprite3D.fallback3DMeshRoot = cust;
-
                 var hostMover = host.AddComponent<ClubNPCMover>();
                 hostMover.isCustomer = false;
                 vis.hostessMover = hostMover;
-
-                var host2DObj = new GameObject("Character2D_Hostess");
-                host2DObj.transform.SetParent(host.transform, false);
-                host2DObj.transform.localPosition = new Vector3(0f, 0.25f, 0f);
-                var hostSrObj = new GameObject("Sprite");
-                hostSrObj.transform.SetParent(host2DObj.transform, false);
-                var hostSr = hostSrObj.AddComponent<SpriteRenderer>();
-                hostSr.sortingOrder = 12;
-                hostSrObj.SetActive(false);
-                var hostSprite3D = host2DObj.AddComponent<CharacterSprite3D>();
-                hostSprite3D.spriteRenderer = hostSr;
-                hostSprite3D.isCustomer = false;
-                hostSprite3D.table = tc;
-                hostSprite3D.fallback3DMeshRoot = host;
                 vis.lampRenderer = lamp.GetComponent<Renderer>();
                 vis.tableDrinkProps = propsRoot;
 
@@ -1446,13 +1402,24 @@ namespace CabaretClub.Editor
         private static void ConfigureGeneratedTexturesAndSprites()
         {
             AssetDatabase.Refresh();
+            var carpetAlbImp = AssetImporter.GetAtPath("Assets/Textures/yakuza_carpet.png") as TextureImporter;
+            if (carpetAlbImp != null && (carpetAlbImp.textureType != TextureImporterType.Default || carpetAlbImp.wrapMode != TextureWrapMode.Repeat || !carpetAlbImp.mipmapEnabled))
+            {
+                carpetAlbImp.textureType = TextureImporterType.Default;
+                carpetAlbImp.wrapMode = TextureWrapMode.Repeat;
+                carpetAlbImp.mipmapEnabled = true;
+                carpetAlbImp.anisoLevel = 8;
+                carpetAlbImp.SaveAndReimport();
+            }
             foreach (var texName in new[] { "marble_normal", "velvet_normal", "carpet_normal", "wood_normal" })
             {
                 string path = $"Assets/Textures/{texName}.png";
                 var imp = AssetImporter.GetAtPath(path) as TextureImporter;
-                if (imp != null && imp.textureType != TextureImporterType.NormalMap)
+                if (imp != null && (imp.textureType != TextureImporterType.NormalMap || imp.wrapMode != TextureWrapMode.Repeat))
                 {
                     imp.textureType = TextureImporterType.NormalMap;
+                    imp.wrapMode = TextureWrapMode.Repeat;
+                    imp.anisoLevel = 8;
                     imp.SaveAndReimport();
                 }
             }
@@ -1603,7 +1570,7 @@ namespace CabaretClub.Editor
             g.GetComponent<Renderer>().sharedMaterial = MakeMat(c, metallic, smoothness, emission);
             return g;
         }
-        private static void CreatePointLight(Transform p, string n, Vector3 pos, Color c, float intensity, float range)
+        private static void CreatePointLight(Transform p, string n, Vector3 pos, Color c, float intensity, float range, bool castShadows = false)
         {
             var g = new GameObject(n, typeof(Light));
             g.transform.SetParent(p, false);
@@ -1613,6 +1580,12 @@ namespace CabaretClub.Editor
             lt.color = c;
             lt.intensity = intensity;
             lt.range = range;
+            if (castShadows)
+            {
+                lt.shadows = LightShadows.Soft;
+                lt.shadowStrength = 0.65f;
+                lt.shadowBias = 0.04f;
+            }
         }
         private static GameObject CreateCapsule(Transform p, string n, Vector3 pos, Vector3 scale, Color c)
         {

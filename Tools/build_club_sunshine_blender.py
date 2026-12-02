@@ -243,9 +243,12 @@ def build_yakuza_booth_sofa_glb():
     clear_scene()
     m = get_common_mats()
 
+    add_contact_shadow("BoothBaseShadow", 0, -0.58, 1.92, 1.18, m["contact_shadow"])
     add_box("BoothShadowReveal", (0, -0.58, 0.012), (3.26, 1.82, 0.025), m["shadow_reveal"], bevel=0.004)
-    add_box("BrassKick", (0, -0.58, 0.052), (3.40, 1.94, 0.055), m["brass"], bevel=0.008)
-    add_box("BoothPlinth", (0, -0.58, 0.13), (3.36, 1.90, 0.10), m["mahogany"], bevel=0.018)
+    add_box("BrassKick", (0, -0.58, 0.048), (3.44, 1.98, 0.048), m["brass"], bevel=0.008)
+    add_box("BoothPlinthMolding", (0, -0.58, 0.088), (3.42, 1.96, 0.036), m["mahogany"], bevel=0.014)
+    add_box("BoothPlinth", (0, -0.58, 0.142), (3.36, 1.90, 0.086), m["mahogany"], bevel=0.018)
+    add_box("BoothPlinthBrassBead", (0, -0.58, 0.188), (3.39, 1.93, 0.018), m["brass"], bevel=0.005)
 
     for i, x in enumerate([-0.96, 0.0, 0.96]):
         add_box(f"SeatBack_{i}", (x, -0.84, 0.31), (0.94, 0.80, 0.28), m["cushion"], bevel=0.09, world_uv_tile=1.0)
@@ -305,10 +308,13 @@ def build_yakuza_corner_booth_glb():
         mat_d = m["amber"] if (i % 2 == 0) else m["teal"]
         add_box(f"CurveGlass_{i}", (bx * 1.07, by * 1.05 - 0.02, 1.03), (0.19, 0.10, 0.19), mat_d, rot=(0, math.pi * 0.25, rot_z), bevel=0.008)
 
-    # Tiled crimson carpet curved plinth (world UV projected — ZERO shiny radial wood disc!) + slim aged-brass curb
+    # Tiled crimson carpet curved plinth (world UV projected — ZERO shiny radial wood disc!) + stepped beveled plinth molding & aged-brass curb
+    add_contact_shadow("CurveBaseShadow", 0, -0.35, 1.92, 1.92, m["contact_shadow"])
     add_cyl("CurveReveal", (0, -0.35, 0.012), 1.60, 0.025, m["shadow_reveal"], verts=32)
-    add_cyl("CurveBrassKick", (0, -0.35, 0.048), 1.68, 0.045, m["brass"], verts=32)
-    add_cyl("CurveCarpetPlinth", (0, -0.35, 0.115), 1.65, 0.09, m["carpet_tier"], verts=32, world_uv_tile=1.5)
+    add_cyl("CurveBrassKick", (0, -0.35, 0.044), 1.71, 0.040, m["brass"], verts=32)
+    add_cyl("CurvePlinthMolding", (0, -0.35, 0.076), 1.69, 0.032, m["mahogany"], verts=32)
+    add_cyl("CurveCarpetPlinth", (0, -0.35, 0.122), 1.65, 0.078, m["carpet_tier"], verts=32, world_uv_tile=1.5)
+    add_cyl("CurveBrassBead", (0, -0.35, 0.163), 1.665, 0.016, m["brass"], verts=32)
     add_tiffany_pedestal("CornerLampR", 1.68, 0.52, m)
     add_ottoman("CornerOttomanL", -0.56, 1.15, m)
     add_ottoman("CornerOttomanR", 0.56, 1.15, m)
@@ -538,25 +544,121 @@ def build_hero_bar_stool_glb():
     print("Exported Hero Bar_Stool.glb ->", out_path)
 
 
+def add_velvet_stanchion_pair(prefix, x1, y1, x2, y2, m, velvet_rope_mat):
+    """Two heavy brushed-brass stanchions connected by a sculpted draped crimson velvet rope."""
+    for idx, (sx, sy) in enumerate([(x1, y1), (x2, y2)]):
+        add_contact_shadow(f"{prefix}_Sh_{idx}", sx, sy, 0.22, 0.22, m["contact_shadow"])
+        add_cyl(f"{prefix}_Base_{idx}", (sx, sy, 0.025), 0.155, 0.045, m["brass"], verts=20)
+        add_cyl(f"{prefix}_Bell_{idx}", (sx, sy, 0.068), 0.115, 0.045, m["brass"], verts=20)
+        add_cyl(f"{prefix}_Post_{idx}", (sx, sy, 0.49), 0.028, 0.86, m["brass"], verts=16)
+        add_cyl(f"{prefix}_Collar_{idx}", (sx, sy, 0.90), 0.046, 0.045, m["brass"], verts=16)
+        add_sphere(f"{prefix}_Ball_{idx}", (sx, sy, 0.965), 0.058, m["brass"], segs=16, rings=10)
+    # 5-segment draped catenary velvet rope
+    segs = 5
+    dx, dy = x2 - x1, y2 - y1
+    seg_len = math.hypot(dx, dy) / segs
+    ang_z = math.atan2(dy, dx)
+    for si in range(segs):
+        t0 = si / segs
+        t1 = (si + 1) / segs
+        tm = 0.5 * (t0 + t1)
+        sag0 = -0.18 * (1.0 - (2.0 * t0 - 1.0) ** 2)
+        sag1 = -0.18 * (1.0 - (2.0 * t1 - 1.0) ** 2)
+        sagm = -0.18 * (1.0 - (2.0 * tm - 1.0) ** 2)
+        pitch = math.atan2(sag1 - sag0, seg_len)
+        rx = x1 + dx * tm
+        ry = y1 + dy * tm
+        rz = 0.87 + sagm
+        add_cyl(f"{prefix}_Rope_{si}", (rx, ry, rz), 0.022, seg_len * 1.06, velvet_rope_mat,
+                rot=(0.0, math.pi * 0.5 - pitch, ang_z), verts=12)
+
+
+def add_champagne_bucket_stand(prefix, x, y, m):
+    """Sleek tall brass-and-mahogany tableside champagne bucket stand with ice bucket, bottle & draped linen towel."""
+    add_contact_shadow(f"{prefix}_Sh", x, y, 0.30, 0.30, m["contact_shadow"])
+    add_cyl(f"{prefix}_Base", (x, y, 0.025), 0.22, 0.045, m["brass"], verts=22)
+    add_cyl(f"{prefix}_BaseStep", (x, y, 0.065), 0.14, 0.04, m["mahogany"], verts=20)
+    add_cyl(f"{prefix}_Stem", (x, y, 0.42), 0.026, 0.68, m["brass"], verts=16)
+    add_cyl(f"{prefix}_MidKnop", (x, y, 0.44), 0.052, 0.07, m["brass"], verts=16)
+    add_cyl(f"{prefix}_Ring", (x, y, 0.78), 0.145, 0.032, m["brass"], verts=22)
+    add_cyl(f"{prefix}_Bucket", (x, y, 0.84), 0.125, 0.24, m["silver"], verts=22)
+    add_cyl(f"{prefix}_BucketRim", (x, y, 0.96), 0.134, 0.018, m["brass"], verts=22)
+    add_cyl(f"{prefix}_Bottle", (x + 0.02, y + 0.01, 1.00), 0.044, 0.24, m["emerald"], rot=(0.20, 0.14, 0), verts=18)
+    add_cyl(f"{prefix}_BottleNeck", (x + 0.045, y + 0.04, 1.13), 0.018, 0.11, m["brass"], rot=(0.20, 0.14, 0), verts=14)
+    # Draped crisp white sommelier towel
+    add_box(f"{prefix}_Towel", (x - 0.135, y, 0.80), (0.028, 0.14, 0.28), m["linen"], rot=(0, 0.08, 0), bevel=0.006)
+
+
+def add_framed_club_art(prefix, x, y, z, w, h, m, canvas_mat, rot_z=0.0):
+    """Stepped gold-brass framed vintage club wall art with an overhead brass picture-light bar."""
+    # Offset local normal (+Y when rot_z=0, +X when rot_z=-pi/2)
+    nx, ny = -math.sin(rot_z), math.cos(rot_z)
+    add_box(f"{prefix}_OuterFrame", (x, y, z), (w + 0.14, 0.06, h + 0.14), m["mahogany"], rot=(0, 0, rot_z), bevel=0.012)
+    add_box(f"{prefix}_BrassFrame", (x + nx * 0.02, y + ny * 0.02, z), (w + 0.06, 0.05, h + 0.06), m["brass"], rot=(0, 0, rot_z), bevel=0.008)
+    add_box(f"{prefix}_Canvas", (x + nx * 0.04, y + ny * 0.04, z), (w - 0.04, 0.03, h - 0.04), canvas_mat, rot=(0, 0, rot_z), bevel=0.003)
+    # Subtle Art-Deco brass diamond inlay inside canvas
+    add_box(f"{prefix}_DecoMotif", (x + nx * 0.055, y + ny * 0.055, z), (min(w, h) * 0.34, 0.015, min(w, h) * 0.34), m["brass"], rot=(0, math.pi * 0.25, rot_z), bevel=0.003)
+    # Overhead brass picture-light bar
+    add_box(f"{prefix}_PicLightArm", (x + nx * 0.10, y + ny * 0.10, z + h * 0.5 + 0.12), (0.04, 0.18, 0.03), m["brass"], rot=(0, 0, rot_z), bevel=0.004)
+    add_box(f"{prefix}_PicLightBar", (x + nx * 0.18, y + ny * 0.18, z + h * 0.5 + 0.11), (w * 0.55, 0.045, 0.038), m["brass"], rot=(0, 0, rot_z), bevel=0.006)
+    add_box(f"{prefix}_PicLightGlow", (x + nx * 0.18, y + ny * 0.18, z + h * 0.5 + 0.088), (w * 0.48, 0.028, 0.014), m["warm_led"], rot=(0, 0, rot_z), bevel=0.002)
+
+
+def add_wall_sconce(prefix, x, y, z, m, rot_z=0.0):
+    """Sculpted twin-arm warm brass wall sconce with glowing frosted glass shades."""
+    nx, ny = -math.sin(rot_z), math.cos(rot_z)
+    tx, ty = math.cos(rot_z), math.sin(rot_z)
+    add_box(f"{prefix}_Backplate", (x + nx * 0.04, y + ny * 0.04, z), (0.16, 0.05, 0.34), m["brass"], rot=(0, 0, rot_z), bevel=0.01)
+    add_cyl(f"{prefix}_Hub", (x + nx * 0.09, y + ny * 0.09, z - 0.02), 0.045, 0.10, m["brass"], rot=(math.pi * 0.5, 0, rot_z), verts=14)
+    for side, sgn in [("L", -1.0), ("R", 1.0)]:
+        ax = x + nx * 0.15 + tx * (0.14 * sgn)
+        ay = y + ny * 0.15 + ty * (0.14 * sgn)
+        add_box(f"{prefix}_Arm_{side}", (x + nx * 0.12 + tx * (0.07 * sgn), y + ny * 0.12 + ty * (0.07 * sgn), z + 0.04),
+                (0.16, 0.025, 0.025), m["brass"], rot=(0, 0, rot_z), bevel=0.004)
+        add_cyl(f"{prefix}_Cup_{side}", (ax, ay, z + 0.09), 0.052, 0.04, m["brass"], verts=14)
+        add_cyl(f"{prefix}_Shade_{side}", (ax, ay, z + 0.22), 0.082, 0.22, m["warm_led"], verts=16)
+        add_cyl(f"{prefix}_TopRing_{side}", (ax, ay, z + 0.335), 0.085, 0.016, m["brass"], verts=16)
+
+
 def build_club_sunshine_interior_glb():
-    """World-UV-tiled elevated back tier, twin-arm sconces, foyer drapes, brass coat rack, Japanese exit sign, side service credenza, and 4 palm planters."""
+    """Full world-UV crimson damask carpet (back tier + 100% foreground walkway), brass runner inlays, fluted mahogany pilasters, twin-arm brass sconces, foyer drapes, stanchions, champagne stands, and vintage framed club art."""
     clear_scene()
     m = get_common_mats()
     damask = make_mat("DamaskRedGold", (0.30, 0.055, 0.048, 1.0), metallic=0.16, roughness=0.55)
     velvet_rope = make_mat("VelvetRopeRed", (0.42, 0.02, 0.04, 1.0), metallic=0.05, roughness=0.78)
+    rug_border = make_mat("RugBorderOxblood", (0.16, 0.02, 0.03, 1.0), metallic=0.02, roughness=0.92)
+    vintage_art = make_mat("VintageArtGold", (0.22, 0.08, 0.05, 1.0), metallic=0.20, roughness=0.45)
 
     for idx, px in enumerate([-6.0, -3.6, -1.2, 1.2, 3.6, 6.0, 8.8, 11.2, 13.6, 16.0, 18.4]):
         add_box(f"DamaskFrame_{idx}", (px, -5.85, 3.25), (1.76, 0.10, 3.70), m["brass"], bevel=0.02)
         add_box(f"DamaskInset_{idx}", (px, -5.80, 3.25), (1.56, 0.08, 3.45), damask, bevel=0.01)
         for lz in [2.3, 3.25, 4.2]:
             add_box(f"AlcoveDiamond_{idx}_{lz}", (px, -5.74, lz), (0.42, 0.04, 0.42), m["brass"], rot=(0, math.pi * 0.25, 0), bevel=0.005)
-        add_box(f"Pilaster_{idx}", (px + 1.2, -5.82, 3.1), (0.42, 0.28, 6.2), m["mahogany"], bevel=0.025)
-        add_box(f"PilasterCap_{idx}", (px + 1.2, -5.78, 5.75), (0.52, 0.34, 0.26), m["brass"], bevel=0.02)
-        add_box(f"PilasterBase_{idx}", (px + 1.2, -5.78, 0.35), (0.50, 0.32, 0.70), m["mahogany"], bevel=0.02)
-        # Twin-arm brass wall sconce!
-        add_cyl(f"SconceMount_{idx}", (px + 1.2, -5.64, 3.55), 0.08, 0.24, m["brass"])
-        add_cyl(f"SconceShadeL_{idx}", (px + 1.06, -5.54, 3.80), 0.09, 0.22, m["warm_led"])
-        add_cyl(f"SconceShadeR_{idx}", (px + 1.34, -5.54, 3.80), 0.09, 0.22, m["warm_led"])
+        # Sculpted fluted mahogany wall pilaster with stepped plinth base, brass collar & capital
+        pil_x = px + 1.2
+        add_box(f"Pilaster_{idx}", (pil_x, -5.82, 3.1), (0.44, 0.30, 6.2), m["mahogany"], bevel=0.025)
+        for fl in [-0.11, 0.0, 0.11]:
+            add_box(f"PilasterFlute_{idx}_{fl}", (pil_x + fl, -5.66, 3.1), (0.045, 0.04, 4.55), m["shadow_reveal"], bevel=0.006)
+        add_box(f"PilasterCap_{idx}", (pil_x, -5.76, 5.75), (0.56, 0.38, 0.26), m["brass"], bevel=0.02)
+        add_box(f"PilasterMidRing_{idx}", (pil_x, -5.76, 1.15), (0.52, 0.35, 0.08), m["brass"], bevel=0.01)
+        add_box(f"PilasterBase_{idx}", (pil_x, -5.76, 0.48), (0.54, 0.36, 0.92), m["mahogany"], bevel=0.02)
+        add_box(f"PilasterBaseBrass_{idx}", (pil_x, -5.75, 0.19), (0.56, 0.38, 0.06), m["brass"], bevel=0.008)
+        # Sculpted twin-arm warm brass wall sconce with glowing glass shades
+        add_wall_sconce(f"BackSconce_{idx}", pil_x, -5.66, 3.55, m, rot_z=0.0)
+
+    # LEFT WALL ARCHITECTURAL PILASTERS, WAINSCOTING, SCONCES & FRAMED VINTAGE CLUB ART (x = -8.20)
+    add_box("LeftWallWainscot", (-8.18, 0.80, 0.56), (0.14, 13.6, 1.12), m["mahogany"], bevel=0.015)
+    add_box("LeftWallDadoBrass", (-8.12, 0.80, 1.14), (0.12, 13.6, 0.06), m["brass"], bevel=0.008)
+    add_box("LeftWallBaseBrass", (-8.12, 0.80, 0.05), (0.12, 13.6, 0.09), m["brass"], bevel=0.006)
+    for lidx, ly in enumerate([-4.6, -2.6, 0.65, 2.75, 4.85]):
+        add_box(f"LeftPilaster_{lidx}", (-8.14, ly, 3.05), (0.28, 0.42, 6.10), m["mahogany"], bevel=0.022)
+        add_box(f"LeftPilasterBase_{lidx}", (-8.10, ly, 0.46), (0.34, 0.50, 0.90), m["mahogany"], bevel=0.018)
+        add_box(f"LeftPilasterCap_{lidx}", (-8.10, ly, 5.65), (0.36, 0.52, 0.24), m["brass"], bevel=0.016)
+        add_box(f"LeftPilasterRing_{lidx}", (-8.10, ly, 1.14), (0.33, 0.48, 0.07), m["brass"], bevel=0.008)
+        add_wall_sconce(f"LeftSconce_{lidx}", -7.99, ly, 3.35, m, rot_z=-math.pi * 0.5)
+    # Framed vintage club wall art with picture lights along the Left Wall foreground
+    add_framed_club_art("VintageArtForeA", -8.14, 1.70, 2.48, 1.18, 1.48, m, vintage_art, rot_z=-math.pi * 0.5)
+    add_framed_club_art("VintageArtForeB", -8.14, 3.80, 2.48, 1.18, 1.48, m, damask, rot_z=-math.pi * 0.5)
 
     add_box("CrownMoldingWood", (6.0, -5.78, 5.45), (34.0, 0.38, 0.44), m["mahogany"], bevel=0.03)
     add_box("CrownMoldingBrass", (6.0, -5.64, 5.25), (34.0, 0.14, 0.09), m["brass"], bevel=0.015)
@@ -570,6 +672,10 @@ def build_club_sunshine_interior_glb():
         for lx_off in [-0.30, 0.0, 0.30]:
             add_cyl(f"StepLEDTop_{wing_x}_{lx_off}", (wing_x + lx_off, -0.52, 0.125), 0.028, 0.025, m["warm_led"], rot=(math.pi * 0.5, 0, 0), verts=12)
             add_cyl(f"StepLEDLow_{wing_x}_{lx_off}", (wing_x + lx_off, -0.18, 0.045), 0.028, 0.025, m["warm_led"], rot=(math.pi * 0.5, 0, 0), verts=12)
+
+    # 100% FOREGROUND HIGH-PILE CRIMSON DAMASK CARPET FLOOR (matches BackTierPlatform 1.5m world-scale UV tiling seamlessly!)
+    # Top surface sits cleanly at z = +0.003 (above Unity YakuzaDiamondFloor at 0.000, below contact shadows at 0.006/0.012 & brass inlays at 0.014)
+    add_box("ForegroundCarpetFloor", (6.0, 4.78, -0.007), (33.5, 10.0, 0.020), m["carpet_tier"], bevel=0.0, world_uv_tile=1.5)
 
     # GRAND CLUB ENTRANCE + PLEATED VELVET FOYER DRAPES + COAT RACK + HOST PODIUM
     ex, ey = -7.95, -1.00
@@ -597,6 +703,11 @@ def build_club_sunshine_interior_glb():
         add_sphere(f"StanchionBall_{sy}", (ex + 0.95, sy, 0.99), 0.065, m["brass"], segs=14, rings=10)
         add_box(f"VelvetRope_{sy}", (ex + 0.52, sy, 0.78), (0.85, 0.05, 0.05), velvet_rope, bevel=0.01)
 
+    # Decorative Entrance Welcome Rug with brushed-brass trim framing the Grand Entrance threshold
+    add_box("FoyerRugBorder", (ex + 1.25, ey, 0.007), (1.95, 2.55, 0.006), rug_border, bevel=0.002)
+    add_box("FoyerRugBrassOuter", (ex + 1.25, ey, 0.009), (2.02, 2.62, 0.004), m["brass"], bevel=0.001)
+    add_box("FoyerRugCenter", (ex + 1.25, ey, 0.011), (1.62, 2.22, 0.005), m["carpet_tier"], bevel=0.001, world_uv_tile=1.5)
+
     # Standing Brass Coat Rack inside Foyer
     add_cyl("CoatRackBase", (ex + 0.85, ey - 1.95, 0.03), 0.22, 0.05, m["brass"], verts=18)
     add_cyl("CoatRackPole", (ex + 0.85, ey - 1.95, 0.92), 0.025, 1.78, m["brass"], verts=14)
@@ -605,38 +716,71 @@ def build_club_sunshine_interior_glb():
         add_cyl(f"CoatHook_{hi}", (ex + 0.85 + math.cos(ha) * 0.10, ey - 1.95 + math.sin(ha) * 0.10, 1.74), 0.012, 0.20, m["brass"], rot=(0.6, 0, ha), verts=10)
 
     px_pod, py_pod = ex + 1.15, ey + 1.65
+    add_contact_shadow("HostPodiumShadow", px_pod, py_pod, 0.44, 0.40, m["contact_shadow"])
     add_box("HostPodiumBody", (px_pod, py_pod, 0.56), (0.62, 0.56, 1.12), m["mahogany"], bevel=0.018)
+    add_box("HostPodiumKick", (px_pod, py_pod, 0.05), (0.66, 0.60, 0.08), m["brass"], bevel=0.006)
     add_box("HostPodiumTrim", (px_pod, py_pod, 1.13), (0.68, 0.62, 0.04), m["brass"], bevel=0.008)
     add_box("HostLedger", (px_pod, py_pod, 1.17), (0.36, 0.28, 0.03), m["leather"], rot=(0, 0.12, 0.25), bevel=0.005)
     add_cyl("PodiumLampStem", (px_pod - 0.18, py_pod - 0.15, 1.28), 0.02, 0.26, m["brass"], verts=12)
     add_box("PodiumBankerShade", (px_pod - 0.14, py_pod - 0.15, 1.41), (0.18, 0.10, 0.08), m["warm_led"], bevel=0.015)
 
-    add_box("FoyerArtFrame", (ex + 0.14, ey + 2.55, 2.45), (0.08, 1.10, 1.45), m["brass"], bevel=0.012)
-    add_box("FoyerArtCanvas", (ex + 0.17, ey + 2.55, 2.45), (0.04, 0.94, 1.28), damask, bevel=0.004)
-
-    # 4 LOW WALNUT & BRASS PARLOR-PALM PLANTERS + FOREGROUND CHAMPAGNE DISPLAY + CARPET RUNNER BORDERS
-    add_palm_planter("PlanterForeR", -5.85, 3.05, m)  # Foreground right (pulled cleanly into frame!)
-    add_palm_planter("PlanterForeL", 5.85, 3.05, m)   # Foreground left
+    # 4 LOW WALNUT & BRASS PARLOR-PALM PLANTERS + FOREGROUND CHAMPAGNE STANDS + VELVET-ROPE STANCHIONS
+    add_palm_planter("PlanterForeR", -6.15, 3.45, m)  # Foreground left (clear of Booth 4 & runner)
+    add_palm_planter("PlanterForeL", 6.20, 3.55, m)   # Foreground right (clear of Booth 6 & runner)
     add_palm_planter("PlanterEntN", -6.85, -2.55, m)
     add_palm_planter("PlanterMidL", 6.55, -0.55, m)
 
-    # Foreground Foyer Champagne Display Stand (fills lower-right space between Host Podium & Planter!)
-    add_contact_shadow("ChampStandShadow", -6.45, 1.85, 0.42, 0.42, m["contact_shadow"])
+    # Foreground Foyer Champagne Display Stand (fills lower-left space between Host Podium & Planter!)
+    add_contact_shadow("ChampStandShadow", -6.45, 1.85, 0.44, 0.44, m["contact_shadow"])
     add_cyl("ChampStandBase", (-6.45, 1.85, 0.04), 0.34, 0.08, m["mahogany"], verts=24)
+    add_cyl("ChampStandKick", (-6.45, 1.85, 0.09), 0.31, 0.03, m["brass"], verts=24)
     add_cyl("ChampStandCol", (-6.45, 1.85, 0.46), 0.14, 0.80, m["mahogany"], verts=20)
+    add_cyl("ChampStandColRing", (-6.45, 1.85, 0.46), 0.165, 0.04, m["brass"], verts=20)
     add_cyl("ChampStandRim", (-6.45, 1.85, 0.88), 0.36, 0.05, m["brass"], verts=24)
     add_cyl("ChampStandTop", (-6.45, 1.85, 0.91), 0.33, 0.03, m["nero"], verts=24)
     add_cyl("ChampStandBucket", (-6.45, 1.85, 1.05), 0.14, 0.24, m["silver"], verts=20)
+    add_cyl("ChampStandBucketRim", (-6.45, 1.85, 1.17), 0.148, 0.018, m["brass"], verts=20)
     add_cyl("ChampStandBottleA", (-6.42, 1.88, 1.20), 0.045, 0.24, m["emerald"], rot=(0.18, 0.12, 0), verts=16)
     add_cyl("ChampStandBottleB", (-6.50, 1.82, 1.20), 0.045, 0.24, m["brass"], rot=(-0.15, -0.10, 0), verts=16)
+    add_box("ChampStandTowel", (-6.28, 1.85, 1.00), (0.03, 0.16, 0.26), m["linen"], rot=(0, -0.10, 0), bevel=0.005)
 
-    # Foreground Architectural Brass-Bordered Carpet Runner framing the lower walkway (Unity z = -3.35m -> Blender y = +3.35m)
-    add_box("ForeRunnerBrassN", (0.0, 2.95, 0.012), (14.2, 0.055, 0.014), m["brass"], bevel=0.003)
-    add_box("ForeRunnerBrassS", (0.0, 4.15, 0.012), (14.2, 0.055, 0.014), m["brass"], bevel=0.003)
+    # Second Foreground Tableside Brass Champagne Bucket Stand (right aisle near Booth 6 & Service Credenza)
+    add_champagne_bucket_stand("ForeChampStandR", 6.18, 2.48, m)
+
+    # Draped Velvet-Rope Brass Stanchions framing the foreground foyer entry & right VIP walkway
+    add_velvet_stanchion_pair("ForeStanchionL", -5.85, 2.55, -5.85, 4.35, m, velvet_rope)
+    add_velvet_stanchion_pair("ForeStanchionR", 5.85, 4.35, 7.15, 4.35, m, velvet_rope)
+
+    # FOREGROUND ARCHITECTURAL BRUSHED-BRASS BORDERED CARPET RUNNER & DECORATIVE RUG BORDER
+    # Cleanly positioned at Blender y = 3.15..4.35 (Unity z = -3.15..-4.35, 20cm clear of front-row ottomans!)
+    ry_n, ry_s = 3.15, 4.35
+    rx_mid, r_len = 0.0, 11.4
+    # Outer dark-oxblood woven rug border bands between double brass pinstripe inlays
+    add_box("ForeRunnerBorderN", (rx_mid, ry_n + 0.08, 0.007), (r_len, 0.16, 0.005), rug_border, bevel=0.001)
+    add_box("ForeRunnerBorderS", (rx_mid, ry_s - 0.08, 0.007), (r_len, 0.16, 0.005), rug_border, bevel=0.001)
+    # Crisp brushed-brass outer & inner double inlay runner strips
+    add_box("ForeRunnerBrassOuterN", (rx_mid, ry_n, 0.010), (r_len + 0.10, 0.055, 0.009), m["brass"], bevel=0.002)
+    add_box("ForeRunnerBrassInnerN", (rx_mid, ry_n + 0.16, 0.010), (r_len - 0.16, 0.026, 0.008), m["brass"], bevel=0.002)
+    add_box("ForeRunnerBrassOuterS", (rx_mid, ry_s, 0.010), (r_len + 0.10, 0.055, 0.009), m["brass"], bevel=0.002)
+    add_box("ForeRunnerBrassInnerS", (rx_mid, ry_s - 0.16, 0.010), (r_len - 0.16, 0.026, 0.008), m["brass"], bevel=0.002)
+    # End-cap brass crossbars & corner brass diamond medallions
+    for ex_end in [rx_mid - r_len * 0.5, rx_mid + r_len * 0.5]:
+        add_box(f"ForeRunnerEnd_{ex_end}", (ex_end, 0.5 * (ry_n + ry_s), 0.010), (0.055, ry_s - ry_n + 0.055, 0.009), m["brass"], bevel=0.002)
+        for ey_end in [ry_n + 0.08, ry_s - 0.08]:
+            add_box(f"ForeRunnerMedallion_{ex_end}_{ey_end}", (ex_end + (-0.12 if ex_end > 0 else 0.12), ey_end, 0.011),
+                    (0.11, 0.11, 0.008), m["brass"], rot=(0, 0, math.pi * 0.25), bevel=0.002)
+    # Center aisle brass diamond floor medallions along the runner centerline
+    for mx in [-3.85, 0.0, 3.85]:
+        add_box(f"ForeRunnerCenterDiamond_{mx}", (mx, 0.5 * (ry_n + ry_s), 0.009),
+                (0.24, 0.24, 0.006), m["brass"], rot=(0, 0, math.pi * 0.25), bevel=0.002)
+        add_box(f"ForeRunnerCenterInset_{mx}", (mx, 0.5 * (ry_n + ry_s), 0.011),
+                (0.16, 0.16, 0.005), rug_border, rot=(0, 0, math.pi * 0.25), bevel=0.001)
 
     # Side-Aisle Mahogany Service Credenza (spare ice bucket & folded linen)
+    add_contact_shadow("ServiceCredenzaShadow", 6.55, 1.45, 0.44, 0.78, m["contact_shadow"])
     add_box("ServiceCredenza", (6.55, 1.45, 0.44), (0.62, 1.35, 0.88), m["mahogany"], bevel=0.016)
-    add_box("ServiceCredenzaTop", (6.55, 1.45, 0.89), (0.66, 1.40, 0.04), m["nero"], bevel=0.008)
+    add_box("ServiceCredenzaKick", (6.55, 1.45, 0.045), (0.65, 1.38, 0.07), m["brass"], bevel=0.005)
+    add_box("ServiceCredenzaTop", (6.55, 1.45, 0.89), (0.66, 1.40, 0.04), m["nero"], bevel=0.008, world_uv_tile=1.4)
     add_cyl("CredenzaIceBucket", (6.55, 1.15, 1.02), 0.11, 0.22, m["silver"], verts=18)
     add_box("CredenzaNapkinStack", (6.55, 1.72, 0.95), (0.24, 0.24, 0.08), m["linen"], bevel=0.006)
 

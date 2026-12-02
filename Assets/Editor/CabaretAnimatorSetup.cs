@@ -8,50 +8,53 @@ namespace CabaretClub.Editor
 {
     public static class CabaretAnimatorSetup
     {
-        private static readonly string[] LoopingAnims = { "Walking", "Sitting_Idle", "Sitting_Talking" };
+        public const string CustomerFbxPath = "Assets/Models/Customers/Customer_MPFB_Base.fbx";
+        public const string HostessFbxPath  = "Assets/Models/Hostesses/Hostess_MPFB_Base.fbx";
+
+        private static void ConfigureFbxClips(string fbxPath)
+        {
+            var imp = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
+            if (imp == null) return;
+
+            bool dirty = false;
+            if (imp.animationType != ModelImporterAnimationType.Generic)
+            {
+                imp.animationType = ModelImporterAnimationType.Generic;
+                dirty = true;
+            }
+            if (imp.importAnimation != true)
+            {
+                imp.importAnimation = true;
+                dirty = true;
+            }
+            if (imp.defaultClipAnimations != null && imp.defaultClipAnimations.Length > 0)
+            {
+                var clips = imp.clipAnimations.Length > 0 ? imp.clipAnimations : imp.defaultClipAnimations;
+                bool clipDirty = false;
+                for (int i = 0; i < clips.Length; i++)
+                {
+                    if (!clips[i].loopTime)
+                    {
+                        clips[i].loopTime = true;
+                        clipDirty = true;
+                    }
+                }
+                if (clipDirty)
+                {
+                    imp.clipAnimations = clips;
+                    dirty = true;
+                }
+            }
+            if (dirty) imp.SaveAndReimport();
+        }
 
         public static RuntimeAnimatorController BuildOrLoadController()
         {
-            // Ensure all Mixamo Customer & Animation FBXs are Humanoid + proper Loop Time so characters never freeze!
-            foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Models/Customers", "Assets/Animations" }))
-            {
-                var path = AssetDatabase.GUIDToAssetPath(guid);
-                var importer = AssetImporter.GetAtPath(path) as ModelImporter;
-                if (importer == null) continue;
+            AssetDatabase.Refresh();
+            ConfigureFbxClips(CustomerFbxPath);
 
-                bool dirty = false;
-                if (importer.animationType != ModelImporterAnimationType.Human)
-                {
-                    importer.animationType = ModelImporterAnimationType.Human;
-                    dirty = true;
-                }
-
-                bool shouldLoop = LoopingAnims.Any(a => path.EndsWith(a + ".fbx"));
-                if (shouldLoop && importer.defaultClipAnimations != null && importer.defaultClipAnimations.Length > 0)
-                {
-                    var clips = importer.clipAnimations.Length > 0 ? importer.clipAnimations : importer.defaultClipAnimations;
-                    bool clipDirty = false;
-                    for (int i = 0; i < clips.Length; i++)
-                    {
-                        if (!clips[i].loopTime)
-                        {
-                            clips[i].loopTime = true;
-                            clipDirty = true;
-                        }
-                    }
-                    if (clipDirty)
-                    {
-                        importer.clipAnimations = clips;
-                        dirty = true;
-                    }
-                }
-
-                if (dirty) importer.SaveAndReimport();
-            }
-
-            string ctrlPath = "Assets/Animations/CabaretNPC.controller";
+            string ctrlPath = "Assets/Animations/CabaretCustomer3D.controller";
             var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>(ctrlPath);
-            if (existing != null && existing.parameters.Any(p => p.name == "Wave")) return existing;
             if (existing != null) AssetDatabase.DeleteAsset(ctrlPath);
 
             var ctrl = AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
@@ -65,34 +68,33 @@ namespace CabaretClub.Editor
             ctrl.AddParameter("Wave", AnimatorControllerParameterType.Trigger);
 
             var sm = ctrl.layers[0].stateMachine;
-            var sWalk    = AddClipState(sm, "Walking",         "Assets/Animations/Walking.fbx");
-            var sSitIdle = AddClipState(sm, "Sitting_Idle",    "Assets/Animations/Sitting_Idle.fbx");
-            var sSitTalk = AddClipState(sm, "Sitting_Talking", "Assets/Animations/Sitting_Talking.fbx");
-            var sWave    = AddClipState(sm, "Waving",          "Assets/Animations/Waving.fbx");
-            var sAngry   = AddClipState(sm, "Angry",           "Assets/Animations/Angry.fbx");
-            var sCheer   = AddClipState(sm, "Cheering",        "Assets/Animations/Cheering.fbx");
+            var sWalk    = AddNamedClip(sm, "Walking",         CustomerFbxPath, "Walk_Natural");
+            var sSitIdle = AddNamedClip(sm, "Sitting_Idle",    CustomerFbxPath, "Seated_Idle");
+            var sSitTalk = AddNamedClip(sm, "Sitting_Talking", CustomerFbxPath, "Seated_Chatting");
+            var sWave    = AddNamedClip(sm, "Waving",          CustomerFbxPath, "Waving");
+            var sAngry   = AddNamedClip(sm, "Angry",           CustomerFbxPath, "Angry_Rowdy");
+            var sCheer   = AddNamedClip(sm, "Cheering",        CustomerFbxPath, "Happy_Cheer");
 
             sm.defaultState = sSitIdle;
 
-            // 1. Walk-in from Grand Entrance doorway -> Sit down into Idle or Talking
+            // Walk <-> Seated Idle / Chatting
             var toWalk = sm.AddAnyStateTransition(sWalk);
             toWalk.AddCondition(AnimatorConditionMode.Greater, 0.1f, "Speed");
             toWalk.canTransitionToSelf = false;
-            toWalk.duration = 0.18f;
+            toWalk.duration = 0.22f;
 
             var walkToIdle = sWalk.AddTransition(sSitIdle);
             walkToIdle.AddCondition(AnimatorConditionMode.Less, 0.1f, "Speed");
             walkToIdle.AddCondition(AnimatorConditionMode.If, 0, "IsSitting");
             walkToIdle.AddCondition(AnimatorConditionMode.IfNot, 0, "IsTalking");
-            walkToIdle.duration = 0.22f;
+            walkToIdle.duration = 0.28f;
 
             var walkToTalk = sWalk.AddTransition(sSitTalk);
             walkToTalk.AddCondition(AnimatorConditionMode.Less, 0.1f, "Speed");
             walkToTalk.AddCondition(AnimatorConditionMode.If, 0, "IsSitting");
             walkToTalk.AddCondition(AnimatorConditionMode.If, 0, "IsTalking");
-            walkToTalk.duration = 0.22f;
+            walkToTalk.duration = 0.28f;
 
-            // 2. Seated Idle (waiting alone) <-> Seated Talking (hostess assigned)
             var idleToTalk = sSitIdle.AddTransition(sSitTalk);
             idleToTalk.AddCondition(AnimatorConditionMode.If, 0, "IsTalking");
             idleToTalk.duration = 0.25f;
@@ -101,19 +103,15 @@ namespace CabaretClub.Editor
             talkToIdle.AddCondition(AnimatorConditionMode.IfNot, 0, "IsTalking");
             talkToIdle.duration = 0.25f;
 
-            // 3. Waving (Flagging manager for Checkout / Impatient wait)
+            // Waving
             var toWave = sm.AddAnyStateTransition(sWave);
             toWave.AddCondition(AnimatorConditionMode.If, 0, "Wave");
             toWave.canTransitionToSelf = false;
             toWave.duration = 0.20f;
-            var waveBackIdle = sWave.AddTransition(sSitIdle);
-            waveBackIdle.hasExitTime = true; waveBackIdle.exitTime = 0.85f; waveBackIdle.duration = 0.22f;
-            waveBackIdle.AddCondition(AnimatorConditionMode.IfNot, 0, "IsTalking");
-            var waveBackTalk = sWave.AddTransition(sSitTalk);
-            waveBackTalk.hasExitTime = true; waveBackTalk.exitTime = 0.85f; waveBackTalk.duration = 0.22f;
-            waveBackTalk.AddCondition(AnimatorConditionMode.If, 0, "IsTalking");
+            var waveBack = sWave.AddTransition(sSitIdle);
+            waveBack.hasExitTime = true; waveBack.exitTime = 0.90f; waveBack.duration = 0.22f;
 
-            // 4. Positive Reaction & Fever Celebration -> Smooth return to Talking
+            // Fever / Positive Cheer
             var toFever = sm.AddAnyStateTransition(sCheer);
             toFever.AddCondition(AnimatorConditionMode.If, 0, "IsFever");
             toFever.AddCondition(AnimatorConditionMode.If, 0, "IsSitting");
@@ -126,33 +124,105 @@ namespace CabaretClub.Editor
             toReactPos.duration = 0.20f;
 
             var cheerBack = sCheer.AddTransition(sSitTalk);
-            cheerBack.hasExitTime = true; cheerBack.exitTime = 0.88f; cheerBack.duration = 0.22f;
+            cheerBack.hasExitTime = true; cheerBack.exitTime = 0.90f; cheerBack.duration = 0.22f;
             cheerBack.AddCondition(AnimatorConditionMode.IfNot, 0, "IsFever");
 
-            // 5. Negative Reaction & Rowdy Trouble -> Smooth return to Talking once resolved
+            // Angry / Rowdy
             var toRowdy = sm.AddAnyStateTransition(sAngry);
             toRowdy.AddCondition(AnimatorConditionMode.If, 0, "IsRowdy");
             toRowdy.canTransitionToSelf = false;
-            toRowdy.duration = 0.20f;
+            toRowdy.duration = 0.18f;
 
             var toReactNeg = sm.AddAnyStateTransition(sAngry);
             toReactNeg.AddCondition(AnimatorConditionMode.If, 0, "ReactNeg");
             toReactNeg.canTransitionToSelf = false;
-            toReactNeg.duration = 0.20f;
+            toReactNeg.duration = 0.18f;
 
             var angryBack = sAngry.AddTransition(sSitTalk);
-            angryBack.hasExitTime = true; angryBack.exitTime = 0.88f; angryBack.duration = 0.22f;
+            angryBack.hasExitTime = true; angryBack.exitTime = 0.90f; angryBack.duration = 0.22f;
             angryBack.AddCondition(AnimatorConditionMode.IfNot, 0, "IsRowdy");
 
             AssetDatabase.SaveAssets();
             return ctrl;
         }
 
-        private static AnimatorState AddClipState(AnimatorStateMachine sm, string stateName, string fbxPath)
+        public static RuntimeAnimatorController BuildOrLoadHostessController()
+        {
+            AssetDatabase.Refresh();
+            ConfigureFbxClips(HostessFbxPath);
+
+            string ctrlPath = "Assets/Animations/CabaretHostess3D.controller";
+            var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>(ctrlPath);
+            if (existing != null) AssetDatabase.DeleteAsset(ctrlPath);
+
+            var ctrl = AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
+            ctrl.AddParameter("IsTalking", AnimatorControllerParameterType.Bool);
+            ctrl.AddParameter("IsFever", AnimatorControllerParameterType.Bool);
+            ctrl.AddParameter("HandSignalIdx", AnimatorControllerParameterType.Int); // -1=None, 0..5 = 6 Yakuza 0 Hand Signals!
+            ctrl.AddParameter("ReactPos", AnimatorControllerParameterType.Trigger);
+
+            var sm = ctrl.layers[0].stateMachine;
+            var sIdle   = AddNamedClip(sm, "Seated_Idle",     HostessFbxPath, "Seated_Idle");
+            var sChat   = AddNamedClip(sm, "Seated_Chatting", HostessFbxPath, "Seated_Chatting");
+            var sCheer  = AddNamedClip(sm, "Happy_Cheer",     HostessFbxPath, "Happy_Cheer");
+            var sSig0   = AddNamedClip(sm, "Sig_GuestGlass",  HostessFbxPath, "Sig_GuestGlass");
+            var sSig1   = AddNamedClip(sm, "Sig_LadysGlass",  HostessFbxPath, "Sig_LadysGlass");
+            var sSig2   = AddNamedClip(sm, "Sig_Ice",         HostessFbxPath, "Sig_Ice");
+            var sSig3   = AddNamedClip(sm, "Sig_Ashtray",     HostessFbxPath, "Sig_Ashtray");
+            var sSig4   = AddNamedClip(sm, "Sig_Menu",        HostessFbxPath, "Sig_Menu");
+            var sSig5   = AddNamedClip(sm, "Sig_Towel",       HostessFbxPath, "Sig_Towel");
+
+            sm.defaultState = sChat;
+
+            var idleToChat = sIdle.AddTransition(sChat);
+            idleToChat.AddCondition(AnimatorConditionMode.If, 0, "IsTalking");
+            idleToChat.duration = 0.22f;
+
+            var chatToIdle = sChat.AddTransition(sIdle);
+            chatToIdle.AddCondition(AnimatorConditionMode.IfNot, 0, "IsTalking");
+            chatToIdle.duration = 0.22f;
+
+            // Fever / Positive Cheer
+            var toFever = sm.AddAnyStateTransition(sCheer);
+            toFever.AddCondition(AnimatorConditionMode.If, 0, "IsFever");
+            toFever.AddCondition(AnimatorConditionMode.Equals, -1, "HandSignalIdx");
+            toFever.canTransitionToSelf = false;
+            toFever.duration = 0.20f;
+
+            var toPos = sm.AddAnyStateTransition(sCheer);
+            toPos.AddCondition(AnimatorConditionMode.If, 0, "ReactPos");
+            toPos.canTransitionToSelf = false;
+            toPos.duration = 0.18f;
+
+            var cheerBack = sCheer.AddTransition(sChat);
+            cheerBack.hasExitTime = true; cheerBack.exitTime = 0.90f; cheerBack.duration = 0.22f;
+            cheerBack.AddCondition(AnimatorConditionMode.IfNot, 0, "IsFever");
+
+            // All 6 Physical 3D Hand Signals!
+            AnimatorState[] sigStates = { sSig0, sSig1, sSig2, sSig3, sSig4, sSig5 };
+            for (int idx = 0; idx < sigStates.Length; idx++)
+            {
+                var toSig = sm.AddAnyStateTransition(sigStates[idx]);
+                toSig.AddCondition(AnimatorConditionMode.Equals, idx, "HandSignalIdx");
+                toSig.canTransitionToSelf = false;
+                toSig.duration = 0.18f;
+
+                var backChat = sigStates[idx].AddTransition(sChat);
+                backChat.AddCondition(AnimatorConditionMode.Equals, -1, "HandSignalIdx");
+                backChat.duration = 0.22f;
+            }
+
+            AssetDatabase.SaveAssets();
+            return ctrl;
+        }
+
+        private static AnimatorState AddNamedClip(AnimatorStateMachine sm, string stateName, string fbxPath, string clipContains)
         {
             var state = sm.AddState(stateName);
-            var clip = AssetDatabase.LoadAllAssetsAtPath(fbxPath).OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__preview__"));
-            if (clip != null) state.motion = clip;
+            var clips = AssetDatabase.LoadAllAssetsAtPath(fbxPath).OfType<AnimationClip>()
+                .Where(c => !c.name.StartsWith("__preview__")).ToArray();
+            var match = clips.FirstOrDefault(c => c.name.Contains(clipContains)) ?? clips.FirstOrDefault();
+            if (match != null) state.motion = match;
             return state;
         }
     }

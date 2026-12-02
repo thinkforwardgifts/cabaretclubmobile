@@ -11,7 +11,7 @@ namespace CabaretClub.Floor
         public bool isCustomer = false;
         public Vector3 entrancePos = new Vector3(7.85f, 0f, 0.55f); // Grand Entrance doorway on East/Right foyer
         public Vector3 seatLocalPos = Vector3.zero;
-        public float walkSpeed = 4.4f; // Stride-matched to Mixamo Walking.fbx so feet never skate!
+        public float walkSpeed = 1.85f; // Relaxed, natural cabaret walk speed (never rushed/jogging!)
 
         private Animator anim;
         private readonly System.Collections.Generic.Queue<Vector3> waypoints = new System.Collections.Generic.Queue<Vector3>();
@@ -153,17 +153,25 @@ namespace CabaretClub.Floor
 
         private void SetAnim(float speed, bool sitting)
         {
-            if (anim == null) return;
+            if (anim == null || !isCustomer) return;
             anim.SetFloat("Speed", speed);
             anim.SetBool("IsSitting", sitting);
         }
 
         public void SetAnimStates(bool talking, bool rowdy, bool fever)
         {
-            if (anim == null) return;
+            if (anim == null || !isCustomer) return;
             anim.SetBool("IsTalking", talking);
             anim.SetBool("IsRowdy", rowdy);
             anim.SetBool("IsFever", fever);
+        }
+
+        public void SetHostess3DAnim(bool talking, bool fever, int handSignalIdx)
+        {
+            if (anim == null || isCustomer) return;
+            anim.SetBool("IsTalking", talking);
+            anim.SetBool("IsFever", fever);
+            anim.SetInteger("HandSignalIdx", handSignalIdx);
         }
 
         public void TriggerReaction(string triggerName)
@@ -176,8 +184,8 @@ namespace CabaretClub.Floor
         private static readonly int BaseColorPropId = Shader.PropertyToID("_BaseColor");
 
         /// <summary>
-        /// Zero-GC per-submesh suit tinting via MaterialPropertyBlock.
-        /// Never tints faces, skin, hair, eyes, or already-textured Mixamo characters (prevents dark-grey faces!).
+        /// Zero-GC per-mesh suit tinting via MaterialPropertyBlock.
+        /// Tints ONLY the tailored 3D suit jacket & trousers, preserving crisp white shirt, silk tie, hair, and natural skin!
         /// </summary>
         public void ApplySuitColor(Color suitColor)
         {
@@ -185,21 +193,38 @@ namespace CabaretClub.Floor
             foreach (var r in GetComponentsInChildren<Renderer>(true))
             {
                 string rn = r.name.ToLower();
-                if (rn.Contains("hair") || rn.Contains("head") || rn.Contains("face") || rn.Contains("eye") || rn.Contains("glass")) continue;
+                if (!rn.Contains("suit")) continue;
                 var mats = r.sharedMaterials;
                 for (int mi = 0; mi < mats.Length; mi++)
                 {
-                    var mat = mats[mi];
-                    if (mat == null) continue;
-                    // If the Mixamo model already has a real albedo texture, preserve its natural look (do NOT darken it to grey/black!)
-                    if (mat.HasProperty("_BaseMap") && mat.GetTexture("_BaseMap") != null) continue;
-                    if (mat.mainTexture != null) continue;
-                    string mn = mat.name.ToLower();
-                    if (mn.Contains("skin") || mn.Contains("head") || mn.Contains("face") || mn.Contains("hair") || mn.Contains("eye")) continue;
-
+                    if (mats[mi] == null) continue;
                     r.GetPropertyBlock(suitMpb, mi);
                     suitMpb.SetColor(BaseColorPropId, suitColor);
                     r.SetPropertyBlock(suitMpb, mi);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Applies per-hostess signature 3D dress & hair color via MaterialPropertyBlock (preserves natural PBR skin).
+        /// </summary>
+        public void ApplyHostessLook(Color dressColor, Color hairColor)
+        {
+            if (suitMpb == null) suitMpb = new MaterialPropertyBlock();
+            foreach (var r in GetComponentsInChildren<Renderer>(true))
+            {
+                string rn = r.name.ToLower();
+                if (rn.Contains("dress"))
+                {
+                    r.GetPropertyBlock(suitMpb, 0);
+                    suitMpb.SetColor(BaseColorPropId, dressColor);
+                    r.SetPropertyBlock(suitMpb, 0);
+                }
+                else if (rn.Contains("hair"))
+                {
+                    r.GetPropertyBlock(suitMpb, 0);
+                    suitMpb.SetColor(BaseColorPropId, hairColor);
+                    r.SetPropertyBlock(suitMpb, 0);
                 }
             }
         }
