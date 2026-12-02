@@ -59,10 +59,10 @@ namespace CabaretClub.UI
             if (moneyText != null && roundedYen != lastShownYen)
             {
                 lastShownYen = roundedYen;
-                moneyText.text = $"¥{roundedYen:N0}";
+                moneyText.text = $"¥<mspace=0.60em>{roundedYen:N0}</mspace>";
             }
 
-            // Shift timer bar & MM:SS text (dirty-checked — zero per-frame string GC)
+            // Shift timer bar & MM:SS text (dirty-checked tabular numerals — zero jitter & zero GC)
             if (shiftTimerBar != null && gameManager.shiftDurationSeconds > 0f)
                 shiftTimerBar.value = gameManager.shiftTimeRemaining / gameManager.shiftDurationSeconds;
 
@@ -72,7 +72,7 @@ namespace CabaretClub.UI
                 if (totalSec != lastShownSec)
                 {
                     lastShownSec = totalSec;
-                    shiftTimerText.text = $"Time Left  {totalSec / 60:00}:{totalSec % 60:00}";
+                    shiftTimerText.text = $"Time Left  <mspace=0.60em>{totalSec / 60:00}:{totalSec % 60:00}</mspace>";
                 }
             }
 
@@ -87,7 +87,7 @@ namespace CabaretClub.UI
                 if (avail != lastShownStandby)
                 {
                     lastShownStandby = avail;
-                    standbyCountText.text = $"Standby  {avail} / {total}";
+                    standbyCountText.text = $"Standby  <mspace=0.60em>{avail} / {total}</mspace>";
                 }
             }
 
@@ -109,7 +109,13 @@ namespace CabaretClub.UI
             }
 
             if (feverButton != null)
-                feverButton.interactable = !gameManager.isFeverActive && gameManager.feverGauge >= 100f;
+            {
+                bool ready = !gameManager.isFeverActive && gameManager.feverGauge >= 100f;
+                feverButton.interactable = ready;
+                // Subtle golden ready pulse when Fever Lv.1+ is charged
+                float pulse = ready ? 1f + Mathf.Sin(Time.time * 5.5f) * 0.035f : 1f;
+                feverButton.transform.localScale = Vector3.one * pulse;
+            }
 
             if (feverActiveBanner != null)
                 feverActiveBanner.SetActive(gameManager.isFeverActive);

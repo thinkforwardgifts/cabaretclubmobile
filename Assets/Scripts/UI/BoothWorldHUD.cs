@@ -215,7 +215,7 @@ namespace CabaretClub.UI
                     if (sec != lastWaitSec)
                     {
                         lastWaitSec = sec;
-                        helpBannerText.text = $"{sec}s";
+                        helpBannerText.text = $"<mspace=0.60em>{sec}</mspace>s";
                     }
                     helpBannerText.color = sec <= 5
                         ? (Mathf.PingPong(Time.time * 6f, 1f) > 0.5f ? new Color(1f, 0.20f, 0.25f) : Color.white)

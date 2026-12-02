@@ -492,27 +492,29 @@ namespace CabaretClub.Editor
             fullUI.trainingCamera = trainCam;
             fullUI.dressUpCamera = duCam;
 
-            var manageModal = CreatePanel(canvasObj.transform, "ManageModal", new Color(1f, 1f, 1f, 0.92f), "UI/Panel_Glass");
+            var manageModal = CreatePanel(canvasObj.transform, "ManageModal", Color.white, "UI/Studio_HairlineBox");
             SetAnchors(manageModal, new Vector2(0.50f, 0.16f), new Vector2(0.97f, 0.86f));
             fullUI.manageModalRoot = manageModal;
-            fullUI.manageTitleText = CreateText(manageModal.transform, "Title", "Management", 30, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.84f), new Vector2(0.85f, 0.96f));
-            fullUI.manageBodyText = CreateText(manageModal.transform, "Body", "", 20, Color.white, new Vector2(0.05f, 0.20f), new Vector2(0.95f, 0.82f));
-            var closeManage = CreateButton(manageModal.transform, "CloseBtn", "X", new Color(0.5f, 0.1f, 0.2f), new Vector2(0.90f, 0.86f), new Vector2(0.97f, 0.96f));
+            fullUI.manageTitleText = CreateText(manageModal.transform, "Title", "Management", 32, new Color(1f, 0.86f, 0.18f), new Vector2(0.05f, 0.84f), new Vector2(0.85f, 0.96f));
+            CreateGoldRule(manageModal.transform, "ManageRule", new Vector2(0.05f, 0.825f), new Vector2(0.95f, 0.838f));
+            fullUI.manageBodyText = CreateText(manageModal.transform, "Body", "", 20, new Color(1f, 0.97f, 0.92f), new Vector2(0.05f, 0.20f), new Vector2(0.95f, 0.80f));
+            var closeManage = CreateButton(manageModal.transform, "CloseBtn", "X", Color.white, new Vector2(0.88f, 0.86f), new Vector2(0.96f, 0.96f), "UI/Studio_SelectedRow", 20);
             closeManage.onClick.AddListener(fullUI.CloseManage);
-            fullUI.actionPrimaryBtn = CreateButton(manageModal.transform, "PrimaryAction", "Action", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.25f, 0.04f), new Vector2(0.75f, 0.16f));
+            fullUI.actionPrimaryBtn = CreateButton(manageModal.transform, "PrimaryAction", "Action", Color.white, new Vector2(0.24f, 0.05f), new Vector2(0.76f, 0.17f), "UI/Studio_SelectedRow", 22);
             fullUI.actionPrimaryLabel = fullUI.actionPrimaryBtn.GetComponentInChildren<TMP_Text>();
             manageModal.SetActive(false);
 
-            // Scrollable Visual Hostess Roster Modal (Yakuza 0 Portrait Cards + 5 Stat Bars + Looks)
-            var rosterModal = CreatePanel(canvasObj.transform, "HostessRosterModal", Color.white, "UI/Panel_Glass");
+            // Scrollable Visual Hostess Roster Modal (Crisp Studio_HairlineBox + 8px grid)
+            var rosterModal = CreatePanel(canvasObj.transform, "HostessRosterModal", Color.white, "UI/Studio_HairlineBox");
             SetAnchors(rosterModal, new Vector2(0.48f, 0.05f), new Vector2(0.985f, 0.95f));
             var rosterUI = rosterModal.AddComponent<HostessRosterPanelUI>();
             rosterUI.panelRoot = rosterModal;
             rosterUI.gameManager = gm;
             rosterUI.fullUI = fullUI;
             fullUI.rosterPanel = rosterUI;
-            CreateText(rosterModal.transform, "RosterTitle", "HOSTESS ROSTER & STATS", 26, new Color(1f, 0.84f, 0f), new Vector2(0.04f, 0.90f), new Vector2(0.86f, 0.98f));
-            CreateButton(rosterModal.transform, "CloseRosterBtn", "X", Color.white, new Vector2(0.88f, 0.905f), new Vector2(0.97f, 0.975f), "UI/Btn_NeonPink").onClick.AddListener(rosterUI.CloseRoster);
+            CreateText(rosterModal.transform, "RosterTitle", "HOSTESS ROSTER & STATS", 28, new Color(1f, 0.86f, 0.18f), new Vector2(0.04f, 0.90f), new Vector2(0.86f, 0.98f));
+            CreateGoldRule(rosterModal.transform, "RosterRule", new Vector2(0.04f, 0.892f), new Vector2(0.96f, 0.902f));
+            CreateButton(rosterModal.transform, "CloseRosterBtn", "X", Color.white, new Vector2(0.88f, 0.91f), new Vector2(0.97f, 0.975f), "UI/Studio_SelectedRow", 20).onClick.AddListener(rosterUI.CloseRoster);
             var scrollObj = new GameObject("ScrollView", typeof(RectTransform));
             scrollObj.transform.SetParent(rosterModal.transform, false);
             SetAnchors(scrollObj, new Vector2(0.03f, 0.03f), new Vector2(0.97f, 0.89f));
@@ -735,8 +737,8 @@ namespace CabaretClub.Editor
             signalPopupObj.transform.SetParent(canvasObj.transform, false);
             SetAnchors(signalPopupObj, new Vector2(0.03f, 0.30f), new Vector2(0.28f, 0.91f));
             var sigVlg = signalPopupObj.AddComponent<VerticalLayoutGroup>();
-            sigVlg.spacing = 6;
-            sigVlg.padding = new RectOffset(6, 6, 6, 6);
+            sigVlg.spacing = 8;
+            sigVlg.padding = new RectOffset(8, 8, 8, 8);
             sigVlg.childControlWidth = true; sigVlg.childForceExpandWidth = true;
             sigVlg.childControlHeight = true; sigVlg.childForceExpandHeight = true;
             var signalPopup = signalPopupObj.AddComponent<HandSignalPopupUI>();
@@ -767,7 +769,7 @@ namespace CabaretClub.Editor
             chkStack.transform.SetParent(checkoutObj.transform, false);
             SetAnchors(chkStack, new Vector2(0.03f, 0.50f), new Vector2(0.30f, 0.91f));
             var chkVlg = chkStack.AddComponent<VerticalLayoutGroup>();
-            chkVlg.spacing = 8; chkVlg.padding = new RectOffset(6, 6, 6, 6);
+            chkVlg.spacing = 8; chkVlg.padding = new RectOffset(8, 8, 8, 8);
             chkVlg.childControlWidth = true; chkVlg.childForceExpandWidth = true;
             chkVlg.childControlHeight = true; chkVlg.childForceExpandHeight = true;
             var chkHdr = CreatePanel(chkStack.transform, "HeaderBox", Color.white, "UI/Studio_HairlineBox");
@@ -1393,6 +1395,7 @@ namespace CabaretClub.Editor
             var obj = CreatePanel(parent, name, bg, spritePath);
             SetAnchors(obj, min, max);
             var btn = obj.AddComponent<Button>();
+            obj.AddComponent<StudioButtonPolish>();
             CreateText(obj.transform, "Label", label, fontSize, Color.white, Vector2.zero, Vector2.one);
             return btn;
         }
@@ -1440,7 +1443,8 @@ namespace CabaretClub.Editor
         {
             var obj = CreatePanel(parent, name, Color.white, spritePath);
             var btn = obj.AddComponent<Button>();
-            var txt = CreateText(obj.transform, "Label", label, 17, Color.white, new Vector2(0.08f, 0.06f), new Vector2(0.94f, 0.94f));
+            obj.AddComponent<StudioButtonPolish>();
+            var txt = CreateText(obj.transform, "Label", label, 18, Color.white, new Vector2(0.08f, 0.06f), new Vector2(0.94f, 0.94f));
             txt.alignment = TextAlignmentOptions.Left;
             if (!string.IsNullOrEmpty(iconName)) AddButtonIcon(btn, iconName);
             return btn;
