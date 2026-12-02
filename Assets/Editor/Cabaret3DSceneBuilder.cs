@@ -88,10 +88,23 @@ namespace CabaretClub.Editor
             colorAdj.saturation.Override(16f);
             var vig = profile.Add<Vignette>(true);
             vig.intensity.Override(0.28f);
+            var dof = profile.Add<DepthOfField>(true);
+            dof.mode.Override(DepthOfFieldMode.Bokeh);
+            dof.focusDistance.Override(9.5f);
+            dof.focalLength.Override(42f);
+            dof.aperture.Override(4.8f);
             vol.sharedProfile = profile;
 
             CreateTexturedBox(room.transform, "MarbleVelvetFloor", new Vector3(3f, -0.25f, 0f), new Vector3(46f, 0.5f, 20f), "marble", new Vector2(10f, 5f), metallic: 0.25f, smoothness: 0.88f);
-            CreateTexturedBox(room.transform, "RedCarpetAisle", new Vector3(-2f, -0.01f, -3.5f), new Vector3(3.2f, 0.04f, 11f), "carpet", new Vector2(1f, 3.5f), metallic: 0.02f, smoothness: 0.20f);
+            CreateTexturedBox(room.transform, "RedCarpetAisle", new Vector3(0f, -0.01f, -3.2f), new Vector3(3.2f, 0.04f, 11.5f), "carpet", new Vector2(1f, 3.5f), metallic: 0.02f, smoothness: 0.20f);
+            CreateBox(room.transform, "CarpetGoldTrimL", new Vector3(-1.62f, 0.01f, -3.2f), new Vector3(0.08f, 0.045f, 11.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
+            CreateBox(room.transform, "CarpetGoldTrimR", new Vector3(1.62f, 0.01f, -3.2f), new Vector3(0.08f, 0.045f, 11.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
+
+            // Center Cabaret Stage Podium + Gold Rim + Red Velvet Curtains
+            CreateCylinder(room.transform, "TitleStage", new Vector3(0f, 0.14f, 2.8f), new Vector3(4.4f, 0.14f, 4.4f), new Color(0.10f, 0.03f, 0.08f), metallic: 0.35f, smoothness: 0.75f);
+            CreateCylinder(room.transform, "StageGoldRim", new Vector3(0f, 0.06f, 2.8f), new Vector3(4.65f, 0.06f, 4.65f), new Color(1f, 0.82f, 0.18f), metallic: 0.92f, smoothness: 0.82f, emission: 0.35f);
+            CreateTexturedBox(room.transform, "StageCurtainL", new Vector3(-3.8f, 3.2f, 8.2f), new Vector3(2.4f, 6.4f, 0.6f), "velvet", new Vector2(2f, 4f), smoothness: 0.25f);
+            CreateTexturedBox(room.transform, "StageCurtainR", new Vector3(9.8f, 3.2f, 8.2f), new Vector3(2.4f, 6.4f, 0.6f), "velvet", new Vector2(2f, 4f), smoothness: 0.25f);
             CreateTexturedBox(room.transform, "BackWall", new Vector3(3f, 3.2f, 9.2f), new Vector3(46f, 7.2f, 0.5f), "wood", new Vector2(12f, 2f), metallic: 0.05f, smoothness: 0.45f);
             CreateTexturedBox(room.transform, "LeftWall", new Vector3(-19.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.45f);
             CreateTexturedBox(room.transform, "RightWall", new Vector3(25.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.45f);
@@ -386,8 +399,16 @@ namespace CabaretClub.Editor
             SetAnchors(logoBanner, new Vector2(0.24f, 0.66f), new Vector2(0.76f, 0.90f));
             director.logoGroup = logoBanner.AddComponent<CanvasGroup>();
             director.logoTransform = logoBanner.GetComponent<RectTransform>();
-            CreateText(logoBanner.transform, "GameLogo", "KING OF CABARET", 54, new Color(1f, 0.86f, 0.15f), new Vector2(0.04f, 0.34f), new Vector2(0.96f, 0.94f));
-            CreateText(logoBanner.transform, "SubLogo", "NIGHTLIFE EMPIRE 3D", 22, new Color(1f, 0.95f, 0.85f), new Vector2(0.1f, 0.06f), new Vector2(0.9f, 0.36f));
+            var ruleTop = new GameObject("GoldRuleTop", typeof(RectTransform));
+            ruleTop.transform.SetParent(logoBanner.transform, false);
+            SetAnchors(ruleTop, new Vector2(0.14f, 0.88f), new Vector2(0.86f, 0.90f));
+            ruleTop.AddComponent<Image>().color = new Color(1f, 0.84f, 0.2f, 0.9f);
+            var ruleBot = new GameObject("GoldRuleBottom", typeof(RectTransform));
+            ruleBot.transform.SetParent(logoBanner.transform, false);
+            SetAnchors(ruleBot, new Vector2(0.18f, 0.33f), new Vector2(0.82f, 0.35f));
+            ruleBot.AddComponent<Image>().color = new Color(1f, 0.84f, 0.2f, 0.85f);
+            CreateText(logoBanner.transform, "GameLogo", "KING OF CABARET", 54, new Color(1f, 0.86f, 0.15f), new Vector2(0.04f, 0.35f), new Vector2(0.96f, 0.88f));
+            CreateText(logoBanner.transform, "SubLogo", "NIGHTLIFE EMPIRE 3D", 22, new Color(1f, 0.95f, 0.85f), new Vector2(0.1f, 0.06f), new Vector2(0.9f, 0.33f));
 
             var menuGroupObj = new GameObject("TitleMenuGroup", typeof(RectTransform));
             menuGroupObj.transform.SetParent(titlePanel.transform, false);
@@ -512,7 +533,7 @@ namespace CabaretClub.Editor
                 {
                     var shInst = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, room.transform);
                     shInst.name = $"ShowcaseHostess_{sh + 1}";
-                    shInst.transform.localPosition = new Vector3(-1.5f + sh * 2.2f, 0f, 3.8f);
+                    shInst.transform.localPosition = sh == 0 ? new Vector3(0f, 0.28f, 2.8f) : new Vector3(-2.6f + sh * 2.6f, 0f, 4.2f);
                     shInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
                     var shAnim = shInst.GetComponent<Animator>() ?? shInst.AddComponent<Animator>();
                     shAnim.runtimeAnimatorController = npcCtrl;
