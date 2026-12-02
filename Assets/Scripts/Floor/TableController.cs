@@ -72,8 +72,18 @@ namespace CabaretClub.Floor
             assignedHostess = hostess;
             currentState = TableState.ActiveService;
 
-            int matchScore = hostess.stats.GetAppeal(currentCustomer.preferredTrait);
-            customerMood = Mathf.Clamp(customerMood + (matchScore * 0.2f), 0f, 100f);
+            int looksScore = hostess.stats.GetAppeal(currentCustomer.preferredTrait);
+            int svcScore = currentCustomer.preferredService switch
+            {
+                ServiceStat.Party => hostess.stats.party,
+                ServiceStat.Love  => hostess.stats.love,
+                ServiceStat.Skill => hostess.stats.skill,
+                _                 => hostess.stats.talk
+            };
+            float combined = (looksScore * 0.6f) + (svcScore * 0.4f);
+            // Match Yakuza 0 reactions: ◎ -> Purple Happy (90+), ○ -> Happy (75), △ -> Neutral (56), × -> Sad/Angry (32)
+            float moodDelta = combined >= 82f ? +28f : combined >= 66f ? +12f : combined >= 50f ? -6f : -32f;
+            customerMood = Mathf.Clamp(customerMood + moodDelta, 10f, 100f);
 
             OnTableNeedsAttentionChanged?.Invoke(this);
             return true;
