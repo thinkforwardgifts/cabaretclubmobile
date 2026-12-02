@@ -204,9 +204,9 @@ namespace CabaretClub.Core
 
             int baseSpend = tier switch
             {
-                CustomerTier.MegaRich => 25000,
-                CustomerTier.Wealthy => 12000,
-                _ => 5000
+                CustomerTier.MegaRich => 9500,
+                CustomerTier.Wealthy  => 4200,
+                _ => 1800
             };
 
             return new CustomerData

@@ -20,8 +20,8 @@ namespace CabaretClub.Core
         public int bestShiftRecord = 0;
 
         public bool IsBarUnlocked => shiftsCompleted >= 1;
-        public bool IsUpgradesUnlocked => shiftsCompleted >= 2;
-        public bool IsLeaguesUnlocked => shiftsCompleted >= 3;
+        public bool IsUpgradesUnlocked => shiftsCompleted >= 5;
+        public bool IsLeaguesUnlocked => shiftsCompleted >= 8;
 
         [Header("Systems")]
         public List<InventoryItem> inventory = new List<InventoryItem>();
@@ -59,10 +59,10 @@ namespace CabaretClub.Core
             {
                 clubUpgrades.AddRange(new[]
                 {
-                    new ClubUpgradeItem { id="decor",    upgradeName="Velvet Booths & Tables",     description="+15% Guest Spend per level",                  baseCost=10000 },
-                    new ClubUpgradeItem { id="ambiance", upgradeName="Marble Flooring & Lighting", description="15% slower guest mood decay per level",       baseCost=8000 },
-                    new ClubUpgradeItem { id="sound",    upgradeName="Crystal Chandelier & Sound", description="+20% faster Fever charge & +3s duration/lvl", baseCost=12000 },
-                    new ClubUpgradeItem { id="spa",      upgradeName="Backstage Spa & Bar",        description="15% slower hostess stamina drain per level",  baseCost=9000 }
+                    new ClubUpgradeItem { id="decor",    upgradeName="Velvet Booths & Tables",     description="+10% Guest Spend per level",                  maxLevel=10, baseCost=15000 },
+                    new ClubUpgradeItem { id="ambiance", upgradeName="Marble Flooring & Lighting", description="8% slower guest mood decay per level",        maxLevel=10, baseCost=12000 },
+                    new ClubUpgradeItem { id="sound",    upgradeName="Crystal Chandelier & Sound", description="+15% faster Fever charge & +2s duration/lvl", maxLevel=10, baseCost=18000 },
+                    new ClubUpgradeItem { id="spa",      upgradeName="Backstage Spa & Bar",        description="8% slower hostess stamina drain per level",   maxLevel=10, baseCost=14000 }
                 });
             }
 
@@ -70,16 +70,16 @@ namespace CabaretClub.Core
             {
                 leagues.AddRange(new[]
                 {
-                    new RivalLeagueData { id="r1",  leagueTitle="League 1 · Rookie Alley",      tier="Bronze",   clubName="Club Ember",    bossName="Taro",    specialty=AppealTrait.Funny,  skillRequirement=55, targetRevenue=35000,  winBonus=20000 },
-                    new RivalLeagueData { id="r2",  leagueTitle="League 2 · Neon Backstreet",   tier="Bronze",   clubName="Club Neon",     bossName="Kenji",   specialty=AppealTrait.Cute,   skillRequirement=62, targetRevenue=55000,  winBonus=30000 },
-                    new RivalLeagueData { id="r3",  leagueTitle="League 3 · Dotonbori Canal",   tier="Silver",   clubName="Club Mars",     bossName="Kuroki",  specialty=AppealTrait.Sexy,   skillRequirement=68, targetRevenue=80000,  winBonus=45000 },
-                    new RivalLeagueData { id="r4",  leagueTitle="League 4 · Shinsaibashi",      tier="Silver",   clubName="Club Sapphire", bossName="Haruto",  specialty=AppealTrait.Beauty, skillRequirement=74, targetRevenue=110000, winBonus=65000 },
-                    new RivalLeagueData { id="r5",  leagueTitle="League 5 · Kabukicho North",   tier="Gold",     clubName="Club Jupiter",  bossName="Kanzaki", specialty=AppealTrait.Funny,  skillRequirement=80, targetRevenue=150000, winBonus=90000 },
-                    new RivalLeagueData { id="r6",  leagueTitle="League 6 · Roppongi Velvet",   tier="Gold",     clubName="Club Mirage",   bossName="Ren",     specialty=AppealTrait.Sexy,   skillRequirement=85, targetRevenue=200000, winBonus=120000 },
-                    new RivalLeagueData { id="r7",  leagueTitle="League 7 · Ginza Prestige",    tier="Platinum", clubName="Club Imperial", bossName="Saeki",   specialty=AppealTrait.Beauty, skillRequirement=90, targetRevenue=260000, winBonus=160000 },
-                    new RivalLeagueData { id="r8",  leagueTitle="League 8 · Sovereign Lounge",  tier="Platinum", clubName="Club Eclipse",  bossName="Ryota",   specialty=AppealTrait.Cute,   skillRequirement=93, targetRevenue=330000, winBonus=210000 },
-                    new RivalLeagueData { id="r9",  leagueTitle="League 9 · Grand Prix Semi",   tier="Diamond",  clubName="Club Orion",    bossName="Daigo",   specialty=AppealTrait.Sexy,   skillRequirement=96, targetRevenue=420000, winBonus=280000 },
-                    new RivalLeagueData { id="r10", leagueTitle="League 10 · Grand Prix Final", tier="Legend",   clubName="Club Moon",     bossName="Mizuno",  specialty=AppealTrait.Beauty, skillRequirement=99, targetRevenue=550000, winBonus=400000 }
+                    new RivalLeagueData { id="r1",  leagueTitle="League 1 · Rookie Alley",      tier="Bronze",   clubName="Club Ember",    bossName="Taro",    specialty=AppealTrait.Funny,  skillRequirement=55, targetRevenue=25000,  winBonus=15000 },
+                    new RivalLeagueData { id="r2",  leagueTitle="League 2 · Neon Backstreet",   tier="Bronze",   clubName="Club Neon",     bossName="Kenji",   specialty=AppealTrait.Cute,   skillRequirement=62, targetRevenue=45000,  winBonus=28000 },
+                    new RivalLeagueData { id="r3",  leagueTitle="League 3 · Dotonbori Canal",   tier="Silver",   clubName="Club Mars",     bossName="Kuroki",  specialty=AppealTrait.Sexy,   skillRequirement=68, targetRevenue=75000,  winBonus=45000 },
+                    new RivalLeagueData { id="r4",  leagueTitle="League 4 · Shinsaibashi",      tier="Silver",   clubName="Club Sapphire", bossName="Haruto",  specialty=AppealTrait.Beauty, skillRequirement=74, targetRevenue=115000, winBonus=70000 },
+                    new RivalLeagueData { id="r5",  leagueTitle="League 5 · Kabukicho North",   tier="Gold",     clubName="Club Jupiter",  bossName="Kanzaki", specialty=AppealTrait.Funny,  skillRequirement=80, targetRevenue=165000, winBonus=100000 },
+                    new RivalLeagueData { id="r6",  leagueTitle="League 6 · Roppongi Velvet",   tier="Gold",     clubName="Club Mirage",   bossName="Ren",     specialty=AppealTrait.Sexy,   skillRequirement=85, targetRevenue=230000, winBonus=140000 },
+                    new RivalLeagueData { id="r7",  leagueTitle="League 7 · Ginza Prestige",    tier="Platinum", clubName="Club Imperial", bossName="Saeki",   specialty=AppealTrait.Beauty, skillRequirement=90, targetRevenue=310000, winBonus=190000 },
+                    new RivalLeagueData { id="r8",  leagueTitle="League 8 · Sovereign Lounge",  tier="Platinum", clubName="Club Eclipse",  bossName="Ryota",   specialty=AppealTrait.Cute,   skillRequirement=93, targetRevenue=410000, winBonus=250000 },
+                    new RivalLeagueData { id="r9",  leagueTitle="League 9 · Grand Prix Semi",   tier="Diamond",  clubName="Club Orion",    bossName="Daigo",   specialty=AppealTrait.Sexy,   skillRequirement=96, targetRevenue=540000, winBonus=340000 },
+                    new RivalLeagueData { id="r10", leagueTitle="League 10 · Grand Prix Final", tier="Legend",   clubName="Club Moon",     bossName="Mizuno",  specialty=AppealTrait.Beauty, skillRequirement=99, targetRevenue=720000, winBonus=500000 }
                 });
             }
 

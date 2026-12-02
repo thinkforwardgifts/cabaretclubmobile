@@ -596,10 +596,10 @@ const unlockedItems = new Set(['Crimson Silk Gown', 'Classic Updo', 'Natural Glo
 let duSlotFilter = 'all';
 
 const CLUB_UPGRADES = [
-  { id:'decor',   name:'Velvet Booths & Tables',     desc:'+15% Guest Spend per level',                  level:0, max:5, baseCost:10000 },
-  { id:'ambiance',name:'Marble Flooring & Lighting', desc:'15% slower guest mood decay per level',       level:0, max:5, baseCost:8000  },
-  { id:'sound',   name:'Crystal Chandelier & Sound', desc:'+20% faster Fever charge & +3s duration/lvl', level:0, max:5, baseCost:12000 },
-  { id:'spa',     name:'Backstage Spa & Bar',        desc:'15% slower hostess stamina drain per level',  level:0, max:5, baseCost:9000  }
+  { id:'decor',   name:'Velvet Booths & Tables',     desc:'+10% Guest Spend per level',                  level:0, max:10, baseCost:15000 },
+  { id:'ambiance',name:'Marble Flooring & Lighting', desc:'8% slower guest mood decay per level',        level:0, max:10, baseCost:12000 },
+  { id:'sound',   name:'Crystal Chandelier & Sound', desc:'+15% faster Fever charge & +2s duration/lvl', level:0, max:10, baseCost:18000 },
+  { id:'spa',     name:'Backstage Spa & Bar',        desc:'8% slower hostess stamina drain per level',   level:0, max:10, baseCost:14000 }
 ];
 function getUpgradeCost(u) { return Math.round(u.baseCost * Math.pow(2.1, u.level)); }
 function getUpgradeLevel(id) { return (CLUB_UPGRADES.find(u=>u.id===id)?.level) || 0; }
@@ -642,12 +642,12 @@ function refreshOfficeLocks() {
     if (el.dataset.base) el.textContent = unlocked ? el.dataset.base : `${el.dataset.base} (${reqLabel})`;
   };
   setLock('offBarBtn', shiftsCompleted >= 1, 'Shift 1+');
-  setLock('offTrainBtn', shiftsCompleted >= 1, 'Shift 1+');
-  setLock('offUpBtn', shiftsCompleted >= 2, 'Shift 2+');
-  setLock('offMktBtn', shiftsCompleted >= 2, 'Shift 2+');
-  setLock('offRecruitBtn', shiftsCompleted >= 3, 'Shift 3+');
-  setLock('offChalBtn', shiftsCompleted >= 3, 'Shift 3+');
-  setLock('offLeagueBtn', shiftsCompleted >= 3, 'Shift 3+');
+  setLock('offTrainBtn', shiftsCompleted >= 3, 'Shift 3+');
+  setLock('offUpBtn', shiftsCompleted >= 5, 'Shift 5+');
+  setLock('offMktBtn', shiftsCompleted >= 5, 'Shift 5+');
+  setLock('offRecruitBtn', shiftsCompleted >= 8, 'Shift 8+');
+  setLock('offChalBtn', shiftsCompleted >= 8, 'Shift 8+');
+  setLock('offLeagueBtn', shiftsCompleted >= 8, 'Shift 8+');
   const st = document.getElementById('officeStatusLine');
   if (st) st.textContent = `Cash: ¥${totalMoney.toLocaleString()} · Fans: ${totalFans.toLocaleString()} · Shifts: ${shiftsCompleted}`;
 }
@@ -697,16 +697,16 @@ const DISTRICTS = [
 ];
 
 const RIVALS = [
-  { id:'r1',  league:'League 1 · Rookie Alley',     tier:'Bronze',   club:'Club Ember',    boss:'Taro',    specialty:'Funny',  skillReq:55, stable:'Rookie Comedians (Avg Skill 55)',   target:35000,  bonus:20000,  defeated:false },
-  { id:'r2',  league:'League 2 · Neon Backstreet',  tier:'Bronze',   club:'Club Neon',     boss:'Kenji',   specialty:'Cute',   skillReq:62, stable:'Street Idols (Avg Skill 62)',       target:55000,  bonus:30000,  defeated:false },
-  { id:'r3',  league:'League 3 · Dotonbori Canal',  tier:'Silver',   club:'Club Mars',     boss:'Kuroki',  specialty:'Sexy',   skillReq:68, stable:'Glamour Squad (Avg Skill 68)',      target:80000,  bonus:45000,  defeated:false },
-  { id:'r4',  league:'League 4 · Shinsaibashi',     tier:'Silver',   club:'Club Sapphire', boss:'Haruto',  specialty:'Beauty', skillReq:74, stable:'Runway Models (Avg Skill 74)',      target:110000, bonus:65000,  defeated:false },
-  { id:'r5',  league:'League 5 · Kabukicho North',  tier:'Gold',     club:'Club Jupiter',  boss:'Kanzaki', specialty:'Funny',  skillReq:80, stable:'Osaka Entertainers (Avg Skill 80)', target:150000, bonus:90000,  defeated:false },
-  { id:'r6',  league:'League 6 · Roppongi Velvet',  tier:'Gold',     club:'Club Mirage',   boss:'Ren',     specialty:'Sexy',   skillReq:85, stable:'Velvet Sirens (Avg Skill 85)',      target:200000, bonus:120000, defeated:false },
-  { id:'r7',  league:'League 7 · Ginza Prestige',   tier:'Platinum', club:'Club Imperial', boss:'Saeki',   specialty:'Beauty', skillReq:90, stable:'Ginza Aristocrats (Avg Skill 90)',  target:260000, bonus:160000, defeated:false },
-  { id:'r8',  league:'League 8 · Sovereign Lounge', tier:'Platinum', club:'Club Eclipse',  boss:'Ryota',   specialty:'Cute',   skillReq:93, stable:'Pop Stars (Avg Skill 93)',          target:330000, bonus:210000, defeated:false },
-  { id:'r9',  league:'League 9 · Grand Prix Semi',  tier:'Diamond',  club:'Club Orion',    boss:'Daigo',   specialty:'Sexy',   skillReq:96, stable:'Elite All-Stars (Avg Skill 96)',    target:420000, bonus:280000, defeated:false },
-  { id:'r10', league:'League 10 · Grand Prix Final',tier:'Legend',   club:'Club Moon',     boss:'Mizuno',  specialty:'Beauty', skillReq:99, stable:'Legendary Queens (Avg Skill 99)',   target:550000, bonus:400000, defeated:false }
+  { id:'r1',  league:'League 1 · Rookie Alley',     tier:'Bronze',   club:'Club Ember',    boss:'Taro',    specialty:'Funny',  skillReq:55, stable:'Rookie Comedians (Avg Skill 55)',   target:25000,  bonus:15000,  defeated:false },
+  { id:'r2',  league:'League 2 · Neon Backstreet',  tier:'Bronze',   club:'Club Neon',     boss:'Kenji',   specialty:'Cute',   skillReq:62, stable:'Street Idols (Avg Skill 62)',       target:45000,  bonus:28000,  defeated:false },
+  { id:'r3',  league:'League 3 · Dotonbori Canal',  tier:'Silver',   club:'Club Mars',     boss:'Kuroki',  specialty:'Sexy',   skillReq:68, stable:'Glamour Squad (Avg Skill 68)',      target:75000,  bonus:45000,  defeated:false },
+  { id:'r4',  league:'League 4 · Shinsaibashi',     tier:'Silver',   club:'Club Sapphire', boss:'Haruto',  specialty:'Beauty', skillReq:74, stable:'Runway Models (Avg Skill 74)',      target:115000, bonus:70000,  defeated:false },
+  { id:'r5',  league:'League 5 · Kabukicho North',  tier:'Gold',     club:'Club Jupiter',  boss:'Kanzaki', specialty:'Funny',  skillReq:80, stable:'Osaka Entertainers (Avg Skill 80)', target:165000, bonus:100000, defeated:false },
+  { id:'r6',  league:'League 6 · Roppongi Velvet',  tier:'Gold',     club:'Club Mirage',   boss:'Ren',     specialty:'Sexy',   skillReq:85, stable:'Velvet Sirens (Avg Skill 85)',      target:230000, bonus:140000, defeated:false },
+  { id:'r7',  league:'League 7 · Ginza Prestige',   tier:'Platinum', club:'Club Imperial', boss:'Saeki',   specialty:'Beauty', skillReq:90, stable:'Ginza Aristocrats (Avg Skill 90)',  target:310000, bonus:190000, defeated:false },
+  { id:'r8',  league:'League 8 · Sovereign Lounge', tier:'Platinum', club:'Club Eclipse',  boss:'Ryota',   specialty:'Cute',   skillReq:93, stable:'Pop Stars (Avg Skill 93)',          target:410000, bonus:250000, defeated:false },
+  { id:'r9',  league:'League 9 · Grand Prix Semi',  tier:'Diamond',  club:'Club Orion',    boss:'Daigo',   specialty:'Sexy',   skillReq:96, stable:'Elite All-Stars (Avg Skill 96)',    target:540000, bonus:340000, defeated:false },
+  { id:'r10', league:'League 10 · Grand Prix Final',tier:'Legend',   club:'Club Moon',     boss:'Mizuno',  specialty:'Beauty', skillReq:99, stable:'Legendary Queens (Avg Skill 99)',   target:720000, bonus:500000, defeated:false }
 ];
 
 const TRAINING_ARCS = {
@@ -1028,7 +1028,7 @@ function spawnGuest() {
   }
 
   const tier = r > 0.92 ? 'Mega-Rich' : r > 0.55 ? 'Wealthy' : 'Average';
-  const base = tier === 'Mega-Rich' ? 25000 : tier === 'Wealthy' ? 12000 : 5000;
+  const base = tier === 'Mega-Rich' ? 9500 : tier === 'Wealthy' ? 4200 : 1800;
   const trait = (activeRival && Math.random() < 0.6)
     ? activeRival.specialty
     : TRAITS[Math.floor(Math.random()*TRAITS.length)];
@@ -1878,8 +1878,8 @@ function openTraining() {
 function grantXp(h, amount) {
   if (!h) return;
   h.xp += amount;
-  while (h.xp >= 100) {
-    h.xp -= 100;
+  while (h.xp >= 180) {
+    h.xp -= 180;
     h.level += 1;
     TRAITS.forEach(t => h.stats[t] = Math.min(100, h.stats[t] + 2));
     if (h.service) Object.keys(h.service).forEach(k => h.service[k] = Math.min(200, h.service[k] + 4));
