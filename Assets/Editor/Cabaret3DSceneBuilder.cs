@@ -113,7 +113,11 @@ namespace CabaretClub.Editor
             gm.progression = gmObj.AddComponent<ClubProgressionManager>();
             gmObj.AddComponent<SpecialTrainingManager>();
             gmObj.AddComponent<DressUpController>();
-            gmObj.AddComponent<DressUp3DController>();
+            var du3d = gmObj.AddComponent<DressUp3DController>();
+            du3d.options.Add(new DressUp3DOption { id="tiara_gold", optionName="Golden Tiara", slot=DressUp3DSlot.Tiara, price=45000, beautyMod=20, sexyMod=10, cuteMod=-10, meshPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Tiara.glb") });
+            du3d.options.Add(new DressUp3DOption { id="glasses_chic", optionName="Chic Glasses", slot=DressUp3DSlot.Glasses, price=9000, beautyMod=14, funnyMod=8, sexyMod=-6, meshPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Glasses.glb") });
+            du3d.options.Add(new DressUp3DOption { id="neck_pearl", optionName="Pearl Necklace", slot=DressUp3DSlot.Necklace, price=25000, beautyMod=18, sexyMod=6, funnyMod=-10, meshPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Necklace.glb") });
+            du3d.options.Add(new DressUp3DOption { id="arm_gold", optionName="Gold Bracelet", slot=DressUp3DSlot.ArmAccessory, price=18000, sexyMod=15, beautyMod=10, cuteMod=-8, meshPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Bracelet.glb") });
             gmObj.AddComponent<AudioSource>();
             gmObj.AddComponent<MusicManager>();
             gmObj.AddComponent<HostessVoiceManager>();
