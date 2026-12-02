@@ -186,16 +186,24 @@ namespace CabaretClub.Editor
             CreateBox(room.transform, "CarpetGoldTrimL", new Vector3(-1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
             CreateBox(room.transform, "CarpetGoldTrimR", new Vector3(1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
 
-            // Giant Center Mosaic Disco Ball (Iconic Yakuza 0 Club Sunshine centerpiece — framed prominently in upper-center!)
-            var discoBall = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            discoBall.name = "MosaicDiscoBall";
-            discoBall.transform.SetParent(room.transform, false);
-            discoBall.transform.localPosition = new Vector3(0f, 5.10f, 3.15f);
-            discoBall.transform.localScale = Vector3.one * 1.85f;
-            var dMat = MakeMat(Color.white, metallic: 0.55f, smoothness: 0.85f, emission: 0.55f);
-            var dTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/disco_mosaic.png");
-            if (dTex != null) { dMat.SetTexture("_BaseMap", dTex); dMat.mainTexture = dTex; dMat.SetTexture("_EmissionMap", dTex); }
-            discoBall.GetComponent<Renderer>().sharedMaterial = dMat;
+            // Real Faceted Mirror-Tile 3D Disco Ball (Iconic Yakuza 0 Club Sunshine centerpiece!)
+            var discoPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_DiscoBall.glb");
+            if (discoPrefab != null)
+            {
+                var discoBall = (GameObject)PrefabUtility.InstantiatePrefab(discoPrefab, room.transform);
+                discoBall.name = "MosaicDiscoBall";
+                discoBall.transform.localPosition = new Vector3(0f, 5.10f, 3.15f);
+                discoBall.transform.localScale = Vector3.one * 1.45f;
+            }
+            else
+            {
+                var discoBall = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                discoBall.name = "MosaicDiscoBall";
+                discoBall.transform.SetParent(room.transform, false);
+                discoBall.transform.localPosition = new Vector3(0f, 5.10f, 3.15f);
+                discoBall.transform.localScale = Vector3.one * 1.85f;
+                discoBall.GetComponent<Renderer>().sharedMaterial = MakeMat(Color.white, metallic: 0.55f, smoothness: 0.85f, emission: 0.55f);
+            }
             CreatePointLight(room.transform, "DiscoWarmGlow", new Vector3(0f, 4.2f, 2.5f), new Color(1f, 0.78f, 0.42f), 4.5f, 10f, castShadows: true);
             CreatePointLight(room.transform, "EntranceFoyerGlow", new Vector3(-7.0f, 2.9f, 1.6f), new Color(1f, 0.82f, 0.48f), 9.5f, 9f, castShadows: true);
 
@@ -1030,7 +1038,16 @@ namespace CabaretClub.Editor
                 idle.welcomingStagePose = true;
             }
 
-            // Dedicated Backstage 3D Dress-Up Preview Hostess (realistic MPFB2 3D hostess so 3D Dress-Up tints modular gowns/hair/accessories!)
+            // Dedicated Backstage 3D Platinum Dressing Room Studio (Turntable Podium, Hollywood Vanity Mirror, Wardrobe Rack & Velvet Curtains!)
+            var duStudioPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Environment/DressUp_Studio.glb");
+            if (duStudioPrefab != null)
+            {
+                var duStudio = (GameObject)PrefabUtility.InstantiatePrefab(duStudioPrefab, room.transform);
+                duStudio.name = "DressUpStudio3D";
+                duStudio.transform.localPosition = new Vector3(-13.5f, 0f, 3.0f);
+                CreatePointLight(duStudio.transform, "DressUpVanityWarm", new Vector3(1.1f, 1.8f, -0.4f), new Color(1.0f, 0.86f, 0.62f), 8.5f, 6.5f);
+                CreatePointLight(duStudio.transform, "DressUpRimBack", new Vector3(-1.2f, 2.2f, 1.2f), new Color(1.0f, 0.72f, 0.82f), 5.5f, 6.0f);
+            }
             if (shPrefab != null)
             {
                 var duHost = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, room.transform);
@@ -1041,7 +1058,7 @@ namespace CabaretClub.Editor
                 if (duAnim != null) Object.DestroyImmediate(duAnim);
                 var duIdle = duHost.AddComponent<StageHostessIdle>();
                 duIdle.poseStyle = HostessPoseStyle.ElegantStand;
-                CreatePointLight(duHost.transform, "DressUpKeyLight", new Vector3(0f, 2.0f, 2.0f), new Color(1f, 0.94f, 0.88f), 14f, 8f);
+                CreatePointLight(duHost.transform, "DressUpKeyLight", new Vector3(0f, 2.0f, 2.0f), new Color(1f, 0.94f, 0.88f), 11f, 7f);
                 fullUI.dressUpPreviewHostess = duHost.transform;
                 var duCtrl = gmObj.GetComponent<DressUp3DController>();
                 if (duCtrl != null) duCtrl.targetHostessRoot = duHost;
@@ -1082,6 +1099,38 @@ namespace CabaretClub.Editor
                 var cr = (GameObject)PrefabUtility.InstantiatePrefab(coatRackPrefab, room.transform);
                 cr.name = "FoyerCoatRack3D";
                 cr.transform.localPosition = new Vector3(7.55f, 0f, 1.85f);
+            }
+            var trophyPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_TrophyCase.glb");
+            if (trophyPrefab != null)
+            {
+                var tcObj = (GameObject)PrefabUtility.InstantiatePrefab(trophyPrefab, room.transform);
+                tcObj.name = "CabaretTrophyCase3D";
+                tcObj.transform.localPosition = new Vector3(-5.65f, 0.16f, 4.95f);
+                CreatePointLight(tcObj.transform, "TrophyCaseGlow", new Vector3(0f, 1.45f, -0.35f), new Color(1f, 0.85f, 0.40f), 2.4f, 3.2f);
+            }
+
+            // Living 3D Club Staff: Tuxedo Floor Host (Waiter_MPFB) & Entrance Security Bouncer (Bouncer_MPFB)
+            var waiterPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.WaiterFbxPath);
+            if (waiterPrefab != null)
+            {
+                var wInst = (GameObject)PrefabUtility.InstantiatePrefab(waiterPrefab, room.transform);
+                wInst.name = "FoyerTuxedoHost3D";
+                wInst.transform.localPosition = new Vector3(6.55f, 0f, -0.55f);
+                wInst.transform.localRotation = Quaternion.Euler(0f, -110f, 0f);
+                var wAnim = wInst.GetComponent<Animator>();
+                if (wAnim == null) wAnim = wInst.AddComponent<Animator>();
+                wAnim.runtimeAnimatorController = CabaretAnimatorSetup.BuildOrLoadStaffController(CabaretAnimatorSetup.WaiterFbxPath, "CabaretWaiter3D");
+            }
+            var bouncerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.BouncerFbxPath);
+            if (bouncerPrefab != null)
+            {
+                var bInst = (GameObject)PrefabUtility.InstantiatePrefab(bouncerPrefab, room.transform);
+                bInst.name = "EntranceBouncer3D";
+                bInst.transform.localPosition = new Vector3(7.45f, 0f, 1.05f);
+                bInst.transform.localRotation = Quaternion.Euler(0f, -125f, 0f);
+                var bAnim = bInst.GetComponent<Animator>();
+                if (bAnim == null) bAnim = bInst.AddComponent<Animator>();
+                bAnim.runtimeAnimatorController = CabaretAnimatorSetup.BuildOrLoadStaffController(CabaretAnimatorSetup.BouncerFbxPath, "CabaretBouncer3D");
             }
 
             gm.tables = new List<TableController>();

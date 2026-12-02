@@ -28,6 +28,8 @@ namespace CabaretClub.Editor
         public const string CustomerFbxPath  = "Assets/Models/Customers/Customer_MPFB_Base.fbx";
         public const string HostessFbxPath   = "Assets/Models/Hostesses/Hostess_MPFB_Base.fbx";
         public const string BartenderFbxPath = "Assets/Models/Customers/Bartender_MPFB.fbx";
+        public const string WaiterFbxPath    = "Assets/Models/Customers/Waiter_MPFB.fbx";
+        public const string BouncerFbxPath   = "Assets/Models/Customers/Bouncer_MPFB.fbx";
 
         private static void ConfigureFbxClips(string fbxPath)
         {
@@ -245,6 +247,20 @@ namespace CabaretClub.Editor
             var ctrl = AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
             var sm = ctrl.layers[0].stateMachine;
             sm.defaultState = AddNamedClip(sm, "Bar_Idle", BartenderFbxPath, "Bar_Idle");
+            AssetDatabase.SaveAssets();
+            return ctrl;
+        }
+
+        public static RuntimeAnimatorController BuildOrLoadStaffController(string fbxPath, string ctrlName)
+        {
+            AssetDatabase.Refresh();
+            ConfigureFbxClips(fbxPath);
+            string ctrlPath = $"Assets/Animations/{ctrlName}.controller";
+            var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>(ctrlPath);
+            if (existing != null) AssetDatabase.DeleteAsset(ctrlPath);
+            var ctrl = AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
+            var sm = ctrl.layers[0].stateMachine;
+            sm.defaultState = AddNamedClip(sm, "Staff_Idle", fbxPath, "Staff_Idle");
             AssetDatabase.SaveAssets();
             return ctrl;
         }
