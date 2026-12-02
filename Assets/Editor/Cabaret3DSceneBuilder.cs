@@ -23,6 +23,11 @@ namespace CabaretClub.Editor
         [MenuItem("CabaretClub/Build Separate Scenes (TitleScreen + Gameplay)")]
         public static void BuildSeparateScenes()
         {
+            if (EditorApplication.isPlaying)
+            {
+                EditorUtility.DisplayDialog("Stop Play Mode First", "Click the blue Play button to exit Play Mode, then click Build Separate Scenes again.", "OK");
+                return;
+            }
             Ensure3DUniversalRenderer();
             const string titlePath = "Assets/Scenes/TitleScreen.unity";
             const string gameplayPath = "Assets/Scenes/Gameplay.unity";

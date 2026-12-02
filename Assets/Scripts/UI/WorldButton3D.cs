@@ -41,10 +41,13 @@ namespace CabaretClub.UI
             if (Input.GetMouseButtonDown(0) && Camera.main != null)
             {
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                if (Physics.Raycast(ray, out RaycastHit hit, 100f))
+                foreach (var hit in Physics.RaycastAll(ray, 100f))
                 {
                     if (hit.transform == transform || hit.transform.IsChildOf(transform))
+                    {
                         onClick?.Invoke();
+                        break;
+                    }
                 }
             }
         }
