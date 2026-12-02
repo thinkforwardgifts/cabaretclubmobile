@@ -242,6 +242,28 @@ namespace CabaretClub.Core
             else if (fans >= 250 && roll > 0.55f)  tier = CustomerTier.Wealthy;
             else if (roll > 0.45f)                 tier = CustomerTier.Average;
 
+            // Pick authentic Yakuza 0 archetype matching the guest's wealth tier
+            CustomerArchetype arch = tier switch
+            {
+                CustomerTier.MegaRich => UnityEngine.Random.value > 0.5f ? CustomerArchetype.SternHighRoller : CustomerArchetype.FlashySpender,
+                CustomerTier.Wealthy  => UnityEngine.Random.value > 0.5f ? CustomerArchetype.OlderDistinguished : CustomerArchetype.FlashySpender,
+                CustomerTier.Average  => (CustomerArchetype)(new[] { 0, 1, 5 }[UnityEngine.Random.Range(0, 3)]),
+                _                     => UnityEngine.Random.value > 0.5f ? CustomerArchetype.TiredOfficeWorker : CustomerArchetype.DrunkRegular
+            };
+            string archName = arch switch
+            {
+                CustomerArchetype.YoungSalaryman     => "Young Salaryman",
+                CustomerArchetype.Mid30sBusinessman  => "Mid-30s Businessman",
+                CustomerArchetype.FlashySpender      => "Flashy Spender",
+                CustomerArchetype.OlderDistinguished => "Distinguished Guest",
+                CustomerArchetype.TiredOfficeWorker  => "Tired Office Worker",
+                CustomerArchetype.FriendlyParty      => "Friendly Party Guest",
+                CustomerArchetype.SternHighRoller    => "Stern High-Roller",
+                CustomerArchetype.DrunkRegular       => "Relaxed Regular",
+                _                                    => "Guest"
+            };
+            string portKey = $"cust_{(int)arch + 1:00}";
+
             int baseSpend = tier switch
             {
                 CustomerTier.MegaRich => 9500,
@@ -266,7 +288,9 @@ namespace CabaretClub.Core
 
             return new CustomerData
             {
-                customerName = "Guest",
+                customerName = archName,
+                archetype = arch,
+                portraitKey = portKey,
                 tier = tier,
                 preferredTrait = trait,
                 preferredService = prefSvc,

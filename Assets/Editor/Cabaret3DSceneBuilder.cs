@@ -789,8 +789,15 @@ namespace CabaretClub.Editor
             checkoutPopup.apologizeBtn = CreateStudioMenuRow(chkStack.transform, "ApologizeBtn", "Our apologies.",  "UI/Studio_HairlineBox", null);
 
             var thoughtCard = CreatePanel(checkoutObj.transform, "GuestThoughtCard", Color.white, "UI/Studio_HairlineBox");
-            SetAnchors(thoughtCard, new Vector2(0.38f, 0.04f), new Vector2(0.64f, 0.24f));
-            checkoutPopup.guestInfoText = CreateText(thoughtCard.transform, "GuestInfo", "", 16, new Color(1f, 0.97f, 0.92f), new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f));
+            SetAnchors(thoughtCard, new Vector2(0.32f, 0.04f), new Vector2(0.68f, 0.24f));
+            var gPortFrame = CreatePanel(thoughtCard.transform, "GuestPortraitFrame", Color.white, "UI/Studio_HairlineBox");
+            SetAnchors(gPortFrame, new Vector2(0.03f, 0.10f), new Vector2(0.24f, 0.90f));
+            var gPortObj = new GameObject("GuestPortraitImg", typeof(RectTransform));
+            gPortObj.transform.SetParent(gPortFrame.transform, false);
+            SetAnchors(gPortObj, new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.94f));
+            checkoutPopup.guestPortraitImage = gPortObj.AddComponent<Image>();
+            checkoutPopup.guestPortraitImage.preserveAspect = true;
+            checkoutPopup.guestInfoText = CreateText(thoughtCard.transform, "GuestInfo", "", 16, new Color(1f, 0.97f, 0.92f), new Vector2(0.27f, 0.08f), new Vector2(0.96f, 0.92f));
             checkoutPopup.guestInfoText.alignment = TextAlignmentOptions.TopLeft;
             checkoutObj.SetActive(false);
 
@@ -1284,6 +1291,26 @@ namespace CabaretClub.Editor
                 {
                     imp.textureType = TextureImporterType.NormalMap;
                     imp.SaveAndReimport();
+                }
+            }
+            for (int ci = 1; ci <= 8; ci++)
+            {
+                var cImp = AssetImporter.GetAtPath($"Assets/Resources/Portraits/Customers/cust_{ci:00}.png") as TextureImporter;
+                if (cImp != null && cImp.textureType != TextureImporterType.Sprite)
+                {
+                    cImp.textureType = TextureImporterType.Sprite;
+                    cImp.mipmapEnabled = false;
+                    cImp.SaveAndReimport();
+                }
+            }
+            foreach (var mName in new[] { "Match_DoubleCircle", "Match_Circle", "Match_Triangle", "Match_Cross" })
+            {
+                var mImp = AssetImporter.GetAtPath($"Assets/Resources/UI/Icons/{mName}.png") as TextureImporter;
+                if (mImp != null && mImp.textureType != TextureImporterType.Sprite)
+                {
+                    mImp.textureType = TextureImporterType.Sprite;
+                    mImp.mipmapEnabled = false;
+                    mImp.SaveAndReimport();
                 }
             }
             foreach (var uiName in new[] { "Panel_Glass", "Card_Velvet", "Btn_NeonPink", "Btn_Gold", "Btn_DarkGlass", "Bar_Track", "Bar_Fill", "Badge_Circle", "Yakuza_Frame", "Yakuza_Bubble", "Yakuza_BubbleGold", "Yakuza_Slot", "Studio_HairlineBox", "Studio_SelectedRow", "Studio_GaugeTrack", "Studio_GaugeFill", "Studio_GoldRule" })

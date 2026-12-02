@@ -24,7 +24,8 @@ namespace CabaretClub.Editor
 
             string ctrlPath = "Assets/Animations/CabaretNPC.controller";
             var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>(ctrlPath);
-            if (existing != null) return existing;
+            if (existing != null && existing.parameters.Any(p => p.name == "ReactPos")) return existing;
+            if (existing != null) AssetDatabase.DeleteAsset(ctrlPath);
 
             var ctrl = AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
             ctrl.AddParameter("Speed", AnimatorControllerParameterType.Float);
@@ -32,6 +33,8 @@ namespace CabaretClub.Editor
             ctrl.AddParameter("IsTalking", AnimatorControllerParameterType.Bool);
             ctrl.AddParameter("IsRowdy", AnimatorControllerParameterType.Bool);
             ctrl.AddParameter("IsFever", AnimatorControllerParameterType.Bool);
+            ctrl.AddParameter("ReactPos", AnimatorControllerParameterType.Trigger);
+            ctrl.AddParameter("ReactNeg", AnimatorControllerParameterType.Trigger);
 
             var sm = ctrl.layers[0].stateMachine;
             var sWalk = AddClipState(sm, "Walking", "Assets/Animations/Walking.fbx");
@@ -58,6 +61,20 @@ namespace CabaretClub.Editor
             var toCheer = sm.AddAnyStateTransition(sCheer);
             toCheer.AddCondition(AnimatorConditionMode.If, 0, "IsFever");
             toCheer.canTransitionToSelf = false;
+
+            var toReactPos = sm.AddAnyStateTransition(sCheer);
+            toReactPos.AddCondition(AnimatorConditionMode.If, 0, "ReactPos");
+            toReactPos.canTransitionToSelf = false;
+            var posBack = sCheer.AddTransition(sSitTalk);
+            posBack.hasExitTime = true;
+            posBack.exitTime = 0.88f;
+
+            var toReactNeg = sm.AddAnyStateTransition(sAngry);
+            toReactNeg.AddCondition(AnimatorConditionMode.If, 0, "ReactNeg");
+            toReactNeg.canTransitionToSelf = false;
+            var negBack = sAngry.AddTransition(sSitTalk);
+            negBack.hasExitTime = true;
+            negBack.exitTime = 0.88f;
 
             AssetDatabase.SaveAssets();
             return ctrl;

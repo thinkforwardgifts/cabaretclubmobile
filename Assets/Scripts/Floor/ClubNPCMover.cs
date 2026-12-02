@@ -118,5 +118,28 @@ namespace CabaretClub.Floor
             anim.SetFloat("Speed", speed);
             anim.SetBool("IsSitting", sitting);
         }
+
+        public void TriggerReaction(string triggerName)
+        {
+            if (anim == null || string.IsNullOrEmpty(triggerName)) return;
+            anim.SetTrigger(triggerName);
+        }
+
+        private MaterialPropertyBlock suitMpb;
+        private static readonly int BaseColorPropId = Shader.PropertyToID("_BaseColor");
+
+        /// <summary>Zero-GC per-archetype 3D suit color tinting via MaterialPropertyBlock.</summary>
+        public void ApplySuitColor(Color suitColor)
+        {
+            if (suitMpb == null) suitMpb = new MaterialPropertyBlock();
+            foreach (var r in GetComponentsInChildren<Renderer>(true))
+            {
+                string rn = r.name.ToLower();
+                if (rn.Contains("hair") || rn.Contains("head") || rn.Contains("face") || rn.Contains("eye")) continue;
+                r.GetPropertyBlock(suitMpb);
+                suitMpb.SetColor(BaseColorPropId, suitColor);
+                r.SetPropertyBlock(suitMpb);
+            }
+        }
     }
 }

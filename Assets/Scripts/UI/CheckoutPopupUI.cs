@@ -16,6 +16,7 @@ namespace CabaretClub.UI
         public GameObject panelRoot;
         public TMP_Text headerText;
         public TMP_Text guestInfoText;
+        public Image guestPortraitImage;
         public TMP_Text toastText;
         public Button extendBtn;
         public Button giftBtn;
@@ -47,11 +48,17 @@ namespace CabaretClub.UI
             var c = table.currentCustomer;
             int estBill = table.EstimateCurrentBill();
             if (headerText != null) headerText.text = "Time for the check.";
+            if (guestPortraitImage != null && !string.IsNullOrEmpty(c.portraitKey))
+            {
+                var sp = Resources.Load<Sprite>($"Portraits/Customers/{c.portraitKey}");
+                guestPortraitImage.gameObject.SetActive(sp != null);
+                if (sp != null) guestPortraitImage.sprite = sp;
+            }
             if (guestInfoText != null)
             {
                 string len = c.isLongSession ? "Long session" : "Short session";
                 guestInfoText.text =
-                    $"{c.ServiceDesireText}\n{len}\nPrefers {c.preferredTrait.ToString().ToLower()}\n" +
+                    $"<b>{c.customerName}</b>  ·  {c.ServiceDesireText}\n{len}  ·  Prefers {c.preferredTrait.ToString().ToLower()}\n" +
                     $"<color=#FFD700>Table No. {table.tableNumber}  ·  {c.tier}  ·  ¥{estBill:N0}</color>";
             }
             if (toastText != null) toastText.text = "";
