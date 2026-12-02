@@ -430,21 +430,23 @@ namespace CabaretClub.Editor
             canvasObj.AddComponent<GraphicRaycaster>();
             canvasObj.AddComponent<MobileSafeAreaAndQuality>();
 
-            // Yakuza 0 Pure Minimalist Top Bar (ONLY Standby, Time Left, Charges — zero management button clutter!)
+            // Yakuza 0 Pure Minimalist Top Bar (ONLY Standby, Time Left + Gold Rules, Charges)
             var hudObj = new GameObject("TopHUD", typeof(RectTransform));
             hudObj.transform.SetParent(canvasObj.transform, false);
             SetAnchors(hudObj, new Vector2(0.015f, 0.90f), new Vector2(0.985f, 0.985f));
             var hud = hudObj.AddComponent<ShiftHudUI>();
             hud.gameManager = gm;
-            CreateText(hudObj.transform, "StandbyLbl", "Standby", 20, new Color(1f, 0.95f, 0.85f), new Vector2(0.00f, 0.15f), new Vector2(0.11f, 0.88f));
-            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "Time Left  03:00", 24, Color.white, new Vector2(0.38f, 0.20f), new Vector2(0.60f, 0.92f));
-            hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", new Color(1f, 0.84f, 0.25f), new Vector2(0.41f, 0.04f), new Vector2(0.57f, 0.18f));
-            CreateText(hudObj.transform, "ChargesLbl", "Charges", 18, new Color(1f, 0.95f, 0.85f), new Vector2(0.65f, 0.16f), new Vector2(0.74f, 0.88f));
-            var chargesBox = CreatePanel(hudObj.transform, "ChargesBox", Color.white, "UI/Yakuza_Frame");
-            SetAnchors(chargesBox, new Vector2(0.75f, 0.16f), new Vector2(0.98f, 0.88f));
-            hud.moneyText = CreateText(chargesBox.transform, "MoneyText", "¥0", 26, new Color(1f, 0.92f, 0.65f), new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.95f));
-            hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.78f, 0.18f), new Vector2(0.62f, -8.4f), new Vector2(0.86f, -8.0f));
-            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER!", Color.white, new Vector2(0.87f, -8.5f), new Vector2(0.97f, -7.8f), "UI/Btn_Gold");
+            CreateText(hudObj.transform, "StandbyLbl", "Standby", 19, new Color(1f, 0.96f, 0.90f), new Vector2(0.00f, 0.28f), new Vector2(0.10f, 0.92f));
+            CreateGoldRule(hudObj.transform, "StandbyRule", new Vector2(0.00f, 0.16f), new Vector2(0.11f, 0.24f));
+            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "Time Left  03:00", 22, Color.white, new Vector2(0.38f, 0.28f), new Vector2(0.60f, 0.94f));
+            CreateGoldRule(hudObj.transform, "TimerRule", new Vector2(0.39f, 0.16f), new Vector2(0.59f, 0.24f));
+            hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", new Color(1f, 0.84f, 0.25f), new Vector2(0.41f, 0.04f), new Vector2(0.57f, 0.12f));
+            CreateText(hudObj.transform, "ChargesLbl", "Charges", 17, new Color(1f, 0.95f, 0.88f), new Vector2(0.66f, 0.22f), new Vector2(0.75f, 0.86f));
+            var chargesBox = CreatePanel(hudObj.transform, "ChargesBox", Color.white, "UI/Studio_HairlineBox");
+            SetAnchors(chargesBox, new Vector2(0.76f, 0.18f), new Vector2(0.98f, 0.86f));
+            hud.moneyText = CreateText(chargesBox.transform, "MoneyText", "¥0", 24, new Color(1f, 0.94f, 0.72f), new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.94f));
+            hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.78f, 0.18f), new Vector2(0.63f, -8.35f), new Vector2(0.86f, -8.08f));
+            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER!", Color.white, new Vector2(0.875f, -8.45f), new Vector2(0.975f, -7.88f), "UI/Btn_Gold");
 
             // FEVER TIME!! Slash Banner (1.8s celebration)
             var slashBanner = CreatePanel(canvasObj.transform, "FeverSlashBanner", new Color(1f, 0.15f, 0.55f, 0.94f));
@@ -707,43 +709,58 @@ namespace CabaretClub.Editor
             titleUI.skipIntroBtn = CreateButton(introPanel.transform, "SkipIntro", "SKIP", Color.white, new Vector2(0.06f, 0.06f), new Vector2(0.26f, 0.26f), "UI/Btn_DarkGlass");
             introPanel.SetActive(false);
 
-            // Hand-Signal 6-Button Popup (Top-Left stack leaving zoomed 3D booth unobstructed!)
-            var signalPopupObj = CreatePanel(canvasObj.transform, "HandSignalPopup", Color.white, "UI/Yakuza_Frame");
-            SetAnchors(signalPopupObj, new Vector2(0.03f, 0.34f), new Vector2(0.39f, 0.92f));
+            // Hand-Signal Vertical Stack (Clean Yakuza 0 top-left menu with uniform 12px padding & 6px spacing)
+            var signalPopupObj = new GameObject("HandSignalPopup", typeof(RectTransform));
+            signalPopupObj.transform.SetParent(canvasObj.transform, false);
+            SetAnchors(signalPopupObj, new Vector2(0.03f, 0.30f), new Vector2(0.28f, 0.91f));
+            var sigVlg = signalPopupObj.AddComponent<VerticalLayoutGroup>();
+            sigVlg.spacing = 6;
+            sigVlg.padding = new RectOffset(6, 6, 6, 6);
+            sigVlg.childControlWidth = true; sigVlg.childForceExpandWidth = true;
+            sigVlg.childControlHeight = true; sigVlg.childForceExpandHeight = true;
             var signalPopup = signalPopupObj.AddComponent<HandSignalPopupUI>();
             signalPopup.panelRoot = signalPopupObj;
-            CreateText(signalPopupObj.transform, "Header", "Table Request!", 30, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.80f), new Vector2(0.95f, 0.96f));
-            signalPopup.guestGlassBtn = CreateButton(signalPopupObj.transform, "GuestGlass", "Guest Glass", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.05f, 0.45f), new Vector2(0.34f, 0.74f));
-            AddButtonIcon(signalPopup.guestGlassBtn, "Icon_Cocktail");
-            signalPopup.ladysGlassBtn = CreateButton(signalPopupObj.transform, "LadysGlass", "Lady's Glass", new Color(0.32f, 0.12f, 0.45f), new Vector2(0.36f, 0.45f), new Vector2(0.65f, 0.74f));
-            AddButtonIcon(signalPopup.ladysGlassBtn, "Icon_Cocktail");
-            signalPopup.iceBtn        = CreateButton(signalPopupObj.transform, "Ice",        "Ice",          new Color(0.32f, 0.12f, 0.45f), new Vector2(0.67f, 0.45f), new Vector2(0.95f, 0.74f));
-            AddButtonIcon(signalPopup.iceBtn, "Icon_Ice");
-            signalPopup.ashtrayBtn    = CreateButton(signalPopupObj.transform, "Ashtray",    "Ashtray",      new Color(0.32f, 0.12f, 0.45f), new Vector2(0.05f, 0.10f), new Vector2(0.34f, 0.39f));
-            AddButtonIcon(signalPopup.ashtrayBtn, "Icon_Cigar");
-            signalPopup.menuBtn       = CreateButton(signalPopupObj.transform, "Menu",       "Menu",         new Color(0.32f, 0.12f, 0.45f), new Vector2(0.36f, 0.22f), new Vector2(0.65f, 0.46f));
-            AddButtonIcon(signalPopup.menuBtn, "Icon_Menu");
-            signalPopup.towelBtn      = CreateButton(signalPopupObj.transform, "Towel",      "Towel",        new Color(0.32f, 0.12f, 0.45f), new Vector2(0.67f, 0.22f), new Vector2(0.95f, 0.46f));
-            AddButtonIcon(signalPopup.towelBtn, "Icon_Towel");
-            signalPopup.serveDrinkBtn = CreateButton(signalPopupObj.transform, "ServeDrink", "Serve Drink/Cigar", new Color(0.85f, 0.60f, 0f), new Vector2(0.05f, 0.04f), new Vector2(0.36f, 0.18f));
-            AddButtonIcon(signalPopup.serveDrinkBtn, "Icon_Champagne");
-            signalPopup.scoldRowdyBtn = CreateButton(signalPopupObj.transform, "Scold",      "Scold Rowdy",  new Color(0.75f, 0.12f, 0.25f), new Vector2(0.38f, 0.04f), new Vector2(0.66f, 0.18f));
-            signalPopup.securityBtn   = CreateButton(signalPopupObj.transform, "Security",   "Call Security",new Color(0.45f, 0.08f, 0.18f), new Vector2(0.68f, 0.04f), new Vector2(0.95f, 0.18f));
+            var sigHdr = CreatePanel(signalPopupObj.transform, "HeaderBox", Color.white, "UI/Studio_HairlineBox");
+            CreateText(sigHdr.transform, "Header", "She's giving a signal.", 18, Color.white, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f)).alignment = TextAlignmentOptions.Left;
+            signalPopup.guestGlassBtn = CreateStudioMenuRow(signalPopupObj.transform, "GuestGlass", "Guest glass",   "UI/Studio_SelectedRow", "Icon_Cocktail");
+            signalPopup.ladysGlassBtn = CreateStudioMenuRow(signalPopupObj.transform, "LadysGlass", "Ladies' glass", "UI/Studio_HairlineBox", "Icon_Cocktail");
+            signalPopup.iceBtn        = CreateStudioMenuRow(signalPopupObj.transform, "Ice",        "Refill ice",    "UI/Studio_HairlineBox", "Icon_Ice");
+            signalPopup.ashtrayBtn    = CreateStudioMenuRow(signalPopupObj.transform, "Ashtray",    "Change ashtray","UI/Studio_HairlineBox", "Icon_Cigar");
+            signalPopup.menuBtn       = CreateStudioMenuRow(signalPopupObj.transform, "Menu",       "Menu",          "UI/Studio_HairlineBox", "Icon_Menu");
+            signalPopup.towelBtn      = CreateStudioMenuRow(signalPopupObj.transform, "Towel",      "Guest towel",   "UI/Studio_HairlineBox", "Icon_Towel");
+            signalPopup.serveDrinkBtn = CreateStudioMenuRow(signalPopupObj.transform, "ServeDrink", "Serve Drink",   "UI/Btn_Gold",           "Icon_Champagne");
+            signalPopup.scoldRowdyBtn = CreateStudioMenuRow(signalPopupObj.transform, "Scold",      "Scold Rowdy",   "UI/Studio_SelectedRow", null);
+            signalPopup.securityBtn   = CreateStudioMenuRow(signalPopupObj.transform, "Security",   "Call Security", "UI/Studio_HairlineBox", null);
             signalPopup.progression = gm.progression;
             signalPopupObj.SetActive(false);
 
-            // Yakuza 0 "Time for the check." 4-Choice Checkout Menu (Top-Left stack leaving zoomed 3D booth open!)
-            var checkoutObj = CreatePanel(canvasObj.transform, "CheckoutPopup", Color.white, "UI/Yakuza_Frame");
-            SetAnchors(checkoutObj, new Vector2(0.03f, 0.36f), new Vector2(0.36f, 0.92f));
+            // Yakuza 0 "Time for the check." 4-Choice Checkout Menu (Exact Top-Left stack + Bottom-Center Thought Card!)
+            var checkoutObj = new GameObject("CheckoutPopup", typeof(RectTransform));
+            checkoutObj.transform.SetParent(canvasObj.transform, false);
+            SetAnchors(checkoutObj, Vector2.zero, Vector2.one);
             var checkoutPopup = checkoutObj.AddComponent<CheckoutPopupUI>();
             checkoutPopup.panelRoot = checkoutObj;
             checkoutPopup.gameManager = gm;
-            checkoutPopup.headerText    = CreateText(checkoutObj.transform, "Header", "Time for the check.", 22, Color.white, new Vector2(0.05f, 0.84f), new Vector2(0.95f, 0.97f));
-            checkoutPopup.extendBtn     = CreateButton(checkoutObj.transform, "ExtendBtn",    "Extend session?", Color.white, new Vector2(0.05f, 0.67f), new Vector2(0.95f, 0.81f), "UI/Yakuza_Frame");
-            checkoutPopup.giftBtn       = CreateButton(checkoutObj.transform, "GiftBtn",      "Give gift.",      Color.white, new Vector2(0.05f, 0.50f), new Vector2(0.95f, 0.64f), "UI/Btn_NeonPink");
-            checkoutPopup.thankYouBtn   = CreateButton(checkoutObj.transform, "ThankYouBtn",  "Thank you.",      Color.white, new Vector2(0.05f, 0.33f), new Vector2(0.95f, 0.47f), "UI/Yakuza_Frame");
-            checkoutPopup.apologizeBtn  = CreateButton(checkoutObj.transform, "ApologizeBtn", "Our apologies.",  Color.white, new Vector2(0.05f, 0.16f), new Vector2(0.95f, 0.30f), "UI/Yakuza_Frame");
-            checkoutPopup.guestInfoText = CreateText(checkoutObj.transform, "GuestInfo", "", 15, new Color(1f, 0.96f, 0.90f), new Vector2(0.05f, 0.01f), new Vector2(0.95f, 0.15f));
+
+            var chkStack = new GameObject("CheckoutStack", typeof(RectTransform));
+            chkStack.transform.SetParent(checkoutObj.transform, false);
+            SetAnchors(chkStack, new Vector2(0.03f, 0.50f), new Vector2(0.30f, 0.91f));
+            var chkVlg = chkStack.AddComponent<VerticalLayoutGroup>();
+            chkVlg.spacing = 8; chkVlg.padding = new RectOffset(6, 6, 6, 6);
+            chkVlg.childControlWidth = true; chkVlg.childForceExpandWidth = true;
+            chkVlg.childControlHeight = true; chkVlg.childForceExpandHeight = true;
+            var chkHdr = CreatePanel(chkStack.transform, "HeaderBox", Color.white, "UI/Studio_HairlineBox");
+            checkoutPopup.headerText   = CreateText(chkHdr.transform, "Header", "Time for the check.", 19, Color.white, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f));
+            checkoutPopup.headerText.alignment = TextAlignmentOptions.Left;
+            checkoutPopup.extendBtn    = CreateStudioMenuRow(chkStack.transform, "ExtendBtn",    "Extend session?", "UI/Studio_HairlineBox", null);
+            checkoutPopup.giftBtn      = CreateStudioMenuRow(chkStack.transform, "GiftBtn",      "Give gift.",      "UI/Studio_SelectedRow", null);
+            checkoutPopup.thankYouBtn  = CreateStudioMenuRow(chkStack.transform, "ThankYouBtn",  "Thank you.",      "UI/Studio_HairlineBox", null);
+            checkoutPopup.apologizeBtn = CreateStudioMenuRow(chkStack.transform, "ApologizeBtn", "Our apologies.",  "UI/Studio_HairlineBox", null);
+
+            var thoughtCard = CreatePanel(checkoutObj.transform, "GuestThoughtCard", Color.white, "UI/Studio_HairlineBox");
+            SetAnchors(thoughtCard, new Vector2(0.38f, 0.04f), new Vector2(0.64f, 0.24f));
+            checkoutPopup.guestInfoText = CreateText(thoughtCard.transform, "GuestInfo", "", 16, new Color(1f, 0.97f, 0.92f), new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f));
+            checkoutPopup.guestInfoText.alignment = TextAlignmentOptions.TopLeft;
             checkoutObj.SetActive(false);
 
             // Pan Left / Right 3D Camera Buttons (Positioned clear of the Left Hostess Column)
@@ -1129,7 +1146,7 @@ namespace CabaretClub.Editor
                     imp.SaveAndReimport();
                 }
             }
-            foreach (var uiName in new[] { "Panel_Glass", "Card_Velvet", "Btn_NeonPink", "Btn_Gold", "Btn_DarkGlass", "Bar_Track", "Bar_Fill", "Badge_Circle", "Yakuza_Frame", "Yakuza_Bubble", "Yakuza_BubbleGold", "Yakuza_Slot" })
+            foreach (var uiName in new[] { "Panel_Glass", "Card_Velvet", "Btn_NeonPink", "Btn_Gold", "Btn_DarkGlass", "Bar_Track", "Bar_Fill", "Badge_Circle", "Yakuza_Frame", "Yakuza_Bubble", "Yakuza_BubbleGold", "Yakuza_Slot", "Studio_HairlineBox", "Studio_SelectedRow", "Studio_GaugeTrack", "Studio_GaugeFill", "Studio_GoldRule" })
             {
                 string path = $"Assets/Resources/UI/{uiName}.png";
                 var imp = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -1139,7 +1156,11 @@ namespace CabaretClub.Editor
                     if (imp.textureType != TextureImporterType.Sprite) { imp.textureType = TextureImporterType.Sprite; dirty = true; }
                     if (imp.textureCompression != TextureImporterCompression.Uncompressed) { imp.textureCompression = TextureImporterCompression.Uncompressed; dirty = true; }
                     if (imp.filterMode != FilterMode.Bilinear) { imp.filterMode = FilterMode.Bilinear; dirty = true; }
-                    Vector4 border = uiName.StartsWith("Bar_") || uiName == "Badge_Circle" ? new Vector4(14, 14, 14, 14) : new Vector4(34, 34, 34, 34);
+                    Vector4 border = uiName == "Studio_GoldRule" ? Vector4.zero :
+                                     uiName.StartsWith("Studio_Gauge") ? new Vector4(4, 4, 4, 4) :
+                                     uiName.StartsWith("Studio_") ? new Vector4(12, 12, 12, 12) :
+                                     (uiName.StartsWith("Bar_") || uiName == "Badge_Circle") ? new Vector4(14, 14, 14, 14) :
+                                     new Vector4(34, 34, 34, 34);
                     if (imp.spriteBorder != border) { imp.spriteBorder = border; dirty = true; }
                     if (dirty) imp.SaveAndReimport();
                 }
@@ -1243,7 +1264,7 @@ namespace CabaretClub.Editor
             {
                 img.sprite = sp;
                 img.type = Image.Type.Sliced;
-                img.pixelsPerUnitMultiplier = 2.5f;
+                img.pixelsPerUnitMultiplier = spritePath.StartsWith("UI/Studio_") ? 1f : 2.5f;
                 img.color = spritePath == "UI/Panel_Glass" && color.a > 0.85f ? new Color(1f, 1f, 1f, color.a) : color;
             }
             else
@@ -1277,17 +1298,37 @@ namespace CabaretClub.Editor
         }
         private static Slider CreateSlider(Transform parent, string name, Color fillColor, Vector2 min, Vector2 max)
         {
-            var obj = CreatePanel(parent, name, Color.white, "UI/Bar_Track");
+            var obj = CreatePanel(parent, name, Color.white, "UI/Studio_GaugeTrack");
             SetAnchors(obj, min, max);
             var slider = obj.AddComponent<Slider>();
             var fillArea = new GameObject("FillArea", typeof(RectTransform));
             fillArea.transform.SetParent(obj.transform, false);
             SetAnchors(fillArea, Vector2.zero, Vector2.one);
-            var fill = CreatePanel(fillArea.transform, "Fill", fillColor, "UI/Bar_Fill");
+            var fill = CreatePanel(fillArea.transform, "Fill", fillColor, "UI/Studio_GaugeFill");
             SetAnchors(fill, Vector2.zero, Vector2.one);
             slider.fillRect = fill.GetComponent<RectTransform>();
             slider.value = 1f;
             return slider;
+        }
+        private static void CreateGoldRule(Transform parent, string name, Vector2 min, Vector2 max)
+        {
+            var obj = new GameObject(name, typeof(RectTransform));
+            obj.transform.SetParent(parent, false);
+            SetAnchors(obj, min, max);
+            var img = obj.AddComponent<Image>();
+            var sp = Resources.Load<Sprite>("UI/Studio_GoldRule");
+            if (sp != null) img.sprite = sp;
+            else img.color = new Color(1f, 0.86f, 0.35f, 0.85f);
+            img.raycastTarget = false;
+        }
+        private static Button CreateStudioMenuRow(Transform parent, string name, string label, string spritePath, string iconName)
+        {
+            var obj = CreatePanel(parent, name, Color.white, spritePath);
+            var btn = obj.AddComponent<Button>();
+            var txt = CreateText(obj.transform, "Label", label, 17, Color.white, new Vector2(0.08f, 0.06f), new Vector2(0.94f, 0.94f));
+            txt.alignment = TextAlignmentOptions.Left;
+            if (!string.IsNullOrEmpty(iconName)) AddButtonIcon(btn, iconName);
+            return btn;
         }
         private static TMP_Text CreateText(Transform parent, string name, string text, float size, Color color, Vector2 min, Vector2 max)
         {
