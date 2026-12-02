@@ -711,9 +711,9 @@ namespace CabaretClub.Editor
             titleUI.skipIntroBtn = CreateButton(introPanel.transform, "SkipIntro", "SKIP", Color.white, new Vector2(0.06f, 0.06f), new Vector2(0.26f, 0.26f), "UI/Btn_DarkGlass");
             introPanel.SetActive(false);
 
-            // Hand-Signal 6-Button Popup
-            var signalPopupObj = CreatePanel(canvasObj.transform, "HandSignalPopup", new Color(0.12f, 0.03f, 0.20f, 0.96f));
-            SetAnchors(signalPopupObj, new Vector2(0.30f, 0.26f), new Vector2(0.70f, 0.78f));
+            // Hand-Signal 6-Button Popup (Top-Left stack leaving zoomed 3D booth unobstructed!)
+            var signalPopupObj = CreatePanel(canvasObj.transform, "HandSignalPopup", Color.white, "UI/Yakuza_Frame");
+            SetAnchors(signalPopupObj, new Vector2(0.03f, 0.34f), new Vector2(0.39f, 0.92f));
             var signalPopup = signalPopupObj.AddComponent<HandSignalPopupUI>();
             signalPopup.panelRoot = signalPopupObj;
             CreateText(signalPopupObj.transform, "Header", "Table Request!", 30, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.80f), new Vector2(0.95f, 0.96f));

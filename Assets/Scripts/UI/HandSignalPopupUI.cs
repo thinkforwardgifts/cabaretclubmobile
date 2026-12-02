@@ -56,10 +56,16 @@ namespace CabaretClub.UI
             if (securityBtn != null)   securityBtn.gameObject.SetActive(table.isRowdyEvent);
             if (panelRoot != null)
                 panelRoot.SetActive(true);
+            Time.timeScale = 0f;
+            var camCtrl = FindAnyObjectByType<Club3DCameraController>();
+            if (camCtrl != null) camCtrl.ZoomToBooth(table.transform);
         }
 
         public void Close()
         {
+            Time.timeScale = 1f;
+            var camCtrl = FindAnyObjectByType<Club3DCameraController>();
+            if (camCtrl != null) camCtrl.ClearBoothZoom();
             targetTable = null;
             if (panelRoot != null)
                 panelRoot.SetActive(false);
