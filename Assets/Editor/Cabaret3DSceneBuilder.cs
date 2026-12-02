@@ -496,18 +496,18 @@ namespace CabaretClub.Editor
             topScrim.raycastTarget = false;
             var hud = hudObj.AddComponent<ShiftHudUI>();
             hud.gameManager = gm;
-            hud.standbyCountText = CreateText(hudObj.transform, "StandbyLbl", "Standby  8 / 8", 18, new Color(1f, 0.96f, 0.90f), new Vector2(0.00f, 0.28f), new Vector2(0.14f, 0.92f));
-            CreateGoldRule(hudObj.transform, "StandbyRule", new Vector2(0.00f, 0.16f), new Vector2(0.14f, 0.24f));
-            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "Time Left  03:00", 22, Color.white, new Vector2(0.38f, 0.28f), new Vector2(0.60f, 0.94f));
-            CreateGoldRule(hudObj.transform, "TimerRule", new Vector2(0.39f, 0.16f), new Vector2(0.59f, 0.24f));
-            hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", new Color(1f, 0.84f, 0.25f), new Vector2(0.41f, 0.04f), new Vector2(0.57f, 0.12f));
-            CreateText(hudObj.transform, "ChargesLbl", "Charges", 17, new Color(1f, 0.95f, 0.88f), new Vector2(0.66f, 0.22f), new Vector2(0.75f, 0.86f));
+            hud.standbyCountText = CreateText(hudObj.transform, "StandbyLbl", "Standby  8 / 8", 28, new Color(1f, 0.96f, 0.90f), new Vector2(0.01f, 0.22f), new Vector2(0.20f, 0.96f));
+            CreateGoldRule(hudObj.transform, "StandbyRule", new Vector2(0.01f, 0.14f), new Vector2(0.20f, 0.20f));
+            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "Time Left  03:00", 32, Color.white, new Vector2(0.35f, 0.24f), new Vector2(0.65f, 0.96f));
+            CreateGoldRule(hudObj.transform, "TimerRule", new Vector2(0.37f, 0.14f), new Vector2(0.63f, 0.20f));
+            hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", new Color(1f, 0.84f, 0.25f), new Vector2(0.39f, 0.03f), new Vector2(0.61f, 0.11f));
+            CreateText(hudObj.transform, "ChargesLbl", "Charges", 26, new Color(1f, 0.95f, 0.88f), new Vector2(0.65f, 0.18f), new Vector2(0.76f, 0.92f));
             var chargesBox = CreatePanel(hudObj.transform, "ChargesBox", Color.white, "UI/Studio_HairlineBox");
-            SetAnchors(chargesBox, new Vector2(0.76f, 0.18f), new Vector2(0.98f, 0.86f));
-            hud.moneyText = CreateText(chargesBox.transform, "MoneyText", "¥0", 24, new Color(1f, 0.94f, 0.72f), new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.94f));
-            hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.78f, 0.18f), new Vector2(0.63f, -8.35f), new Vector2(0.86f, -8.08f));
-            hud.feverLevelText = CreateText(hudObj.transform, "FeverLv", "Lv.0", 16, new Color(1f, 0.94f, 0.72f), new Vector2(0.63f, -8.85f), new Vector2(0.72f, -8.40f));
-            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER!", Color.white, new Vector2(0.875f, -8.45f), new Vector2(0.975f, -7.88f), "UI/Btn_Gold");
+            SetAnchors(chargesBox, new Vector2(0.765f, 0.14f), new Vector2(0.985f, 0.90f));
+            hud.moneyText = CreateText(chargesBox.transform, "MoneyText", "¥0", 32, new Color(1f, 0.94f, 0.72f), new Vector2(0.05f, 0.04f), new Vector2(0.95f, 0.96f));
+            hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.78f, 0.18f), new Vector2(0.65f, -8.35f), new Vector2(0.86f, -8.06f));
+            hud.feverLevelText = CreateText(hudObj.transform, "FeverLv", "Lv.0", 24, new Color(1f, 0.94f, 0.72f), new Vector2(0.65f, -8.92f), new Vector2(0.76f, -8.40f));
+            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER!", Color.white, new Vector2(0.875f, -8.52f), new Vector2(0.985f, -7.84f), "UI/Btn_Gold", 26f);
 
             // FEVER TIME!! Slash Banner (1.8s celebration)
             var slashBanner = CreatePanel(canvasObj.transform, "FeverSlashBanner", new Color(1f, 0.15f, 0.55f, 0.94f));
@@ -635,12 +635,12 @@ namespace CabaretClub.Editor
             office.areaLabelText = office.areaCycleBtn.GetComponentInChildren<TMP_Text>();
             CreateButton(officePanel.transform, "TutHelpBtn", "? Guide", Color.white, new Vector2(0.73f, 0.695f), new Vector2(0.96f, 0.752f), "UI/Studio_SelectedRow", 19).onClick.AddListener(tutUI.OpenTutorial);
 
-            // Bottom-Center 3-Line Rolling Event Log (Positioned cleanly clear of FeverBar!)
+            // Bottom-Center 3-Line Rolling Event Log (Large crisp 22px Yakuza 0 text, zero overlap with FeverBar!)
             var logPanel = CreatePanel(canvasObj.transform, "ClubEventLog", Color.white, "UI/Studio_HairlineBox");
-            SetAnchors(logPanel, new Vector2(0.30f, 0.025f), new Vector2(0.60f, 0.145f));
+            SetAnchors(logPanel, new Vector2(0.32f, 0.02f), new Vector2(0.635f, 0.155f));
             var logUI = logPanel.AddComponent<ClubEventLogUI>();
             logUI.gameManager = gm;
-            logUI.logText = CreateText(logPanel.transform, "LogTxt", "Club is open for business!", 16, new Color(1f, 0.97f, 0.92f), new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f));
+            logUI.logText = CreateText(logPanel.transform, "LogTxt", "Club is open for business!", 22, new Color(1f, 0.97f, 0.92f), new Vector2(0.03f, 0.06f), new Vector2(0.97f, 0.94f));
             logUI.logText.alignment = TextAlignmentOptions.TopLeft;
 
             office.openingCutscene = openCut;
@@ -902,35 +902,35 @@ namespace CabaretClub.Editor
             dragCtrl.benchUI = bench;
             dragCtrl.standbyDropZone = benchObj.GetComponent<RectTransform>();
 
-            // Selected Hostess 5-Stat Detail Card (Exact Yakuza 0: Framed Left Portrait + Rank + 5 Razor-Thin Bars Right)
+            // Selected Hostess 5-Stat Detail Card (Exact Yakuza 0 large crisp typography: 30px Name, 20px Stats, 20px Looks!)
             var detailPanel = CreatePanel(canvasObj.transform, "SelectedHostessDetail", Color.white, "UI/Studio_HairlineBox");
-            SetAnchors(detailPanel, new Vector2(0.11f, 0.03f), new Vector2(0.45f, 0.28f));
+            SetAnchors(detailPanel, new Vector2(0.11f, 0.02f), new Vector2(0.49f, 0.31f));
             bench.selectedDetailRoot = detailPanel;
             var dPortFrame = CreatePanel(detailPanel.transform, "PortraitFrame", Color.white, "UI/Studio_HairlineBox");
-            SetAnchors(dPortFrame, new Vector2(0.03f, 0.22f), new Vector2(0.28f, 0.94f));
+            SetAnchors(dPortFrame, new Vector2(0.025f, 0.22f), new Vector2(0.28f, 0.95f));
             var dPortObj = new GameObject("PortraitImg", typeof(RectTransform));
             dPortObj.transform.SetParent(dPortFrame.transform, false);
             SetAnchors(dPortObj, new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.95f));
             bench.detailPortrait = dPortObj.AddComponent<Image>();
             bench.detailPortrait.preserveAspect = true;
             var dRankBg = CreatePanel(dPortFrame.transform, "RankBg", new Color(0.12f, 0.06f, 0.16f, 0.95f), "UI/Studio_HairlineBox");
-            SetAnchors(dRankBg, new Vector2(0.02f, 0.74f), new Vector2(0.32f, 0.98f));
-            bench.detailRankText = CreateText(dRankBg.transform, "RankTxt", "P", 13, new Color(0.88f, 0.96f, 1f), Vector2.zero, Vector2.one);
+            SetAnchors(dRankBg, new Vector2(0.02f, 0.72f), new Vector2(0.34f, 0.98f));
+            bench.detailRankText = CreateText(dRankBg.transform, "RankTxt", "P", 22, new Color(0.88f, 0.96f, 1f), Vector2.zero, Vector2.one);
 
-            bench.detailNameText = CreateText(detailPanel.transform, "DetailName", "Hostess", 18, Color.white, new Vector2(0.31f, 0.80f), new Vector2(0.96f, 0.96f));
+            bench.detailNameText = CreateText(detailPanel.transform, "DetailName", "Hostess", 30, Color.white, new Vector2(0.305f, 0.78f), new Vector2(0.97f, 0.97f));
             bench.detailNameText.alignment = TextAlignmentOptions.Left;
-            CreateGoldRule(detailPanel.transform, "NameRule", new Vector2(0.31f, 0.77f), new Vector2(0.96f, 0.80f));
-            CreateText(detailPanel.transform, "LblHP",    "HP",    11, new Color(1.00f, 0.62f, 0.22f), new Vector2(0.31f, 0.65f), new Vector2(0.47f, 0.76f)).alignment = TextAlignmentOptions.Left;
-            bench.detailHpBar    = CreateSlider(detailPanel.transform, "BarHP",    new Color(1.00f, 0.52f, 0.14f), new Vector2(0.48f, 0.68f), new Vector2(0.96f, 0.73f));
-            CreateText(detailPanel.transform, "LblTalk",  "TALK",  11, new Color(0.22f, 0.78f, 1.00f), new Vector2(0.31f, 0.54f), new Vector2(0.47f, 0.65f)).alignment = TextAlignmentOptions.Left;
-            bench.detailTalkBar  = CreateSlider(detailPanel.transform, "BarTalk",  new Color(0.22f, 0.78f, 1.00f), new Vector2(0.48f, 0.57f), new Vector2(0.96f, 0.62f));
-            CreateText(detailPanel.transform, "LblParty", "PARTY", 11, new Color(1.00f, 0.86f, 0.22f), new Vector2(0.31f, 0.43f), new Vector2(0.47f, 0.54f)).alignment = TextAlignmentOptions.Left;
-            bench.detailPartyBar = CreateSlider(detailPanel.transform, "BarParty", new Color(1.00f, 0.86f, 0.22f), new Vector2(0.48f, 0.46f), new Vector2(0.96f, 0.51f));
-            CreateText(detailPanel.transform, "LblLove",  "LOVE",  11, new Color(1.00f, 0.24f, 0.62f), new Vector2(0.31f, 0.32f), new Vector2(0.47f, 0.43f)).alignment = TextAlignmentOptions.Left;
-            bench.detailLoveBar  = CreateSlider(detailPanel.transform, "BarLove",  new Color(1.00f, 0.24f, 0.62f), new Vector2(0.48f, 0.35f), new Vector2(0.96f, 0.40f));
-            CreateText(detailPanel.transform, "LblSkill", "SKILL", 11, new Color(0.24f, 0.90f, 0.42f), new Vector2(0.31f, 0.21f), new Vector2(0.47f, 0.32f)).alignment = TextAlignmentOptions.Left;
-            bench.detailSkillBar = CreateSlider(detailPanel.transform, "BarSkill", new Color(0.24f, 0.90f, 0.42f), new Vector2(0.48f, 0.24f), new Vector2(0.96f, 0.29f));
-            bench.detailLooksText = CreateText(detailPanel.transform, "DetailLooks", "Sexy: 80  |  Beauty: 80  |  Cute: 80  |  Funny: 80", 12, new Color(1f, 0.95f, 0.85f), new Vector2(0.03f, 0.03f), new Vector2(0.97f, 0.18f));
+            CreateGoldRule(detailPanel.transform, "NameRule", new Vector2(0.305f, 0.755f), new Vector2(0.97f, 0.775f));
+            CreateText(detailPanel.transform, "LblHP",    "HP",    20, new Color(1.00f, 0.62f, 0.22f), new Vector2(0.305f, 0.63f), new Vector2(0.47f, 0.75f)).alignment = TextAlignmentOptions.Left;
+            bench.detailHpBar    = CreateSlider(detailPanel.transform, "BarHP",    new Color(1.00f, 0.52f, 0.14f), new Vector2(0.48f, 0.66f), new Vector2(0.97f, 0.72f));
+            CreateText(detailPanel.transform, "LblTalk",  "TALK",  20, new Color(0.22f, 0.78f, 1.00f), new Vector2(0.305f, 0.52f), new Vector2(0.47f, 0.64f)).alignment = TextAlignmentOptions.Left;
+            bench.detailTalkBar  = CreateSlider(detailPanel.transform, "BarTalk",  new Color(0.22f, 0.78f, 1.00f), new Vector2(0.48f, 0.55f), new Vector2(0.97f, 0.61f));
+            CreateText(detailPanel.transform, "LblParty", "PARTY", 20, new Color(1.00f, 0.86f, 0.22f), new Vector2(0.305f, 0.41f), new Vector2(0.47f, 0.53f)).alignment = TextAlignmentOptions.Left;
+            bench.detailPartyBar = CreateSlider(detailPanel.transform, "BarParty", new Color(1.00f, 0.86f, 0.22f), new Vector2(0.48f, 0.44f), new Vector2(0.97f, 0.50f));
+            CreateText(detailPanel.transform, "LblLove",  "LOVE",  20, new Color(1.00f, 0.24f, 0.62f), new Vector2(0.305f, 0.30f), new Vector2(0.47f, 0.42f)).alignment = TextAlignmentOptions.Left;
+            bench.detailLoveBar  = CreateSlider(detailPanel.transform, "BarLove",  new Color(1.00f, 0.24f, 0.62f), new Vector2(0.48f, 0.33f), new Vector2(0.97f, 0.39f));
+            CreateText(detailPanel.transform, "LblSkill", "SKILL", 20, new Color(0.24f, 0.90f, 0.42f), new Vector2(0.305f, 0.19f), new Vector2(0.47f, 0.31f)).alignment = TextAlignmentOptions.Left;
+            bench.detailSkillBar = CreateSlider(detailPanel.transform, "BarSkill", new Color(0.24f, 0.90f, 0.42f), new Vector2(0.48f, 0.22f), new Vector2(0.97f, 0.28f));
+            bench.detailLooksText = CreateText(detailPanel.transform, "DetailLooks", "Sexy: 80  |  Beauty: 80  |  Cute: 80  |  Funny: 80", 20, new Color(1f, 0.95f, 0.85f), new Vector2(0.025f, 0.02f), new Vector2(0.975f, 0.19f));
             detailPanel.SetActive(false);
 
             // Only include PanLeft/PanRight arrows when VIP 12-table second wing is unlocked (no floating arrows in 6-table mode!)
@@ -1066,6 +1066,18 @@ namespace CabaretClub.Editor
                 {
                     var sofaInst = (GameObject)PrefabUtility.InstantiatePrefab(chosenSofa, boothObj.transform);
                     sofaInst.name = "VelvetSofa3D";
+                    // Apply multi-color Tiffany mosaic texture directly in URP so corner orb lamps NEVER turn magenta!
+                    var tiffTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/PBR/tiffany_mosaic.png");
+                    if (tiffTex != null)
+                    {
+                        var tiffMat = MakeMat(Color.white, metallic: 0.05f, smoothness: 0.78f, emission: 1.15f);
+                        tiffMat.SetTexture("_BaseMap", tiffTex);
+                        tiffMat.mainTexture = tiffTex;
+                        tiffMat.SetTexture("_EmissionMap", tiffTex);
+                        tiffMat.SetColor("_EmissionColor", new Color(1.15f, 0.92f, 0.62f));
+                        foreach (var r in sofaInst.GetComponentsInChildren<Renderer>(true))
+                            if (r.name.Contains("Orb")) r.sharedMaterial = tiffMat;
+                    }
                 }
                 else
                 {
@@ -1189,7 +1201,7 @@ namespace CabaretClub.Editor
                 whudRt.anchorMin = new Vector2(0.5f, 0.5f);
                 whudRt.anchorMax = new Vector2(0.5f, 0.5f);
                 whudRt.pivot = new Vector2(0.5f, 0.5f);
-                whudRt.sizeDelta = new Vector2(182f, 94f);
+                whudRt.sizeDelta = new Vector2(216f, 114f);
 
                 var wPanel = CreatePanel(whudObj.transform, "Bg", Color.white, "UI/Studio_HairlineBox");
                 SetAnchors(wPanel, Vector2.zero, Vector2.one);
@@ -1200,40 +1212,40 @@ namespace CabaretClub.Editor
                 boothDrag.checkoutPopup = checkoutPopup;
 
                 var tui = boothObj.AddComponent<TableUI>();
-                tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 18, new Color(1f, 0.84f, 0f), new Vector2(0.1f, 1.05f), new Vector2(0.9f, 1.35f));
+                tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 24, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 1.05f), new Vector2(0.95f, 1.38f));
                 tui.floatingCashText.gameObject.SetActive(false);
                 wPanel.SetActive(false); // Hidden by default until gameplay shift begins (never floats on TitleScreen!)
 
                 // Left Square Slot (Table # badge + Hostess Portrait or "Open")
                 var leftSlot = CreatePanel(wPanel.transform, "LeftSlot", Color.white, "UI/Studio_HairlineBox");
-                SetAnchors(leftSlot, new Vector2(0.05f, 0.10f), new Vector2(0.48f, 0.90f));
+                SetAnchors(leftSlot, new Vector2(0.05f, 0.08f), new Vector2(0.48f, 0.92f));
                 var hPortObj = new GameObject("HostessPortrait", typeof(RectTransform));
                 hPortObj.transform.SetParent(leftSlot.transform, false);
-                SetAnchors(hPortObj, new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.94f));
+                SetAnchors(hPortObj, new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.95f));
                 var hPortImg = hPortObj.AddComponent<Image>();
                 hPortImg.preserveAspect = true;
                 hPortImg.raycastTarget = false;
                 hPortObj.SetActive(false);
-                var leftOpen = CreateText(leftSlot.transform, "OpenL", "Open", 18, new Color(0.86f, 0.86f, 0.90f), Vector2.zero, Vector2.one);
+                var leftOpen = CreateText(leftSlot.transform, "OpenL", "Open", 24, new Color(0.90f, 0.90f, 0.94f), Vector2.zero, Vector2.one);
                 leftOpen.raycastTarget = false;
                 var numBadge = CreatePanel(leftSlot.transform, "NumBadge", new Color(0.08f, 0.06f, 0.08f, 0.94f), "UI/Studio_HairlineBox");
-                SetAnchors(numBadge, new Vector2(0.04f, 0.70f), new Vector2(0.34f, 0.96f));
+                SetAnchors(numBadge, new Vector2(0.04f, 0.68f), new Vector2(0.36f, 0.96f));
                 numBadge.GetComponent<Image>().raycastTarget = false;
-                CreateText(numBadge.transform, "Num", $"{tc.tableNumber}", 14, Color.white, Vector2.zero, Vector2.one).raycastTarget = false;
+                CreateText(numBadge.transform, "Num", $"{tc.tableNumber}", 18, Color.white, Vector2.zero, Vector2.one).raycastTarget = false;
 
                 // Right Square Slot (Guest Mood Face + Affluence Pill or "Open")
                 var rightSlot = CreatePanel(wPanel.transform, "RightSlot", Color.white, "UI/Studio_HairlineBox");
-                SetAnchors(rightSlot, new Vector2(0.52f, 0.10f), new Vector2(0.95f, 0.90f));
+                SetAnchors(rightSlot, new Vector2(0.52f, 0.08f), new Vector2(0.95f, 0.92f));
                 var moodObj = new GameObject("MoodIcon", typeof(RectTransform));
                 moodObj.transform.SetParent(rightSlot.transform, false);
-                SetAnchors(moodObj, new Vector2(0.16f, 0.30f), new Vector2(0.84f, 0.92f));
+                SetAnchors(moodObj, new Vector2(0.16f, 0.32f), new Vector2(0.84f, 0.94f));
                 var moodImg = moodObj.AddComponent<Image>();
                 moodImg.preserveAspect = true;
                 moodImg.raycastTarget = false;
                 moodObj.SetActive(false);
-                var rightOpen = CreateText(rightSlot.transform, "OpenR", "Open", 18, new Color(0.86f, 0.86f, 0.90f), Vector2.zero, Vector2.one);
+                var rightOpen = CreateText(rightSlot.transform, "OpenR", "Open", 24, new Color(0.90f, 0.90f, 0.94f), Vector2.zero, Vector2.one);
                 rightOpen.raycastTarget = false;
-                var affTxt = CreateText(rightSlot.transform, "Affluence", "Average", 14, Color.white, new Vector2(0.02f, 0.02f), new Vector2(0.98f, 0.29f));
+                var affTxt = CreateText(rightSlot.transform, "Affluence", "Average", 18, Color.white, new Vector2(0.00f, 0.02f), new Vector2(1.00f, 0.32f));
                 affTxt.raycastTarget = false;
                 affTxt.gameObject.SetActive(false);
 
@@ -1245,7 +1257,7 @@ namespace CabaretClub.Editor
                 whud.worldAnchor = boothObj.transform;
                 whud.useScreenSpaceOverlay = true;
                 whud.bubbleBg = wPanel.GetComponent<Image>();
-                whud.serviceHeaderText = CreateText(wPanel.transform, "ServiceHdr", "TALK", 19, new Color(0.22f, 0.86f, 0.92f), new Vector2(0.0f, 1.00f), new Vector2(1.0f, 1.28f));
+                whud.serviceHeaderText = CreateText(wPanel.transform, "ServiceHdr", "TALK", 24, new Color(0.22f, 0.86f, 0.92f), new Vector2(-0.08f, 1.00f), new Vector2(1.08f, 1.32f));
                 whud.serviceHeaderText.raycastTarget = false;
                 whud.serviceHeaderText.gameObject.SetActive(false);
                 whud.hostessPortrait = hPortImg;
@@ -1253,10 +1265,10 @@ namespace CabaretClub.Editor
                 whud.guestMoodIcon = moodImg;
                 whud.rightOpenText = rightOpen;
                 whud.affluenceBadge = affTxt;
-                whud.compatibilityBadge = CreateText(leftSlot.transform, "Compat", "S", 22, new Color(1f, 0.84f, 0f), Vector2.zero, Vector2.one);
+                whud.compatibilityBadge = CreateText(leftSlot.transform, "Compat", "S", 24, new Color(1f, 0.84f, 0f), Vector2.zero, Vector2.one);
                 whud.compatibilityBadge.raycastTarget = false;
                 whud.compatibilityBadge.gameObject.SetActive(false);
-                whud.helpBannerText = CreateText(wPanel.transform, "HelpBanner", "Help please!", 18, new Color(1f, 0.86f, 0.15f), new Vector2(-0.1f, 1.28f), new Vector2(1.1f, 1.56f));
+                whud.helpBannerText = CreateText(wPanel.transform, "HelpBanner", "Help please!", 24, new Color(1f, 0.86f, 0.15f), new Vector2(-0.18f, 1.30f), new Vector2(1.18f, 1.64f));
                 whud.helpBannerText.raycastTarget = false;
                 whud.helpBannerText.gameObject.SetActive(false);
 
@@ -1576,16 +1588,16 @@ namespace CabaretClub.Editor
                 mat = new Material(font.material);
                 AssetDatabase.CreateAsset(mat, matPath);
             }
-            mat.SetFloat("_FaceDilate", 0.04f);
+            mat.SetFloat("_FaceDilate", 0.02f);
             mat.EnableKeyword("OUTLINE_ON");
-            mat.SetFloat("_OutlineWidth", 0.08f);
-            mat.SetColor("_OutlineColor", new Color(0f, 0f, 0f, 0.88f));
+            mat.SetFloat("_OutlineWidth", 0.045f);
+            mat.SetColor("_OutlineColor", new Color(0f, 0f, 0f, 0.90f));
             mat.EnableKeyword("UNDERLAY_ON");
-            mat.SetColor("_UnderlayColor", new Color(0f, 0f, 0f, 0.72f));
+            mat.SetColor("_UnderlayColor", new Color(0f, 0f, 0f, 0.78f));
             mat.SetFloat("_UnderlayOffsetX", 0.35f);
             mat.SetFloat("_UnderlayOffsetY", -0.35f);
-            mat.SetFloat("_UnderlayDilate", 0.04f);
-            mat.SetFloat("_UnderlaySoftness", 0.06f);
+            mat.SetFloat("_UnderlayDilate", 0.02f);
+            mat.SetFloat("_UnderlaySoftness", 0.04f);
             EditorUtility.SetDirty(mat);
             cachedCrispTmpMat = mat;
             return mat;
