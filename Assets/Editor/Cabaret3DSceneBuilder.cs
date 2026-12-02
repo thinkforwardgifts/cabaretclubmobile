@@ -100,11 +100,29 @@ namespace CabaretClub.Editor
             CreateBox(room.transform, "CarpetGoldTrimL", new Vector3(-1.62f, 0.01f, -3.2f), new Vector3(0.08f, 0.045f, 11.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
             CreateBox(room.transform, "CarpetGoldTrimR", new Vector3(1.62f, 0.01f, -3.2f), new Vector3(0.08f, 0.045f, 11.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
 
-            // Center Cabaret Stage Podium + Gold Rim + Red Velvet Curtains
-            CreateCylinder(room.transform, "TitleStage", new Vector3(0f, 0.14f, 2.8f), new Vector3(4.4f, 0.14f, 4.4f), new Color(0.10f, 0.03f, 0.08f), metallic: 0.35f, smoothness: 0.75f);
+            // Center Cabaret Stage Podium (Polished Wood + Gold Rim + Red Velvet Curtains + Overhead Stage Spot)
+            var stageFloor = CreateCylinder(room.transform, "TitleStage", new Vector3(0f, 0.14f, 2.8f), new Vector3(4.4f, 0.14f, 4.4f), new Color(0.28f, 0.12f, 0.08f), metallic: 0.15f, smoothness: 0.85f);
+            var woodAlbedo = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/wood_albedo.png");
+            if (woodAlbedo != null) stageFloor.GetComponent<Renderer>().sharedMaterial.mainTexture = woodAlbedo;
             CreateCylinder(room.transform, "StageGoldRim", new Vector3(0f, 0.06f, 2.8f), new Vector3(4.65f, 0.06f, 4.65f), new Color(1f, 0.82f, 0.18f), metallic: 0.92f, smoothness: 0.82f, emission: 0.35f);
             CreateTexturedBox(room.transform, "StageCurtainL", new Vector3(-3.8f, 3.2f, 8.2f), new Vector3(2.4f, 6.4f, 0.6f), "velvet", new Vector2(2f, 4f), smoothness: 0.25f);
             CreateTexturedBox(room.transform, "StageCurtainR", new Vector3(9.8f, 3.2f, 8.2f), new Vector3(2.4f, 6.4f, 0.6f), "velvet", new Vector2(2f, 4f), smoothness: 0.25f);
+
+            // Yakuza 0 Brass Railings & Mahogany Low Partitions framing the Red Carpet Aisle
+            foreach (float rx in new[] { -2.25f, 2.25f })
+            {
+                CreateTexturedBox(room.transform, "AislePartitionBase", new Vector3(rx, 0.32f, -3.2f), new Vector3(0.18f, 0.64f, 9.6f), "wood", new Vector2(4f, 1f), smoothness: 0.55f);
+                CreateBox(room.transform, "AisleGoldRail", new Vector3(rx, 0.78f, -3.2f), new Vector3(0.08f, 0.07f, 9.8f), new Color(1f, 0.84f, 0.22f), metallic: 0.92f, smoothness: 0.82f);
+                foreach (float rz in new[] { -7.6f, -4.6f, -1.6f, 1.4f })
+                    CreateCylinder(room.transform, "RailPost", new Vector3(rx, 0.42f, rz), new Vector3(0.09f, 0.42f, 0.09f), new Color(1f, 0.84f, 0.22f), metallic: 0.92f, smoothness: 0.82f);
+            }
+
+            // Warm Wall Sconces along Back & Side Walls
+            foreach (float sx in new[] { -12.5f, -6.5f, -0.5f, 6.5f, 11.5f, 18.0f })
+            {
+                CreateCylinder(room.transform, "SconceBracket", new Vector3(sx, 3.4f, 8.85f), new Vector3(0.16f, 0.10f, 0.16f), new Color(1f, 0.82f, 0.2f), metallic: 0.9f, smoothness: 0.8f);
+                CreateCylinder(room.transform, "SconceShade", new Vector3(sx, 3.65f, 8.75f), new Vector3(0.24f, 0.22f, 0.24f), new Color(1f, 0.85f, 0.48f), emission: 1.8f);
+            }
 
             // In-World 3D Marquee Sign above Stage
             var marquee = new GameObject("TitleSign3D");
@@ -163,6 +181,16 @@ namespace CabaretClub.Editor
             }
             CreatePointLight(bar.transform, "BarLight", new Vector3(3f, 3.6f, 6.8f), new Color(1f, 0.82f, 0.45f), 28f, 18f);
             CreatePointLight(bar.transform, "ShowcaseLight", new Vector3(0.5f, 3.2f, 2.2f), new Color(1f, 0.90f, 0.96f), 22f, 14f);
+            var stageSpotObj = new GameObject("StageOverheadSpot", typeof(Light));
+            stageSpotObj.transform.SetParent(room.transform, false);
+            stageSpotObj.transform.localPosition = new Vector3(0f, 6.4f, 2.2f);
+            stageSpotObj.transform.localRotation = Quaternion.Euler(82f, 0f, 0f);
+            var ss = stageSpotObj.GetComponent<Light>();
+            ss.type = LightType.Spot;
+            ss.spotAngle = 52f;
+            ss.range = 12f;
+            ss.intensity = 45f;
+            ss.color = new Color(1f, 0.88f, 0.72f);
 
             // Sculpted Crystal Chandeliers + Warm Point Lights over Left & Right Wings
             var chandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Chandelier.glb");
