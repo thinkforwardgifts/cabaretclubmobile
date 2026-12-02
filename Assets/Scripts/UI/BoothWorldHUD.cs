@@ -40,7 +40,8 @@ namespace CabaretClub.UI
             if (hudPanelRoot != null && table != null)
             {
                 bool showcase = camCtrl != null && camCtrl.cinematicShowcase;
-                bool active = !showcase;
+                bool zoomed   = camCtrl != null && camCtrl.IsZoomedIntoBooth;
+                bool active   = !showcase && !zoomed;
                 if (hudPanelRoot.activeSelf != active)
                     hudPanelRoot.SetActive(active);
                 if (!active) return;

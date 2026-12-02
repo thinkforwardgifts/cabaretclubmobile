@@ -38,6 +38,8 @@ namespace CabaretClub.UI
             if (table == null || table.currentCustomer == null) return;
             currentTable = table;
             if (panelRoot != null) panelRoot.SetActive(true);
+            var bench = FindAnyObjectByType<HostessBenchUI>();
+            if (bench != null) bench.gameObject.SetActive(false);
             Time.timeScale = 0f;
             var camCtrl = FindAnyObjectByType<Club3DCameraController>();
             if (camCtrl != null) camCtrl.ZoomToBooth(table.transform);
@@ -95,6 +97,8 @@ namespace CabaretClub.UI
             Time.timeScale = 1f;
             var camCtrl = FindAnyObjectByType<Club3DCameraController>();
             if (camCtrl != null) camCtrl.ClearBoothZoom();
+            var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);
+            if (bench != null) bench.gameObject.SetActive(true);
             currentTable = null;
             if (panelRoot != null) panelRoot.SetActive(false);
         }

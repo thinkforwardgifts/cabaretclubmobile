@@ -34,7 +34,7 @@ namespace CabaretClub.UI
         public List<HostessBenchSlot> benchSlots = new List<HostessBenchSlot>();
 
         [Header("Selection State")]
-        public HostessData selectedHostess;
+        [NonSerialized] public HostessData selectedHostess;
 
         [Header("Selected Hostess Detail Panel (5 Color-Coded Bars + Looks)")]
         public GameObject selectedDetailRoot;

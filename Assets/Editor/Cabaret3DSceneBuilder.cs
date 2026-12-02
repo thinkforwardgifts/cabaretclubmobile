@@ -930,7 +930,8 @@ namespace CabaretClub.Editor
                 {
                     propsRoot = (GameObject)PrefabUtility.InstantiatePrefab(champagnePrefab, boothObj.transform);
                     propsRoot.name = "TableDrinkProps";
-                    propsRoot.transform.localPosition = new Vector3(0f, 0.71f, -0.25f);
+                    propsRoot.transform.localPosition = new Vector3(0f, 0.75f, -0.25f);
+                    propsRoot.transform.localScale = Vector3.one * 0.68f;
                 }
                 else
                 {
@@ -953,8 +954,13 @@ namespace CabaretClub.Editor
                     anim.runtimeAnimatorController = npcCtrl;
                     var suitMat = MakeMat(i % 3 == 0 ? new Color(0.14f, 0.16f, 0.22f) : i % 3 == 1 ? new Color(0.22f, 0.15f, 0.12f) : new Color(0.18f, 0.18f, 0.20f), smoothness: 0.28f);
                     foreach (var mr in cust.GetComponentsInChildren<Renderer>(true))
-                        if (mr.sharedMaterial == null || mr.sharedMaterial.mainTexture == null)
-                            mr.sharedMaterial = suitMat;
+                    {
+                        var mats = mr.sharedMaterials;
+                        for (int mi = 0; mi < mats.Length; mi++)
+                            if (mats[mi] == null || mats[mi].mainTexture == null)
+                                mats[mi] = suitMat;
+                        mr.sharedMaterials = mats;
+                    }
                 }
                 else
                 {
