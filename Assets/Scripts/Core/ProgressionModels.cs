@@ -35,11 +35,11 @@ namespace CabaretClub.Core
     {
         public string id;
         public string campaignName;
-        public int cost;
+        public int upfrontCost;
         public int fansBonus;
-        public float fanMultiplierPct;   // e.g. 0.15 = +15% Fans earned
+        public float salesCutPct;        // e.g. 0.05 = 5% of shift sales deducted as marketing fee
         public float spawnBoostSeconds;
-        public bool bought;
+        public bool active;
     }
 
     [Serializable]
@@ -47,10 +47,10 @@ namespace CabaretClub.Core
     {
         public string id;
         public string districtName;
-        public int cost;
+        public int upfrontCost;
         public int fansBonus;
-        public float revenueBonusPct;    // e.g. 0.05 = +5% Shift Revenue
-        public bool owned;
+        public float salesCutPct;        // e.g. 0.04 = 4% of shift sales partner share
+        public bool active;
     }
 
     [Serializable]
