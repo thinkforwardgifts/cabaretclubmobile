@@ -146,23 +146,38 @@ namespace CabaretClub.Editor
             vig.intensity.Override(0.32f);
             vol.sharedProfile = profile;
 
-            // Yakuza 0 Club Sunshine High-Pile Crimson Damask Carpet Floor + Normal Map
+            // Yakuza 0 Club Sunshine High-Pile Crimson Damask Carpet Floor + Normal Map (Proper URP _BaseMap & _BumpMap tiling!)
             var floorObj = CreateBox(room.transform, "YakuzaDiamondFloor", new Vector3(6f, -0.25f, 0.5f), new Vector3(44f, 0.5f, 20f), Color.white, metallic: 0.0f, smoothness: 0.08f);
             var yCarpet = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/yakuza_carpet.png");
             var yCarpetN = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/carpet_normal.png");
             if (yCarpet != null)
             {
-                var fm = floorObj.GetComponent<Renderer>().sharedMaterial;
+                const string carpetMatPath = "Assets/Textures/PBR/ClubCarpetFloor.mat";
+                var fm = AssetDatabase.LoadAssetAtPath<Material>(carpetMatPath);
+                if (fm == null)
+                {
+                    fm = MakeMat(Color.white, metallic: 0.0f, smoothness: 0.08f);
+                    AssetDatabase.CreateAsset(fm, carpetMatPath);
+                }
+                fm.SetColor("_BaseColor", Color.white);
+                fm.SetFloat("_Metallic", 0.0f);
+                fm.SetFloat("_Smoothness", 0.08f);
                 fm.SetTexture("_BaseMap", yCarpet);
+                fm.SetTextureScale("_BaseMap", new Vector2(26f, 12f));
                 fm.mainTexture = yCarpet;
-                fm.mainTextureScale = new Vector2(16f, 8f);
+                fm.mainTextureScale = new Vector2(26f, 12f);
                 if (yCarpetN != null)
                 {
                     fm.EnableKeyword("_NORMALMAP");
                     fm.SetTexture("_BumpMap", yCarpetN);
-                    fm.SetFloat("_BumpScale", 0.65f);
+                    fm.SetTextureScale("_BumpMap", new Vector2(26f, 12f));
+                    fm.SetFloat("_BumpScale", 0.72f);
                 }
+                EditorUtility.SetDirty(fm);
+                floorObj.GetComponent<Renderer>().sharedMaterial = fm;
             }
+            // Soft warm foreground aisle fill so the woven crimson damask carpet & disco caustics read richly in front of Booths 4-6
+            CreatePointLight(room.transform, "ForegroundCarpetFill", new Vector3(0f, 3.4f, -3.6f), new Color(1.0f, 0.76f, 0.48f), 7.5f, 11f);
             CreateTexturedBox(room.transform, "RedCarpetAisle", new Vector3(0f, -0.01f, -3.2f), new Vector3(2.8f, 0.04f, 10.5f), "carpet", new Vector2(1f, 3.5f), metallic: 0.02f, smoothness: 0.20f);
             CreateBox(room.transform, "CarpetGoldTrimL", new Vector3(-1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
             CreateBox(room.transform, "CarpetGoldTrimR", new Vector3(1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
