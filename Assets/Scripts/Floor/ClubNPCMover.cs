@@ -128,14 +128,14 @@ namespace CabaretClub.Floor
             dir.y = 0f;
             float dist = dir.magnitude;
 
-            if (dist <= 0.16f)
+            if (dist <= 0.22f)
             {
-                transform.position = targetWorldPos;
                 if (waypoints.Count > 0)
                 {
                     targetWorldPos = waypoints.Dequeue();
                     return;
                 }
+                transform.position = Vector3.Lerp(transform.position, targetWorldPos, 1f - Mathf.Exp(-14f * Time.deltaTime));
                 if (isWalkingOut)
                 {
                     gameObject.SetActive(false);
@@ -152,13 +152,14 @@ namespace CabaretClub.Floor
 
             // Smooth stride deceleration as guest approaches their final booth seat
             float targetSpeed = (waypoints.Count == 0 && dist < 0.9f && !isWalkingOut) ? Mathf.Lerp(0.35f, 1.0f, dist / 0.9f) : 1.0f;
-            currentAnimSpeed = Mathf.MoveTowards(currentAnimSpeed, targetSpeed, Time.deltaTime * 4f);
+            float dt = Mathf.Min(Time.deltaTime, 0.05f);
+            currentAnimSpeed = Mathf.MoveTowards(currentAnimSpeed, targetSpeed, dt * 4f);
             SetAnim(currentAnimSpeed, false);
 
             // Subtle carpet footstep foley synced to natural walking cadence
             if (isCustomer && currentAnimSpeed > 0.25f)
             {
-                footstepTimer -= Time.deltaTime;
+                footstepTimer -= dt;
                 if (footstepTimer <= 0f)
                 {
                     footstepTimer = 0.52f;
@@ -167,12 +168,14 @@ namespace CabaretClub.Floor
                 }
             }
 
-            Vector3 move = dir.normalized * (walkSpeed * currentAnimSpeed * Time.deltaTime);
+            Vector3 move = dir.normalized * (walkSpeed * currentAnimSpeed * dt);
             if (move.magnitude > dist) move = dir;
-            float nextY = Mathf.Lerp(transform.position.y, targetWorldPos.y, Time.deltaTime * 8f);
+            float smoothY = 1f - Mathf.Exp(-8f * dt);
+            float smoothRot = 1f - Mathf.Exp(-10f * dt);
+            float nextY = Mathf.Lerp(transform.position.y, targetWorldPos.y, smoothY);
             transform.position = new Vector3(transform.position.x + move.x, nextY, transform.position.z + move.z);
             if (dir.sqrMagnitude > 0.001f)
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(new Vector3(dir.x, 0, dir.z)), Time.deltaTime * 11f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(new Vector3(dir.x, 0, dir.z)), smoothRot);
         }
 
         private void SetAnim(float speed, bool sitting)

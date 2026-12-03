@@ -17,6 +17,7 @@ namespace CabaretClub.Floor
 
         private Animator _anim;
         private bool _initialized;
+        private bool _hasSnappedInitialPose;
 
         private Transform _hips, _spine, _chest, _neck, _head;
         private Transform _lUpperArm, _lLowerArm, _rUpperArm, _rLowerArm;
@@ -122,13 +123,21 @@ namespace CabaretClub.Floor
             return fallback;
         }
 
+        private void OnEnable()
+        {
+            _hasSnappedInitialPose = false;
+        }
+
         private void LateUpdate()
         {
             if (!_initialized) CacheBones();
             if (_hips == null) return;
 
             float t = Time.time + _phaseOffset;
-            float lerp = Mathf.Clamp01(Time.deltaTime * 9f);
+            float dt = Mathf.Min(Time.deltaTime, 0.05f);
+            // Snap cleanly on frame 0 (no T-pose pop-in!), then use frame-rate independent exponential smoothing
+            float lerp = _hasSnappedInitialPose ? (1f - Mathf.Exp(-10f * dt)) : 1f;
+            _hasSnappedInitialPose = true;
 
             float speed = GetAnimFloat("Speed", 0f);
             bool isSitting = !isStandingShowcase && (isHostess || GetAnimBool("IsSitting", true));

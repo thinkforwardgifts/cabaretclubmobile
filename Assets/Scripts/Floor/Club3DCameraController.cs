@@ -69,30 +69,31 @@ namespace CabaretClub.Floor
                 // Yakuza 0 close-up booth view (frames full booth, Tiffany orb lamp, hostess & guest cleanly)
                 Vector3 targetPos = zoomTargetBooth.position + new Vector3(0.15f, 1.72f, -2.65f);
                 Vector3 lookAtPos = zoomTargetBooth.position + new Vector3(0f, 0.82f, 0.55f);
-                float dt = Time.unscaledDeltaTime * 7f;
-                transform.position = Vector3.Lerp(transform.position, targetPos, dt);
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(lookAtPos - transform.position), dt);
+                float smooth = 1f - Mathf.Exp(-7f * Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+                transform.position = Vector3.Lerp(transform.position, targetPos, smooth);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(lookAtPos - transform.position), smooth);
                 return;
             }
 
             if (cinematicShowcase)
             {
+                float smooth = 1f - Mathf.Exp(-3.5f * Mathf.Min(Time.deltaTime, 0.05f));
                 if (titleEntranceHold)
                 {
                     // Rock-steady Title Screen composition framing full-body anime ShowcaseHostess cleanly (zero camera shake!)
                     Vector3 camPos = new Vector3(0f, 1.85f, -4.6f);
                     Vector3 focus  = new Vector3(0f, 1.38f, 2.8f);
-                    transform.position = Vector3.Lerp(transform.position, camPos, Time.deltaTime * 4.0f);
-                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(focus - transform.position), Time.deltaTime * 4.0f);
+                    transform.position = Vector3.Lerp(transform.position, camPos, smooth);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(focus - transform.position), smooth);
                     return;
                 }
 
-                float ot = Time.time * 0.20f;
+                float ot = Time.time * 0.16f;
                 // Keep Management Hub showcase framing the lit booths, Hero Bar, chandeliers & disco ball (never empty floor!)
-                Vector3 oFocus = new Vector3(1.2f + Mathf.Sin(ot * 0.6f) * 1.4f, 1.9f, 2.4f);
-                Vector3 oPos   = new Vector3(0.4f + Mathf.Sin(ot) * 2.4f, 3.85f + Mathf.Sin(ot * 0.5f) * 0.35f, -7.8f + Mathf.Cos(ot) * 0.8f);
-                transform.position = Vector3.Lerp(transform.position, oPos, Time.deltaTime * 2.5f);
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(oFocus - transform.position), Time.deltaTime * 2.5f);
+                Vector3 oFocus = new Vector3(1.2f + Mathf.Sin(ot * 0.6f) * 1.1f, 1.9f, 2.4f);
+                Vector3 oPos   = new Vector3(0.4f + Mathf.Sin(ot) * 1.8f, 3.85f + Mathf.Sin(ot * 0.5f) * 0.25f, -7.8f + Mathf.Cos(ot) * 0.6f);
+                transform.position = Vector3.Lerp(transform.position, oPos, smooth);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(oFocus - transform.position), smooth);
                 return;
             }
 
