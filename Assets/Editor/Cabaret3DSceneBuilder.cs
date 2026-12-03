@@ -1272,7 +1272,8 @@ namespace CabaretClub.Editor
                 {
                     cust = (GameObject)PrefabUtility.InstantiatePrefab(customerPrefab, boothObj.transform);
                     cust.name = "Customer3D";
-                    cust.transform.localPosition = new Vector3(-0.6f, 0f, 0.9f);
+                    cust.transform.localPosition = new Vector3(-0.6f, 0.24f, 0.86f);
+                    cust.transform.localScale = Vector3.one * 1.18f;
                     var anim = cust.GetComponent<Animator>();
                     if (anim == null) anim = cust.AddComponent<Animator>();
                     anim.runtimeAnimatorController = npcCtrl;
@@ -1290,7 +1291,8 @@ namespace CabaretClub.Editor
                 {
                     host = (GameObject)PrefabUtility.InstantiatePrefab(hostessPrefab, boothObj.transform);
                     host.name = $"Hostess3D_{hId}";
-                    host.transform.localPosition = new Vector3(0.6f, 0f, 0.9f);
+                    host.transform.localPosition = new Vector3(0.56f, 0.24f, 0.84f);
+                    host.transform.localScale = Vector3.one * 1.15f;
                     var hAnim = host.GetComponent<Animator>();
                     if (hAnim == null) hAnim = host.AddComponent<Animator>();
                     hAnim.runtimeAnimatorController = hostessCtrl;

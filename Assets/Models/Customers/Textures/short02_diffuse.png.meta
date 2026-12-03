@@ -1,0 +1,678 @@
+fileFormatVersion: 2
+guid: fcdfc7e91e65c92418bc3d837b2855b0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1745872923739878850
+    second: short02_diffuse_0
+  - first:
+      213: -2292023174341629081
+    second: short02_diffuse_1
+  - first:
+      213: 1611048504231949835
+    second: short02_diffuse_2
+  - first:
+      213: 2010731606175788524
+    second: short02_diffuse_3
+  - first:
+      213: -1798789912584692781
+    second: short02_diffuse_4
+  - first:
+      213: 880367080257740207
+    second: short02_diffuse_5
+  - first:
+      213: -6327722830205139741
+    second: short02_diffuse_6
+  - first:
+      213: -1797427110750342159
+    second: short02_diffuse_7
+  - first:
+      213: 4410629779534365286
+    second: short02_diffuse_8
+  - first:
+      213: -9034201813571863113
+    second: short02_diffuse_9
+  - first:
+      213: -8137636929255246568
+    second: short02_diffuse_10
+  - first:
+      213: -5201689217384544447
+    second: short02_diffuse_11
+  - first:
+      213: -346707861506596916
+    second: short02_diffuse_12
+  - first:
+      213: 7585200712577012996
+    second: short02_diffuse_13
+  - first:
+      213: -7974347532989130470
+    second: short02_diffuse_14
+  - first:
+      213: 2684812311272056572
+    second: short02_diffuse_15
+  - first:
+      213: -1535340723228489188
+    second: short02_diffuse_16
+  - first:
+      213: 2617401769359702654
+    second: short02_diffuse_17
+  - first:
+      213: 2084247486569567895
+    second: short02_diffuse_18
+  - first:
+      213: 2398016683700675477
+    second: short02_diffuse_19
+  - first:
+      213: -6213408979379841988
+    second: short02_diffuse_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: short02_diffuse_0
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 43
+        width: 1486
+        height: 1020
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a038d63d965c7e0800000000000000
+      internalID: -1745872923739878850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_1
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 1010
+        width: 1408
+        height: 992
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76b676c01191130e0800000000000000
+      internalID: -2292023174341629081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_2
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 42
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b067ba234189b5610800000000000000
+      internalID: 1611048504231949835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_3
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 44
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ced22c41ebd87eb10800000000000000
+      internalID: 2010731606175788524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_4
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 18
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db55dada1a6907e0800000000000000
+      internalID: -1798789912584692781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_5
+      rect:
+        serializedVersion: 2
+        x: 1773
+        y: 19
+        width: 40
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fadd5b2f131b73c00800000000000000
+      internalID: 880367080257740207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_6
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 19
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e44e749c996f28a0800000000000000
+      internalID: -6327722830205139741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_7
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 18
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f3b112e0914e07e0800000000000000
+      internalID: -1797427110750342159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_8
+      rect:
+        serializedVersion: 2
+        x: 1839
+        y: 19
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 662c7ec7a64b53d30800000000000000
+      internalID: 4410629779534365286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_9
+      rect:
+        serializedVersion: 2
+        x: 1861
+        y: 18
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bdfbd8d05110a280800000000000000
+      internalID: -9034201813571863113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_10
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 19
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815f3a0f35e411f80800000000000000
+      internalID: -8137636929255246568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_11
+      rect:
+        serializedVersion: 2
+        x: 1889
+        y: 18
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14780dd6733efc7b0800000000000000
+      internalID: -5201689217384544447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_12
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 19
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccf5012790f303bf0800000000000000
+      internalID: -346707861506596916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_13
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 18
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40551372cdb044960800000000000000
+      internalID: 7585200712577012996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_14
+      rect:
+        serializedVersion: 2
+        x: 1933
+        y: 19
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a199bac2b2d655190800000000000000
+      internalID: -7974347532989130470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_15
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 18
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf667f5829e524520800000000000000
+      internalID: 2684812311272056572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_16
+      rect:
+        serializedVersion: 2
+        x: 1969
+        y: 19
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1a46ce2fbf51bae0800000000000000
+      internalID: -1535340723228489188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_17
+      rect:
+        serializedVersion: 2
+        x: 1984
+        y: 18
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7af929aa01e25420800000000000000
+      internalID: 2617401769359702654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_18
+      rect:
+        serializedVersion: 2
+        x: 1990
+        y: 18
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796daf4db0cbcec10800000000000000
+      internalID: 2084247486569567895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_19
+      rect:
+        serializedVersion: 2
+        x: 2005
+        y: 19
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5936075f777774120800000000000000
+      internalID: 2398016683700675477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short02_diffuse_20
+      rect:
+        serializedVersion: 2
+        x: 2014
+        y: 13
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3497db047985c9a0800000000000000
+      internalID: -6213408979379841988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      short02_diffuse_0: -1745872923739878850
+      short02_diffuse_1: -2292023174341629081
+      short02_diffuse_10: -8137636929255246568
+      short02_diffuse_11: -5201689217384544447
+      short02_diffuse_12: -346707861506596916
+      short02_diffuse_13: 7585200712577012996
+      short02_diffuse_14: -7974347532989130470
+      short02_diffuse_15: 2684812311272056572
+      short02_diffuse_16: -1535340723228489188
+      short02_diffuse_17: 2617401769359702654
+      short02_diffuse_18: 2084247486569567895
+      short02_diffuse_19: 2398016683700675477
+      short02_diffuse_2: 1611048504231949835
+      short02_diffuse_20: -6213408979379841988
+      short02_diffuse_3: 2010731606175788524
+      short02_diffuse_4: -1798789912584692781
+      short02_diffuse_5: 880367080257740207
+      short02_diffuse_6: -6327722830205139741
+      short02_diffuse_7: -1797427110750342159
+      short02_diffuse_8: 4410629779534365286
+      short02_diffuse_9: -9034201813571863113
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

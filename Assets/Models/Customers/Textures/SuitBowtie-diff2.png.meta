@@ -1,0 +1,522 @@
+fileFormatVersion: 2
+guid: 00bd290027804ed44b41ede85b2bea12
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7074572623701855713
+    second: SuitBowtie-diff2_0
+  - first:
+      213: -3344179957360860658
+    second: SuitBowtie-diff2_1
+  - first:
+      213: 4157221556334190414
+    second: SuitBowtie-diff2_2
+  - first:
+      213: 771280957469763062
+    second: SuitBowtie-diff2_3
+  - first:
+      213: 5018426310725869823
+    second: SuitBowtie-diff2_4
+  - first:
+      213: -5010935202792393748
+    second: SuitBowtie-diff2_5
+  - first:
+      213: 8368870667853130579
+    second: SuitBowtie-diff2_6
+  - first:
+      213: -5029238433730405584
+    second: SuitBowtie-diff2_7
+  - first:
+      213: 4339145561396982370
+    second: SuitBowtie-diff2_8
+  - first:
+      213: 1269946557390468168
+    second: SuitBowtie-diff2_9
+  - first:
+      213: 4542089148237622760
+    second: SuitBowtie-diff2_10
+  - first:
+      213: -4248064124746244019
+    second: SuitBowtie-diff2_11
+  - first:
+      213: -2464248293949472310
+    second: SuitBowtie-diff2_12
+  - first:
+      213: 8843720076616187948
+    second: SuitBowtie-diff2_13
+  - first:
+      213: -3540867669363129276
+    second: SuitBowtie-diff2_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 1772
+        width: 1033
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1edc37d815eed2260800000000000000
+      internalID: 7074572623701855713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_1
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 1015
+        width: 364
+        height: 1029
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0266880c061791d0800000000000000
+      internalID: -3344179957360860658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_2
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 1933
+        width: 504
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f55e5cafa61b930800000000000000
+      internalID: 4157221556334190414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_3
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 1007
+        width: 296
+        height: 728
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f52204c1f324ba00800000000000000
+      internalID: 771280957469763062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_4
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 998
+        width: 286
+        height: 729
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff02a4e042805a540800000000000000
+      internalID: 5018426310725869823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_5
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 1106
+        width: 442
+        height: 596
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce33f0d6bf4957ab0800000000000000
+      internalID: -5010935202792393748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_6
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1614
+        width: 400
+        height: 296
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b62904883342470800000000000000
+      internalID: 8368870667853130579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_7
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 1430
+        width: 165
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03bd1c26a4e843ab0800000000000000
+      internalID: -5029238433730405584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_8
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 1182
+        width: 273
+        height: 247
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262b7c7f5edb73c30800000000000000
+      internalID: 4339145561396982370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_9
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 200
+        width: 288
+        height: 772
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8443dfc5aa1cf9110800000000000000
+      internalID: 1269946557390468168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_10
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 202
+        width: 298
+        height: 767
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ed2cdae30eb80f30800000000000000
+      internalID: 4542089148237622760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_11
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 67
+        width: 349
+        height: 1018
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d406b6d8f28db05c0800000000000000
+      internalID: -4248064124746244019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_12
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 250
+        width: 445
+        height: 580
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac187c89b3b3dcdd0800000000000000
+      internalID: -2464248293949472310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_13
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 743
+        width: 105
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c20c2bbbd843bba70800000000000000
+      internalID: 8843720076616187948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SuitBowtie-diff2_14
+      rect:
+        serializedVersion: 2
+        x: 1746
+        y: 553
+        width: 86
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44402f27d9f4cdec0800000000000000
+      internalID: -3540867669363129276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SuitBowtie-diff2_0: 7074572623701855713
+      SuitBowtie-diff2_1: -3344179957360860658
+      SuitBowtie-diff2_10: 4542089148237622760
+      SuitBowtie-diff2_11: -4248064124746244019
+      SuitBowtie-diff2_12: -2464248293949472310
+      SuitBowtie-diff2_13: 8843720076616187948
+      SuitBowtie-diff2_14: -3540867669363129276
+      SuitBowtie-diff2_2: 4157221556334190414
+      SuitBowtie-diff2_3: 771280957469763062
+      SuitBowtie-diff2_4: 5018426310725869823
+      SuitBowtie-diff2_5: -5010935202792393748
+      SuitBowtie-diff2_6: 8368870667853130579
+      SuitBowtie-diff2_7: -5029238433730405584
+      SuitBowtie-diff2_8: 4339145561396982370
+      SuitBowtie-diff2_9: 1269946557390468168
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

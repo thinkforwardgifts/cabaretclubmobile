@@ -1,0 +1,496 @@
+fileFormatVersion: 2
+guid: 88b87471e6e45be43a948f5a7d1264d2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1970288913242042409
+    second: bob01_diffuse_0
+  - first:
+      213: -1292270672009612110
+    second: bob01_diffuse_1
+  - first:
+      213: -829305838610676356
+    second: bob01_diffuse_2
+  - first:
+      213: -2622959285630868496
+    second: bob01_diffuse_3
+  - first:
+      213: 5670086893889031903
+    second: bob01_diffuse_4
+  - first:
+      213: 4484766387367805151
+    second: bob01_diffuse_5
+  - first:
+      213: 5542304912624296029
+    second: bob01_diffuse_6
+  - first:
+      213: -22577269904228014
+    second: bob01_diffuse_7
+  - first:
+      213: -5253514134238506694
+    second: bob01_diffuse_8
+  - first:
+      213: -846838067395748796
+    second: bob01_diffuse_9
+  - first:
+      213: -2998642322977016305
+    second: bob01_diffuse_10
+  - first:
+      213: -2305665576549369605
+    second: bob01_diffuse_11
+  - first:
+      213: -3471212346574573522
+    second: bob01_diffuse_12
+  - first:
+      213: -1240848690897343879
+    second: bob01_diffuse_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bob01_diffuse_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 942
+        width: 513
+        height: 1106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920beaad35fd75b10800000000000000
+      internalID: 1970288913242042409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_1
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 1090
+        width: 370
+        height: 690
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b43639abaee01ee0800000000000000
+      internalID: -1292270672009612110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_2
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 1169
+        width: 216
+        height: 731
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75047fcbb6bd74f0800000000000000
+      internalID: -829305838610676356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_3
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 1342
+        width: 129
+        height: 685
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f3e8af3d60699bd0800000000000000
+      internalID: -2622959285630868496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_4
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 1471
+        width: 126
+        height: 538
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde8ad31df130be40800000000000000
+      internalID: 5670086893889031903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_5
+      rect:
+        serializedVersion: 2
+        x: 1605
+        y: 1651
+        width: 90
+        height: 340
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd08bab94471d3e30800000000000000
+      internalID: 4484766387367805151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_6
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 1171
+        width: 156
+        height: 820
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d50afd124f83aec40800000000000000
+      internalID: 5542304912624296029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_7
+      rect:
+        serializedVersion: 2
+        x: 1887
+        y: 1166
+        width: 119
+        height: 842
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2514c57b71acfaff0800000000000000
+      internalID: -22577269904228014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_8
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 0
+        width: 582
+        height: 1111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31583eaab4c717b0800000000000000
+      internalID: -5253514134238506694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_9
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 0
+        width: 469
+        height: 1289
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c1992b34d6f34f0800000000000000
+      internalID: -846838067395748796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_10
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 1097
+        width: 88
+        height: 547
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f06b08ad1bea266d0800000000000000
+      internalID: -2998642322977016305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_11
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 214
+        width: 174
+        height: 894
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf8bde2cf51a000e0800000000000000
+      internalID: -2305665576549369605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 684
+        height: 946
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20f87613c6c3dfc0800000000000000
+      internalID: -3471212346574573522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bob01_diffuse_13
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 936
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a2e0f90be97cee0800000000000000
+      internalID: -1240848690897343879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bob01_diffuse_0: 1970288913242042409
+      bob01_diffuse_1: -1292270672009612110
+      bob01_diffuse_10: -2998642322977016305
+      bob01_diffuse_11: -2305665576549369605
+      bob01_diffuse_12: -3471212346574573522
+      bob01_diffuse_13: -1240848690897343879
+      bob01_diffuse_2: -829305838610676356
+      bob01_diffuse_3: -2622959285630868496
+      bob01_diffuse_4: 5670086893889031903
+      bob01_diffuse_5: 4484766387367805151
+      bob01_diffuse_6: 5542304912624296029
+      bob01_diffuse_7: -22577269904228014
+      bob01_diffuse_8: -5253514134238506694
+      bob01_diffuse_9: -846838067395748796
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

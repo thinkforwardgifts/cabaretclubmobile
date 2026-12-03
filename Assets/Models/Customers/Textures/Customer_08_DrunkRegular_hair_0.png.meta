@@ -1,0 +1,444 @@
+fileFormatVersion: 2
+guid: c357ecf89b8606e40a3f9b810ac74aee
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -265906097762428101
+    second: Customer_08_DrunkRegular_hair_0_0
+  - first:
+      213: -364955379383482481
+    second: Customer_08_DrunkRegular_hair_0_1
+  - first:
+      213: -4306604826263324003
+    second: Customer_08_DrunkRegular_hair_0_2
+  - first:
+      213: -7340895039368461789
+    second: Customer_08_DrunkRegular_hair_0_3
+  - first:
+      213: -4219018383402202428
+    second: Customer_08_DrunkRegular_hair_0_4
+  - first:
+      213: 6697940792194646709
+    second: Customer_08_DrunkRegular_hair_0_5
+  - first:
+      213: -3055846619988490187
+    second: Customer_08_DrunkRegular_hair_0_6
+  - first:
+      213: 3135505717303576751
+    second: Customer_08_DrunkRegular_hair_0_7
+  - first:
+      213: -2567672719779995217
+    second: Customer_08_DrunkRegular_hair_0_8
+  - first:
+      213: -1902348628665764798
+    second: Customer_08_DrunkRegular_hair_0_9
+  - first:
+      213: -2077076520554833072
+    second: Customer_08_DrunkRegular_hair_0_10
+  - first:
+      213: 659751073925718591
+    second: Customer_08_DrunkRegular_hair_0_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_0
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 20
+        width: 745
+        height: 513
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b924b10df4f4cf0800000000000000
+      internalID: -265906097762428101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_1
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 504
+        width: 705
+        height: 498
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f87cafc140b6feaf0800000000000000
+      internalID: -364955379383482481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_2
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 8
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a77965abddb34c0800000000000000
+      internalID: -4306604826263324003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_3
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 8
+        width: 34
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322040dfad6ef1a90800000000000000
+      internalID: -7340895039368461789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_4
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 9
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca087432290375c0800000000000000
+      internalID: -4219018383402202428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_5
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 8
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b24c5dc9add3fc50800000000000000
+      internalID: 6697940792194646709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_6
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 8
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538028f80b37795d0800000000000000
+      internalID: -3055846619988490187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_7
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 8
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8061756dd838b20800000000000000
+      internalID: 3135505717303576751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_8
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 9
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa16d06f34bcd5cd0800000000000000
+      internalID: -2567672719779995217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_9
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 8
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 244fc6550008995e0800000000000000
+      internalID: -1902348628665764798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_10
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 8
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b560dc8edbc23e0800000000000000
+      internalID: -2077076520554833072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_08_DrunkRegular_hair_0_11
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 6
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3266813b18e72900800000000000000
+      internalID: 659751073925718591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Customer_08_DrunkRegular_hair_0_0: -265906097762428101
+      Customer_08_DrunkRegular_hair_0_1: -364955379383482481
+      Customer_08_DrunkRegular_hair_0_10: -2077076520554833072
+      Customer_08_DrunkRegular_hair_0_11: 659751073925718591
+      Customer_08_DrunkRegular_hair_0_2: -4306604826263324003
+      Customer_08_DrunkRegular_hair_0_3: -7340895039368461789
+      Customer_08_DrunkRegular_hair_0_4: -4219018383402202428
+      Customer_08_DrunkRegular_hair_0_5: 6697940792194646709
+      Customer_08_DrunkRegular_hair_0_6: -3055846619988490187
+      Customer_08_DrunkRegular_hair_0_7: 3135505717303576751
+      Customer_08_DrunkRegular_hair_0_8: -2567672719779995217
+      Customer_08_DrunkRegular_hair_0_9: -1902348628665764798
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

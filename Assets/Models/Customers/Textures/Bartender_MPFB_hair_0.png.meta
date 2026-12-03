@@ -1,0 +1,2524 @@
+fileFormatVersion: 2
+guid: 44c426aade7661d4bbd822d5194a27fe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7344159498423462813
+    second: Bartender_MPFB_hair_0_0
+  - first:
+      213: 8053438256013331339
+    second: Bartender_MPFB_hair_0_1
+  - first:
+      213: -460263803273823147
+    second: Bartender_MPFB_hair_0_2
+  - first:
+      213: 4019309231118146334
+    second: Bartender_MPFB_hair_0_3
+  - first:
+      213: 9033664003389756949
+    second: Bartender_MPFB_hair_0_4
+  - first:
+      213: 7515938050003435258
+    second: Bartender_MPFB_hair_0_5
+  - first:
+      213: -7935294759668162556
+    second: Bartender_MPFB_hair_0_6
+  - first:
+      213: 4344287271852921530
+    second: Bartender_MPFB_hair_0_7
+  - first:
+      213: 1956870294364572559
+    second: Bartender_MPFB_hair_0_8
+  - first:
+      213: -6024618449287212018
+    second: Bartender_MPFB_hair_0_9
+  - first:
+      213: 486509959233333904
+    second: Bartender_MPFB_hair_0_10
+  - first:
+      213: 2343853896680848575
+    second: Bartender_MPFB_hair_0_11
+  - first:
+      213: 3245180635547951874
+    second: Bartender_MPFB_hair_0_12
+  - first:
+      213: -8277668556024760001
+    second: Bartender_MPFB_hair_0_13
+  - first:
+      213: -4806360266738400519
+    second: Bartender_MPFB_hair_0_14
+  - first:
+      213: 7963079423116742732
+    second: Bartender_MPFB_hair_0_15
+  - first:
+      213: -7705196559848147091
+    second: Bartender_MPFB_hair_0_16
+  - first:
+      213: -7140654376486278304
+    second: Bartender_MPFB_hair_0_17
+  - first:
+      213: 242922631803338364
+    second: Bartender_MPFB_hair_0_18
+  - first:
+      213: -6054552626271825401
+    second: Bartender_MPFB_hair_0_19
+  - first:
+      213: -1906122088515910782
+    second: Bartender_MPFB_hair_0_20
+  - first:
+      213: 8952609032926027500
+    second: Bartender_MPFB_hair_0_21
+  - first:
+      213: 2043585235004891485
+    second: Bartender_MPFB_hair_0_22
+  - first:
+      213: -450545295178120089
+    second: Bartender_MPFB_hair_0_23
+  - first:
+      213: 4975880573654288054
+    second: Bartender_MPFB_hair_0_24
+  - first:
+      213: 3018608636840805915
+    second: Bartender_MPFB_hair_0_25
+  - first:
+      213: 5577066343351616246
+    second: Bartender_MPFB_hair_0_26
+  - first:
+      213: -4993401439756652839
+    second: Bartender_MPFB_hair_0_27
+  - first:
+      213: -8017280222310213511
+    second: Bartender_MPFB_hair_0_28
+  - first:
+      213: -7859319415987026654
+    second: Bartender_MPFB_hair_0_29
+  - first:
+      213: -8632820923011030295
+    second: Bartender_MPFB_hair_0_30
+  - first:
+      213: -1114872455076426412
+    second: Bartender_MPFB_hair_0_31
+  - first:
+      213: -7432353603687941871
+    second: Bartender_MPFB_hair_0_32
+  - first:
+      213: -2196446743824017993
+    second: Bartender_MPFB_hair_0_33
+  - first:
+      213: -7804724557689225467
+    second: Bartender_MPFB_hair_0_34
+  - first:
+      213: 7439026596829129466
+    second: Bartender_MPFB_hair_0_35
+  - first:
+      213: 4403191786077285517
+    second: Bartender_MPFB_hair_0_36
+  - first:
+      213: -5293943314777613647
+    second: Bartender_MPFB_hair_0_37
+  - first:
+      213: 6932699111498497572
+    second: Bartender_MPFB_hair_0_38
+  - first:
+      213: -7438829030049104764
+    second: Bartender_MPFB_hair_0_39
+  - first:
+      213: 3725233409620612867
+    second: Bartender_MPFB_hair_0_40
+  - first:
+      213: -1989434197013343257
+    second: Bartender_MPFB_hair_0_41
+  - first:
+      213: 2047075446699283802
+    second: Bartender_MPFB_hair_0_42
+  - first:
+      213: 9043542912365940841
+    second: Bartender_MPFB_hair_0_43
+  - first:
+      213: 2545800319091577546
+    second: Bartender_MPFB_hair_0_44
+  - first:
+      213: -6871038914578781955
+    second: Bartender_MPFB_hair_0_45
+  - first:
+      213: 5029741256920231665
+    second: Bartender_MPFB_hair_0_46
+  - first:
+      213: -1530962626963978146
+    second: Bartender_MPFB_hair_0_47
+  - first:
+      213: -2106974509237664748
+    second: Bartender_MPFB_hair_0_48
+  - first:
+      213: -8855760947854086941
+    second: Bartender_MPFB_hair_0_49
+  - first:
+      213: -7290735501479578292
+    second: Bartender_MPFB_hair_0_50
+  - first:
+      213: -3458841914648614841
+    second: Bartender_MPFB_hair_0_51
+  - first:
+      213: -6127401225958833595
+    second: Bartender_MPFB_hair_0_52
+  - first:
+      213: 8488440499178551818
+    second: Bartender_MPFB_hair_0_53
+  - first:
+      213: 7323504436267116148
+    second: Bartender_MPFB_hair_0_54
+  - first:
+      213: 161105237183032352
+    second: Bartender_MPFB_hair_0_55
+  - first:
+      213: -6080122162327222193
+    second: Bartender_MPFB_hair_0_56
+  - first:
+      213: -4006756972915384870
+    second: Bartender_MPFB_hair_0_57
+  - first:
+      213: 3026511928371131641
+    second: Bartender_MPFB_hair_0_58
+  - first:
+      213: -7988782569526883956
+    second: Bartender_MPFB_hair_0_59
+  - first:
+      213: -8092596862824697348
+    second: Bartender_MPFB_hair_0_60
+  - first:
+      213: 614104804210714252
+    second: Bartender_MPFB_hair_0_61
+  - first:
+      213: 958750149298071060
+    second: Bartender_MPFB_hair_0_62
+  - first:
+      213: 1257251340709326995
+    second: Bartender_MPFB_hair_0_63
+  - first:
+      213: -6276938578819649237
+    second: Bartender_MPFB_hair_0_64
+  - first:
+      213: -955610762499433249
+    second: Bartender_MPFB_hair_0_65
+  - first:
+      213: -4928334716609285998
+    second: Bartender_MPFB_hair_0_66
+  - first:
+      213: -4239116539990726572
+    second: Bartender_MPFB_hair_0_67
+  - first:
+      213: -1205970250845921927
+    second: Bartender_MPFB_hair_0_68
+  - first:
+      213: 6778693366795636273
+    second: Bartender_MPFB_hair_0_69
+  - first:
+      213: 1935341388503154271
+    second: Bartender_MPFB_hair_0_70
+  - first:
+      213: -77173288562630889
+    second: Bartender_MPFB_hair_0_71
+  - first:
+      213: -5178784190536566561
+    second: Bartender_MPFB_hair_0_72
+  - first:
+      213: -8533541894522843504
+    second: Bartender_MPFB_hair_0_73
+  - first:
+      213: -3242045843018279865
+    second: Bartender_MPFB_hair_0_74
+  - first:
+      213: 3790033842897977854
+    second: Bartender_MPFB_hair_0_75
+  - first:
+      213: -122409297119837633
+    second: Bartender_MPFB_hair_0_76
+  - first:
+      213: -6306070621583660505
+    second: Bartender_MPFB_hair_0_77
+  - first:
+      213: -5165232733775668617
+    second: Bartender_MPFB_hair_0_78
+  - first:
+      213: 3019996508267716206
+    second: Bartender_MPFB_hair_0_79
+  - first:
+      213: -2127488806256207608
+    second: Bartender_MPFB_hair_0_80
+  - first:
+      213: 5280916227344939992
+    second: Bartender_MPFB_hair_0_81
+  - first:
+      213: 585388991056473752
+    second: Bartender_MPFB_hair_0_82
+  - first:
+      213: 4169775970417315806
+    second: Bartender_MPFB_hair_0_83
+  - first:
+      213: -4002157769698045067
+    second: Bartender_MPFB_hair_0_84
+  - first:
+      213: 3468075433512709522
+    second: Bartender_MPFB_hair_0_85
+  - first:
+      213: -6938767154422453255
+    second: Bartender_MPFB_hair_0_86
+  - first:
+      213: 4002160916712461387
+    second: Bartender_MPFB_hair_0_87
+  - first:
+      213: -847205688203150293
+    second: Bartender_MPFB_hair_0_88
+  - first:
+      213: 7982872088855265894
+    second: Bartender_MPFB_hair_0_89
+  - first:
+      213: 4121400574206752083
+    second: Bartender_MPFB_hair_0_90
+  - first:
+      213: -664273483836548015
+    second: Bartender_MPFB_hair_0_91
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1922
+        width: 642
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36498a2e8dd441a90800000000000000
+      internalID: -7344159498423462813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_1
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 846
+        width: 1506
+        height: 1202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8b4736cc6f83cf60800000000000000
+      internalID: 8053438256013331339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_2
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1856
+        width: 129
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55cb4ee6280dc99f0800000000000000
+      internalID: -460263803273823147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_3
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 1989
+        width: 98
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1bde33537477c730800000000000000
+      internalID: 4019309231118146334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_4
+      rect:
+        serializedVersion: 2
+        x: 1621
+        y: 1931
+        width: 107
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51697467c850e5d70800000000000000
+      internalID: 9033664003389756949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_5
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 1736
+        width: 308
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afefb48d5d9fd4860800000000000000
+      internalID: 7515938050003435258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_6
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 1987
+        width: 99
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 400e5f5857b20e190800000000000000
+      internalID: -7935294759668162556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_7
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 1899
+        width: 190
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab25b09b1420a4c30800000000000000
+      internalID: 4344287271852921530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_8
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 1673
+        width: 298
+        height: 214
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8b4d1f2a23382b10800000000000000
+      internalID: 1956870294364572559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_9
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 1883
+        width: 119
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0498fea071446ca0800000000000000
+      internalID: -6024618449287212018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_10
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 1846
+        width: 174
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09aeac3fa3e60c600800000000000000
+      internalID: 486509959233333904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_11
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 1677
+        width: 128
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbcb31563ba078020800000000000000
+      internalID: 2343853896680848575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_12
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 1687
+        width: 193
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 203efc52892390d20800000000000000
+      internalID: 3245180635547951874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_13
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 1736
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3939b52e40df1d80800000000000000
+      internalID: -8277668556024760001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_14
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1537
+        width: 321
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f281867dc06c4db0800000000000000
+      internalID: -4806360266738400519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_15
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 1617
+        width: 248
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c40981d8b8a828e60800000000000000
+      internalID: 7963079423116742732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_16
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 1586
+        width: 115
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6770bd7d84a11590800000000000000
+      internalID: -7705196559848147091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_17
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 1626
+        width: 93
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b62b96dac47ec90800000000000000
+      internalID: -7140654376486278304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_18
+      rect:
+        serializedVersion: 2
+        x: 1764
+        y: 1542
+        width: 226
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e7a88b8d80f5300800000000000000
+      internalID: 242922631803338364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_19
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1453
+        width: 137
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 702d82df678e9fba0800000000000000
+      internalID: -6054552626271825401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_20
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 1465
+        width: 444
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283cb7f3f081c85e0800000000000000
+      internalID: -1906122088515910782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_21
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1155
+        width: 376
+        height: 301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee52848b7e0e3c70800000000000000
+      internalID: 8952609032926027500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_22
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 1363
+        width: 228
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5123b0a1f54c5c10800000000000000
+      internalID: 2043585235004891485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_23
+      rect:
+        serializedVersion: 2
+        x: 1819
+        y: 1248
+        width: 52
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7644fade0775fb9f0800000000000000
+      internalID: -450545295178120089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_24
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 1312
+        width: 101
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b64e65b401ed0540800000000000000
+      internalID: 4975880573654288054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_25
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 1149
+        width: 63
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1682dadf8044e920800000000000000
+      internalID: 3018608636840805915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_26
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 1149
+        width: 274
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2824c6a48b56d40800000000000000
+      internalID: 5577066343351616246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_27
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 1247
+        width: 141
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de6162c8dfd3bab0800000000000000
+      internalID: -4993401439756652839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_28
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 1149
+        width: 139
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9785f6c7d16ecb090800000000000000
+      internalID: -8017280222310213511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_29
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1065
+        width: 190
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22543c1b1a61ee290800000000000000
+      internalID: -7859319415987026654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_30
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 963
+        width: 178
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e22e52fb1f023880800000000000000
+      internalID: -8632820923011030295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_31
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 998
+        width: 289
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d4d41b86d2780f0800000000000000
+      internalID: -1114872455076426412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_32
+      rect:
+        serializedVersion: 2
+        x: 1751
+        y: 976
+        width: 238
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 119f51796c9fad890800000000000000
+      internalID: -7432353603687941871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_33
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 1051
+        width: 87
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b55e42e257a481e0800000000000000
+      internalID: -2196446743824017993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 1426
+        height: 934
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f7a21bd5c00b390800000000000000
+      internalID: -7804724557689225467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_35
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 810
+        width: 211
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afaeea2b64bbc3760800000000000000
+      internalID: 7439026596829129466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_36
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 810
+        width: 228
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ced0fa9974b1d30800000000000000
+      internalID: 4403191786077285517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_37
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 874
+        width: 130
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba50ad8a922886b0800000000000000
+      internalID: -5293943314777613647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_38
+      rect:
+        serializedVersion: 2
+        x: 1905
+        y: 874
+        width: 93
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42eb8836c15e53060800000000000000
+      internalID: 6932699111498497572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_39
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 928
+        width: 92
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c3f07e868f3c890800000000000000
+      internalID: -7438829030049104764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_40
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 591
+        width: 114
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3079ad58c00b2b330800000000000000
+      internalID: 3725233409620612867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_41
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 811
+        width: 173
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e35107632c1464e0800000000000000
+      internalID: -1989434197013343257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_42
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 517
+        width: 402
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a555fecd54ca86c10800000000000000
+      internalID: 2047075446699283802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_43
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 746
+        width: 259
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960d2923d5e118d70800000000000000
+      internalID: 9043542912365940841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_44
+      rect:
+        serializedVersion: 2
+        x: 1678
+        y: 610
+        width: 192
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac29788e6ef745320800000000000000
+      internalID: 2545800319091577546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_45
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 610
+        width: 181
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df865a2f28a25a0a0800000000000000
+      internalID: -6871038914578781955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_46
+      rect:
+        serializedVersion: 2
+        x: 1874
+        y: 746
+        width: 85
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fe6bd2460b3dc540800000000000000
+      internalID: 5029741256920231665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_47
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 746
+        width: 84
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58c9672a9de0cae0800000000000000
+      internalID: -1530962626963978146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_48
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 695
+        width: 76
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 414061ad8d582c2e0800000000000000
+      internalID: -2106974509237664748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_49
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 537
+        width: 103
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ec616776540a1580800000000000000
+      internalID: -8855760947854086941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_50
+      rect:
+        serializedVersion: 2
+        x: 1932
+        y: 537
+        width: 82
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45fafa70ba12da90800000000000000
+      internalID: -7290735501479578292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_51
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 216
+        width: 200
+        height: 293
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7482327ba99bfffc0800000000000000
+      internalID: -3458841914648614841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_52
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 409
+        width: 265
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5424e62ac0917faa0800000000000000
+      internalID: -6127401225958833595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_53
+      rect:
+        serializedVersion: 2
+        x: 1885
+        y: 459
+        width: 101
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ab39a09affcc570800000000000000
+      internalID: 8488440499178551818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_54
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 340
+        width: 117
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 476e2b2bb7052a560800000000000000
+      internalID: 7323504436267116148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_55
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 269
+        width: 155
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02cefb11c5c5c3200800000000000000
+      internalID: 161105237183032352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_56
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 410
+        width: 101
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4881837b111f9ba0800000000000000
+      internalID: -6080122162327222193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_57
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 315
+        width: 49
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add1f0803c32568c0800000000000000
+      internalID: -4006756972915384870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_58
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 299
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f43b0f4094500a20800000000000000
+      internalID: 3026511928371131641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_59
+      rect:
+        serializedVersion: 2
+        x: 1437
+        y: 306
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8984835494222190800000000000000
+      internalID: -7988782569526883956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_60
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 265
+        width: 183
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1b4e8970251bf80800000000000000
+      internalID: -8092596862824697348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_61
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 269
+        width: 94
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8627d5d01db58800800000000000000
+      internalID: 614104804210714252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_62
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 0
+        width: 117
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 416a34d5e2a2e4d00800000000000000
+      internalID: 958750149298071060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_63
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 141
+        width: 378
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 390fc54ee67a27110800000000000000
+      internalID: 1257251340709326995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_64
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 63
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2172848e95d3e8a0800000000000000
+      internalID: -6276938578819649237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_65
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 0
+        width: 113
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc5ea5131dfcb2f0800000000000000
+      internalID: -955610762499433249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_66
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 0
+        width: 79
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 290374acfa90b9bb0800000000000000
+      internalID: -4928334716609285998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_67
+      rect:
+        serializedVersion: 2
+        x: 1801
+        y: 0
+        width: 143
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 458ae5877f1ab25c0800000000000000
+      internalID: -4239116539990726572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_68
+      rect:
+        serializedVersion: 2
+        x: 1845
+        y: 82
+        width: 109
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97dd3a44278834fe0800000000000000
+      internalID: -1205970250845921927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_69
+      rect:
+        serializedVersion: 2
+        x: 1940
+        y: 0
+        width: 92
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13e8629b3b1c21e50800000000000000
+      internalID: 6778693366795636273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_70
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 10
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e77dc2db6bbda10800000000000000
+      internalID: 1935341388503154271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_71
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 41
+        width: 37
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f531d8d43ddeef0800000000000000
+      internalID: -77173288562630889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_72
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 48
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd8b8a297334128b0800000000000000
+      internalID: -5178784190536566561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_73
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e4d0d0cd4c29980800000000000000
+      internalID: -8533541894522843504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_74
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 7
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7441d5d9b70f103d0800000000000000
+      internalID: -3242045843018279865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_75
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 26
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef184ac13b7e89430800000000000000
+      internalID: 3790033842897977854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_76
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 11
+        width: 40
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3287ff846d1d4ef0800000000000000
+      internalID: -122409297119837633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_77
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72aaaff3e265c78a0800000000000000
+      internalID: -6306070621583660505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_78
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ad419f1386158b0800000000000000
+      internalID: -5165232733775668617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_79
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e973ad2de29e920800000000000000
+      internalID: 3019996508267716206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_80
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8099a7fd334a972e0800000000000000
+      internalID: -2127488806256207608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_81
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 11
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dbbd7b4455994940800000000000000
+      internalID: 5280916227344939992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_82
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89e68539f28bf1800800000000000000
+      internalID: 585388991056473752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_83
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 11
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf0fa517250ed930800000000000000
+      internalID: 4169775970417315806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_84
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 10
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573141a76ba7578c0800000000000000
+      internalID: -4002157769698045067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_85
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29da8cc6b34112030800000000000000
+      internalID: 3468075433512709522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_86
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fb6085490c84bf90800000000000000
+      internalID: -6938767154422453255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_87
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 11
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44199e36288a8730800000000000000
+      internalID: 4002160916712461387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_88
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2cf5fe4aee1e34f0800000000000000
+      internalID: -847205688203150293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_89
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 10
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6624997aedbd8ce60800000000000000
+      internalID: 7982872088855265894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_90
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 11
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3553fa27cf7223930800000000000000
+      internalID: 4121400574206752083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bartender_MPFB_hair_0_91
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 5
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c163239c608c6f0800000000000000
+      internalID: -664273483836548015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bartender_MPFB_hair_0_0: -7344159498423462813
+      Bartender_MPFB_hair_0_1: 8053438256013331339
+      Bartender_MPFB_hair_0_10: 486509959233333904
+      Bartender_MPFB_hair_0_11: 2343853896680848575
+      Bartender_MPFB_hair_0_12: 3245180635547951874
+      Bartender_MPFB_hair_0_13: -8277668556024760001
+      Bartender_MPFB_hair_0_14: -4806360266738400519
+      Bartender_MPFB_hair_0_15: 7963079423116742732
+      Bartender_MPFB_hair_0_16: -7705196559848147091
+      Bartender_MPFB_hair_0_17: -7140654376486278304
+      Bartender_MPFB_hair_0_18: 242922631803338364
+      Bartender_MPFB_hair_0_19: -6054552626271825401
+      Bartender_MPFB_hair_0_2: -460263803273823147
+      Bartender_MPFB_hair_0_20: -1906122088515910782
+      Bartender_MPFB_hair_0_21: 8952609032926027500
+      Bartender_MPFB_hair_0_22: 2043585235004891485
+      Bartender_MPFB_hair_0_23: -450545295178120089
+      Bartender_MPFB_hair_0_24: 4975880573654288054
+      Bartender_MPFB_hair_0_25: 3018608636840805915
+      Bartender_MPFB_hair_0_26: 5577066343351616246
+      Bartender_MPFB_hair_0_27: -4993401439756652839
+      Bartender_MPFB_hair_0_28: -8017280222310213511
+      Bartender_MPFB_hair_0_29: -7859319415987026654
+      Bartender_MPFB_hair_0_3: 4019309231118146334
+      Bartender_MPFB_hair_0_30: -8632820923011030295
+      Bartender_MPFB_hair_0_31: -1114872455076426412
+      Bartender_MPFB_hair_0_32: -7432353603687941871
+      Bartender_MPFB_hair_0_33: -2196446743824017993
+      Bartender_MPFB_hair_0_34: -7804724557689225467
+      Bartender_MPFB_hair_0_35: 7439026596829129466
+      Bartender_MPFB_hair_0_36: 4403191786077285517
+      Bartender_MPFB_hair_0_37: -5293943314777613647
+      Bartender_MPFB_hair_0_38: 6932699111498497572
+      Bartender_MPFB_hair_0_39: -7438829030049104764
+      Bartender_MPFB_hair_0_4: 9033664003389756949
+      Bartender_MPFB_hair_0_40: 3725233409620612867
+      Bartender_MPFB_hair_0_41: -1989434197013343257
+      Bartender_MPFB_hair_0_42: 2047075446699283802
+      Bartender_MPFB_hair_0_43: 9043542912365940841
+      Bartender_MPFB_hair_0_44: 2545800319091577546
+      Bartender_MPFB_hair_0_45: -6871038914578781955
+      Bartender_MPFB_hair_0_46: 5029741256920231665
+      Bartender_MPFB_hair_0_47: -1530962626963978146
+      Bartender_MPFB_hair_0_48: -2106974509237664748
+      Bartender_MPFB_hair_0_49: -8855760947854086941
+      Bartender_MPFB_hair_0_5: 7515938050003435258
+      Bartender_MPFB_hair_0_50: -7290735501479578292
+      Bartender_MPFB_hair_0_51: -3458841914648614841
+      Bartender_MPFB_hair_0_52: -6127401225958833595
+      Bartender_MPFB_hair_0_53: 8488440499178551818
+      Bartender_MPFB_hair_0_54: 7323504436267116148
+      Bartender_MPFB_hair_0_55: 161105237183032352
+      Bartender_MPFB_hair_0_56: -6080122162327222193
+      Bartender_MPFB_hair_0_57: -4006756972915384870
+      Bartender_MPFB_hair_0_58: 3026511928371131641
+      Bartender_MPFB_hair_0_59: -7988782569526883956
+      Bartender_MPFB_hair_0_6: -7935294759668162556
+      Bartender_MPFB_hair_0_60: -8092596862824697348
+      Bartender_MPFB_hair_0_61: 614104804210714252
+      Bartender_MPFB_hair_0_62: 958750149298071060
+      Bartender_MPFB_hair_0_63: 1257251340709326995
+      Bartender_MPFB_hair_0_64: -6276938578819649237
+      Bartender_MPFB_hair_0_65: -955610762499433249
+      Bartender_MPFB_hair_0_66: -4928334716609285998
+      Bartender_MPFB_hair_0_67: -4239116539990726572
+      Bartender_MPFB_hair_0_68: -1205970250845921927
+      Bartender_MPFB_hair_0_69: 6778693366795636273
+      Bartender_MPFB_hair_0_7: 4344287271852921530
+      Bartender_MPFB_hair_0_70: 1935341388503154271
+      Bartender_MPFB_hair_0_71: -77173288562630889
+      Bartender_MPFB_hair_0_72: -5178784190536566561
+      Bartender_MPFB_hair_0_73: -8533541894522843504
+      Bartender_MPFB_hair_0_74: -3242045843018279865
+      Bartender_MPFB_hair_0_75: 3790033842897977854
+      Bartender_MPFB_hair_0_76: -122409297119837633
+      Bartender_MPFB_hair_0_77: -6306070621583660505
+      Bartender_MPFB_hair_0_78: -5165232733775668617
+      Bartender_MPFB_hair_0_79: 3019996508267716206
+      Bartender_MPFB_hair_0_8: 1956870294364572559
+      Bartender_MPFB_hair_0_80: -2127488806256207608
+      Bartender_MPFB_hair_0_81: 5280916227344939992
+      Bartender_MPFB_hair_0_82: 585388991056473752
+      Bartender_MPFB_hair_0_83: 4169775970417315806
+      Bartender_MPFB_hair_0_84: -4002157769698045067
+      Bartender_MPFB_hair_0_85: 3468075433512709522
+      Bartender_MPFB_hair_0_86: -6938767154422453255
+      Bartender_MPFB_hair_0_87: 4002160916712461387
+      Bartender_MPFB_hair_0_88: -847205688203150293
+      Bartender_MPFB_hair_0_89: 7982872088855265894
+      Bartender_MPFB_hair_0_9: -6024618449287212018
+      Bartender_MPFB_hair_0_90: 4121400574206752083
+      Bartender_MPFB_hair_0_91: -664273483836548015
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

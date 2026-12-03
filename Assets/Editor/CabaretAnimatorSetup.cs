@@ -9,41 +9,13 @@ namespace CabaretClub.Editor
     public static class CabaretAnimatorSetup
     {
         public static readonly string[] CustomerFbxPaths = {
-            "Assets/Models/Customers/Customer_01_YoungSalaryman.fbx",
-            "Assets/Models/Customers/Customer_02_OverworkedClerk.fbx",
-            "Assets/Models/Customers/Customer_03_SalesRep.fbx",
-            "Assets/Models/Customers/Customer_04_MiddleManager.fbx",
-            "Assets/Models/Customers/Customer_05_NightShiftForeman.fbx",
-            "Assets/Models/Customers/Customer_06_TechFounder.fbx",
-            "Assets/Models/Customers/Customer_07_JuniorBanker.fbx",
-            "Assets/Models/Customers/Customer_08_DrunkRegular.fbx",
-            "Assets/Models/Customers/Customer_09_FlashySpender.fbx",
-            "Assets/Models/Customers/Customer_10_NightlifePlayboy.fbx",
-            "Assets/Models/Customers/Customer_11_SeniorAttorney.fbx",
-            "Assets/Models/Customers/Customer_12_RecordProducer.fbx",
-            "Assets/Models/Customers/Customer_13_DoctorSurgeon.fbx",
-            "Assets/Models/Customers/Customer_14_BoutiqueOwner.fbx",
-            "Assets/Models/Customers/Customer_15_DistinguishedVIP.fbx",
-            "Assets/Models/Customers/Customer_16_SyndicateBoss.fbx",
-            "Assets/Models/Customers/Customer_17_WhiteDinnerVIP.fbx",
-            "Assets/Models/Customers/Customer_18_OldMoneyPatriarch.fbx",
-            "Assets/Models/Customers/Customer_19_ForeignExecutive.fbx",
-            "Assets/Models/Customers/Customer_20_OilBaronVIP.fbx"
+            "Assets/Models/Customers/Hero_Customer_Businessman.fbx"
         };
         public static readonly string[] HostessFbxPaths = {
-            "Assets/Models/Hostesses/Hostess_P01_Sakura.fbx",
-            "Assets/Models/Hostesses/Hostess_P02_Reiko.fbx",
-            "Assets/Models/Hostesses/Hostess_P03_Kaguya.fbx",
-            "Assets/Models/Hostesses/Hostess_P04_Hinata.fbx",
-            "Assets/Models/Hostesses/Hostess_P05_Yuzuki.fbx",
-            "Assets/Models/Hostesses/Hostess_P06_Ayaka.fbx",
-            "Assets/Models/Hostesses/Recruit_CuteMini.fbx",
-            "Assets/Models/Hostesses/Recruit_ClassicWrap.fbx",
-            "Assets/Models/Hostesses/Recruit_KimonoGown.fbx",
-            "Assets/Models/Hostesses/Recruit_LuxuryCouture.fbx"
+            "Assets/Models/Hostesses/Hero_Hostess_Sakura.fbx"
         };
-        public const string CustomerFbxPath  = "Assets/Models/Customers/Customer_01_YoungSalaryman.fbx";
-        public const string HostessFbxPath   = "Assets/Models/Hostesses/Hostess_P01_Sakura.fbx";
+        public const string CustomerFbxPath  = "Assets/Models/Customers/Hero_Customer_Businessman.fbx";
+        public const string HostessFbxPath   = "Assets/Models/Hostesses/Hero_Hostess_Sakura.fbx";
         public const string BartenderFbxPath = "Assets/Models/Customers/Bartender_MPFB.fbx";
         public const string WaiterFbxPath    = "Assets/Models/Customers/Waiter_MPFB.fbx";
         public const string BouncerFbxPath   = "Assets/Models/Customers/Bouncer_MPFB.fbx";
