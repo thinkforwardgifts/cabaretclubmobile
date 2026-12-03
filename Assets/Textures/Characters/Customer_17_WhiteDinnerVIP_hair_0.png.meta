@@ -1,0 +1,1042 @@
+fileFormatVersion: 2
+guid: 7a0a7a1cd39ac604c8bdd6379221b6f9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5902980440389245908
+    second: Customer_17_WhiteDinnerVIP_hair_0_0
+  - first:
+      213: 4128748686930387590
+    second: Customer_17_WhiteDinnerVIP_hair_0_1
+  - first:
+      213: -5707411296398612560
+    second: Customer_17_WhiteDinnerVIP_hair_0_2
+  - first:
+      213: -5578988921801271489
+    second: Customer_17_WhiteDinnerVIP_hair_0_3
+  - first:
+      213: -7079000003740853172
+    second: Customer_17_WhiteDinnerVIP_hair_0_4
+  - first:
+      213: 5797798991547246294
+    second: Customer_17_WhiteDinnerVIP_hair_0_5
+  - first:
+      213: 2578991767153851257
+    second: Customer_17_WhiteDinnerVIP_hair_0_6
+  - first:
+      213: -6838313252208155324
+    second: Customer_17_WhiteDinnerVIP_hair_0_7
+  - first:
+      213: -162790276299065919
+    second: Customer_17_WhiteDinnerVIP_hair_0_8
+  - first:
+      213: 7124998775337026332
+    second: Customer_17_WhiteDinnerVIP_hair_0_9
+  - first:
+      213: -6092403731085727996
+    second: Customer_17_WhiteDinnerVIP_hair_0_10
+  - first:
+      213: -2552040989295306238
+    second: Customer_17_WhiteDinnerVIP_hair_0_11
+  - first:
+      213: -5389160428600446956
+    second: Customer_17_WhiteDinnerVIP_hair_0_12
+  - first:
+      213: 1374899298007197725
+    second: Customer_17_WhiteDinnerVIP_hair_0_13
+  - first:
+      213: 1912075344347304737
+    second: Customer_17_WhiteDinnerVIP_hair_0_14
+  - first:
+      213: -7720072472053833238
+    second: Customer_17_WhiteDinnerVIP_hair_0_15
+  - first:
+      213: -7986317366203609789
+    second: Customer_17_WhiteDinnerVIP_hair_0_16
+  - first:
+      213: -3713490602379225892
+    second: Customer_17_WhiteDinnerVIP_hair_0_17
+  - first:
+      213: -7504807596609102604
+    second: Customer_17_WhiteDinnerVIP_hair_0_18
+  - first:
+      213: -3877470117133091716
+    second: Customer_17_WhiteDinnerVIP_hair_0_19
+  - first:
+      213: 4739001337903212564
+    second: Customer_17_WhiteDinnerVIP_hair_0_20
+  - first:
+      213: 5306265575818823172
+    second: Customer_17_WhiteDinnerVIP_hair_0_21
+  - first:
+      213: 7464336813638835394
+    second: Customer_17_WhiteDinnerVIP_hair_0_22
+  - first:
+      213: -4283071736118270015
+    second: Customer_17_WhiteDinnerVIP_hair_0_23
+  - first:
+      213: -3120438354926862100
+    second: Customer_17_WhiteDinnerVIP_hair_0_24
+  - first:
+      213: -2958038342810595418
+    second: Customer_17_WhiteDinnerVIP_hair_0_25
+  - first:
+      213: 6967292148779216272
+    second: Customer_17_WhiteDinnerVIP_hair_0_26
+  - first:
+      213: 2781727724479455859
+    second: Customer_17_WhiteDinnerVIP_hair_0_27
+  - first:
+      213: 3850739100910421263
+    second: Customer_17_WhiteDinnerVIP_hair_0_28
+  - first:
+      213: 2838846240431306961
+    second: Customer_17_WhiteDinnerVIP_hair_0_29
+  - first:
+      213: 2726459331431940985
+    second: Customer_17_WhiteDinnerVIP_hair_0_30
+  - first:
+      213: 4169523607667055687
+    second: Customer_17_WhiteDinnerVIP_hair_0_31
+  - first:
+      213: -6843854500759108907
+    second: Customer_17_WhiteDinnerVIP_hair_0_32
+  - first:
+      213: 3881185846151159125
+    second: Customer_17_WhiteDinnerVIP_hair_0_33
+  - first:
+      213: -6302603787867396042
+    second: Customer_17_WhiteDinnerVIP_hair_0_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 366
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dbda796f699be150800000000000000
+      internalID: 5902980440389245908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_1
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 422
+        width: 1018
+        height: 602
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682a8534e034c4930800000000000000
+      internalID: 4128748686930387590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 28
+        width: 714
+        height: 469
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b7eb134aa33bc0b0800000000000000
+      internalID: -5707411296398612560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_3
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 404
+        width: 107
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37123662237392b0800000000000000
+      internalID: -5578988921801271489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_4
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 295
+        width: 59
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c9904b00752cd90800000000000000
+      internalID: -7079000003740853172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_5
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 372
+        width: 132
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6aa4af67be57050800000000000000
+      internalID: 5797798991547246294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_6
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 404
+        width: 208
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97bbcdf195b6ac320800000000000000
+      internalID: 2578991767153851257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_7
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 258
+        width: 203
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 445694bf35e6911a0800000000000000
+      internalID: -6838313252208155324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_8
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 304
+        width: 183
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c57e403b17adbdf0800000000000000
+      internalID: -162790276299065919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_9
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 372
+        width: 44
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c138e05e2a411e260800000000000000
+      internalID: 7124998775337026332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_10
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 372
+        width: 44
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407ee54e51f637ba0800000000000000
+      internalID: -6092403731085727996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_11
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 268
+        width: 93
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a11d4dd34559cd0800000000000000
+      internalID: -2552040989295306238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_12
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 149
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410bda7a42bd535b0800000000000000
+      internalID: -5389160428600446956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_13
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 107
+        width: 298
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1827a380af941310800000000000000
+      internalID: 1374899298007197725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_14
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 0
+        width: 61
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1239a93256e098a10800000000000000
+      internalID: 1912075344347304737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_15
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 0
+        width: 195
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae1a5f64dfaccd490800000000000000
+      internalID: -7720072472053833238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_16
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 70
+        width: 191
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d86e33ba6ea2190800000000000000
+      internalID: -7986317366203609789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd45f68d8f7077cc0800000000000000
+      internalID: -3713490602379225892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_18
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 13
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fc1678c04199d790800000000000000
+      internalID: -7504807596609102604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_19
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 24
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7cf611e875703ac0800000000000000
+      internalID: -3877470117133091716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_20
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 0
+        width: 95
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41862d7cb9054c140800000000000000
+      internalID: 4739001337903212564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_21
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 4
+        width: 34
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406809a6d64a3a940800000000000000
+      internalID: 5306265575818823172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_22
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 5
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc50d4c8c6a69760800000000000000
+      internalID: 7464336813638835394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_23
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c7a72dd2f87f84c0800000000000000
+      internalID: -4283071736118270015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_24
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 5
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0841759d9f1b4d0800000000000000
+      internalID: -3120438354926862100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_25
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6af0ac0bccfe2f6d0800000000000000
+      internalID: -2958038342810595418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_26
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 5
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d6a568b4bc0b060800000000000000
+      internalID: 6967292148779216272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_27
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 4
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 372247f80aeaa9620800000000000000
+      internalID: 2781727724479455859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_28
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 5
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0509786fc2907530800000000000000
+      internalID: 3850739100910421263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_29
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d87cd46d9b956720800000000000000
+      internalID: 2838846240431306961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_30
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 5
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973cc88015456d520800000000000000
+      internalID: 2726459331431940985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_31
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 4
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74c999d41af1dd930800000000000000
+      internalID: 4169523607667055687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_32
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 5
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d28bc3879eb501a0800000000000000
+      internalID: -6843854500759108907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_33
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 2
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55d1d13b6fdbcd530800000000000000
+      internalID: 3881185846151159125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_17_WhiteDinnerVIP_hair_0_34
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 3
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 638e1206f37a888a0800000000000000
+      internalID: -6302603787867396042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Customer_17_WhiteDinnerVIP_hair_0_0: 5902980440389245908
+      Customer_17_WhiteDinnerVIP_hair_0_1: 4128748686930387590
+      Customer_17_WhiteDinnerVIP_hair_0_10: -6092403731085727996
+      Customer_17_WhiteDinnerVIP_hair_0_11: -2552040989295306238
+      Customer_17_WhiteDinnerVIP_hair_0_12: -5389160428600446956
+      Customer_17_WhiteDinnerVIP_hair_0_13: 1374899298007197725
+      Customer_17_WhiteDinnerVIP_hair_0_14: 1912075344347304737
+      Customer_17_WhiteDinnerVIP_hair_0_15: -7720072472053833238
+      Customer_17_WhiteDinnerVIP_hair_0_16: -7986317366203609789
+      Customer_17_WhiteDinnerVIP_hair_0_17: -3713490602379225892
+      Customer_17_WhiteDinnerVIP_hair_0_18: -7504807596609102604
+      Customer_17_WhiteDinnerVIP_hair_0_19: -3877470117133091716
+      Customer_17_WhiteDinnerVIP_hair_0_2: -5707411296398612560
+      Customer_17_WhiteDinnerVIP_hair_0_20: 4739001337903212564
+      Customer_17_WhiteDinnerVIP_hair_0_21: 5306265575818823172
+      Customer_17_WhiteDinnerVIP_hair_0_22: 7464336813638835394
+      Customer_17_WhiteDinnerVIP_hair_0_23: -4283071736118270015
+      Customer_17_WhiteDinnerVIP_hair_0_24: -3120438354926862100
+      Customer_17_WhiteDinnerVIP_hair_0_25: -2958038342810595418
+      Customer_17_WhiteDinnerVIP_hair_0_26: 6967292148779216272
+      Customer_17_WhiteDinnerVIP_hair_0_27: 2781727724479455859
+      Customer_17_WhiteDinnerVIP_hair_0_28: 3850739100910421263
+      Customer_17_WhiteDinnerVIP_hair_0_29: 2838846240431306961
+      Customer_17_WhiteDinnerVIP_hair_0_3: -5578988921801271489
+      Customer_17_WhiteDinnerVIP_hair_0_30: 2726459331431940985
+      Customer_17_WhiteDinnerVIP_hair_0_31: 4169523607667055687
+      Customer_17_WhiteDinnerVIP_hair_0_32: -6843854500759108907
+      Customer_17_WhiteDinnerVIP_hair_0_33: 3881185846151159125
+      Customer_17_WhiteDinnerVIP_hair_0_34: -6302603787867396042
+      Customer_17_WhiteDinnerVIP_hair_0_4: -7079000003740853172
+      Customer_17_WhiteDinnerVIP_hair_0_5: 5797798991547246294
+      Customer_17_WhiteDinnerVIP_hair_0_6: 2578991767153851257
+      Customer_17_WhiteDinnerVIP_hair_0_7: -6838313252208155324
+      Customer_17_WhiteDinnerVIP_hair_0_8: -162790276299065919
+      Customer_17_WhiteDinnerVIP_hair_0_9: 7124998775337026332
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

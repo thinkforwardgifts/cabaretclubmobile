@@ -1,0 +1,2524 @@
+fileFormatVersion: 2
+guid: d00d7bfd7fb45734da6ed40ae8733c58
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3360341073735380754
+    second: short01_diffuse_0
+  - first:
+      213: -8352966398041209597
+    second: short01_diffuse_1
+  - first:
+      213: -4228996349369328968
+    second: short01_diffuse_2
+  - first:
+      213: -2417263818718404329
+    second: short01_diffuse_3
+  - first:
+      213: -8236161508068919743
+    second: short01_diffuse_4
+  - first:
+      213: -3900677299507005463
+    second: short01_diffuse_5
+  - first:
+      213: 1081259744043974594
+    second: short01_diffuse_6
+  - first:
+      213: -549968000280209136
+    second: short01_diffuse_7
+  - first:
+      213: 4028087562978132479
+    second: short01_diffuse_8
+  - first:
+      213: -1492383405180854277
+    second: short01_diffuse_9
+  - first:
+      213: -4734130698912637348
+    second: short01_diffuse_10
+  - first:
+      213: -6454876138472394420
+    second: short01_diffuse_11
+  - first:
+      213: 3531939930220639535
+    second: short01_diffuse_12
+  - first:
+      213: 6019245582673812495
+    second: short01_diffuse_13
+  - first:
+      213: -1047617829415726585
+    second: short01_diffuse_14
+  - first:
+      213: -5995396947604681793
+    second: short01_diffuse_15
+  - first:
+      213: 2076946257678445800
+    second: short01_diffuse_16
+  - first:
+      213: -2293216220763449524
+    second: short01_diffuse_17
+  - first:
+      213: 8253030698727923393
+    second: short01_diffuse_18
+  - first:
+      213: -6347408392549013512
+    second: short01_diffuse_19
+  - first:
+      213: 5121700244131745536
+    second: short01_diffuse_20
+  - first:
+      213: -1917692725889121775
+    second: short01_diffuse_21
+  - first:
+      213: -4928479078051159542
+    second: short01_diffuse_22
+  - first:
+      213: 8572185532801856696
+    second: short01_diffuse_23
+  - first:
+      213: -7410355880101478556
+    second: short01_diffuse_24
+  - first:
+      213: -2870450214927362127
+    second: short01_diffuse_25
+  - first:
+      213: 7096943864894046120
+    second: short01_diffuse_26
+  - first:
+      213: 6372605060574032216
+    second: short01_diffuse_27
+  - first:
+      213: 1281477760073836120
+    second: short01_diffuse_28
+  - first:
+      213: 379691533092801605
+    second: short01_diffuse_29
+  - first:
+      213: 5134540938206167387
+    second: short01_diffuse_30
+  - first:
+      213: 742351430064542631
+    second: short01_diffuse_31
+  - first:
+      213: -9013536388750226823
+    second: short01_diffuse_32
+  - first:
+      213: -1745057789556871665
+    second: short01_diffuse_33
+  - first:
+      213: 544199859638114335
+    second: short01_diffuse_34
+  - first:
+      213: 1461496967195572721
+    second: short01_diffuse_35
+  - first:
+      213: 3609755346635166793
+    second: short01_diffuse_36
+  - first:
+      213: -1624188717372651099
+    second: short01_diffuse_37
+  - first:
+      213: 8696964928573329969
+    second: short01_diffuse_38
+  - first:
+      213: -6587145764875046482
+    second: short01_diffuse_39
+  - first:
+      213: 2925521647307303800
+    second: short01_diffuse_40
+  - first:
+      213: -8016931832802474965
+    second: short01_diffuse_41
+  - first:
+      213: 4860402442047789379
+    second: short01_diffuse_42
+  - first:
+      213: -7453745958856103324
+    second: short01_diffuse_43
+  - first:
+      213: -1742151946686104422
+    second: short01_diffuse_44
+  - first:
+      213: 4906489025258431629
+    second: short01_diffuse_45
+  - first:
+      213: 60620158029967248
+    second: short01_diffuse_46
+  - first:
+      213: 1505506928247431691
+    second: short01_diffuse_47
+  - first:
+      213: -425840460478540185
+    second: short01_diffuse_48
+  - first:
+      213: 1325813797211994994
+    second: short01_diffuse_49
+  - first:
+      213: 1427453819454044157
+    second: short01_diffuse_50
+  - first:
+      213: -2255705038443352345
+    second: short01_diffuse_51
+  - first:
+      213: 2225535482580739671
+    second: short01_diffuse_52
+  - first:
+      213: 5726900091275855833
+    second: short01_diffuse_53
+  - first:
+      213: -2042980567418572510
+    second: short01_diffuse_54
+  - first:
+      213: -3589318760762894819
+    second: short01_diffuse_55
+  - first:
+      213: -4747099805297552133
+    second: short01_diffuse_56
+  - first:
+      213: 5947973678041869292
+    second: short01_diffuse_57
+  - first:
+      213: 9000971256024098006
+    second: short01_diffuse_58
+  - first:
+      213: -8920961547070840476
+    second: short01_diffuse_59
+  - first:
+      213: 8713921880673148065
+    second: short01_diffuse_60
+  - first:
+      213: -3928265935116763860
+    second: short01_diffuse_61
+  - first:
+      213: 5443872545294042064
+    second: short01_diffuse_62
+  - first:
+      213: 5745958813893389364
+    second: short01_diffuse_63
+  - first:
+      213: -2915798431427140881
+    second: short01_diffuse_64
+  - first:
+      213: -7545455575611769551
+    second: short01_diffuse_65
+  - first:
+      213: -4220717664544075971
+    second: short01_diffuse_66
+  - first:
+      213: 5781016792036221436
+    second: short01_diffuse_67
+  - first:
+      213: -3800949722780831113
+    second: short01_diffuse_68
+  - first:
+      213: -8669904323698209192
+    second: short01_diffuse_69
+  - first:
+      213: 5269152175053151934
+    second: short01_diffuse_70
+  - first:
+      213: 1575212557557037003
+    second: short01_diffuse_71
+  - first:
+      213: 8864302330037650940
+    second: short01_diffuse_72
+  - first:
+      213: 8707595041209273862
+    second: short01_diffuse_73
+  - first:
+      213: -7008652561482118135
+    second: short01_diffuse_74
+  - first:
+      213: -358776879707232008
+    second: short01_diffuse_75
+  - first:
+      213: 6510588094920300680
+    second: short01_diffuse_76
+  - first:
+      213: 1691720517513965520
+    second: short01_diffuse_77
+  - first:
+      213: -752417332691905713
+    second: short01_diffuse_78
+  - first:
+      213: 8397204721592080115
+    second: short01_diffuse_79
+  - first:
+      213: 5507534514867520322
+    second: short01_diffuse_80
+  - first:
+      213: -618555619954784740
+    second: short01_diffuse_81
+  - first:
+      213: 3438929189319363336
+    second: short01_diffuse_82
+  - first:
+      213: 1717405717688524934
+    second: short01_diffuse_83
+  - first:
+      213: 6761831003497901789
+    second: short01_diffuse_84
+  - first:
+      213: -2822420964947702736
+    second: short01_diffuse_85
+  - first:
+      213: 350682426782148411
+    second: short01_diffuse_86
+  - first:
+      213: -1146055000976140693
+    second: short01_diffuse_87
+  - first:
+      213: -294438846078026517
+    second: short01_diffuse_88
+  - first:
+      213: -4977313401508486598
+    second: short01_diffuse_89
+  - first:
+      213: -7014956870909728178
+    second: short01_diffuse_90
+  - first:
+      213: 7105604295606834525
+    second: short01_diffuse_91
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: short01_diffuse_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1922
+        width: 642
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee019d7e89bad51d0800000000000000
+      internalID: -3360341073735380754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_1
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 846
+        width: 1506
+        height: 1202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305caff115d441c80800000000000000
+      internalID: -8352966398041209597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_2
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1856
+        width: 129
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bada67f9369f45c0800000000000000
+      internalID: -4228996349369328968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_3
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 1989
+        width: 98
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 711a2e43d57247ed0800000000000000
+      internalID: -2417263818718404329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_4
+      rect:
+        serializedVersion: 2
+        x: 1621
+        y: 1931
+        width: 107
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1467ec6deb643bd80800000000000000
+      internalID: -8236161508068919743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_5
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 1736
+        width: 308
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7747ba9a20ed9c0800000000000000
+      internalID: -3900677299507005463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_6
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 1987
+        width: 99
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cfbba92208610f00800000000000000
+      internalID: 1081259744043974594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_7
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 1899
+        width: 190
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0195771840f1e58f0800000000000000
+      internalID: -549968000280209136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_8
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 1673
+        width: 298
+        height: 214
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff10b7bfb44a6e730800000000000000
+      internalID: 4028087562978132479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_9
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 1883
+        width: 119
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bffd181333df94be0800000000000000
+      internalID: -1492383405180854277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_10
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 1846
+        width: 174
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5e5a0b363dfc4eb0800000000000000
+      internalID: -4734130698912637348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_11
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 1677
+        width: 128
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c413539f95cab66a0800000000000000
+      internalID: -6454876138472394420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_12
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 1687
+        width: 193
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f25b1dc47a8f30130800000000000000
+      internalID: 3531939930220639535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_13
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 1736
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c9c1357f7a88350800000000000000
+      internalID: 6019245582673812495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_14
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1537
+        width: 321
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7025f49722d1671f0800000000000000
+      internalID: -1047617829415726585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_15
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 1617
+        width: 248
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbcf8abd321ccca0800000000000000
+      internalID: -5995396947604681793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_16
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 1586
+        width: 115
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ec20820e9bc2dc10800000000000000
+      internalID: 2076946257678445800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_17
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 1626
+        width: 93
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c471b384ffbdc20e0800000000000000
+      internalID: -2293216220763449524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_18
+      rect:
+        serializedVersion: 2
+        x: 1764
+        y: 1542
+        width: 226
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce521ea1b7a88270800000000000000
+      internalID: 8253030698727923393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_19
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1453
+        width: 137
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f768cd62b979e7a0800000000000000
+      internalID: -6347408392549013512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_20
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 1465
+        width: 444
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f01817c3fe31740800000000000000
+      internalID: 5121700244131745536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_21
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1155
+        width: 376
+        height: 301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 112470d40acf265e0800000000000000
+      internalID: -1917692725889121775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_22
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 1363
+        width: 228
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a02e0d504668a9bb0800000000000000
+      internalID: -4928479078051159542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_23
+      rect:
+        serializedVersion: 2
+        x: 1819
+        y: 1248
+        width: 52
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b4b56f135586f670800000000000000
+      internalID: 8572185532801856696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_24
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 1312
+        width: 101
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ff25bb690292990800000000000000
+      internalID: -7410355880101478556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_25
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 1149
+        width: 63
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b79fc1ecbc1a28d0800000000000000
+      internalID: -2870450214927362127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_26
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 1149
+        width: 274
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afb5e908d86d7260800000000000000
+      internalID: 7096943864894046120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_27
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 1247
+        width: 141
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8513f510a8a007850800000000000000
+      internalID: 6372605060574032216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_28
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 1149
+        width: 139
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856a3c4bb39b8c110800000000000000
+      internalID: 1281477760073836120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_29
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1065
+        width: 190
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c483a007fe44500800000000000000
+      internalID: 379691533092801605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_30
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 963
+        width: 178
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b51ca7287cd814740800000000000000
+      internalID: 5134540938206167387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_31
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 998
+        width: 289
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3108741bc5d4a00800000000000000
+      internalID: 742351430064542631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_32
+      rect:
+        serializedVersion: 2
+        x: 1751
+        y: 976
+        width: 238
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a4c72096c79e280800000000000000
+      internalID: -9013536388750226823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_33
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 1051
+        width: 87
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e2fe4af2f48c7e0800000000000000
+      internalID: -1745057789556871665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 1426
+        height: 934
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f181c8893e26d8700800000000000000
+      internalID: 544199859638114335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_35
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 810
+        width: 211
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9b0029fb7484410800000000000000
+      internalID: 1461496967195572721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_36
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 810
+        width: 228
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 944914acc5d681230800000000000000
+      internalID: 3609755346635166793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_37
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 874
+        width: 130
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a94ec487f8b579e0800000000000000
+      internalID: -1624188717372651099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_38
+      rect:
+        serializedVersion: 2
+        x: 1905
+        y: 874
+        width: 93
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 132d4a72683d1b870800000000000000
+      internalID: 8696964928573329969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_39
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 928
+        width: 92
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea177e8b3d1c594a0800000000000000
+      internalID: -6587145764875046482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_40
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 591
+        width: 114
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ba77a207a899820800000000000000
+      internalID: 2925521647307303800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_41
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 811
+        width: 173
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b24894d39f22eb090800000000000000
+      internalID: -8016931832802474965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_42
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 517
+        width: 402
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34913bff44e937340800000000000000
+      internalID: 4860402442047789379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_43
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 746
+        width: 259
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ae064ca89fe8890800000000000000
+      internalID: -7453745958856103324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_44
+      rect:
+        serializedVersion: 2
+        x: 1678
+        y: 610
+        width: 192
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9cf409e802a2d7e0800000000000000
+      internalID: -1742151946686104422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_45
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 610
+        width: 181
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84a1e4d5c9571440800000000000000
+      internalID: 4906489025258431629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_46
+      rect:
+        serializedVersion: 2
+        x: 1874
+        y: 746
+        width: 85
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09faa9966bd57d000800000000000000
+      internalID: 60620158029967248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_47
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 746
+        width: 84
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b02e3112392a4e410800000000000000
+      internalID: 1505506928247431691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_48
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 695
+        width: 76
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766103e7b5c171af0800000000000000
+      internalID: -425840460478540185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_49
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 537
+        width: 103
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27bf125cf9c366210800000000000000
+      internalID: 1325813797211994994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_50
+      rect:
+        serializedVersion: 2
+        x: 1932
+        y: 537
+        width: 82
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df735d19fa55fc310800000000000000
+      internalID: 1427453819454044157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_51
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 216
+        width: 200
+        height: 293
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ee6681083022b0e0800000000000000
+      internalID: -2255705038443352345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_52
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 409
+        width: 265
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756a042eab0b2ee10800000000000000
+      internalID: 2225535482580739671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_53
+      rect:
+        serializedVersion: 2
+        x: 1885
+        y: 459
+        width: 101
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d746a46a490a7f40800000000000000
+      internalID: 5726900091275855833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_54
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 340
+        width: 117
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2217df38fffd5a3e0800000000000000
+      internalID: -2042980567418572510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_55
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 269
+        width: 155
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d161517aa9d203ec0800000000000000
+      internalID: -3589318760762894819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_56
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 410
+        width: 101
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf4d9e7d0e9ee1eb0800000000000000
+      internalID: -4747099805297552133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_57
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 315
+        width: 49
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb2f05eb827b8250800000000000000
+      internalID: 5947973678041869292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_58
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 299
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d461dc0bafd9ec70800000000000000
+      internalID: 9000971256024098006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_59
+      rect:
+        serializedVersion: 2
+        x: 1437
+        y: 306
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4616cebfcb0623480800000000000000
+      internalID: -8920961547070840476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_60
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 265
+        width: 183
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1acd60a38c11ee870800000000000000
+      internalID: 8713921880673148065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_61
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 269
+        width: 94
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2df812e1fefb79c0800000000000000
+      internalID: -3928265935116763860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_62
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 0
+        width: 117
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3c0c0bc358c8b40800000000000000
+      internalID: 5443872545294042064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_63
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 141
+        width: 378
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43ce32c091fbdbf40800000000000000
+      internalID: 5745958813893389364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_64
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 63
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2e42276c00987d0800000000000000
+      internalID: -2915798431427140881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_65
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 0
+        width: 113
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d7b2ba128294790800000000000000
+      internalID: -7545455575611769551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_66
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 0
+        width: 79
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f42ab75affc65c0800000000000000
+      internalID: -4220717664544075971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_67
+      rect:
+        serializedVersion: 2
+        x: 1801
+        y: 0
+        width: 143
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf123e9a42c4a3050800000000000000
+      internalID: 5781016792036221436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_68
+      rect:
+        serializedVersion: 2
+        x: 1845
+        y: 82
+        width: 109
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 772778c8d50504bc0800000000000000
+      internalID: -3800949722780831113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_69
+      rect:
+        serializedVersion: 2
+        x: 1940
+        y: 0
+        width: 92
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e4855e3ff4ea780800000000000000
+      internalID: -8669904323698209192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_70
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 10
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe158d6cf9cf1940800000000000000
+      internalID: 5269152175053151934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_71
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 41
+        width: 37
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc7fbeaa9774cd510800000000000000
+      internalID: 1575212557557037003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_72
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 48
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf5cf8b0104540b70800000000000000
+      internalID: 8864302330037650940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_73
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e4b3f1e8797d870800000000000000
+      internalID: 8707595041209273862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_74
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 7
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c0ab6f0a34cbe90800000000000000
+      internalID: -7008652561482118135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_75
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 26
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f86d6b245e550bf0800000000000000
+      internalID: -358776879707232008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_76
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 11
+        width: 40
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8889c94b0614a5a50800000000000000
+      internalID: 6510588094920300680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_77
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dfe8a9f8d23a7710800000000000000
+      internalID: 1691720517513965520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_78
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f435d022c60ee85f0800000000000000
+      internalID: -752417332691905713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_79
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f69ab8343dd88470800000000000000
+      internalID: 8397204721592080115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_80
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243c1ea0671be6c40800000000000000
+      internalID: 5507534514867520322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_81
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 11
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1606ced0f27a67f0800000000000000
+      internalID: -618555619954784740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_82
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b4a11a0e789bf20800000000000000
+      internalID: 3438929189319363336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_83
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 11
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680ac0aa66375d710800000000000000
+      internalID: 1717405717688524934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_84
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 10
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde27b2d879d6dd50800000000000000
+      internalID: 6761831003497901789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_85
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c4da1161fb4d8d0800000000000000
+      internalID: -2822420964947702736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_86
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3762552fcfddd400800000000000000
+      internalID: 350682426782148411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_87
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 11
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66d1c57c056810f0800000000000000
+      internalID: -1146055000976140693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_88
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec7173fd61f9ebf0800000000000000
+      internalID: -294438846078026517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_89
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 10
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32ab4f05d70deab0800000000000000
+      internalID: -4977313401508486598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_90
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 11
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a6dba84edd5ae90800000000000000
+      internalID: -7014956870909728178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: short01_diffuse_91
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 5
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d559222b57d2c9260800000000000000
+      internalID: 7105604295606834525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      short01_diffuse_0: -3360341073735380754
+      short01_diffuse_1: -8352966398041209597
+      short01_diffuse_10: -4734130698912637348
+      short01_diffuse_11: -6454876138472394420
+      short01_diffuse_12: 3531939930220639535
+      short01_diffuse_13: 6019245582673812495
+      short01_diffuse_14: -1047617829415726585
+      short01_diffuse_15: -5995396947604681793
+      short01_diffuse_16: 2076946257678445800
+      short01_diffuse_17: -2293216220763449524
+      short01_diffuse_18: 8253030698727923393
+      short01_diffuse_19: -6347408392549013512
+      short01_diffuse_2: -4228996349369328968
+      short01_diffuse_20: 5121700244131745536
+      short01_diffuse_21: -1917692725889121775
+      short01_diffuse_22: -4928479078051159542
+      short01_diffuse_23: 8572185532801856696
+      short01_diffuse_24: -7410355880101478556
+      short01_diffuse_25: -2870450214927362127
+      short01_diffuse_26: 7096943864894046120
+      short01_diffuse_27: 6372605060574032216
+      short01_diffuse_28: 1281477760073836120
+      short01_diffuse_29: 379691533092801605
+      short01_diffuse_3: -2417263818718404329
+      short01_diffuse_30: 5134540938206167387
+      short01_diffuse_31: 742351430064542631
+      short01_diffuse_32: -9013536388750226823
+      short01_diffuse_33: -1745057789556871665
+      short01_diffuse_34: 544199859638114335
+      short01_diffuse_35: 1461496967195572721
+      short01_diffuse_36: 3609755346635166793
+      short01_diffuse_37: -1624188717372651099
+      short01_diffuse_38: 8696964928573329969
+      short01_diffuse_39: -6587145764875046482
+      short01_diffuse_4: -8236161508068919743
+      short01_diffuse_40: 2925521647307303800
+      short01_diffuse_41: -8016931832802474965
+      short01_diffuse_42: 4860402442047789379
+      short01_diffuse_43: -7453745958856103324
+      short01_diffuse_44: -1742151946686104422
+      short01_diffuse_45: 4906489025258431629
+      short01_diffuse_46: 60620158029967248
+      short01_diffuse_47: 1505506928247431691
+      short01_diffuse_48: -425840460478540185
+      short01_diffuse_49: 1325813797211994994
+      short01_diffuse_5: -3900677299507005463
+      short01_diffuse_50: 1427453819454044157
+      short01_diffuse_51: -2255705038443352345
+      short01_diffuse_52: 2225535482580739671
+      short01_diffuse_53: 5726900091275855833
+      short01_diffuse_54: -2042980567418572510
+      short01_diffuse_55: -3589318760762894819
+      short01_diffuse_56: -4747099805297552133
+      short01_diffuse_57: 5947973678041869292
+      short01_diffuse_58: 9000971256024098006
+      short01_diffuse_59: -8920961547070840476
+      short01_diffuse_6: 1081259744043974594
+      short01_diffuse_60: 8713921880673148065
+      short01_diffuse_61: -3928265935116763860
+      short01_diffuse_62: 5443872545294042064
+      short01_diffuse_63: 5745958813893389364
+      short01_diffuse_64: -2915798431427140881
+      short01_diffuse_65: -7545455575611769551
+      short01_diffuse_66: -4220717664544075971
+      short01_diffuse_67: 5781016792036221436
+      short01_diffuse_68: -3800949722780831113
+      short01_diffuse_69: -8669904323698209192
+      short01_diffuse_7: -549968000280209136
+      short01_diffuse_70: 5269152175053151934
+      short01_diffuse_71: 1575212557557037003
+      short01_diffuse_72: 8864302330037650940
+      short01_diffuse_73: 8707595041209273862
+      short01_diffuse_74: -7008652561482118135
+      short01_diffuse_75: -358776879707232008
+      short01_diffuse_76: 6510588094920300680
+      short01_diffuse_77: 1691720517513965520
+      short01_diffuse_78: -752417332691905713
+      short01_diffuse_79: 8397204721592080115
+      short01_diffuse_8: 4028087562978132479
+      short01_diffuse_80: 5507534514867520322
+      short01_diffuse_81: -618555619954784740
+      short01_diffuse_82: 3438929189319363336
+      short01_diffuse_83: 1717405717688524934
+      short01_diffuse_84: 6761831003497901789
+      short01_diffuse_85: -2822420964947702736
+      short01_diffuse_86: 350682426782148411
+      short01_diffuse_87: -1146055000976140693
+      short01_diffuse_88: -294438846078026517
+      short01_diffuse_89: -4977313401508486598
+      short01_diffuse_9: -1492383405180854277
+      short01_diffuse_90: -7014956870909728178
+      short01_diffuse_91: 7105604295606834525
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

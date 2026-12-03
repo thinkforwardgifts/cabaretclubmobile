@@ -1,0 +1,1042 @@
+fileFormatVersion: 2
+guid: a180b8c56a791914dafae298b5e0dcae
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1231209408654085350
+    second: Customer_19_ForeignExecutive_hair_0_0
+  - first:
+      213: -5297798563665141963
+    second: Customer_19_ForeignExecutive_hair_0_1
+  - first:
+      213: -4519245634851441987
+    second: Customer_19_ForeignExecutive_hair_0_2
+  - first:
+      213: -771542964533559899
+    second: Customer_19_ForeignExecutive_hair_0_3
+  - first:
+      213: -6280021428351419245
+    second: Customer_19_ForeignExecutive_hair_0_4
+  - first:
+      213: -5298044637937892429
+    second: Customer_19_ForeignExecutive_hair_0_5
+  - first:
+      213: 6028136006818268458
+    second: Customer_19_ForeignExecutive_hair_0_6
+  - first:
+      213: -1667409869267491968
+    second: Customer_19_ForeignExecutive_hair_0_7
+  - first:
+      213: 3405310826197930118
+    second: Customer_19_ForeignExecutive_hair_0_8
+  - first:
+      213: 8932833379067422185
+    second: Customer_19_ForeignExecutive_hair_0_9
+  - first:
+      213: 3194218199502710383
+    second: Customer_19_ForeignExecutive_hair_0_10
+  - first:
+      213: 5764167902446957071
+    second: Customer_19_ForeignExecutive_hair_0_11
+  - first:
+      213: 2912951988526973869
+    second: Customer_19_ForeignExecutive_hair_0_12
+  - first:
+      213: 3704118902200545509
+    second: Customer_19_ForeignExecutive_hair_0_13
+  - first:
+      213: 4905065302895695877
+    second: Customer_19_ForeignExecutive_hair_0_14
+  - first:
+      213: 7287448962886233394
+    second: Customer_19_ForeignExecutive_hair_0_15
+  - first:
+      213: 7353849204997479953
+    second: Customer_19_ForeignExecutive_hair_0_16
+  - first:
+      213: 8277850634572197793
+    second: Customer_19_ForeignExecutive_hair_0_17
+  - first:
+      213: -5737108731404686571
+    second: Customer_19_ForeignExecutive_hair_0_18
+  - first:
+      213: -448664776766400394
+    second: Customer_19_ForeignExecutive_hair_0_19
+  - first:
+      213: -6496879207662612681
+    second: Customer_19_ForeignExecutive_hair_0_20
+  - first:
+      213: 6907003116762258192
+    second: Customer_19_ForeignExecutive_hair_0_21
+  - first:
+      213: -2711034318506563151
+    second: Customer_19_ForeignExecutive_hair_0_22
+  - first:
+      213: 5510389065882545277
+    second: Customer_19_ForeignExecutive_hair_0_23
+  - first:
+      213: 2390939201921446120
+    second: Customer_19_ForeignExecutive_hair_0_24
+  - first:
+      213: -4226243752081963899
+    second: Customer_19_ForeignExecutive_hair_0_25
+  - first:
+      213: -8353618589287634602
+    second: Customer_19_ForeignExecutive_hair_0_26
+  - first:
+      213: 5579072086837182449
+    second: Customer_19_ForeignExecutive_hair_0_27
+  - first:
+      213: 5616717836209592175
+    second: Customer_19_ForeignExecutive_hair_0_28
+  - first:
+      213: -5563915030078776291
+    second: Customer_19_ForeignExecutive_hair_0_29
+  - first:
+      213: 1993141687491096459
+    second: Customer_19_ForeignExecutive_hair_0_30
+  - first:
+      213: 7607368054330819997
+    second: Customer_19_ForeignExecutive_hair_0_31
+  - first:
+      213: 9009959405628114330
+    second: Customer_19_ForeignExecutive_hair_0_32
+  - first:
+      213: -6481584987035055631
+    second: Customer_19_ForeignExecutive_hair_0_33
+  - first:
+      213: -4567293390840888030
+    second: Customer_19_ForeignExecutive_hair_0_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 366
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec02f61f62261110800000000000000
+      internalID: 1231209408654085350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_1
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 422
+        width: 1018
+        height: 602
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53f1a2976407a76b0800000000000000
+      internalID: -5297798563665141963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 28
+        width: 714
+        height: 469
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db2f1f10a0a6841c0800000000000000
+      internalID: -4519245634851441987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_3
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 404
+        width: 107
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad7606f2cdea45f0800000000000000
+      internalID: -771542964533559899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_4
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 295
+        width: 59
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39cb54da8c1e8d8a0800000000000000
+      internalID: -6280021428351419245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_5
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 372
+        width: 132
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b38c87d8709976b0800000000000000
+      internalID: -5298044637937892429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_6
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 404
+        width: 208
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a25052082cd38a350800000000000000
+      internalID: 6028136006818268458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_7
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 258
+        width: 203
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083a457ee8b2cd8e0800000000000000
+      internalID: -1667409869267491968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_8
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 304
+        width: 183
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680d1518728124f20800000000000000
+      internalID: 3405310826197930118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_9
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 372
+        width: 44
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5e01d41acc7fb70800000000000000
+      internalID: 8932833379067422185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_10
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 372
+        width: 44
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66627c5784245c20800000000000000
+      internalID: 3194218199502710383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_11
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 268
+        width: 93
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f023f0bda207eff40800000000000000
+      internalID: 5764167902446957071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_12
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 149
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da30beb6662ec6820800000000000000
+      internalID: 2912951988526973869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_13
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 107
+        width: 298
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e0397b248ca76330800000000000000
+      internalID: 3704118902200545509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_14
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 0
+        width: 61
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5081133a7ea421440800000000000000
+      internalID: 4905065302895695877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_15
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 0
+        width: 195
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d6f9f9838322560800000000000000
+      internalID: 7287448962886233394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_16
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 70
+        width: 191
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ed9abb3ee1e0660800000000000000
+      internalID: 7353849204997479953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1afea615b45d0e270800000000000000
+      internalID: 8277850634572197793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_18
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 13
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51be4da5102b160b0800000000000000
+      internalID: -5737108731404686571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_19
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 24
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 678db9d33c506c9f0800000000000000
+      internalID: -448664776766400394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_20
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 0
+        width: 95
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f06a658c276d5a0800000000000000
+      internalID: -6496879207662612681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_21
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 4
+        width: 34
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01b51256dba9adf50800000000000000
+      internalID: 6907003116762258192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_22
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 5
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9e587a6a8706ad0800000000000000
+      internalID: -2711034318506563151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_23
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7c202ef8a5d87c40800000000000000
+      internalID: 5510389065882545277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_24
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 5
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0751259825e2120800000000000000
+      internalID: 2390939201921446120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_25
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 584c0f6f2bd5955c0800000000000000
+      internalID: -4226243752081963899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_26
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 5
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6592964072cf11c80800000000000000
+      internalID: -8353618589287634602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_27
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 4
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff3a38f088dc6d40800000000000000
+      internalID: 5579072086837182449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_28
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 5
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f679fd60d1792fd40800000000000000
+      internalID: 5616717836209592175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_29
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1c92bf42c009c2b0800000000000000
+      internalID: -5563915030078776291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_30
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 5
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8fededfdcf09ab10800000000000000
+      internalID: 1993141687491096459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_31
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 4
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d950b0a90fcc29960800000000000000
+      internalID: 7607368054330819997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_32
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 5
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a954725b75ec90d70800000000000000
+      internalID: 9009959405628114330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_33
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 2
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f945429bc8cc06a0800000000000000
+      internalID: -6481584987035055631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_19_ForeignExecutive_hair_0_34
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 3
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22580fd0cd6bd90c0800000000000000
+      internalID: -4567293390840888030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Customer_19_ForeignExecutive_hair_0_0: 1231209408654085350
+      Customer_19_ForeignExecutive_hair_0_1: -5297798563665141963
+      Customer_19_ForeignExecutive_hair_0_10: 3194218199502710383
+      Customer_19_ForeignExecutive_hair_0_11: 5764167902446957071
+      Customer_19_ForeignExecutive_hair_0_12: 2912951988526973869
+      Customer_19_ForeignExecutive_hair_0_13: 3704118902200545509
+      Customer_19_ForeignExecutive_hair_0_14: 4905065302895695877
+      Customer_19_ForeignExecutive_hair_0_15: 7287448962886233394
+      Customer_19_ForeignExecutive_hair_0_16: 7353849204997479953
+      Customer_19_ForeignExecutive_hair_0_17: 8277850634572197793
+      Customer_19_ForeignExecutive_hair_0_18: -5737108731404686571
+      Customer_19_ForeignExecutive_hair_0_19: -448664776766400394
+      Customer_19_ForeignExecutive_hair_0_2: -4519245634851441987
+      Customer_19_ForeignExecutive_hair_0_20: -6496879207662612681
+      Customer_19_ForeignExecutive_hair_0_21: 6907003116762258192
+      Customer_19_ForeignExecutive_hair_0_22: -2711034318506563151
+      Customer_19_ForeignExecutive_hair_0_23: 5510389065882545277
+      Customer_19_ForeignExecutive_hair_0_24: 2390939201921446120
+      Customer_19_ForeignExecutive_hair_0_25: -4226243752081963899
+      Customer_19_ForeignExecutive_hair_0_26: -8353618589287634602
+      Customer_19_ForeignExecutive_hair_0_27: 5579072086837182449
+      Customer_19_ForeignExecutive_hair_0_28: 5616717836209592175
+      Customer_19_ForeignExecutive_hair_0_29: -5563915030078776291
+      Customer_19_ForeignExecutive_hair_0_3: -771542964533559899
+      Customer_19_ForeignExecutive_hair_0_30: 1993141687491096459
+      Customer_19_ForeignExecutive_hair_0_31: 7607368054330819997
+      Customer_19_ForeignExecutive_hair_0_32: 9009959405628114330
+      Customer_19_ForeignExecutive_hair_0_33: -6481584987035055631
+      Customer_19_ForeignExecutive_hair_0_34: -4567293390840888030
+      Customer_19_ForeignExecutive_hair_0_4: -6280021428351419245
+      Customer_19_ForeignExecutive_hair_0_5: -5298044637937892429
+      Customer_19_ForeignExecutive_hair_0_6: 6028136006818268458
+      Customer_19_ForeignExecutive_hair_0_7: -1667409869267491968
+      Customer_19_ForeignExecutive_hair_0_8: 3405310826197930118
+      Customer_19_ForeignExecutive_hair_0_9: 8932833379067422185
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

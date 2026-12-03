@@ -1,0 +1,1042 @@
+fileFormatVersion: 2
+guid: 4844225d26e0f374c9cb7cb3578ec793
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1903052069322252868
+    second: Customer_13_DoctorSurgeon_hair_0_0
+  - first:
+      213: 2544181733164211243
+    second: Customer_13_DoctorSurgeon_hair_0_1
+  - first:
+      213: -4015259655959562103
+    second: Customer_13_DoctorSurgeon_hair_0_2
+  - first:
+      213: 9098967190718051993
+    second: Customer_13_DoctorSurgeon_hair_0_3
+  - first:
+      213: 919000467286799497
+    second: Customer_13_DoctorSurgeon_hair_0_4
+  - first:
+      213: 5876190010208373366
+    second: Customer_13_DoctorSurgeon_hair_0_5
+  - first:
+      213: -8538925198724638984
+    second: Customer_13_DoctorSurgeon_hair_0_6
+  - first:
+      213: 2800718419141239922
+    second: Customer_13_DoctorSurgeon_hair_0_7
+  - first:
+      213: -8118355554676037558
+    second: Customer_13_DoctorSurgeon_hair_0_8
+  - first:
+      213: -1886860586505482001
+    second: Customer_13_DoctorSurgeon_hair_0_9
+  - first:
+      213: -35157323928918717
+    second: Customer_13_DoctorSurgeon_hair_0_10
+  - first:
+      213: 4930068162749631306
+    second: Customer_13_DoctorSurgeon_hair_0_11
+  - first:
+      213: 4566258583504938713
+    second: Customer_13_DoctorSurgeon_hair_0_12
+  - first:
+      213: -9057231087954507396
+    second: Customer_13_DoctorSurgeon_hair_0_13
+  - first:
+      213: 7245391654499368436
+    second: Customer_13_DoctorSurgeon_hair_0_14
+  - first:
+      213: -194569450498412783
+    second: Customer_13_DoctorSurgeon_hair_0_15
+  - first:
+      213: 5438445970745895728
+    second: Customer_13_DoctorSurgeon_hair_0_16
+  - first:
+      213: -8312747642258570444
+    second: Customer_13_DoctorSurgeon_hair_0_17
+  - first:
+      213: -9082591940064014642
+    second: Customer_13_DoctorSurgeon_hair_0_18
+  - first:
+      213: 4733675008638470890
+    second: Customer_13_DoctorSurgeon_hair_0_19
+  - first:
+      213: -3248955273191541566
+    second: Customer_13_DoctorSurgeon_hair_0_20
+  - first:
+      213: 8367822454333597673
+    second: Customer_13_DoctorSurgeon_hair_0_21
+  - first:
+      213: 4626360701926565221
+    second: Customer_13_DoctorSurgeon_hair_0_22
+  - first:
+      213: -6528888286495435509
+    second: Customer_13_DoctorSurgeon_hair_0_23
+  - first:
+      213: -1222227034318606649
+    second: Customer_13_DoctorSurgeon_hair_0_24
+  - first:
+      213: -5176788298495400253
+    second: Customer_13_DoctorSurgeon_hair_0_25
+  - first:
+      213: 7952923156814420818
+    second: Customer_13_DoctorSurgeon_hair_0_26
+  - first:
+      213: 20692370633253494
+    second: Customer_13_DoctorSurgeon_hair_0_27
+  - first:
+      213: 3116583685719833538
+    second: Customer_13_DoctorSurgeon_hair_0_28
+  - first:
+      213: -7526695461377909911
+    second: Customer_13_DoctorSurgeon_hair_0_29
+  - first:
+      213: -1738499868377506361
+    second: Customer_13_DoctorSurgeon_hair_0_30
+  - first:
+      213: -7420439662211487394
+    second: Customer_13_DoctorSurgeon_hair_0_31
+  - first:
+      213: 894222849154606945
+    second: Customer_13_DoctorSurgeon_hair_0_32
+  - first:
+      213: 8296346349296257417
+    second: Customer_13_DoctorSurgeon_hair_0_33
+  - first:
+      213: -1961122564439086979
+    second: Customer_13_DoctorSurgeon_hair_0_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 366
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442660536cff86a10800000000000000
+      internalID: 1903052069322252868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_1
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 422
+        width: 1018
+        height: 602
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2c5a418ecfbe4320800000000000000
+      internalID: 2544181733164211243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 28
+        width: 714
+        height: 469
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 988b29ddd9ee648c0800000000000000
+      internalID: -4015259655959562103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_3
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 404
+        width: 107
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 996fea99376064e70800000000000000
+      internalID: 9098967190718051993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_4
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 295
+        width: 59
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9843c015e02f0cc00800000000000000
+      internalID: 919000467286799497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_5
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 372
+        width: 132
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a4b2f4eab6c8150800000000000000
+      internalID: 5876190010208373366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_6
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 404
+        width: 208
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6d26ed5c4af7980800000000000000
+      internalID: -8538925198724638984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_7
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 258
+        width: 203
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274aec830962ed620800000000000000
+      internalID: 2800718419141239922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_8
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 304
+        width: 183
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48273bc2aec55f80800000000000000
+      internalID: -8118355554676037558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_9
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 372
+        width: 44
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe0d7a82b4680d5e0800000000000000
+      internalID: -1886860586505482001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_10
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 372
+        width: 44
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345a6f3a998138ff0800000000000000
+      internalID: -35157323928918717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_11
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 268
+        width: 93
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b87279fde1b6440800000000000000
+      internalID: 4930068162749631306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_12
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 149
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d6e3661dfb9e5f30800000000000000
+      internalID: 4566258583504938713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_13
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 107
+        width: 298
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79c8d110504e4280800000000000000
+      internalID: -9057231087954507396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_14
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 0
+        width: 61
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fdb301725dcc8460800000000000000
+      internalID: 7245391654499368436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_15
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 0
+        width: 195
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f26ea9d10cc4df0800000000000000
+      internalID: -194569450498412783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_16
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 70
+        width: 191
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ba678dbcd397b40800000000000000
+      internalID: 5438445970745895728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43346bbef0033ac80800000000000000
+      internalID: -8312747642258570444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_18
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 13
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece88ac80c624f180800000000000000
+      internalID: -9082591940064014642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_19
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 24
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aea4a0c175461b140800000000000000
+      internalID: 4733675008638470890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_20
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 0
+        width: 95
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4394a846469e2d0800000000000000
+      internalID: -3248955273191541566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_21
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 4
+        width: 34
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e76716003a702470800000000000000
+      internalID: 8367822454333597673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_22
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 5
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565e8210c82243040800000000000000
+      internalID: 4626360701926565221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_23
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b051b39e1bab465a0800000000000000
+      internalID: -6528888286495435509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_24
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 5
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce6f88ecf6c90fe0800000000000000
+      internalID: -1222227034318606649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_25
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c668c6687a5828b0800000000000000
+      internalID: -5176788298495400253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_26
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 5
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25bd6e789757e5e60800000000000000
+      internalID: 7952923156814420818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_27
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 4
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672e729f993894000800000000000000
+      internalID: 20692370633253494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_28
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 5
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cbbb1c8954504b20800000000000000
+      internalID: 3116583685719833538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_29
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b56042b5ecb8790800000000000000
+      internalID: -7526695461377909911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_30
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 5
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd9b47a49b9fd7e0800000000000000
+      internalID: -1738499868377506361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_31
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 4
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e592aa0417d450990800000000000000
+      internalID: -7420439662211487394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_32
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 5
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 167e5e981fae86c00800000000000000
+      internalID: 894222849154606945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_33
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 2
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 989896b7c0b822370800000000000000
+      internalID: 8296346349296257417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_13_DoctorSurgeon_hair_0_34
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 3
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78ea990b61b8c4e0800000000000000
+      internalID: -1961122564439086979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Customer_13_DoctorSurgeon_hair_0_0: 1903052069322252868
+      Customer_13_DoctorSurgeon_hair_0_1: 2544181733164211243
+      Customer_13_DoctorSurgeon_hair_0_10: -35157323928918717
+      Customer_13_DoctorSurgeon_hair_0_11: 4930068162749631306
+      Customer_13_DoctorSurgeon_hair_0_12: 4566258583504938713
+      Customer_13_DoctorSurgeon_hair_0_13: -9057231087954507396
+      Customer_13_DoctorSurgeon_hair_0_14: 7245391654499368436
+      Customer_13_DoctorSurgeon_hair_0_15: -194569450498412783
+      Customer_13_DoctorSurgeon_hair_0_16: 5438445970745895728
+      Customer_13_DoctorSurgeon_hair_0_17: -8312747642258570444
+      Customer_13_DoctorSurgeon_hair_0_18: -9082591940064014642
+      Customer_13_DoctorSurgeon_hair_0_19: 4733675008638470890
+      Customer_13_DoctorSurgeon_hair_0_2: -4015259655959562103
+      Customer_13_DoctorSurgeon_hair_0_20: -3248955273191541566
+      Customer_13_DoctorSurgeon_hair_0_21: 8367822454333597673
+      Customer_13_DoctorSurgeon_hair_0_22: 4626360701926565221
+      Customer_13_DoctorSurgeon_hair_0_23: -6528888286495435509
+      Customer_13_DoctorSurgeon_hair_0_24: -1222227034318606649
+      Customer_13_DoctorSurgeon_hair_0_25: -5176788298495400253
+      Customer_13_DoctorSurgeon_hair_0_26: 7952923156814420818
+      Customer_13_DoctorSurgeon_hair_0_27: 20692370633253494
+      Customer_13_DoctorSurgeon_hair_0_28: 3116583685719833538
+      Customer_13_DoctorSurgeon_hair_0_29: -7526695461377909911
+      Customer_13_DoctorSurgeon_hair_0_3: 9098967190718051993
+      Customer_13_DoctorSurgeon_hair_0_30: -1738499868377506361
+      Customer_13_DoctorSurgeon_hair_0_31: -7420439662211487394
+      Customer_13_DoctorSurgeon_hair_0_32: 894222849154606945
+      Customer_13_DoctorSurgeon_hair_0_33: 8296346349296257417
+      Customer_13_DoctorSurgeon_hair_0_34: -1961122564439086979
+      Customer_13_DoctorSurgeon_hair_0_4: 919000467286799497
+      Customer_13_DoctorSurgeon_hair_0_5: 5876190010208373366
+      Customer_13_DoctorSurgeon_hair_0_6: -8538925198724638984
+      Customer_13_DoctorSurgeon_hair_0_7: 2800718419141239922
+      Customer_13_DoctorSurgeon_hair_0_8: -8118355554676037558
+      Customer_13_DoctorSurgeon_hair_0_9: -1886860586505482001
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

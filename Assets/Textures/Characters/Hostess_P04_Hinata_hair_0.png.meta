@@ -1,0 +1,496 @@
+fileFormatVersion: 2
+guid: 607687e3d185b354384673402fe68c2a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4752685251318353747
+    second: Hostess_P04_Hinata_hair_0_0
+  - first:
+      213: -9012391915381538752
+    second: Hostess_P04_Hinata_hair_0_1
+  - first:
+      213: -2040841971895794700
+    second: Hostess_P04_Hinata_hair_0_2
+  - first:
+      213: -3667577099018652677
+    second: Hostess_P04_Hinata_hair_0_3
+  - first:
+      213: 2033733686099290454
+    second: Hostess_P04_Hinata_hair_0_4
+  - first:
+      213: -8445061734831874704
+    second: Hostess_P04_Hinata_hair_0_5
+  - first:
+      213: 2345556665236385342
+    second: Hostess_P04_Hinata_hair_0_6
+  - first:
+      213: 5242056043911942482
+    second: Hostess_P04_Hinata_hair_0_7
+  - first:
+      213: -5066183184142968252
+    second: Hostess_P04_Hinata_hair_0_8
+  - first:
+      213: 6340731520604798298
+    second: Hostess_P04_Hinata_hair_0_9
+  - first:
+      213: 8151281128080206999
+    second: Hostess_P04_Hinata_hair_0_10
+  - first:
+      213: -8411656472013332379
+    second: Hostess_P04_Hinata_hair_0_11
+  - first:
+      213: -364965923174463370
+    second: Hostess_P04_Hinata_hair_0_12
+  - first:
+      213: 2976574599139278362
+    second: Hostess_P04_Hinata_hair_0_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 978
+        width: 393
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da07ee9d1f11b0eb0800000000000000
+      internalID: -4752685251318353747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_1
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 899
+        width: 429
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040c41b7d4d8de280800000000000000
+      internalID: -9012391915381538752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_2
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 1002
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f381761a097da3e0800000000000000
+      internalID: -2040841971895794700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_3
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 1002
+        width: 34
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3b2a26f062a1dc0800000000000000
+      internalID: -3667577099018652677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_4
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 1003
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659a1b72306493c10800000000000000
+      internalID: 2033733686099290454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_5
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1002
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d1a15981d1dca80800000000000000
+      internalID: -8445061734831874704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_6
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 1002
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ee6f71c571d8020800000000000000
+      internalID: 2345556665236385342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_7
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 1002
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2519f06c2368fb840800000000000000
+      internalID: 5242056043911942482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_8
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 1003
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44ad91e5c3d41b9b0800000000000000
+      internalID: -5066183184142968252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_9
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 1002
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d75cd29bdcef750800000000000000
+      internalID: 6340731520604798298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_10
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 1002
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ce097affa2f1170800000000000000
+      internalID: 8151281128080206999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_11
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 1000
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 560a70d610bc34b80800000000000000
+      internalID: -8411656472013332379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_12
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 0
+        width: 1004
+        height: 981
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67840123d616feaf0800000000000000
+      internalID: -364965923174463370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hostess_P04_Hinata_hair_0_13
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 32
+        width: 88
+        height: 466
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1eb52dc3daee4920800000000000000
+      internalID: 2976574599139278362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hostess_P04_Hinata_hair_0_0: -4752685251318353747
+      Hostess_P04_Hinata_hair_0_1: -9012391915381538752
+      Hostess_P04_Hinata_hair_0_10: 8151281128080206999
+      Hostess_P04_Hinata_hair_0_11: -8411656472013332379
+      Hostess_P04_Hinata_hair_0_12: -364965923174463370
+      Hostess_P04_Hinata_hair_0_13: 2976574599139278362
+      Hostess_P04_Hinata_hair_0_2: -2040841971895794700
+      Hostess_P04_Hinata_hair_0_3: -3667577099018652677
+      Hostess_P04_Hinata_hair_0_4: 2033733686099290454
+      Hostess_P04_Hinata_hair_0_5: -8445061734831874704
+      Hostess_P04_Hinata_hair_0_6: 2345556665236385342
+      Hostess_P04_Hinata_hair_0_7: 5242056043911942482
+      Hostess_P04_Hinata_hair_0_8: -5066183184142968252
+      Hostess_P04_Hinata_hair_0_9: 6340731520604798298
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

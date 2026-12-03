@@ -1,0 +1,2524 @@
+fileFormatVersion: 2
+guid: b847e61425bcdd140826d5a380ac51fd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4509952785672960030
+    second: Waiter_MPFB_hair_0_0
+  - first:
+      213: -9082715656000540374
+    second: Waiter_MPFB_hair_0_1
+  - first:
+      213: 6839954296894038376
+    second: Waiter_MPFB_hair_0_2
+  - first:
+      213: 8725854475556849853
+    second: Waiter_MPFB_hair_0_3
+  - first:
+      213: 2055906010879326968
+    second: Waiter_MPFB_hair_0_4
+  - first:
+      213: -4927007248072353336
+    second: Waiter_MPFB_hair_0_5
+  - first:
+      213: -2651272455944176125
+    second: Waiter_MPFB_hair_0_6
+  - first:
+      213: -6542319540927576995
+    second: Waiter_MPFB_hair_0_7
+  - first:
+      213: -5577250432693533966
+    second: Waiter_MPFB_hair_0_8
+  - first:
+      213: 7402127635963054053
+    second: Waiter_MPFB_hair_0_9
+  - first:
+      213: -2867820663083220318
+    second: Waiter_MPFB_hair_0_10
+  - first:
+      213: -7611805111282174467
+    second: Waiter_MPFB_hair_0_11
+  - first:
+      213: -971019425459717489
+    second: Waiter_MPFB_hair_0_12
+  - first:
+      213: -8573880016178607865
+    second: Waiter_MPFB_hair_0_13
+  - first:
+      213: -6673717078144336097
+    second: Waiter_MPFB_hair_0_14
+  - first:
+      213: 6071901240811787296
+    second: Waiter_MPFB_hair_0_15
+  - first:
+      213: 2758026560775748339
+    second: Waiter_MPFB_hair_0_16
+  - first:
+      213: 1333699788802479916
+    second: Waiter_MPFB_hair_0_17
+  - first:
+      213: 3013307378523624008
+    second: Waiter_MPFB_hair_0_18
+  - first:
+      213: 3047116101817615920
+    second: Waiter_MPFB_hair_0_19
+  - first:
+      213: 4521895900832315742
+    second: Waiter_MPFB_hair_0_20
+  - first:
+      213: -2892923551674746404
+    second: Waiter_MPFB_hair_0_21
+  - first:
+      213: -1486109304358786672
+    second: Waiter_MPFB_hair_0_22
+  - first:
+      213: -6256178234731491674
+    second: Waiter_MPFB_hair_0_23
+  - first:
+      213: -8855652956403041182
+    second: Waiter_MPFB_hair_0_24
+  - first:
+      213: -7445173978012867746
+    second: Waiter_MPFB_hair_0_25
+  - first:
+      213: 7890941716837515411
+    second: Waiter_MPFB_hair_0_26
+  - first:
+      213: 208941272148415037
+    second: Waiter_MPFB_hair_0_27
+  - first:
+      213: 6164337925619836098
+    second: Waiter_MPFB_hair_0_28
+  - first:
+      213: 1020617822662281329
+    second: Waiter_MPFB_hair_0_29
+  - first:
+      213: -3837012388718380139
+    second: Waiter_MPFB_hair_0_30
+  - first:
+      213: 6823759064792594457
+    second: Waiter_MPFB_hair_0_31
+  - first:
+      213: 1968623795752547917
+    second: Waiter_MPFB_hair_0_32
+  - first:
+      213: 4844922707837679892
+    second: Waiter_MPFB_hair_0_33
+  - first:
+      213: 4083918733086509781
+    second: Waiter_MPFB_hair_0_34
+  - first:
+      213: -948769903692641861
+    second: Waiter_MPFB_hair_0_35
+  - first:
+      213: -2467084476354842507
+    second: Waiter_MPFB_hair_0_36
+  - first:
+      213: -3000458315399745463
+    second: Waiter_MPFB_hair_0_37
+  - first:
+      213: 7959944289273411274
+    second: Waiter_MPFB_hair_0_38
+  - first:
+      213: -8288726725689013880
+    second: Waiter_MPFB_hair_0_39
+  - first:
+      213: -6443830602581223937
+    second: Waiter_MPFB_hair_0_40
+  - first:
+      213: 2963602279883024898
+    second: Waiter_MPFB_hair_0_41
+  - first:
+      213: -3055554478957064801
+    second: Waiter_MPFB_hair_0_42
+  - first:
+      213: 4201892269931235889
+    second: Waiter_MPFB_hair_0_43
+  - first:
+      213: 3011208362616046653
+    second: Waiter_MPFB_hair_0_44
+  - first:
+      213: 6012323068576291865
+    second: Waiter_MPFB_hair_0_45
+  - first:
+      213: 1123558856360828879
+    second: Waiter_MPFB_hair_0_46
+  - first:
+      213: 7070592817909792286
+    second: Waiter_MPFB_hair_0_47
+  - first:
+      213: 1054317223967037111
+    second: Waiter_MPFB_hair_0_48
+  - first:
+      213: 7804157956748266488
+    second: Waiter_MPFB_hair_0_49
+  - first:
+      213: 4677933912158940048
+    second: Waiter_MPFB_hair_0_50
+  - first:
+      213: 4999105064532585231
+    second: Waiter_MPFB_hair_0_51
+  - first:
+      213: -6667737089008019790
+    second: Waiter_MPFB_hair_0_52
+  - first:
+      213: -7251071409027472456
+    second: Waiter_MPFB_hair_0_53
+  - first:
+      213: -1010252694370449105
+    second: Waiter_MPFB_hair_0_54
+  - first:
+      213: 8564505745210341384
+    second: Waiter_MPFB_hair_0_55
+  - first:
+      213: 3477095301615328098
+    second: Waiter_MPFB_hair_0_56
+  - first:
+      213: -2649133238990959181
+    second: Waiter_MPFB_hair_0_57
+  - first:
+      213: -402926095202839299
+    second: Waiter_MPFB_hair_0_58
+  - first:
+      213: -1027467634937635714
+    second: Waiter_MPFB_hair_0_59
+  - first:
+      213: -8196896109793820073
+    second: Waiter_MPFB_hair_0_60
+  - first:
+      213: 3985453908055508634
+    second: Waiter_MPFB_hair_0_61
+  - first:
+      213: 2149370892158423023
+    second: Waiter_MPFB_hair_0_62
+  - first:
+      213: 7793829329342942044
+    second: Waiter_MPFB_hair_0_63
+  - first:
+      213: 8428817288215683913
+    second: Waiter_MPFB_hair_0_64
+  - first:
+      213: -4416005132545857697
+    second: Waiter_MPFB_hair_0_65
+  - first:
+      213: 6993114627208018961
+    second: Waiter_MPFB_hair_0_66
+  - first:
+      213: 4249102579706300490
+    second: Waiter_MPFB_hair_0_67
+  - first:
+      213: 8752924738311486870
+    second: Waiter_MPFB_hair_0_68
+  - first:
+      213: -658352116803867215
+    second: Waiter_MPFB_hair_0_69
+  - first:
+      213: 6635505558674420197
+    second: Waiter_MPFB_hair_0_70
+  - first:
+      213: -884322316617481622
+    second: Waiter_MPFB_hair_0_71
+  - first:
+      213: -4147296563895038759
+    second: Waiter_MPFB_hair_0_72
+  - first:
+      213: -534575845532752707
+    second: Waiter_MPFB_hair_0_73
+  - first:
+      213: -1553001183840824408
+    second: Waiter_MPFB_hair_0_74
+  - first:
+      213: -1761448598862963583
+    second: Waiter_MPFB_hair_0_75
+  - first:
+      213: 3834420040214797684
+    second: Waiter_MPFB_hair_0_76
+  - first:
+      213: 7405805822830677359
+    second: Waiter_MPFB_hair_0_77
+  - first:
+      213: 66162814119146821
+    second: Waiter_MPFB_hair_0_78
+  - first:
+      213: -4036048570766256151
+    second: Waiter_MPFB_hair_0_79
+  - first:
+      213: -4592417652956841786
+    second: Waiter_MPFB_hair_0_80
+  - first:
+      213: -2088797657084208115
+    second: Waiter_MPFB_hair_0_81
+  - first:
+      213: -5465906069178191501
+    second: Waiter_MPFB_hair_0_82
+  - first:
+      213: 9091021249651314589
+    second: Waiter_MPFB_hair_0_83
+  - first:
+      213: 1943648287478889339
+    second: Waiter_MPFB_hair_0_84
+  - first:
+      213: -6978664569829233044
+    second: Waiter_MPFB_hair_0_85
+  - first:
+      213: -1855160248974350416
+    second: Waiter_MPFB_hair_0_86
+  - first:
+      213: -7912571041796669837
+    second: Waiter_MPFB_hair_0_87
+  - first:
+      213: -77186426043583156
+    second: Waiter_MPFB_hair_0_88
+  - first:
+      213: -6524753053893751193
+    second: Waiter_MPFB_hair_0_89
+  - first:
+      213: -1122026361654244911
+    second: Waiter_MPFB_hair_0_90
+  - first:
+      213: 2651916020768733702
+    second: Waiter_MPFB_hair_0_91
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1922
+        width: 642
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e70e2016dd6961c0800000000000000
+      internalID: -4509952785672960030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_1
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 846
+        width: 1506
+        height: 1202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a217530bb36b3f180800000000000000
+      internalID: -9082715656000540374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_2
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1856
+        width: 129
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861a64281366cee50800000000000000
+      internalID: 6839954296894038376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_3
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 1989
+        width: 98
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db88159f966781970800000000000000
+      internalID: 8725854475556849853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_4
+      rect:
+        serializedVersion: 2
+        x: 1621
+        y: 1931
+        width: 107
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fa7d0ecf9b088c10800000000000000
+      internalID: 2055906010879326968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_5
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 1736
+        width: 308
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c95fd42301cf9bb0800000000000000
+      internalID: -4927007248072353336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_6
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 1987
+        width: 99
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e7ba49fb9c43bd0800000000000000
+      internalID: -2651272455944176125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_7
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 1899
+        width: 190
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d544aeb4a030535a0800000000000000
+      internalID: -6542319540927576995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_8
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 1673
+        width: 298
+        height: 214
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f288efe740a992b0800000000000000
+      internalID: -5577250432693533966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_9
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 1883
+        width: 119
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e70ea3edd3a9b660800000000000000
+      internalID: 7402127635963054053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_10
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 1846
+        width: 174
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a246612d447338d0800000000000000
+      internalID: -2867820663083220318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_11
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 1677
+        width: 128
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df5f582949f6d5690800000000000000
+      internalID: -7611805111282174467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_12
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 1687
+        width: 193
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a387b2afe3682f0800000000000000
+      internalID: -971019425459717489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_13
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 1736
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7098ad83d85730980800000000000000
+      internalID: -8573880016178607865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_14
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1537
+        width: 321
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1fbfb12da13263a0800000000000000
+      internalID: -6673717078144336097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_15
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 1617
+        width: 248
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02417d9120ab34450800000000000000
+      internalID: 6071901240811787296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_16
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 1586
+        width: 115
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa712c5b8a764620800000000000000
+      internalID: 2758026560775748339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_17
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 1626
+        width: 93
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27d59444e0428210800000000000000
+      internalID: 1333699788802479916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_18
+      rect:
+        serializedVersion: 2
+        x: 1764
+        y: 1542
+        width: 226
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842d6f7781b61d920800000000000000
+      internalID: 3013307378523624008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_19
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1453
+        width: 137
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 036463643f7894a20800000000000000
+      internalID: 3047116101817615920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_20
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 1465
+        width: 444
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59b7602d5001ce30800000000000000
+      internalID: 4521895900832315742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_21
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1155
+        width: 376
+        height: 301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd9b01c6b554ad7d0800000000000000
+      internalID: -2892923551674746404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_22
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 1363
+        width: 228
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099aa402677406be0800000000000000
+      internalID: -1486109304358786672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_23
+      rect:
+        serializedVersion: 2
+        x: 1819
+        y: 1248
+        width: 52
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae8c4bca079d29a0800000000000000
+      internalID: -6256178234731491674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_24
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 1312
+        width: 101
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c757f2e866a1580800000000000000
+      internalID: -8855652956403041182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_25
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 1149
+        width: 63
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e53af8596bd6da890800000000000000
+      internalID: -7445173978012867746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_26
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 1149
+        width: 274
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3904967fea1428d60800000000000000
+      internalID: 7890941716837515411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_27
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 1247
+        width: 141
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d321351eafe46e200800000000000000
+      internalID: 208941272148415037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_28
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 1149
+        width: 139
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4e90ceea02c8550800000000000000
+      internalID: 6164337925619836098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_29
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1065
+        width: 190
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178c7339086f92e00800000000000000
+      internalID: 1020617822662281329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_30
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 963
+        width: 178
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bfaa3df8130cac0800000000000000
+      internalID: -3837012388718380139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_31
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 998
+        width: 289
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91870d137bcd2be50800000000000000
+      internalID: 6823759064792594457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_32
+      rect:
+        serializedVersion: 2
+        x: 1751
+        y: 976
+        width: 238
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46363a79e4f15b10800000000000000
+      internalID: 1968623795752547917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_33
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 1051
+        width: 87
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41973e4888f9c3340800000000000000
+      internalID: 4844922707837679892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 1426
+        height: 934
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da4f21437efca830800000000000000
+      internalID: 4083918733086509781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_35
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 810
+        width: 211
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb981d4acca45d2f0800000000000000
+      internalID: -948769903692641861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_36
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 810
+        width: 228
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5703dfb6db723cdd0800000000000000
+      internalID: -2467084476354842507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_37
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 874
+        width: 130
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9403b3b2f0b3c56d0800000000000000
+      internalID: -3000458315399745463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_38
+      rect:
+        serializedVersion: 2
+        x: 1905
+        y: 874
+        width: 93
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac67a025827677e60800000000000000
+      internalID: 7959944289273411274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_39
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 928
+        width: 92
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889050365f688fc80800000000000000
+      internalID: -8288726725689013880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_40
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 591
+        width: 114
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff5da54353ae296a0800000000000000
+      internalID: -6443830602581223937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_41
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 811
+        width: 173
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a27fb5294d02920800000000000000
+      internalID: 2963602279883024898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_42
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 517
+        width: 402
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9d09e1f36d7895d0800000000000000
+      internalID: -3055554478957064801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_43
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 746
+        width: 259
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a06b5c1ce105a30800000000000000
+      internalID: 4201892269931235889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_44
+      rect:
+        serializedVersion: 2
+        x: 1678
+        y: 610
+        width: 192
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d344a6e3d06f9c920800000000000000
+      internalID: 3011208362616046653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_45
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 610
+        width: 181
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91c5069e9ff007350800000000000000
+      internalID: 6012323068576291865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_46
+      rect:
+        serializedVersion: 2
+        x: 1874
+        y: 746
+        width: 85
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf91a5b3dea79f00800000000000000
+      internalID: 1123558856360828879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_47
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 746
+        width: 84
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ef0fec4bacf1260800000000000000
+      internalID: 7070592817909792286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_48
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 695
+        width: 76
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6912fddefa1ae00800000000000000
+      internalID: 1054317223967037111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_49
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 537
+        width: 103
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fbc40f3050fd4c60800000000000000
+      internalID: 7804157956748266488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_50
+      rect:
+        serializedVersion: 2
+        x: 1932
+        y: 537
+        width: 82
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09bacfcbb1c5be040800000000000000
+      internalID: 4677933912158940048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_51
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 216
+        width: 200
+        height: 293
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0b225ed193606540800000000000000
+      internalID: 4999105064532585231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_52
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 409
+        width: 265
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b6daf9d1707773a0800000000000000
+      internalID: -6667737089008019790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_53
+      rect:
+        serializedVersion: 2
+        x: 1885
+        y: 459
+        width: 101
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b32de7a8f40f5b90800000000000000
+      internalID: -7251071409027472456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_54
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 340
+        width: 117
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f290baae68cdaf1f0800000000000000
+      internalID: -1010252694370449105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_55
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 269
+        width: 155
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808fd0c399c3bd670800000000000000
+      internalID: 8564505745210341384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_56
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 410
+        width: 101
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b16fe11cf114030800000000000000
+      internalID: 3477095301615328098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_57
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 315
+        width: 49
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd8347da536c3bd0800000000000000
+      internalID: -2649133238990959181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_58
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 299
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df413b8e9d4886af0800000000000000
+      internalID: -402926095202839299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_59
+      rect:
+        serializedVersion: 2
+        x: 1437
+        y: 306
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7cd45931a3bdb1f0800000000000000
+      internalID: -1027467634937635714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_60
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 265
+        width: 183
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75245faca66ce3e80800000000000000
+      internalID: -8196896109793820073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_61
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 269
+        width: 94
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a96475aa63d2f4730800000000000000
+      internalID: 3985453908055508634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_62
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 0
+        width: 117
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fefcaa5407914dd10800000000000000
+      internalID: 2149370892158423023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_63
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 141
+        width: 378
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5bc1874b7e392c60800000000000000
+      internalID: 7793829329342942044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_64
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 63
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94364c47aac29f470800000000000000
+      internalID: 8428817288215683913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_65
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 0
+        width: 113
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f576d4c9ab237b2c0800000000000000
+      internalID: -4416005132545857697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_66
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 0
+        width: 79
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c725cc3b88c0160800000000000000
+      internalID: 6993114627208018961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_67
+      rect:
+        serializedVersion: 2
+        x: 1801
+        y: 0
+        width: 143
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4807959848d7fa30800000000000000
+      internalID: 4249102579706300490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_68
+      rect:
+        serializedVersion: 2
+        x: 1845
+        y: 82
+        width: 109
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69df8ccaca2a87970800000000000000
+      internalID: 8752924738311486870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_69
+      rect:
+        serializedVersion: 2
+        x: 1940
+        y: 0
+        width: 92
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd67c4ec301dd6f0800000000000000
+      internalID: -658352116803867215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_70
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 10
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e13be1362d061c50800000000000000
+      internalID: 6635505558674420197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_71
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 41
+        width: 37
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a628013d9814ab3f0800000000000000
+      internalID: -884322316617481622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_72
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 48
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc86da9fb7d176c0800000000000000
+      internalID: -4147296563895038759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_73
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4248dc91ec498f0800000000000000
+      internalID: -534575845532752707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_74
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 7
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a31865c6a1a27ae0800000000000000
+      internalID: -1553001183840824408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_75
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 26
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18cd9a6f4d31e87e0800000000000000
+      internalID: -1761448598862963583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_76
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 11
+        width: 40
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47d54a006b8963530800000000000000
+      internalID: 3834420040214797684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_77
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d87518825b6c660800000000000000
+      internalID: 7405805822830677359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_78
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54579e89abe0be000800000000000000
+      internalID: 66162814119146821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_79
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7114375331df7c0800000000000000
+      internalID: -4036048570766256151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_80
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8364fe9747440c0800000000000000
+      internalID: -4592417652956841786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_81
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 11
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0cd3d909991303e0800000000000000
+      internalID: -2088797657084208115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_82
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3717bf2c3633524b0800000000000000
+      internalID: -5465906069178191501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_83
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 11
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f8ef609abc92e70800000000000000
+      internalID: 9091021249651314589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_84
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 10
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7bb97fc1d939fa10800000000000000
+      internalID: 1943648287478889339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_85
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e69bc5c8dc62f90800000000000000
+      internalID: -6978664569829233044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_86
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b7657625952146e0800000000000000
+      internalID: -1855160248974350416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_87
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 11
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ebaa16f86e03290800000000000000
+      internalID: -7912571041796669837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_88
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45b03eba57cdeef0800000000000000
+      internalID: -77186426043583156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_89
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 10
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e8487caab6375a0800000000000000
+      internalID: -6524753053893751193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_90
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 11
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d989f408f2cd60f0800000000000000
+      internalID: -1122026361654244911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Waiter_MPFB_hair_0_91
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 5
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a7618029f7dc420800000000000000
+      internalID: 2651916020768733702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Waiter_MPFB_hair_0_0: -4509952785672960030
+      Waiter_MPFB_hair_0_1: -9082715656000540374
+      Waiter_MPFB_hair_0_10: -2867820663083220318
+      Waiter_MPFB_hair_0_11: -7611805111282174467
+      Waiter_MPFB_hair_0_12: -971019425459717489
+      Waiter_MPFB_hair_0_13: -8573880016178607865
+      Waiter_MPFB_hair_0_14: -6673717078144336097
+      Waiter_MPFB_hair_0_15: 6071901240811787296
+      Waiter_MPFB_hair_0_16: 2758026560775748339
+      Waiter_MPFB_hair_0_17: 1333699788802479916
+      Waiter_MPFB_hair_0_18: 3013307378523624008
+      Waiter_MPFB_hair_0_19: 3047116101817615920
+      Waiter_MPFB_hair_0_2: 6839954296894038376
+      Waiter_MPFB_hair_0_20: 4521895900832315742
+      Waiter_MPFB_hair_0_21: -2892923551674746404
+      Waiter_MPFB_hair_0_22: -1486109304358786672
+      Waiter_MPFB_hair_0_23: -6256178234731491674
+      Waiter_MPFB_hair_0_24: -8855652956403041182
+      Waiter_MPFB_hair_0_25: -7445173978012867746
+      Waiter_MPFB_hair_0_26: 7890941716837515411
+      Waiter_MPFB_hair_0_27: 208941272148415037
+      Waiter_MPFB_hair_0_28: 6164337925619836098
+      Waiter_MPFB_hair_0_29: 1020617822662281329
+      Waiter_MPFB_hair_0_3: 8725854475556849853
+      Waiter_MPFB_hair_0_30: -3837012388718380139
+      Waiter_MPFB_hair_0_31: 6823759064792594457
+      Waiter_MPFB_hair_0_32: 1968623795752547917
+      Waiter_MPFB_hair_0_33: 4844922707837679892
+      Waiter_MPFB_hair_0_34: 4083918733086509781
+      Waiter_MPFB_hair_0_35: -948769903692641861
+      Waiter_MPFB_hair_0_36: -2467084476354842507
+      Waiter_MPFB_hair_0_37: -3000458315399745463
+      Waiter_MPFB_hair_0_38: 7959944289273411274
+      Waiter_MPFB_hair_0_39: -8288726725689013880
+      Waiter_MPFB_hair_0_4: 2055906010879326968
+      Waiter_MPFB_hair_0_40: -6443830602581223937
+      Waiter_MPFB_hair_0_41: 2963602279883024898
+      Waiter_MPFB_hair_0_42: -3055554478957064801
+      Waiter_MPFB_hair_0_43: 4201892269931235889
+      Waiter_MPFB_hair_0_44: 3011208362616046653
+      Waiter_MPFB_hair_0_45: 6012323068576291865
+      Waiter_MPFB_hair_0_46: 1123558856360828879
+      Waiter_MPFB_hair_0_47: 7070592817909792286
+      Waiter_MPFB_hair_0_48: 1054317223967037111
+      Waiter_MPFB_hair_0_49: 7804157956748266488
+      Waiter_MPFB_hair_0_5: -4927007248072353336
+      Waiter_MPFB_hair_0_50: 4677933912158940048
+      Waiter_MPFB_hair_0_51: 4999105064532585231
+      Waiter_MPFB_hair_0_52: -6667737089008019790
+      Waiter_MPFB_hair_0_53: -7251071409027472456
+      Waiter_MPFB_hair_0_54: -1010252694370449105
+      Waiter_MPFB_hair_0_55: 8564505745210341384
+      Waiter_MPFB_hair_0_56: 3477095301615328098
+      Waiter_MPFB_hair_0_57: -2649133238990959181
+      Waiter_MPFB_hair_0_58: -402926095202839299
+      Waiter_MPFB_hair_0_59: -1027467634937635714
+      Waiter_MPFB_hair_0_6: -2651272455944176125
+      Waiter_MPFB_hair_0_60: -8196896109793820073
+      Waiter_MPFB_hair_0_61: 3985453908055508634
+      Waiter_MPFB_hair_0_62: 2149370892158423023
+      Waiter_MPFB_hair_0_63: 7793829329342942044
+      Waiter_MPFB_hair_0_64: 8428817288215683913
+      Waiter_MPFB_hair_0_65: -4416005132545857697
+      Waiter_MPFB_hair_0_66: 6993114627208018961
+      Waiter_MPFB_hair_0_67: 4249102579706300490
+      Waiter_MPFB_hair_0_68: 8752924738311486870
+      Waiter_MPFB_hair_0_69: -658352116803867215
+      Waiter_MPFB_hair_0_7: -6542319540927576995
+      Waiter_MPFB_hair_0_70: 6635505558674420197
+      Waiter_MPFB_hair_0_71: -884322316617481622
+      Waiter_MPFB_hair_0_72: -4147296563895038759
+      Waiter_MPFB_hair_0_73: -534575845532752707
+      Waiter_MPFB_hair_0_74: -1553001183840824408
+      Waiter_MPFB_hair_0_75: -1761448598862963583
+      Waiter_MPFB_hair_0_76: 3834420040214797684
+      Waiter_MPFB_hair_0_77: 7405805822830677359
+      Waiter_MPFB_hair_0_78: 66162814119146821
+      Waiter_MPFB_hair_0_79: -4036048570766256151
+      Waiter_MPFB_hair_0_8: -5577250432693533966
+      Waiter_MPFB_hair_0_80: -4592417652956841786
+      Waiter_MPFB_hair_0_81: -2088797657084208115
+      Waiter_MPFB_hair_0_82: -5465906069178191501
+      Waiter_MPFB_hair_0_83: 9091021249651314589
+      Waiter_MPFB_hair_0_84: 1943648287478889339
+      Waiter_MPFB_hair_0_85: -6978664569829233044
+      Waiter_MPFB_hair_0_86: -1855160248974350416
+      Waiter_MPFB_hair_0_87: -7912571041796669837
+      Waiter_MPFB_hair_0_88: -77186426043583156
+      Waiter_MPFB_hair_0_89: -6524753053893751193
+      Waiter_MPFB_hair_0_9: 7402127635963054053
+      Waiter_MPFB_hair_0_90: -1122026361654244911
+      Waiter_MPFB_hair_0_91: 2651916020768733702
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
