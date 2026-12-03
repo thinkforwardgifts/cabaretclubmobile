@@ -103,20 +103,19 @@ Shader "CabaretClub/URP/AnimeEnv"
                 half cel = smoothstep(_ShadowThreshold - _ShadowSmooth, _ShadowThreshold + _ShadowSmooth, NdotL);
                 half3 litCol = lerp(albedo * _ShadowTint.rgb, albedo * mainLight.color, cel);
 
-                // Warm cabaret practical booth/bar/stage point lights with smooth cel pools (no strobing specular!)
+                // Warm cabaret practical booth/bar/stage point lights with smooth wrap lighting (zero light-limit popping or strobing!)
                 #ifdef _ADDITIONAL_LIGHTS
                 uint lightCount = GetAdditionalLightsCount();
                 for (uint i = 0u; i < lightCount; ++i)
                 {
                     Light addL = GetAdditionalLight(i, IN.positionWS);
-                    half aNdotL = dot(N, normalize(addL.direction));
-                    half aCel = smoothstep(-0.20, 0.45, aNdotL);
+                    half aWrap = saturate(dot(N, normalize(addL.direction)) * 0.5 + 0.5);
                     half atten = saturate(addL.distanceAttenuation);
-                    litCol += albedo * addL.color * (atten * aCel * 0.55);
+                    litCol += albedo * addL.color * (atten * aWrap * 0.35);
                 }
                 #endif
 
-                // Main stylized soft anime specular (steady main light only -> zero jitter/shimmer!)
+                // Soft steady anime specular from main light only (no giant moving floor ovals!)
                 float3 H = normalize(normalize(mainLight.direction) + V);
                 half spec = pow(saturate(dot(N, H)), _SpecSmooth) * _SpecStrength * cel;
                 litCol += spec * _SpecColor.rgb * mainLight.color;

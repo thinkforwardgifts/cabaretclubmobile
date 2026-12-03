@@ -2059,7 +2059,7 @@ namespace CabaretClub.Editor
                         }
                         else if (key.Contains("carpet") || key.Contains("floor") || key.Contains("aisle") || key.Contains("stage"))
                         {
-                            // Keep crimson-gold anime cabaret carpet rich and luminous (never pitch-black!)
+                            // Keep crimson-gold anime cabaret carpet rich, matte, and luminous (zero floor glare oval!)
                             nm.SetColor("_BaseColor", new Color(
                                 Mathf.Clamp01(baseCol.r * 1.45f),
                                 Mathf.Clamp01(baseCol.g * 1.30f),
@@ -2067,8 +2067,8 @@ namespace CabaretClub.Editor
                             nm.SetColor("_ShadowTint", new Color(0.62f, 0.36f, 0.44f, 1f));
                             nm.SetColor("_AmbientLift", new Color(0.36f, 0.16f, 0.22f, 1f));
                             nm.SetFloat("_ShadowSmooth", 0.24f);
-                            nm.SetFloat("_SpecStrength", 0.04f);
-                            nm.SetFloat("_RimStrength", 0.05f);
+                            nm.SetFloat("_SpecStrength", 0.0f);
+                            nm.SetFloat("_RimStrength", 0.0f);
                         }
                         else
                         {
