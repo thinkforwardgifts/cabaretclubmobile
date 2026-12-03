@@ -213,35 +213,48 @@ namespace CabaretClub.Customization
             Transform headBone = null, chestBone = null;
             foreach (var t in root.GetComponentsInChildren<Transform>(true))
             {
-                if (t.name == "head") headBone = t;
-                else if (t.name == "spine_03") chestBone = t;
+                if (t.name == "J_Bip_C_Head" || t.name == "head") headBone = t;
+                else if (t.name == "J_Bip_C_UpperChest" || t.name == "J_Bip_C_Chest" || t.name == "spine_03") chestBone = t;
             }
+            bool isVrm = headBone != null && headBone.name.StartsWith("J_Bip_");
 
             foreach (var r in root.GetComponentsInChildren<Renderer>(true))
             {
                 string rn = r.name.ToLower();
-                if (dress != null && rn.Contains("dress"))
-                    TintRenderer(r, Color.Lerp(Color.white, dress.primaryColor, 0.72f));
-                else if (hair != null && (rn.Contains("hair") || rn.Contains("eyebrow")))
-                    TintRenderer(r, Color.Lerp(Color.white, hair.primaryColor, 0.45f));
-                else if (makeup != null && rn.Contains("lip"))
-                    TintRenderer(r, makeup.primaryColor);
-                else if (rn.Contains("modular_acc_tiara"))
-                    r.enabled = false; // Replaced by real sculpted 3D Props3D/ mesh!
-                else if (rn.Contains("modular_acc_necklace"))
-                    r.enabled = false; // Replaced by real sculpted 3D Props3D/ mesh!
+                if (rn.Contains("modular_acc_tiara") || rn.Contains("modular_acc_necklace"))
+                {
+                    r.enabled = false;
+                    continue;
+                }
+
+                var mats = r.sharedMaterials;
+                for (int mi = 0; mi < mats.Length; mi++)
+                {
+                    if (mats[mi] == null) continue;
+                    string mn = mats[mi].name.ToLower();
+                    if (mn.Contains("skin") || mn.Contains("face") || mn.Contains("eye") || mn.Contains("lash"))
+                        continue;
+
+                    if (dress != null && (rn.Contains("dress") || mn.Contains("onepiece") || mn.Contains("dress") || mn.Contains("tops") || mn.Contains("skirt") || mn.Contains("cloth")))
+                        TintRendererSlot(r, mi, Color.Lerp(Color.white, dress.primaryColor, 0.72f));
+                    else if (hair != null && (rn.Contains("hair") || mn.Contains("hair") || mn.Contains("brow")))
+                        TintRendererSlot(r, mi, Color.Lerp(Color.white, hair.primaryColor, 0.48f));
+                    else if (makeup != null && (rn.Contains("lip") || mn.Contains("lip") || mn.Contains("mouth")))
+                        TintRendererSlot(r, mi, makeup.primaryColor);
+                }
             }
 
-            // Spawn real sculpted 3D GLB accessories from Resources/Props3D/ (zero primitive fallbacks!)
+            // Spawn real sculpted 3D GLB accessories from Resources/Props3D/ (VRM-aware orientation & offsets!)
+            Quaternion accRot = isVrm ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity;
             if (headBone != null)
             {
-                SwapSculptedProp(headBone, "Slot3D_Tiara",    tiara    != null ? MapPropPrefab(tiara.id)    : null, new Vector3(0f, 0.165f, 0.01f),   tiara    != null ? tiara.primaryColor    : Color.white);
-                SwapSculptedProp(headBone, "Slot3D_Glasses",  glasses  != null ? MapPropPrefab(glasses.id)  : null, new Vector3(0f, 0.072f, -0.098f), glasses  != null ? glasses.primaryColor  : Color.white);
-                SwapSculptedProp(headBone, "Slot3D_Earrings", earrings != null ? MapPropPrefab(earrings.id) : null, new Vector3(0f, 0.022f, -0.004f), earrings != null ? earrings.primaryColor : Color.white);
+                SwapSculptedProp(headBone, "Slot3D_Tiara",    tiara    != null ? MapPropPrefab(tiara.id)    : null, new Vector3(0f, 0.165f, isVrm ? -0.01f : 0.01f),   accRot, tiara    != null ? tiara.primaryColor    : Color.white);
+                SwapSculptedProp(headBone, "Slot3D_Glasses",  glasses  != null ? MapPropPrefab(glasses.id)  : null, new Vector3(0f, 0.080f, isVrm ? -0.095f : -0.098f), accRot, glasses  != null ? glasses.primaryColor  : Color.white);
+                SwapSculptedProp(headBone, "Slot3D_Earrings", earrings != null ? MapPropPrefab(earrings.id) : null, new Vector3(0f, 0.025f, isVrm ? 0.004f : -0.004f), accRot, earrings != null ? earrings.primaryColor : Color.white);
             }
             if (chestBone != null)
             {
-                SwapSculptedProp(chestBone, "Slot3D_Necklace", necklace != null ? MapPropPrefab(necklace.id) : null, new Vector3(0f, 0.072f, -0.01f), necklace != null ? necklace.primaryColor : Color.white);
+                SwapSculptedProp(chestBone, "Slot3D_Necklace", necklace != null ? MapPropPrefab(necklace.id) : null, new Vector3(0f, 0.072f, isVrm ? -0.01f : -0.01f), accRot, necklace != null ? necklace.primaryColor : Color.white);
             }
         }
 
@@ -266,7 +279,7 @@ namespace CabaretClub.Customization
             _ => null
         };
 
-        private static void SwapSculptedProp(Transform parent, string slotName, string resourcePath, Vector3 localPos, Color tint)
+        private static void SwapSculptedProp(Transform parent, string slotName, string resourcePath, Vector3 localPos, Quaternion localRot, Color tint)
         {
             var existing = parent.Find(slotName);
             if (existing != null) UnityEngine.Object.Destroy(existing.gameObject);
@@ -277,17 +290,17 @@ namespace CabaretClub.Customization
             var inst = UnityEngine.Object.Instantiate(prefab, parent, false);
             inst.name = slotName;
             inst.transform.localPosition = localPos;
-            inst.transform.localRotation = Quaternion.identity;
+            inst.transform.localRotation = localRot;
             inst.transform.localScale = Vector3.one;
             foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
-                TintRenderer(r, tint);
+                TintRendererSlot(r, 0, tint);
         }
 
-        private static void TintRenderer(Renderer r, Color col)
+        private static void TintRendererSlot(Renderer r, int slotIdx, Color col)
         {
-            r.GetPropertyBlock(_mpb, 0);
+            r.GetPropertyBlock(_mpb, slotIdx);
             _mpb.SetColor(BaseColorId, col);
-            r.SetPropertyBlock(_mpb, 0);
+            r.SetPropertyBlock(_mpb, slotIdx);
         }
 
         private static void BuildCatalog()

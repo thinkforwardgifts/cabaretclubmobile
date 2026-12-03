@@ -208,22 +208,26 @@ namespace CabaretClub.Floor
         private static readonly int BaseColorPropId = Shader.PropertyToID("_BaseColor");
 
         /// <summary>
-        /// Zero-GC per-mesh suit tinting via MaterialPropertyBlock.
-        /// Tints ONLY the tailored 3D suit jacket & trousers, preserving crisp white shirt, silk tie, hair, and natural skin!
+        /// Zero-GC per-material suit tinting via MaterialPropertyBlock (works on VRoid .glb sub-materials).
+        /// Tints ONLY suit jacket/trousers materials while preserving skin, face, eyes, hair, and shirt.
         /// </summary>
         public void ApplySuitColor(Color suitColor)
         {
             if (suitMpb == null) suitMpb = new MaterialPropertyBlock();
-            // Gentle tint so crisp MakeHuman white dress shirts, silk ties & pinstripe wool textures stay vibrant!
-            Color gentleTint = Color.Lerp(Color.white, suitColor, 0.22f);
+            Color gentleTint = Color.Lerp(Color.white, suitColor, 0.35f);
             foreach (var r in GetComponentsInChildren<Renderer>(true))
             {
                 string rn = r.name.ToLower();
-                if (!rn.Contains("suit")) continue;
                 var mats = r.sharedMaterials;
                 for (int mi = 0; mi < mats.Length; mi++)
                 {
                     if (mats[mi] == null) continue;
+                    string mn = mats[mi].name.ToLower();
+                    if (mn.Contains("skin") || mn.Contains("face") || mn.Contains("eye") || mn.Contains("hair") || mn.Contains("brow") || mn.Contains("lash"))
+                        continue;
+                    bool isSuitMat = rn.Contains("suit") || mn.Contains("suit") || mn.Contains("tops") || mn.Contains("bottoms") || mn.Contains("cloth") || mn.Contains("coat") || mn.Contains("jacket");
+                    if (!isSuitMat) continue;
+
                     r.GetPropertyBlock(suitMpb, mi);
                     suitMpb.SetColor(BaseColorPropId, gentleTint);
                     r.SetPropertyBlock(suitMpb, mi);
@@ -232,27 +236,36 @@ namespace CabaretClub.Floor
         }
 
         /// <summary>
-        /// Applies per-hostess signature 3D dress & hair color via MaterialPropertyBlock (preserves MakeHuman textures & speculars).
+        /// Applies per-hostess signature 3D dress & hair color via MaterialPropertyBlock (works on VRoid .glb sub-materials).
         /// </summary>
         public void ApplyHostessLook(Color dressColor, Color hairColor)
         {
             if (suitMpb == null) suitMpb = new MaterialPropertyBlock();
             Color dressTint = Color.Lerp(Color.white, dressColor, 0.65f);
-            Color hairTint  = Color.Lerp(Color.white, hairColor, 0.35f);
+            Color hairTint  = Color.Lerp(Color.white, hairColor, 0.42f);
             foreach (var r in GetComponentsInChildren<Renderer>(true))
             {
                 string rn = r.name.ToLower();
-                if (rn.Contains("dress"))
+                var mats = r.sharedMaterials;
+                for (int mi = 0; mi < mats.Length; mi++)
                 {
-                    r.GetPropertyBlock(suitMpb, 0);
-                    suitMpb.SetColor(BaseColorPropId, dressTint);
-                    r.SetPropertyBlock(suitMpb, 0);
-                }
-                else if (rn.Contains("hair"))
-                {
-                    r.GetPropertyBlock(suitMpb, 0);
-                    suitMpb.SetColor(BaseColorPropId, hairTint);
-                    r.SetPropertyBlock(suitMpb, 0);
+                    if (mats[mi] == null) continue;
+                    string mn = mats[mi].name.ToLower();
+                    if (mn.Contains("skin") || mn.Contains("face") || mn.Contains("eye") || mn.Contains("lash"))
+                        continue;
+
+                    if (rn.Contains("dress") || mn.Contains("onepiece") || mn.Contains("dress") || mn.Contains("tops") || mn.Contains("skirt") || mn.Contains("cloth"))
+                    {
+                        r.GetPropertyBlock(suitMpb, mi);
+                        suitMpb.SetColor(BaseColorPropId, dressTint);
+                        r.SetPropertyBlock(suitMpb, mi);
+                    }
+                    else if (rn.Contains("hair") || mn.Contains("hair") || mn.Contains("brow"))
+                    {
+                        r.GetPropertyBlock(suitMpb, mi);
+                        suitMpb.SetColor(BaseColorPropId, hairTint);
+                        r.SetPropertyBlock(suitMpb, mi);
+                    }
                 }
             }
         }

@@ -1068,16 +1068,18 @@ namespace CabaretClub.Editor
                 if (duCtrl != null) duCtrl.targetHostessRoot = duHost;
             }
 
-            // Living 3D Animated MPFB2 Bartender behind the Hero Bar central mirror arch (white shirt, vest, bow tie, Bar_Idle!)
+            // Living 3D Anime Bartender behind the Hero Bar central mirror arch
             if (mpfbBartenderPrefab != null)
             {
                 var btInst = (GameObject)PrefabUtility.InstantiatePrefab(mpfbBartenderPrefab, room.transform);
                 btInst.name = "HeroBartender3D";
+                ApplyAnimeToonShader(btInst);
                 btInst.transform.localPosition = new Vector3(2.4f, 0.16f, 5.10f);
                 btInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-                var btAnim = btInst.GetComponent<Animator>();
-                if (btAnim == null) btAnim = btInst.AddComponent<Animator>();
-                btAnim.runtimeAnimatorController = bartenderCtrl;
+                btInst.transform.localScale = Vector3.one * 1.15f;
+                var btVrm = btInst.AddComponent<CabaretVrmPoseDriver>();
+                btVrm.isHostess = false;
+                btVrm.isStandingShowcase = true;
             }
 
             // Sculpted Hero Club Props: 4-Tier Champagne Tower, Brass Floor Menu Stand & Foyer Coat Rack
@@ -1113,28 +1115,32 @@ namespace CabaretClub.Editor
                 CreatePointLight(tcObj.transform, "TrophyCaseGlow", new Vector3(0f, 1.45f, -0.35f), new Color(1f, 0.85f, 0.40f), 2.4f, 3.2f);
             }
 
-            // Living 3D Club Staff: Tuxedo Floor Host (Waiter_MPFB) & Entrance Security Bouncer (Bouncer_MPFB)
+            // Living 3D Anime Club Staff: Tuxedo Floor Host & Entrance Security Bouncer
             var waiterPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.WaiterFbxPath);
             if (waiterPrefab != null)
             {
                 var wInst = (GameObject)PrefabUtility.InstantiatePrefab(waiterPrefab, room.transform);
                 wInst.name = "FoyerTuxedoHost3D";
+                ApplyAnimeToonShader(wInst);
                 wInst.transform.localPosition = new Vector3(6.55f, 0f, -0.55f);
                 wInst.transform.localRotation = Quaternion.Euler(0f, -110f, 0f);
-                var wAnim = wInst.GetComponent<Animator>();
-                if (wAnim == null) wAnim = wInst.AddComponent<Animator>();
-                wAnim.runtimeAnimatorController = CabaretAnimatorSetup.BuildOrLoadStaffController(CabaretAnimatorSetup.WaiterFbxPath, "CabaretWaiter3D");
+                wInst.transform.localScale = Vector3.one * 1.15f;
+                var wVrm = wInst.AddComponent<CabaretVrmPoseDriver>();
+                wVrm.isHostess = false;
+                wVrm.isStandingShowcase = true;
             }
             var bouncerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.BouncerFbxPath);
             if (bouncerPrefab != null)
             {
                 var bInst = (GameObject)PrefabUtility.InstantiatePrefab(bouncerPrefab, room.transform);
                 bInst.name = "EntranceBouncer3D";
+                ApplyAnimeToonShader(bInst);
                 bInst.transform.localPosition = new Vector3(7.45f, 0f, 1.05f);
                 bInst.transform.localRotation = Quaternion.Euler(0f, -125f, 0f);
-                var bAnim = bInst.GetComponent<Animator>();
-                if (bAnim == null) bAnim = bInst.AddComponent<Animator>();
-                bAnim.runtimeAnimatorController = CabaretAnimatorSetup.BuildOrLoadStaffController(CabaretAnimatorSetup.BouncerFbxPath, "CabaretBouncer3D");
+                bInst.transform.localScale = Vector3.one * 1.22f;
+                var bVrm = bInst.AddComponent<CabaretVrmPoseDriver>();
+                bVrm.isHostess = false;
+                bVrm.isStandingShowcase = true;
             }
 
             gm.tables = new List<TableController>();
@@ -2053,8 +2059,14 @@ namespace CabaretClub.Editor
                         }
                         else if (key.Contains("carpet") || key.Contains("floor") || key.Contains("aisle") || key.Contains("stage"))
                         {
-                            nm.SetColor("_ShadowTint", new Color(0.52f, 0.32f, 0.40f, 1f));
-                            nm.SetFloat("_ShadowSmooth", 0.22f);
+                            // Keep crimson-gold anime cabaret carpet rich and luminous (never pitch-black!)
+                            nm.SetColor("_BaseColor", new Color(
+                                Mathf.Clamp01(baseCol.r * 1.45f),
+                                Mathf.Clamp01(baseCol.g * 1.30f),
+                                Mathf.Clamp01(baseCol.b * 1.32f), 1f));
+                            nm.SetColor("_ShadowTint", new Color(0.62f, 0.36f, 0.44f, 1f));
+                            nm.SetColor("_AmbientLift", new Color(0.36f, 0.16f, 0.22f, 1f));
+                            nm.SetFloat("_ShadowSmooth", 0.24f);
                             nm.SetFloat("_SpecStrength", 0.04f);
                             nm.SetFloat("_RimStrength", 0.05f);
                         }

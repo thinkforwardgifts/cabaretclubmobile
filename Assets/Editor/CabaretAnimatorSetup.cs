@@ -16,9 +16,9 @@ namespace CabaretClub.Editor
         };
         public const string CustomerFbxPath  = "Assets/Models/Customers/Hero_Customer_Businessman.glb";
         public const string HostessFbxPath   = "Assets/Models/Hostesses/Hero_Hostess_Sakura.glb";
-        public const string BartenderFbxPath = "Assets/Models/Customers/Bartender_MPFB.fbx";
-        public const string WaiterFbxPath    = "Assets/Models/Customers/Waiter_MPFB.fbx";
-        public const string BouncerFbxPath   = "Assets/Models/Customers/Bouncer_MPFB.fbx";
+        public const string BartenderFbxPath = "Assets/Models/Customers/Hero_Customer_Businessman.glb";
+        public const string WaiterFbxPath    = "Assets/Models/Customers/Hero_Customer_Businessman.glb";
+        public const string BouncerFbxPath   = "Assets/Models/Customers/Hero_Customer_Businessman.glb";
 
         private static void ConfigureFbxClips(string fbxPath)
         {

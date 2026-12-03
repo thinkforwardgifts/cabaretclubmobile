@@ -44,17 +44,17 @@ namespace CabaretClub.Floor
             }
             else
             {
-                // Generic MPFB2 game_engine rig fallback (so glasses, drinking & eye contact work 100%!)
+                // Supports both VRM/VRoid (J_Bip_*) and legacy generic rigs
                 foreach (var t in GetComponentsInChildren<Transform>(true))
                 {
                     switch (t.name)
                     {
-                        case "spine_01":    spine = t; break;
-                        case "spine_03":    chest = t; break;
-                        case "neck_01":     neck = t; break;
-                        case "head":        head = t; break;
-                        case "upperarm_r":  rUpperArm = t; break;
-                        case "lowerarm_r":  rLowerArm = t; break;
+                        case "J_Bip_C_Spine":     case "spine_01":   spine = t; break;
+                        case "J_Bip_C_Chest":     case "spine_03":   chest = t; break;
+                        case "J_Bip_C_Neck":      case "neck_01":    neck = t; break;
+                        case "J_Bip_C_Head":      case "head":       head = t; break;
+                        case "J_Bip_R_UpperArm":  case "upperarm_r": rUpperArm = t; break;
+                        case "J_Bip_R_LowerArm":  case "lowerarm_r": rLowerArm = t; break;
                     }
                 }
             }
@@ -66,9 +66,9 @@ namespace CabaretClub.Floor
             drinkCooldown = Random.Range(5.5f, 10.5f);
             drinkPhase = -1f;
 
-            // Natural adult height variation (1.72m - 1.84m)
-            baseScaleY = customer.HeightScale;
-            transform.localScale = new Vector3(1f, baseScaleY, 1f);
+            // Uniform adult anime height variation (never squish X/Z!)
+            baseScaleY = Mathf.Clamp(customer.HeightScale, 0.94f, 1.06f);
+            transform.localScale = Vector3.one * (1.16f * baseScaleY);
 
             // Toggle glasses prop on Head bone if archetype wears glasses
             if (glassesInstance != null)
@@ -80,14 +80,17 @@ namespace CabaretClub.Floor
             if (glassesPrefab == null || head == null || glassesInstance != null) return;
             glassesInstance = Instantiate(glassesPrefab, head);
             glassesInstance.name = "ArchetypeGlasses";
-            glassesInstance.transform.localPosition = new Vector3(0f, 0.08f, 0.11f);
-            glassesInstance.transform.localRotation = Quaternion.identity;
+            bool isVrm = head.name.StartsWith("J_Bip_");
+            glassesInstance.transform.localPosition = isVrm ? new Vector3(0f, 0.085f, -0.095f) : new Vector3(0f, 0.08f, 0.11f);
+            glassesInstance.transform.localRotation = isVrm ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity;
             glassesInstance.transform.localScale = Vector3.one * 0.85f;
             glassesInstance.SetActive(false);
         }
 
         private void LateUpdate()
         {
+            // When CabaretVrmPoseDriver owns the VRM skeleton, avoid fighting over bone rotations
+            if (GetComponent<CabaretVrmPoseDriver>() != null) return;
             if (table == null || table.currentCustomer == null || table.isGuestWalkingIn) return;
             if (table.currentState == TableState.Empty) return;
 
