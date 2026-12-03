@@ -150,6 +150,7 @@ namespace CabaretClub.Audio
         public void PlayUiConfirm()    => Play(sfxUiConfirm, 0.72f);
         public void PlayUiTransition() => Play(sfxUiTransition, 0.50f);
         public void PlayFootstep()     => Play(sfxFootstep, 0.28f);
+        public void PlayGlassClink()   => Play(sfxGlassClink, 0.72f);
         public void PlaySeatSettle()   { Play(sfxFabricSeat, 0.36f); Play(sfxLeatherCreak, 0.30f); }
 
         private void Play(AudioClip clip, float vol)

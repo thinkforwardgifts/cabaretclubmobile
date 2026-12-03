@@ -143,7 +143,7 @@ namespace CabaretClub.Floor
 
             // Drive live 3D skeletal animations & conversational social facing for BOTH Customer and Hostess!
             bool fever = cachedGm != null && cachedGm.isFeverActive;
-            int seed = table.tableIndex;
+            int seed = table.tableNumber;
 
             if (customerMover != null && hasGuest)
             {
