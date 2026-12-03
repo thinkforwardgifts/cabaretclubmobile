@@ -80,9 +80,9 @@ namespace CabaretClub.Floor
                 float smooth = 1f - Mathf.Exp(-3.5f * Mathf.Min(Time.deltaTime, 0.05f));
                 if (titleEntranceHold)
                 {
-                    // Rock-steady Title Screen composition framing full-body anime ShowcaseHostess cleanly (zero camera shake!)
-                    Vector3 camPos = new Vector3(0f, 1.85f, -4.6f);
-                    Vector3 focus  = new Vector3(0f, 1.38f, 2.8f);
+                    // Rock-steady Title Screen framing: clickable 3D START GAME plaques in foreground + full anime Hostess & Bar in midground!
+                    Vector3 camPos = new Vector3(0f, 2.55f, -7.8f);
+                    Vector3 focus  = new Vector3(0f, 1.30f, 1.2f);
                     transform.position = Vector3.Lerp(transform.position, camPos, smooth);
                     transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(focus - transform.position), smooth);
                     return;
