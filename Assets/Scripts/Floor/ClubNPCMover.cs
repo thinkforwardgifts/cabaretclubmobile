@@ -56,17 +56,21 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // Customers walk visibly through the Grand Entrance doorway along clear aisles and AROUND the table into the open booth entry (NEVER through sofa backrests or tables!)
+            // Customers walk visibly through the Grand Entrance doorway along clear staggered lanes (never overlapping!)
             isSeated = false;
             isWalkingOut = false;
             bool isFrontRow = boothTransform.position.z < 0.0f;
-            float aisleZ = isFrontRow ? -3.75f : 0.55f;
-            float entryX = boothTransform.position.x - 0.96f; // Clean gap between left ottoman and sofa curve (avoids lamp pedestals!)
+            int laneSlot = Mathf.Abs(boothTransform.GetInstanceID()) % 3;
+            float laneZOffset = (laneSlot - 1) * 0.26f;
+            float staggerX = laneSlot * 0.72f;
+            float aisleZ = (isFrontRow ? -3.75f : 0.55f) + laneZOffset;
+            float entryX = boothTransform.position.x - 0.96f; // Clean gap between left ottoman and sofa curve
             float entryZ = boothTransform.position.z - 0.25f;
 
-            transform.position = new Vector3(entrancePos.x, 0f, aisleZ);
+            walkSpeed = 2.15f + (laneSlot * 0.18f);
+            transform.position = new Vector3(entrancePos.x + staggerX, 0f, aisleZ);
             transform.rotation = Quaternion.LookRotation(Vector3.left);
-            waypoints.Enqueue(new Vector3(entrancePos.x - 1.2f, 0f, aisleZ));
+            waypoints.Enqueue(new Vector3(entrancePos.x - 1.2f + staggerX * 0.35f, 0f, aisleZ));
             waypoints.Enqueue(new Vector3(entryX, seatTargetY, aisleZ));
             waypoints.Enqueue(new Vector3(entryX, seatTargetY, entryZ));
             waypoints.Enqueue(seatWorld);
