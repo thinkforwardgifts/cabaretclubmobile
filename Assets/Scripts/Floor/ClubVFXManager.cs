@@ -127,6 +127,7 @@ namespace CabaretClub.Floor
             var go = new GameObject(name);
             go.transform.SetParent(transform, false);
             var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = ps.main;
             main.loop = false;
             main.playOnAwake = false;
