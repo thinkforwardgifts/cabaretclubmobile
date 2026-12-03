@@ -60,7 +60,7 @@ namespace CabaretClub.Floor
             isSeated = false;
             isWalkingOut = false;
             bool isFrontRow = boothTransform.position.z < 0.0f;
-            int laneSlot = Mathf.Abs(boothTransform.GetInstanceID()) % 3;
+            int laneSlot = Mathf.Abs(boothTransform.GetSiblingIndex()) % 3;
             float laneZOffset = (laneSlot - 1) * 0.26f;
             float staggerX = laneSlot * 0.72f;
             float aisleZ = (isFrontRow ? -3.75f : 0.55f) + laneZOffset;

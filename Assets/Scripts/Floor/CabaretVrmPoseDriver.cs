@@ -173,8 +173,15 @@ namespace CabaretClub.Floor
             if (!_initialized) CacheBones();
             if (_hips == null) return;
 
-            float t = Time.time + _phaseOffset;
-            float dt = Mathf.Min(Time.deltaTime, 0.05f);
+            int sigIdx     = isHostess ? GetAnimInt("HandSignalIdx", -1) : -1;
+            // Hand Signal & Checkout popups set Time.timeScale = 0 to pause the shift timer —
+            // use unscaledTime/unscaledDeltaTime during active hand signals or booth popups so characters NEVER freeze like statues!
+            bool animateWhileTimePaused = (Time.timeScale < 0.01f) && !CabaretClub.UI.PauseMenuUI.IsPaused;
+            float clock = animateWhileTimePaused ? Time.unscaledTime : Time.time;
+            float rawDt = animateWhileTimePaused ? Time.unscaledDeltaTime : Time.deltaTime;
+
+            float t = clock + _phaseOffset;
+            float dt = Mathf.Min(rawDt, 0.05f);
             float lerp = _hasSnappedInitialPose ? (1f - Mathf.Exp(-8.5f * dt)) : 1f;
             _hasSnappedInitialPose = true;
 
@@ -183,7 +190,6 @@ namespace CabaretClub.Floor
             bool isTalking = GetAnimBool("IsTalking", isHostess && hasPartnerAtTable);
             bool isFever   = GetAnimBool("IsFever", false);
             bool isRowdy   = GetAnimBool("IsRowdy", false);
-            int sigIdx     = isHostess ? GetAnimInt("HandSignalIdx", -1) : -1;
 
             if (isStandingShowcase)
             {
@@ -297,8 +303,9 @@ namespace CabaretClub.Floor
             float s2 = Mathf.Sin(t * 4.0f);
             float slow = Mathf.Sin(t * 0.75f);
 
-            // 1. Grounded seated lower body (hips snug on velvet sofa, legs forward under marble table)
-            Vector3 hipTarget = _hipsRestPos + new Vector3(0f, -0.50f, 0f);
+            // 1. Grounded seated lower body (hostess sits slightly higher so her shoulders & hand signals clear the tabletop cleanly!)
+            float hipDrop = isHostess ? -0.38f : -0.48f;
+            Vector3 hipTarget = _hipsRestPos + new Vector3(0f, hipDrop, 0f);
             _hips.localPosition = Vector3.Lerp(_hips.localPosition, hipTarget, lerp);
             BlendBone(_hips, _hipsRestRot, Vector3.zero, lerp);
 
@@ -316,7 +323,7 @@ namespace CabaretClub.Floor
             float partnerYawSign = isHostess ? 1f : -1f;
 
             // Synchronized turn-taking clock per booth (~4.5s per speaking turn, 3 gesture variations)
-            float boothClock = Time.time + tableSeed * 2.37f;
+            float boothClock = (t - _phaseOffset) + tableSeed * 2.37f;
             int turnBlock = Mathf.FloorToInt(boothClock / 4.5f);
             bool hostessTurnToSpeak = (turnBlock % 2) == 0;
             bool isMyTurnToSpeak = inConversation && (isHostess == hostessTurnToSpeak);
@@ -350,7 +357,7 @@ namespace CabaretClub.Floor
                 {
                     // Variant B: Rowdy ON the table! Half-stands leaning aggressively over the marble table, slamming fists down!
                     activeState = CabaretAnimStateName.Customer_Troublemaker_TableSlam;
-                    float slamCycle = Mathf.Repeat(Time.time * 1.15f + _phaseOffset, 1f);
+                    float slamCycle = Mathf.Repeat(t * 1.15f, 1f);
                     // Sharp raise (0..0.45), fast slam down onto table (0.45..0.62), tense hold (0.62..1.0)
                     float slamRaise = slamCycle < 0.45f
                         ? Mathf.SmoothStep(0f, 1f, slamCycle / 0.45f)

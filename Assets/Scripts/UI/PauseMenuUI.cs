@@ -21,6 +21,7 @@ namespace CabaretClub.UI
         public Button quitShiftButton;
         public Slider volumeSlider;
 
+        public static bool IsPaused { get; private set; }
         private bool isPaused = false;
 
         private void Awake()
@@ -59,6 +60,7 @@ namespace CabaretClub.UI
         public void TogglePause()
         {
             isPaused = !isPaused;
+            IsPaused = isPaused;
             Time.timeScale = isPaused ? 0f : 1f;
             if (panelRoot != null)
                 panelRoot.SetActive(isPaused);
