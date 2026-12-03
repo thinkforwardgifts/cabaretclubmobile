@@ -127,11 +127,11 @@ namespace CabaretClub.Editor
 
             // 2. Build Moody Sotenbori Cabaret Lighting (Practical-only warm pools, killed flat ambient fill)
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.024f, 0.010f, 0.014f);
+            RenderSettings.ambientLight = new Color(0.11f, 0.06f, 0.09f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.030f, 0.010f, 0.015f);
-            RenderSettings.fogDensity = 0.013f;
+            RenderSettings.fogColor = new Color(0.06f, 0.025f, 0.045f);
+            RenderSettings.fogDensity = 0.008f;
 
             var room = new GameObject("Club3DRoom");
             var vol = room.AddComponent<Volume>();
@@ -1422,6 +1422,9 @@ namespace CabaretClub.Editor
                 whud.radialPieTimer = pieImg;
             }
 
+            // Step 3 & 4 Anime Conversion: Non-destructive stylized cel-shader pass across room, booths, furniture & props
+            ApplyAnimeEnvironmentPass(room);
+
             Selection.activeGameObject = cam.gameObject;
             Debug.Log("[CabaretClub] 3D Club Scene built! 12 3D Velvet Booths + 3D Camera + 2D HUD ready. Press Play!");
         }
@@ -1930,6 +1933,151 @@ namespace CabaretClub.Editor
                 }
                 r.sharedMaterials = newMats;
             }
+        }
+
+        /// <summary>
+        /// Non-destructively restyles environment, booth, furniture, and prop materials into our
+        /// cohesive 3D anime cel-shaded style (CabaretClub/URP/AnimeEnv) while preserving all meshes,
+        /// UV tiling, textures, glowing emissives, transparent glassware, and 12-booth spatial layout.
+        /// </summary>
+        private static void ApplyAnimeEnvironmentPass(GameObject roomRoot)
+        {
+            if (roomRoot == null) return;
+            var envShader = Shader.Find("CabaretClub/URP/AnimeEnv");
+            if (envShader == null)
+            {
+                Debug.LogWarning("[Cabaret3DSceneBuilder] Shader 'CabaretClub/URP/AnimeEnv' not found; skipping anime environment pass.");
+                return;
+            }
+
+            var matCache = new Dictionary<Material, Material>();
+            int convertedCount = 0;
+
+            foreach (var r in roomRoot.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r is ParticleSystemRenderer || r is SpriteRenderer) continue;
+                if (r.GetComponent<TMPro.TMP_Text>() != null) continue;
+
+                string objName = r.name.ToLower();
+                var srcMats = r.sharedMaterials;
+                if (srcMats == null || srcMats.Length == 0) continue;
+
+                var newMats = new Material[srcMats.Length];
+                bool changed = false;
+
+                for (int i = 0; i < srcMats.Length; i++)
+                {
+                    var sm = srcMats[i];
+                    if (sm == null || sm.shader == null) { newMats[i] = sm; continue; }
+
+                    string sName = sm.shader.name;
+                    // Never overwrite character AnimeToon, TextMeshPro, Sprites, Particles, or Transparent glass/caustics
+                    if (sName.Contains("AnimeToon") || sName.Contains("AnimeEnv") ||
+                        sName.Contains("TextMeshPro") || sName.Contains("TMP") ||
+                        sName.Contains("Sprite") || sName.Contains("Particle") ||
+                        sm.renderQueue >= 3000)
+                    {
+                        newMats[i] = sm;
+                        continue;
+                    }
+
+                    if (!matCache.TryGetValue(sm, out var nm))
+                    {
+                        nm = new Material(envShader);
+                        nm.name = sm.name + "_AnimeEnv";
+                        string key = (objName + "_" + sm.name).ToLower();
+
+                        Texture baseTex = sm.HasProperty("_BaseMap") ? sm.GetTexture("_BaseMap")
+                                        : (sm.HasProperty("_MainTex") ? sm.GetTexture("_MainTex") : sm.mainTexture);
+                        if (baseTex != null)
+                        {
+                            nm.SetTexture("_BaseMap", baseTex);
+                            Vector2 scale = sm.HasProperty("_BaseMap") ? sm.GetTextureScale("_BaseMap") : sm.mainTextureScale;
+                            Vector2 offset = sm.HasProperty("_BaseMap") ? sm.GetTextureOffset("_BaseMap") : sm.mainTextureOffset;
+                            nm.SetTextureScale("_BaseMap", scale);
+                            nm.SetTextureOffset("_BaseMap", offset);
+                        }
+
+                        Color baseCol = sm.HasProperty("_BaseColor") ? sm.GetColor("_BaseColor")
+                                      : (sm.HasProperty("_Color") ? sm.GetColor("_Color") : Color.white);
+                        // Gently lift overly dark realistic albedos so anime cel bands read cleanly
+                        baseCol.r = Mathf.Clamp01(baseCol.r * 1.12f);
+                        baseCol.g = Mathf.Clamp01(baseCol.g * 1.08f);
+                        baseCol.b = Mathf.Clamp01(baseCol.b * 1.10f);
+                        nm.SetColor("_BaseColor", baseCol);
+
+                        // Preserve glowing emissives (lamps, neon strips, trophy showcase, chandeliers)
+                        if (sm.HasProperty("_EmissionColor"))
+                        {
+                            Color emCol = sm.GetColor("_EmissionColor");
+                            if (sm.IsKeywordEnabled("_EMISSION") || emCol.maxColorComponent > 0.02f)
+                            {
+                                nm.SetColor("_EmissionColor", emCol);
+                                if (sm.HasProperty("_EmissionMap"))
+                                {
+                                    var emTex = sm.GetTexture("_EmissionMap");
+                                    if (emTex != null) nm.SetTexture("_EmissionMap", emTex);
+                                }
+                            }
+                        }
+
+                        // Surface-aware anime palette & specular tuning
+                        if (key.Contains("gold") || key.Contains("brass") || key.Contains("trim") ||
+                            key.Contains("rail") || key.Contains("trophy") || key.Contains("chandelier") ||
+                            key.Contains("rim") || key.Contains("crown"))
+                        {
+                            nm.SetColor("_ShadowTint", new Color(0.58f, 0.38f, 0.22f, 1f));
+                            nm.SetFloat("_ShadowSmooth", 0.12f);
+                            nm.SetFloat("_SpecStrength", 0.62f);
+                            nm.SetFloat("_SpecSmooth", 44f);
+                            nm.SetFloat("_RimStrength", 0.40f);
+                        }
+                        else if (key.Contains("sofa") || key.Contains("booth") || key.Contains("velvet") ||
+                                 key.Contains("cushion") || key.Contains("ottoman") || key.Contains("curtain"))
+                        {
+                            nm.SetColor("_ShadowTint", new Color(0.46f, 0.22f, 0.34f, 1f));
+                            nm.SetFloat("_ShadowSmooth", 0.18f);
+                            nm.SetFloat("_SpecStrength", 0.08f);
+                            nm.SetFloat("_RimStrength", 0.28f);
+                            nm.SetColor("_AmbientLift", new Color(0.18f, 0.09f, 0.14f, 1f));
+                        }
+                        else if (key.Contains("table") || key.Contains("marble") || key.Contains("bar") ||
+                                 key.Contains("counter") || key.Contains("podium") || key.Contains("champagne") ||
+                                 key.Contains("bottle") || key.Contains("glass"))
+                        {
+                            nm.SetColor("_ShadowTint", new Color(0.44f, 0.34f, 0.44f, 1f));
+                            nm.SetFloat("_ShadowSmooth", 0.12f);
+                            nm.SetFloat("_SpecStrength", 0.46f);
+                            nm.SetFloat("_SpecSmooth", 52f);
+                            nm.SetFloat("_RimStrength", 0.24f);
+                        }
+                        else if (key.Contains("carpet") || key.Contains("floor") || key.Contains("aisle") || key.Contains("stage"))
+                        {
+                            nm.SetColor("_ShadowTint", new Color(0.52f, 0.32f, 0.40f, 1f));
+                            nm.SetFloat("_ShadowSmooth", 0.22f);
+                            nm.SetFloat("_SpecStrength", 0.04f);
+                            nm.SetFloat("_RimStrength", 0.05f);
+                        }
+                        else
+                        {
+                            nm.SetColor("_ShadowTint", new Color(0.45f, 0.30f, 0.38f, 1f));
+                            nm.SetFloat("_ShadowSmooth", 0.16f);
+                            nm.SetFloat("_SpecStrength", 0.12f);
+                            nm.SetFloat("_RimStrength", 0.16f);
+                        }
+
+                        matCache[sm] = nm;
+                        convertedCount++;
+                    }
+
+                    newMats[i] = nm;
+                    changed = true;
+                }
+
+                if (changed) r.sharedMaterials = newMats;
+            }
+
+            Debug.Log($"[Cabaret3DSceneBuilder] Anime Environment Pass complete: restyled {convertedCount} unique environment/prop materials to CabaretClub/URP/AnimeEnv.");
         }
     }
 }
