@@ -272,7 +272,7 @@ namespace CabaretClub.Editor
                 cMat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
                 cMat.SetFloat("_ZWrite", 0f);
                 cMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-                cMat.renderQueue = 2990;
+                cMat.renderQueue = 3010;
                 foreach (var (cname, cy, cz, csx, csz) in new[] {
                     ("DiscoCaustics_Front", 0.035f, -2.5f, 1.6f, 0.65f),
                     ("DiscoCaustics_Back",  0.205f,  2.8f, 1.6f, 0.55f)
@@ -1962,6 +1962,7 @@ namespace CabaretClub.Editor
                 if (r.GetComponent<TMPro.TMP_Text>() != null) continue;
 
                 string objName = r.name.ToLower();
+                if (objName.Contains("caustic") || objName.Contains("contactshadow")) continue;
                 var srcMats = r.sharedMaterials;
                 if (srcMats == null || srcMats.Length == 0) continue;
 
@@ -1974,11 +1975,14 @@ namespace CabaretClub.Editor
                     if (sm == null || sm.shader == null) { newMats[i] = sm; continue; }
 
                     string sName = sm.shader.name;
-                    // Never overwrite character AnimeToon, TextMeshPro, Sprites, Particles, or Transparent glass/caustics
-                    if (sName.Contains("AnimeToon") || sName.Contains("AnimeEnv") ||
+                    bool isTransparent = sm.renderQueue >= 2900 ||
+                                         sm.IsKeywordEnabled("_SURFACE_TYPE_TRANSPARENT") ||
+                                         (sm.HasProperty("_Surface") && sm.GetFloat("_Surface") > 0.5f);
+                    // Never overwrite character AnimeToon, TextMeshPro, Sprites, Particles, or Transparent caustics/glass/shadows
+                    if (isTransparent ||
+                        sName.Contains("AnimeToon") || sName.Contains("AnimeEnv") ||
                         sName.Contains("TextMeshPro") || sName.Contains("TMP") ||
-                        sName.Contains("Sprite") || sName.Contains("Particle") ||
-                        sm.renderQueue >= 3000)
+                        sName.Contains("Sprite") || sName.Contains("Particle"))
                     {
                         newMats[i] = sm;
                         continue;
