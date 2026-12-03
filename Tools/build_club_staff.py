@@ -1,9 +1,7 @@
 """
 Sculpts & exports 2 studio-grade animated 3D Club Staff characters in Blender 5.3 using MPFB2 + Official CC0 MakeHuman assets:
-  1. Assets/Models/Customers/Waiter_MPFB.fbx  — Tuxedo Host / Floor Waiter at the Grand Entrance podium
-     (real CC0 tuxedo jacket & bowtie, dress shoes, sculpted hair/eyes, holding a silver serving tray + champagne flute)
-  2. Assets/Models/Customers/Bouncer_MPFB.fbx — Imposing Security Bouncer flanking the Grand Entrance doors
-     (broad athletic build, real CC0 double-breasted dark suit, dress shoes, dark security sunglasses, alert stance)
+  1. Assets/Models/Customers/Waiter_MPFB.fbx  — Tuxedo Host / Floor Waiter (crisp matte tuxedo + bowtie + silver tray)
+  2. Assets/Models/Customers/Bouncer_MPFB.fbx — Imposing Security Bouncer (crisp matte tailored black suit + REAL CC0 sculpted sunglasses!)
 """
 import os
 import sys
@@ -21,7 +19,6 @@ CUST_DIR = os.path.join(ROOT, "Assets", "Models", "Customers")
 
 
 def build_silver_tray(rig):
-    """Builds a polished silver serving tray with a tall champagne flute weighted to `hand_l`."""
     hl = rig.data.bones.get("hand_l")
     pos = (rig.matrix_world @ hl.head_local) if hl else Vector((0.34, -0.10, 0.92))
     silver_mat = mpfb_base.make_metallic_mat("Mat_SilverTray", (0.86, 0.88, 0.92), roughness=0.14, metallic=0.95)
@@ -48,64 +45,44 @@ def build_silver_tray(rig):
     mpfb_base.weight_to_bone(flute, rig, "hand_l")
 
 
-def build_bouncer_shades(rig, bm_obj):
-    """Builds sleek dark security sunglasses aligned directly to the character's actual eye-socket bounds."""
-    depsgraph = bpy.context.evaluated_depsgraph_get()
-    me_eval = bpy.data.meshes.new_from_object(bm_obj.evaluated_get(depsgraph))
-    verts = [bm_obj.matrix_world @ v.co for v in me_eval.vertices]
-    top_z = max(v.z for v in verts)
-    # Front-most vertex near eye height (~0.105m below top_z)
-    eye_z = top_z - 0.108
-    front_y = min((v.y for v in verts if abs(v.z - eye_z) < 0.02 and abs(v.x) < 0.06), default=-0.10)
-    bpy.data.meshes.remove(me_eval)
-
-    shade_mat = mpfb_base.make_metallic_mat("Mat_BouncerShades", (0.04, 0.04, 0.06), roughness=0.08, metallic=0.72)
-    bm = bmesh.new()
-    for side in (-1.0, 1.0):
-        res = bmesh.ops.create_cube(bm, size=1.0)
-        for v in res["verts"]:
-            v.co.x = v.co.x * 0.046 + side * 0.035
-            v.co.y = v.co.y * 0.010 + (front_y - 0.008)
-            v.co.z = v.co.z * 0.026 + eye_z
-    br = bmesh.ops.create_cube(bm, size=1.0)
-    for v in br["verts"]:
-        v.co.x *= 0.024
-        v.co.y = v.co.y * 0.008 + (front_y - 0.008)
-        v.co.z = v.co.z * 0.007 + (eye_z + 0.004)
-    me = bpy.data.meshes.new("BouncerShades_Mesh"); bm.to_mesh(me); bm.free()
-    obj = bpy.data.objects.new("Prop_BouncerShades", me)
-    bpy.context.collection.objects.link(obj)
-    obj.data.materials.append(shade_mat)
-    mpfb_base.weight_to_bone(obj, rig, "head")
-
-
 def build_staff(filename, is_bouncer=False):
     mpfb_base.clear_scene()
+    tag = os.path.splitext(filename)[0]
     macro = TargetService.get_default_macro_info_dict()
     macro["gender"] = 1.0
     macro["age"]    = 0.56 if is_bouncer else 0.44
     macro["muscle"] = 0.85 if is_bouncer else 0.48
     macro["weight"] = 0.72 if is_bouncer else 0.44
     macro["height"] = 0.76 if is_bouncer else 0.56
-    macro["race"]   = {"asian": 0.80, "caucasian": 0.20, "african": 0.0}
+    macro["race"]   = {"asian": 0.85, "caucasian": 0.15, "african": 0.0}
 
     bm_obj = HumanService.create_human(mask_helpers=True, detailed_helpers=False, extra_vertex_groups=False, feet_on_ground=False, scale=0.1, macro_detail_dict=macro)
     bm_obj.name = "Body_Skin"
     HumanService.set_character_skin(mpfb_base.find_asset("middleage_asian_male.mhmat" if is_bouncer else "young_asian_male.mhmat", "skins"), bm_obj, skin_type="GAMEENGINE")
+    mpfb_base.enforce_pbr_roughness(bm_obj, roughness=0.56, specular=0.30)
 
     rig = HumanService.add_builtin_rig(bm_obj, "game_engine", import_weights=True)
     rig.name = "Staff_Rig"
 
-    mpfb_base.attach_asset(bm_obj, "low-poly.mhclo", subdir="eyes", asset_type="Eyes", rename="Face_Eyes")
-    mpfb_base.attach_asset(bm_obj, "eyebrow004.mhclo", subdir="eyebrows", asset_type="Eyebrows", rename="Face_Eyebrows")
-    mpfb_base.attach_asset(bm_obj, "short04.mhclo" if is_bouncer else "short01.mhclo", subdir="hair", asset_type="Hair", rename="Modular_Hair", tint_rgb=(0.05, 0.04, 0.04))
+    mpfb_base.attach_asset(bm_obj, "low-poly.mhclo", subdir="eyes", asset_type="Eyes", rename="Face_Eyes",
+                           tint_rgb=(0.68, 0.65, 0.64), tex_tag=f"{tag}_eyes", roughness=0.14, specular=0.65)
+    mpfb_base.attach_asset(bm_obj, "eyebrow004.mhclo", subdir="eyebrows", asset_type="Eyebrows", rename="Face_Eyebrows",
+                           tint_rgb=(0.05, 0.04, 0.04), tex_tag=f"{tag}_brows", roughness=0.75)
+    mpfb_base.attach_asset(bm_obj, "eyelashes01.mhclo", subdir="eyelashes", asset_type="Eyelashes", rename="Face_Eyelashes", roughness=0.75)
+    mpfb_base.attach_asset(bm_obj, "short04.mhclo" if is_bouncer else "short01.mhclo", subdir="hair", asset_type="Hair", rename="Modular_Hair",
+                           tint_rgb=(0.05, 0.04, 0.04), tex_tag=f"{tag}_hair", roughness=0.42, specular=0.40)
 
-    suit_file = "toigo_male_double-breasted_suit.mhclo" if is_bouncer else "toigo_suit_with_jacket_and_bowtie.mhclo"
-    mpfb_base.attach_asset(bm_obj, suit_file, subdir="clothes", asset_type="Clothes", rename="Modular_SuitJacket")
-    mpfb_base.attach_asset(bm_obj, "shoes03.mhclo", subdir="clothes", asset_type="Clothes", rename="Modular_Shoes")
+    suit_file = "male_elegantsuit01.mhclo" if is_bouncer else "toigo_suit_with_jacket_and_bowtie.mhclo"
+    mpfb_base.attach_asset(bm_obj, suit_file, subdir="clothes", asset_type="Clothes", rename="Modular_SuitJacket",
+                           roughness=0.84, specular=0.22, metallic=0.0)
+    mpfb_base.attach_asset(bm_obj, "shoes03.mhclo", subdir="clothes", asset_type="Clothes", rename="Modular_Shoes",
+                           roughness=0.24, specular=0.50, metallic=0.05)
 
     if is_bouncer:
-        build_bouncer_shades(rig, bm_obj)
+        # REAL CC0 sculpted MakeHuman glasses tinted dark for Yakuza security shades!
+        mpfb_base.attach_asset(bm_obj, "spamrakuen_sagerfrogs_glasses_01.mhclo", subdir="clothes", asset_type="Clothes",
+                               rename="Prop_BouncerShades", tint_rgb=(0.05, 0.05, 0.07), tex_tag="Bouncer_shades",
+                               solid_satin=True, roughness=0.10, specular=0.80, metallic=0.40)
     else:
         build_silver_tray(rig)
 
@@ -138,4 +115,4 @@ def build_staff(filename, is_bouncer=False):
 if __name__ == "__main__":
     build_staff("Waiter_MPFB.fbx", is_bouncer=False)
     build_staff("Bouncer_MPFB.fbx", is_bouncer=True)
-    print("Exported CC0 MakeHuman Tuxedo Host (Waiter_MPFB.fbx) & Security Bouncer (Bouncer_MPFB.fbx)!")
+    print("Exported Yakuza-grade Tuxedo Host & Security Bouncer!")
