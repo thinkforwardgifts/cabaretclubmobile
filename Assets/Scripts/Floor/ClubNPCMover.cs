@@ -40,7 +40,7 @@ namespace CabaretClub.Floor
             gameObject.SetActive(true);
 
             Vector3 seatWorld = boothTransform.TransformPoint(new Vector3(localSeat.x, 0f, localSeat.z));
-            float seatedY = seatTargetY + 0.24f; // Rests hips cleanly ON TOP of the velvet sofa cushion (Yakuza 0 booth framing!)
+            float seatedY = seatTargetY; // Feet grounded on booth floor; CabaretVrmPoseDriver lowers hips onto velvet cushion
             seatWorld.y = seatedY;
 
             if (!isCustomer)

@@ -221,75 +221,76 @@ namespace CabaretClub.Floor
             float s1 = Mathf.Sin(t * 2.1f);
             float s2 = Mathf.Sin(t * 4.2f);
 
-            // Lower hips neatly into booth cushion
-            Vector3 hipTarget = _hipsRestPos + new Vector3(0f, -seatedHipDrop, 0f);
+            // Lower hips neatly onto the velvet sofa cushion (ignore stale serialized inspector values)
+            Vector3 hipTarget = _hipsRestPos + new Vector3(0f, -0.44f, 0f);
             _hips.localPosition = Vector3.Lerp(_hips.localPosition, hipTarget, lerp);
             BlendBone(_hips, _hipsRestRot, Vector3.zero, lerp);
 
-            // Thighs forward (-86 deg X), knees bent down (+86 deg X)
+            // VRM 0.0 local front is -Z (before our 180 deg Y flip on hips):
+            //   +84 deg X swings thighs FORWARD toward the table; -84 deg X bends knees DOWNWARD to floor!
             float spread = isHostess ? 4f : 9f;
-            BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3(-86f, 0f,  spread), lerp);
-            BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3(-86f, 0f, -spread), lerp);
-            BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3( 86f, 0f, 0f), lerp);
-            BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3( 86f, 0f, 0f), lerp);
+            BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3( 84f, 0f, -spread), lerp);
+            BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3( 84f, 0f,  spread), lerp);
+            BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(-84f, 0f, 0f), lerp);
+            BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-84f, 0f, 0f), lerp);
 
-            // Torso & head conversational motion
-            float leanFwd = isRowdy ? 10f : (isTalking ? 5f + s1 * 2f : 2f + s1 * 1.2f);
+            // Torso & head conversational motion (-X leans forward toward table)
+            float leanFwd = isRowdy ? -10f : (isTalking ? -5f - s1 * 2f : -2f - s1 * 1.2f);
             float headYaw = isRowdy ? s2 * 10f : (isTalking ? s1 * 9f : s1 * 4f);
-            float headPitch = isTalking ? s2 * 4f : s1 * 1.5f;
+            float headPitch = isTalking ? -s2 * 4f : -s1 * 1.5f;
             BlendBone(_spine, _spineRest, new Vector3(leanFwd, 0f, 0f), lerp);
-            BlendBone(_chest, _chestRest, new Vector3(s1 * 1.5f, 0f, 0f), lerp);
+            BlendBone(_chest, _chestRest, new Vector3(-s1 * 1.5f, 0f, 0f), lerp);
             BlendBone(_head,  _headRest,  new Vector3(headPitch, headYaw, isHostess ? s1 * 3f : 0f), lerp);
 
             // Arms: Fever cheer > Hand signal > Rowdy > Relaxed seated conversation
             if (isFever)
             {
                 float pump = s2 * 10f;
-                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(-35f, 20f, -15f + pump), lerp);
-                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(-35f, -20f, 15f - pump), lerp);
-                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f, 35f, 0f), lerp);
-                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -35f, 0f), lerp);
+                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(30f, -20f, -15f + pump), lerp);
+                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(30f,  20f,  15f - pump), lerp);
+                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f, -35f, 0f), lerp);
+                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f,  35f, 0f), lerp);
             }
             else if (sigIdx >= 0)
             {
                 bool twoHand = sigIdx >= 2;
-                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(-28f, -35f, 35f), lerp);
-                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -55f + s2 * 8f, 0f), lerp);
+                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(28f,  35f,  35f), lerp);
+                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f,  55f + s2 * 8f, 0f), lerp);
                 if (twoHand)
                 {
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(-24f, 35f, -38f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f, 50f - s2 * 8f, 0f), lerp);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(24f, -35f, -38f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f, -50f - s2 * 8f, 0f), lerp);
                 }
                 else
                 {
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(14f, 22f, -62f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f, 45f, 0f), lerp);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(-14f, -22f, -64f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f, -45f, 0f), lerp);
                 }
             }
             else if (isRowdy)
             {
-                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(-18f, -30f, 42f), lerp);
-                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -50f + s2 * 14f, 0f), lerp);
-                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(12f, 20f, -58f), lerp);
-                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f, 42f, 0f), lerp);
+                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(18f,  30f,  42f), lerp);
+                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f,  50f + s2 * 14f, 0f), lerp);
+                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(-12f, -20f, -60f), lerp);
+                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f, -42f, 0f), lerp);
             }
             else
             {
-                // Relaxed natural cabaret booth posture (arms lowered comfortably & bent softly forward)
+                // Relaxed natural cabaret booth posture (arms lowered comfortably & forearms bent forward over lap)
                 float talkGest = isTalking ? s1 * 7f : 0f;
                 if (isHostess)
                 {
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(14f, 20f, -64f), lerp);
-                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(14f, -24f, 62f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  46f, 0f), lerp);
-                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -50f - talkGest, 0f), lerp);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(-14f, -20f, -66f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(-14f,  24f,  64f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f, -46f, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f,  50f + talkGest, 0f), lerp);
                 }
                 else
                 {
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(12f, 16f, -62f), lerp);
-                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(12f, -18f, 62f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  42f, 0f), lerp);
-                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -44f - talkGest, 0f), lerp);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(-12f, -16f, -64f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(-12f,  18f,  64f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f, -42f, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f,  44f + talkGest, 0f), lerp);
                 }
             }
         }
