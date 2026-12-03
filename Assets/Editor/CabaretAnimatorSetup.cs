@@ -9,20 +9,21 @@ namespace CabaretClub.Editor
     public static class CabaretAnimatorSetup
     {
         public static readonly string[] CustomerFbxPaths = {
-            "Assets/Models/Customers/Hero_Customer_Businessman.vrm"
+            "Assets/Models/Customers/Hero_Customer_Businessman.glb"
         };
         public static readonly string[] HostessFbxPaths = {
-            "Assets/Models/Hostesses/Hero_Hostess_Sakura.vrm"
+            "Assets/Models/Hostesses/Hero_Hostess_Sakura.glb"
         };
-        public const string CustomerFbxPath  = "Assets/Models/Customers/Hero_Customer_Businessman.vrm";
-        public const string HostessFbxPath   = "Assets/Models/Hostesses/Hero_Hostess_Sakura.vrm";
+        public const string CustomerFbxPath  = "Assets/Models/Customers/Hero_Customer_Businessman.glb";
+        public const string HostessFbxPath   = "Assets/Models/Hostesses/Hero_Hostess_Sakura.glb";
         public const string BartenderFbxPath = "Assets/Models/Customers/Bartender_MPFB.fbx";
         public const string WaiterFbxPath    = "Assets/Models/Customers/Waiter_MPFB.fbx";
         public const string BouncerFbxPath   = "Assets/Models/Customers/Bouncer_MPFB.fbx";
 
         private static void ConfigureFbxClips(string fbxPath)
         {
-            if (fbxPath.EndsWith(".vrm", System.StringComparison.OrdinalIgnoreCase)) return;
+            if (fbxPath.EndsWith(".vrm", System.StringComparison.OrdinalIgnoreCase) ||
+                fbxPath.EndsWith(".glb", System.StringComparison.OrdinalIgnoreCase)) return;
             var imp = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
             if (imp == null) return;
 
