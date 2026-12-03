@@ -20,6 +20,8 @@ namespace CabaretClub.Floor
         private MaterialPropertyBlock lampMpb;
         private ClubVFXManager cachedVfx;
         private CabaretClub.Core.ClubGameManager cachedGm;
+        private CabaretVrmPoseDriver customerPose;
+        private CabaretVrmPoseDriver hostessPose;
         private bool wavedForCheckout = false;
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -30,6 +32,8 @@ namespace CabaretClub.Floor
             lampMpb = new MaterialPropertyBlock();
             cachedVfx = FindAnyObjectByType<ClubVFXManager>();
             cachedGm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
+            if (customerMover != null) customerPose = customerMover.GetComponent<CabaretVrmPoseDriver>();
+            if (hostessMover != null)  hostessPose  = hostessMover.GetComponent<CabaretVrmPoseDriver>();
         }
 
         private void Start()
@@ -124,12 +128,21 @@ namespace CabaretClub.Floor
                 prevHasHostess = hasHostess;
             }
 
-            // Drive live 3D skeletal animations for BOTH Customer (Walk/Idle/Chat/Wave/Cheer/Angry_Rowdy) AND Hostess (Chat/Cheer + ALL 6 3D Hand Signals!)
+            // Drive live 3D skeletal animations & conversational social facing for BOTH Customer and Hostess!
             bool fever = cachedGm != null && cachedGm.isFeverActive;
+            int seed = table.tableIndex;
+
             if (customerMover != null && hasGuest)
             {
                 bool angry = table.isRowdyEvent || (hasHostess && table.customerMood < 32f);
                 customerMover.SetAnimStates(hasHostess, angry, fever);
+                if (customerPose == null) customerPose = customerMover.GetComponent<CabaretVrmPoseDriver>();
+                if (customerPose != null)
+                {
+                    customerPose.hasPartnerAtTable = hasHostess;
+                    customerPose.currentMood = table.customerMood;
+                    customerPose.tableSeed = seed;
+                }
 
                 bool shouldWave = table.currentState == TableState.ReadyToCheckout ||
                                   (table.currentState == TableState.WaitingForHostess && !table.isGuestWalkingIn && table.patienceRemaining <= 8f);
@@ -150,6 +163,13 @@ namespace CabaretClub.Floor
                     ? (int)table.activeSignal.Value
                     : -1;
                 hostessMover.SetHostess3DAnim(true, fever, sigIdx);
+                if (hostessPose == null) hostessPose = hostessMover.GetComponent<CabaretVrmPoseDriver>();
+                if (hostessPose != null)
+                {
+                    hostessPose.hasPartnerAtTable = hasGuest;
+                    hostessPose.currentMood = table.customerMood;
+                    hostessPose.tableSeed = seed;
+                }
             }
 
             if (lampRenderer != null && table.currentState != lastLampState)

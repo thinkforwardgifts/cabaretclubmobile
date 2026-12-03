@@ -2,18 +2,49 @@ using UnityEngine;
 
 namespace CabaretClub.Floor
 {
+    public enum CabaretAnimStateName
+    {
+        Idle_Stand,
+        Idle_Seated,
+        Walk_Approach,
+        Conversation_Talk,
+        Conversation_Listen,
+        Customer_Drink,
+        Customer_Happy_Turn,
+        Customer_Unhappy_TurnAway,
+        Customer_Troublemaker_Agitated,
+        Hostess_Signal_GuestGlass,
+        Hostess_Signal_LadysGlass,
+        Hostess_Signal_Ice,
+        Hostess_Signal_Ashtray,
+        Hostess_Signal_Menu,
+        Hostess_Signal_Towel,
+        Fever_Cheer
+    }
+
     /// <summary>
-    /// Pure-Unity procedural Humanoid pose & animation driver for VRoid (.vrm) characters.
-    /// Zero Blender or external FBX baking required: drop any .vrm into Unity and this driver
-    /// smoothly animates standing showcase, walking, seated cabaret booth poses, talking,
-    /// fever cheering, rowdy gestures, and all 6 hostess hand signals using standard VRM bones.
+    /// Studio-grade pure-Unity procedural Humanoid animation driver for all VRoid (.glb/.vrm) characters.
+    /// Automatically retargets to every future hostess and customer built from the uniform VRoid bases.
+    ///
+    /// Critical Rule: During conversation and reactions, Hostess (right side of booth) and Customer
+    /// (left side of booth) turn their spine, chest, neck, and head TOWARD EACH OTHER rather than
+    /// facing the camera, alternating naturally between Talking, Listening, Drinking, and Emotional States.
     /// </summary>
     public class CabaretVrmPoseDriver : MonoBehaviour
     {
+        [Header("Role & Booth Context")]
         public bool isHostess = false;
         public bool isStandingShowcase = false;
-        public float seatedHipDrop = 0.56f;
+        public float seatedHipDrop = 0.50f;
         public float vrmFacingOffsetYaw = 180f;
+
+        [Header("Live Booth State (Driven by Booth3DVisuals)")]
+        [Range(0f, 100f)] public float currentMood = 65f;
+        public bool hasPartnerAtTable = false;
+        public int tableSeed = 0;
+
+        [Header("Debug / Active State")]
+        public CabaretAnimStateName activeState = CabaretAnimStateName.Idle_Seated;
 
         private Animator _anim;
         private bool _initialized;
@@ -29,11 +60,22 @@ namespace CabaretClub.Floor
         private Quaternion _lUpperLegRest, _lLowerLegRest, _rUpperLegRest, _rLowerLegRest;
 
         private float _phaseOffset;
+        private float _drinkCooldown = 7f;
+        private float _drinkTimer = -1f; // >= 0 during 2.4s drink cycle
+        private int _drinkVariant = 0;
 
         private void Start()
         {
             _phaseOffset = Random.Range(0f, 6.283f);
+            _drinkCooldown = Random.Range(6.5f, 12.0f);
             CacheBones();
+        }
+
+        private void OnEnable()
+        {
+            _hasSnappedInitialPose = false;
+            _drinkTimer = -1f;
+            _drinkCooldown = Random.Range(6.0f, 11.5f);
         }
 
         private void CacheBones()
@@ -43,7 +85,7 @@ namespace CabaretClub.Floor
 
             _hips      = FindBone(HumanBodyBones.Hips, "J_Bip_C_Hips", "Hips");
             _spine     = FindBone(HumanBodyBones.Spine, "J_Bip_C_Spine", "Spine");
-            _chest     = FindBone(HumanBodyBones.Chest, "J_Bip_C_Chest", "Chest");
+            _chest     = FindBone(HumanBodyBones.Chest, "J_Bip_C_Chest", "J_Bip_C_UpperChest", "Chest");
             _neck      = FindBone(HumanBodyBones.Neck, "J_Bip_C_Neck", "Neck");
             _head      = FindBone(HumanBodyBones.Head, "J_Bip_C_Head", "Head");
 
@@ -60,7 +102,7 @@ namespace CabaretClub.Floor
             if (_hips != null)
             {
                 _hipsRestPos = _hips.localPosition;
-                // VRM 0.0 models imported via glTFast face -Z; rotate hips 180 deg around Y so face & legs point +Z forward!
+                // VRM 0.0 models imported via glTFast face -Z; flip hips 180 deg around Y so character faces +Z forward
                 _hipsRestRot = Quaternion.Euler(0f, vrmFacingOffsetYaw, 0f) * _hips.localRotation;
             }
             if (_spine != null)     _spineRest     = _spine.localRotation;
@@ -89,9 +131,7 @@ namespace CabaretClub.Floor
             foreach (var tr in GetComponentsInChildren<Transform>(true))
             {
                 foreach (var n in fallbackNames)
-                {
                     if (tr.name == n) return tr;
-                }
             }
             return null;
         }
@@ -123,11 +163,6 @@ namespace CabaretClub.Floor
             return fallback;
         }
 
-        private void OnEnable()
-        {
-            _hasSnappedInitialPose = false;
-        }
-
         private void LateUpdate()
         {
             if (!_initialized) CacheBones();
@@ -135,31 +170,33 @@ namespace CabaretClub.Floor
 
             float t = Time.time + _phaseOffset;
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
-            // Snap cleanly on frame 0 (no T-pose pop-in!), then use frame-rate independent exponential smoothing
-            float lerp = _hasSnappedInitialPose ? (1f - Mathf.Exp(-10f * dt)) : 1f;
+            float lerp = _hasSnappedInitialPose ? (1f - Mathf.Exp(-8.5f * dt)) : 1f;
             _hasSnappedInitialPose = true;
 
-            float speed = GetAnimFloat("Speed", 0f);
+            float speed    = GetAnimFloat("Speed", 0f);
             bool isSitting = !isStandingShowcase && (isHostess || GetAnimBool("IsSitting", true));
-            bool isTalking = GetAnimBool("IsTalking", isHostess);
+            bool isTalking = GetAnimBool("IsTalking", isHostess && hasPartnerAtTable);
             bool isFever   = GetAnimBool("IsFever", false);
             bool isRowdy   = GetAnimBool("IsRowdy", false);
             int sigIdx     = isHostess ? GetAnimInt("HandSignalIdx", -1) : -1;
 
             if (isStandingShowcase)
             {
+                activeState = CabaretAnimStateName.Idle_Stand;
                 ApplyStandingShowcase(t, lerp);
             }
             else if (speed > 0.1f)
             {
+                activeState = CabaretAnimStateName.Walk_Approach;
                 ApplyWalking(t, lerp);
             }
             else if (isSitting)
             {
-                ApplySeated(t, lerp, isTalking, isFever, isRowdy, sigIdx);
+                ApplySeatedWithSocialFacing(t, dt, lerp, isTalking || hasPartnerAtTable, isFever, isRowdy, sigIdx);
             }
             else
             {
+                activeState = CabaretAnimStateName.Idle_Stand;
                 ApplyStandingShowcase(t, lerp);
             }
         }
@@ -167,28 +204,28 @@ namespace CabaretClub.Floor
         private void BlendBone(Transform bone, Quaternion rest, Vector3 localEulerDelta, float lerp)
         {
             if (bone == null) return;
-            // In Unity VRM Humanoid T-pose:
-            //   +X = Left, -X = Right, +Y = Up, +Z = Forward
-            //   LeftArm points +X: Z rotation (-70 deg) lowers Left arm down toward -Y!
-            //   RightArm points -X: Z rotation (+70 deg) lowers Right arm down toward -Y!
-            //   Thighs point -Y: X rotation (-86 deg) swings legs forward toward +Z!
-            //   Calves point -Y: X rotation (+86 deg) bends knees back/down!
+            // VRM 0.0 local space (before our 180 deg Y hip flip):
+            //   Front = -Z, Left = +X, Right = -X, Up = +Y
+            //   +Y yaw turns face toward Character RIGHT (-X) -> Hostess turns +Y toward Customer!
+            //   -Y yaw turns face toward Character LEFT  (+X) -> Customer turns -Y toward Hostess!
+            //   Z drops arms (-74 L / +74 R); +X swings upper arm & thighs FORWARD; -X bends knees BACKWARD;
+            //   +Y (L) / -Y (R) bends elbows FORWARD over the lap/table.
             Quaternion target = rest * Quaternion.Euler(localEulerDelta);
             bone.localRotation = Quaternion.Slerp(bone.localRotation, target, lerp);
         }
 
         private void ApplyStandingShowcase(float t, float lerp)
         {
-            float breath = Mathf.Sin(t * 1.8f);
-            float sway   = Mathf.Sin(t * 0.9f);
+            float breath = Mathf.Sin(t * 1.6f);
+            float sway   = Mathf.Sin(t * 0.75f);
 
             _hips.localPosition = Vector3.Lerp(_hips.localPosition, _hipsRestPos, lerp);
-            BlendBone(_hips,  _hipsRestRot, new Vector3(0f, sway * 2f, 0f), lerp);
-            BlendBone(_spine, _spineRest,   new Vector3(-breath * 1.5f, 0f, sway * 1.2f), lerp);
-            BlendBone(_chest, _chestRest,   new Vector3(-breath * 1.5f, 0f, 0f), lerp);
-            BlendBone(_head,  _headRest,    new Vector3(-breath * 1.5f, sway * 5f, sway * 2f), lerp);
+            BlendBone(_hips,  _hipsRestRot, new Vector3(0f, sway * 1.8f, 0f), lerp);
+            BlendBone(_spine, _spineRest,   new Vector3(-breath * 1.2f, 0f, sway * 1.0f), lerp);
+            BlendBone(_chest, _chestRest,   new Vector3(-breath * 1.2f, 0f, 0f), lerp);
+            BlendBone(_neck,  _neckRest,    Vector3.zero, lerp);
+            BlendBone(_head,  _headRest,    new Vector3(-breath * 1.2f, sway * 4.5f, sway * 1.8f), lerp);
 
-            // Graceful relaxed arms hanging at sides (Z lowers arm to -Y; +X swings forward; +Y/-Y bends elbow forward)
             BlendBone(_lUpperArm, _lUpperArmRest, new Vector3( 6f,  4f, -74f), lerp);
             BlendBone(_rUpperArm, _rUpperArmRest, new Vector3( 6f, -4f,  74f), lerp);
             BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  16f, 0f), lerp);
@@ -210,96 +247,270 @@ namespace CabaretClub.Floor
             _hips.localPosition = Vector3.Lerp(_hips.localPosition, hipTarget, lerp);
             BlendBone(_hips,  _hipsRestRot, new Vector3(0f, s * 3.5f, 0f), lerp);
             BlendBone(_spine, _spineRest,   new Vector3(-3f, -s * 4f, 0f), lerp);
+            BlendBone(_chest, _chestRest,   Vector3.zero, lerp);
+            BlendBone(_neck,  _neckRest,    Vector3.zero, lerp);
             BlendBone(_head,  _headRest,    new Vector3( 2f,  s * 2f, 0f), lerp);
 
-            // VRM local front is -Z: +X swings thigh FORWARD, -X bends knee BACKWARD cleanly!
+            // +X swings thigh FORWARD (-Z); -X bends knee BACKWARD cleanly
             BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3( s * 22f, 0f, 0f), lerp);
             BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3(-s * 22f, 0f, 0f), lerp);
             BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(-Mathf.Max(0f,  c) * 34f - 4f, 0f, 0f), lerp);
             BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-Mathf.Max(0f, -c) * 34f - 4f, 0f, 0f), lerp);
 
-            // Opposite relaxed arm swing (Z = ±76 drops arms naturally to sides; X swings forward/back)
             BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(-s * 16f, 0f, -76f), lerp);
             BlendBone(_rUpperArm, _rUpperArmRest, new Vector3( s * 16f, 0f,  76f), lerp);
             BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  14f, 0f), lerp);
             BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -14f, 0f), lerp);
         }
 
-        private void ApplySeated(float t, float lerp, bool isTalking, bool isFever, bool isRowdy, int sigIdx)
+        private void ApplySeatedWithSocialFacing(float t, float dt, float lerp, bool inConversation, bool isFever, bool isRowdy, int sigIdx)
         {
-            float s1 = Mathf.Sin(t * 2.1f);
-            float s2 = Mathf.Sin(t * 4.2f);
+            float s1 = Mathf.Sin(t * 2.0f);
+            float s2 = Mathf.Sin(t * 4.0f);
+            float slow = Mathf.Sin(t * 0.75f);
 
-            // Lower hips snugly onto the velvet sofa cushion
+            // 1. Grounded seated lower body (hips snug on velvet sofa, legs forward under marble table)
             Vector3 hipTarget = _hipsRestPos + new Vector3(0f, -0.50f, 0f);
             _hips.localPosition = Vector3.Lerp(_hips.localPosition, hipTarget, lerp);
             BlendBone(_hips, _hipsRestRot, Vector3.zero, lerp);
 
-            // VRM local front is -Z: +82 deg X swings thighs FORWARD toward table; -82 deg X bends knees DOWNWARD
             float spread = isHostess ? 4f : 8f;
             BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3( 82f, 0f, -spread), lerp);
             BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3( 82f, 0f,  spread), lerp);
             BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(-82f, 0f, 0f), lerp);
             BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-82f, 0f, 0f), lerp);
 
-            // Torso & head conversational motion (+X leans slightly forward toward table in VRM -Z space)
-            float leanFwd = isRowdy ? 9f : (isTalking ? 4f + s1 * 1.8f : 1.5f + s1 * 1.0f);
-            float headYaw = isRowdy ? s2 * 10f : (isTalking ? s1 * 8f : s1 * 4f);
-            float headPitch = isTalking ? s2 * 3.5f : s1 * 1.2f;
-            BlendBone(_spine, _spineRest, new Vector3(leanFwd, 0f, 0f), lerp);
-            BlendBone(_chest, _chestRest, new Vector3(s1 * 1.2f, 0f, 0f), lerp);
-            BlendBone(_head,  _headRest,  new Vector3(headPitch, headYaw, isHostess ? s1 * 3f : 0f), lerp);
+            // 2. Social Orientation Sign:
+            //    Hostess sits on booth Right -> turns +Y (her Right) toward Customer.
+            //    Customer sits on booth Left -> turns -Y (his Left) toward Hostess.
+            float partnerYawSign = isHostess ? 1f : -1f;
 
-            // Arms: Z drops arm to side (-72 L / +72 R); +X swings upper arm FORWARD; +Y (L) / -Y (R) bends elbow FORWARD!
+            // Synchronized turn-taking clock per booth (~4.5s per speaking turn, 3 gesture variations)
+            float boothClock = Time.time + tableSeed * 2.37f;
+            int turnBlock = Mathf.FloorToInt(boothClock / 4.5f);
+            bool hostessTurnToSpeak = (turnBlock % 2) == 0;
+            bool isMyTurnToSpeak = inConversation && (isHostess == hostessTurnToSpeak);
+            int talkVariation = turnBlock % 3;
+
+            // 3. Priority 1: Fever Cheer
             if (isFever)
             {
-                float pump = s2 * 10f;
-                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(38f,  15f, -25f + pump), lerp);
-                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(38f, -15f,  25f - pump), lerp);
-                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  42f, 0f), lerp);
-                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -42f, 0f), lerp);
+                activeState = CabaretAnimStateName.Fever_Cheer;
+                float pump = s2 * 12f;
+                ApplyTorsoAndHead(lerp, leanFwd: 4f, yawTotal: partnerYawSign * 22f, headPitch: -5f + s2 * 4f, headTilt: partnerYawSign * 4f);
+                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(40f,  16f, -22f + pump), lerp);
+                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(40f, -16f,  22f - pump), lerp);
+                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  44f, 0f), lerp);
+                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -44f, 0f), lerp);
+                return;
             }
-            else if (sigIdx >= 0)
+
+            // 4. Priority 2: All 6 Distinct Yakuza-Style Hostess Hand Signals (readable from elevated camera!)
+            if (isHostess && sigIdx >= 0)
             {
-                bool twoHand = sigIdx >= 2;
-                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(42f, -20f,  35f), lerp);
-                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -65f - s2 * 8f, 0f), lerp);
-                if (twoHand)
+                ApplyHostessHandSignal(sigIdx, s1, s2, lerp);
+                return;
+            }
+
+            // 5. Priority 3: Customer Troublemaker / Rowdy State
+            if (!isHostess && isRowdy)
+            {
+                activeState = CabaretAnimStateName.Customer_Troublemaker_Agitated;
+                float demandYaw = Mathf.Sin(t * 2.6f) * 28f - 10f; // Turns demandingly between hostess & floor staff
+                ApplyTorsoAndHead(lerp, leanFwd: 10f + s2 * 3f, yawTotal: demandYaw, headPitch: -4f + s1 * 5f, headTilt: s2 * 6f);
+                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(44f + s2 * 10f, -18f,  36f), lerp);
+                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -64f - s2 * 16f, 0f), lerp);
+                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(26f,  14f, -58f), lerp);
+                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  52f + s1 * 10f, 0f), lerp);
+                return;
+            }
+
+            // 6. Priority 4: Customer Unhappy / Displeased (Turns AWAY from Hostess, leans back, head shake)
+            if (!isHostess && inConversation && currentMood < 40f)
+            {
+                activeState = CabaretAnimStateName.Customer_Unhappy_TurnAway;
+                float awayYaw = -partnerYawSign * 26f + Mathf.Sin(t * 2.8f) * 7f; // Averted gaze + displeased shake
+                ApplyTorsoAndHead(lerp, leanFwd: -6f, yawTotal: awayYaw, headPitch: 5f, headTilt: -3f);
+                // Irritated pulled-back / crossed-style posture
+                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(12f,  22f, -72f), lerp);
+                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(12f, -22f,  72f), lerp);
+                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  68f, 0f), lerp);
+                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -68f, 0f), lerp);
+                return;
+            }
+
+            // 7. Priority 5: Customer Periodic Drinking Cycle (No-problem state during active service)
+            if (!isHostess && inConversation && currentMood >= 40f)
+            {
+                if (_drinkTimer < 0f)
                 {
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(38f,  20f, -38f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  60f + s2 * 8f, 0f), lerp);
+                    _drinkCooldown -= dt;
+                    if (_drinkCooldown <= 0f)
+                    {
+                        _drinkTimer = 0f;
+                        _drinkVariant = Random.Range(0, 2);
+                        _drinkCooldown = Random.Range(8.5f, 14.0f);
+                    }
                 }
                 else
                 {
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(18f,  10f, -72f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  48f, 0f), lerp);
+                    _drinkTimer += dt;
+                    float sipK;
+                    if (_drinkTimer < 0.70f)      sipK = Mathf.SmoothStep(0f, 1f, _drinkTimer / 0.70f);
+                    else if (_drinkTimer < 1.55f) sipK = 1f;
+                    else if (_drinkTimer < 2.35f) sipK = Mathf.SmoothStep(1f, 0f, (_drinkTimer - 1.55f) / 0.80f);
+                    else { sipK = 0f; _drinkTimer = -1f; }
+
+                    if (sipK > 0.01f)
+                    {
+                        activeState = CabaretAnimStateName.Customer_Drink;
+                        float drinkYaw = partnerYawSign * (_drinkVariant == 0 ? 28f : 14f);
+                        ApplyTorsoAndHead(lerp, leanFwd: 3f, yawTotal: drinkYaw, headPitch: -sipK * 11f, headTilt: 0f);
+                        // Raise right hand with glass cleanly toward mouth while left hand rests comfortably
+                        BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(16f + sipK * 38f, -10f - sipK * 12f, 74f - sipK * 28f), lerp);
+                        BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -48f - sipK * 46f, 0f), lerp);
+                        BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(16f,  10f, -74f), lerp);
+                        BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  46f, 0f), lerp);
+                        return;
+                    }
                 }
             }
-            else if (isRowdy)
+
+            // 8. Priority 6: Seated Conversation (CRITICAL RULE: Turn & orient clearly TOWARD EACH OTHER!)
+            if (inConversation)
             {
-                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(34f, -15f,  48f), lerp);
-                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -58f - s2 * 14f, 0f), lerp);
-                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(16f,  10f, -70f), lerp);
-                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  45f, 0f), lerp);
-            }
-            else
-            {
-                // Relaxed natural cabaret booth posture (elbows tucked comfortably at sides, forearms resting forward over lap)
-                float talkGest = isTalking ? s1 * 8f : 0f;
-                if (isHostess)
+                bool isHappy = !isHostess && currentMood >= 72f;
+                // Total ~48-54 deg turn across spine + chest + neck + head so eye lines meet cleanly!
+                float socialYaw = partnerYawSign * (isHappy ? 52f : 48f) + slow * 4f;
+
+                if (isMyTurnToSpeak)
                 {
+                    activeState = CabaretAnimStateName.Conversation_Talk;
+                    float talkPitch = s2 * 3.8f + (isHostess ? -1.5f : 0f);
+                    float talkLean  = (isHostess ? 6.5f : 5.0f) + s1 * 2.0f;
+                    ApplyTorsoAndHead(lerp, leanFwd: talkLean, yawTotal: socialYaw, headPitch: talkPitch, headTilt: partnerYawSign * (2.5f + s1 * 2.5f));
+
+                    // 3 distinct light conversational hand gesture variations
+                    float g1 = s1 * 11f;
+                    float g2 = s2 * 7f;
+                    if (talkVariation == 0)
+                    {
+                        BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(26f + g2 * 0.5f, -14f,  66f), lerp);
+                        BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -64f - g1, 0f), lerp);
+                        BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(18f,  12f, -74f), lerp);
+                        BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  50f, 0f), lerp);
+                    }
+                    else if (talkVariation == 1)
+                    {
+                        BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(26f + g2 * 0.5f,  14f, -66f), lerp);
+                        BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  64f + g1, 0f), lerp);
+                        BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(18f, -12f,  74f), lerp);
+                        BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -50f, 0f), lerp);
+                    }
+                    else
+                    {
+                        // Expressive two-hand open gesture
+                        BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(24f,  14f, -68f), lerp);
+                        BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(24f, -14f,  68f), lerp);
+                        BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  58f + g1 * 0.8f, 0f), lerp);
+                        BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -58f - g1 * 0.8f, 0f), lerp);
+                    }
+                }
+                else
+                {
+                    // Attentive Listening (oriented toward partner with warm agreement nods!)
+                    activeState = isHappy ? CabaretAnimStateName.Customer_Happy_Turn : CabaretAnimStateName.Conversation_Listen;
+                    float nodCycle = Mathf.Max(0f, Mathf.Sin(t * 2.2f)) * (isHappy ? 7.5f : 5.0f);
+                    float listenLean = (isHostess ? 5.5f : (isHappy ? 5.0f : 3.0f)) + slow * 1.2f;
+                    ApplyTorsoAndHead(lerp, leanFwd: listenLean, yawTotal: socialYaw, headPitch: nodCycle, headTilt: partnerYawSign * (isHostess ? 4.5f : 2.0f));
+
                     BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(18f,  12f, -74f), lerp);
-                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(20f, -12f,  72f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(18f, -12f,  74f), lerp);
                     BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  52f, 0f), lerp);
-                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -56f - talkGest, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -52f, 0f), lerp);
                 }
-                else
-                {
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(16f,  10f, -74f), lerp);
-                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(16f, -10f,  74f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  48f, 0f), lerp);
-                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -50f - talkGest, 0f), lerp);
-                }
+                return;
+            }
+
+            // 9. Ambient Seated Idle (Waiting alone — gentle breathing, posture shift, scanning room)
+            activeState = CabaretAnimStateName.Idle_Seated;
+            float scanYaw = Mathf.Sin(t * 0.65f) * 18f;
+            ApplyTorsoAndHead(lerp, leanFwd: 1.5f + slow * 1.2f, yawTotal: scanYaw, headPitch: s1 * 1.5f, headTilt: slow * 1.8f);
+            BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(16f,  10f, -74f), lerp);
+            BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(16f, -10f,  74f), lerp);
+            BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  48f, 0f), lerp);
+            BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -48f, 0f), lerp);
+        }
+
+        /// <summary>
+        /// Distributes yaw & lean smoothly across Spine (28%), Chest (24%), Neck (16%), and Head (32%)
+        /// so conversational turns look natural and anatomical instead of stiff neck-only twisting.
+        /// </summary>
+        private void ApplyTorsoAndHead(float lerp, float leanFwd, float yawTotal, float headPitch, float headTilt)
+        {
+            BlendBone(_spine, _spineRest, new Vector3(leanFwd * 0.55f, yawTotal * 0.28f, 0f), lerp);
+            BlendBone(_chest, _chestRest, new Vector3(leanFwd * 0.45f, yawTotal * 0.24f, 0f), lerp);
+            BlendBone(_neck,  _neckRest,  new Vector3(headPitch * 0.30f, yawTotal * 0.16f, 0f), lerp);
+            BlendBone(_head,  _headRest,  new Vector3(headPitch * 0.70f, yawTotal * 0.32f, headTilt), lerp);
+        }
+
+        /// <summary>
+        /// All 6 Yakuza-style Hostess Hand Signals — distinct silhouettes clearly readable from elevated camera!
+        /// </summary>
+        private void ApplyHostessHandSignal(int sigIdx, float s1, float s2, float lerp)
+        {
+            // Slight 12 deg attentive turn toward floor manager while staying seated naturally at booth
+            ApplyTorsoAndHead(lerp, leanFwd: 5f, yawTotal: -10f, headPitch: -3f + s1 * 2f, headTilt: 3f);
+
+            switch (sigIdx)
+            {
+                case 0: // Guest Glass Refill: Right hand raised high holding wide glass, pulsing gently
+                    activeState = CabaretAnimStateName.Hostess_Signal_GuestGlass;
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(48f, -12f,  36f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -72f - s2 * 8f, 0f), lerp);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(18f,  12f, -74f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  52f, 0f), lerp);
+                    break;
+
+                case 1: // Ladies Glass: Graceful high right-hand flute gesture near shoulder
+                    activeState = CabaretAnimStateName.Hostess_Signal_LadysGlass;
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(54f, -24f,  26f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -84f - s1 * 10f, 0f), lerp);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(20f,  14f, -72f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  56f, 0f), lerp);
+                    break;
+
+                case 2: // Ice: Both hands raised forming a tight cube/pinch gesture at chest height
+                    activeState = CabaretAnimStateName.Hostess_Signal_Ice;
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(44f,  22f, -44f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(44f, -22f,  44f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  76f + s2 * 7f, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -76f - s2 * 7f, 0f), lerp);
+                    break;
+
+                case 3: // Ashtray: Both hands extended slightly forward-low tracing a flat tray
+                    activeState = CabaretAnimStateName.Hostess_Signal_Ashtray;
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(36f,  10f, -54f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(36f, -10f,  54f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  48f + s1 * 9f, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -48f - s1 * 9f, 0f), lerp);
+                    break;
+
+                case 4: // Menu: Both hands held open wide at chest height like an open book
+                    activeState = CabaretAnimStateName.Hostess_Signal_Menu;
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(42f,   6f, -42f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(42f,  -6f,  42f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  54f + s1 * 6f, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -54f - s1 * 6f, 0f), lerp);
+                    break;
+
+                default: // 5 = Towel (Oshibori): Classic two-hand wringing twist gesture at chest height
+                    activeState = CabaretAnimStateName.Hostess_Signal_Towel;
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(46f,  18f, -48f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(46f, -18f,  48f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3( s2 * 14f,  72f, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(-s2 * 14f, -72f, 0f), lerp);
+                    break;
             }
         }
     }
