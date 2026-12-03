@@ -30,15 +30,12 @@ namespace CabaretClub.Floor
 
         private void LateUpdate()
         {
-            if (inDateMode)
-            {
-                transform.position = Vector3.Lerp(transform.position, dateCamPos, Time.deltaTime * transitionSpeed);
-                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(dateCamEuler), Time.deltaTime * transitionSpeed);
-            }
-            else
-            {
-                transform.rotation = Quaternion.Slerp(transform.rotation, floorRot, Time.deltaTime * transitionSpeed);
-            }
+            // NEVER fight Club3DCameraController, CinematicIntroDirector, or DressUp3DCameraController when not in Date mode!
+            if (!inDateMode) return;
+
+            float smooth = 1f - Mathf.Exp(-transitionSpeed * Mathf.Min(Time.deltaTime, 0.05f));
+            transform.position = Vector3.Lerp(transform.position, dateCamPos, smooth);
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(dateCamEuler), smooth);
         }
     }
 }
