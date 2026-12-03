@@ -66,6 +66,15 @@ namespace CabaretClub.Editor
                 }
             }
             if (dirty) imp.SaveAndReimport();
+
+            // Extract embedded CC0 MakeHuman textures (skin, eyes, hair, suits, dresses) so URP Lit renders full crisp textures!
+            string texDir = System.IO.Path.GetDirectoryName(fbxPath).Replace("\\", "/") + "/Textures";
+            if (!AssetDatabase.IsValidFolder(texDir))
+            {
+                string parent = System.IO.Path.GetDirectoryName(fbxPath).Replace("\\", "/");
+                AssetDatabase.CreateFolder(parent, "Textures");
+            }
+            try { imp.ExtractTextures(texDir); } catch { }
         }
 
         public static RuntimeAnimatorController BuildOrLoadController()

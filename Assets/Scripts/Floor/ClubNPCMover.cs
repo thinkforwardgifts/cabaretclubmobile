@@ -213,6 +213,8 @@ namespace CabaretClub.Floor
         public void ApplySuitColor(Color suitColor)
         {
             if (suitMpb == null) suitMpb = new MaterialPropertyBlock();
+            // Gentle tint so crisp MakeHuman white dress shirts, silk ties & pinstripe wool textures stay vibrant!
+            Color gentleTint = Color.Lerp(Color.white, suitColor, 0.22f);
             foreach (var r in GetComponentsInChildren<Renderer>(true))
             {
                 string rn = r.name.ToLower();
@@ -222,31 +224,33 @@ namespace CabaretClub.Floor
                 {
                     if (mats[mi] == null) continue;
                     r.GetPropertyBlock(suitMpb, mi);
-                    suitMpb.SetColor(BaseColorPropId, suitColor);
+                    suitMpb.SetColor(BaseColorPropId, gentleTint);
                     r.SetPropertyBlock(suitMpb, mi);
                 }
             }
         }
 
         /// <summary>
-        /// Applies per-hostess signature 3D dress & hair color via MaterialPropertyBlock (preserves natural PBR skin).
+        /// Applies per-hostess signature 3D dress & hair color via MaterialPropertyBlock (preserves MakeHuman textures & speculars).
         /// </summary>
         public void ApplyHostessLook(Color dressColor, Color hairColor)
         {
             if (suitMpb == null) suitMpb = new MaterialPropertyBlock();
+            Color dressTint = Color.Lerp(Color.white, dressColor, 0.65f);
+            Color hairTint  = Color.Lerp(Color.white, hairColor, 0.35f);
             foreach (var r in GetComponentsInChildren<Renderer>(true))
             {
                 string rn = r.name.ToLower();
                 if (rn.Contains("dress"))
                 {
                     r.GetPropertyBlock(suitMpb, 0);
-                    suitMpb.SetColor(BaseColorPropId, dressColor);
+                    suitMpb.SetColor(BaseColorPropId, dressTint);
                     r.SetPropertyBlock(suitMpb, 0);
                 }
                 else if (rn.Contains("hair"))
                 {
                     r.GetPropertyBlock(suitMpb, 0);
-                    suitMpb.SetColor(BaseColorPropId, hairColor);
+                    suitMpb.SetColor(BaseColorPropId, hairTint);
                     r.SetPropertyBlock(suitMpb, 0);
                 }
             }

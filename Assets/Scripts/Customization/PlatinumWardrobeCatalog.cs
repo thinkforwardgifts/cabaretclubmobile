@@ -221,9 +221,9 @@ namespace CabaretClub.Customization
             {
                 string rn = r.name.ToLower();
                 if (dress != null && rn.Contains("dress"))
-                    TintRenderer(r, dress.primaryColor);
+                    TintRenderer(r, Color.Lerp(Color.white, dress.primaryColor, 0.72f));
                 else if (hair != null && (rn.Contains("hair") || rn.Contains("eyebrow")))
-                    TintRenderer(r, hair.primaryColor);
+                    TintRenderer(r, Color.Lerp(Color.white, hair.primaryColor, 0.45f));
                 else if (makeup != null && rn.Contains("lip"))
                     TintRenderer(r, makeup.primaryColor);
                 else if (rn.Contains("modular_acc_tiara"))
