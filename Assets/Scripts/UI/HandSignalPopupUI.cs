@@ -91,14 +91,21 @@ namespace CabaretClub.UI
                 panelRoot.SetActive(true);
             var bench = FindAnyObjectByType<HostessBenchUI>();
             if (bench != null) bench.gameObject.SetActive(false);
-            Time.timeScale = 0f;
+            // Authentic Yakuza 0 Cabaret Club Czar: keep the 3-minute shift clock, animations & tabletop physics running LIVE!
             var camCtrl = FindAnyObjectByType<Club3DCameraController>();
             if (camCtrl != null) camCtrl.ZoomToBooth(table.transform);
         }
 
+        private void Update()
+        {
+            if (targetTable == null || panelRoot == null || !panelRoot.activeSelf) return;
+            // Auto-close cleanly if the shift ends or the table request expires while zoomed in
+            if (targetTable.currentState != TableState.NeedsAttention)
+                Close();
+        }
+
         public void Close()
         {
-            Time.timeScale = 1f;
             var camCtrl = FindAnyObjectByType<Club3DCameraController>();
             if (camCtrl != null) camCtrl.ClearBoothZoom();
             var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);

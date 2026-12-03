@@ -42,6 +42,7 @@ namespace CabaretClub.Floor
         [Header("Live Booth State (Driven by Booth3DVisuals)")]
         [Range(0f, 100f)] public float currentMood = 65f;
         public bool hasPartnerAtTable = false;
+        public bool isPartnerRowdy = false;
         public int tableSeed = 0;
 
         [Header("Debug / Active State")]
@@ -349,6 +350,19 @@ namespace CabaretClub.Floor
                 return;
             }
 
+            // 4b. Hostess Worried / Defensive Reaction when Customer is Rowdy!
+            if (isHostess && isPartnerRowdy)
+            {
+                activeState = CabaretAnimStateName.Customer_Troublemaker_Agitated;
+                float glance = Mathf.Sin(t * 2.2f) * 26f + 10f; // Glances anxiously between rowdy guest & manager
+                ApplyTorsoAndHead(lerp, leanFwd: -6f, yawTotal: glance, headPitch: -2f, headTilt: -5f);
+                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(28f,  20f, -56f), lerp);
+                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(32f, -24f,  52f), lerp);
+                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  74f + s2 * 6f, 0f), lerp);
+                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -78f - s2 * 6f, 0f), lerp);
+                return;
+            }
+
             // 5. Priority 3: Customer Troublemaker / Rowdy States (2 distinct variants readable from elevated camera!)
             if (!isHostess && isRowdy)
             {
@@ -526,61 +540,63 @@ namespace CabaretClub.Floor
         }
 
         /// <summary>
-        /// All 6 Yakuza-style Hostess Hand Signals — distinct silhouettes clearly readable from elevated camera!
+        /// All 6 Yakuza 0 Cabaret Club Czar Hostess Hand Signals — distinct, lively silhouettes matched to prompt cues!
         /// </summary>
         private void ApplyHostessHandSignal(int sigIdx, float s1, float s2, float lerp)
         {
-            // Slight 12 deg attentive turn toward floor manager while staying seated naturally at booth
-            ApplyTorsoAndHead(lerp, leanFwd: 5f, yawTotal: -10f, headPitch: -3f + s1 * 2f, headTilt: 3f);
+            // Attentive slight glance toward manager while gesturing cleanly above the tabletop
+            ApplyTorsoAndHead(lerp, leanFwd: 6f, yawTotal: -10f + s1 * 4f, headPitch: -3f + s1 * 2.5f, headTilt: 3.5f);
 
             switch (sigIdx)
             {
-                case 0: // Guest Glass Refill: Right hand raised high holding wide glass, pulsing gently
+                case 0: // Guest Glass Refill: Holding an empty glass UP high with right hand, pulsing clearly
                     activeState = CabaretAnimStateName.Hostess_Signal_GuestGlass;
-                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(48f, -12f,  36f), lerp);
-                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -72f - s2 * 8f, 0f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(56f + s2 * 6f, -14f,  28f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -78f - s2 * 12f, 0f), lerp);
                     BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(18f,  12f, -74f), lerp);
                     BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  52f, 0f), lerp);
                     break;
 
-                case 1: // Ladies Glass: Graceful high right-hand flute gesture near shoulder
+                case 1: // Ladies' Glass: Pointing down-forward toward her own glass on the table with rhythmic tap
                     activeState = CabaretAnimStateName.Hostess_Signal_LadysGlass;
-                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(54f, -24f,  26f), lerp);
-                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -84f - s1 * 10f, 0f), lerp);
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(20f,  14f, -72f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  56f, 0f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(32f + s2 * 8f, -18f,  54f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -44f - s2 * 14f, 0f), lerp);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(22f,  18f, -68f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  60f, 0f), lerp);
                     break;
 
-                case 2: // Ice: Both hands raised forming a tight cube/pinch gesture at chest height
+                case 2: // Ice: Forming a clear C-shape / ice-bucket hold up at chest height
                     activeState = CabaretAnimStateName.Hostess_Signal_Ice;
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(44f,  22f, -44f), lerp);
-                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(44f, -22f,  44f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  76f + s2 * 7f, 0f), lerp);
-                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -76f - s2 * 7f, 0f), lerp);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(48f,  24f, -38f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(48f, -24f,  38f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  80f + s2 * 10f, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -80f - s2 * 10f, 0f), lerp);
                     break;
 
-                case 3: // Ashtray: Both hands extended slightly forward-low tracing a flat tray
+                case 3: // Ashtray: Rhythmic two-hand finger-tapping motion in front of chest
                     activeState = CabaretAnimStateName.Hostess_Signal_Ashtray;
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(36f,  10f, -54f), lerp);
-                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(36f, -10f,  54f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  48f + s1 * 9f, 0f), lerp);
-                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -48f - s1 * 9f, 0f), lerp);
+                    float tap = Mathf.Abs(s2) * 16f;
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(38f,  16f, -50f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(38f, -16f,  50f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  66f + tap, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -66f - tap, 0f), lerp);
                     break;
 
-                case 4: // Menu: Both hands held open wide at chest height like an open book
+                case 4: // Menu: Opening both palms wide like a book (rhythmic open-close reveal!)
                     activeState = CabaretAnimStateName.Hostess_Signal_Menu;
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(42f,   6f, -42f), lerp);
-                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(42f,  -6f,  42f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  54f + s1 * 6f, 0f), lerp);
-                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -54f - s1 * 6f, 0f), lerp);
+                    float openK = (s1 * 0.5f + 0.5f);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(44f,   4f + openK * 14f, -44f - openK * 8f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(44f,  -4f - openK * 14f,  44f + openK * 8f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  72f - openK * 24f, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -72f + openK * 24f, 0f), lerp);
                     break;
 
-                default: // 5 = Towel (Oshibori): Classic two-hand wringing twist gesture at chest height
+                default: // 5 = Towel (Oshibori): Unmistakable two-hand wringing / folding twist at chest height
                     activeState = CabaretAnimStateName.Hostess_Signal_Towel;
-                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(46f,  18f, -48f), lerp);
-                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(46f, -18f,  48f), lerp);
-                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3( s2 * 14f,  72f, 0f), lerp);
-                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(-s2 * 14f, -72f, 0f), lerp);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(48f,  20f, -44f), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(48f, -20f,  44f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3( s2 * 22f,  76f, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(-s2 * 22f, -76f, 0f), lerp);
                     break;
             }
         }

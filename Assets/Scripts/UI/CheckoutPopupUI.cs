@@ -52,7 +52,7 @@ namespace CabaretClub.UI
             if (panelRoot != null) panelRoot.SetActive(true);
             var bench = FindAnyObjectByType<HostessBenchUI>();
             if (bench != null) bench.gameObject.SetActive(false);
-            Time.timeScale = 0f;
+            // Keep the 3-minute shift clock & animations running live during Checkout (authentic Yakuza 0!)
             var camCtrl = FindAnyObjectByType<Club3DCameraController>();
             if (camCtrl != null) camCtrl.ZoomToBooth(table.transform);
 
@@ -112,7 +112,6 @@ namespace CabaretClub.UI
 
         public void Close()
         {
-            Time.timeScale = 1f;
             var camCtrl = FindAnyObjectByType<Club3DCameraController>();
             if (camCtrl != null) camCtrl.ClearBoothZoom();
             var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);

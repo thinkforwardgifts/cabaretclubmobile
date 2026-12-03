@@ -215,6 +215,18 @@ namespace CabaretClub.UI
         {
             if (table == null) return;
 
+            // One-tap direct entry into Checkout / Help / Trouble options (zero double-clicking!)
+            if (table.currentState == TableState.ReadyToCheckout)
+            {
+                var checkout = FindAnyObjectByType<CheckoutPopupUI>(FindObjectsInactive.Include);
+                if (checkout != null) { checkout.OpenForTable(table); return; }
+            }
+            else if (table.currentState == TableState.NeedsAttention)
+            {
+                var sig = FindAnyObjectByType<HandSignalPopupUI>(FindObjectsInactive.Include);
+                if (sig != null) { sig.OpenForTable(table); return; }
+            }
+
             if (selectedHostess != null)
             {
                 if (table.currentState == TableState.WaitingForHostess || table.currentState == TableState.ActiveService)

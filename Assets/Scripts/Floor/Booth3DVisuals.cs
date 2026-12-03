@@ -196,6 +196,7 @@ namespace CabaretClub.Floor
                 {
                     hostessPose.hasPartnerAtTable = hasGuest;
                     hostessPose.currentMood = table.customerMood;
+                    hostessPose.isPartnerRowdy = table.isRowdyEvent;
                     hostessPose.tableSeed = seed;
                 }
             }
