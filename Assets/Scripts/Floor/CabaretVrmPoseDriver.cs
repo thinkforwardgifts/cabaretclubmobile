@@ -13,6 +13,7 @@ namespace CabaretClub.Floor
         Customer_Happy_Turn,
         Customer_Unhappy_TurnAway,
         Customer_Troublemaker_Agitated,
+        Customer_Troublemaker_TableSlam,
         Hostess_Signal_GuestGlass,
         Hostess_Signal_LadysGlass,
         Hostess_Signal_Ice,
@@ -52,12 +53,12 @@ namespace CabaretClub.Floor
 
         private Transform _hips, _spine, _chest, _neck, _head;
         private Transform _lUpperArm, _lLowerArm, _rUpperArm, _rLowerArm;
-        private Transform _lUpperLeg, _lLowerLeg, _rUpperLeg, _rLowerLeg;
+        private Transform _lUpperLeg, _lLowerLeg, _lFoot, _rUpperLeg, _rLowerLeg, _rFoot;
 
         private Vector3 _hipsRestPos;
         private Quaternion _hipsRestRot, _spineRest, _chestRest, _neckRest, _headRest;
         private Quaternion _lUpperArmRest, _lLowerArmRest, _rUpperArmRest, _rLowerArmRest;
-        private Quaternion _lUpperLegRest, _lLowerLegRest, _rUpperLegRest, _rLowerLegRest;
+        private Quaternion _lUpperLegRest, _lLowerLegRest, _lFootRest, _rUpperLegRest, _rLowerLegRest, _rFootRest;
 
         private float _phaseOffset;
         private float _drinkCooldown = 7f;
@@ -96,8 +97,10 @@ namespace CabaretClub.Floor
 
             _lUpperLeg = FindBone(HumanBodyBones.LeftUpperLeg, "J_Bip_L_UpperLeg", "LeftUpperLeg");
             _lLowerLeg = FindBone(HumanBodyBones.LeftLowerLeg, "J_Bip_L_LowerLeg", "LeftLowerLeg");
+            _lFoot     = FindBone(HumanBodyBones.LeftFoot,     "J_Bip_L_Foot",     "LeftFoot");
             _rUpperLeg = FindBone(HumanBodyBones.RightUpperLeg, "J_Bip_R_UpperLeg", "RightUpperLeg");
             _rLowerLeg = FindBone(HumanBodyBones.RightLowerLeg, "J_Bip_R_LowerLeg", "RightLowerLeg");
+            _rFoot     = FindBone(HumanBodyBones.RightFoot,     "J_Bip_R_Foot",     "RightFoot");
 
             if (_hips != null)
             {
@@ -115,8 +118,10 @@ namespace CabaretClub.Floor
             if (_rLowerArm != null) _rLowerArmRest = _rLowerArm.localRotation;
             if (_lUpperLeg != null) _lUpperLegRest = _lUpperLeg.localRotation;
             if (_lLowerLeg != null) _lLowerLegRest = _lLowerLeg.localRotation;
+            if (_lFoot != null)     _lFootRest     = _lFoot.localRotation;
             if (_rUpperLeg != null) _rUpperLegRest = _rUpperLeg.localRotation;
             if (_rLowerLeg != null) _rLowerLegRest = _rLowerLeg.localRotation;
+            if (_rFoot != null)     _rFootRest     = _rFoot.localRotation;
 
             _initialized = true;
         }
@@ -188,7 +193,7 @@ namespace CabaretClub.Floor
             else if (speed > 0.1f)
             {
                 activeState = CabaretAnimStateName.Walk_Approach;
-                ApplyWalking(t, lerp);
+                ApplyWalking(t, speed, lerp);
             }
             else if (isSitting)
             {
@@ -235,32 +240,55 @@ namespace CabaretClub.Floor
             BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3(0f, 0f,  2f), lerp);
             BlendBone(_lLowerLeg, _lLowerLegRest, Vector3.zero, lerp);
             BlendBone(_rLowerLeg, _rLowerLegRest, Vector3.zero, lerp);
+            BlendBone(_lFoot,     _lFootRest,     Vector3.zero, lerp);
+            BlendBone(_rFoot,     _rFootRest,     Vector3.zero, lerp);
         }
 
-        private void ApplyWalking(float t, float lerp)
+        private void ApplyWalking(float t, float speed, float lerp)
         {
-            float p = t * 6.0f;
+            // Natural weighted human stride scaled smoothly by actual walking speed (0..1)
+            float amp = Mathf.Clamp01(speed);
+            float p = t * 5.6f;
             float s = Mathf.Sin(p);
             float c = Mathf.Cos(p);
+            float dbl = Mathf.Sin(p * 2f - 0.6f); // Double-frequency vertical bob (lowest at contact, highest at passing)
 
-            Vector3 hipTarget = _hipsRestPos + new Vector3(0f, Mathf.Abs(s) * 0.025f, 0f);
+            // Lateral hip weight shift over planted foot + natural vertical bounce + subtle pelvic drop/twist
+            Vector3 hipTarget = _hipsRestPos + new Vector3(s * 0.024f * amp, dbl * 0.028f * amp, 0f);
             _hips.localPosition = Vector3.Lerp(_hips.localPosition, hipTarget, lerp);
-            BlendBone(_hips,  _hipsRestRot, new Vector3(0f, s * 3.5f, 0f), lerp);
-            BlendBone(_spine, _spineRest,   new Vector3(-3f, -s * 4f, 0f), lerp);
-            BlendBone(_chest, _chestRest,   Vector3.zero, lerp);
-            BlendBone(_neck,  _neckRest,    Vector3.zero, lerp);
-            BlendBone(_head,  _headRest,    new Vector3( 2f,  s * 2f, 0f), lerp);
+            BlendBone(_hips,  _hipsRestRot, new Vector3(2f * amp, s * 6.5f * amp, -s * 3.0f * amp), lerp);
 
-            // +X swings thigh FORWARD (-Z); -X bends knee BACKWARD cleanly
-            BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3( s * 22f, 0f, 0f), lerp);
-            BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3(-s * 22f, 0f, 0f), lerp);
-            BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(-Mathf.Max(0f,  c) * 34f - 4f, 0f, 0f), lerp);
-            BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-Mathf.Max(0f, -c) * 34f - 4f, 0f, 0f), lerp);
+            // Upper torso counter-rotates & counter-tilts against pelvis for fluid organic walk
+            BlendBone(_spine, _spineRest,   new Vector3( 3.5f * amp, -s * 4.5f * amp,  s * 2.0f * amp), lerp);
+            BlendBone(_chest, _chestRest,   new Vector3( 1.5f * amp, -s * 4.0f * amp,  s * 1.2f * amp), lerp);
+            BlendBone(_neck,  _neckRest,    new Vector3(-1.5f * amp,  s * 1.5f * amp, 0f), lerp);
+            BlendBone(_head,  _headRest,    new Vector3(-2.0f * amp,  s * 2.5f * amp, -s * 1.2f * amp), lerp);
 
-            BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(-s * 16f, 0f, -76f), lerp);
-            BlendBone(_rUpperArm, _rUpperArmRest, new Vector3( s * 16f, 0f,  76f), lerp);
-            BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  14f, 0f), lerp);
-            BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -14f, 0f), lerp);
+            // Asymmetric leg stride with natural passing knee lift & heel-strike / toe-off ankle roll
+            float lThigh = Mathf.Sin(p) * 24f * amp;
+            float rThigh = Mathf.Sin(p + Mathf.PI) * 24f * amp;
+            float lKnee  = -(Mathf.Pow(Mathf.Max(0f, Mathf.Sin(p - 0.95f)), 1.3f) * 44f + 4f) * amp;
+            float rKnee  = -(Mathf.Pow(Mathf.Max(0f, Mathf.Sin(p + Mathf.PI - 0.95f)), 1.3f) * 44f + 4f) * amp;
+            float lFoot  = Mathf.Sin(p - 0.4f) * 16f * amp; // Heel-strike up, toe-off push down
+            float rFoot  = Mathf.Sin(p + Mathf.PI - 0.4f) * 16f * amp;
+
+            BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3(lThigh, 0f, -1.5f), lerp);
+            BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3(rThigh, 0f,  1.5f), lerp);
+            BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(lKnee, 0f, 0f), lerp);
+            BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(rKnee, 0f, 0f), lerp);
+            BlendBone(_lFoot,     _lFootRest,     new Vector3(lFoot, 0f, 0f), lerp);
+            BlendBone(_rFoot,     _rFootRest,     new Vector3(rFoot, 0f, 0f), lerp);
+
+            // Opposite relaxed arm swing with delayed forearm follow-through (no stiff pendulum arms!)
+            float lArmSwing = -Mathf.Sin(p - 0.15f) * 19f * amp;
+            float rArmSwing =  Mathf.Sin(p - 0.15f) * 19f * amp;
+            float lElbow    = (14f + Mathf.Max(0f, -Mathf.Sin(p - 0.55f)) * 20f) * amp + 6f;
+            float rElbow    = (14f + Mathf.Max(0f,  Mathf.Sin(p - 0.55f)) * 20f) * amp + 6f;
+
+            BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(lArmSwing,  4f, -76f), lerp);
+            BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(rArmSwing, -4f,  76f), lerp);
+            BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  lElbow, 0f), lerp);
+            BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -rElbow, 0f), lerp);
         }
 
         private void ApplySeatedWithSocialFacing(float t, float dt, float lerp, bool inConversation, bool isFever, bool isRowdy, int sigIdx)
@@ -279,6 +307,8 @@ namespace CabaretClub.Floor
             BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3( 82f, 0f,  spread), lerp);
             BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(-82f, 0f, 0f), lerp);
             BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-82f, 0f, 0f), lerp);
+            BlendBone(_lFoot,     _lFootRest,     Vector3.zero, lerp);
+            BlendBone(_rFoot,     _rFootRest,     Vector3.zero, lerp);
 
             // 2. Social Orientation Sign:
             //    Hostess sits on booth Right -> turns +Y (her Right) toward Customer.
@@ -312,16 +342,50 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // 5. Priority 3: Customer Troublemaker / Rowdy State
+            // 5. Priority 3: Customer Troublemaker / Rowdy States (2 distinct variants readable from elevated camera!)
             if (!isHostess && isRowdy)
             {
-                activeState = CabaretAnimStateName.Customer_Troublemaker_Agitated;
-                float demandYaw = Mathf.Sin(t * 2.6f) * 28f - 10f; // Turns demandingly between hostess & floor staff
-                ApplyTorsoAndHead(lerp, leanFwd: 10f + s2 * 3f, yawTotal: demandYaw, headPitch: -4f + s1 * 5f, headTilt: s2 * 6f);
-                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(44f + s2 * 10f, -18f,  36f), lerp);
-                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -64f - s2 * 16f, 0f), lerp);
-                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(26f,  14f, -58f), lerp);
-                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  52f + s1 * 10f, 0f), lerp);
+                bool tableSlamVariant = (tableSeed % 2) == 1;
+                if (tableSlamVariant)
+                {
+                    // Variant B: Rowdy ON the table! Half-stands leaning aggressively over the marble table, slamming fists down!
+                    activeState = CabaretAnimStateName.Customer_Troublemaker_TableSlam;
+                    float slamCycle = Mathf.Repeat(Time.time * 1.15f + _phaseOffset, 1f);
+                    // Sharp raise (0..0.45), fast slam down onto table (0.45..0.62), tense hold (0.62..1.0)
+                    float slamRaise = slamCycle < 0.45f
+                        ? Mathf.SmoothStep(0f, 1f, slamCycle / 0.45f)
+                        : (slamCycle < 0.62f ? Mathf.SmoothStep(1f, 0f, (slamCycle - 0.45f) / 0.17f) : 0f);
+
+                    // Rise half-up out of the sofa and lunge forward toward the table
+                    Vector3 rowdyHip = _hipsRestPos + new Vector3(0f, -0.22f + slamRaise * 0.06f, 0.10f);
+                    _hips.localPosition = Vector3.Lerp(_hips.localPosition, rowdyHip, lerp);
+                    BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3( 46f, 0f, -10f), lerp);
+                    BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3( 46f, 0f,  10f), lerp);
+                    BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(-46f, 0f, 0f), lerp);
+                    BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-46f, 0f, 0f), lerp);
+
+                    float headShake = Mathf.Sin(t * 7.5f) * 14f;
+                    ApplyTorsoAndHead(lerp, leanFwd: 24f - slamRaise * 8f, yawTotal: partnerYawSign * 18f + headShake, headPitch: -6f + slamRaise * 6f, headTilt: s2 * 5f);
+
+                    // Both arms raise up and slam down squarely onto the table!
+                    float armLift = 26f + slamRaise * 44f;
+                    float armSpread = 56f - slamRaise * 22f;
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(armLift,  12f, -armSpread), lerp);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(armLift, -12f,  armSpread), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  54f + slamRaise * 24f, 0f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -54f - slamRaise * 24f, 0f), lerp);
+                }
+                else
+                {
+                    // Variant A: Seated agitated demanding gestures turning between hostess & floor staff
+                    activeState = CabaretAnimStateName.Customer_Troublemaker_Agitated;
+                    float demandYaw = Mathf.Sin(t * 2.6f) * 28f - 10f;
+                    ApplyTorsoAndHead(lerp, leanFwd: 10f + s2 * 3f, yawTotal: demandYaw, headPitch: -4f + s1 * 5f, headTilt: s2 * 6f);
+                    BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(44f + s2 * 10f, -18f,  36f), lerp);
+                    BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -64f - s2 * 16f, 0f), lerp);
+                    BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(26f,  14f, -58f), lerp);
+                    BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  52f + s1 * 10f, 0f), lerp);
+                }
                 return;
             }
 

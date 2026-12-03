@@ -16,6 +16,8 @@ namespace CabaretClub.Floor
 
         private bool prevHasGuest = false;
         private bool prevHasHostess = false;
+        private bool prevRowdy = false;
+        private float nextTableKickTime = 0f;
         private TableState lastLampState = (TableState)(-1);
         private MaterialPropertyBlock lampMpb;
         private ClubVFXManager cachedVfx;
@@ -23,6 +25,12 @@ namespace CabaretClub.Floor
         private CabaretVrmPoseDriver customerPose;
         private CabaretVrmPoseDriver hostessPose;
         private bool wavedForCheckout = false;
+
+        // Cached tabletop props for rowdy troublemaker physics scatter + clean auto-reset
+        private readonly System.Collections.Generic.List<(Transform tr, Vector3 localPos, Quaternion localRot, Rigidbody rb)> _tablePropCache
+            = new System.Collections.Generic.List<(Transform, Vector3, Quaternion, Rigidbody)>();
+        private bool _propsCached = false;
+        private bool _propsScattered = false;
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
@@ -90,7 +98,12 @@ namespace CabaretClub.Floor
                         if (table != null) table.OnGuestFinishedWalkIn();
                     });
                 }
-                else customerMover.WalkOut();
+                else
+                {
+                    customerMover.WalkOut();
+                    if (_propsScattered) ResetTableProps();
+                    prevRowdy = false;
+                }
                 prevHasGuest = hasGuest;
             }
 
@@ -144,6 +157,21 @@ namespace CabaretClub.Floor
                     customerPose.tableSeed = seed;
                 }
 
+                // Rowdy troublemaker physically kicks / knocks tabletop glasses & bottles!
+                if (table.isRowdyEvent)
+                {
+                    if (!prevRowdy || Time.time >= nextTableKickTime)
+                    {
+                        KickTablePropsWithPhysics();
+                        nextTableKickTime = Time.time + 1.45f;
+                    }
+                }
+                else if (prevRowdy || _propsScattered)
+                {
+                    ResetTableProps();
+                }
+                prevRowdy = table.isRowdyEvent;
+
                 bool shouldWave = table.currentState == TableState.ReadyToCheckout ||
                                   (table.currentState == TableState.WaitingForHostess && !table.isGuestWalkingIn && table.patienceRemaining <= 8f);
                 if (shouldWave && !wavedForCheckout)
@@ -188,6 +216,74 @@ namespace CabaretClub.Floor
                 lampMpb.SetColor(BaseColorId, lampColor);
                 lampMpb.SetColor(EmissionColorId, lampColor * (table.currentState == TableState.Empty ? 0.6f : 1.8f));
                 lampRenderer.SetPropertyBlock(lampMpb);
+            }
+        }
+
+        private void EnsureTablePropsCached()
+        {
+            if (_propsCached || tableDrinkProps == null) return;
+            _propsCached = true;
+
+            // Invisible tabletop collider so knocked bottles & glasses tumble across the marble surface instead of falling through
+            var tablePlane = new GameObject("TabletopPhysicsSurface");
+            tablePlane.transform.SetParent(tableDrinkProps.transform, false);
+            tablePlane.transform.localPosition = new Vector3(0f, -0.02f, 0f);
+            var col = tablePlane.AddComponent<BoxCollider>();
+            col.size = new Vector3(1.55f, 0.04f, 0.95f);
+
+            for (int i = 0; i < tableDrinkProps.transform.childCount; i++)
+            {
+                var ch = tableDrinkProps.transform.GetChild(i);
+                if (ch.name == "TabletopPhysicsSurface") continue;
+                if (ch.GetComponentInChildren<Renderer>() == null) continue;
+
+                if (ch.GetComponent<Collider>() == null)
+                {
+                    var bc = ch.gameObject.AddComponent<BoxCollider>();
+                    bc.size = new Vector3(0.10f, 0.16f, 0.10f);
+                    bc.center = new Vector3(0f, 0.08f, 0f);
+                }
+                var rb = ch.GetComponent<Rigidbody>();
+                if (rb == null) rb = ch.gameObject.AddComponent<Rigidbody>();
+                rb.mass = 0.25f;
+                rb.linearDamping = 1.2f;
+                rb.angularDamping = 1.0f;
+                rb.isKinematic = true;
+                rb.useGravity = true;
+
+                _tablePropCache.Add((ch, ch.localPosition, ch.localRotation, rb));
+            }
+        }
+
+        private void KickTablePropsWithPhysics()
+        {
+            if (tableDrinkProps == null || !tableDrinkProps.activeInHierarchy) return;
+            EnsureTablePropsCached();
+            if (_tablePropCache.Count == 0) return;
+
+            _propsScattered = true;
+            foreach (var item in _tablePropCache)
+            {
+                if (item.rb == null) continue;
+                item.rb.isKinematic = false;
+                Vector3 kickDir = new Vector3(Random.Range(-1.1f, 1.3f), Random.Range(0.9f, 1.8f), Random.Range(-0.9f, 0.7f));
+                item.rb.AddForce(kickDir * Random.Range(0.45f, 0.95f), ForceMode.Impulse);
+                item.rb.AddTorque(Random.insideUnitSphere * Random.Range(1.2f, 2.8f), ForceMode.Impulse);
+            }
+
+            if (CabaretClub.Audio.ClubAudioEvents.Instance != null)
+                CabaretClub.Audio.ClubAudioEvents.Instance.PlayGlassClink();
+        }
+
+        private void ResetTableProps()
+        {
+            _propsScattered = false;
+            foreach (var item in _tablePropCache)
+            {
+                if (item.tr == null || item.rb == null) continue;
+                item.rb.isKinematic = true;
+                item.tr.localPosition = item.localPos;
+                item.tr.localRotation = item.localRot;
             }
         }
     }

@@ -35,7 +35,8 @@ Higher-priority states override lower-priority states seamlessly via frame-rate 
 | **2** | `Hostess_Signal_Ashtray` | Hostess | Both hands extended forward-low tracing flat tray silhouette | `1.5–3.0s` pulse loop until answered |
 | **2** | `Hostess_Signal_Menu` | Hostess | Both hands held open wide at chest height like an open book | `1.5–3.0s` pulse loop until answered |
 | **2** | `Hostess_Signal_Towel` | Hostess | Classic two-hand *oshibori* wringing twist at chest height | `1.5–3.0s` pulse loop until answered |
-| **3** | `Customer_Troublemaker_Agitated` | Customer | Turns demandingly (`±28°`) between hostess & staff; bold raised-arm gestures | Continuous loop while `IsRowdy` |
+| **3** | `Customer_Troublemaker_Agitated` | Customer | Turns demandingly (`±28°`) between hostess & staff; bold raised-arm gestures (even booths) | Continuous loop while `IsRowdy` |
+| **3** | `Customer_Troublemaker_TableSlam` | Customer | Half-stands lunging forward over the marble table (`+24°` lean) and rhythmically slams both hands down onto the table (odd booths) | `0.87s` slam loop while `IsRowdy` |
 | **4** | `Customer_Unhappy_TurnAway` | Customer | Turns **away** (`-26°`) from hostess, leans back (`-6°`), slow displeased head shake, pulled-back arms | Continuous while `mood < 40` |
 | **5** | `Customer_Drink` | Customer | Oriented `14°–28°` toward table/hostess; right arm lifts glass → head tilts back & sips → lowers cleanly | `2.35s` arc every `8.5–14s` (2 variants) |
 | **6** | `Conversation_Talk` | Both | Turned `48°–52°` toward partner; 3 cycling conversational hand-gesture variations + natural head nods | `4.5s` alternating turns |
