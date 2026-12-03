@@ -1032,11 +1032,9 @@ namespace CabaretClub.Editor
                 ApplyAnimeToonShader(shInst);
                 shInst.transform.localPosition = new Vector3(0f, 0.28f, 2.8f);
                 shInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-                var existingAnim = shInst.GetComponent<Animator>();
-                if (existingAnim != null) Object.DestroyImmediate(existingAnim);
-                var idle = shInst.AddComponent<StageHostessIdle>();
-                idle.poseStyle = HostessPoseStyle.WelcomingStage;
-                idle.welcomingStagePose = true;
+                var shVrm = shInst.AddComponent<CabaretVrmPoseDriver>();
+                shVrm.isHostess = true;
+                shVrm.isStandingShowcase = true;
             }
 
             // Dedicated Backstage 3D Platinum Dressing Room Studio (Turntable Podium, Hollywood Vanity Mirror, Wardrobe Rack & Velvet Curtains!)
@@ -1056,10 +1054,9 @@ namespace CabaretClub.Editor
                 ApplyAnimeToonShader(duHost);
                 duHost.transform.localPosition = new Vector3(-13.5f, 0f, 3.0f);
                 duHost.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-                var duAnim = duHost.GetComponent<Animator>();
-                if (duAnim != null) Object.DestroyImmediate(duAnim);
-                var duIdle = duHost.AddComponent<StageHostessIdle>();
-                duIdle.poseStyle = HostessPoseStyle.ElegantStand;
+                var duVrm = duHost.AddComponent<CabaretVrmPoseDriver>();
+                duVrm.isHostess = true;
+                duVrm.isStandingShowcase = true;
                 CreatePointLight(duHost.transform, "DressUpKeyLight", new Vector3(0f, 2.0f, 2.0f), new Color(1f, 0.94f, 0.88f), 11f, 7f);
                 fullUI.dressUpPreviewHostess = duHost.transform;
                 var duCtrl = gmObj.GetComponent<DressUp3DController>();
@@ -1280,13 +1277,15 @@ namespace CabaretClub.Editor
                     var anim = cust.GetComponent<Animator>();
                     if (anim == null) anim = cust.AddComponent<Animator>();
                     anim.runtimeAnimatorController = npcCtrl;
+                    var cVrm = cust.AddComponent<CabaretVrmPoseDriver>();
+                    cVrm.isHostess = false;
                 }
                 else
                 {
                     cust = CreateCapsule(boothObj.transform, "Customer3D", new Vector3(-0.6f, 0.9f, 0.9f), new Vector3(0.6f, 0.85f, 0.6f), new Color(0.2f, 0.6f, 0.95f));
                 }
 
-                // Full-Detail 3D MPFB2 Hostess (Cycles Waves / High Chignon Updo / Curled Socialite Bob + ALL 6 Physical 3D Hand Signals!)
+                // Full-Detail 3D VRoid Anime Hostess (All 6 Physical 3D Hand Signals via CabaretVrmPoseDriver!)
                 string hId = $"h{(i % 12) + 1}";
                 var hostessPrefab = mpfbHostessVariants.Count > 0 ? mpfbHostessVariants[i % mpfbHostessVariants.Count] : AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Hostesses/Hostess_{hId}.glb");
                 GameObject host;
@@ -1300,6 +1299,8 @@ namespace CabaretClub.Editor
                     var hAnim = host.GetComponent<Animator>();
                     if (hAnim == null) hAnim = host.AddComponent<Animator>();
                     hAnim.runtimeAnimatorController = hostessCtrl;
+                    var hVrm = host.AddComponent<CabaretVrmPoseDriver>();
+                    hVrm.isHostess = true;
                 }
                 else
                 {
@@ -1879,37 +1880,46 @@ namespace CabaretClub.Editor
                     if (sm == null) continue;
                     var nm = new Material(toonShader);
                     nm.name = sm.name + "_AnimeToon";
-                    Texture mainTex = sm.HasProperty("_BaseMap") ? sm.GetTexture("_BaseMap") : sm.mainTexture;
+                    string mn = sm.name.ToLower();
+                    Texture mainTex = sm.HasProperty("_BaseMap") ? sm.GetTexture("_BaseMap")
+                                    : (sm.HasProperty("_MainTex") ? sm.GetTexture("_MainTex") : sm.mainTexture);
                     if (mainTex != null) nm.SetTexture("_BaseMap", mainTex);
-                    Color baseCol = sm.HasProperty("_BaseColor") ? sm.GetColor("_BaseColor") : Color.white;
+                    Color baseCol = sm.HasProperty("_BaseColor") ? sm.GetColor("_BaseColor")
+                                  : (sm.HasProperty("_Color") ? sm.GetColor("_Color") : Color.white);
                     nm.SetColor("_BaseColor", baseCol);
 
-                    if (rn.Contains("body_skin"))
+                    bool needsCutout = mn.Contains("eyelash") || mn.Contains("lash") || mn.Contains("brow")
+                                    || mn.Contains("eyeline") || mn.Contains("eyehighlight") || mn.Contains("eyeextra")
+                                    || mn.Contains("hair") || mn.Contains("lace") || mn.Contains("cloth")
+                                    || mn.Contains("onepiece") || mn.Contains("tops");
+                    nm.SetFloat("_Cutoff", needsCutout ? 0.35f : 0.0f);
+
+                    if (rn.Contains("body_skin") || mn.Contains("skin") || (mn.Contains("face") && !needsCutout))
                     {
-                        nm.SetColor("_ShadowTint", new Color(0.84f, 0.70f, 0.72f, 1f));
-                        nm.SetFloat("_ShadowSmooth", 0.22f);
-                        nm.SetFloat("_SpecStrength", 0.05f);
-                        nm.SetFloat("_RimStrength", 0.35f);
+                        nm.SetColor("_ShadowTint", new Color(0.88f, 0.74f, 0.76f, 1f));
+                        nm.SetFloat("_ShadowSmooth", 0.20f);
+                        nm.SetFloat("_SpecStrength", 0.04f);
+                        nm.SetFloat("_RimStrength", 0.30f);
                     }
-                    else if (rn.Contains("eye"))
+                    else if (rn.Contains("eye") || mn.Contains("eye"))
                     {
-                        nm.SetColor("_ShadowTint", new Color(0.92f, 0.90f, 0.92f, 1f));
-                        nm.SetFloat("_ShadowSmooth", 0.30f);
-                        nm.SetFloat("_SpecStrength", 0.35f);
-                        nm.SetFloat("_RimStrength", 0.10f);
-                    }
-                    else if (rn.Contains("hair"))
-                    {
-                        nm.SetColor("_ShadowTint", new Color(0.68f, 0.58f, 0.65f, 1f));
+                        nm.SetColor("_ShadowTint", new Color(0.95f, 0.93f, 0.96f, 1f));
+                        nm.SetFloat("_ShadowSmooth", 0.25f);
                         nm.SetFloat("_SpecStrength", 0.28f);
+                        nm.SetFloat("_RimStrength", 0.08f);
+                    }
+                    else if (rn.Contains("hair") || mn.Contains("hair"))
+                    {
+                        nm.SetColor("_ShadowTint", new Color(0.72f, 0.62f, 0.68f, 1f));
+                        nm.SetFloat("_SpecStrength", 0.26f);
                         nm.SetFloat("_SpecSmooth", 32f);
-                        nm.SetFloat("_RimStrength", 0.55f);
+                        nm.SetFloat("_RimStrength", 0.50f);
                     }
                     else
                     {
-                        nm.SetColor("_ShadowTint", new Color(0.70f, 0.62f, 0.68f, 1f));
-                        nm.SetFloat("_SpecStrength", rn.Contains("dress") ? 0.20f : 0.08f);
-                        nm.SetFloat("_RimStrength", 0.42f);
+                        nm.SetColor("_ShadowTint", new Color(0.72f, 0.64f, 0.70f, 1f));
+                        nm.SetFloat("_SpecStrength", (rn.Contains("dress") || mn.Contains("onepiece")) ? 0.18f : 0.08f);
+                        nm.SetFloat("_RimStrength", 0.40f);
                     }
                     newMats[i] = nm;
                 }
