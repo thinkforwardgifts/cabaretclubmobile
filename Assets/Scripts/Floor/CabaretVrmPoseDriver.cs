@@ -12,7 +12,8 @@ namespace CabaretClub.Floor
     {
         public bool isHostess = false;
         public bool isStandingShowcase = false;
-        public float seatedHipDrop = 0.34f;
+        public float seatedHipDrop = 0.56f;
+        public float vrmFacingOffsetYaw = 180f;
 
         private Animator _anim;
         private bool _initialized;
@@ -58,7 +59,8 @@ namespace CabaretClub.Floor
             if (_hips != null)
             {
                 _hipsRestPos = _hips.localPosition;
-                _hipsRestRot = _hips.localRotation;
+                // VRM 0.0 models imported via glTFast face -Z; rotate hips 180 deg around Y so face & legs point +Z forward!
+                _hipsRestRot = Quaternion.Euler(0f, vrmFacingOffsetYaw, 0f) * _hips.localRotation;
             }
             if (_spine != null)     _spineRest     = _spine.localRotation;
             if (_chest != null)     _chestRest     = _chest.localRotation;
