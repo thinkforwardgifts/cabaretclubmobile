@@ -274,8 +274,8 @@ namespace CabaretClub.Editor
                 cMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
                 cMat.renderQueue = 2990;
                 foreach (var (cname, cy, cz, csx, csz) in new[] {
-                    ("DiscoCaustics_Front", 0.015f, -2.5f, 1.6f, 0.65f),
-                    ("DiscoCaustics_Back",  0.175f,  2.8f, 1.6f, 0.55f)
+                    ("DiscoCaustics_Front", 0.035f, -2.5f, 1.6f, 0.65f),
+                    ("DiscoCaustics_Back",  0.205f,  2.8f, 1.6f, 0.55f)
                 })
                 {
                     var cp = GameObject.CreatePrimitive(PrimitiveType.Plane);
@@ -1682,12 +1682,9 @@ namespace CabaretClub.Editor
             lt.color = c;
             lt.intensity = intensity;
             lt.range = range;
-            if (castShadows)
-            {
-                lt.shadows = LightShadows.Soft;
-                lt.shadowStrength = 0.65f;
-                lt.shadowBias = 0.04f;
-            }
+            // Mobile & Anime URP best practice: keep real-time shadows on the 1 main directional light only
+            // (eliminates 24-cubemap shadow atlas overflow, GPU thrashing, and cushion shadow jitter!)
+            lt.shadows = LightShadows.None;
         }
         private static GameObject CreateCapsule(Transform p, string n, Vector3 pos, Vector3 scale, Color c)
         {
