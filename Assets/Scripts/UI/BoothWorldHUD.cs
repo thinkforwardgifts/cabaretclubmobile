@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using TMPro;
 using CabaretClub.Core;
 using CabaretClub.Floor;
@@ -12,7 +13,7 @@ namespace CabaretClub.UI
     /// with color-coded Service header (TALK/PARTY/LOVE/SKILL), radial red pie timer, and Help/Trouble/Check banners.
     /// Automatically hides during Title/Office showcase and during Booth Zoom-In.
     /// </summary>
-    public class BoothWorldHUD : MonoBehaviour
+    public class BoothWorldHUD : MonoBehaviour, IPointerClickHandler
     {
         public TableController table;
         public HostessBenchUI benchUI;
@@ -258,6 +259,23 @@ namespace CabaretClub.UI
             }
             if (compatibilityBadge != null)
                 compatibilityBadge.gameObject.SetActive(false);
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (table == null) return;
+            if (table.currentState == TableState.ReadyToCheckout)
+            {
+                var checkout = FindAnyObjectByType<CheckoutPopupUI>(FindObjectsInactive.Include);
+                if (checkout != null) { checkout.OpenForTable(table); return; }
+            }
+            if (table.currentState == TableState.NeedsAttention)
+            {
+                var sig = FindAnyObjectByType<HandSignalPopupUI>(FindObjectsInactive.Include);
+                if (sig != null) { sig.OpenForTable(table); return; }
+            }
+            if (benchUI != null)
+                benchUI.OnTableTapped(table);
         }
 
         private static string MapPortraitKey(string id)
