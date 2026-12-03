@@ -993,14 +993,18 @@ namespace CabaretClub.Editor
             var mpfbCustomerVariants = new List<GameObject>();
             foreach (var cp in CabaretAnimatorSetup.CustomerFbxPaths)
             {
-                var go = AssetDatabase.LoadAssetAtPath<GameObject>(cp);
+                var go = AssetDatabase.LoadAssetAtPath<GameObject>(cp)
+                      ?? AssetDatabase.LoadAllAssetsAtPath(cp).OfType<GameObject>().FirstOrDefault();
                 if (go != null) mpfbCustomerVariants.Add(go);
+                else Debug.LogError($"[Cabaret3DSceneBuilder] Failed to load Customer model prefab at: {cp}");
             }
             var mpfbHostessVariants = new List<GameObject>();
             foreach (var hp in CabaretAnimatorSetup.HostessFbxPaths)
             {
-                var go = AssetDatabase.LoadAssetAtPath<GameObject>(hp);
+                var go = AssetDatabase.LoadAssetAtPath<GameObject>(hp)
+                      ?? AssetDatabase.LoadAllAssetsAtPath(hp).OfType<GameObject>().FirstOrDefault();
                 if (go != null) mpfbHostessVariants.Add(go);
+                else Debug.LogError($"[Cabaret3DSceneBuilder] Failed to load Hostess model prefab at: {hp}");
             }
             var mpfbHostessPrefab = mpfbHostessVariants.Count > 0 ? mpfbHostessVariants[0] : AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.HostessFbxPath);
             var mpfbBartenderPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.BartenderFbxPath);
