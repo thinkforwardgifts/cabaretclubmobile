@@ -1029,6 +1029,7 @@ namespace CabaretClub.Editor
             {
                 var shInst = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, titleDecorRoot.transform);
                 shInst.name = "ShowcaseHostess_1";
+                ApplyAnimeToonShader(shInst);
                 shInst.transform.localPosition = new Vector3(0f, 0.28f, 2.8f);
                 shInst.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
                 var existingAnim = shInst.GetComponent<Animator>();
@@ -1052,6 +1053,7 @@ namespace CabaretClub.Editor
             {
                 var duHost = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, room.transform);
                 duHost.name = "DressUpStageHostess";
+                ApplyAnimeToonShader(duHost);
                 duHost.transform.localPosition = new Vector3(-13.5f, 0f, 3.0f);
                 duHost.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
                 var duAnim = duHost.GetComponent<Animator>();
@@ -1272,6 +1274,7 @@ namespace CabaretClub.Editor
                 {
                     cust = (GameObject)PrefabUtility.InstantiatePrefab(customerPrefab, boothObj.transform);
                     cust.name = "Customer3D";
+                    ApplyAnimeToonShader(cust);
                     cust.transform.localPosition = new Vector3(-0.6f, 0.24f, 0.86f);
                     cust.transform.localScale = Vector3.one * 1.18f;
                     var anim = cust.GetComponent<Animator>();
@@ -1291,6 +1294,7 @@ namespace CabaretClub.Editor
                 {
                     host = (GameObject)PrefabUtility.InstantiatePrefab(hostessPrefab, boothObj.transform);
                     host.name = $"Hostess3D_{hId}";
+                    ApplyAnimeToonShader(host);
                     host.transform.localPosition = new Vector3(0.56f, 0.24f, 0.84f);
                     host.transform.localScale = Vector3.one * 1.15f;
                     var hAnim = host.GetComponent<Animator>();
@@ -1856,6 +1860,61 @@ namespace CabaretClub.Editor
             var wb = root.AddComponent<WorldButton3D>();
             wb.glowTarget = body.GetComponent<Renderer>();
             return wb;
+        }
+
+        private static void ApplyAnimeToonShader(GameObject root)
+        {
+            if (root == null) return;
+            var toonShader = Shader.Find("CabaretClub/URP/AnimeToon");
+            if (toonShader == null) return;
+
+            foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+            {
+                string rn = r.name.ToLower();
+                var srcMats = r.sharedMaterials;
+                var newMats = new Material[srcMats.Length];
+                for (int i = 0; i < srcMats.Length; i++)
+                {
+                    var sm = srcMats[i];
+                    if (sm == null) continue;
+                    var nm = new Material(toonShader);
+                    nm.name = sm.name + "_AnimeToon";
+                    Texture mainTex = sm.HasProperty("_BaseMap") ? sm.GetTexture("_BaseMap") : sm.mainTexture;
+                    if (mainTex != null) nm.SetTexture("_BaseMap", mainTex);
+                    Color baseCol = sm.HasProperty("_BaseColor") ? sm.GetColor("_BaseColor") : Color.white;
+                    nm.SetColor("_BaseColor", baseCol);
+
+                    if (rn.Contains("body_skin"))
+                    {
+                        nm.SetColor("_ShadowTint", new Color(0.84f, 0.70f, 0.72f, 1f));
+                        nm.SetFloat("_ShadowSmooth", 0.22f);
+                        nm.SetFloat("_SpecStrength", 0.05f);
+                        nm.SetFloat("_RimStrength", 0.35f);
+                    }
+                    else if (rn.Contains("eye"))
+                    {
+                        nm.SetColor("_ShadowTint", new Color(0.92f, 0.90f, 0.92f, 1f));
+                        nm.SetFloat("_ShadowSmooth", 0.30f);
+                        nm.SetFloat("_SpecStrength", 0.35f);
+                        nm.SetFloat("_RimStrength", 0.10f);
+                    }
+                    else if (rn.Contains("hair"))
+                    {
+                        nm.SetColor("_ShadowTint", new Color(0.68f, 0.58f, 0.65f, 1f));
+                        nm.SetFloat("_SpecStrength", 0.28f);
+                        nm.SetFloat("_SpecSmooth", 32f);
+                        nm.SetFloat("_RimStrength", 0.55f);
+                    }
+                    else
+                    {
+                        nm.SetColor("_ShadowTint", new Color(0.70f, 0.62f, 0.68f, 1f));
+                        nm.SetFloat("_SpecStrength", rn.Contains("dress") ? 0.20f : 0.08f);
+                        nm.SetFloat("_RimStrength", 0.42f);
+                    }
+                    newMats[i] = nm;
+                }
+                r.sharedMaterials = newMats;
+            }
         }
     }
 }
