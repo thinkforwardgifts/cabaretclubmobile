@@ -103,29 +103,22 @@ Shader "CabaretClub/URP/AnimeEnv"
                 half cel = smoothstep(_ShadowThreshold - _ShadowSmooth, _ShadowThreshold + _ShadowSmooth, NdotL);
                 half3 litCol = lerp(albedo * _ShadowTint.rgb, albedo * mainLight.color, cel);
 
-                // Warm cabaret practical booth/bar/stage point lights with stylized cel pools
+                // Warm cabaret practical booth/bar/stage point lights with smooth cel pools (no strobing specular!)
                 #ifdef _ADDITIONAL_LIGHTS
                 uint lightCount = GetAdditionalLightsCount();
                 for (uint i = 0u; i < lightCount; ++i)
                 {
                     Light addL = GetAdditionalLight(i, IN.positionWS);
                     half aNdotL = dot(N, normalize(addL.direction));
-                    half aCel = smoothstep(-0.15, 0.38, aNdotL);
+                    half aCel = smoothstep(-0.20, 0.45, aNdotL);
                     half atten = saturate(addL.distanceAttenuation);
-                    litCol += albedo * addL.color * (atten * aCel * 0.65);
-
-                    // Crisp stylized anime highlight from nearby booth lamps on marble/gold/glass
-                    float3 aH = normalize(normalize(addL.direction) + V);
-                    half aSpecRaw = pow(saturate(dot(N, aH)), _SpecSmooth);
-                    half aSpec = smoothstep(0.35, 0.58, aSpecRaw) * _SpecStrength * atten * 0.55;
-                    litCol += aSpec * _SpecColor.rgb * addL.color;
+                    litCol += albedo * addL.color * (atten * aCel * 0.55);
                 }
                 #endif
 
-                // Main stylized stepped anime specular band (clean gloss on gold/marble/velvet)
+                // Main stylized soft anime specular (steady main light only -> zero jitter/shimmer!)
                 float3 H = normalize(normalize(mainLight.direction) + V);
-                half specRaw = pow(saturate(dot(N, H)), _SpecSmooth);
-                half spec = smoothstep(0.35, 0.55, specRaw) * _SpecStrength * cel;
+                half spec = pow(saturate(dot(N, H)), _SpecSmooth) * _SpecStrength * cel;
                 litCol += spec * _SpecColor.rgb * mainLight.color;
 
                 // Subtle colored Fresnel rim light for crisp anime silhouette separation

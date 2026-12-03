@@ -25,6 +25,8 @@ namespace CabaretClub.UI
         public void PlayOpeningCutscene(Action onFinished)
         {
             if (playing) return;
+            if (cameraController == null)
+                cameraController = FindAnyObjectByType<Club3DCameraController>();
             onComplete = onFinished;
             playing = true;
             var lc = FindAnyObjectByType<ClubLightingController>();

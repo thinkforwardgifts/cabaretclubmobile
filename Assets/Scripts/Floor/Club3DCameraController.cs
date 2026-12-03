@@ -79,12 +79,12 @@ namespace CabaretClub.Floor
             {
                 if (titleEntranceHold)
                 {
-                    // Full 3-layer Title composition: 3D carpet plaques foreground, full-body stage hostess midground, 3D gold marquee upper-center
+                    // Rock-steady 3-layer Title composition framing full-body anime ShowcaseHostess + gold marquee cleanly
                     float t = Time.time;
-                    Vector3 camPos = new Vector3(Mathf.Sin(t * 0.35f) * 0.28f, 2.35f + Mathf.Sin(t * 0.5f) * 0.06f, -7.2f);
-                    Vector3 focus  = new Vector3(0f, 2.25f, 3.8f);
-                    transform.position = Vector3.Lerp(transform.position, camPos, Time.deltaTime * 2.5f);
-                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(focus - transform.position), Time.deltaTime * 2.5f);
+                    Vector3 camPos = new Vector3(Mathf.Sin(t * 0.25f) * 0.06f, 2.05f, -5.8f);
+                    Vector3 focus  = new Vector3(0f, 1.45f, 2.8f);
+                    transform.position = Vector3.Lerp(transform.position, camPos, Time.deltaTime * 3.0f);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(focus - transform.position), Time.deltaTime * 3.0f);
                     return;
                 }
 

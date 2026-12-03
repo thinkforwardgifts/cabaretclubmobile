@@ -40,11 +40,17 @@ namespace CabaretClub.UI
 
         private void Awake()
         {
+            if (cameraController == null)
+                cameraController = FindAnyObjectByType<Club3DCameraController>();
             camT = cameraController != null ? cameraController.transform : (Camera.main != null ? Camera.main.transform : null);
         }
 
         public void PlayIntro()
         {
+            if (cameraController == null)
+                cameraController = FindAnyObjectByType<Club3DCameraController>();
+            if (camT == null)
+                camT = cameraController != null ? cameraController.transform : (Camera.main != null ? Camera.main.transform : null);
             skipped = false;
             finished = false;
             StopAllCoroutines();
@@ -154,8 +160,8 @@ namespace CabaretClub.UI
             float t = 0f;
             while (t < dur)
             {
-                t += Time.deltaTime;
-                float k = Mathf.SmoothStep(0f, 1f, t / dur);
+                t += Mathf.Min(Time.deltaTime, 0.04f);
+                float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / dur));
                 if (camT != null)
                 {
                     camT.position = Vector3.Lerp(p0, p1, k);
