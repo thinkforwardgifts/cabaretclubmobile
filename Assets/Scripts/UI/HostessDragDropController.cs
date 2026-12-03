@@ -40,7 +40,7 @@ namespace CabaretClub.UI
             if (standbyDropZone == null && benchUI != null)
                 standbyDropZone = benchUI.GetComponent<RectTransform>();
 
-            cachedBoothHuds = FindObjectsByType<BoothWorldHUD>(FindObjectsSortMode.None);
+            cachedBoothHuds = FindObjectsByType<BoothWorldHUD>();
             BuildDragGhost();
         }
 
