@@ -28,11 +28,50 @@ ROOT         = r"C:\Users\erics\CabaretClubMobile"
 HOST_DIR     = os.path.join(ROOT, "Assets", "Models", "Hostesses")
 CUST_DIR     = os.path.join(ROOT, "Assets", "Models", "Customers")
 TEX_DIR      = os.path.join(ROOT, "Assets", "Textures", "Characters")
+PBR_DIR      = os.path.join(ROOT, "Assets", "Textures", "PBR")
 OUT_DIR      = r"C:\Users\erics\.gemini\antigravity\brain\0b04c689-d81f-4b04-ba1d-72f2ff9caea6\scratch"
 TARGETS_ROOT = os.path.join(LocationService.get_mpfb_data(), "targets")
 os.makedirs(HOST_DIR, exist_ok=True)
 os.makedirs(CUST_DIR, exist_ok=True)
 os.makedirs(TEX_DIR, exist_ok=True)
+
+
+def add_normal_map(obj, normal_path, strength=0.25):
+    """Attaches a real micro-weave or skin-pore normal map cleanly to Principled BSDF."""
+    if not obj or not obj.data or not normal_path or not os.path.exists(normal_path):
+        return
+    for mat in obj.data.materials:
+        if not mat or not mat.node_tree:
+            continue
+        nt = mat.node_tree
+        bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if not bsdf:
+            continue
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(normal_path, check_existing=True)
+        tex.image.colorspace_settings.name = "Non-Color"
+        nmap = nt.nodes.new("ShaderNodeNormalMap")
+        nmap.inputs["Strength"].default_value = strength
+        nt.links.new(tex.outputs["Color"], nmap.inputs["Color"])
+        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+
+
+def add_cloth_thickness(obj, thickness=0.0045):
+    """Adds real physical edge thickness & rim shadow to garments (so clothes NEVER look painted on!)."""
+    if not obj or obj.type != "MESH":
+        return
+    sol = obj.modifiers.new(name="ClothThickness", type="SOLIDIFY")
+    sol.thickness = thickness
+    sol.offset = 1.0
+    sol.use_even_offset = True
+    sol.use_rim = True
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    # Move Solidify ABOVE Armature so deformation happens cleanly on thickened mesh!
+    if len(obj.modifiers) > 1:
+        bpy.ops.object.modifier_move_to_index(modifier=sol.name, index=0)
+    bpy.ops.object.modifier_apply(modifier=sol.name)
 
 
 def apply_sculpt_targets(bm_obj, target_dict):
@@ -487,47 +526,59 @@ def build_hero_hostess():
     clear_scene()
     bpy.context.scene.unit_settings.system = "METRIC"
     macro = TargetService.get_default_macro_info_dict()
-    # True adult 24yo Japanese woman (~1.62m real-world metric height!)
-    macro["gender"] = 0.0; macro["age"] = 0.50; macro["muscle"] = 0.32; macro["weight"] = 0.40; macro["height"] = 0.72
+    # True adult 24yo Japanese woman (~1.62m real-world metric height, natural slender adult ratios!)
+    macro["gender"] = 0.0; macro["age"] = 0.50; macro["muscle"] = 0.28; macro["weight"] = 0.36; macro["height"] = 0.72
     macro["race"] = {"asian": 0.92, "caucasian": 0.08, "african": 0.0}
     bm_obj = HumanService.create_human(mask_helpers=True, detailed_helpers=False, extra_vertex_groups=False, feet_on_ground=False, scale=0.1, macro_detail_dict=macro)
     bm_obj.name = "Body_Skin"
 
-    # Locked Phase 3 Yakuza 0 Heroine Face Sculpt!
+    # Full AAA Facial Planes + Corrected Shoulder, Arm & Hand Proportions!
     apply_sculpt_targets(bm_obj, {
-        "head/head-oval": 0.36, "head/head-fat-decr": 0.24,
-        "chin/chin-triangle": 0.28, "chin/chin-width-decr": 0.26,
-        "cheek/l-cheek-bones-incr": 0.16, "cheek/r-cheek-bones-incr": 0.16,
-        "eyes/l-eye-height2-incr": 0.28, "eyes/r-eye-height2-incr": 0.28,
-        "eyes/l-eye-eyefold-up": 0.22, "eyes/r-eye-eyefold-up": 0.22,
-        "eyes/l-eye-bag-decr": 0.38, "eyes/r-eye-bag-decr": 0.38,
+        "head/head-oval": 0.40, "head/head-fat-decr": 0.28,
+        "chin/chin-triangle": 0.30, "chin/chin-width-decr": 0.28,
+        "cheek/l-cheek-bones-incr": 0.22, "cheek/r-cheek-bones-incr": 0.22,
+        "eyes/l-eye-height2-incr": 0.30, "eyes/r-eye-height2-incr": 0.30,
+        "eyes/l-eye-eyefold-up": 0.24, "eyes/r-eye-eyefold-up": 0.24,
+        "eyes/l-eye-bag-decr": 0.40, "eyes/r-eye-bag-decr": 0.40,
         "eyebrows/eyebrows-trans-up": 0.14,
-        "nose/nose-point-width-decr": 0.32, "nose/nose-nostrils-width-decr": 0.24, "nose/nose-scale-depth-incr": 0.18,
-        "mouth/mouth-lowerlip-volume-incr": 0.26, "mouth/mouth-cupidsbow-incr": 0.22, "mouth/mouth-angles-up": 0.24,
+        "nose/nose-point-width-decr": 0.34, "nose/nose-nostrils-width-decr": 0.26, "nose/nose-scale-depth-incr": 0.20,
+        "mouth/mouth-lowerlip-volume-incr": 0.28, "mouth/mouth-cupidsbow-incr": 0.24, "mouth/mouth-angles-up": 0.22,
         "asym/asym-cheek-1-l": 0.08,
+        "torso/measure-shoulder-dist-decr": 0.28,
+        "arms/l-upperarm-fat-decr": 0.28, "arms/r-upperarm-fat-decr": 0.28,
+        "arms/l-lowerarm-fat-decr": 0.24, "arms/r-lowerarm-fat-decr": 0.24,
+        "hands/l-hand-scale-decr": 0.30, "hands/r-hand-scale-decr": 0.30,
+        "hands/l-hand-fingers-diameter-decr": 0.28, "hands/r-hand-fingers-diameter-decr": 0.28,
     })
 
     HumanService.set_character_skin(find_asset("young_asian_female.mhmat", "skins"), bm_obj, skin_type="GAMEENGINE")
-    enforce_pbr_roughness(bm_obj, roughness=0.48, specular=0.34)
+    enforce_pbr_roughness(bm_obj, roughness=0.52, specular=0.30)
+    add_normal_map(bm_obj, os.path.join(PBR_DIR, "skin_normal.png"), strength=0.16)
+    for mat in bm_obj.data.materials:
+        if mat and mat.node_tree:
+            bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if bsdf and "Subsurface Weight" in bsdf.inputs:
+                bsdf.inputs["Subsurface Weight"].default_value = 0.16
 
     rig = HumanService.add_builtin_rig(bm_obj, "game_engine", import_weights=True)
     rig.name = "Hostess_Rig"
 
-    # Single-shell low-poly.mhclo eyes + crisp Japanese espresso-brown iris texture (ZERO URP opaque cornea bug!)
     eyes = attach_asset(bm_obj, "low-poly.mhclo", subdir="eyes", asset_type="Eyes", rename="Face_Eyes", roughness=0.06, specular=0.88)
     bake_lively_eye_texture(eyes, "Hero_Hostess_eyes", iris_rgb=(0.18, 0.10, 0.06))
 
     attach_asset(bm_obj, "eyebrow002.mhclo", subdir="eyebrows", asset_type="Eyebrows", rename="Face_Eyebrows",
-                 tint_rgb=(0.08, 0.05, 0.04), tex_tag="Hero_Hostess_brows", roughness=0.72)
+                 tint_rgb=(0.06, 0.04, 0.03), tex_tag="Hero_Hostess_brows", blend_strength=0.95, roughness=0.72)
     attach_asset(bm_obj, "eyelashes01.mhclo", subdir="eyelashes", asset_type="Eyelashes", rename="Face_Eyelashes", roughness=0.72)
 
-    # Full-volume glamorous bob with soft bangs (zero bald gaps, zero alpha-speckling!)
-    attach_asset(bm_obj, "toigo_curled_under_bob_with_bangs.mhclo", subdir="hair", asset_type="Hair", rename="Modular_Hair",
-                 tint_rgb=(0.12, 0.08, 0.06), tex_tag="Hero_Hostess_hair", solid_satin=False, blend_strength=0.72, roughness=0.36, specular=0.45)
+    # Layered voluminous long flowing hair with real edge breakup (NOT a solid block helmet!)
+    attach_asset(bm_obj, "long01.mhclo", subdir="hair", asset_type="Hair", rename="Modular_Hair",
+                 tint_rgb=(0.08, 0.05, 0.04), tex_tag="Hero_Hostess_hair", solid_satin=False, blend_strength=0.75, roughness=0.35, specular=0.45)
 
-    # Royal Sapphire Satin Evening Gown
-    attach_asset(bm_obj, "toigo_halter_dress_midi.mhclo", subdir="clothes", asset_type="Clothes", rename="Modular_Dress",
-                 tint_rgb=(0.10, 0.24, 0.64), tex_tag="Hero_Hostess_dress", solid_satin=True, roughness=0.42, specular=0.38, metallic=0.06)
+    # Royal Sapphire Satin Evening Gown with REAL 4.5mm physical edge thickness + satin micro-weave normal map!
+    dress = attach_asset(bm_obj, "toigo_halter_dress_midi.mhclo", subdir="clothes", asset_type="Clothes", rename="Modular_Dress",
+                         tint_rgb=(0.09, 0.22, 0.58), tex_tag="Hero_Hostess_dress", solid_satin=True, roughness=0.52, specular=0.32, metallic=0.04)
+    add_cloth_thickness(dress, thickness=0.0045)
+    add_normal_map(dress, os.path.join(PBR_DIR, "gown_satin_normal.png"), strength=0.32)
 
     attach_asset(bm_obj, "cortu_t-bar.mhclo", subdir="clothes", asset_type="Clothes", rename="Modular_Shoes",
                  tint_rgb=(0.14, 0.07, 0.09), tex_tag="Hero_Hostess_shoes", solid_satin=True, roughness=0.24, specular=0.50)
@@ -542,32 +593,44 @@ def build_hero_customer():
     clear_scene()
     bpy.context.scene.unit_settings.system = "METRIC"
     macro = TargetService.get_default_macro_info_dict()
-    # True adult 34yo Japanese businessman (~1.78m real-world metric height!)
-    macro["gender"] = 1.0; macro["age"] = 0.56; macro["muscle"] = 0.54; macro["weight"] = 0.50; macro["height"] = 0.76
+    # True adult 34yo Japanese businessman (~1.78m, realistic lean-tailored human proportions — NO linebacker bloat!)
+    macro["gender"] = 1.0; macro["age"] = 0.56; macro["muscle"] = 0.36; macro["weight"] = 0.42; macro["height"] = 0.76
     macro["race"] = {"asian": 0.90, "caucasian": 0.10, "african": 0.0}
     bm_obj = HumanService.create_human(mask_helpers=True, detailed_helpers=False, extra_vertex_groups=False, feet_on_ground=False, scale=0.1, macro_detail_dict=macro)
     bm_obj.name = "Body_Skin"
 
-    # Locked Phase 3 Yakuza 0 Businessman Face Sculpt!
+    # Full AAA Rebuilt Head + Drastically Corrected Shoulders, Arms, Hands & Neck!
     apply_sculpt_targets(bm_obj, {
-        "head/head-square": 0.30, "head/head-fat-decr": 0.26,
-        "chin/chin-bones-incr": 0.28, "chin/chin-jaw-drop-incr": 0.14,
-        "cheek/l-cheek-bones-incr": 0.26, "cheek/r-cheek-bones-incr": 0.26,
-        "eyebrows/eyebrows-trans-forward": 0.14, "eyebrows/eyebrows-trans-down": 0.16,
+        "head/head-square": 0.34, "head/head-fat-decr": 0.32,
+        "chin/chin-bones-incr": 0.34, "chin/chin-jaw-drop-incr": 0.16,
+        "cheek/l-cheek-bones-incr": 0.32, "cheek/r-cheek-bones-incr": 0.32,
+        "eyebrows/eyebrows-trans-forward": 0.18, "eyebrows/eyebrows-trans-down": 0.18,
         "eyes/l-eye-height2-incr": 0.14, "eyes/r-eye-height2-incr": 0.14,
-        "eyes/l-eye-eyefold-down": 0.14, "eyes/r-eye-eyefold-down": 0.14,
-        "nose/nose-scale-depth-incr": 0.24, "nose/nose-scale-vert-incr": 0.12, "nose/nose-point-width-decr": 0.14,
-        "mouth/mouth-angles-up": 0.08,
+        "eyes/l-eye-eyefold-down": 0.16, "eyes/r-eye-eyefold-down": 0.16,
+        "nose/nose-scale-depth-incr": 0.28, "nose/nose-scale-vert-incr": 0.14, "nose/nose-point-width-decr": 0.16,
+        "mouth/mouth-angles-up": 0.06,
         "asym/asym-cheek-1-r": 0.10,
+        "torso/measure-shoulder-dist-decr": 0.58,
+        "arms/l-upperarm-fat-decr": 0.42, "arms/r-upperarm-fat-decr": 0.42,
+        "arms/l-upperarm-muscle-decr": 0.32, "arms/r-upperarm-muscle-decr": 0.32,
+        "arms/l-lowerarm-fat-decr": 0.36, "arms/r-lowerarm-fat-decr": 0.36,
+        "hands/l-hand-scale-decr": 0.40, "hands/r-hand-scale-decr": 0.40,
+        "hands/l-hand-fingers-diameter-decr": 0.32, "hands/r-hand-fingers-diameter-decr": 0.32,
+        "neck/measure-neck-circ-decr": 0.18,
     })
 
     HumanService.set_character_skin(find_asset("middleage_asian_male.mhmat", "skins"), bm_obj, skin_type="GAMEENGINE")
-    enforce_pbr_roughness(bm_obj, roughness=0.54, specular=0.30)
+    enforce_pbr_roughness(bm_obj, roughness=0.56, specular=0.28)
+    add_normal_map(bm_obj, os.path.join(PBR_DIR, "skin_normal.png"), strength=0.20)
+    for mat in bm_obj.data.materials:
+        if mat and mat.node_tree:
+            bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if bsdf and "Subsurface Weight" in bsdf.inputs:
+                bsdf.inputs["Subsurface Weight"].default_value = 0.12
 
     rig = HumanService.add_builtin_rig(bm_obj, "game_engine", import_weights=True)
     rig.name = "Customer_Rig"
 
-    # Single-shell low-poly.mhclo eyes + crisp Japanese espresso-brown iris texture (ZERO URP opaque cornea bug!)
     eyes = attach_asset(bm_obj, "low-poly.mhclo", subdir="eyes", asset_type="Eyes", rename="Face_Eyes", roughness=0.06, specular=0.88)
     bake_lively_eye_texture(eyes, "Hero_Customer_eyes", iris_rgb=(0.15, 0.09, 0.05))
 
@@ -575,13 +638,13 @@ def build_hero_customer():
                  tint_rgb=(0.04, 0.03, 0.03), tex_tag="Hero_Customer_brows", blend_strength=1.0, roughness=0.75)
     attach_asset(bm_obj, "eyelashes01.mhclo", subdir="eyelashes", asset_type="Eyelashes", rename="Face_Eyelashes", roughness=0.75)
 
-    # Full-volume 1980s layered Japanese businessman hair
     attach_asset(bm_obj, "short02.mhclo", subdir="hair", asset_type="Hair", rename="Modular_Hair",
-                 tint_rgb=(0.06, 0.05, 0.045), tex_tag="Hero_Customer_hair", solid_satin=False, blend_strength=0.75, roughness=0.40, specular=0.40)
+                 tint_rgb=(0.05, 0.04, 0.04), tex_tag="Hero_Customer_hair", solid_satin=False, blend_strength=0.78, roughness=0.38, specular=0.40)
 
-    # Crisp matte tailored charcoal pinstripe suit + white dress shirt + silk paisley tie
-    attach_asset(bm_obj, "toigo_male_suit_tie_and_jacket.mhclo", subdir="clothes", asset_type="Clothes", rename="Modular_SuitJacket",
-                 roughness=0.84, specular=0.20, metallic=0.0)
+    # Structured Tailored Suit (`male_elegantsuit01`: already has modeled lapel/cuff thickness, ZERO spandex stretch!)
+    suit = attach_asset(bm_obj, "male_elegantsuit01.mhclo", subdir="clothes", asset_type="Clothes", rename="Modular_SuitJacket",
+                        roughness=0.86, specular=0.18, metallic=0.0)
+    add_normal_map(suit, os.path.join(PBR_DIR, "suit_wool_normal.png"), strength=0.35)
 
     attach_asset(bm_obj, "shoes03.mhclo", subdir="clothes", asset_type="Clothes", rename="Modular_Shoes",
                  roughness=0.24, specular=0.50, metallic=0.05)
