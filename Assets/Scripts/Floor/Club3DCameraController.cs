@@ -179,15 +179,16 @@ namespace CabaretClub.Floor
             // Hard interior safety clamp: never clip above the coffered ceiling (y=5.65) or behind the South wall (z=-10.2)
             target.y = Mathf.Clamp(target.y, 2.8f, 5.25f);
             target.z = Mathf.Clamp(target.z, -9.85f, -3.2f);
-            transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * panSpeed);
-            transform.rotation = Quaternion.Slerp(transform.rotation, gameplayRot, Time.deltaTime * panSpeed);
+            float panSmooth = 1f - Mathf.Exp(-panSpeed * Mathf.Min(Time.deltaTime, 0.05f));
+            transform.position = Vector3.Lerp(transform.position, target, panSmooth);
+            transform.rotation = Quaternion.Slerp(transform.rotation, gameplayRot, panSmooth);
 
             // Smooth wide-angle FOV boost when zoomed out so full 6-booth floor stays visible without clipping walls
             if (cachedCam != null)
             {
                 float zoomOutT = Mathf.InverseLerp(0f, maxZoomOffset, zoomOffset);
                 float targetFov = Mathf.Lerp(baseFov, Mathf.Min(baseFov + 10f, 58f), zoomOutT);
-                cachedCam.fieldOfView = Mathf.Lerp(cachedCam.fieldOfView, targetFov, Time.deltaTime * panSpeed);
+                cachedCam.fieldOfView = Mathf.Lerp(cachedCam.fieldOfView, targetFov, panSmooth);
             }
         }
     }
