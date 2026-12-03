@@ -793,9 +793,9 @@ namespace CabaretClub.Editor
             CreateText(creditsPanel.transform, "Title", "CREDITS & ATTRIBUTIONS", 30, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.95f));
             CreateText(creditsPanel.transform, "Body",
                 "King of Cabaret — ThinkForwardGifts\n\n" +
-                "3D Character Pipeline: MPFB2 (MakeHuman for Blender — CC0) & Custom Blender 5.3 Rigging\n" +
-                "Environment & PBR Materials: Original Procedural Blender 5.3 + Unity URP Lighting\n" +
-                "UI & Typography: Studio Crisp Cabaret HUD System",
+                "3D Anime Characters: VRoid Studio / VRoid Hub Commercial-Use VRM Models (Unity glTFast)\n" +
+                "Environment & Shading: Custom Unity URP Anime Cel Shaders (CabaretAnimeToon & CabaretAnimeEnv)\n" +
+                "UI & Audio: Original Procedural Audio Suite & Studio Cabaret HUD System",
                 19, Color.white, new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.80f));
             CreateButton(creditsPanel.transform, "CloseCredits", "Close", new Color(0.9f, 0.15f, 0.5f), new Vector2(0.35f, 0.05f), new Vector2(0.65f, 0.17f)).onClick.AddListener(() => creditsPanel.SetActive(false));
             creditsPanel.SetActive(false);
