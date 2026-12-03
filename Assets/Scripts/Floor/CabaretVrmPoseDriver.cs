@@ -66,6 +66,19 @@ namespace CabaretClub.Floor
         private float _drinkTimer = -1f; // >= 0 during 2.4s drink cycle
         private int _drinkVariant = 0;
 
+        // Yakuza 0 authentic 2-play Hand Signal state (once + 1 repeat = 3.4s, then stops!)
+        private int _lastSignalIdx = -1;
+        private float _signalElapsed = 0f;
+        private const float SignalPlayDuration = 1.55f;
+        private const float SignalPauseDuration = 0.30f;
+        private const float SignalTotalTwoPassDuration = SignalPlayDuration * 2f + SignalPauseDuration; // 3.40s
+
+        /// <summary>Starts the 2-pass (once + 1 repeat) hand signal playback when the manager zooms into the booth.</summary>
+        public void TriggerHandSignalTwoPass()
+        {
+            _signalElapsed = 0f;
+        }
+
         private void Start()
         {
             _phaseOffset = Random.Range(0f, 6.283f);
@@ -343,23 +356,68 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // 4. Priority 2: All 6 Distinct Yakuza-Style Hostess Hand Signals (readable from elevated camera!)
+            // 4. Priority 2: Authentic Yakuza 0 2-Pass Hand Signals (Once + 1 Repeat = 3.4s; if you miss it, she stops!)
             if (isHostess && sigIdx >= 0)
             {
-                ApplyHostessHandSignal(sigIdx, s1, s2, lerp);
-                return;
+                if (sigIdx != _lastSignalIdx)
+                {
+                    _lastSignalIdx = sigIdx;
+                    _signalElapsed = 0f;
+                }
+                _signalElapsed += dt;
+
+                if (_signalElapsed < SignalTotalTwoPassDuration)
+                {
+                    // Brief 0.30s neutral beat between Pass 1 and Pass 2 so both plays read distinctly!
+                    bool inPauseBetweenPasses = _signalElapsed >= SignalPlayDuration && _signalElapsed < (SignalPlayDuration + SignalPauseDuration);
+                    if (!inPauseBetweenPasses)
+                    {
+                        float passTime = _signalElapsed < SignalPlayDuration
+                            ? _signalElapsed
+                            : (_signalElapsed - SignalPlayDuration - SignalPauseDuration);
+                        float passPhase = (passTime / SignalPlayDuration) * Mathf.PI * 2f;
+                        ApplyHostessHandSignal(sigIdx, Mathf.Sin(passPhase), Mathf.Sin(passPhase * 2f), lerp);
+                        return;
+                    }
+                    else
+                    {
+                        // Neutral waiting beat between Pass 1 and Pass 2
+                        ApplyTorsoAndHead(lerp, leanFwd: 3f, yawTotal: -8f, headPitch: 0f, headTilt: 2f);
+                        BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(18f,  12f, -74f), lerp);
+                        BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(18f, -12f,  74f), lerp);
+                        BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  50f, 0f), lerp);
+                        BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -50f, 0f), lerp);
+                        return;
+                    }
+                }
+                // After 2 passes, fall through cleanly into attentive waiting pose (no infinite loop!)
+            }
+            else if (isHostess)
+            {
+                _lastSignalIdx = -1;
             }
 
-            // 4b. Hostess Worried / Defensive Reaction when Customer is Rowdy!
+            // 4b. Hostess Sharp Recoil & Flinch Animation on Troublemaker / Rowdy Events!
             if (isHostess && isPartnerRowdy)
             {
                 activeState = CabaretAnimStateName.Customer_Troublemaker_Agitated;
-                float glance = Mathf.Sin(t * 2.2f) * 26f + 10f; // Glances anxiously between rowdy guest & manager
-                ApplyTorsoAndHead(lerp, leanFwd: -6f, yawTotal: glance, headPitch: -2f, headTilt: -5f);
-                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(28f,  20f, -56f), lerp);
-                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(32f, -24f,  52f), lerp);
-                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  74f + s2 * 6f, 0f), lerp);
-                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -78f - s2 * 6f, 0f), lerp);
+                // Sync flinch spikes with the troublemaker's table-slam impact beat!
+                float beat = Mathf.Repeat(t * 1.15f, 1f);
+                float flinch = (beat >= 0.48f && beat <= 0.78f)
+                    ? Mathf.Sin(((beat - 0.48f) / 0.30f) * Mathf.PI)
+                    : 0f;
+
+                // Physically recoil backward & shrink slightly into the sofa cushion on each slam
+                Vector3 recoilHip = _hipsRestPos + new Vector3(0.05f + flinch * 0.04f, -0.40f - flinch * 0.03f, -0.05f - flinch * 0.04f);
+                _hips.localPosition = Vector3.Lerp(_hips.localPosition, recoilHip, lerp);
+
+                // Lean sharply back, turn head away from rowdy guest, hunch shoulders, raise both forearms defensively!
+                float awayYaw = -22f - flinch * 14f + Mathf.Sin(t * 2.4f) * 8f;
+                ApplyTorsoAndHead(lerp, leanFwd: -12f - flinch * 8f, yawTotal: awayYaw, headPitch: 4f + flinch * 6f, headTilt: -8f - flinch * 6f);
+                BlendBone(_lUpperArm, _lUpperArmRest, new Vector3(34f + flinch * 16f,  26f, -48f + flinch * 12f), lerp);
+                BlendBone(_rUpperArm, _rUpperArmRest, new Vector3(38f + flinch * 18f, -28f,  44f - flinch * 12f), lerp);
+                BlendBone(_lLowerArm, _lLowerArmRest, new Vector3(0f,  84f + flinch * 16f, 0f), lerp);
+                BlendBone(_rLowerArm, _rLowerArmRest, new Vector3(0f, -88f - flinch * 16f, 0f), lerp);
                 return;
             }
 

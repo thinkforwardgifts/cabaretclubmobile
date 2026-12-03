@@ -92,6 +92,16 @@ namespace CabaretClub.UI
             var bench = FindAnyObjectByType<HostessBenchUI>();
             if (bench != null) bench.gameObject.SetActive(false);
             // Authentic Yakuza 0 Cabaret Club Czar: keep the 3-minute shift clock, animations & tabletop physics running LIVE!
+            // Start the hostess's 2-pass hand signal playback (once + 1 repeat; if you miss it, you miss it!)
+            if (showSignals)
+            {
+                var vis = table.GetComponent<Booth3DVisuals>();
+                if (vis != null && vis.hostessMover != null)
+                {
+                    var hPose = vis.hostessMover.GetComponent<CabaretVrmPoseDriver>();
+                    if (hPose != null) hPose.TriggerHandSignalTwoPass();
+                }
+            }
             var camCtrl = FindAnyObjectByType<Club3DCameraController>();
             if (camCtrl != null) camCtrl.ZoomToBooth(table.transform);
         }

@@ -1798,16 +1798,16 @@ namespace CabaretClub.Editor
                 mat = new Material(font.material);
                 AssetDatabase.CreateAsset(mat, matPath);
             }
-            mat.SetFloat("_FaceDilate", 0.02f);
+            mat.SetFloat("_FaceDilate", 0.04f);
             mat.EnableKeyword("OUTLINE_ON");
-            mat.SetFloat("_OutlineWidth", 0.045f);
-            mat.SetColor("_OutlineColor", new Color(0f, 0f, 0f, 0.90f));
+            mat.SetFloat("_OutlineWidth", 0.085f);
+            mat.SetColor("_OutlineColor", new Color(0f, 0f, 0f, 0.96f));
             mat.EnableKeyword("UNDERLAY_ON");
-            mat.SetColor("_UnderlayColor", new Color(0f, 0f, 0f, 0.78f));
-            mat.SetFloat("_UnderlayOffsetX", 0.35f);
-            mat.SetFloat("_UnderlayOffsetY", -0.35f);
-            mat.SetFloat("_UnderlayDilate", 0.02f);
-            mat.SetFloat("_UnderlaySoftness", 0.04f);
+            mat.SetColor("_UnderlayColor", new Color(0f, 0f, 0f, 0.88f));
+            mat.SetFloat("_UnderlayOffsetX", 0.28f);
+            mat.SetFloat("_UnderlayOffsetY", -0.36f);
+            mat.SetFloat("_UnderlayDilate", 0.04f);
+            mat.SetFloat("_UnderlaySoftness", 0.02f);
             EditorUtility.SetDirty(mat);
             cachedCrispTmpMat = mat;
             return mat;
@@ -1819,10 +1819,22 @@ namespace CabaretClub.Editor
             SetAnchors(obj, min, max);
             var tmp = obj.AddComponent<TextMeshProUGUI>();
             tmp.text = text;
-            tmp.fontSize = size;
+            // Enforce crisp, uniform Yakuza 0 Cabaret Club Czar 4-tier typography scale
+            float uniformSize = size <= 16f ? 16f
+                              : size <= 23f ? 19f
+                              : size <= 32f ? 24f
+                              : 44f;
+            tmp.fontSize = uniformSize;
+            tmp.enableAutoSizing = true;
+            tmp.fontSizeMin = Mathf.Max(12f, uniformSize * 0.70f);
+            tmp.fontSizeMax = uniformSize;
             tmp.color = color;
             tmp.fontStyle = FontStyles.Bold;
             tmp.alignment = TextAlignmentOptions.Center;
+            tmp.characterSpacing = 1.6f;
+            tmp.margin = new Vector4(10f, 4f, 10f, 4f);
+            tmp.textWrappingMode = TextWrappingModes.Normal;
+            tmp.overflowMode = TextOverflowModes.Ellipsis;
             tmp.extraPadding = true;
             var crispMat = GetCrispTMPMaterial(tmp.font);
             if (crispMat != null) tmp.fontSharedMaterial = crispMat;
