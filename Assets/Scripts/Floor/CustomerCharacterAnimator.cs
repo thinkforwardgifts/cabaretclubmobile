@@ -4,7 +4,7 @@ using CabaretClub.Core;
 namespace CabaretClub.Floor
 {
     /// <summary>
-    /// Layered procedural secondary animation on top of Mixamo Humanoid Animator:
+    /// Layered procedural secondary animation on top of the character Animator:
     /// - Social head/neck eye contact toward the seated hostess (or scanning the club when waiting alone)
     /// - Periodic realistic whisky-drinking cycle (lift glass -> tilt head & sip -> set down)
     /// - Mood-driven spine lean (engaged forward lean on Happy, stiff pull-back on Angry, relaxed sway on Drunk)
@@ -66,9 +66,9 @@ namespace CabaretClub.Floor
             drinkCooldown = Random.Range(5.5f, 10.5f);
             drinkPhase = -1f;
 
-            // Uniform adult anime height variation (never squish X/Z!)
-            baseScaleY = Mathf.Clamp(customer.HeightScale, 0.94f, 1.06f);
-            transform.localScale = Vector3.one * (1.16f * baseScaleY);
+            // Uniform adult anime height variation (Hero_Customer_Businessman raw = 1.76m -> 1.02x = 1.80m, ~10cm taller than 1.70m hostess)
+            baseScaleY = Mathf.Clamp(customer.HeightScale, 0.95f, 1.05f);
+            transform.localScale = Vector3.one * (1.02f * baseScaleY);
 
             // Toggle glasses prop on Head bone if archetype wears glasses
             if (glassesInstance != null)
@@ -98,9 +98,12 @@ namespace CabaretClub.Floor
             float t = Time.time + phaseOffset;
             bool hasHostess = table.assignedHostess != null;
             float mood = table.customerMood;
-            bool isDrunk = table.currentCustomer.archetype == CustomerArchetype.DrunkRegular;
-            bool isTired = table.currentCustomer.archetype == CustomerArchetype.TiredOfficeWorker ||
-                           table.currentCustomer.archetype == CustomerArchetype.OverworkedClerk;
+            bool isDrunk = table.currentCustomer.archetype == CustomerArchetype.OffDutyBartender ||
+                           table.currentCustomer.archetype == CustomerArchetype.HighStakesGambler ||
+                           table.currentCustomer.archetype == CustomerArchetype.NightclubPromoter;
+            bool isTired = table.currentCustomer.archetype == CustomerArchetype.ConvenienceClerk ||
+                           table.currentCustomer.archetype == CustomerArchetype.NightJanitor ||
+                           table.currentCustomer.archetype == CustomerArchetype.FactoryWorker;
 
             // 1. Mood & Archetype Spine Posture (additive on top of Animator clip)
             if (spine != null)

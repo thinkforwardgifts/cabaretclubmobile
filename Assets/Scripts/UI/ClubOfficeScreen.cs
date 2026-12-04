@@ -44,6 +44,8 @@ namespace CabaretClub.UI
                 gameManager.OnShiftEnded += _ => ShowOfficeAfterSummary();
 
             RefreshOfficeUI();
+            if (transform.root != null)
+                YakuzaUITheme.ApplyToHierarchy(transform.root);
             if (officeRoot != null && officeRoot.activeSelf && tutorialUI != null)
                 tutorialUI.ShowIfFirstTime();
         }

@@ -7,8 +7,9 @@ using CabaretClub.Core;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// Launch Title Screen & 3-Card Story Intro for "King of Cabaret".
-    /// Supports Continue (if save exists), New Game, and Skip Intro into Club Office.
+    /// Sleek 2D Yakuza 0-style Title Screen over the live 3D club backdrop:
+    /// - Removes chunky 3D carpet plaques completely.
+    /// - Uses uniform 1px thin-bordered dark-glass menu rows with magenta-fuchsia hover highlight & clean sans typography.
     /// </summary>
     public class TitleScreenUI : MonoBehaviour
     {
@@ -23,6 +24,8 @@ namespace CabaretClub.UI
 
         public Button continueBtn;
         public Button newGameBtn;
+        public Button creditsBtn;
+        public GameObject creditsModalRoot;
         public WorldButton3D continuePlaque3D;
         public WorldButton3D newGamePlaque3D;
         public Button nextIntroBtn;
@@ -33,7 +36,7 @@ namespace CabaretClub.UI
         private readonly string[] introSlides =
         {
             "<b>A City of Neon & Ambition...</b>\n\nClub Velvet was once the crown jewel of the nightlife district—until rival syndicates drove it to the brink.",
-            "<b>Your Mission as Manager:</b>\n\nScout 25 unique hostesses, customize your 6 Platinum aces, stock top-shelf Champagne & Cuban Cigars, and win over the city.",
+            "<b>Your Mission as Manager:</b>\n\nScout unique hostesses, customize your Platinum aces, read live hand signals, and win over the city.",
             "<b>Claim the Crown!</b>\n\nConquer all 10 Cabaret Leagues—from Rookie Alley to the Grand Prix Final—and become the <b>KING OF CABARET</b>!"
         };
 
@@ -41,27 +44,173 @@ namespace CabaretClub.UI
         {
             if (titleRoot != null) titleRoot.SetActive(true);
             if (introRoot != null) introRoot.SetActive(false);
+
+            // Permanently hide legacy chunky 3D carpet plaques!
+            if (titleWorldRoot != null) titleWorldRoot.SetActive(false);
+            var strayPlaques = GameObject.Find("TitlePlaques3D");
+            if (strayPlaques != null) strayPlaques.SetActive(false);
+
             if (gameplayHudObjects != null)
                 foreach (var g in gameplayHudObjects)
                     if (g != null) g.SetActive(false);
 
             bool hasSave = PlayerPrefs.HasKey("CabaretClub_UnitySave_v1");
+            EnsureSleek2DYakuzaTitleMenu(hasSave);
+
             if (continueBtn != null)
             {
                 continueBtn.gameObject.SetActive(hasSave);
+                continueBtn.onClick.RemoveAllListeners();
                 continueBtn.onClick.AddListener(EnterOffice);
             }
-            if (continuePlaque3D != null)
+            if (newGameBtn != null)
             {
-                continuePlaque3D.gameObject.SetActive(hasSave);
-                continuePlaque3D.onClick.AddListener(EnterOffice);
+                newGameBtn.onClick.RemoveAllListeners();
+                newGameBtn.onClick.AddListener(StartNewGame);
             }
-            if (newGameBtn != null) newGameBtn.onClick.AddListener(StartNewGame);
-            if (newGamePlaque3D != null) newGamePlaque3D.onClick.AddListener(StartNewGame);
+            if (creditsBtn != null)
+            {
+                creditsBtn.onClick.RemoveAllListeners();
+                creditsBtn.onClick.AddListener(OpenCreditsModal);
+            }
             if (nextIntroBtn != null) nextIntroBtn.onClick.AddListener(AdvanceIntro);
             if (skipIntroBtn != null) skipIntroBtn.onClick.AddListener(EnterOffice);
 
-            if (introDirector != null) introDirector.PlayIntro();
+            if (transform.root != null)
+                YakuzaUITheme.ApplyToHierarchy(transform.root);
+
+            if (introDirector != null)
+                introDirector.SkipToTitle();
+        }
+
+        private void EnsureSleek2DYakuzaTitleMenu(bool hasSave)
+        {
+            if (titleRoot == null) return;
+
+            // Hide legacy LogoBanner / TitleMenuGroup if present and build clean uniform Yakuza 0 1px Title Stack
+            var oldLogo = titleRoot.transform.Find("LogoBanner");
+            if (oldLogo != null) oldLogo.gameObject.SetActive(false);
+            var oldMenu = titleRoot.transform.Find("TitleMenuGroup");
+            if (oldMenu != null) oldMenu.gameObject.SetActive(false);
+
+            if (titleRoot.transform.Find("Yakuza2DTitleOverlay") != null)
+                return;
+
+            var boxSp  = Resources.Load<Sprite>("UI/Studio_HairlineBox");
+            var ruleSp = Resources.Load<Sprite>("UI/Studio_GoldRule");
+
+            var overlay = new GameObject("Yakuza2DTitleOverlay", typeof(RectTransform));
+            overlay.transform.SetParent(titleRoot.transform, false);
+            SetAnchors(overlay, Vector2.zero, Vector2.one);
+
+            // Top-Center Sleek Yakuza 0 Title Header Box (1px hairline border + diamond rule, tight around large type)
+            var hdrBox = CreateThinPanel(overlay.transform, "TitleHeaderBox", new Vector2(0.30f, 0.72f), new Vector2(0.70f, 0.89f), boxSp);
+            CreateCleanText(hdrBox.transform, "MainTitle", "KING OF CABARET", 44f, new Color(0.99f, 0.95f, 0.84f, 1f), new Vector2(0.04f, 0.40f), new Vector2(0.96f, 0.94f), FontStyles.Bold);
+            var ruleObj = new GameObject("DiamondRule", typeof(RectTransform));
+            ruleObj.transform.SetParent(hdrBox.transform, false);
+            SetAnchors(ruleObj, new Vector2(0.14f, 0.34f), new Vector2(0.86f, 0.40f));
+            var rImg = ruleObj.AddComponent<Image>();
+            if (ruleSp != null) rImg.sprite = ruleSp;
+            else rImg.color = new Color(0.95f, 0.94f, 0.96f, 0.85f);
+            rImg.raycastTarget = false;
+            CreateCleanText(hdrBox.transform, "SubTitle", "CABARET CLUB MANAGEMENT", 18f, new Color(0.90f, 0.86f, 0.78f, 0.92f), new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.34f), FontStyles.Normal).characterSpacing = 4f;
+
+            // Bottom-Center Vertical Yakuza 0 Menu Stack (compact slim rows hugging crisp 26px text)
+            var stack = new GameObject("YakuzaMenuStack", typeof(RectTransform));
+            stack.transform.SetParent(overlay.transform, false);
+            SetAnchors(stack, new Vector2(0.38f, 0.14f), new Vector2(0.62f, hasSave ? 0.32f : 0.265f));
+            var vlg = stack.AddComponent<VerticalLayoutGroup>();
+            vlg.spacing = 6f;
+            vlg.padding = new RectOffset(0, 0, 0, 0);
+            vlg.childControlWidth = true; vlg.childForceExpandWidth = true;
+            vlg.childControlHeight = true; vlg.childForceExpandHeight = true;
+
+            continueBtn = CreateYakuzaMenuRow(stack.transform, "ContinueRow", "Continue", boxSp);
+            newGameBtn  = CreateYakuzaMenuRow(stack.transform, "NewGameRow",  "Start Game", boxSp);
+            creditsBtn  = CreateYakuzaMenuRow(stack.transform, "CreditsRow",  "Credits & Licenses", boxSp);
+
+            if (creditsModalRoot == null && transform.root != null)
+            {
+                var cm = transform.root.Find("CreditsModal");
+                if (cm != null) creditsModalRoot = cm.gameObject;
+            }
+        }
+
+        private void OpenCreditsModal()
+        {
+            if (creditsModalRoot == null && transform.root != null)
+            {
+                var cm = transform.root.Find("CreditsModal");
+                if (cm != null) creditsModalRoot = cm.gameObject;
+            }
+            if (creditsModalRoot != null)
+            {
+                creditsModalRoot.SetActive(true);
+                YakuzaUITheme.ApplyToHierarchy(creditsModalRoot.transform);
+            }
+        }
+
+        private static GameObject CreateThinPanel(Transform parent, string name, Vector2 min, Vector2 max, Sprite sp)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            SetAnchors(go, min, max);
+            var img = go.AddComponent<Image>();
+            if (sp != null) { img.sprite = sp; img.type = Image.Type.Sliced; img.pixelsPerUnitMultiplier = 1f; img.color = Color.white; }
+            else img.color = new Color(0.05f, 0.04f, 0.06f, 0.82f);
+            return go;
+        }
+
+        private static Button CreateYakuzaMenuRow(Transform parent, string name, string label, Sprite boxSp)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var img = go.AddComponent<Image>();
+            if (boxSp != null) { img.sprite = boxSp; img.type = Image.Type.Sliced; img.pixelsPerUnitMultiplier = 1f; img.color = Color.white; }
+            else img.color = new Color(0.06f, 0.05f, 0.08f, 0.85f);
+
+            var btn = go.AddComponent<Button>();
+            btn.targetGraphic = img;
+            var cb = btn.colors;
+            cb.normalColor      = Color.white;
+            cb.highlightedColor = new Color(0.92f, 0.22f, 0.56f, 1f);
+            cb.pressedColor     = new Color(0.72f, 0.12f, 0.42f, 1f);
+            cb.selectedColor    = new Color(0.92f, 0.22f, 0.56f, 1f);
+            btn.colors = cb;
+            go.AddComponent<StudioButtonPolish>();
+
+            var txt = CreateCleanText(go.transform, "Label", label, 26f, new Color(0.98f, 0.96f, 0.93f, 1f), new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.96f), FontStyles.Normal);
+            txt.enableAutoSizing = true;
+            txt.fontSizeMin = 20f;
+            txt.fontSizeMax = 27f;
+            txt.margin = new Vector4(4f, 1f, 4f, 1f);
+            txt.alignment = TextAlignmentOptions.Center;
+            txt.raycastTarget = false;
+            return btn;
+        }
+
+        private static TMP_Text CreateCleanText(Transform parent, string name, string content, float size, Color col, Vector2 min, Vector2 max, FontStyles style)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            SetAnchors(go, min, max);
+            var tmp = go.AddComponent<TextMeshProUGUI>();
+            tmp.text = content;
+            tmp.fontSize = size;
+            tmp.color = col;
+            tmp.fontStyle = style;
+            tmp.alignment = TextAlignmentOptions.Center;
+            if (YakuzaUITheme.CleanSansFont != null)
+                tmp.font = YakuzaUITheme.CleanSansFont;
+            return tmp;
+        }
+
+        private static void SetAnchors(GameObject go, Vector2 min, Vector2 max)
+        {
+            if (!go.TryGetComponent<RectTransform>(out var rt))
+                rt = go.AddComponent<RectTransform>();
+            rt.anchorMin = min; rt.anchorMax = max;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
         }
 
         private void StartNewGame()

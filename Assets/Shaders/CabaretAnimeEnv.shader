@@ -31,7 +31,6 @@ Shader "CabaretClub/URP/AnimeEnv"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile_fog
 
@@ -111,6 +110,7 @@ Shader "CabaretClub/URP/AnimeEnv"
                     Light addL = GetAdditionalLight(i, IN.positionWS);
                     half aWrap = saturate(dot(N, normalize(addL.direction)) * 0.5 + 0.5);
                     half atten = saturate(addL.distanceAttenuation);
+                    atten *= smoothstep(0.0, 0.25, atten); // Zero-popping smooth edge fade
                     litCol += albedo * addL.color * (atten * aWrap * 0.35);
                 }
                 #endif

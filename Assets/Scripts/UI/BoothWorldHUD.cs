@@ -8,10 +8,11 @@ using CabaretClub.Floor;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// Authentic Yakuza 0 2-Slot Visual Booth Speech Bubble:
-    /// [Left Slot: Hostess Portrait or "Open"] | [Right Slot: Mood Face Icon + Affluence or "Open"]
-    /// with color-coded Service header (TALK/PARTY/LOVE/SKILL), radial red pie timer, and Help/Trouble/Check banners.
-    /// Automatically hides during Title/Office showcase and during Booth Zoom-In.
+    /// Authentic Yakuza 0 Cabaret Club Czar 2-Slot Visual Booth Speech Bubble:
+    /// - Crisp 1px hairline border + downward speech-bubble V-tail ("▼").
+    /// - Separate thin-bordered dark-rose alert pill ("Check please!" / "Help please!" / "Trouble!") above Service header.
+    /// - High-contrast Flare-Sans header (TALK / PARTY / LOVE / SKILL) + Clean Sans numerals/labels.
+    /// - Bottom indicator strip: [Red Pie Moon] + [Red-Circle White Hand-Up Icon ✋] + [Crimson 7..1 Countdown Box].
     /// </summary>
     public class BoothWorldHUD : MonoBehaviour, IPointerClickHandler
     {
@@ -22,6 +23,11 @@ namespace CabaretClub.UI
 
         [Header("Yakuza 0 2-Slot Visual References")]
         public Image bubbleBg;
+        public Image bubbleTailImage;
+        public GameObject alertPillRoot;
+        public Image handUpAlertIcon;
+        public GameObject countdownBadgeRoot;
+        public TMP_Text countdownBadgeText;
         public TMP_Text serviceHeaderText;
         public Image hostessPortrait;
         public TMP_Text leftOpenText;
@@ -34,7 +40,7 @@ namespace CabaretClub.UI
 
         [Header("Screen-Space Tracking")]
         public Transform worldAnchor;
-        public Vector3 worldOffset = new Vector3(0f, 2.38f, 0.55f); // Floats cleanly ABOVE characters' heads!
+        public Vector3 worldOffset = new Vector3(0f, 2.38f, 0.55f);
         public bool useScreenSpaceOverlay = false;
 
         private Camera mainCam;
@@ -43,28 +49,234 @@ namespace CabaretClub.UI
         private RectTransform parentCanvasRect;
         private Sprite spPurple, spGreen, spOrange, spRed;
         private Sprite spMatchDouble, spMatchCircle, spMatchTri, spMatchCross;
+        private Sprite spBubbleNormal, spBubbleGold;
         private Image matchPreviewIcon;
+        private TMP_Text floatingPopupText;
+        private float floatingPopupTimer = -1f;
+        private ClubGameManager cachedGm;
         private string lastPortraitId;
-        private int lastWaitSec = -1;
+        private float swapPunchTimer = -1f;
+        private int lastDisplayedCountdown = -1;
+
+        public void ShowFloatingBonus(string text, Color color)
+        {
+            if (floatingPopupText == null) return;
+            floatingPopupText.text = text;
+            floatingPopupText.color = color;
+            floatingPopupText.gameObject.SetActive(true);
+            floatingPopupTimer = 1.15f;
+        }
 
         private void Start()
         {
             mainCam = Camera.main;
             if (mainCam != null) camCtrl = mainCam.GetComponent<Club3DCameraController>();
+            cachedGm = FindAnyObjectByType<ClubGameManager>();
             selfRect = GetComponent<RectTransform>();
             if (transform.parent != null) parentCanvasRect = transform.parent.GetComponent<RectTransform>();
             if (worldAnchor == null && table != null) worldAnchor = table.transform;
+
             spPurple = Resources.Load<Sprite>("UI/Icons/Mood_PurpleHappy");
             spGreen  = Resources.Load<Sprite>("UI/Icons/Mood_GreenHappy");
             spOrange = Resources.Load<Sprite>("UI/Icons/Mood_OrangeNeutral");
             spRed    = Resources.Load<Sprite>("UI/Icons/Mood_RedAngry");
 
-            spMatchDouble = Resources.Load<Sprite>("UI/Icons/Match_DoubleCircle");
-            spMatchCircle = Resources.Load<Sprite>("UI/Icons/Match_Circle");
-            spMatchTri    = Resources.Load<Sprite>("UI/Icons/Match_Triangle");
-            spMatchCross  = Resources.Load<Sprite>("UI/Icons/Match_Cross");
+            spMatchDouble  = Resources.Load<Sprite>("UI/Icons/Match_DoubleCircle");
+            spMatchCircle  = Resources.Load<Sprite>("UI/Icons/Match_Circle");
+            spMatchTri     = Resources.Load<Sprite>("UI/Icons/Match_Triangle");
+            spMatchCross   = Resources.Load<Sprite>("UI/Icons/Match_Cross");
+            spBubbleNormal = Resources.Load<Sprite>("UI/Yakuza_Bubble");
+            spBubbleGold   = Resources.Load<Sprite>("UI/Yakuza_BubbleGold");
 
-            if (hudPanelRoot != null && spMatchDouble != null)
+            EnsureYakuzaBubbleChrome();
+            YakuzaUITheme.ApplyToHierarchy(transform);
+        }
+
+        private void EnsureYakuzaBubbleChrome()
+        {
+            if (hudPanelRoot == null) return;
+
+            if (bubbleBg != null && spBubbleNormal != null)
+            {
+                bubbleBg.sprite = spBubbleNormal;
+                bubbleBg.type = Image.Type.Sliced;
+                bubbleBg.pixelsPerUnitMultiplier = 1f;
+            }
+
+            // 1. Downward speech-bubble pointer tail ("▼") at bottom-center (exact Yakuza 0 silhouette!)
+            if (bubbleTailImage == null)
+            {
+                var tailTr = hudPanelRoot.transform.Find("BubbleTail");
+                if (tailTr != null) bubbleTailImage = tailTr.GetComponent<Image>();
+            }
+            if (bubbleTailImage == null)
+            {
+                var tailSp = Resources.Load<Sprite>("UI/Yakuza_TailDown");
+                if (tailSp != null)
+                {
+                    var tailObj = new GameObject("BubbleTail", typeof(RectTransform));
+                    tailObj.transform.SetParent(hudPanelRoot.transform, false);
+                    var trt = tailObj.GetComponent<RectTransform>();
+                    trt.anchorMin = new Vector2(0.43f, -0.19f);
+                    trt.anchorMax = new Vector2(0.57f, 0.02f);
+                    trt.offsetMin = Vector2.zero; trt.offsetMax = Vector2.zero;
+                    bubbleTailImage = tailObj.AddComponent<Image>();
+                    bubbleTailImage.sprite = tailSp;
+                    bubbleTailImage.preserveAspect = true;
+                    bubbleTailImage.raycastTarget = false;
+                }
+            }
+
+            // 2. Crisp 1px thin-bordered dark-rose Alert Pill behind "Check please!" / "Help please!" / "Trouble!"
+            if (alertPillRoot == null && helpBannerText != null)
+            {
+                var existingPill = hudPanelRoot.transform.Find("AlertPillBox");
+                if (existingPill != null)
+                {
+                    alertPillRoot = existingPill.gameObject;
+                }
+                else
+                {
+                    var pillSp = Resources.Load<Sprite>("UI/Yakuza_AlertPill") ?? Resources.Load<Sprite>("UI/Studio_HairlineBox");
+                    alertPillRoot = new GameObject("AlertPillBox", typeof(RectTransform));
+                    alertPillRoot.transform.SetParent(hudPanelRoot.transform, false);
+                    var prt = alertPillRoot.GetComponent<RectTransform>();
+                    prt.anchorMin = new Vector2(0.02f, 1.32f);
+                    prt.anchorMax = new Vector2(0.98f, 1.63f);
+                    prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
+                    var pImg = alertPillRoot.AddComponent<Image>();
+                    if (pillSp != null) { pImg.sprite = pillSp; pImg.type = Image.Type.Sliced; pImg.pixelsPerUnitMultiplier = 1f; }
+                    pImg.color = Color.white;
+                    pImg.raycastTarget = false;
+
+                    helpBannerText.transform.SetParent(alertPillRoot.transform, false);
+                    var hrt = helpBannerText.rectTransform;
+                    hrt.anchorMin = new Vector2(0.03f, 0.03f);
+                    hrt.anchorMax = new Vector2(0.97f, 0.97f);
+                    hrt.offsetMin = Vector2.zero; hrt.offsetMax = Vector2.zero;
+                    helpBannerText.fontSize = 21f;
+                    helpBannerText.enableAutoSizing = true;
+                    helpBannerText.fontSizeMin = 15f;
+                    helpBannerText.fontSizeMax = 22f;
+                    helpBannerText.margin = new Vector4(2f, 0f, 2f, 0f);
+                    alertPillRoot.SetActive(false);
+                }
+            }
+
+            // 3. Red-Circle White Raised-Hand ("✋") Icon right beside the Red Pie Moon!
+            if (handUpAlertIcon == null)
+            {
+                var existingHand = hudPanelRoot.transform.Find("HandUpIcon");
+                if (existingHand != null) handUpAlertIcon = existingHand.GetComponent<Image>();
+            }
+            if (handUpAlertIcon == null)
+            {
+                var handSp = Resources.Load<Sprite>("UI/Icons/Icon_HandUp");
+                if (handSp != null)
+                {
+                    var handObj = new GameObject("HandUpIcon", typeof(RectTransform));
+                    handObj.transform.SetParent(hudPanelRoot.transform, false);
+                    var hrt = handObj.GetComponent<RectTransform>();
+                    hrt.anchorMin = new Vector2(0.24f, -0.35f);
+                    hrt.anchorMax = new Vector2(0.41f, -0.02f);
+                    hrt.offsetMin = Vector2.zero; hrt.offsetMax = Vector2.zero;
+                    handUpAlertIcon = handObj.AddComponent<Image>();
+                    handUpAlertIcon.sprite = handSp;
+                    handUpAlertIcon.preserveAspect = true;
+                    handUpAlertIcon.raycastTarget = false;
+                    handObj.SetActive(false);
+                }
+            }
+
+            // 4. Crimson Thin-Bordered [7]..[1] Countdown Box (right next to Hand-Up icon or centered when Waiting!)
+            if (countdownBadgeRoot == null)
+            {
+                var existingBadge = hudPanelRoot.transform.Find("CountdownBadge");
+                if (existingBadge != null)
+                {
+                    countdownBadgeRoot = existingBadge.gameObject;
+                    countdownBadgeText = countdownBadgeRoot.GetComponentInChildren<TMP_Text>(true);
+                }
+            }
+            if (countdownBadgeRoot == null)
+            {
+                var badgeSp = Resources.Load<Sprite>("UI/Yakuza_CountBadge") ?? Resources.Load<Sprite>("UI/Studio_HairlineBox");
+                countdownBadgeRoot = new GameObject("CountdownBadge", typeof(RectTransform));
+                countdownBadgeRoot.transform.SetParent(hudPanelRoot.transform, false);
+                var brt = countdownBadgeRoot.GetComponent<RectTransform>();
+                brt.anchorMin = new Vector2(0.42f, -0.34f);
+                brt.anchorMax = new Vector2(0.60f, -0.03f);
+                brt.offsetMin = Vector2.zero; brt.offsetMax = Vector2.zero;
+                var bImg = countdownBadgeRoot.AddComponent<Image>();
+                if (badgeSp != null) { bImg.sprite = badgeSp; bImg.type = Image.Type.Sliced; bImg.pixelsPerUnitMultiplier = 1f; }
+                bImg.color = Color.white;
+                bImg.raycastTarget = false;
+
+                var cTxtObj = new GameObject("CountTxt", typeof(RectTransform));
+                cTxtObj.transform.SetParent(countdownBadgeRoot.transform, false);
+                var crt = cTxtObj.GetComponent<RectTransform>();
+                crt.anchorMin = Vector2.zero; crt.anchorMax = Vector2.one;
+                crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
+                countdownBadgeText = cTxtObj.AddComponent<TextMeshProUGUI>();
+                countdownBadgeText.fontSize = 19f;
+                countdownBadgeText.enableAutoSizing = true;
+                countdownBadgeText.fontSizeMin = 14f;
+                countdownBadgeText.fontSizeMax = 20f;
+                countdownBadgeText.margin = Vector4.zero;
+                countdownBadgeText.color = Color.white;
+                countdownBadgeText.alignment = TextAlignmentOptions.Center;
+                countdownBadgeText.raycastTarget = false;
+                countdownBadgeRoot.SetActive(false);
+            }
+
+            if (serviceHeaderText != null)
+            {
+                serviceHeaderText.fontSize = 25f;
+                serviceHeaderText.enableAutoSizing = true;
+                serviceHeaderText.fontSizeMin = 18f;
+                serviceHeaderText.fontSizeMax = 26f;
+                serviceHeaderText.margin = Vector4.zero;
+            }
+            if (affluenceBadge != null)
+            {
+                affluenceBadge.fontSize = 16f;
+                affluenceBadge.enableAutoSizing = true;
+                affluenceBadge.fontSizeMin = 12f;
+                affluenceBadge.fontSizeMax = 17f;
+                affluenceBadge.margin = Vector4.zero;
+            }
+            if (leftOpenText != null) { leftOpenText.fontSize = 18f; leftOpenText.fontSizeMax = 18f; leftOpenText.margin = Vector4.zero; }
+            if (rightOpenText != null) { rightOpenText.fontSize = 18f; rightOpenText.fontSizeMax = 18f; rightOpenText.margin = Vector4.zero; }
+
+            // Style table number badge like Yakuza 0 (clean white square in top-left of LeftSlot with dark numeral)
+            var leftSlot = hudPanelRoot.transform.Find("LeftSlot");
+            if (leftSlot != null)
+            {
+                var lImg = leftSlot.GetComponent<Image>();
+                var thinCell = Resources.Load<Sprite>("UI/Studio_ThinCell");
+                if (lImg != null && thinCell != null) { lImg.sprite = thinCell; lImg.pixelsPerUnitMultiplier = 1f; }
+                var numBadge = leftSlot.Find("NumBadge");
+                if (numBadge != null)
+                {
+                    var nbImg = numBadge.GetComponent<Image>();
+                    if (nbImg != null) { nbImg.sprite = null; nbImg.color = new Color(0.95f, 0.95f, 0.96f, 0.94f); }
+                    var nbTxt = numBadge.GetComponentInChildren<TMP_Text>(true);
+                    if (nbTxt != null) { nbTxt.color = new Color(0.10f, 0.10f, 0.12f, 1f); nbTxt.fontSize = 13f; nbTxt.fontStyle = FontStyles.Bold; }
+                }
+            }
+            var rightSlot = hudPanelRoot.transform.Find("RightSlot");
+            if (rightSlot != null)
+            {
+                var rImg = rightSlot.GetComponent<Image>();
+                var thinCell = Resources.Load<Sprite>("UI/Studio_ThinCell");
+                if (rImg != null && thinCell != null) { rImg.sprite = thinCell; rImg.pixelsPerUnitMultiplier = 1f; }
+            }
+
+            if (radialPieTimer != null)
+                radialPieTimer.raycastTarget = false;
+
+            // 5. Match Preview Icon (◎ / ○ / △ / ✕)
+            if (spMatchDouble != null && matchPreviewIcon == null)
             {
                 var iconObj = new GameObject("MatchPreviewIcon", typeof(RectTransform));
                 iconObj.transform.SetParent(hudPanelRoot.transform, false);
@@ -78,6 +290,24 @@ namespace CabaretClub.UI
                 matchPreviewIcon.raycastTarget = false;
                 iconObj.SetActive(false);
             }
+
+            // 6. Floating "+♥" / "✕ Missed!" bonus text
+            if (floatingPopupText == null)
+            {
+                var popObj = new GameObject("FloatingBonusText", typeof(RectTransform));
+                popObj.transform.SetParent(hudPanelRoot.transform, false);
+                var prt = popObj.GetComponent<RectTransform>();
+                prt.anchorMin = new Vector2(0.76f, 0.32f);
+                prt.anchorMax = new Vector2(1.60f, 0.96f);
+                prt.offsetMin = Vector2.zero;
+                prt.offsetMax = Vector2.zero;
+                floatingPopupText = popObj.AddComponent<TextMeshProUGUI>();
+                floatingPopupText.fontSize = 20f;
+                floatingPopupText.fontStyle = FontStyles.Bold;
+                floatingPopupText.alignment = TextAlignmentOptions.Left;
+                floatingPopupText.raycastTarget = false;
+                popObj.SetActive(false);
+            }
         }
 
         private void LateUpdate()
@@ -90,27 +320,38 @@ namespace CabaretClub.UI
                     return;
                 }
 
-                bool showcase = camCtrl != null && camCtrl.cinematicShowcase;
-                bool zoomed   = camCtrl != null && camCtrl.IsZoomedIntoBooth;
-                bool active   = !showcase && !zoomed && table.gameObject.activeInHierarchy;
+                bool showcase     = camCtrl != null && camCtrl.cinematicShowcase;
+                bool zoomed       = camCtrl != null && camCtrl.IsZoomedIntoBooth;
+                bool zoomedTarget = zoomed && camCtrl.ZoomTargetBooth == table.transform;
+                bool active       = !showcase && (!zoomed || zoomedTarget) && table.gameObject.activeInHierarchy;
 
                 if (active && useScreenSpaceOverlay && mainCam != null && worldAnchor != null && selfRect != null && parentCanvasRect != null)
                 {
-                    // Separate back-row vs front-row HUD heights & gently scale down when zoomed out so Booth 2 & 5 never collide!
                     bool isBackRow = worldAnchor.position.z >= 0.0f;
-                    Vector3 effOffset = new Vector3(worldOffset.x, isBackRow ? 2.62f : 1.98f, worldOffset.z);
+                    Vector3 effOffset = zoomedTarget
+                        ? new Vector3(worldOffset.x, 2.25f, worldOffset.z)
+                        : new Vector3(worldOffset.x, isBackRow ? 2.60f : 1.96f, worldOffset.z);
                     Vector3 sp = mainCam.WorldToScreenPoint(worldAnchor.position + effOffset);
                     if (sp.z < 0.1f) active = false;
                     else
                     {
-                        // Clamp below the Top HUD bar (Standby / Time Left / Charges) so back-row bubbles never collide with header text
-                        sp.y = Mathf.Min(sp.y, Screen.height * 0.845f);
+                        if (zoomedTarget)
+                        {
+                            // Keep zoomed booth bubble crisp near top-center below Time Left (matching Yakuza 0!)
+                            sp.x = Mathf.Clamp(sp.x, Screen.width * 0.36f, Screen.width * 0.76f);
+                            sp.y = Mathf.Clamp(sp.y, Screen.height * 0.62f, Screen.height * 0.80f);
+                        }
+                        else
+                        {
+                            sp.x = Mathf.Clamp(sp.x, Screen.width * 0.155f, Screen.width * 0.925f);
+                            sp.y = Mathf.Min(sp.y, Screen.height * 0.835f);
+                        }
                         RectTransformUtility.ScreenPointToLocalPointInRectangle(parentCanvasRect, sp, null, out Vector2 localPt);
                         selfRect.anchoredPosition = localPt;
                         if (camCtrl != null)
                         {
                             float zoomOutT = Mathf.InverseLerp(0f, camCtrl.maxZoomOffset, camCtrl.zoomOffset);
-                            float hudScale = Mathf.Lerp(1.0f, 0.85f, zoomOutT);
+                            float hudScale = zoomedTarget ? 0.94f : Mathf.Lerp(1.0f, 0.86f, zoomOutT);
                             selfRect.localScale = Vector3.one * hudScale;
                         }
                     }
@@ -126,52 +367,121 @@ namespace CabaretClub.UI
             }
             if (table == null) return;
 
-            bool isEmpty = table.currentState == TableState.Empty || table.currentCustomer == null || table.isGuestWalkingIn;
+            bool isEmpty    = table.currentState == TableState.Empty || table.currentCustomer == null || table.isGuestWalkingIn;
             bool hasHostess = !isEmpty && table.assignedHostess != null;
+            bool needHelp   = !isEmpty && table.currentState == TableState.NeedsAttention;
+            bool checkOut   = !isEmpty && table.currentState == TableState.ReadyToCheckout;
+            bool waiting    = !isEmpty && table.currentState == TableState.WaitingForHostess;
 
-            // 1. Bubble Tint & Service Desire Header (TALK teal / PARTY gold / LOVE magenta / SKILL lime)
+            // 1. Bubble Tint & Service Desire Header (Yakuza 0: dark smoky charcoal when Open; emerald/olive-gold/magenta/teal when Seated; glowing gold on Help/Fever!)
             if (isEmpty)
             {
-                if (bubbleBg != null) bubbleBg.color = new Color(1f, 1f, 1f, 0.85f);
+                if (bubbleBg != null)
+                {
+                    if (spBubbleNormal != null && bubbleBg.sprite != spBubbleNormal) bubbleBg.sprite = spBubbleNormal;
+                    bubbleBg.color = new Color(0.82f, 0.82f, 0.85f, 0.86f);
+                }
+                if (bubbleTailImage != null) bubbleTailImage.color = new Color(0.82f, 0.82f, 0.85f, 0.86f);
                 if (serviceHeaderText != null) serviceHeaderText.gameObject.SetActive(false);
             }
             else
             {
                 bool isReq = !string.IsNullOrEmpty(table.currentCustomer.requestedHostessName);
                 bool isFocused = benchUI != null && benchUI.selectedWaitingTable == table;
-                Color svcCol = isReq ? new Color(1.00f, 0.84f, 0.10f) : table.currentCustomer.preferredService switch
+                Color svcHdrCol = isReq ? new Color(1.00f, 0.88f, 0.45f) : table.currentCustomer.preferredService switch
                 {
-                    ServiceStat.Party => new Color(1.00f, 0.84f, 0.20f),
-                    ServiceStat.Love  => new Color(0.95f, 0.30f, 0.78f),
-                    ServiceStat.Skill => new Color(0.32f, 0.92f, 0.30f),
-                    _                 => new Color(0.22f, 0.86f, 0.92f)
+                    ServiceStat.Party => new Color(0.98f, 0.90f, 0.56f),
+                    ServiceStat.Love  => new Color(1.00f, 0.58f, 0.84f),
+                    ServiceStat.Skill => new Color(0.56f, 0.98f, 0.66f),
+                    _                 => new Color(0.56f, 0.90f, 1.00f)
                 };
+                Color svcBubbleCol = table.currentCustomer.preferredService switch
+                {
+                    ServiceStat.Party => new Color(0.76f, 0.72f, 0.34f, 0.94f),
+                    ServiceStat.Love  => new Color(0.78f, 0.36f, 0.62f, 0.94f),
+                    ServiceStat.Skill => new Color(0.26f, 0.78f, 0.42f, 0.94f),
+                    _                 => new Color(0.28f, 0.66f, 0.82f, 0.94f)
+                };
+
+                bool feverActive = cachedGm != null && cachedGm.isFeverActive && table.isInFever && hasHostess;
+                Color finalBubbleCol;
+                bool useGoldSprite = feverActive || needHelp || isFocused;
+                if (feverActive)
+                {
+                    float shimmer = 0.5f + 0.5f * Mathf.Sin(Time.time * 10f + table.tableNumber * 1.1f);
+                    finalBubbleCol = Color.Lerp(new Color(1.00f, 0.88f, 0.35f, 1f), new Color(1.00f, 0.98f, 0.72f, 1f), shimmer);
+                }
+                else if (needHelp)
+                {
+                    float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 7.5f);
+                    finalBubbleCol = table.isRowdyEvent
+                        ? Color.Lerp(new Color(1.00f, 0.38f, 0.42f, 0.98f), new Color(1.00f, 0.75f, 0.65f, 1f), pulse)
+                        : Color.Lerp(new Color(0.98f, 0.92f, 0.48f, 0.98f), new Color(1.00f, 1.00f, 0.84f, 1f), pulse);
+                }
+                else
+                {
+                    finalBubbleCol = isFocused ? new Color(1f, 0.94f, 0.48f, 0.98f) : svcBubbleCol;
+                }
+
                 if (bubbleBg != null)
-                    bubbleBg.color = isFocused ? new Color(1f, 0.90f, 0.28f, 1f) : Color.Lerp(Color.white, svcCol, 0.55f);
+                {
+                    Sprite targetSp = (useGoldSprite && spBubbleGold != null) ? spBubbleGold : spBubbleNormal;
+                    if (targetSp != null && bubbleBg.sprite != targetSp) bubbleBg.sprite = targetSp;
+                    bubbleBg.color = finalBubbleCol;
+                }
+                if (bubbleTailImage != null) bubbleTailImage.color = finalBubbleCol;
+
                 if (serviceHeaderText != null)
                 {
                     serviceHeaderText.gameObject.SetActive(true);
                     serviceHeaderText.text = isReq
                         ? $"REQUEST! {table.currentCustomer.requestedHostessName}"
                         : table.currentCustomer.preferredService.ToString().ToUpper();
-                    serviceHeaderText.color = svcCol;
+                    serviceHeaderText.color = svcHdrCol;
                 }
             }
 
-            // 2. Left Slot (Hostess Portrait vs "Open" — zero-GC via PortraitCache)
+            // 2. Left Slot (Hostess Portrait vs "Open" + crisp punch & swap callout on rotation!)
             if (hostessPortrait != null)
             {
                 if (hostessPortrait.gameObject.activeSelf != hasHostess)
                     hostessPortrait.gameObject.SetActive(hasHostess);
                 if (hasHostess && table.assignedHostess.id != lastPortraitId)
                 {
+                    bool wasSwapped = !string.IsNullOrEmpty(lastPortraitId);
                     lastPortraitId = table.assignedHostess.id;
                     hostessPortrait.sprite = PortraitCache.Get(lastPortraitId);
+                    swapPunchTimer = 0.32f;
+                    if (wasSwapped)
+                    {
+                        string mark = table.currentMatchScore >= 76f ? "◎"
+                                    : table.currentMatchScore >= 60f ? "○"
+                                    : table.currentMatchScore >= 42f ? "△" : "✕";
+                        Color col = table.currentMatchScore >= 76f ? new Color(1f, 0.86f, 0.25f)
+                                  : table.currentMatchScore >= 60f ? new Color(0.55f, 1f, 0.65f)
+                                  : table.currentMatchScore >= 42f ? new Color(1f, 0.72f, 0.28f)
+                                  : new Color(1f, 0.35f, 0.42f);
+                        ShowFloatingBonus($"⇄ {table.assignedHostess.displayName} {mark}", col);
+                    }
+                }
+                else if (!hasHostess)
+                {
+                    lastPortraitId = null;
+                }
+                if (swapPunchTimer > 0f)
+                {
+                    swapPunchTimer -= Time.unscaledDeltaTime;
+                    float k = Mathf.Clamp01(swapPunchTimer / 0.32f);
+                    hostessPortrait.rectTransform.localScale = Vector3.one * (1f + 0.28f * k);
+                }
+                else if (hostessPortrait.rectTransform.localScale != Vector3.one)
+                {
+                    hostessPortrait.rectTransform.localScale = Vector3.one;
                 }
             }
             if (leftOpenText != null) leftOpenText.gameObject.SetActive(!hasHostess);
 
-            // 3. Right Slot (Mood Face Icon + Affluence Pill vs "Open")
+            // 3. Right Slot (Mood Face Icon + Affluence Label vs "Open")
             if (guestMoodIcon != null)
             {
                 guestMoodIcon.gameObject.SetActive(!isEmpty);
@@ -197,68 +507,117 @@ namespace CabaretClub.UI
                 }
             }
 
-            // 4. Red Circular Radial Pie Timer (Patience countdown while Waiting, Session timer while Active)
+            // 4. Red Circular Radial Pie Moon (Session moon while Active/NeedsAttention)
             if (radialPieTimer != null)
             {
-                bool waitingPie = !table.isGuestWalkingIn && table.currentState == TableState.WaitingForHostess && table.currentCustomer != null;
-                bool activePie  = table.currentState == TableState.ActiveService || table.currentState == TableState.NeedsAttention;
-                bool showPie    = waitingPie || activePie;
-                radialPieTimer.gameObject.SetActive(showPie);
-                if (waitingPie && table.currentCustomer.patienceSeconds > 0f)
-                    radialPieTimer.fillAmount = Mathf.Clamp01(table.patienceRemaining / table.currentCustomer.patienceSeconds);
-                else if (activePie && table.sessionDuration > 0f)
+                bool activePie = !isEmpty && (table.currentState == TableState.ActiveService || table.currentState == TableState.NeedsAttention);
+                if (radialPieTimer.gameObject.activeSelf != activePie)
+                    radialPieTimer.gameObject.SetActive(activePie);
+                if (activePie && table.sessionDuration > 0f)
                     radialPieTimer.fillAmount = Mathf.Clamp01(1f - (table.sessionTimer / table.sessionDuration));
             }
 
-            // 5. Flashing Alert Banner (Check please! / Trouble! / Help please! / WAITING Xs)
+            // 5. Top Thin-Bordered Dark-Rose Alert Pill ("Check please!" / "Help please!" / "Trouble!")
+            bool showAlertPill = !table.isPopupOpen && (checkOut || needHelp);
+            if (alertPillRoot != null && alertPillRoot.activeSelf != showAlertPill)
+                alertPillRoot.SetActive(showAlertPill);
             if (helpBannerText != null)
             {
-                bool checkOut = table.currentState == TableState.ReadyToCheckout;
-                bool needHelp = table.currentState == TableState.NeedsAttention;
-                bool waiting  = !table.isGuestWalkingIn && table.currentState == TableState.WaitingForHostess;
-                helpBannerText.gameObject.SetActive(checkOut || needHelp || waiting);
+                if (alertPillRoot == null)
+                    helpBannerText.gameObject.SetActive(showAlertPill);
+                else if (!helpBannerText.gameObject.activeSelf)
+                    helpBannerText.gameObject.SetActive(true);
+
                 if (checkOut)
                 {
                     helpBannerText.text = "Check please!";
-                    helpBannerText.color = Mathf.PingPong(Time.time * 4f, 1f) > 0.5f ? new Color(1f, 0.86f, 0.15f) : Color.white;
+                    helpBannerText.color = new Color(1f, 0.96f, 0.92f, 1f);
                 }
                 else if (needHelp)
                 {
                     helpBannerText.text = table.isRowdyEvent ? "Trouble!" : "Help please!";
-                    helpBannerText.color = table.isRowdyEvent ? new Color(1f, 0.22f, 0.28f) : new Color(1f, 0.86f, 0.15f);
-                }
-                else if (waiting)
-                {
-                    int sec = Mathf.Max(1, Mathf.CeilToInt(table.patienceRemaining));
-                    if (sec != lastWaitSec)
-                    {
-                        lastWaitSec = sec;
-                        helpBannerText.text = $"<mspace=0.60em>{sec}</mspace>s";
-                    }
-                    helpBannerText.color = sec <= 5
-                        ? (Mathf.PingPong(Time.time * 6f, 1f) > 0.5f ? new Color(1f, 0.20f, 0.25f) : Color.white)
-                        : new Color(1f, 0.35f, 0.35f);
+                    helpBannerText.color = table.isRowdyEvent ? new Color(1f, 0.42f, 0.46f, 1f) : new Color(1f, 0.96f, 0.92f, 1f);
                 }
             }
 
-            // 6. Live Yakuza 0 Vector Match Quality Preview (DoubleCircle / Circle / Triangle / Cross)
-            bool showCompat = benchUI != null && benchUI.selectedHostess != null &&
-                              (table.currentState == TableState.WaitingForHostess || table.currentState == TableState.ActiveService) &&
-                              table.currentCustomer != null;
+            // 6. Raised-Hand Icon ("✋") + Crimson [7]..[1] Countdown Badge (Exact Yakuza 0 Table 2 & Table 3!)
+            bool showHandAlert = needHelp && !table.isPopupOpen;
+            if (handUpAlertIcon != null)
+            {
+                if (handUpAlertIcon.gameObject.activeSelf != showHandAlert)
+                    handUpAlertIcon.gameObject.SetActive(showHandAlert);
+                if (showHandAlert)
+                {
+                    float bob = 1f + Mathf.Sin(Time.time * 8f) * 0.08f;
+                    handUpAlertIcon.rectTransform.localScale = Vector3.one * bob;
+                }
+            }
+
+            bool showSignalCountdown = needHelp && !table.isPopupOpen && !table.isRowdyEvent && table.activeSignal.HasValue;
+            bool showWaitCountdown   = waiting && !table.isPopupOpen;
+            bool showAnyBadge        = showSignalCountdown || showWaitCountdown;
+            if (countdownBadgeRoot != null)
+            {
+                if (countdownBadgeRoot.activeSelf != showAnyBadge)
+                    countdownBadgeRoot.SetActive(showAnyBadge);
+                if (showAnyBadge)
+                {
+                    var brt = countdownBadgeRoot.GetComponent<RectTransform>();
+                    if (showSignalCountdown)
+                    {
+                        brt.anchorMin = new Vector2(0.42f, -0.34f);
+                        brt.anchorMax = new Vector2(0.60f, -0.03f);
+                    }
+                    else
+                    {
+                        // Centered below Open/Waiting bubble just like Table 3 in Yakuza 0!
+                        brt.anchorMin = new Vector2(0.41f, -0.36f);
+                        brt.anchorMax = new Vector2(0.59f, -0.05f);
+                    }
+
+                    int sec = showSignalCountdown
+                        ? Mathf.Max(1, Mathf.CeilToInt(table.signalTimeRemaining))
+                        : Mathf.Max(1, Mathf.CeilToInt(table.patienceRemaining));
+                    if (sec != lastDisplayedCountdown && countdownBadgeText != null)
+                    {
+                        lastDisplayedCountdown = sec;
+                        countdownBadgeText.text = sec.ToString();
+                    }
+                    if (countdownBadgeText != null)
+                        countdownBadgeText.color = sec <= 3 ? new Color(1f, 0.72f, 0.68f, 1f) : Color.white;
+                }
+            }
+
+            // 7. Live Vector Match Quality Preview (◎ / ○ / △ / ✕)
+            bool showCompat = benchUI != null && benchUI.selectedHostess != null && table.CanAcceptHostess;
             if (matchPreviewIcon != null)
             {
                 matchPreviewIcon.gameObject.SetActive(showCompat);
                 if (showCompat)
                 {
                     float score = benchUI.GetMatchScore(benchUI.selectedHostess, table.currentCustomer);
-                    matchPreviewIcon.sprite = score >= 82f ? spMatchDouble
-                                            : score >= 62f ? spMatchCircle
-                                            : score >= 40f ? spMatchTri
+                    matchPreviewIcon.sprite = score >= 76f ? spMatchDouble
+                                            : score >= 60f ? spMatchCircle
+                                            : score >= 42f ? spMatchTri
                                             : spMatchCross;
                 }
             }
             if (compatibilityBadge != null)
                 compatibilityBadge.gameObject.SetActive(false);
+
+            // Animate rising "+♥" / "✕ Missed!" bonus popup
+            if (floatingPopupTimer > 0f && floatingPopupText != null)
+            {
+                floatingPopupTimer -= Time.unscaledDeltaTime;
+                float norm = 1f - Mathf.Clamp01(floatingPopupTimer / 1.15f);
+                var rt = floatingPopupText.rectTransform;
+                rt.anchoredPosition = new Vector2(0f, norm * 36f);
+                var c = floatingPopupText.color;
+                c.a = norm < 0.7f ? 1f : Mathf.Lerp(1f, 0f, (norm - 0.7f) / 0.3f);
+                floatingPopupText.color = c;
+                if (floatingPopupTimer <= 0f)
+                    floatingPopupText.gameObject.SetActive(false);
+            }
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -276,15 +635,6 @@ namespace CabaretClub.UI
             }
             if (benchUI != null)
                 benchUI.OnTableTapped(table);
-        }
-
-        private static string MapPortraitKey(string id)
-        {
-            if (string.IsNullOrEmpty(id)) return "h1";
-            if (id.StartsWith("h") && !id.StartsWith("hos_")) return id;
-            if (id.StartsWith("hos_") && int.TryParse(id.Substring(4), out int n))
-                return $"h{((n - 1) % 8) + 1}";
-            return "h1";
         }
     }
 }

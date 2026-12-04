@@ -17,7 +17,42 @@ namespace CabaretClub.UI
 
         private readonly Queue<string> lines = new Queue<string>();
         private readonly Dictionary<int, TableState> lastStates = new Dictionary<int, TableState>();
-        private int lastMilestone = 0;
+        private CanvasGroup logCanvasGroup;
+        private Club3DCameraController cachedCamCtrl;
+
+        private void Start()
+        {
+            if (gameManager != null)
+                gameManager.OnClubLogMessage += PushLine;
+            logCanvasGroup = GetComponent<CanvasGroup>();
+            if (logCanvasGroup == null) logCanvasGroup = gameObject.AddComponent<CanvasGroup>();
+            cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
+            if (TryGetComponent<RectTransform>(out var rt))
+            {
+                rt.anchorMin = new Vector2(0.380f, 0.02f);
+                rt.anchorMax = new Vector2(0.655f, 0.116f);
+                rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            }
+            if (logText != null)
+            {
+                var trt = logText.rectTransform;
+                trt.anchorMin = new Vector2(0.025f, 0.04f);
+                trt.anchorMax = new Vector2(0.975f, 0.96f);
+                trt.offsetMin = Vector2.zero; trt.offsetMax = Vector2.zero;
+                logText.fontSize = 20f;
+                logText.enableAutoSizing = true;
+                logText.fontSizeMin = 15f;
+                logText.fontSizeMax = 21f;
+                logText.lineSpacing = 2f;
+                logText.margin = new Vector4(4f, 1f, 4f, 1f);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (gameManager != null)
+                gameManager.OnClubLogMessage -= PushLine;
+        }
 
         public void PushLine(string msg)
         {
@@ -29,6 +64,15 @@ namespace CabaretClub.UI
 
         private void Update()
         {
+            if (cachedCamCtrl == null) cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
+            if (logCanvasGroup != null)
+            {
+                bool showLog = cachedCamCtrl == null || !cachedCamCtrl.IsZoomedIntoBooth;
+                logCanvasGroup.alpha = showLog ? 1f : 0f;
+                logCanvasGroup.blocksRaycasts = false;
+                logCanvasGroup.interactable = false;
+            }
+
             if (gameManager == null || !gameManager.isShiftRunning) return;
 
             foreach (var t in gameManager.tables)
@@ -37,31 +81,25 @@ namespace CabaretClub.UI
                 if (!lastStates.TryGetValue(t.tableNumber, out var prev))
                     prev = TableState.Empty;
 
-                if (t.currentState != prev)
+                TableState effectiveState = t.isGuestWalkingIn ? TableState.Empty : t.currentState;
+                if (effectiveState != prev)
                 {
-                    if (t.currentState == TableState.WaitingForHostess)
+                    if (effectiveState == TableState.WaitingForHostess)
                     {
                         string guestLabel = (t.currentCustomer != null && !string.IsNullOrEmpty(t.currentCustomer.customerName))
                             ? t.currentCustomer.customerName : "Guest";
-                        PushLine($"{guestLabel} arrived at table No. {t.tableNumber}.");
+                        PushLine($"{guestLabel} seated at table No. {t.tableNumber}.");
                     }
-                    else if (t.currentState == TableState.ActiveService && prev == TableState.WaitingForHostess)
+                    else if (effectiveState == TableState.ActiveService && prev == TableState.WaitingForHostess)
                         PushLine($"Hostess seated at table No. {t.tableNumber}.");
-                    else if (t.currentState == TableState.NeedsAttention)
+                    else if (effectiveState == TableState.NeedsAttention)
                         PushLine(t.isRowdyEvent
                             ? $"<color=#FF3344>Trouble at table No. {t.tableNumber}!</color>"
                             : $"<color=#FFD700>Help requested at table No. {t.tableNumber}!</color>");
-                    else if (t.currentState == TableState.ReadyToCheckout)
+                    else if (effectiveState == TableState.ReadyToCheckout)
                         PushLine($"<color=#FFD700>Check requested for table No. {t.tableNumber}.</color>");
-                    lastStates[t.tableNumber] = t.currentState;
+                    lastStates[t.tableNumber] = effectiveState;
                 }
-            }
-
-            int milestone = (gameManager.totalShiftRevenue / 50000) * 50000;
-            if (milestone > lastMilestone && milestone > 0)
-            {
-                lastMilestone = milestone;
-                PushLine($"<color=#38B6FF>Club sales reached ¥{milestone:N0}!</color>");
             }
         }
     }

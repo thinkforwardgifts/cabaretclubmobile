@@ -74,7 +74,11 @@ namespace CabaretClub.Customization
         public static bool FreeTestMode = true;
 
         private const string SaveKey = "CabaretClub_PlatinumWardrobe_v1";
-        private static readonly HashSet<string> PlatinumIds = new HashSet<string> { "h1", "h2", "h3", "h4", "h5", "h8" };
+        private static readonly HashSet<string> PlatinumIds = new HashSet<string>
+        {
+            "h1", "h2", "h3", "h4", "h5", "h6", "h8",
+            "hos_01", "hos_02", "hos_03", "hos_04", "hos_05", "hos_06"
+        };
         private static List<PlatinumWardrobeItem> _allItems;
         private static PlatinumWardrobeSaveData _save;
         private static MaterialPropertyBlock _mpb;
@@ -196,9 +200,24 @@ namespace CabaretClub.Customization
         /// Permanently applies a Platinum hostess's equipped Dressing Room look onto any 3D MPFB2 Hostess instance
         /// (used in BOTH the 3D Dressing Room preview AND every 3D Booth on the club floor!).
         /// </summary>
+        public static void ClearSculptedProps(GameObject root)
+        {
+            if (root == null) return;
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (t.name == "Slot3D_Tiara" || t.name == "Slot3D_Glasses" || t.name == "Slot3D_Earrings" || t.name == "Slot3D_Necklace")
+                    UnityEngine.Object.Destroy(t.gameObject);
+            }
+        }
+
         public static void ApplyPermanentLookTo3D(GameObject root, string hostessId)
         {
-            if (root == null || !IsPlatinum(hostessId)) return;
+            if (root == null) return;
+            if (!IsPlatinum(hostessId))
+            {
+                ClearSculptedProps(root);
+                return;
+            }
             var outfit = GetOrCreateOutfit(hostessId);
             if (_mpb == null) _mpb = new MaterialPropertyBlock();
 

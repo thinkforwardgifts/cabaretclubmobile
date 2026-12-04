@@ -11,6 +11,8 @@ namespace CabaretClub.Core
     {
         private static readonly Dictionary<string, Sprite> Cache = new Dictionary<string, Sprite>(32);
 
+        public static void Clear() => Cache.Clear();
+
         public static Sprite Get(string hostessId, int fallbackIndex = 0)
         {
             string key = ResolveKey(hostessId, fallbackIndex);

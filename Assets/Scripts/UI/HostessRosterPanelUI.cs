@@ -68,17 +68,20 @@ namespace CabaretClub.UI
                 MakeText(card.transform, $"{h.displayName}  <size=14><color=#FFF5E4>Lv.{h.level}</color></size>", 22, new Color(1f, 0.92f, 0.65f), new Vector2(0.18f, 0.72f), new Vector2(0.56f, 0.96f), TextAlignmentOptions.Left, crispMat);
                 MakeText(card.transform, rank, 15, rankCol, new Vector2(0.57f, 0.74f), new Vector2(0.76f, 0.94f), TextAlignmentOptions.Center, crispMat);
 
-                // 5 Horizontal Color-Coded Razor-Thin Stat Bars (Exact Studio Style Guide Palette)
-                var st = h.stats ?? new HostessStats();
+                // 5 Horizontal Color-Coded Razor-Thin Stat Bars (Using Effective Service Stats!)
                 MakeStatBar(card.transform, "HP",    h.maxStamina > 0 ? h.currentStamina / h.maxStamina : 1f, new Color(1.00f, 0.52f, 0.14f), new Vector2(0.18f, 0.52f), new Vector2(0.46f, 0.68f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "TALK",  st.talk / 120f,  new Color(0.22f, 0.78f, 1.00f), new Vector2(0.48f, 0.52f), new Vector2(0.76f, 0.68f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "PARTY", st.party / 120f, new Color(1.00f, 0.86f, 0.22f), new Vector2(0.18f, 0.32f), new Vector2(0.46f, 0.48f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "LOVE",  st.love / 120f,  new Color(1.00f, 0.24f, 0.62f), new Vector2(0.48f, 0.32f), new Vector2(0.76f, 0.48f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "SKILL", st.skill / 120f, new Color(0.24f, 0.90f, 0.42f), new Vector2(0.18f, 0.12f), new Vector2(0.46f, 0.28f), trackSprite, fillSprite, crispMat);
+                MakeStatBar(card.transform, "TALK",  h.GetEffectiveServiceStat(ServiceStat.Talk)  / 100f, new Color(0.22f, 0.78f, 1.00f), new Vector2(0.48f, 0.52f), new Vector2(0.76f, 0.68f), trackSprite, fillSprite, crispMat);
+                MakeStatBar(card.transform, "PARTY", h.GetEffectiveServiceStat(ServiceStat.Party) / 100f, new Color(1.00f, 0.86f, 0.22f), new Vector2(0.18f, 0.32f), new Vector2(0.46f, 0.48f), trackSprite, fillSprite, crispMat);
+                MakeStatBar(card.transform, "LOVE",  h.GetEffectiveServiceStat(ServiceStat.Love)  / 100f, new Color(1.00f, 0.24f, 0.62f), new Vector2(0.48f, 0.32f), new Vector2(0.76f, 0.48f), trackSprite, fillSprite, crispMat);
+                MakeStatBar(card.transform, "SKILL", h.GetEffectiveServiceStat(ServiceStat.Skill) / 100f, new Color(0.24f, 0.90f, 0.42f), new Vector2(0.18f, 0.12f), new Vector2(0.46f, 0.28f), trackSprite, fillSprite, crispMat);
 
-                // 4 Looks Ratings
-                string looks = $"<color=#FF3D9E>Sexy {Rating(st.sexy)}</color>  <color=#FFDB38>Eleg {Rating(st.beauty)}</color>  <color=#38C7FF>Cute {Rating(st.cute)}</color>  <color=#FF8524>Fun {Rating(st.funny)}</color>";
-                MakeText(card.transform, looks, 14, Color.white, new Vector2(0.48f, 0.08f), new Vector2(0.78f, 0.28f), TextAlignmentOptions.Left, crispMat);
+                // 4 Looks Ratings (Authentic Yakuza 0 ◎ / ○ / △ / ✕ symbols!)
+                string sSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Sexy));
+                string bSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Beauty));
+                string cSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Cute));
+                string fSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Funny));
+                string looks = $"Sexy {sSym}   Beauty {bSym}   Cute {cSym}   Funny {fSym}";
+                MakeText(card.transform, looks, 14, new Color(0.96f, 0.94f, 0.90f), new Vector2(0.48f, 0.08f), new Vector2(0.78f, 0.28f), TextAlignmentOptions.Left, crispMat);
 
                 // Quick Dress-Up / Rest Action Button
                 var btnObj = new GameObject("ActionBtn", typeof(RectTransform));
@@ -106,6 +109,7 @@ namespace CabaretClub.UI
                     }
                 });
             }
+            YakuzaUITheme.ApplyToHierarchy(contentContainer);
         }
 
         private static string Rating(int val) => val >= 85 ? "S" : val >= 68 ? "A" : val >= 50 ? "B" : "C";

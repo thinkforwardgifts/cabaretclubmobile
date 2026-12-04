@@ -19,7 +19,8 @@ namespace CabaretClub.UI
         {
             if (gameManager == null || barRoot == null) return;
 
-            bool show = gameManager.isShiftRunning && gameManager.activeRival != null;
+            bool hasValidRival = ClubGameManager.IsValidRival(gameManager.activeRival);
+            bool show = gameManager.isShiftRunning && !gameManager.isClosingShift && hasValidRival;
             if (barRoot.activeSelf != show) barRoot.SetActive(show);
             if (!show) return;
 

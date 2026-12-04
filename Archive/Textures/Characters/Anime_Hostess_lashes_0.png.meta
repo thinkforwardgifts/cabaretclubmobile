@@ -1,0 +1,1536 @@
+fileFormatVersion: 2
+guid: 08f2407d367d8474391cd85c8ec58a78
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6727093636510336114
+    second: Anime_Hostess_lashes_0_0
+  - first:
+      213: -4813752069971505403
+    second: Anime_Hostess_lashes_0_1
+  - first:
+      213: -5044056542816085370
+    second: Anime_Hostess_lashes_0_2
+  - first:
+      213: -6841739725274900186
+    second: Anime_Hostess_lashes_0_3
+  - first:
+      213: -202188226434063512
+    second: Anime_Hostess_lashes_0_4
+  - first:
+      213: -6394732085805340006
+    second: Anime_Hostess_lashes_0_5
+  - first:
+      213: -7020639289227632942
+    second: Anime_Hostess_lashes_0_6
+  - first:
+      213: -1621251995369256299
+    second: Anime_Hostess_lashes_0_7
+  - first:
+      213: 8309889505328257369
+    second: Anime_Hostess_lashes_0_8
+  - first:
+      213: 7248993475053775139
+    second: Anime_Hostess_lashes_0_9
+  - first:
+      213: -1076885016957768874
+    second: Anime_Hostess_lashes_0_10
+  - first:
+      213: 825170114699352469
+    second: Anime_Hostess_lashes_0_11
+  - first:
+      213: -4660680042903210844
+    second: Anime_Hostess_lashes_0_12
+  - first:
+      213: -5125916647909510159
+    second: Anime_Hostess_lashes_0_13
+  - first:
+      213: 2400116279500495540
+    second: Anime_Hostess_lashes_0_14
+  - first:
+      213: 1405117048430949994
+    second: Anime_Hostess_lashes_0_15
+  - first:
+      213: -6814733689204220586
+    second: Anime_Hostess_lashes_0_16
+  - first:
+      213: -4836937677069080944
+    second: Anime_Hostess_lashes_0_17
+  - first:
+      213: 7917345749508871369
+    second: Anime_Hostess_lashes_0_18
+  - first:
+      213: -3749526461655967612
+    second: Anime_Hostess_lashes_0_19
+  - first:
+      213: 9201040968672618813
+    second: Anime_Hostess_lashes_0_20
+  - first:
+      213: 813321652012138834
+    second: Anime_Hostess_lashes_0_21
+  - first:
+      213: 117186730440847841
+    second: Anime_Hostess_lashes_0_22
+  - first:
+      213: 6194768655320921263
+    second: Anime_Hostess_lashes_0_23
+  - first:
+      213: -139893573305436814
+    second: Anime_Hostess_lashes_0_24
+  - first:
+      213: 6779493372614196739
+    second: Anime_Hostess_lashes_0_25
+  - first:
+      213: 2354038970429603507
+    second: Anime_Hostess_lashes_0_26
+  - first:
+      213: -6349703253308023073
+    second: Anime_Hostess_lashes_0_27
+  - first:
+      213: -3009570055830416792
+    second: Anime_Hostess_lashes_0_28
+  - first:
+      213: -7071138492517530221
+    second: Anime_Hostess_lashes_0_29
+  - first:
+      213: 5265022639073767068
+    second: Anime_Hostess_lashes_0_30
+  - first:
+      213: -6236346812348292537
+    second: Anime_Hostess_lashes_0_31
+  - first:
+      213: 7844898320316654263
+    second: Anime_Hostess_lashes_0_32
+  - first:
+      213: 7108315573947855713
+    second: Anime_Hostess_lashes_0_33
+  - first:
+      213: 5039405474272642747
+    second: Anime_Hostess_lashes_0_34
+  - first:
+      213: -4932547001256966997
+    second: Anime_Hostess_lashes_0_35
+  - first:
+      213: -3588194089594025501
+    second: Anime_Hostess_lashes_0_36
+  - first:
+      213: -589509676021525134
+    second: Anime_Hostess_lashes_0_37
+  - first:
+      213: 4477242962862636700
+    second: Anime_Hostess_lashes_0_38
+  - first:
+      213: -5192767603894778530
+    second: Anime_Hostess_lashes_0_39
+  - first:
+      213: -1552415094668121145
+    second: Anime_Hostess_lashes_0_40
+  - first:
+      213: -91124713202871494
+    second: Anime_Hostess_lashes_0_41
+  - first:
+      213: -8155280292600566339
+    second: Anime_Hostess_lashes_0_42
+  - first:
+      213: -5103571352775562757
+    second: Anime_Hostess_lashes_0_43
+  - first:
+      213: 6420826234277086601
+    second: Anime_Hostess_lashes_0_44
+  - first:
+      213: -237466168088585136
+    second: Anime_Hostess_lashes_0_45
+  - first:
+      213: 8170167345169109135
+    second: Anime_Hostess_lashes_0_46
+  - first:
+      213: -1893194011045833032
+    second: Anime_Hostess_lashes_0_47
+  - first:
+      213: -293389962886485288
+    second: Anime_Hostess_lashes_0_48
+  - first:
+      213: -3836852730129722300
+    second: Anime_Hostess_lashes_0_49
+  - first:
+      213: -2130534707828534518
+    second: Anime_Hostess_lashes_0_50
+  - first:
+      213: -8553502084675102858
+    second: Anime_Hostess_lashes_0_51
+  - first:
+      213: 8604170595750339065
+    second: Anime_Hostess_lashes_0_52
+  - first:
+      213: 8823968787026144739
+    second: Anime_Hostess_lashes_0_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_0
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 405
+        width: 18
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2744dfe45007b5d50800000000000000
+      internalID: 6727093636510336114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_1
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 406
+        width: 14
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f0c882ffd123db0800000000000000
+      internalID: -4813752069971505403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_2
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 405
+        width: 26
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a56728c49eff9b0800000000000000
+      internalID: -5044056542816085370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_3
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 407
+        width: 29
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6299f4d08f14d01a0800000000000000
+      internalID: -6841739725274900186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_4
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 420
+        width: 17
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863a1a911eea13df0800000000000000
+      internalID: -202188226434063512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_5
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 423
+        width: 19
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9aa7c77c095147a0800000000000000
+      internalID: -6394732085805340006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_6
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 425
+        width: 55
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de9f6d63cda19e90800000000000000
+      internalID: -7020639289227632942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_7
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 425
+        width: 14
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a4f9466e72089e0800000000000000
+      internalID: -1621251995369256299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_8
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 407
+        width: 41
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95956d73a78a25370800000000000000
+      internalID: 8309889505328257369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_9
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 410
+        width: 6
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32964b3a829999460800000000000000
+      internalID: 7248993475053775139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_10
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 394
+        width: 29
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65baa4c58c22e01f0800000000000000
+      internalID: -1076885016957768874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_11
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 373
+        width: 31
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5995cede8d7937b00800000000000000
+      internalID: 825170114699352469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_12
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 351
+        width: 61
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4700fb130f15fb0800000000000000
+      internalID: -4660680042903210844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_13
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 348
+        width: 89
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f3b71d87f51dd8b0800000000000000
+      internalID: -5125916647909510159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_14
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 263
+        width: 18
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ba52433a0dee4120800000000000000
+      internalID: 2400116279500495540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_15
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 264
+        width: 14
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66729bc28aff7310800000000000000
+      internalID: 1405117048430949994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_16
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 263
+        width: 26
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d5810d0d33d61a0800000000000000
+      internalID: -6814733689204220586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_17
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 265
+        width: 29
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09628955fcebfdcb0800000000000000
+      internalID: -4836937677069080944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 278
+        width: 17
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4dc63e20010ed60800000000000000
+      internalID: 7917345749508871369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_19
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 281
+        width: 19
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48891198c8107fbc0800000000000000
+      internalID: -3749526461655967612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_20
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 283
+        width: 55
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d392c85030aa0bf70800000000000000
+      internalID: 9201040968672618813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_21
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 283
+        width: 14
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 251415cbbbf794b00800000000000000
+      internalID: 813321652012138834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_22
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 265
+        width: 41
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e1f050e5b450a100800000000000000
+      internalID: 117186730440847841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_23
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 268
+        width: 6
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa4b02e454d38f550800000000000000
+      internalID: 6194768655320921263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_24
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 252
+        width: 29
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 275f4c8498ffe0ef0800000000000000
+      internalID: -139893573305436814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_25
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 231
+        width: 31
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30eb8c79d49951e50800000000000000
+      internalID: 6779493372614196739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_26
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 209
+        width: 61
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bef1eba8f93ba020800000000000000
+      internalID: 2354038970429603507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_27
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 206
+        width: 89
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdede65888251e7a0800000000000000
+      internalID: -6349703253308023073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_28
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 151
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8625397cafbdb36d0800000000000000
+      internalID: -3009570055830416792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_29
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 146
+        width: 10
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395c6eb61054edd90800000000000000
+      internalID: -7071138492517530221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_30
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 140
+        width: 25
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ea168e13e111940800000000000000
+      internalID: 5265022639073767068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_31
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 161
+        width: 8
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74227d1ad9b0479a0800000000000000
+      internalID: -6236346812348292537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_32
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 132
+        width: 16
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b26881557daedc60800000000000000
+      internalID: 7844898320316654263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_33
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 130
+        width: 24
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163f9806a5fc5a260800000000000000
+      internalID: 7108315573947855713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_34
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 122
+        width: 37
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb60e2534909fe540800000000000000
+      internalID: 5039405474272642747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_35
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 161
+        width: 6
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba40928d2a21c8bb0800000000000000
+      internalID: -4932547001256966997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_36
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 128
+        width: 33
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e987909c7c243ec0800000000000000
+      internalID: -3588194089594025501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_37
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 137
+        width: 86
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 275d411b214a1d7f0800000000000000
+      internalID: -589509676021525134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_38
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 186
+        width: 45
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e7b86d0cc522e30800000000000000
+      internalID: 4477242962862636700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_39
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 122
+        width: 54
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5502b070659fe7b0800000000000000
+      internalID: -5192767603894778530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_40
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 130
+        width: 15
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cb2a5a42b6b47ae0800000000000000
+      internalID: -1552415094668121145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_41
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 30
+        width: 86
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a33984f5e824cbef0800000000000000
+      internalID: -91124713202871494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_42
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 79
+        width: 45
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbdaccb48cf92de80800000000000000
+      internalID: -8155280292600566339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_43
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 44
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9e3fff4e87c29b0800000000000000
+      internalID: -5103571352775562757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_44
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 39
+        width: 10
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985489ae07b5b1950800000000000000
+      internalID: 6420826234277086601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_45
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 33
+        width: 25
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c18ec37c954bcf0800000000000000
+      internalID: -237466168088585136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_46
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 54
+        width: 8
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f801d4cb9e3426170800000000000000
+      internalID: 8170167345169109135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_47
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 25
+        width: 16
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b657b8d3160ab5e0800000000000000
+      internalID: -1893194011045833032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_48
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 23
+        width: 24
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da6c79126badebf0800000000000000
+      internalID: -293389962886485288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_49
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 15
+        width: 54
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 444512d35c2c0cac0800000000000000
+      internalID: -3836852730129722300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_50
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 23
+        width: 15
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a035d36a8f1de62e0800000000000000
+      internalID: -2130534707828534518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_51
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 15
+        width: 37
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67790612c2bdb4980800000000000000
+      internalID: -8553502084675102858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_52
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 54
+        width: 6
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f16f8ae197286770800000000000000
+      internalID: 8604170595750339065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Anime_Hostess_lashes_0_53
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 21
+        width: 33
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ede3d34cd8057a70800000000000000
+      internalID: 8823968787026144739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Anime_Hostess_lashes_0_0: 6727093636510336114
+      Anime_Hostess_lashes_0_1: -4813752069971505403
+      Anime_Hostess_lashes_0_10: -1076885016957768874
+      Anime_Hostess_lashes_0_11: 825170114699352469
+      Anime_Hostess_lashes_0_12: -4660680042903210844
+      Anime_Hostess_lashes_0_13: -5125916647909510159
+      Anime_Hostess_lashes_0_14: 2400116279500495540
+      Anime_Hostess_lashes_0_15: 1405117048430949994
+      Anime_Hostess_lashes_0_16: -6814733689204220586
+      Anime_Hostess_lashes_0_17: -4836937677069080944
+      Anime_Hostess_lashes_0_18: 7917345749508871369
+      Anime_Hostess_lashes_0_19: -3749526461655967612
+      Anime_Hostess_lashes_0_2: -5044056542816085370
+      Anime_Hostess_lashes_0_20: 9201040968672618813
+      Anime_Hostess_lashes_0_21: 813321652012138834
+      Anime_Hostess_lashes_0_22: 117186730440847841
+      Anime_Hostess_lashes_0_23: 6194768655320921263
+      Anime_Hostess_lashes_0_24: -139893573305436814
+      Anime_Hostess_lashes_0_25: 6779493372614196739
+      Anime_Hostess_lashes_0_26: 2354038970429603507
+      Anime_Hostess_lashes_0_27: -6349703253308023073
+      Anime_Hostess_lashes_0_28: -3009570055830416792
+      Anime_Hostess_lashes_0_29: -7071138492517530221
+      Anime_Hostess_lashes_0_3: -6841739725274900186
+      Anime_Hostess_lashes_0_30: 5265022639073767068
+      Anime_Hostess_lashes_0_31: -6236346812348292537
+      Anime_Hostess_lashes_0_32: 7844898320316654263
+      Anime_Hostess_lashes_0_33: 7108315573947855713
+      Anime_Hostess_lashes_0_34: 5039405474272642747
+      Anime_Hostess_lashes_0_35: -4932547001256966997
+      Anime_Hostess_lashes_0_36: -3588194089594025501
+      Anime_Hostess_lashes_0_37: -589509676021525134
+      Anime_Hostess_lashes_0_38: 4477242962862636700
+      Anime_Hostess_lashes_0_39: -5192767603894778530
+      Anime_Hostess_lashes_0_4: -202188226434063512
+      Anime_Hostess_lashes_0_40: -1552415094668121145
+      Anime_Hostess_lashes_0_41: -91124713202871494
+      Anime_Hostess_lashes_0_42: -8155280292600566339
+      Anime_Hostess_lashes_0_43: -5103571352775562757
+      Anime_Hostess_lashes_0_44: 6420826234277086601
+      Anime_Hostess_lashes_0_45: -237466168088585136
+      Anime_Hostess_lashes_0_46: 8170167345169109135
+      Anime_Hostess_lashes_0_47: -1893194011045833032
+      Anime_Hostess_lashes_0_48: -293389962886485288
+      Anime_Hostess_lashes_0_49: -3836852730129722300
+      Anime_Hostess_lashes_0_5: -6394732085805340006
+      Anime_Hostess_lashes_0_50: -2130534707828534518
+      Anime_Hostess_lashes_0_51: -8553502084675102858
+      Anime_Hostess_lashes_0_52: 8604170595750339065
+      Anime_Hostess_lashes_0_53: 8823968787026144739
+      Anime_Hostess_lashes_0_6: -7020639289227632942
+      Anime_Hostess_lashes_0_7: -1621251995369256299
+      Anime_Hostess_lashes_0_8: 8309889505328257369
+      Anime_Hostess_lashes_0_9: 7248993475053775139
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

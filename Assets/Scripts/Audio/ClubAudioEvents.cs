@@ -19,7 +19,7 @@ namespace CabaretClub.Audio
 
         private AudioClip ambRoomTone, ambGlassware, sfxDoor;
         private AudioClip sfxGuestArrive, sfxAssignConfirm, sfxMatchPos, sfxMatchNeg;
-        private AudioClip sfxCashRegister, sfxFeverBurst, sfxFeverTick, sfxTimerWarn;
+        private AudioClip sfxCashRegister, sfxFeverBurst, sfxFeverTick, sfxTimerWarn, sfxTroubleSoft;
         private AudioClip sfxUiClick, sfxUiConfirm, sfxUiTransition;
         private AudioClip sfxGlassPour, sfxGlassClink, sfxFabricSeat, sfxFootstep, sfxLeatherCreak;
 
@@ -27,6 +27,7 @@ namespace CabaretClub.Audio
         private float lastFeverVal = 0f;
         private float glassAmbienceTimer = 7f;
         private float lastTimerWarnSec = 99f;
+        private float lastTroubleSfxTime = -10f;
 
         private void Awake()
         {
@@ -44,6 +45,7 @@ namespace CabaretClub.Audio
             sfxFeverBurst    = Resources.Load<AudioClip>("Audio/SFX/SFX_Fever_Activate_Burst");
             sfxFeverTick     = Resources.Load<AudioClip>("Audio/SFX/SFX_Fever_Gauge_Tick");
             sfxTimerWarn     = Resources.Load<AudioClip>("Audio/SFX/SFX_Timer_Warning_Pulse");
+            sfxTroubleSoft   = Resources.Load<AudioClip>("Audio/SFX/SFX_Trouble_Alert_Soft");
             sfxUiClick       = Resources.Load<AudioClip>("Audio/SFX/SFX_UI_Click_Soft");
             sfxUiConfirm     = Resources.Load<AudioClip>("Audio/SFX/SFX_UI_Confirm_Gold");
             sfxUiTransition  = Resources.Load<AudioClip>("Audio/SFX/SFX_UI_Panel_Transition");
@@ -82,13 +84,16 @@ namespace CabaretClub.Audio
                     }
                     else if (tbl.currentState == TableState.NeedsAttention)
                     {
-                        Play(sfxGuestArrive, 0.72f);
+                        if (tbl.isRowdyEvent)
+                            PlayTroubleAlert(0.32f, minCooldown: 1.5f);
+                        else
+                            Play(sfxGuestArrive, 0.56f);
                     }
                     else if (tbl.currentState == TableState.ActiveService && tbl.assignedHostess != null)
                     {
                         Play(sfxAssignConfirm, 0.70f);
                         Play(sfxFabricSeat, 0.42f);
-                        Play(tbl.currentMatchScore >= 62f ? sfxMatchPos : sfxMatchNeg, 0.68f);
+                        Play(tbl.currentMatchScore >= 62f ? sfxMatchPos : sfxMatchNeg, 0.45f);
                     }
                 };
                 t.OnHandSignalCorrect += _ =>
@@ -146,12 +151,20 @@ namespace CabaretClub.Audio
             }
         }
 
-        public void PlayUiClick()      => Play(sfxUiClick, 0.55f);
-        public void PlayUiConfirm()    => Play(sfxUiConfirm, 0.72f);
-        public void PlayUiTransition() => Play(sfxUiTransition, 0.50f);
-        public void PlayFootstep()     => Play(sfxFootstep, 0.28f);
-        public void PlayGlassClink()   => Play(sfxGlassClink, 0.72f);
-        public void PlaySeatSettle()   { Play(sfxFabricSeat, 0.36f); Play(sfxLeatherCreak, 0.30f); }
+        public void PlayUiClick()       => Play(sfxUiClick, 0.55f);
+        public void PlayUiConfirm()     => Play(sfxUiConfirm, 0.72f);
+        public void PlayUiTransition()  => Play(sfxUiTransition, 0.50f);
+        public void PlayFootstep()      => Play(sfxFootstep, 0.28f);
+        public void PlayGlassClink()    => Play(sfxGlassClink, 0.72f);
+        public void PlaySeatSettle()    { Play(sfxFabricSeat, 0.36f); Play(sfxLeatherCreak, 0.30f); }
+        public void PlayTroubleZoomCue() => PlayTroubleAlert(0.28f, minCooldown: 0.45f);
+
+        private void PlayTroubleAlert(float vol, float minCooldown)
+        {
+            if (Time.unscaledTime - lastTroubleSfxTime < minCooldown) return;
+            lastTroubleSfxTime = Time.unscaledTime;
+            Play(sfxTroubleSoft != null ? sfxTroubleSoft : sfxUiTransition, vol);
+        }
 
         private void Play(AudioClip clip, float vol)
         {

@@ -41,6 +41,7 @@ namespace CabaretClub.UI
         public Button closeSummaryBtn;
 
         private int lastShiftRevenue = 0;
+        private EndShiftLedgerView endShiftLedgerView;
         private int dressUpHostessIdx = 0;
         private int dressUpSlotIdx = 0;
         private int dressUpItemIdx = 0;
@@ -75,30 +76,41 @@ namespace CabaretClub.UI
             lastShiftRevenue = Mathf.RoundToInt(revenue);
             if (adAndIap != null) adAndIap.OnShiftCompleted();
 
-            if (summaryModalRoot != null) summaryModalRoot.SetActive(true);
-            if (summaryBodyText != null && progression != null)
+            if (summaryModalRoot != null)
             {
-                summaryBodyText.text =
-                    $"<b>Shift Revenue:</b> ¥{lastShiftRevenue:N0}\n" +
-                    $"<b>Total Club Cash:</b> ¥{progression.clubCash:N0}\n" +
-                    $"<b>Club Fans:</b> {progression.totalFans:N0}\n" +
-                    $"<b>Best Record:</b> ¥{progression.bestShiftRecord:N0}";
+                summaryModalRoot.SetActive(true);
+                if (endShiftLedgerView == null)
+                    endShiftLedgerView = new EndShiftLedgerView(summaryModalRoot, doubleCashAdBtn, closeSummaryBtn, OnSummaryClosed);
+                endShiftLedgerView.Show(gameManager, progression, 0);
             }
 
             if (doubleCashAdBtn != null)
-                doubleCashAdBtn.interactable = lastShiftRevenue > 0;
+            {
+                int doubleTarget = gameManager != null && gameManager.lastShiftNetProfit > 0
+                    ? gameManager.lastShiftNetProfit
+                    : lastShiftRevenue;
+                doubleCashAdBtn.interactable = doubleTarget > 0;
+            }
+        }
+
+        private void OnSummaryClosed()
+        {
+            if (rosterPanel != null && rosterPanel.gameObject.activeInHierarchy)
+                rosterPanel.OpenRoster();
         }
 
         private void OnDoubleCashClicked()
         {
-            if (adAndIap == null || progression == null || lastShiftRevenue <= 0) return;
+            int doubleAmt = gameManager != null && gameManager.lastShiftNetProfit > 0
+                ? gameManager.lastShiftNetProfit
+                : lastShiftRevenue;
+            if (adAndIap == null || progression == null || doubleAmt <= 0) return;
             adAndIap.ShowRewardedAd(RewardedAdType.DoubleShiftCash, () =>
             {
-                progression.clubCash += lastShiftRevenue;
+                progression.clubCash += doubleAmt;
                 progression.SaveGame();
                 if (doubleCashAdBtn != null) doubleCashAdBtn.interactable = false;
-                if (summaryBodyText != null)
-                    summaryBodyText.text += $"\n<color=#00FF99><b>+¥{lastShiftRevenue:N0} 2x Bonus Claimed!</b></color>";
+                endShiftLedgerView?.ShowDoubleBonusClaimed(doubleAmt);
             });
         }
 
@@ -497,6 +509,7 @@ namespace CabaretClub.UI
         private void BindPrimaryAction(string label, bool interactable, UnityEngine.Events.UnityAction onClick)
         {
             if (actionPrimaryLabel != null) actionPrimaryLabel.text = label;
+            if (manageModalRoot != null) YakuzaUITheme.ApplyToHierarchy(manageModalRoot.transform);
             if (actionPrimaryBtn == null) return;
             actionPrimaryBtn.onClick.RemoveAllListeners();
             actionPrimaryBtn.interactable = interactable;

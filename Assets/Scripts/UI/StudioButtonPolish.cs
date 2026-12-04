@@ -21,10 +21,15 @@ namespace CabaretClub.UI
             if (selectable != null)
             {
                 var cb = selectable.colors;
-                cb.normalColor      = Color.white;
-                cb.highlightedColor = new Color(1.12f, 1.10f, 1.05f, 1f);
-                cb.pressedColor     = new Color(0.85f, 0.82f, 0.78f, 1f);
-                cb.selectedColor    = new Color(1.06f, 1.04f, 1.00f, 1f);
+                // Preserve custom magenta/gold hover states set by menu row builders; only apply neutral studio defaults when unstyled.
+                bool hasCustomHighlight = cb.highlightedColor != ColorBlock.defaultColorBlock.highlightedColor;
+                if (!hasCustomHighlight)
+                {
+                    cb.normalColor      = Color.white;
+                    cb.highlightedColor = new Color(1.12f, 1.10f, 1.05f, 1f);
+                    cb.pressedColor     = new Color(0.85f, 0.82f, 0.78f, 1f);
+                    cb.selectedColor    = new Color(1.06f, 1.04f, 1.00f, 1f);
+                }
                 cb.disabledColor    = new Color(0.55f, 0.52f, 0.55f, 0.42f);
                 cb.fadeDuration     = 0.08f;
                 selectable.colors   = cb;

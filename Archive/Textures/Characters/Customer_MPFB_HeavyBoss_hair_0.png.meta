@@ -1,0 +1,2524 @@
+fileFormatVersion: 2
+guid: 7153ded52cd651040b29feb11e19680d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1248309561651662803
+    second: Customer_MPFB_HeavyBoss_hair_0_0
+  - first:
+      213: -179612266514645006
+    second: Customer_MPFB_HeavyBoss_hair_0_1
+  - first:
+      213: 5684920912409775360
+    second: Customer_MPFB_HeavyBoss_hair_0_2
+  - first:
+      213: -4752472824569989169
+    second: Customer_MPFB_HeavyBoss_hair_0_3
+  - first:
+      213: -5994503394151707857
+    second: Customer_MPFB_HeavyBoss_hair_0_4
+  - first:
+      213: 5829226604782270226
+    second: Customer_MPFB_HeavyBoss_hair_0_5
+  - first:
+      213: -415185378713502219
+    second: Customer_MPFB_HeavyBoss_hair_0_6
+  - first:
+      213: 7919183294090210500
+    second: Customer_MPFB_HeavyBoss_hair_0_7
+  - first:
+      213: -4138419823260108493
+    second: Customer_MPFB_HeavyBoss_hair_0_8
+  - first:
+      213: 826910033237719350
+    second: Customer_MPFB_HeavyBoss_hair_0_9
+  - first:
+      213: 2843976261310376691
+    second: Customer_MPFB_HeavyBoss_hair_0_10
+  - first:
+      213: 6574748044021384229
+    second: Customer_MPFB_HeavyBoss_hair_0_11
+  - first:
+      213: 6037127229678029357
+    second: Customer_MPFB_HeavyBoss_hair_0_12
+  - first:
+      213: -5014201414398078078
+    second: Customer_MPFB_HeavyBoss_hair_0_13
+  - first:
+      213: 7724060679013431999
+    second: Customer_MPFB_HeavyBoss_hair_0_14
+  - first:
+      213: -1862772844543789088
+    second: Customer_MPFB_HeavyBoss_hair_0_15
+  - first:
+      213: -1739221498025923969
+    second: Customer_MPFB_HeavyBoss_hair_0_16
+  - first:
+      213: 7936095751252484811
+    second: Customer_MPFB_HeavyBoss_hair_0_17
+  - first:
+      213: 2697743257029924316
+    second: Customer_MPFB_HeavyBoss_hair_0_18
+  - first:
+      213: -5393869062596926836
+    second: Customer_MPFB_HeavyBoss_hair_0_19
+  - first:
+      213: -3879157517684715126
+    second: Customer_MPFB_HeavyBoss_hair_0_20
+  - first:
+      213: -7314050268993446672
+    second: Customer_MPFB_HeavyBoss_hair_0_21
+  - first:
+      213: 6142108902940776117
+    second: Customer_MPFB_HeavyBoss_hair_0_22
+  - first:
+      213: 7194369454406262942
+    second: Customer_MPFB_HeavyBoss_hair_0_23
+  - first:
+      213: -9108563584199955643
+    second: Customer_MPFB_HeavyBoss_hair_0_24
+  - first:
+      213: 3968572651225167512
+    second: Customer_MPFB_HeavyBoss_hair_0_25
+  - first:
+      213: -2339732773081158125
+    second: Customer_MPFB_HeavyBoss_hair_0_26
+  - first:
+      213: -3498630306927636842
+    second: Customer_MPFB_HeavyBoss_hair_0_27
+  - first:
+      213: 2199525397828677910
+    second: Customer_MPFB_HeavyBoss_hair_0_28
+  - first:
+      213: -8396698623430218311
+    second: Customer_MPFB_HeavyBoss_hair_0_29
+  - first:
+      213: 4714049083348562501
+    second: Customer_MPFB_HeavyBoss_hair_0_30
+  - first:
+      213: 728371655502655752
+    second: Customer_MPFB_HeavyBoss_hair_0_31
+  - first:
+      213: -3508472923768000744
+    second: Customer_MPFB_HeavyBoss_hair_0_32
+  - first:
+      213: 3992365947625854142
+    second: Customer_MPFB_HeavyBoss_hair_0_33
+  - first:
+      213: -7855023521324120657
+    second: Customer_MPFB_HeavyBoss_hair_0_34
+  - first:
+      213: 4036633382502741275
+    second: Customer_MPFB_HeavyBoss_hair_0_35
+  - first:
+      213: 1079108688610096344
+    second: Customer_MPFB_HeavyBoss_hair_0_36
+  - first:
+      213: -378498518207749588
+    second: Customer_MPFB_HeavyBoss_hair_0_37
+  - first:
+      213: 3374143346310928965
+    second: Customer_MPFB_HeavyBoss_hair_0_38
+  - first:
+      213: 1822771475418565039
+    second: Customer_MPFB_HeavyBoss_hair_0_39
+  - first:
+      213: 5256881872663323521
+    second: Customer_MPFB_HeavyBoss_hair_0_40
+  - first:
+      213: 5789228459568701561
+    second: Customer_MPFB_HeavyBoss_hair_0_41
+  - first:
+      213: -5665874424832360652
+    second: Customer_MPFB_HeavyBoss_hair_0_42
+  - first:
+      213: -2149438515794055327
+    second: Customer_MPFB_HeavyBoss_hair_0_43
+  - first:
+      213: -2654529815588571144
+    second: Customer_MPFB_HeavyBoss_hair_0_44
+  - first:
+      213: -7850723323678256030
+    second: Customer_MPFB_HeavyBoss_hair_0_45
+  - first:
+      213: -8160407407416568529
+    second: Customer_MPFB_HeavyBoss_hair_0_46
+  - first:
+      213: 6044334118017470590
+    second: Customer_MPFB_HeavyBoss_hair_0_47
+  - first:
+      213: 4774048180267601617
+    second: Customer_MPFB_HeavyBoss_hair_0_48
+  - first:
+      213: -1506413591839207082
+    second: Customer_MPFB_HeavyBoss_hair_0_49
+  - first:
+      213: 3098915057696394682
+    second: Customer_MPFB_HeavyBoss_hair_0_50
+  - first:
+      213: -3320858354046480855
+    second: Customer_MPFB_HeavyBoss_hair_0_51
+  - first:
+      213: 4769808105719480592
+    second: Customer_MPFB_HeavyBoss_hair_0_52
+  - first:
+      213: -5590160833621738711
+    second: Customer_MPFB_HeavyBoss_hair_0_53
+  - first:
+      213: -5313222270272041060
+    second: Customer_MPFB_HeavyBoss_hair_0_54
+  - first:
+      213: 1257320303446208549
+    second: Customer_MPFB_HeavyBoss_hair_0_55
+  - first:
+      213: -3086364799663258741
+    second: Customer_MPFB_HeavyBoss_hair_0_56
+  - first:
+      213: -8533812032419882000
+    second: Customer_MPFB_HeavyBoss_hair_0_57
+  - first:
+      213: -7270043492558603282
+    second: Customer_MPFB_HeavyBoss_hair_0_58
+  - first:
+      213: -4178403588072928043
+    second: Customer_MPFB_HeavyBoss_hair_0_59
+  - first:
+      213: -8068136734150796392
+    second: Customer_MPFB_HeavyBoss_hair_0_60
+  - first:
+      213: -2959122278428374949
+    second: Customer_MPFB_HeavyBoss_hair_0_61
+  - first:
+      213: -7693564689031176034
+    second: Customer_MPFB_HeavyBoss_hair_0_62
+  - first:
+      213: -1305138068898560373
+    second: Customer_MPFB_HeavyBoss_hair_0_63
+  - first:
+      213: -7449745811526988250
+    second: Customer_MPFB_HeavyBoss_hair_0_64
+  - first:
+      213: -1870341372832422209
+    second: Customer_MPFB_HeavyBoss_hair_0_65
+  - first:
+      213: -8208612897565231541
+    second: Customer_MPFB_HeavyBoss_hair_0_66
+  - first:
+      213: 3496369857194808944
+    second: Customer_MPFB_HeavyBoss_hair_0_67
+  - first:
+      213: 2096346726397913066
+    second: Customer_MPFB_HeavyBoss_hair_0_68
+  - first:
+      213: 3415897723433783036
+    second: Customer_MPFB_HeavyBoss_hair_0_69
+  - first:
+      213: -269961639329807851
+    second: Customer_MPFB_HeavyBoss_hair_0_70
+  - first:
+      213: 5678112937033801059
+    second: Customer_MPFB_HeavyBoss_hair_0_71
+  - first:
+      213: 6593586394758027922
+    second: Customer_MPFB_HeavyBoss_hair_0_72
+  - first:
+      213: -697253818650831746
+    second: Customer_MPFB_HeavyBoss_hair_0_73
+  - first:
+      213: 3351185304248120295
+    second: Customer_MPFB_HeavyBoss_hair_0_74
+  - first:
+      213: 1939403742979853872
+    second: Customer_MPFB_HeavyBoss_hair_0_75
+  - first:
+      213: -2021886119689280040
+    second: Customer_MPFB_HeavyBoss_hair_0_76
+  - first:
+      213: 1689392086964287875
+    second: Customer_MPFB_HeavyBoss_hair_0_77
+  - first:
+      213: 5505023804656730162
+    second: Customer_MPFB_HeavyBoss_hair_0_78
+  - first:
+      213: 7869117453132265849
+    second: Customer_MPFB_HeavyBoss_hair_0_79
+  - first:
+      213: 7043656564359522217
+    second: Customer_MPFB_HeavyBoss_hair_0_80
+  - first:
+      213: 3771365280401800598
+    second: Customer_MPFB_HeavyBoss_hair_0_81
+  - first:
+      213: 67732100228983595
+    second: Customer_MPFB_HeavyBoss_hair_0_82
+  - first:
+      213: 3697596919084552349
+    second: Customer_MPFB_HeavyBoss_hair_0_83
+  - first:
+      213: -4033437558356457214
+    second: Customer_MPFB_HeavyBoss_hair_0_84
+  - first:
+      213: 8285056239117543329
+    second: Customer_MPFB_HeavyBoss_hair_0_85
+  - first:
+      213: -1898234092680702655
+    second: Customer_MPFB_HeavyBoss_hair_0_86
+  - first:
+      213: 663621433789927236
+    second: Customer_MPFB_HeavyBoss_hair_0_87
+  - first:
+      213: -2301359275102523440
+    second: Customer_MPFB_HeavyBoss_hair_0_88
+  - first:
+      213: -7270900541091346055
+    second: Customer_MPFB_HeavyBoss_hair_0_89
+  - first:
+      213: -4922317802932294283
+    second: Customer_MPFB_HeavyBoss_hair_0_90
+  - first:
+      213: -8579624150455679366
+    second: Customer_MPFB_HeavyBoss_hair_0_91
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1922
+        width: 642
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df88f7bee2e25110800000000000000
+      internalID: 1248309561651662803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_1
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 846
+        width: 1506
+        height: 1202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ff77116893e18df0800000000000000
+      internalID: -179612266514645006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_2
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 1856
+        width: 129
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00dcf582375e4ee40800000000000000
+      internalID: 5684920912409775360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_3
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 1989
+        width: 98
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc7fece4523db0eb0800000000000000
+      internalID: -4752472824569989169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_4
+      rect:
+        serializedVersion: 2
+        x: 1621
+        y: 1931
+        width: 107
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2bc6ba5cee3fcca0800000000000000
+      internalID: -5994503394151707857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_5
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 1736
+        width: 308
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217bd4566b295e050800000000000000
+      internalID: 5829226604782270226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_6
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 1987
+        width: 99
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd78d90917fc3af0800000000000000
+      internalID: -415185378713502219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_7
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 1899
+        width: 190
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc64739f3796ed60800000000000000
+      internalID: 7919183294090210500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_8
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 1673
+        width: 298
+        height: 214
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3397527d8116196c0800000000000000
+      internalID: -4138419823260108493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_9
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 1883
+        width: 119
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63937584b46c97b00800000000000000
+      internalID: 826910033237719350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_10
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 1846
+        width: 174
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa6c057755d77720800000000000000
+      internalID: 2843976261310376691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_11
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 1677
+        width: 128
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524c693f2823e3b50800000000000000
+      internalID: 6574748044021384229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_12
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 1687
+        width: 193
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a0cc4ba3f28c350800000000000000
+      internalID: 6037127229678029357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_13
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 1736
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2839a86416af96ab0800000000000000
+      internalID: -5014201414398078078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_14
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1537
+        width: 321
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba78248340613b60800000000000000
+      internalID: 7724060679013431999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_15
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 1617
+        width: 248
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e739bf97f91626e0800000000000000
+      internalID: -1862772844543789088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_16
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 1586
+        width: 115
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a2178234b0dd7e0800000000000000
+      internalID: -1739221498025923969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_17
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 1626
+        width: 93
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc224ecd90da22e60800000000000000
+      internalID: 7936095751252484811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_18
+      rect:
+        serializedVersion: 2
+        x: 1764
+        y: 1542
+        width: 226
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd55972f23f407520800000000000000
+      internalID: 2697743257029924316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_19
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1453
+        width: 137
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82e0fe5aa02525b0800000000000000
+      internalID: -5393869062596926836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_20
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 1465
+        width: 444
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a81dd925ac67a2ac0800000000000000
+      internalID: -3879157517684715126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_21
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1155
+        width: 376
+        height: 301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fc9b4728064f7a90800000000000000
+      internalID: -7314050268993446672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_22
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 1363
+        width: 228
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b69c8341872d3550800000000000000
+      internalID: 6142108902940776117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_23
+      rect:
+        serializedVersion: 2
+        x: 1819
+        y: 1248
+        width: 52
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e906ec0c6e887d360800000000000000
+      internalID: 7194369454406262942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_24
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 1312
+        width: 101
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54be3bdeda1e79180800000000000000
+      internalID: -9108563584199955643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_25
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 1149
+        width: 63
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8963b95ccc3331730800000000000000
+      internalID: 3968572651225167512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_26
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 1149
+        width: 274
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e68277079978fd0800000000000000
+      internalID: -2339732773081158125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_27
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 1247
+        width: 141
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e892bb54e527fc0800000000000000
+      internalID: -3498630306927636842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_28
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 1149
+        width: 139
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611370c12b8468e10800000000000000
+      internalID: 2199525397828677910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_29
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 1065
+        width: 190
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd2e60f61fe87b80800000000000000
+      internalID: -8396698623430218311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_30
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 963
+        width: 178
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5423fba4aaaab6140800000000000000
+      internalID: 4714049083348562501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_31
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 998
+        width: 289
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801f2be5922bb1a00800000000000000
+      internalID: 728371655502655752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_32
+      rect:
+        serializedVersion: 2
+        x: 1751
+        y: 976
+        width: 238
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f6bbae6766f4fc0800000000000000
+      internalID: -3508472923768000744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_33
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 1051
+        width: 87
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4da994dabb76730800000000000000
+      internalID: 3992365947625854142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 1426
+        height: 934
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5432d99b95df290800000000000000
+      internalID: -7855023521324120657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_35
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 810
+        width: 211
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b153f84aca0050830800000000000000
+      internalID: 4036633382502741275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_36
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 810
+        width: 228
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d474aa82a3c9fe00800000000000000
+      internalID: 1079108688610096344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_37
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 874
+        width: 130
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2227326a9d4fbaf0800000000000000
+      internalID: -378498518207749588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_38
+      rect:
+        serializedVersion: 2
+        x: 1905
+        y: 874
+        width: 93
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a5c1a1f7d53de20800000000000000
+      internalID: 3374143346310928965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_39
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 928
+        width: 92
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9c90bdff8cb4910800000000000000
+      internalID: 1822771475418565039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_40
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 591
+        width: 114
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183a946063234f840800000000000000
+      internalID: 5256881872663323521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_41
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 811
+        width: 173
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 970ac208c98775050800000000000000
+      internalID: 5789228459568701561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_42
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 517
+        width: 402
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f75edca35ce51b0800000000000000
+      internalID: -5665874424832360652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_43
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 746
+        width: 259
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16f6d8fde09ab22e0800000000000000
+      internalID: -2149438515794055327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_44
+      rect:
+        serializedVersion: 2
+        x: 1678
+        y: 610
+        width: 192
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f7f8207237392bd0800000000000000
+      internalID: -2654529815588571144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_45
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 610
+        width: 181
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26498466bb0ac0390800000000000000
+      internalID: -7850723323678256030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_46
+      rect:
+        serializedVersion: 2
+        x: 1874
+        y: 746
+        width: 85
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f25187ad2b860ce80800000000000000
+      internalID: -8160407407416568529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_47
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 746
+        width: 84
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7094382bd9c1e350800000000000000
+      internalID: 6044334118017470590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_48
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 695
+        width: 76
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de4375a683d04240800000000000000
+      internalID: 4774048180267601617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_49
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 537
+        width: 103
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6519a9dc1d4281be0800000000000000
+      internalID: -1506413591839207082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_50
+      rect:
+        serializedVersion: 2
+        x: 1932
+        y: 537
+        width: 82
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abd4a1383de810b20800000000000000
+      internalID: 3098915057696394682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_51
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 216
+        width: 200
+        height: 293
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ecba1fbe0f9e1d0800000000000000
+      internalID: -3320858354046480855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_52
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 409
+        width: 265
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 011403c5333c13240800000000000000
+      internalID: 4769808105719480592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_53
+      rect:
+        serializedVersion: 2
+        x: 1885
+        y: 459
+        width: 101
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92bbcaaf652cb62b0800000000000000
+      internalID: -5590160833621738711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_54
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 340
+        width: 117
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f8dbfee74a346b0800000000000000
+      internalID: -5313222270272041060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_55
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 269
+        width: 155
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5203cc78726e27110800000000000000
+      internalID: 1257320303446208549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_56
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 410
+        width: 101
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b834dc421970b25d0800000000000000
+      internalID: -3086364799663258741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_57
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 315
+        width: 49
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb98abab2fc19980800000000000000
+      internalID: -8533812032419882000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_58
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 299
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb776c36fd9b1b90800000000000000
+      internalID: -7270043492558603282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_59
+      rect:
+        serializedVersion: 2
+        x: 1437
+        y: 306
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc02b423145306c0800000000000000
+      internalID: -4178403588072928043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_60
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 265
+        width: 183
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89b59a91368380090800000000000000
+      internalID: -8068136734150796392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_61
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 269
+        width: 94
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b58055347f51fe6d0800000000000000
+      internalID: -2959122278428374949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_62
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 0
+        width: 117
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90eec57da7fa3590800000000000000
+      internalID: -7693564689031176034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_63
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 141
+        width: 378
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b86467c57d733ede0800000000000000
+      internalID: -1305138068898560373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_64
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 63
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ecaf4a7af2d9890800000000000000
+      internalID: -7449745811526988250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_65
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 0
+        width: 113
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb66b9f4e663b06e0800000000000000
+      internalID: -1870341372832422209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_66
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 0
+        width: 79
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b463fed8f06251e80800000000000000
+      internalID: -8208612897565231541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_67
+      rect:
+        serializedVersion: 2
+        x: 1801
+        y: 0
+        width: 143
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 076da7d4cd9958030800000000000000
+      internalID: 3496369857194808944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_68
+      rect:
+        serializedVersion: 2
+        x: 1845
+        y: 82
+        width: 109
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae72001ad38b71d10800000000000000
+      internalID: 2096346726397913066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_69
+      rect:
+        serializedVersion: 2
+        x: 1940
+        y: 0
+        width: 92
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfe065a91e4b76f20800000000000000
+      internalID: 3415897723433783036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_70
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 10
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512c3c0c157e04cf0800000000000000
+      internalID: -269961639329807851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_71
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 41
+        width: 37
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36d137ed1a5bcce40800000000000000
+      internalID: 5678112937033801059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_72
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 48
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a966744ef118b50800000000000000
+      internalID: 6593586394758027922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_73
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74580d985bd256f0800000000000000
+      internalID: -697253818650831746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_74
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 7
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3f734674dc18e20800000000000000
+      internalID: 3351185304248120295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_75
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 26
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e8068cd652aea10800000000000000
+      internalID: 1939403742979853872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_76
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 11
+        width: 40
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d5a0ab5941d0f3e0800000000000000
+      internalID: -2021886119689280040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_77
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 389bcddf62de17710800000000000000
+      internalID: 1689392086964287875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_78
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23042a4cbf5c56c40800000000000000
+      internalID: 5505023804656730162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_79
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97976c991a8b43d60800000000000000
+      internalID: 7869117453132265849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_80
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a76f7e835810c160800000000000000
+      internalID: 7043656564359522217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_81
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 11
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d3790bdb4965430800000000000000
+      internalID: 3771365280401800598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_82
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2b2a0e7cf1a0f000800000000000000
+      internalID: 67732100228983595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_83
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 11
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d901d94aec0805330800000000000000
+      internalID: 3697596919084552349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_84
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 10
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209c17629e95608c0800000000000000
+      internalID: -4033437558356457214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_85
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 11
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a72cbcd0ce6af270800000000000000
+      internalID: 8285056239117543329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_86
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 10
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1451b35662e18a5e0800000000000000
+      internalID: -1898234092680702655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_87
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 11
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f42629d28a53900800000000000000
+      internalID: 663621433789927236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_88
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dfa6f2beedef00e0800000000000000
+      internalID: -2301359275102523440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_89
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 10
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9790e031b72981b90800000000000000
+      internalID: -7270900541091346055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_90
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 11
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57da3aca90a60bbb0800000000000000
+      internalID: -4922317802932294283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_MPFB_HeavyBoss_hair_0_91
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 5
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a760abdba4d0fe880800000000000000
+      internalID: -8579624150455679366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Customer_MPFB_HeavyBoss_hair_0_0: 1248309561651662803
+      Customer_MPFB_HeavyBoss_hair_0_1: -179612266514645006
+      Customer_MPFB_HeavyBoss_hair_0_10: 2843976261310376691
+      Customer_MPFB_HeavyBoss_hair_0_11: 6574748044021384229
+      Customer_MPFB_HeavyBoss_hair_0_12: 6037127229678029357
+      Customer_MPFB_HeavyBoss_hair_0_13: -5014201414398078078
+      Customer_MPFB_HeavyBoss_hair_0_14: 7724060679013431999
+      Customer_MPFB_HeavyBoss_hair_0_15: -1862772844543789088
+      Customer_MPFB_HeavyBoss_hair_0_16: -1739221498025923969
+      Customer_MPFB_HeavyBoss_hair_0_17: 7936095751252484811
+      Customer_MPFB_HeavyBoss_hair_0_18: 2697743257029924316
+      Customer_MPFB_HeavyBoss_hair_0_19: -5393869062596926836
+      Customer_MPFB_HeavyBoss_hair_0_2: 5684920912409775360
+      Customer_MPFB_HeavyBoss_hair_0_20: -3879157517684715126
+      Customer_MPFB_HeavyBoss_hair_0_21: -7314050268993446672
+      Customer_MPFB_HeavyBoss_hair_0_22: 6142108902940776117
+      Customer_MPFB_HeavyBoss_hair_0_23: 7194369454406262942
+      Customer_MPFB_HeavyBoss_hair_0_24: -9108563584199955643
+      Customer_MPFB_HeavyBoss_hair_0_25: 3968572651225167512
+      Customer_MPFB_HeavyBoss_hair_0_26: -2339732773081158125
+      Customer_MPFB_HeavyBoss_hair_0_27: -3498630306927636842
+      Customer_MPFB_HeavyBoss_hair_0_28: 2199525397828677910
+      Customer_MPFB_HeavyBoss_hair_0_29: -8396698623430218311
+      Customer_MPFB_HeavyBoss_hair_0_3: -4752472824569989169
+      Customer_MPFB_HeavyBoss_hair_0_30: 4714049083348562501
+      Customer_MPFB_HeavyBoss_hair_0_31: 728371655502655752
+      Customer_MPFB_HeavyBoss_hair_0_32: -3508472923768000744
+      Customer_MPFB_HeavyBoss_hair_0_33: 3992365947625854142
+      Customer_MPFB_HeavyBoss_hair_0_34: -7855023521324120657
+      Customer_MPFB_HeavyBoss_hair_0_35: 4036633382502741275
+      Customer_MPFB_HeavyBoss_hair_0_36: 1079108688610096344
+      Customer_MPFB_HeavyBoss_hair_0_37: -378498518207749588
+      Customer_MPFB_HeavyBoss_hair_0_38: 3374143346310928965
+      Customer_MPFB_HeavyBoss_hair_0_39: 1822771475418565039
+      Customer_MPFB_HeavyBoss_hair_0_4: -5994503394151707857
+      Customer_MPFB_HeavyBoss_hair_0_40: 5256881872663323521
+      Customer_MPFB_HeavyBoss_hair_0_41: 5789228459568701561
+      Customer_MPFB_HeavyBoss_hair_0_42: -5665874424832360652
+      Customer_MPFB_HeavyBoss_hair_0_43: -2149438515794055327
+      Customer_MPFB_HeavyBoss_hair_0_44: -2654529815588571144
+      Customer_MPFB_HeavyBoss_hair_0_45: -7850723323678256030
+      Customer_MPFB_HeavyBoss_hair_0_46: -8160407407416568529
+      Customer_MPFB_HeavyBoss_hair_0_47: 6044334118017470590
+      Customer_MPFB_HeavyBoss_hair_0_48: 4774048180267601617
+      Customer_MPFB_HeavyBoss_hair_0_49: -1506413591839207082
+      Customer_MPFB_HeavyBoss_hair_0_5: 5829226604782270226
+      Customer_MPFB_HeavyBoss_hair_0_50: 3098915057696394682
+      Customer_MPFB_HeavyBoss_hair_0_51: -3320858354046480855
+      Customer_MPFB_HeavyBoss_hair_0_52: 4769808105719480592
+      Customer_MPFB_HeavyBoss_hair_0_53: -5590160833621738711
+      Customer_MPFB_HeavyBoss_hair_0_54: -5313222270272041060
+      Customer_MPFB_HeavyBoss_hair_0_55: 1257320303446208549
+      Customer_MPFB_HeavyBoss_hair_0_56: -3086364799663258741
+      Customer_MPFB_HeavyBoss_hair_0_57: -8533812032419882000
+      Customer_MPFB_HeavyBoss_hair_0_58: -7270043492558603282
+      Customer_MPFB_HeavyBoss_hair_0_59: -4178403588072928043
+      Customer_MPFB_HeavyBoss_hair_0_6: -415185378713502219
+      Customer_MPFB_HeavyBoss_hair_0_60: -8068136734150796392
+      Customer_MPFB_HeavyBoss_hair_0_61: -2959122278428374949
+      Customer_MPFB_HeavyBoss_hair_0_62: -7693564689031176034
+      Customer_MPFB_HeavyBoss_hair_0_63: -1305138068898560373
+      Customer_MPFB_HeavyBoss_hair_0_64: -7449745811526988250
+      Customer_MPFB_HeavyBoss_hair_0_65: -1870341372832422209
+      Customer_MPFB_HeavyBoss_hair_0_66: -8208612897565231541
+      Customer_MPFB_HeavyBoss_hair_0_67: 3496369857194808944
+      Customer_MPFB_HeavyBoss_hair_0_68: 2096346726397913066
+      Customer_MPFB_HeavyBoss_hair_0_69: 3415897723433783036
+      Customer_MPFB_HeavyBoss_hair_0_7: 7919183294090210500
+      Customer_MPFB_HeavyBoss_hair_0_70: -269961639329807851
+      Customer_MPFB_HeavyBoss_hair_0_71: 5678112937033801059
+      Customer_MPFB_HeavyBoss_hair_0_72: 6593586394758027922
+      Customer_MPFB_HeavyBoss_hair_0_73: -697253818650831746
+      Customer_MPFB_HeavyBoss_hair_0_74: 3351185304248120295
+      Customer_MPFB_HeavyBoss_hair_0_75: 1939403742979853872
+      Customer_MPFB_HeavyBoss_hair_0_76: -2021886119689280040
+      Customer_MPFB_HeavyBoss_hair_0_77: 1689392086964287875
+      Customer_MPFB_HeavyBoss_hair_0_78: 5505023804656730162
+      Customer_MPFB_HeavyBoss_hair_0_79: 7869117453132265849
+      Customer_MPFB_HeavyBoss_hair_0_8: -4138419823260108493
+      Customer_MPFB_HeavyBoss_hair_0_80: 7043656564359522217
+      Customer_MPFB_HeavyBoss_hair_0_81: 3771365280401800598
+      Customer_MPFB_HeavyBoss_hair_0_82: 67732100228983595
+      Customer_MPFB_HeavyBoss_hair_0_83: 3697596919084552349
+      Customer_MPFB_HeavyBoss_hair_0_84: -4033437558356457214
+      Customer_MPFB_HeavyBoss_hair_0_85: 8285056239117543329
+      Customer_MPFB_HeavyBoss_hair_0_86: -1898234092680702655
+      Customer_MPFB_HeavyBoss_hair_0_87: 663621433789927236
+      Customer_MPFB_HeavyBoss_hair_0_88: -2301359275102523440
+      Customer_MPFB_HeavyBoss_hair_0_89: -7270900541091346055
+      Customer_MPFB_HeavyBoss_hair_0_9: 826910033237719350
+      Customer_MPFB_HeavyBoss_hair_0_90: -4922317802932294283
+      Customer_MPFB_HeavyBoss_hair_0_91: -8579624150455679366
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -87,7 +87,8 @@ namespace CabaretClub.UI
         public void BeginDragFromTable(TableController sourceTable, Vector2 screenPos)
         {
             if (sourceTable == null || sourceTable.assignedHostess == null) return;
-            if (sourceTable.currentState != TableState.ActiveService && sourceTable.currentState != TableState.NeedsAttention) return;
+            // Never yank a hostess out of a booth that is actively requesting Help/Trouble/Checkout — clicking it opens the menu!
+            if (sourceTable.currentState != TableState.ActiveService) return;
 
             draggingHostess = sourceTable.assignedHostess;
             dragSourceTable = sourceTable;
@@ -104,8 +105,9 @@ namespace CabaretClub.UI
             if (!IsDragging || dragGhostRect == null) return;
             dragGhostRect.position = screenPos + FingerOffset;
 
-            // Live tactile hover lock-on: scale hovered booth HUD to 1.12x so player feels target lock before release
-            BoothWorldHUD nextHover = FindBoothHudAtScreenPoint(screenPos);
+            // Live tactile hover lock-on ONLY when customer has physically sat down and booth can accept a hostess!
+            BoothWorldHUD candidate = FindBoothHudAtScreenPoint(screenPos);
+            BoothWorldHUD nextHover = (candidate != null && candidate.table != null && candidate.table.CanAcceptHostess) ? candidate : null;
             if (nextHover != hoveredBoothHud)
             {
                 if (hoveredBoothHud != null && hoveredBoothHud.hudPanelRoot != null)
@@ -138,10 +140,9 @@ namespace CabaretClub.UI
                 return;
             }
 
-            // 2. Check if dropped onto any Booth (Screen-Space BoothWorldHUD rect OR 3D Booth collider)
+            // 2. Check if dropped onto any Booth where the customer has ALREADY sat down (CanAcceptHostess)!
             TableController targetTable = FindBoothAtScreenPoint(screenPos);
-            if (targetTable != null && targetTable != src &&
-                (targetTable.currentState == TableState.WaitingForHostess || targetTable.currentState == TableState.ActiveService))
+            if (targetTable != null && targetTable != src && targetTable.CanAcceptHostess)
             {
                 if (src != null) src.RemoveHostessToStandby();
                 int idx = (benchUI != null && benchUI.gameManager != null)

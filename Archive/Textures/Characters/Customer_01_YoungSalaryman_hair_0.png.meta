@@ -1,0 +1,1042 @@
+fileFormatVersion: 2
+guid: 156a250a367239c439493dadfb4e6f13
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7669202142476795500
+    second: Customer_01_YoungSalaryman_hair_0_0
+  - first:
+      213: 1854137067651397771
+    second: Customer_01_YoungSalaryman_hair_0_1
+  - first:
+      213: -3923567880015079460
+    second: Customer_01_YoungSalaryman_hair_0_2
+  - first:
+      213: -3417841644258953955
+    second: Customer_01_YoungSalaryman_hair_0_3
+  - first:
+      213: -2376780513297537203
+    second: Customer_01_YoungSalaryman_hair_0_4
+  - first:
+      213: 1652114743986335427
+    second: Customer_01_YoungSalaryman_hair_0_5
+  - first:
+      213: -867820453861414499
+    second: Customer_01_YoungSalaryman_hair_0_6
+  - first:
+      213: -69197331765299181
+    second: Customer_01_YoungSalaryman_hair_0_7
+  - first:
+      213: -7150640264117784298
+    second: Customer_01_YoungSalaryman_hair_0_8
+  - first:
+      213: -6661868490338240761
+    second: Customer_01_YoungSalaryman_hair_0_9
+  - first:
+      213: 6018291610678247462
+    second: Customer_01_YoungSalaryman_hair_0_10
+  - first:
+      213: 3099103273095445529
+    second: Customer_01_YoungSalaryman_hair_0_11
+  - first:
+      213: -6901937078134565044
+    second: Customer_01_YoungSalaryman_hair_0_12
+  - first:
+      213: -508884522438733772
+    second: Customer_01_YoungSalaryman_hair_0_13
+  - first:
+      213: -2952221931492060086
+    second: Customer_01_YoungSalaryman_hair_0_14
+  - first:
+      213: 5211882227877672521
+    second: Customer_01_YoungSalaryman_hair_0_15
+  - first:
+      213: -3188212238977270310
+    second: Customer_01_YoungSalaryman_hair_0_16
+  - first:
+      213: -6782666623967439331
+    second: Customer_01_YoungSalaryman_hair_0_17
+  - first:
+      213: 8727877198451552423
+    second: Customer_01_YoungSalaryman_hair_0_18
+  - first:
+      213: -8905769314296451328
+    second: Customer_01_YoungSalaryman_hair_0_19
+  - first:
+      213: 8587346754485709359
+    second: Customer_01_YoungSalaryman_hair_0_20
+  - first:
+      213: -4044933322852329247
+    second: Customer_01_YoungSalaryman_hair_0_21
+  - first:
+      213: 2095080365278513125
+    second: Customer_01_YoungSalaryman_hair_0_22
+  - first:
+      213: 5988477301391065091
+    second: Customer_01_YoungSalaryman_hair_0_23
+  - first:
+      213: -5579477891712956311
+    second: Customer_01_YoungSalaryman_hair_0_24
+  - first:
+      213: 4875453839422368337
+    second: Customer_01_YoungSalaryman_hair_0_25
+  - first:
+      213: 3238949094852570420
+    second: Customer_01_YoungSalaryman_hair_0_26
+  - first:
+      213: 8149355874617785203
+    second: Customer_01_YoungSalaryman_hair_0_27
+  - first:
+      213: -7867449256131677778
+    second: Customer_01_YoungSalaryman_hair_0_28
+  - first:
+      213: 5656830632975473138
+    second: Customer_01_YoungSalaryman_hair_0_29
+  - first:
+      213: -9012737297121534019
+    second: Customer_01_YoungSalaryman_hair_0_30
+  - first:
+      213: -4554205427857050844
+    second: Customer_01_YoungSalaryman_hair_0_31
+  - first:
+      213: 8035811061159488127
+    second: Customer_01_YoungSalaryman_hair_0_32
+  - first:
+      213: -3893320566958396856
+    second: Customer_01_YoungSalaryman_hair_0_33
+  - first:
+      213: -2410904283061043066
+    second: Customer_01_YoungSalaryman_hair_0_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 366
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491810bd845819590800000000000000
+      internalID: -7669202142476795500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_1
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 422
+        width: 1018
+        height: 602
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b88fe32e6d73bb910800000000000000
+      internalID: 1854137067651397771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 28
+        width: 714
+        height: 469
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd791931dcfac89c0800000000000000
+      internalID: -3923567880015079460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_3
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 404
+        width: 107
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15786f02236190d0800000000000000
+      internalID: -3417841644258953955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_4
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 295
+        width: 59
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4764d347baf30fd0800000000000000
+      internalID: -2376780513297537203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_5
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 372
+        width: 132
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cead7b3b9d7de610800000000000000
+      internalID: 1652114743986335427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_6
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 404
+        width: 208
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99a5c625e1e4f3f0800000000000000
+      internalID: -867820453861414499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_7
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 258
+        width: 203
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31879b4b4692a0ff0800000000000000
+      internalID: -69197331765299181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_8
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 304
+        width: 183
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61177a4c092d3cc90800000000000000
+      internalID: -7150640264117784298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_9
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 372
+        width: 44
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707750577e94c83a0800000000000000
+      internalID: -6661868490338240761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_10
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 372
+        width: 44
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 620c0396554458350800000000000000
+      internalID: 6018291610678247462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_11
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 268
+        width: 93
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91cba13d10a320b20800000000000000
+      internalID: 3099103273095445529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_12
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 149
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4711b3abc46730a0800000000000000
+      internalID: -6901937078134565044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_13
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 107
+        width: 298
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4305858193410f8f0800000000000000
+      internalID: -508884522438733772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_14
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 0
+        width: 61
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a445c4b7bc99707d0800000000000000
+      internalID: -2952221931492060086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_15
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 0
+        width: 195
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 946f1d3c543545840800000000000000
+      internalID: 5211882227877672521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_16
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 70
+        width: 191
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: addf43b4cd131c3d0800000000000000
+      internalID: -3188212238977270310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16d58044a02fd1a0800000000000000
+      internalID: -6782666623967439331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_18
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 13
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0bfe8d116af1970800000000000000
+      internalID: 8727877198451552423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_19
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 24
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f29c15ef9586480800000000000000
+      internalID: -8905769314296451328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_20
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 0
+        width: 95
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a693020626c2770800000000000000
+      internalID: 8587346754485709359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_21
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 4
+        width: 34
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e81f37e2928dd7c0800000000000000
+      internalID: -4044933322852329247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_22
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 5
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e74254fd78331d10800000000000000
+      internalID: 2095080365278513125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_23
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30087e690685b1350800000000000000
+      internalID: 5988477301391065091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_24
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 5
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 968cd483b66b192b0800000000000000
+      internalID: -5579477891712956311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_25
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15aa5998f6719a340800000000000000
+      internalID: 4875453839422368337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_26
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 5
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43da2448a0f03fc20800000000000000
+      internalID: 3238949094852570420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_27
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 4
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37bf5d6adf3581170800000000000000
+      internalID: 8149355874617785203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_28
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 5
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea13cd7c59431d290800000000000000
+      internalID: -7867449256131677778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_29
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f91d015d79118e40800000000000000
+      internalID: 5656830632975473138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_30
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 5
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf18270e235ce280800000000000000
+      internalID: -9012737297121534019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_31
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 4
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 423bc66ea463cc0c0800000000000000
+      internalID: -4554205427857050844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_32
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 5
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ae096a59fe48f60800000000000000
+      internalID: 8035811061159488127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_33
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 2
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84ae8b1729528f9c0800000000000000
+      internalID: -3893320566958396856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customer_01_YoungSalaryman_hair_0_34
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 3
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680cdacf35fba8ed0800000000000000
+      internalID: -2410904283061043066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Customer_01_YoungSalaryman_hair_0_0: -7669202142476795500
+      Customer_01_YoungSalaryman_hair_0_1: 1854137067651397771
+      Customer_01_YoungSalaryman_hair_0_10: 6018291610678247462
+      Customer_01_YoungSalaryman_hair_0_11: 3099103273095445529
+      Customer_01_YoungSalaryman_hair_0_12: -6901937078134565044
+      Customer_01_YoungSalaryman_hair_0_13: -508884522438733772
+      Customer_01_YoungSalaryman_hair_0_14: -2952221931492060086
+      Customer_01_YoungSalaryman_hair_0_15: 5211882227877672521
+      Customer_01_YoungSalaryman_hair_0_16: -3188212238977270310
+      Customer_01_YoungSalaryman_hair_0_17: -6782666623967439331
+      Customer_01_YoungSalaryman_hair_0_18: 8727877198451552423
+      Customer_01_YoungSalaryman_hair_0_19: -8905769314296451328
+      Customer_01_YoungSalaryman_hair_0_2: -3923567880015079460
+      Customer_01_YoungSalaryman_hair_0_20: 8587346754485709359
+      Customer_01_YoungSalaryman_hair_0_21: -4044933322852329247
+      Customer_01_YoungSalaryman_hair_0_22: 2095080365278513125
+      Customer_01_YoungSalaryman_hair_0_23: 5988477301391065091
+      Customer_01_YoungSalaryman_hair_0_24: -5579477891712956311
+      Customer_01_YoungSalaryman_hair_0_25: 4875453839422368337
+      Customer_01_YoungSalaryman_hair_0_26: 3238949094852570420
+      Customer_01_YoungSalaryman_hair_0_27: 8149355874617785203
+      Customer_01_YoungSalaryman_hair_0_28: -7867449256131677778
+      Customer_01_YoungSalaryman_hair_0_29: 5656830632975473138
+      Customer_01_YoungSalaryman_hair_0_3: -3417841644258953955
+      Customer_01_YoungSalaryman_hair_0_30: -9012737297121534019
+      Customer_01_YoungSalaryman_hair_0_31: -4554205427857050844
+      Customer_01_YoungSalaryman_hair_0_32: 8035811061159488127
+      Customer_01_YoungSalaryman_hair_0_33: -3893320566958396856
+      Customer_01_YoungSalaryman_hair_0_34: -2410904283061043066
+      Customer_01_YoungSalaryman_hair_0_4: -2376780513297537203
+      Customer_01_YoungSalaryman_hair_0_5: 1652114743986335427
+      Customer_01_YoungSalaryman_hair_0_6: -867820453861414499
+      Customer_01_YoungSalaryman_hair_0_7: -69197331765299181
+      Customer_01_YoungSalaryman_hair_0_8: -7150640264117784298
+      Customer_01_YoungSalaryman_hair_0_9: -6661868490338240761
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

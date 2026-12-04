@@ -3,11 +3,21 @@ using UnityEngine.EventSystems;
 
 namespace CabaretClub.UI
 {
-    /// <summary>Attached to each Standby Bench slot to enable dragging a hostess straight into a booth.</summary>
-    public class BenchSlotDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+    /// <summary>Attached to each Standby Bench slot to preview hostess stats on hover and enable dragging into a booth.</summary>
+    public class BenchSlotDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
     {
         public HostessBenchUI benchUI;
         public int slotIndex;
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            benchUI?.SetHoveredBenchSlot(slotIndex);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            benchUI?.ClearHoveredBenchSlot(slotIndex);
+        }
 
         public void OnBeginDrag(PointerEventData eventData)
         {

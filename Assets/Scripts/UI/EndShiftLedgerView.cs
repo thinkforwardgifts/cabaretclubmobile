@@ -1,0 +1,603 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using CabaretClub.Core;
+
+namespace CabaretClub.UI
+{
+    /// <summary>
+    /// Builds and binds the 2-page Yakuza 0 End-of-Shift menu inside ShiftSummaryModal:
+    /// Page 0: Sales Results Ledger (Guests, Cover Charge, Food/Drink Sales, Girl/Guest Gifts, Staff Costs, Rent, F&amp;B Cost, Net Profit + optional Rival comparison).
+    /// Page 1: Stable Upgrades &amp; Cast Ranking (Left ranked hostess rows with LV UP tags, Right selected hostess XP/stat upgrade profile).
+    /// Plain helper class (not a MonoBehaviour) attached dynamically to CabaretFullUIManager.summaryModalRoot.
+    /// </summary>
+    public sealed class EndShiftLedgerView
+    {
+        private readonly GameObject modalRoot;
+        private readonly Button doubleCashBtn;
+        private readonly Button primaryNavBtn;
+
+        private GameObject rootContainer;
+        private GameObject pageLedger;
+        private GameObject pageStable;
+
+        private Button doubleBtnLabelHost;
+        private TMP_Text doubleBtnText;
+        private TMP_Text primaryNavText;
+        private Button secondaryBackBtn;
+        private TMP_Text bonusToastText;
+
+        private RectTransform clubCardRt;
+        private GameObject rivalCardGo;
+        private TMP_Text rivalClubHeaderText;
+        private TMP_Text rivalTargetValText;
+        private TMP_Text rivalBonusValText;
+        private TMP_Text rivalStampText;
+        private Image rivalStampBg;
+
+        private TMP_Text guestsValText;
+        private TMP_Text coverValText;
+        private TMP_Text salesValText;
+        private TMP_Text girlGiftValText;
+        private TMP_Text guestGiftValText;
+        private TMP_Text staffValText;
+        private TMP_Text rentValText;
+        private TMP_Text foodBevCostValText;
+        private TMP_Text profitValText;
+        private TMP_Text footerSummaryText;
+
+        private readonly List<GameObject> castRowObjects = new List<GameObject>();
+        private RectTransform castListContent;
+        private TMP_Text profTierBadge;
+        private Image profPortraitImg;
+        private TMP_Text profNameText;
+        private TMP_Text profLvText;
+        private TMP_Text profSalesText;
+        private TMP_Text profXpText;
+        private readonly List<(Image fill, TMP_Text valText)> profStatBars = new List<(Image, TMP_Text)>();
+        private readonly List<TMP_Text> profLookRanks = new List<TMP_Text>();
+
+        private ClubGameManager cachedGm;
+        private ClubProgressionManager cachedProg;
+        private int currentPage = 0;
+        private int selectedHostessIdx = 0;
+        private Action onCloseRequested;
+
+        public EndShiftLedgerView(GameObject summaryModalRoot, Button doubleAdBtn, Button closeBtn, Action closeCallback)
+        {
+            modalRoot = summaryModalRoot;
+            doubleCashBtn = doubleAdBtn;
+            primaryNavBtn = closeBtn;
+            onCloseRequested = closeCallback;
+            BuildLayout();
+        }
+
+        public void Show(ClubGameManager gm, ClubProgressionManager prog, int bonusDoubledAmount)
+        {
+            cachedGm = gm;
+            cachedProg = prog;
+            currentPage = 0;
+            selectedHostessIdx = 0;
+
+            if (modalRoot != null)
+            {
+                var rt = modalRoot.GetComponent<RectTransform>();
+                if (rt != null)
+                {
+                    rt.anchorMin = new Vector2(0.09f, 0.06f);
+                    rt.anchorMax = new Vector2(0.91f, 0.94f);
+                    rt.offsetMin = Vector2.zero;
+                    rt.offsetMax = Vector2.zero;
+                }
+            }
+
+            BindLedger(bonusDoubledAmount);
+            BindStableRanking();
+            SwitchPage(0);
+        }
+
+        public void ShowDoubleBonusClaimed(int bonusCash)
+        {
+            if (bonusToastText != null)
+            {
+                bonusToastText.gameObject.SetActive(true);
+                bonusToastText.text = $"<color=#66FFAA>+¥{bonusCash:N0} 2x Cash Bonus Claimed!</color>";
+            }
+            if (footerSummaryText != null && cachedGm != null && cachedProg != null)
+            {
+                int fanGain = cachedGm.lastShiftFansAfter - cachedGm.lastShiftFansBefore;
+                footerSummaryText.text =
+                    $"Fans: <b>{cachedProg.totalFans:N0}</b> (+{Mathf.Max(0, fanGain):N0})   ·   " +
+                    $"Total Cash: <b><color=#FFE278>¥{cachedProg.clubCash:N0}</color></b>   ·   " +
+                    $"Record: <b>¥{cachedProg.bestShiftRecord:N0}</b>";
+            }
+        }
+
+        private void BuildLayout()
+        {
+            if (modalRoot == null) return;
+
+            // Hide legacy default placeholder children (keep DoubleAdBtn & CloseSummary active and restyled)
+            for (int i = 0; i < modalRoot.transform.childCount; i++)
+            {
+                var child = modalRoot.transform.GetChild(i).gameObject;
+                if (doubleCashBtn != null && child == doubleCashBtn.gameObject) continue;
+                if (primaryNavBtn != null && child == primaryNavBtn.gameObject) continue;
+                child.SetActive(false);
+            }
+
+            var bgImg = modalRoot.GetComponent<Image>();
+            if (bgImg != null)
+            {
+                var frameSp = Resources.Load<Sprite>("UI/Card_Velvet");
+                if (frameSp != null) bgImg.sprite = frameSp;
+                bgImg.color = new Color(0.11f, 0.03f, 0.09f, 0.96f);
+            }
+
+            rootContainer = MakeRect("EndShiftLedgerRoot", modalRoot.transform, Vector2.zero, Vector2.one);
+
+            // Top Banner Header
+            var topBar = MakeImage("TopBanner", rootContainer.transform, new Vector2(0.03f, 0.90f), new Vector2(0.97f, 0.97f),
+                new Color(0.46f, 0.07f, 0.25f, 0.95f), "UI/Studio_HairlineBox");
+            var topTitle = MakeText(topBar.transform, "HeaderLabel", "BUSINESS RESULTS", 24,
+                new Color(1f, 0.90f, 0.45f), new Vector2(0.04f, 0.05f), new Vector2(0.96f, 0.95f), TextAlignmentOptions.Center, FontStyles.Bold);
+
+            // =========================================================================
+            // PAGE 0: SALES RESULTS LEDGER (+ OPTIONAL RIVAL CARD FOR BOSS BATTLES)
+            // =========================================================================
+            pageLedger = MakeRect("Page_Ledger", rootContainer.transform, new Vector2(0.03f, 0.14f), new Vector2(0.97f, 0.885f));
+
+            var clubCard = MakeImage("ClubLedgerCard", pageLedger.transform, new Vector2(0.20f, 0.11f), new Vector2(0.80f, 0.98f),
+                new Color(0.24f, 0.04f, 0.17f, 0.97f), "UI/Studio_HairlineBox");
+            clubCardRt = clubCard.GetComponent<RectTransform>();
+
+            var clubPill = MakeImage("ClubPill", clubCard.transform, new Vector2(0.05f, 0.875f), new Vector2(0.95f, 0.965f),
+                new Color(0.56f, 0.08f, 0.30f, 0.98f), "UI/Studio_SelectedRow");
+            MakeText(clubPill.transform, "ClubName", "King of Cabaret", 22, Color.white,
+                Vector2.zero, Vector2.one, TextAlignmentOptions.Center, FontStyles.Bold);
+
+            // 8 Clean Tabular Financial Rows matching Yakuza 0 + itemized deduction clarity
+            guestsValText       = BuildLedgerRow(clubCard.transform, 0, "Guests",               false, out _);
+            coverValText        = BuildLedgerRow(clubCard.transform, 1, "Cover Charge",         false, out _);
+            salesValText        = BuildLedgerRow(clubCard.transform, 2, "Food / Drink Sales",   false, out _);
+            girlGiftValText     = BuildLedgerRow(clubCard.transform, 3, "Girls' Gifts",         true,  out _);
+            guestGiftValText    = BuildLedgerRow(clubCard.transform, 4, "Guest Gifts",          true,  out _);
+            staffValText        = BuildLedgerRow(clubCard.transform, 5, "Staff Costs",          true,  out _);
+            rentValText         = BuildLedgerRow(clubCard.transform, 6, "Club Rent",            true,  out _);
+            foodBevCostValText  = BuildLedgerRow(clubCard.transform, 7, "Food & Beverage Cost", true,  out _);
+
+            var ruleGo = MakeImage("ProfitGoldRule", clubCard.transform, new Vector2(0.05f, 0.178f), new Vector2(0.95f, 0.192f),
+                new Color(0.96f, 0.80f, 0.28f, 1f), "UI/Studio_GoldRule");
+            ruleGo.GetComponent<Image>().type = Image.Type.Simple;
+
+            MakeText(clubCard.transform, "ProfitLabel", "Profit", 26, new Color(1f, 0.92f, 0.54f),
+                new Vector2(0.06f, 0.04f), new Vector2(0.45f, 0.165f), TextAlignmentOptions.Left, FontStyles.Bold);
+            profitValText = MakeText(clubCard.transform, "ProfitVal", "¥0", 29, new Color(1f, 0.90f, 0.38f),
+                new Vector2(0.42f, 0.04f), new Vector2(0.94f, 0.165f), TextAlignmentOptions.Right, FontStyles.Bold);
+
+            // Rival Comparison Card (hidden during normal shifts; active ONLY during League/Boss Battles)
+            var rivalCard = MakeImage("RivalLedgerCard", pageLedger.transform, new Vector2(0.515f, 0.11f), new Vector2(0.97f, 0.98f),
+                new Color(0.08f, 0.10f, 0.26f, 0.97f), "UI/Studio_HairlineBox");
+            rivalCardGo = rivalCard;
+            var rivalPill = MakeImage("RivalPill", rivalCard.transform, new Vector2(0.05f, 0.875f), new Vector2(0.95f, 0.965f),
+                new Color(0.16f, 0.22f, 0.48f, 0.98f), "UI/Studio_HairlineBox");
+            rivalClubHeaderText = MakeText(rivalPill.transform, "RivalName", "Rival Club", 22, Color.white,
+                Vector2.zero, Vector2.one, TextAlignmentOptions.Center, FontStyles.Bold);
+            MakeText(rivalCard.transform, "TargetLbl", "Rival Shift Target", 19, new Color(0.76f, 0.82f, 0.95f),
+                new Vector2(0.08f, 0.62f), new Vector2(0.92f, 0.72f), TextAlignmentOptions.Center, FontStyles.Normal);
+            rivalTargetValText = MakeText(rivalCard.transform, "TargetVal", "¥0", 30, new Color(0.86f, 0.92f, 1f),
+                new Vector2(0.08f, 0.48f), new Vector2(0.92f, 0.62f), TextAlignmentOptions.Center, FontStyles.Bold);
+            rivalBonusValText = MakeText(rivalCard.transform, "BonusVal", "", 18, new Color(1f, 0.86f, 0.40f),
+                new Vector2(0.08f, 0.34f), new Vector2(0.92f, 0.46f), TextAlignmentOptions.Center, FontStyles.Normal);
+
+            rivalStampBg = MakeImage("RivalStamp", rivalCard.transform, new Vector2(0.14f, 0.10f), new Vector2(0.86f, 0.26f),
+                new Color(0.18f, 0.56f, 0.30f, 0.92f), "UI/Studio_SelectedRow").GetComponent<Image>();
+            rivalStampText = MakeText(rivalStampBg.transform, "StampTxt", "VICTORY", 26, new Color(1f, 0.94f, 0.55f),
+                Vector2.zero, Vector2.one, TextAlignmentOptions.Center, FontStyles.Bold);
+            rivalCardGo.SetActive(false);
+
+            footerSummaryText = MakeText(pageLedger.transform, "FooterSummary", "", 18, new Color(0.96f, 0.92f, 0.86f),
+                new Vector2(0.02f, 0.00f), new Vector2(0.98f, 0.095f), TextAlignmentOptions.Center, FontStyles.Normal);
+
+            bonusToastText = MakeText(pageLedger.transform, "BonusToast", "", 19, new Color(0.45f, 1f, 0.68f),
+                new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.14f), TextAlignmentOptions.Center, FontStyles.Bold);
+            bonusToastText.gameObject.SetActive(false);
+
+            // =========================================================================
+            // PAGE 1: STABLE UPGRADES & HOSTESS LEVEL-UP RANKING
+            // =========================================================================
+            pageStable = MakeRect("Page_Stable", rootContainer.transform, new Vector2(0.03f, 0.14f), new Vector2(0.97f, 0.885f));
+
+            // Left: Cast Sales & Level-Up Ranking List
+            var castPanel = MakeImage("CastRankingCard", pageStable.transform, new Vector2(0.00f, 0.02f), new Vector2(0.485f, 0.98f),
+                new Color(0.24f, 0.04f, 0.17f, 0.97f), "UI/Studio_HairlineBox");
+            var castPill = MakeImage("CastPill", castPanel.transform, new Vector2(0.05f, 0.885f), new Vector2(0.95f, 0.965f),
+                new Color(0.56f, 0.08f, 0.30f, 0.98f), "UI/Studio_SelectedRow");
+            MakeText(castPill.transform, "CastTitle", "Stable Upgrades & Cast Sales", 20, Color.white,
+                Vector2.zero, Vector2.one, TextAlignmentOptions.Center, FontStyles.Bold);
+            castListContent = MakeRect("CastListArea", castPanel.transform, new Vector2(0.035f, 0.03f), new Vector2(0.965f, 0.865f)).GetComponent<RectTransform>();
+
+            // Right: Selected Hostess Profile & Stat Growth Bars
+            var profPanel = MakeImage("HostessProfileCard", pageStable.transform, new Vector2(0.505f, 0.02f), new Vector2(1.00f, 0.98f),
+                new Color(0.20f, 0.04f, 0.15f, 0.97f), "UI/Studio_HairlineBox");
+            profTierBadge = MakeText(profPanel.transform, "TierBadge", "CABARET CAST PROFILE", 16, new Color(1f, 0.86f, 0.42f),
+                new Vector2(0.05f, 0.89f), new Vector2(0.95f, 0.965f), TextAlignmentOptions.Center, FontStyles.Bold);
+
+            var portraitFrame = MakeImage("PortraitFrame", profPanel.transform, new Vector2(0.06f, 0.56f), new Vector2(0.38f, 0.88f),
+                new Color(0.90f, 0.72f, 0.28f, 1f), "UI/Studio_HairlineBox");
+            var portInner = MakeImage("PortraitImg", portraitFrame.transform, new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.95f),
+                Color.white, null);
+            profPortraitImg = portInner.GetComponent<Image>();
+            profPortraitImg.preserveAspect = true;
+
+            profNameText = MakeText(profPanel.transform, "ProfName", "Hostess", 24, Color.white,
+                new Vector2(0.41f, 0.78f), new Vector2(0.95f, 0.88f), TextAlignmentOptions.Left, FontStyles.Bold);
+            profLvText = MakeText(profPanel.transform, "ProfLv", "Lv. 1", 21, new Color(1f, 0.86f, 0.35f),
+                new Vector2(0.41f, 0.70f), new Vector2(0.95f, 0.78f), TextAlignmentOptions.Left, FontStyles.Bold);
+            profSalesText = MakeText(profPanel.transform, "ProfSales", "Sales: ¥0", 19, new Color(0.94f, 0.94f, 0.98f),
+                new Vector2(0.41f, 0.62f), new Vector2(0.95f, 0.70f), TextAlignmentOptions.Left, FontStyles.Normal);
+            profXpText = MakeText(profPanel.transform, "ProfXp", "XP: 0 / 100", 15, new Color(0.78f, 0.88f, 1f),
+                new Vector2(0.41f, 0.55f), new Vector2(0.95f, 0.62f), TextAlignmentOptions.Left, FontStyles.Normal);
+
+            // 5 Colored Ability Progress Bars matching Yakuza 0
+            string[] statLabels = { "HP", "TALK", "PARTY", "LOVE", "SKILL" };
+            Color[] statColors = {
+                new Color(0.92f, 0.32f, 0.66f),
+                new Color(0.28f, 0.76f, 0.96f),
+                new Color(0.96f, 0.68f, 0.22f),
+                new Color(0.94f, 0.34f, 0.42f),
+                new Color(0.32f, 0.86f, 0.48f)
+            };
+            profStatBars.Clear();
+            for (int si = 0; si < statLabels.Length; si++)
+            {
+                float yTop = 0.515f - si * 0.068f;
+                float yBot = yTop - 0.056f;
+                MakeText(profPanel.transform, $"Lbl_{statLabels[si]}", statLabels[si], 15, statColors[si],
+                    new Vector2(0.06f, yBot), new Vector2(0.21f, yTop), TextAlignmentOptions.Left, FontStyles.Bold);
+
+                var track = MakeImage($"Track_{statLabels[si]}", profPanel.transform, new Vector2(0.22f, yBot + 0.015f), new Vector2(0.73f, yTop - 0.015f),
+                    new Color(0.09f, 0.05f, 0.11f, 0.95f), "UI/Studio_GaugeTrack");
+                var fillGo = MakeImage($"Fill_{statLabels[si]}", track.transform, Vector2.zero, new Vector2(0.5f, 1f),
+                    statColors[si], "UI/Studio_GaugeFill");
+                var fillImg = fillGo.GetComponent<Image>();
+                fillImg.type = Image.Type.Simple;
+
+                var valTxt = MakeText(profPanel.transform, $"Val_{statLabels[si]}", "0", 16, Color.white,
+                    new Vector2(0.75f, yBot), new Vector2(0.95f, yTop), TextAlignmentOptions.Right, FontStyles.Bold);
+                profStatBars.Add((fillImg, valTxt));
+            }
+
+            // Look Appeal Badges at Bottom of Profile Card
+            MakeText(profPanel.transform, "LookHeader", "LOOKS", 14, new Color(1f, 0.84f, 0.94f),
+                new Vector2(0.06f, 0.115f), new Vector2(0.94f, 0.17f), TextAlignmentOptions.Center, FontStyles.Bold);
+            string[] lookNames = { "Sexy", "Beauty", "Cute", "Funny" };
+            profLookRanks.Clear();
+            for (int li = 0; li < 4; li++)
+            {
+                float x0 = 0.06f + li * 0.225f;
+                MakeText(profPanel.transform, $"LookLbl_{li}", lookNames[li], 14, new Color(0.86f, 0.84f, 0.90f),
+                    new Vector2(x0, 0.07f), new Vector2(x0 + 0.205f, 0.12f), TextAlignmentOptions.Center, FontStyles.Normal);
+                var rankTxt = MakeText(profPanel.transform, $"LookVal_{li}", "○", 20, new Color(1f, 0.88f, 0.42f),
+                    new Vector2(x0, 0.015f), new Vector2(x0 + 0.205f, 0.075f), TextAlignmentOptions.Center, FontStyles.Bold);
+                profLookRanks.Add(rankTxt);
+            }
+
+            // =========================================================================
+            // BOTTOM BUTTON BAR (REUSES EXISTING DOUBLE & CONTINUE BUTTONS + BACK BTN)
+            // =========================================================================
+            if (doubleCashBtn != null)
+            {
+                var rt = doubleCashBtn.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.04f, 0.03f);
+                rt.anchorMax = new Vector2(0.36f, 0.115f);
+                rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+                doubleBtnText = doubleCashBtn.GetComponentInChildren<TMP_Text>();
+                if (doubleBtnText != null) doubleBtnText.text = "2x Profit (Ad / VIP)";
+            }
+
+            var backGo = MakeImage("BackToLedgerBtn", rootContainer.transform, new Vector2(0.04f, 0.03f), new Vector2(0.36f, 0.115f),
+                Color.white, "UI/Studio_HairlineBox");
+            secondaryBackBtn = backGo.AddComponent<Button>();
+            MakeText(backGo.transform, "BackLbl", "◀  Sales Ledger", 20, new Color(0.95f, 0.90f, 0.82f),
+                Vector2.zero, Vector2.one, TextAlignmentOptions.Center, FontStyles.Bold);
+            secondaryBackBtn.onClick.AddListener(() => SwitchPage(0));
+            backGo.SetActive(false);
+
+            if (primaryNavBtn != null)
+            {
+                var rt = primaryNavBtn.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.56f, 0.03f);
+                rt.anchorMax = new Vector2(0.96f, 0.115f);
+                rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+                primaryNavBtn.onClick.RemoveAllListeners();
+                primaryNavBtn.onClick.AddListener(HandlePrimaryButton);
+                primaryNavText = primaryNavBtn.GetComponentInChildren<TMP_Text>();
+            }
+
+            YakuzaUITheme.ApplyToHierarchy(modalRoot.transform);
+        }
+
+        private void HandlePrimaryButton()
+        {
+            if (currentPage == 0)
+            {
+                SwitchPage(1);
+            }
+            else
+            {
+                if (modalRoot != null) modalRoot.SetActive(false);
+                onCloseRequested?.Invoke();
+            }
+        }
+
+        private void SwitchPage(int page)
+        {
+            currentPage = page;
+            if (pageLedger != null) pageLedger.SetActive(page == 0);
+            if (pageStable != null) pageStable.SetActive(page == 1);
+
+            if (doubleCashBtn != null) doubleCashBtn.gameObject.SetActive(page == 0);
+            if (secondaryBackBtn != null) secondaryBackBtn.gameObject.SetActive(page == 1);
+
+            if (primaryNavText != null)
+                primaryNavText.text = page == 0 ? "Next  ▶  Stable Upgrades" : "Continue  ✓";
+        }
+
+        private void BindLedger(int bonusDoubled)
+        {
+            if (cachedGm == null) return;
+
+            bool showRival = cachedGm.lastShiftHadRival;
+            if (clubCardRt != null)
+            {
+                clubCardRt.anchorMin = showRival ? new Vector2(0.03f, 0.11f) : new Vector2(0.20f, 0.11f);
+                clubCardRt.anchorMax = showRival ? new Vector2(0.495f, 0.98f) : new Vector2(0.80f, 0.98f);
+                clubCardRt.offsetMin = Vector2.zero; clubCardRt.offsetMax = Vector2.zero;
+            }
+            if (rivalCardGo != null)
+            {
+                rivalCardGo.SetActive(showRival);
+                if (showRival)
+                {
+                    if (rivalClubHeaderText != null) rivalClubHeaderText.text = cachedGm.lastShiftRivalClubName;
+                    if (rivalTargetValText != null) rivalTargetValText.text = $"¥{cachedGm.lastShiftRivalTargetRevenue:N0}";
+                    if (rivalBonusValText != null)
+                        rivalBonusValText.text = cachedGm.lastShiftRivalWon
+                            ? $"Win Bonus: +¥{cachedGm.lastShiftRivalWinBonus:N0}"
+                            : $"Your Sales: ¥{cachedGm.totalShiftRevenue:N0}";
+                    if (rivalStampText != null) rivalStampText.text = cachedGm.lastShiftRivalWon ? "VICTORY" : "DEFEAT";
+                    if (rivalStampBg != null)
+                        rivalStampBg.color = cachedGm.lastShiftRivalWon
+                            ? new Color(0.72f, 0.48f, 0.10f, 0.94f)
+                            : new Color(0.32f, 0.12f, 0.18f, 0.94f);
+                }
+            }
+
+            if (guestsValText != null) guestsValText.text = cachedGm.lastShiftGuestsServed.ToString("N0");
+            if (coverValText != null) coverValText.text = $"¥{cachedGm.lastShiftCoverCharges:N0}";
+            if (salesValText != null) salesValText.text = $"¥{cachedGm.lastShiftFoodDrinkSales:N0}";
+
+            SetDeductionValue(girlGiftValText, cachedGm.lastShiftGirlGifts);
+            SetDeductionValue(guestGiftValText, cachedGm.lastShiftGuestGifts);
+            SetDeductionValue(staffValText, cachedGm.lastShiftCastWages);
+            SetDeductionValue(rentValText, cachedGm.lastShiftRentCost);
+            SetDeductionValue(foodBevCostValText, cachedGm.lastShiftFoodBevCost);
+
+            int net = cachedGm.lastShiftNetProfit;
+            if (profitValText != null)
+            {
+                profitValText.text = net >= 0 ? $"¥{net:N0}" : $"-¥{Mathf.Abs(net):N0}";
+                profitValText.color = net >= 0 ? new Color(1f, 0.90f, 0.38f) : new Color(1f, 0.45f, 0.45f);
+            }
+
+            if (bonusToastText != null)
+            {
+                bonusToastText.gameObject.SetActive(bonusDoubled > 0);
+                if (bonusDoubled > 0)
+                    bonusToastText.text = $"<color=#66FFAA>+¥{bonusDoubled:N0} 2x Cash Bonus Claimed!</color>";
+            }
+
+            if (footerSummaryText != null && cachedProg != null)
+            {
+                int fanGain = Mathf.Max(0, cachedGm.lastShiftFansAfter - cachedGm.lastShiftFansBefore);
+                footerSummaryText.text =
+                    $"Fans: <b>{cachedProg.totalFans:N0}</b> (+{fanGain:N0})   ·   " +
+                    $"Total Cash: <b><color=#FFE278>¥{cachedProg.clubCash:N0}</color></b>   ·   " +
+                    $"Record: <b>¥{cachedProg.bestShiftRecord:N0}</b>";
+            }
+        }
+
+        private static void SetDeductionValue(TMP_Text label, int cost)
+        {
+            if (label == null) return;
+            label.text = cost > 0 ? $"-¥{cost:N0}" : "¥0";
+            label.color = cost > 0 ? new Color(1f, 0.62f, 0.68f) : new Color(0.68f, 0.66f, 0.72f);
+        }
+
+        private void BindStableRanking()
+        {
+            for (int i = 0; i < castRowObjects.Count; i++)
+                if (castRowObjects[i] != null) UnityEngine.Object.Destroy(castRowObjects[i]);
+            castRowObjects.Clear();
+
+            if (cachedGm == null || castListContent == null) return;
+            var list = cachedGm.lastShiftHostessResults;
+            if (list == null || list.Count == 0) return;
+
+            int visibleCount = Mathf.Min(list.Count, 8);
+            float rowHeight = 1f / Mathf.Max(4, visibleCount);
+            for (int i = 0; i < visibleCount; i++)
+            {
+                int idx = i;
+                var r = list[i];
+                float yTop = 1f - i * rowHeight;
+                float yBot = yTop - rowHeight * 0.92f;
+
+                var rowGo = MakeImage($"CastRow_{i}", castListContent, new Vector2(0f, yBot), new Vector2(1f, yTop),
+                    i == selectedHostessIdx ? new Color(0.62f, 0.10f, 0.34f, 0.96f) : new Color(0.14f, 0.04f, 0.12f, 0.90f),
+                    i == selectedHostessIdx ? "UI/Studio_SelectedRow" : "UI/Studio_HairlineBox");
+                castRowObjects.Add(rowGo);
+
+                MakeText(rowGo.transform, "Rank", $"{i + 1}", 19,
+                    i == 0 ? new Color(1f, 0.88f, 0.32f) : new Color(0.92f, 0.88f, 0.94f),
+                    new Vector2(0.02f, 0.06f), new Vector2(0.11f, 0.94f), TextAlignmentOptions.Center, FontStyles.Bold);
+
+                var thumbGo = MakeImage("Thumb", rowGo.transform, new Vector2(0.12f, 0.12f), new Vector2(0.24f, 0.88f), Color.white, null);
+                var thumbImg = thumbGo.GetComponent<Image>();
+                thumbImg.sprite = PortraitCache.Get(r.hostessId);
+                thumbImg.preserveAspect = true;
+
+                bool lvUp = r.newLevel > r.prevLevel;
+                string badge = lvUp ? "  <color=#FF77DD><b>Lv.up!</b></color>" : "";
+                MakeText(rowGo.transform, "Name", $"{r.displayName}{badge}", 17, Color.white,
+                    new Vector2(0.26f, 0.42f), new Vector2(0.68f, 0.94f), TextAlignmentOptions.Left, FontStyles.Bold);
+
+                string salesTxt = r.sales > 0 ? $"¥{r.sales:N0}" : (r.worked ? "¥0 (Active)" : "Standby");
+                MakeText(rowGo.transform, "Sales", salesTxt, 15, new Color(1f, 0.88f, 0.56f),
+                    new Vector2(0.26f, 0.06f), new Vector2(0.68f, 0.46f), TextAlignmentOptions.Left, FontStyles.Normal);
+
+                MakeText(rowGo.transform, "Lv", $"Lv. {r.newLevel}", 19,
+                    lvUp ? new Color(0.56f, 1f, 0.68f) : new Color(0.95f, 0.92f, 0.98f),
+                    new Vector2(0.70f, 0.06f), new Vector2(0.96f, 0.94f), TextAlignmentOptions.Right, FontStyles.Bold);
+
+                var btn = rowGo.AddComponent<Button>();
+                btn.onClick.AddListener(() => SelectHostess(idx));
+            }
+
+            YakuzaUITheme.ApplyToHierarchy(castListContent);
+            SelectHostess(Mathf.Clamp(selectedHostessIdx, 0, list.Count - 1));
+        }
+
+        private void SelectHostess(int idx)
+        {
+            selectedHostessIdx = idx;
+            if (cachedGm == null || idx < 0 || idx >= cachedGm.lastShiftHostessResults.Count) return;
+
+            for (int i = 0; i < castRowObjects.Count; i++)
+            {
+                var img = castRowObjects[i].GetComponent<Image>();
+                if (img != null)
+                    img.color = i == idx ? new Color(0.62f, 0.10f, 0.34f, 0.96f) : new Color(0.14f, 0.04f, 0.12f, 0.90f);
+            }
+
+            var r = cachedGm.lastShiftHostessResults[idx];
+            var h = cachedGm.roster.Find(x => x != null && x.id == r.hostessId);
+
+            if (profPortraitImg != null) profPortraitImg.sprite = PortraitCache.Get(r.hostessId);
+            if (profNameText != null) profNameText.text = r.displayName;
+            if (profTierBadge != null)
+            {
+                bool isTopStar = r.newLevel >= 10 || (h != null && h.hourlyWage >= 2500);
+                profTierBadge.text = isTopStar ? "PLATINUM HOSTESS PROFILE" : "CABARET CAST PROFILE";
+            }
+
+            bool leveled = r.newLevel > r.prevLevel;
+            if (profLvText != null)
+                profLvText.text = leveled
+                    ? $"Lv. {r.prevLevel} → <color=#66FFAA>Lv. {r.newLevel}  (+{r.newLevel - r.prevLevel}!)</color>"
+                    : $"Lv. {r.newLevel}";
+
+            if (profSalesText != null) profSalesText.text = $"Shift Sales: ¥{r.sales:N0}";
+            if (profXpText != null)
+                profXpText.text = r.newLevel >= 30 ? "MAX LEVEL" : $"Next Lv XP: {r.xpAfter} / {r.xpNeeded}";
+
+            // Ability bars: HP, TALK, PARTY, LOVE, SKILL
+            SetBarRow(0, r.maxHpAfter / 180f, Mathf.RoundToInt(r.maxHpAfter), Mathf.RoundToInt(r.maxHpAfter - r.maxHpBefore));
+            SetBarRow(1, r.talkAfter / 100f,  r.talkAfter,  r.talkAfter  - r.talkBefore);
+            SetBarRow(2, r.partyAfter / 100f, r.partyAfter, r.partyAfter - r.partyBefore);
+            SetBarRow(3, r.loveAfter / 100f,  r.loveAfter,  r.loveAfter  - r.loveBefore);
+            SetBarRow(4, r.skillAfter / 100f, r.skillAfter, r.skillAfter - r.skillBefore);
+
+            // Look ranks: Sexy / Beauty / Cute / Funny
+            AppealTrait[] traits = { AppealTrait.Sexy, AppealTrait.Beauty, AppealTrait.Cute, AppealTrait.Funny };
+            for (int li = 0; li < profLookRanks.Count && li < traits.Length; li++)
+            {
+                int val = h != null ? h.GetEffectiveLookAppeal(traits[li]) : 50;
+                string sym = HostessData.GetLookRankSymbol(val);
+                profLookRanks[li].text = sym;
+                profLookRanks[li].color = sym == "◎" ? new Color(1f, 0.38f, 0.72f)
+                                        : sym == "○" ? new Color(1f, 0.88f, 0.36f)
+                                        : sym == "△" ? new Color(0.55f, 0.86f, 1f)
+                                        :              new Color(0.55f, 0.52f, 0.58f);
+            }
+        }
+
+        private void SetBarRow(int index, float fillRatio, int currentVal, int gain)
+        {
+            if (index < 0 || index >= profStatBars.Count) return;
+            var (fill, valText) = profStatBars[index];
+            if (fill != null)
+            {
+                var rt = fill.rectTransform;
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = new Vector2(Mathf.Clamp01(fillRatio), 1f);
+                rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            }
+            if (valText != null)
+                valText.text = gain > 0 ? $"{currentVal} <color=#66FFAA>+{gain}</color>" : currentVal.ToString();
+        }
+
+        private static TMP_Text BuildLedgerRow(Transform parent, int rowIndex, string label, bool isDeduction, out Image separator)
+        {
+            float yTop = 0.85f - rowIndex * 0.083f;
+            float yBot = yTop - 0.072f;
+
+            MakeText(parent, $"RowLbl_{rowIndex}", label, 18,
+                isDeduction ? new Color(0.95f, 0.82f, 0.86f) : new Color(0.98f, 0.96f, 0.92f),
+                new Vector2(0.06f, yBot), new Vector2(0.58f, yTop), TextAlignmentOptions.Left, FontStyles.Normal);
+
+            var val = MakeText(parent, $"RowVal_{rowIndex}", "¥0", 20, Color.white,
+                new Vector2(0.52f, yBot), new Vector2(0.94f, yTop), TextAlignmentOptions.Right, FontStyles.Bold);
+
+            var line = MakeImage($"Sep_{rowIndex}", parent, new Vector2(0.05f, yBot - 0.005f), new Vector2(0.95f, yBot - 0.001f),
+                new Color(1f, 0.86f, 0.92f, 0.16f), null);
+            separator = line.GetComponent<Image>();
+            return val;
+        }
+
+        private static GameObject MakeRect(string name, Transform parent, Vector2 aMin, Vector2 aMax)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = aMin; rt.anchorMax = aMax;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            return go;
+        }
+
+        private static GameObject MakeImage(string name, Transform parent, Vector2 aMin, Vector2 aMax, Color col, string spritePath)
+        {
+            var go = MakeRect(name, parent, aMin, aMax);
+            var img = go.AddComponent<Image>();
+            if (!string.IsNullOrEmpty(spritePath))
+            {
+                var sp = Resources.Load<Sprite>(spritePath);
+                if (sp != null)
+                {
+                    img.sprite = sp;
+                    img.type = Image.Type.Sliced;
+                }
+            }
+            img.color = col;
+            return go;
+        }
+
+        private static TMP_Text MakeText(Transform parent, string name, string text, int size, Color col,
+            Vector2 aMin, Vector2 aMax, TextAlignmentOptions align, FontStyles style)
+        {
+            var go = MakeRect(name, parent, aMin, aMax);
+            var tmp = go.AddComponent<TextMeshProUGUI>();
+            tmp.text = text;
+            tmp.fontSize = size;
+            tmp.color = col;
+            tmp.alignment = align;
+            tmp.fontStyle = style;
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            tmp.overflowMode = TextOverflowModes.Ellipsis;
+            return tmp;
+        }
+    }
+}

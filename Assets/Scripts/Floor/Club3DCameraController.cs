@@ -40,9 +40,31 @@ namespace CabaretClub.Floor
         }
 
         private Transform zoomTargetBooth;
+        private bool zoomForHandSignal = false;
+        private System.Action onBoothZoomArrived;
+        private float boothZoomElapsed = 0f;
+        private bool hasFiredArrival = false;
+
         public bool IsZoomedIntoBooth => zoomTargetBooth != null;
-        public void ZoomToBooth(Transform booth) => zoomTargetBooth = booth;
-        public void ClearBoothZoom() => zoomTargetBooth = null;
+        public Transform ZoomTargetBooth => zoomTargetBooth;
+
+        public void ZoomToBooth(Transform booth, bool isHandSignal = false, System.Action onArrived = null)
+        {
+            zoomTargetBooth = booth;
+            zoomForHandSignal = isHandSignal;
+            onBoothZoomArrived = onArrived;
+            boothZoomElapsed = 0f;
+            hasFiredArrival = false;
+        }
+
+        public void ClearBoothZoom()
+        {
+            zoomTargetBooth = null;
+            zoomForHandSignal = false;
+            onBoothZoomArrived = null;
+            boothZoomElapsed = 0f;
+            hasFiredArrival = false;
+        }
         public void ResetZoom() { zoomOffset = 0f; panOffsetX = 0f; }
 
         private bool viewingRightWing = false;
@@ -66,12 +88,28 @@ namespace CabaretClub.Floor
         {
             if (zoomTargetBooth != null)
             {
-                // Yakuza 0 close-up booth view (frames full booth, Tiffany orb lamp, hostess & guest cleanly)
-                Vector3 targetPos = zoomTargetBooth.position + new Vector3(0.15f, 1.72f, -2.65f);
-                Vector3 lookAtPos = zoomTargetBooth.position + new Vector3(0f, 0.82f, 0.55f);
-                float smooth = 1f - Mathf.Exp(-7f * Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+                // Hand Signal: close-up hostess-biased framing so wrists & fingers read cleanly on mobile!
+                // Rowdy / Checkout: full booth two-shot framing both hostess, guest, and tabletop.
+                Vector3 targetPos = zoomForHandSignal
+                    ? zoomTargetBooth.position + new Vector3(0.42f, 1.56f, -1.92f)
+                    : zoomTargetBooth.position + new Vector3(0.15f, 1.72f, -2.65f);
+                Vector3 lookAtPos = zoomForHandSignal
+                    ? zoomTargetBooth.position + new Vector3(0.46f, 1.02f, 0.62f)
+                    : zoomTargetBooth.position + new Vector3(0f, 0.82f, 0.55f);
+
+                float dtZoom = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                boothZoomElapsed += dtZoom;
+                float smooth = 1f - Mathf.Exp(-9f * dtZoom);
                 transform.position = Vector3.Lerp(transform.position, targetPos, smooth);
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(lookAtPos - transform.position), smooth);
+
+                if (!hasFiredArrival && (Vector3.Distance(transform.position, targetPos) <= 0.16f || boothZoomElapsed >= 0.52f))
+                {
+                    hasFiredArrival = true;
+                    var cb = onBoothZoomArrived;
+                    onBoothZoomArrived = null;
+                    cb?.Invoke();
+                }
                 return;
             }
 

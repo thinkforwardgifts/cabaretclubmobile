@@ -5,8 +5,10 @@ namespace CabaretClub.Floor
 {
     /// <summary>
     /// Studio-grade 3D Particle VFX & Fever Disco Beams for King of Cabaret.
-    /// Generates soft radial bokeh particles (no square pixels) for ambient dust motes,
-    /// Fever Time gold confetti bursts, and booth cash/champagne sparkles.
+    /// Includes authentic Yakuza 0 feedback juice:
+    /// - Floating Pink Hearts + Concentric Target Ring burst above the hostess on correct orders & happy moments
+    /// - Rising Golden Bokeh Orbs & Confetti during Fever Time
+    /// - Crimson Distress burst on Rowdy Trouble events
     /// </summary>
     public class ClubVFXManager : MonoBehaviour
     {
@@ -15,16 +17,170 @@ namespace CabaretClub.Floor
 
         private ParticleSystem ambientMotes;
         private ParticleSystem feverBurst;
+        private ParticleSystem feverGoldOrbs;
         private ParticleSystem boothBurst;
+        private ParticleSystem pinkHeartsBurst;
+        private ParticleSystem pinkRingBurst;
+        private ParticleSystem redCrossBurst;
+        private ParticleSystem distressBurst;
+
         private Material particleMat;
+        private Material heartMat;
+        private Material ringMat;
+        private Material crossMat;
+        private Material currencyBillMat;
+        private Material currencyCoinMat;
         private bool prevFever = false;
+
+        private Material feverBeamMat;
+        private Mesh feverConeMesh;
 
         private void Start()
         {
-            particleMat = CreateSoftParticleMaterial();
-            ambientMotes = CreateAmbientMotes();
-            feverBurst = CreateBurstSystem("FeverConfettiVFX", 160, 0.22f, 5.5f);
-            boothBurst = CreateBurstSystem("BoothSparkleVFX", 28, 0.14f, 2.2f);
+            particleMat     = CreateSoftParticleMaterial();
+            heartMat        = CreateHeartParticleMaterial();
+            ringMat         = CreateRingParticleMaterial();
+            crossMat        = CreateCrossParticleMaterial();
+            currencyBillMat = CreateCurrencyBillMaterial();
+            currencyCoinMat = CreateCurrencyCoinMaterial();
+
+            ambientMotes    = CreateAmbientMotes();
+            feverBurst      = CreateBurstSystem("FeverConfettiVFX", 160, 0.22f, 5.5f, particleMat);
+            feverGoldOrbs   = CreateFeverGoldOrbs();
+            boothBurst      = CreateBurstSystem("BoothSparkleVFX", 28, 0.14f, 2.2f, particleMat);
+            pinkHeartsBurst = CreatePinkHeartsSystem();
+            pinkRingBurst   = CreatePinkRingSystem();
+            redCrossBurst   = CreateRedCrossSystem();
+            distressBurst   = CreateBurstSystem("TroubleDistressVFX", 18, 0.18f, 1.8f, particleMat);
+
+            UpgradeFeverBeamPivots();
+        }
+
+        private void UpgradeFeverBeamPivots()
+        {
+            if (feverBeamPivots == null || feverBeamPivots.Length == 0) return;
+            feverConeMesh = CreateSmoothSpotBeamMesh(segments: 48, length: 6.2f, topRadius: 0.14f, bottomRadius: 1.85f);
+            feverBeamMat = CreateDignifiedBeamMaterial();
+
+            for (int i = 0; i < feverBeamPivots.Length; i++)
+            {
+                var pivot = feverBeamPivots[i];
+                if (pivot == null) continue;
+
+                // Replace any legacy blocky 20-sided opaque cylinder beam with a smooth 48-segment gradient haze cone + real Spotlight
+                var beamTr = pivot.Find("Beam");
+                if (beamTr != null)
+                {
+                    beamTr.localPosition = Vector3.zero;
+                    beamTr.localRotation = Quaternion.identity;
+                    beamTr.localScale = Vector3.one;
+                    var mf = beamTr.GetComponent<MeshFilter>();
+                    if (mf != null && feverConeMesh != null) mf.sharedMesh = feverConeMesh;
+                    var mr = beamTr.GetComponent<MeshRenderer>();
+                    if (mr != null && feverBeamMat != null)
+                    {
+                        mr.sharedMaterial = feverBeamMat;
+                        mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                        mr.receiveShadows = false;
+                        var mpb = new MaterialPropertyBlock();
+                        mr.GetPropertyBlock(mpb);
+                        Color beamTint = (i % 2 == 0)
+                            ? new Color(1.00f, 0.86f, 0.48f, 0.085f)
+                            : new Color(0.98f, 0.72f, 0.62f, 0.075f);
+                        mpb.SetColor("_BaseColor", beamTint);
+                        mr.SetPropertyBlock(mpb);
+                    }
+                }
+
+                var spot = pivot.GetComponentInChildren<Light>(true);
+                if (spot == null)
+                {
+                    var sObj = new GameObject("FeverSpotLight", typeof(Light));
+                    sObj.transform.SetParent(pivot, false);
+                    sObj.transform.localPosition = Vector3.zero;
+                    sObj.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                    spot = sObj.GetComponent<Light>();
+                }
+                spot.type = LightType.Spot;
+                spot.spotAngle = 46f;
+                spot.innerSpotAngle = 20f;
+                spot.range = 14f;
+                spot.intensity = 7.5f;
+                spot.shadows = LightShadows.None;
+                spot.color = (i % 2 == 0)
+                    ? new Color(1.00f, 0.86f, 0.48f)
+                    : new Color(0.98f, 0.72f, 0.62f);
+            }
+        }
+
+        /// <summary>Builds an open-ended 48-segment tapered cone whose vertex alpha fades smoothly to zero toward the base.</summary>
+        public static Mesh CreateSmoothSpotBeamMesh(int segments = 48, float length = 6.2f, float topRadius = 0.14f, float bottomRadius = 1.85f)
+        {
+            const int rings = 6;
+            int vertsPerRing = segments + 1;
+            int vertCount = rings * vertsPerRing;
+            var verts = new Vector3[vertCount];
+            var cols = new Color[vertCount];
+            var tris = new int[(rings - 1) * segments * 6];
+
+            for (int r = 0; r < rings; r++)
+            {
+                float t = (float)r / (rings - 1);
+                float y = -t * length;
+                float radius = Mathf.Lerp(topRadius, bottomRadius, t);
+                float fadeIn = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t * 4.5f));
+                float fadeOut = Mathf.Pow(1f - t, 1.9f);
+                float alpha = fadeIn * fadeOut;
+                Color ringCol = new Color(1f, 1f, 1f, alpha);
+
+                for (int s = 0; s <= segments; s++)
+                {
+                    float ang = ((float)s / segments) * Mathf.PI * 2f;
+                    int idx = r * vertsPerRing + s;
+                    verts[idx] = new Vector3(Mathf.Cos(ang) * radius, y, Mathf.Sin(ang) * radius);
+                    cols[idx] = ringCol;
+                }
+            }
+
+            int ti = 0;
+            for (int r = 0; r < rings - 1; r++)
+            {
+                for (int s = 0; s < segments; s++)
+                {
+                    int i0 = r * vertsPerRing + s;
+                    int i1 = i0 + 1;
+                    int i2 = (r + 1) * vertsPerRing + s;
+                    int i3 = i2 + 1;
+                    tris[ti++] = i0; tris[ti++] = i2; tris[ti++] = i1;
+                    tris[ti++] = i1; tris[ti++] = i2; tris[ti++] = i3;
+                }
+            }
+
+            var mesh = new Mesh { name = "DignifiedFeverSpotCone" };
+            mesh.vertices = verts;
+            mesh.colors = cols;
+            mesh.triangles = tris;
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            return mesh;
+        }
+
+        private static Material CreateDignifiedBeamMaterial()
+        {
+            var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit")
+                      ?? Shader.Find("Particles/Standard Unlit")
+                      ?? Shader.Find("Universal Render Pipeline/Unlit");
+            var m = new Material(shader);
+            m.SetColor("_BaseColor", new Color(1.00f, 0.86f, 0.48f, 0.085f));
+            m.SetFloat("_Surface", 1f);
+            m.SetFloat("_Blend", 2f); // Additive
+            m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
+            m.SetFloat("_ZWrite", 0f);
+            m.SetFloat("_Cull", 0f);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = 3120;
+            return m;
         }
 
         private void Update()
@@ -32,6 +188,13 @@ namespace CabaretClub.Floor
             bool fever = gameManager != null && gameManager.isFeverActive;
             if (fever && !prevFever)
                 PlayFeverBurst();
+
+            if (feverGoldOrbs != null)
+            {
+                if (fever && !feverGoldOrbs.isPlaying) feverGoldOrbs.Play();
+                else if (!fever && feverGoldOrbs.isPlaying) feverGoldOrbs.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            }
+
             prevFever = fever;
             if (feverBeamPivots != null)
             {
@@ -42,9 +205,10 @@ namespace CabaretClub.Floor
                     if (fever)
                     {
                         float dir = (i % 2 == 0) ? 1f : -1f;
+                        // Slow, stately cabaret spotlight sweep (replaces rapid spinning cylinder poles)
                         feverBeamPivots[i].localRotation = Quaternion.Euler(
-                            22f + Mathf.Sin(Time.time * 2.5f + i) * 14f,
-                            Time.time * 75f * dir,
+                            26f + Mathf.Sin(Time.time * 0.65f + i * 2.1f) * 8f,
+                            dir * (18f + Mathf.Sin(Time.time * 0.45f + i * 1.4f) * 24f),
                             0f);
                     }
                 }
@@ -67,6 +231,267 @@ namespace CabaretClub.Floor
             boothBurst.Play();
         }
 
+        /// <summary>Authentic Yakuza 0 floating pink hearts + glowing concentric target ring above the hostess!</summary>
+        public void PlayPinkHeartsBurst(Vector3 hostessWorldPos)
+        {
+            Vector3 anchor = hostessWorldPos + new Vector3(0f, 1.48f, 0f);
+            if (pinkHeartsBurst != null)
+            {
+                pinkHeartsBurst.transform.position = anchor;
+                pinkHeartsBurst.Play();
+            }
+            if (pinkRingBurst != null)
+            {
+                pinkRingBurst.transform.position = anchor + new Vector3(-0.22f, 0.12f, -0.15f);
+                pinkRingBurst.Play();
+            }
+        }
+
+        /// <summary>Unmistakable glowing Red X (Cross) burst above the hostess when a hand signal is answered wrong!</summary>
+        public void PlayRedCrossBurst(Vector3 hostessWorldPos)
+        {
+            Vector3 anchor = hostessWorldPos + new Vector3(-0.18f, 1.56f, -0.15f);
+            if (redCrossBurst != null)
+            {
+                redCrossBurst.transform.position = anchor;
+                redCrossBurst.Play();
+            }
+            PlayDistressBurst(hostessWorldPos);
+        }
+
+        /// <summary>Crimson distress burst above the booth during Rowdy Trouble events.</summary>
+        public void PlayDistressBurst(Vector3 worldPos)
+        {
+            if (distressBurst == null) return;
+            var main = distressBurst.main;
+            main.startColor = new Color(1f, 0.16f, 0.24f, 1f);
+            distressBurst.transform.position = worldPos + Vector3.up * 1.45f;
+            distressBurst.Play();
+        }
+
+        /// <summary>
+        /// Creates a per-booth swirling Yen banknote &amp; gold coin particle system for Fever Time.
+        /// Attached directly to Fever-activated tables so currency flies around ONLY those tables.
+        /// </summary>
+        public ParticleSystem CreateBoothCurrencySystem(Transform boothRoot)
+        {
+            if (boothRoot == null) return null;
+            if (currencyBillMat == null) currencyBillMat = CreateCurrencyBillMaterial();
+            if (currencyCoinMat == null) currencyCoinMat = CreateCurrencyCoinMaterial();
+
+            var rootObj = new GameObject("FeverTableCurrencyVFX");
+            rootObj.transform.SetParent(boothRoot, false);
+            rootObj.transform.localPosition = new Vector3(0f, 0.85f, 0.22f);
+
+            // 1. Primary Swirling Banknote Bills orbiting the booth table
+            var psBills = rootObj.AddComponent<ParticleSystem>();
+            psBills.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var bMain = psBills.main;
+            bMain.loop = true;
+            bMain.playOnAwake = false;
+            bMain.duration = 2.0f;
+            bMain.startLifetime = new ParticleSystem.MinMaxCurve(1.45f, 2.15f);
+            bMain.startSpeed = new ParticleSystem.MinMaxCurve(0.25f, 0.55f);
+            bMain.startSize3D = true;
+            bMain.startSizeX = new ParticleSystem.MinMaxCurve(0.28f, 0.36f);
+            bMain.startSizeY = new ParticleSystem.MinMaxCurve(0.16f, 0.21f);
+            bMain.startSizeZ = 1f;
+            bMain.startRotation3D = true;
+            bMain.startRotationX = new ParticleSystem.MinMaxCurve(-0.5f, 0.5f);
+            bMain.startRotationY = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            bMain.startRotationZ = new ParticleSystem.MinMaxCurve(-0.35f, 0.35f);
+            bMain.gravityModifier = -0.04f;
+            bMain.simulationSpace = ParticleSystemSimulationSpace.Local;
+            bMain.maxParticles = 48;
+            bMain.startColor = new ParticleSystem.MinMaxGradient(
+                new Color(0.95f, 1.00f, 0.84f, 1f),
+                new Color(1.00f, 0.94f, 0.66f, 1f));
+
+            var bEm = psBills.emission;
+            bEm.enabled = true;
+            bEm.rateOverTime = 20f;
+            bEm.SetBursts(new[] { new ParticleSystem.Burst(0f, 14) });
+
+            var bShape = psBills.shape;
+            bShape.shapeType = ParticleSystemShapeType.Donut;
+            bShape.radius = 1.05f;
+            bShape.donutRadius = 0.38f;
+            bShape.rotation = new Vector3(90f, 0f, 0f);
+
+            var bVel = psBills.velocityOverLifetime;
+            bVel.enabled = true;
+            bVel.space = ParticleSystemSimulationSpace.Local;
+            bVel.orbitalY = new ParticleSystem.MinMaxCurve(2.4f, 3.4f);
+            bVel.y = new ParticleSystem.MinMaxCurve(0.55f, 0.95f);
+            bVel.radial = new ParticleSystem.MinMaxCurve(-0.15f, 0.22f);
+
+            var bRot = psBills.rotationOverLifetime;
+            bRot.enabled = true;
+            bRot.separateAxes = true;
+            bRot.x = new ParticleSystem.MinMaxCurve(-3.2f, 3.2f);
+            bRot.y = new ParticleSystem.MinMaxCurve(2.2f, 4.8f);
+            bRot.z = new ParticleSystem.MinMaxCurve(-2.5f, 2.5f);
+
+            var bCol = psBills.colorOverLifetime;
+            bCol.enabled = true;
+            var bGrad = new Gradient();
+            bGrad.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.14f), new GradientAlphaKey(0.95f, 0.72f), new GradientAlphaKey(0f, 1f) });
+            bCol.color = bGrad;
+
+            var bRend = rootObj.GetComponent<ParticleSystemRenderer>();
+            bRend.sharedMaterial = currencyBillMat;
+            bRend.renderMode = ParticleSystemRenderMode.Billboard;
+
+            // 2. Child Emitter: Glinting Spinning Gold Yen Coins orbiting inside the bill vortex
+            var coinObj = new GameObject("FeverCoinsSub");
+            coinObj.transform.SetParent(rootObj.transform, false);
+            var psCoins = coinObj.AddComponent<ParticleSystem>();
+            psCoins.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var cMain = psCoins.main;
+            cMain.loop = true;
+            cMain.playOnAwake = false;
+            cMain.duration = 2.0f;
+            cMain.startLifetime = new ParticleSystem.MinMaxCurve(1.15f, 1.85f);
+            cMain.startSpeed = new ParticleSystem.MinMaxCurve(0.20f, 0.45f);
+            cMain.startSize = new ParticleSystem.MinMaxCurve(0.11f, 0.16f);
+            cMain.gravityModifier = -0.05f;
+            cMain.simulationSpace = ParticleSystemSimulationSpace.Local;
+            cMain.maxParticles = 32;
+            cMain.startColor = Color.white;
+
+            var cEm = psCoins.emission;
+            cEm.enabled = true;
+            cEm.rateOverTime = 14f;
+            cEm.SetBursts(new[] { new ParticleSystem.Burst(0f, 10) });
+
+            var cShape = psCoins.shape;
+            cShape.shapeType = ParticleSystemShapeType.Donut;
+            cShape.radius = 0.88f;
+            cShape.donutRadius = 0.30f;
+            cShape.rotation = new Vector3(90f, 0f, 0f);
+
+            var cVel = psCoins.velocityOverLifetime;
+            cVel.enabled = true;
+            cVel.space = ParticleSystemSimulationSpace.Local;
+            cVel.orbitalY = new ParticleSystem.MinMaxCurve(-3.6f, -2.5f);
+            cVel.y = new ParticleSystem.MinMaxCurve(0.65f, 1.15f);
+
+            var cRot = psCoins.rotationOverLifetime;
+            cRot.enabled = true;
+            cRot.z = new ParticleSystem.MinMaxCurve(-5f, 5f);
+
+            var cCol = psCoins.colorOverLifetime;
+            cCol.enabled = true;
+            cCol.color = bGrad;
+
+            coinObj.GetComponent<ParticleSystemRenderer>().sharedMaterial = currencyCoinMat;
+            return psBills;
+        }
+
+        private Material CreateCurrencyBillMaterial()
+        {
+            int w = 64, h = 64;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    // Crisp horizontal banknote spanning x: 3..60, y: 12..51
+                    if (x < 3 || x > 60 || y < 12 || y > 51)
+                    {
+                        tex.SetPixel(x, y, Color.clear);
+                        continue;
+                    }
+                    bool outerBorder = (x == 3 || x == 60 || y == 12 || y == 51);
+                    bool innerFrame  = (x == 6 || x == 57 || y == 15 || y == 48) && (x >= 6 && x <= 57 && y >= 15 && y <= 48);
+                    float u = (x - 32f) / 28f;
+                    float v = (y - 32f) / 18f;
+                    float oval = u * u + v * v;
+
+                    // Crisp 10,000-Yen-inspired pale sage-gold bill with emerald border & vermilion seal
+                    Color paper = new Color(0.84f, 0.90f, 0.72f, 1f);
+                    Color borderCol = new Color(0.22f, 0.48f, 0.30f, 1f);
+                    Color sealCol = new Color(0.92f, 0.30f, 0.24f, 1f);
+                    Color goldCol = new Color(0.98f, 0.84f, 0.30f, 1f);
+
+                    Color px = paper;
+                    if (outerBorder || innerFrame) px = borderCol;
+                    else if (oval < 0.22f) px = Color.Lerp(paper, goldCol, 0.65f);
+                    // Right-side vermilion stamp circle
+                    float su = (x - 47f) / 4.2f;
+                    float sv = (y - 31f) / 4.2f;
+                    if (su * su + sv * sv <= 1f) px = sealCol;
+                    // Bold center ¥ emblem strokes inside medallion
+                    int cx = x - 31, cy = y - 31;
+                    bool yenTop = (cy >= 1 && cy <= 7) && (Mathf.Abs(Mathf.Abs(cx) - (cy - 1) * 0.7f) <= 1.05f);
+                    bool yenStem = (cx >= -1 && cx <= 1) && (cy >= -7 && cy <= 1);
+                    bool yenBars = (cx >= -4 && cx <= 4) && (cy == -1 || cy == -4);
+                    if (yenTop || yenStem || yenBars) px = new Color(0.14f, 0.34f, 0.20f, 1f);
+
+                    tex.SetPixel(x, y, px);
+                }
+            }
+            tex.Apply();
+            return BuildUrpParticleMat(tex, additive: false);
+        }
+
+        private Material CreateCurrencyCoinMaterial()
+        {
+            int sz = 64;
+            var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
+            for (int y = 0; y < sz; y++)
+            {
+                for (int x = 0; x < sz; x++)
+                {
+                    float nx = (x + 0.5f) / sz * 2f - 1f;
+                    float ny = (y + 0.5f) / sz * 2f - 1f;
+                    float r = Mathf.Sqrt(nx * nx + ny * ny);
+                    if (r > 0.90f)
+                    {
+                        tex.SetPixel(x, y, Color.clear);
+                        continue;
+                    }
+                    float rim = r > 0.74f ? 1f : 0f;
+                    float shine = Mathf.Clamp01(1f - Mathf.Abs(nx + ny + 0.35f) * 0.65f) * 0.25f;
+                    Color baseGold = rim > 0.5f
+                        ? new Color(1.00f, 0.90f, 0.42f, 1f)
+                        : new Color(0.96f + shine, 0.76f + shine, 0.18f, 1f);
+                    baseGold.a = r > 0.84f ? Mathf.Clamp01((0.90f - r) / 0.06f) : 1f;
+
+                    // Crisp dark-amber ¥ symbol in coin center
+                    int cx = x - 32, cy = y - 32;
+                    bool yenTop = (cy >= 2 && cy <= 12) && (Mathf.Abs(Mathf.Abs(cx) - (cy - 2) * 0.75f) <= 1.5f);
+                    bool yenStem = (cx >= -1 && cx <= 1) && (cy >= -12 && cy <= 2);
+                    bool yenBars = (cx >= -6 && cx <= 6) && (cy == -2 || cy == -6);
+                    if (yenTop || yenStem || yenBars)
+                        baseGold = new Color(0.55f, 0.34f, 0.04f, baseGold.a);
+
+                    tex.SetPixel(x, y, baseGold);
+                }
+            }
+            tex.Apply();
+            return BuildUrpParticleMat(tex, additive: false);
+        }
+
+        private Material BuildUrpParticleMat(Texture2D tex, bool additive)
+        {
+            var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Particles/Standard Unlit") ?? Shader.Find("Sprites/Default");
+            var m = new Material(shader);
+            m.mainTexture = tex;
+            m.SetTexture("_BaseMap", tex);
+            m.SetColor("_BaseColor", Color.white);
+            m.SetFloat("_Surface", 1f);
+            m.SetFloat("_Blend", additive ? 2f : 0f);
+            m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            m.SetFloat("_DstBlend", (float)(additive ? UnityEngine.Rendering.BlendMode.One : UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha));
+            m.SetFloat("_ZWrite", 0f);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = 3100;
+            return m;
+        }
+
         private Material CreateSoftParticleMaterial()
         {
             int sz = 64;
@@ -78,25 +503,88 @@ namespace CabaretClub.Floor
                     float dx = (x - sz * 0.5f) / (sz * 0.5f);
                     float dy = (y - sz * 0.5f) / (sz * 0.5f);
                     float d = Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy));
-                    float a = Mathf.Pow(d, 2.2f);
-                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Pow(d, 2.2f)));
                 }
             }
             tex.Apply();
-            var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Particles/Standard Unlit") ?? Shader.Find("Sprites/Default");
-            var m = new Material(shader);
-            m.mainTexture = tex;
-            m.SetTexture("_BaseMap", tex);
-            m.SetColor("_BaseColor", Color.white);
-            // Force Transparent Additive blending in URP so radial bokeh never renders as opaque squares
-            m.SetFloat("_Surface", 1f);
-            m.SetFloat("_Blend", 2f); // Additive
-            m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
-            m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
-            m.SetFloat("_ZWrite", 0f);
-            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-            m.renderQueue = 3000;
-            return m;
+            return BuildUrpParticleMat(tex, additive: true);
+        }
+
+        private Material CreateHeartParticleMaterial()
+        {
+            int sz = 64;
+            var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
+            for (int y = 0; y < sz; y++)
+            {
+                for (int x = 0; x < sz; x++)
+                {
+                    // Implicit heart equation: (x^2 + y^2 - 1)^3 - x^2*y^3 <= 0
+                    float nx = ((x + 0.5f) / sz * 2f - 1f) * 1.28f;
+                    float ny = ((y + 0.5f) / sz * 2f - 1f) * 1.28f + 0.12f;
+                    float eq = Mathf.Pow(nx * nx + ny * ny - 1f, 3f) - nx * nx * ny * ny * ny;
+                    float alpha = eq <= 0f ? 1f : Mathf.Clamp01(1f - eq * 6f);
+                    Color c = Color.Lerp(new Color(1f, 0.36f, 0.66f, alpha), new Color(1f, 0.78f, 0.90f, alpha), Mathf.Clamp01(ny * 0.6f + 0.5f));
+                    c.a = alpha;
+                    tex.SetPixel(x, y, c);
+                }
+            }
+            tex.Apply();
+            return BuildUrpParticleMat(tex, additive: false);
+        }
+
+        private Material CreateRingParticleMaterial()
+        {
+            int sz = 64;
+            var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
+            for (int y = 0; y < sz; y++)
+            {
+                for (int x = 0; x < sz; x++)
+                {
+                    float dx = (x - sz * 0.5f) / (sz * 0.5f);
+                    float dy = (y - sz * 0.5f) / (sz * 0.5f);
+                    float r = Mathf.Sqrt(dx * dx + dy * dy);
+                    // Concentric double-ring (Yakuza 0 ◎ target ring)
+                    float outer = Mathf.Clamp01(1f - Mathf.Abs(r - 0.80f) / 0.14f);
+                    float inner = Mathf.Clamp01(1f - Mathf.Abs(r - 0.44f) / 0.12f);
+                    float a = Mathf.Clamp01(outer + inner * 0.85f);
+                    tex.SetPixel(x, y, new Color(1f, 0.48f, 0.76f, a));
+                }
+            }
+            tex.Apply();
+            return BuildUrpParticleMat(tex, additive: true);
+        }
+
+        private Material CreateCrossParticleMaterial()
+        {
+            int sz = 64;
+            var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
+            for (int y = 0; y < sz; y++)
+            {
+                for (int x = 0; x < sz; x++)
+                {
+                    float nx = (x + 0.5f) / sz * 2f - 1f;
+                    float ny = (y + 0.5f) / sz * 2f - 1f;
+                    float radial = Mathf.Max(Mathf.Abs(nx), Mathf.Abs(ny));
+                    if (radial > 0.86f)
+                    {
+                        tex.SetPixel(x, y, Color.clear);
+                        continue;
+                    }
+                    // Bold diagonal X stroke
+                    float d1 = Mathf.Abs(nx - ny) * 0.7071f;
+                    float d2 = Mathf.Abs(nx + ny) * 0.7071f;
+                    float d = Mathf.Min(d1, d2);
+                    float core = Mathf.Clamp01(1f - (d - 0.13f) / 0.08f);
+                    float glow = Mathf.Clamp01(1f - d / 0.30f) * 0.45f;
+                    float endCap = Mathf.Clamp01((0.86f - radial) / 0.12f);
+                    float a = Mathf.Clamp01(Mathf.Max(core, glow) * endCap);
+                    Color col = Color.Lerp(new Color(0.85f, 0.04f, 0.12f, a), new Color(1f, 0.24f, 0.30f, a), core);
+                    col.a = a;
+                    tex.SetPixel(x, y, col);
+                }
+            }
+            tex.Apply();
+            return BuildUrpParticleMat(tex, additive: false);
         }
 
         private ParticleSystem CreateAmbientMotes()
@@ -117,12 +605,157 @@ namespace CabaretClub.Floor
             shape.shapeType = ParticleSystemShapeType.Box;
             shape.scale = new Vector3(34f, 5f, 14f);
 
-            var r = go.GetComponent<ParticleSystemRenderer>();
-            r.sharedMaterial = particleMat;
+            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = particleMat;
             return ps;
         }
 
-        private ParticleSystem CreateBurstSystem(string name, int count, float size, float speed)
+        private ParticleSystem CreateFeverGoldOrbs()
+        {
+            var go = new GameObject("FeverGoldBokehOrbs");
+            go.transform.SetParent(transform, false);
+            go.transform.localPosition = new Vector3(2f, 0.5f, 0f);
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = ps.main;
+            main.loop = true;
+            main.playOnAwake = false;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(2.5f, 4.2f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.6f, 1.4f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.18f, 0.42f);
+            main.gravityModifier = -0.18f; // Gently float UPWARD across the club floor!
+            main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.86f, 0.26f, 0.65f), new Color(1f, 0.68f, 0.18f, 0.45f));
+            main.maxParticles = 90;
+
+            var em = ps.emission;
+            em.rateOverTime = 24f;
+
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(28f, 0.4f, 12f);
+
+            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = particleMat;
+            return ps;
+        }
+
+        private ParticleSystem CreatePinkHeartsSystem()
+        {
+            var go = new GameObject("PinkHeartsVFX");
+            go.transform.SetParent(transform, false);
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = ps.main;
+            main.loop = false;
+            main.playOnAwake = false;
+            main.duration = 1.2f;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.95f, 1.35f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.45f, 0.85f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.16f, 0.26f);
+            main.gravityModifier = -0.22f; // Rise gracefully above the hostess's head!
+            main.startColor = Color.white;
+
+            var em = ps.emission;
+            em.enabled = true;
+            em.rateOverTime = 0f;
+            em.SetBursts(new[] { new ParticleSystem.Burst(0f, 6) });
+
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = 26f;
+            shape.radius = 0.22f;
+            shape.rotation = new Vector3(-90f, 0f, 0f);
+
+            var colLife = ps.colorOverLifetime;
+            colLife.enabled = true;
+            var grad = new Gradient();
+            grad.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.18f), new GradientAlphaKey(1f, 0.72f), new GradientAlphaKey(0f, 1f) }
+            );
+            colLife.color = grad;
+
+            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = heartMat;
+            return ps;
+        }
+
+        private ParticleSystem CreatePinkRingSystem()
+        {
+            var go = new GameObject("PinkConcentricRingVFX");
+            go.transform.SetParent(transform, false);
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = ps.main;
+            main.loop = false;
+            main.playOnAwake = false;
+            main.duration = 0.75f;
+            main.startLifetime = 0.65f;
+            main.startSpeed = 0f;
+            main.startSize = 0.55f;
+            main.startColor = Color.white;
+
+            var em = ps.emission;
+            em.enabled = true;
+            em.rateOverTime = 0f;
+            em.SetBursts(new[] { new ParticleSystem.Burst(0f, 1) });
+
+            var szLife = ps.sizeOverLifetime;
+            szLife.enabled = true;
+            szLife.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.EaseInOut(0f, 0.4f, 1f, 1.55f));
+
+            var colLife = ps.colorOverLifetime;
+            colLife.enabled = true;
+            var grad = new Gradient();
+            grad.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.85f, 0.45f), new GradientAlphaKey(0f, 1f) }
+            );
+            colLife.color = grad;
+
+            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = ringMat;
+            return ps;
+        }
+
+        private ParticleSystem CreateRedCrossSystem()
+        {
+            var go = new GameObject("RedCrossWrongVFX");
+            go.transform.SetParent(transform, false);
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = ps.main;
+            main.loop = false;
+            main.playOnAwake = false;
+            main.duration = 0.85f;
+            main.startLifetime = 0.80f;
+            main.startSpeed = 0f;
+            main.startSize = 0.62f;
+            main.startColor = Color.white;
+
+            var em = ps.emission;
+            em.enabled = true;
+            em.rateOverTime = 0f;
+            em.SetBursts(new[] { new ParticleSystem.Burst(0f, 1) });
+
+            var szLife = ps.sizeOverLifetime;
+            szLife.enabled = true;
+            szLife.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
+                new Keyframe(0f, 0.45f),
+                new Keyframe(0.18f, 1.25f),
+                new Keyframe(0.35f, 1.00f),
+                new Keyframe(1f, 1.05f)));
+
+            var colLife = ps.colorOverLifetime;
+            colLife.enabled = true;
+            var grad = new Gradient();
+            grad.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.65f), new GradientAlphaKey(0f, 1f) }
+            );
+            colLife.color = grad;
+
+            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = crossMat;
+            return ps;
+        }
+
+        private ParticleSystem CreateBurstSystem(string name, int count, float size, float speed, Material mat)
         {
             var go = new GameObject(name);
             go.transform.SetParent(transform, false);
@@ -147,8 +780,7 @@ namespace CabaretClub.Floor
             shape.shapeType = ParticleSystemShapeType.Sphere;
             shape.radius = 0.6f;
 
-            var r = go.GetComponent<ParticleSystemRenderer>();
-            r.sharedMaterial = particleMat;
+            go.GetComponent<ParticleSystemRenderer>().sharedMaterial = mat;
             return ps;
         }
     }

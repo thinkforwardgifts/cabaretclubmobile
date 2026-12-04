@@ -57,15 +57,6 @@ namespace CabaretClub.Editor
                 }
             }
             if (dirty) imp.SaveAndReimport();
-
-            // Extract embedded CC0 MakeHuman textures (skin, eyes, hair, suits, dresses) so URP Lit renders full crisp textures!
-            string texDir = System.IO.Path.GetDirectoryName(fbxPath).Replace("\\", "/") + "/Textures";
-            if (!AssetDatabase.IsValidFolder(texDir))
-            {
-                string parent = System.IO.Path.GetDirectoryName(fbxPath).Replace("\\", "/");
-                AssetDatabase.CreateFolder(parent, "Textures");
-            }
-            try { imp.ExtractTextures(texDir); } catch { }
         }
 
         public static RuntimeAnimatorController BuildOrLoadController()
@@ -98,7 +89,6 @@ namespace CabaretClub.Editor
 
             sm.defaultState = sSitIdle;
 
-            // Walk <-> Seated Idle / Chatting
             var toWalk = sm.AddAnyStateTransition(sWalk);
             toWalk.AddCondition(AnimatorConditionMode.Greater, 0.1f, "Speed");
             toWalk.canTransitionToSelf = false;
@@ -124,7 +114,6 @@ namespace CabaretClub.Editor
             talkToIdle.AddCondition(AnimatorConditionMode.IfNot, 0, "IsTalking");
             talkToIdle.duration = 0.25f;
 
-            // Waving
             var toWave = sm.AddAnyStateTransition(sWave);
             toWave.AddCondition(AnimatorConditionMode.If, 0, "Wave");
             toWave.canTransitionToSelf = false;
@@ -132,7 +121,6 @@ namespace CabaretClub.Editor
             var waveBack = sWave.AddTransition(sSitIdle);
             waveBack.hasExitTime = true; waveBack.exitTime = 0.90f; waveBack.duration = 0.22f;
 
-            // Fever / Positive Cheer
             var toFever = sm.AddAnyStateTransition(sCheer);
             toFever.AddCondition(AnimatorConditionMode.If, 0, "IsFever");
             toFever.AddCondition(AnimatorConditionMode.If, 0, "IsSitting");
@@ -148,7 +136,6 @@ namespace CabaretClub.Editor
             cheerBack.hasExitTime = true; cheerBack.exitTime = 0.90f; cheerBack.duration = 0.22f;
             cheerBack.AddCondition(AnimatorConditionMode.IfNot, 0, "IsFever");
 
-            // Angry / Rowdy
             var toRowdy = sm.AddAnyStateTransition(sAngry);
             toRowdy.AddCondition(AnimatorConditionMode.If, 0, "IsRowdy");
             toRowdy.canTransitionToSelf = false;
@@ -179,7 +166,7 @@ namespace CabaretClub.Editor
             var ctrl = AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
             ctrl.AddParameter("IsTalking", AnimatorControllerParameterType.Bool);
             ctrl.AddParameter("IsFever", AnimatorControllerParameterType.Bool);
-            ctrl.AddParameter("HandSignalIdx", AnimatorControllerParameterType.Int); // -1=None, 0..5 = 6 Yakuza 0 Hand Signals!
+            ctrl.AddParameter(new AnimatorControllerParameter { name = "HandSignalIdx", type = AnimatorControllerParameterType.Int, defaultInt = -1 });
             ctrl.AddParameter("ReactPos", AnimatorControllerParameterType.Trigger);
 
             var sm = ctrl.layers[0].stateMachine;
@@ -203,7 +190,6 @@ namespace CabaretClub.Editor
             chatToIdle.AddCondition(AnimatorConditionMode.IfNot, 0, "IsTalking");
             chatToIdle.duration = 0.22f;
 
-            // Fever / Positive Cheer
             var toFever = sm.AddAnyStateTransition(sCheer);
             toFever.AddCondition(AnimatorConditionMode.If, 0, "IsFever");
             toFever.AddCondition(AnimatorConditionMode.Equals, -1, "HandSignalIdx");
@@ -219,7 +205,6 @@ namespace CabaretClub.Editor
             cheerBack.hasExitTime = true; cheerBack.exitTime = 0.90f; cheerBack.duration = 0.22f;
             cheerBack.AddCondition(AnimatorConditionMode.IfNot, 0, "IsFever");
 
-            // All 6 Physical 3D Hand Signals!
             AnimatorState[] sigStates = { sSig0, sSig1, sSig2, sSig3, sSig4, sSig5 };
             for (int idx = 0; idx < sigStates.Length; idx++)
             {
