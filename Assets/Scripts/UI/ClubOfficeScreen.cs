@@ -35,10 +35,16 @@ namespace CabaretClub.UI
 
         private void Start()
         {
+            if (fullUI == null)
+                fullUI = FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+
             if (openClubBtn != null)
                 openClubBtn.onClick.AddListener(EnterShift);
             if (areaCycleBtn != null)
                 areaCycleBtn.onClick.AddListener(CycleTargetArea);
+
+            BindOfficeButton("OfficeRecruitBtn", () => fullUI?.OpenRecruit());
+            BindOfficeButton("OfficeLineupBtn", () => fullUI?.OpenLineup());
 
             if (gameManager != null)
                 gameManager.OnShiftEnded += _ => ShowOfficeAfterSummary();
@@ -48,6 +54,20 @@ namespace CabaretClub.UI
                 YakuzaUITheme.ApplyToHierarchy(transform.root);
             if (officeRoot != null && officeRoot.activeSelf && tutorialUI != null)
                 tutorialUI.ShowIfFirstTime();
+        }
+
+        private void BindOfficeButton(string childName, UnityEngine.Events.UnityAction action)
+        {
+            Transform searchRoot = officeRoot != null ? officeRoot.transform : transform;
+            foreach (var btn in searchRoot.GetComponentsInChildren<Button>(true))
+            {
+                if (btn != null && btn.name == childName)
+                {
+                    if (btn.onClick.GetPersistentEventCount() == 0)
+                        btn.onClick.AddListener(action);
+                    return;
+                }
+            }
         }
 
         public void CycleTargetArea()
@@ -81,6 +101,7 @@ namespace CabaretClub.UI
 
         public void ShowOffice()
         {
+            Time.timeScale = 1f;
             if (officeRoot != null) officeRoot.SetActive(true);
             if (gameplayHudObjects != null)
                 foreach (var g in gameplayHudObjects)

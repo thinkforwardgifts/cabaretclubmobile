@@ -690,6 +690,7 @@ namespace CabaretClub.Editor
             office.gameManager = gm;
             office.progression = gm.progression;
             office.fullUI = fullUI;
+            fullUI.clubOffice = office;
 
             // Shift-Opening Cutscene ("Lights On -> Floor Sweep -> OPEN FOR BUSINESS!")
             var openBanner = CreatePanel(canvasObj.transform, "OpenShiftBanner", Color.white, "UI/Studio_HairlineBox");

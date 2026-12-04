@@ -191,6 +191,7 @@ namespace CabaretClub.Core
         public float maxStamina = 100f;
         public float currentStamina = 100f;
         public int hourlyWage = 1500;
+        public int maxStatCap = 100; // Platinum = 100; Non-Platinum recruits cap lower (Bronze 56..66, Silver 68..76, Gold 78..86)
         public HostessStats stats = new HostessStats();
 
         /// <summary>
@@ -230,16 +231,18 @@ namespace CabaretClub.Core
                 ServiceStat.Skill => stats.skill,
                 _                 => stats.talk
             };
-            return Mathf.Clamp(raw + GetLevelServiceBonus(stat), 0, 100);
+            int cap = Mathf.Clamp(maxStatCap, 1, 100);
+            return Mathf.Clamp(raw + GetLevelServiceBonus(stat), 0, cap);
         }
 
-        /// <summary>Effective Look Appeal (Base Default Look + Outfit/Dressing-Room Placeholder Bonus, clamped 0..100).</summary>
+        /// <summary>Effective Look Appeal (Base Default Look + Outfit/Dressing-Room Placeholder Bonus, clamped 0..maxStatCap).</summary>
         public int GetEffectiveLookAppeal(AppealTrait trait)
         {
             if (stats == null) return 0;
             int raw = stats.GetAppeal(trait);
             int outfitMod = outfitPlaceholder != null ? outfitPlaceholder.GetLookBonus(trait) : 0;
-            return Mathf.Clamp(raw + outfitMod, 0, 100);
+            int cap = Mathf.Clamp(maxStatCap, 1, 100);
+            return Mathf.Clamp(raw + outfitMod, 0, cap);
         }
 
         /// <summary>XP needed to level up from current level to level + 1 (Level 1..30).</summary>
@@ -274,6 +277,14 @@ namespace CabaretClub.Core
             if (string.IsNullOrEmpty(id)) return;
             PlayerPrefs.SetInt($"KOC_HostessLv_{id}", level);
             PlayerPrefs.SetInt($"KOC_HostessXp_{id}", xp);
+            PlayerPrefs.SetFloat($"KOC_HostessStamina_{id}", currentStamina);
+            if (stats != null)
+            {
+                PlayerPrefs.SetInt($"KOC_HostessTalk_{id}", stats.talk);
+                PlayerPrefs.SetInt($"KOC_HostessParty_{id}", stats.party);
+                PlayerPrefs.SetInt($"KOC_HostessLove_{id}", stats.love);
+                PlayerPrefs.SetInt($"KOC_HostessSkill_{id}", stats.skill);
+            }
         }
 
         public void LoadProgressFromPrefs()
@@ -284,6 +295,15 @@ namespace CabaretClub.Core
                 level = Mathf.Clamp(PlayerPrefs.GetInt($"KOC_HostessLv_{id}", level), 1, 30);
                 maxStamina = Mathf.Max(maxStamina, 100f + (level - 1) * 4f);
                 xp = Mathf.Max(0, PlayerPrefs.GetInt($"KOC_HostessXp_{id}", 0));
+            }
+            if (PlayerPrefs.HasKey($"KOC_HostessStamina_{id}"))
+                currentStamina = Mathf.Clamp(PlayerPrefs.GetFloat($"KOC_HostessStamina_{id}", maxStamina), 0f, maxStamina);
+            if (stats != null)
+            {
+                if (PlayerPrefs.HasKey($"KOC_HostessTalk_{id}"))  stats.talk  = PlayerPrefs.GetInt($"KOC_HostessTalk_{id}", stats.talk);
+                if (PlayerPrefs.HasKey($"KOC_HostessParty_{id}")) stats.party = PlayerPrefs.GetInt($"KOC_HostessParty_{id}", stats.party);
+                if (PlayerPrefs.HasKey($"KOC_HostessLove_{id}"))  stats.love  = PlayerPrefs.GetInt($"KOC_HostessLove_{id}", stats.love);
+                if (PlayerPrefs.HasKey($"KOC_HostessSkill_{id}")) stats.skill = PlayerPrefs.GetInt($"KOC_HostessSkill_{id}", stats.skill);
             }
         }
 

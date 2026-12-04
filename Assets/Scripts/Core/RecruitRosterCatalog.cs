@@ -13,6 +13,7 @@ namespace CabaretClub.Core
         public string displayName;
         public RecruitTier tier;
         public int startLevel;
+        public int maxStatCap; // Strictly below Platinum's 100 (Bronze 56..66, Silver 68..76, Gold 78..86)
         public int hireCost;
         public string outfitSummary; // Fixed signature dress, hair & accessories (non-Platinum: no Dressing Room!)
         public string bio;
@@ -20,13 +21,13 @@ namespace CabaretClub.Core
         public Color fixedHairColor;
         public int sexy, beauty, cute, funny;
         public int talk, party, love, skill;
-        public string portraitKey; // Maps cleanly to realistic portrait in Resources/Portraits/
+        public string portraitKey; // Maps cleanly to Resources/Portraits/arch_h01..arch_h40
     }
 
     /// <summary>
-    /// 26 distinct Non-Platinum recruitable female hostesses (Bronze / Silver / Gold).
-    /// Each has a fixed signature dress, hairstyle, accessories, and unique skill profile
-    /// — they DO NOT enter the Platinum Dressing Room!
+    /// All 40 distinct Non-Platinum recruitable female hostesses (Bronze / Silver / Gold),
+    /// ordered from plainest/weakest (Bronze) to prettiest/strongest (Gold).
+    /// Even top Gold recruits cap at 86 max stats — never reaching Platinum's 100 cap.
     /// </summary>
     public static class RecruitRosterCatalog
     {
@@ -49,6 +50,14 @@ namespace CabaretClub.Core
             return null;
         }
 
+        public static int FindFirstIndexOfTier(RecruitTier tier)
+        {
+            var list = AllRecruits;
+            for (int i = 0; i < list.Count; i++)
+                if (list[i].tier == tier) return i;
+            return 0;
+        }
+
         public static HostessData CreateHostessData(RecruitProfile p)
         {
             return new HostessData
@@ -58,6 +67,7 @@ namespace CabaretClub.Core
                 archetype = $"{p.tier} Recruit · {p.outfitSummary}",
                 bio = p.bio,
                 level = p.startLevel,
+                maxStatCap = p.maxStatCap,
                 maxStamina = 90f + p.startLevel * 8f,
                 currentStamina = 90f + p.startLevel * 8f,
                 hourlyWage = p.tier == RecruitTier.Gold ? 2800 : p.tier == RecruitTier.Silver ? 1800 : 1100,
@@ -73,45 +83,65 @@ namespace CabaretClub.Core
         {
             _recruits = new List<RecruitProfile>
             {
-                // 10 BRONZE RECRUITS (Affordable rookies with quirky spikes)
-                R("r01", "Sora",    RecruitTier.Bronze, 1,  20000, "Sky-blue cocktail dress, short bob & silver studs",       "Cheerful college student who keeps tables laughing.",    new Color(0.24f, 0.54f, 0.82f), new Color(0.14f, 0.09f, 0.06f), 28, 36, 68, 62, 48, 64, 42, 34, "h2"),
-                R("r02", "Mei",     RecruitTier.Bronze, 1,  22000, "Coral pink sundress gown, ribbon clip & pearl bracelet",  "Sweet bakery worker with warm hospitality.",             new Color(0.86f, 0.44f, 0.46f), new Color(0.10f, 0.06f, 0.04f), 24, 40, 74, 44, 44, 40, 68, 36, "h4"),
-                R("r03", "Aoi",     RecruitTier.Bronze, 1,  25000, "Midnight-blue halter dress, sleek ponytail & choker",     "Calm bookstore clerk who excels at quiet listening.",    new Color(0.12f, 0.18f, 0.44f), new Color(0.05f, 0.04f, 0.05f), 42, 56, 38, 32, 66, 34, 48, 52, "h1"),
-                R("r04", "Kana",    RecruitTier.Bronze, 1,  26000, "Lemon-gold mini gown, curled pigtails & hoop earrings",   "High-energy karaoke fan who lights up Party tables.",    new Color(0.86f, 0.72f, 0.22f), new Color(0.42f, 0.24f, 0.10f), 36, 38, 64, 72, 52, 76, 38, 30, "h8"),
-                R("r05", "Nana",    RecruitTier.Bronze, 1,  28000, "Mint velvet cocktail dress, side braid & crystal pin",    "Polite florist who remembers every guest's drink.",      new Color(0.18f, 0.56f, 0.44f), new Color(0.18f, 0.11f, 0.07f), 30, 52, 62, 40, 56, 44, 58, 48, "h6"),
-                R("r06", "Momo",    RecruitTier.Bronze, 1,  30000, "Peach satin dress, fluffy bangs & heart pendant",         "Bubbly rookie loved by tired salarymen.",                new Color(0.90f, 0.58f, 0.48f), new Color(0.32f, 0.18f, 0.10f), 32, 42, 78, 54, 46, 56, 66, 32, "h12"),
-                R("r07", "Emi",     RecruitTier.Bronze, 2,  32000, "Wine-red wrap dress, shoulder waves & gold stud",         "Former waitress with fast table instincts.",             new Color(0.54f, 0.10f, 0.18f), new Color(0.08f, 0.05f, 0.04f), 54, 48, 44, 50, 58, 54, 50, 54, "h5"),
-                R("r08", "Saki",    RecruitTier.Bronze, 2,  34000, "Lavender chiffon gown, silver hairpin & glass beads",     "Gentle violinist bringing refined poise to booths.",     new Color(0.56f, 0.42f, 0.78f), new Color(0.07f, 0.05f, 0.06f), 34, 66, 54, 30, 60, 36, 56, 56, "h3"),
-                R("r09", "Yuna",    RecruitTier.Bronze, 2,  35000, "Teal sequin mini dress, auburn bob & gold bangle",        "Quick-witted comedian who defuses rowdy guests.",        new Color(0.08f, 0.48f, 0.54f), new Color(0.36f, 0.14f, 0.08f), 44, 44, 52, 78, 62, 70, 42, 44, "h9"),
-                R("r10", "Rio",     RecruitTier.Bronze, 2,  38000, "Charcoal lace dress, straight black hair & pearl drop",   "Cool-headed bartender's sister with steady stamina.",    new Color(0.18f, 0.18f, 0.22f), new Color(0.04f, 0.03f, 0.04f), 58, 56, 34, 38, 58, 46, 48, 64, "h7"),
+                // ============================================================
+                // BRONZE TIER (13) — Plainest / Matronly / Stern Rookies (Max Cap 56..66)
+                // ============================================================
+                R("r01", "Etsuko (Osaka)",      RecruitTier.Bronze, 1, 56,  14000, "Burgundy wrap dress, silver curls & pearl strand",      "Old-school Osaka obachan with gruff humor.",             new Color(0.56f, 0.10f, 0.18f), new Color(0.75f, 0.75f, 0.78f), 18, 24, 22, 54, 48, 38, 36, 44, "arch_h01"),
+                R("r02", "Mama D (Manila)",     RecruitTier.Bronze, 1, 57,  16000, "Plum wrap dress, silver side braid & gold beads",      "Boisterous karaoke auntie who never stops talking.",     new Color(0.52f, 0.16f, 0.44f), new Color(0.62f, 0.60f, 0.64f), 20, 26, 24, 56, 50, 46, 38, 40, "arch_h02"),
+                R("r03", "Mireille (Lyon)",     RecruitTier.Bronze, 1, 58,  18000, "Slate-grey wrap dress, platinum curls & reading specs","Fussy retired baker who critiques every drink.",         new Color(0.32f, 0.34f, 0.38f), new Color(0.84f, 0.82f, 0.78f), 22, 30, 20, 44, 52, 34, 40, 48, "arch_h03"),
+                R("r04", "Soon-Ja (Busan)",     RecruitTier.Bronze, 1, 59,  20000, "Teal wrap dress, dark curls & jade drop earrings",     "Sharp-tongued seafood market veteran.",                  new Color(0.10f, 0.46f, 0.48f), new Color(0.14f, 0.14f, 0.16f), 24, 30, 26, 52, 54, 44, 38, 46, "arch_h04"),
+                R("r05", "Bessie (NOLA)",       RecruitTier.Bronze, 1, 60,  22000, "Mauve wrap dress, silver waves & gold hoops",          "Warm jazz-lounge cook with big motherly energy.",        new Color(0.62f, 0.22f, 0.40f), new Color(0.78f, 0.78f, 0.82f), 26, 32, 28, 56, 52, 50, 46, 42, "arch_h05"),
+                R("r06", "Fumiko (Kanazawa)",   RecruitTier.Bronze, 1, 61,  24000, "Charcoal sheath, black ponytail & spectacles",         "Strict former accountant who runs tables by the clock.", new Color(0.24f, 0.25f, 0.29f), new Color(0.08f, 0.08f, 0.10f), 28, 42, 22, 28, 58, 34, 36, 56, "arch_h21"),
+                R("r07", "Clara (Boston)",      RecruitTier.Bronze, 1, 62,  26000, "Navy tailored sheath, chestnut ponytail & silver chain","No-nonsense paralegal with dry wit.",                   new Color(0.12f, 0.22f, 0.44f), new Color(0.36f, 0.20f, 0.12f), 30, 44, 26, 34, 60, 36, 38, 54, "arch_h22"),
+                R("r08", "Mei-Ling (Taipei)",   RecruitTier.Bronze, 2, 63,  28000, "Ivory tailored sheath, side braid & pearl strand",     "Detail-obsessed tea sommelier with poised posture.",     new Color(0.84f, 0.82f, 0.76f), new Color(0.08f, 0.08f, 0.10f), 32, 46, 30, 32, 58, 38, 42, 58, "arch_h23"),
+                R("r09", "Ananya (Mumbai)",     RecruitTier.Bronze, 2, 64,  30000, "Plum tailored sheath, glasses & gold pendant",         "Bookish strategist who remembers every guest's job.",    new Color(0.46f, 0.14f, 0.40f), new Color(0.08f, 0.08f, 0.10f), 34, 48, 32, 36, 62, 40, 44, 58, "arch_h24"),
+                R("r10", "Eleanor (Edinburgh)", RecruitTier.Bronze, 2, 64,  32000, "Royal-blue sheath, auburn updo, specs & pearl choker", "Prim literature tutor who warms up over whisky.",      new Color(0.14f, 0.24f, 0.50f), new Color(0.56f, 0.24f, 0.12f), 34, 50, 30, 38, 60, 40, 46, 56, "arch_h25"),
+                R("r11", "Kurumi (Sapporo)",    RecruitTier.Bronze, 2, 65,  34000, "Dusty-rose tea dress, chestnut bob & pearl strand",    "Gentle bakery sister with comforting small talk.",       new Color(0.68f, 0.36f, 0.42f), new Color(0.38f, 0.20f, 0.12f), 30, 44, 48, 42, 56, 44, 58, 48, "arch_h36"),
+                R("r12", "Hanae (Sendai)",      RecruitTier.Bronze, 2, 65,  36000, "Lavender tea dress, chestnut braid & pearl choker",    "Soft-spoken florist who calms stressed executives.",     new Color(0.58f, 0.48f, 0.70f), new Color(0.40f, 0.24f, 0.18f), 32, 46, 46, 40, 58, 42, 60, 50, "arch_h38"),
+                R("r13", "Greta (Vienna)",      RecruitTier.Bronze, 2, 66,  38000, "Rosewood tea dress, blonde bob, specs & silk bow",     "Musical conservatory grad with polite Viennese charm.",  new Color(0.68f, 0.34f, 0.42f), new Color(0.84f, 0.74f, 0.46f), 34, 50, 48, 44, 60, 46, 58, 52, "arch_h40"),
 
-                // 10 SILVER RECRUITS (Experienced club veterans with distinct looks)
-                R("r11", "Rina",    RecruitTier.Silver, 2, 55000, "Crimson satin off-shoulder, high bun & ruby drops",       "Confident lounge veteran who closes big champagne.",     new Color(0.68f, 0.08f, 0.16f), new Color(0.06f, 0.04f, 0.04f), 74, 64, 38, 46, 66, 68, 62, 58, "h5"),
-                R("r12", "Haruka",  RecruitTier.Silver, 2, 60000, "Champagne silk column gown, honey waves & gold chain",    "Former boutique model with effortless Beauty aura.",     new Color(0.84f, 0.72f, 0.44f), new Color(0.46f, 0.30f, 0.14f), 56, 78, 54, 42, 68, 56, 62, 62, "h8"),
-                R("r13", "Chihiro", RecruitTier.Silver, 3, 65000, "Royal-purple velvet gown, hime-cut & silver brooch",      "Sharp conversationalist who wins over stern executives.",new Color(0.38f, 0.10f, 0.56f), new Color(0.05f, 0.04f, 0.05f), 54, 72, 42, 48, 78, 52, 56, 74, "h3"),
-                R("r14", "Kurumi",  RecruitTier.Silver, 3, 68000, "Rose-velvet ruffled dress, curly bob & pearl choker",     "Beloved neighborhood regular with unmatched charm.",     new Color(0.78f, 0.34f, 0.46f), new Color(0.28f, 0.16f, 0.09f), 46, 58, 82, 62, 64, 62, 76, 52, "h10"),
-                R("r15", "Akane",   RecruitTier.Silver, 3, 72000, "Burnt-amber silk gown, auburn waves & brass cuff",        "Fiery jazz singer who thrives during Fever Time.",       new Color(0.78f, 0.36f, 0.12f), new Color(0.40f, 0.13f, 0.06f), 68, 62, 46, 72, 66, 82, 58, 54, "h6"),
-                R("r16", "Shiori",  RecruitTier.Silver, 3, 75000, "Deep-emerald satin dress, French twist & jade pendant",   "Tea-ceremony instructor with impeccable table manners.", new Color(0.06f, 0.38f, 0.24f), new Color(0.06f, 0.04f, 0.03f), 48, 76, 52, 40, 74, 48, 66, 76, "h2"),
-                R("r17", "Nozomi",  RecruitTier.Silver, 3, 80000, "Silver-frost cocktail gown, platinum bob & crystal clip", "Trendy Shibuya stylist who keeps VIPs entertained.",     new Color(0.74f, 0.78f, 0.86f), new Color(0.78f, 0.72f, 0.58f), 64, 74, 58, 56, 70, 74, 56, 62, "h12"),
-                R("r18", "Hana",    RecruitTier.Silver, 3, 82000, "Blossom-pink chiffon gown, long waves & floral comb",     "Warmhearted dancer whose smile melts grumpy guests.",    new Color(0.88f, 0.52f, 0.64f), new Color(0.16f, 0.09f, 0.06f), 44, 66, 84, 58, 64, 64, 80, 56, "h4"),
-                R("r19", "Mika",    RecruitTier.Silver, 4, 88000, "Cobalt velvet mermaid gown, swept waves & sapphire drop", "Bilingual concierge who handles visiting VIPs with ease.",new Color(0.10f, 0.26f, 0.64f), new Color(0.07f, 0.05f, 0.04f), 62, 76, 48, 52, 80, 60, 62, 74, "h11"),
-                R("r20", "Tsubaki", RecruitTier.Silver, 4, 92000, "Burgundy kimono-inspired gown, updo & gold hairpin",      "Traditional Ginza hostess with magnetic elegance.",      new Color(0.46f, 0.06f, 0.14f), new Color(0.04f, 0.03f, 0.04f), 72, 78, 42, 44, 74, 58, 72, 76, "h7"),
+                // ============================================================
+                // SILVER TIER (14) — Cute, Flashy & Charming Veterans (Max Cap 68..76)
+                // ============================================================
+                R("r14", "Rosa (Madrid)",       RecruitTier.Silver, 2, 68,  48000, "Warm-amber tea dress, dark waves & gold pendant",      "Lively tapas-bar hostess who keeps laughter flowing.",   new Color(0.78f, 0.48f, 0.18f), new Color(0.10f, 0.08f, 0.10f), 46, 54, 48, 60, 62, 64, 62, 54, "arch_h37"),
+                R("r15", "Amina (Dakar)",       RecruitTier.Silver, 2, 69,  52000, "Terracotta tea dress, black side braid & gold choker", "Radiant big-sister figure with effortless warmth.",      new Color(0.82f, 0.52f, 0.42f), new Color(0.08f, 0.08f, 0.10f), 48, 58, 46, 56, 64, 62, 66, 56, "arch_h39"),
+                R("r16", "Riko (Fukuoka)",      RecruitTier.Silver, 2, 70,  56000, "Powder-blue babydoll & bolero, black bob & studs",     "Energetic rookie idol fan who charms younger guests.",   new Color(0.46f, 0.68f, 0.90f), new Color(0.08f, 0.08f, 0.10f), 34, 50, 66, 58, 56, 64, 62, 48, "arch_h06"),
+                R("r17", "Min-Ji (Seoul)",      RecruitTier.Silver, 3, 70,  60000, "Coral babydoll & bolero, chestnut bob & gold pendant", "Sweet dessert-cafe regular with bright smiles.",         new Color(0.88f, 0.42f, 0.44f), new Color(0.40f, 0.22f, 0.12f), 36, 52, 68, 56, 58, 62, 66, 50, "arch_h07"),
+                R("r18", "Linh (HCMC)",         RecruitTier.Silver, 3, 71,  64000, "Mint babydoll & bolero, side braid & pearl choker",    "Polite, quick-footed waitress with soothing voice.",     new Color(0.36f, 0.80f, 0.68f), new Color(0.08f, 0.08f, 0.10f), 36, 56, 66, 52, 62, 58, 66, 56, "arch_h08"),
+                R("r19", "Pippa (Brighton)",    RecruitTier.Silver, 3, 71,  68000, "Buttercup babydoll & bolero, blonde bob & silver hoop","Bubbly exchange student who turns tables into parties.",  new Color(0.90f, 0.78f, 0.30f), new Color(0.88f, 0.76f, 0.46f), 38, 54, 68, 66, 60, 70, 60, 50, "arch_h09"),
+                R("r20", "Chiyo (Kyoto)",       RecruitTier.Silver, 3, 72,  72000, "Sky-blue babydoll & bolero, auburn bob & silk bow",    "Refined Kyoto sweet-shop daughter with gentle poise.",   new Color(0.52f, 0.72f, 0.92f), new Color(0.56f, 0.24f, 0.12f), 38, 58, 70, 52, 64, 58, 68, 58, "arch_h10"),
+                R("r21", "Kiki (Shibuya)",      RecruitTier.Silver, 3, 73,  76000, "Hot-pink mini, platinum twintails & gold chains",      "Flashy Shibuya trendsetter who owns Fever Time.",        new Color(0.78f, 0.16f, 0.56f), new Color(0.88f, 0.84f, 0.86f), 62, 56, 64, 68, 60, 72, 54, 54, "arch_h26"),
+                R("r22", "Ploy (Bangkok)",      RecruitTier.Silver, 3, 73,  80000, "Gold mini dress, blonde twintails & gold drops",       "Playful club promoter who upsells premium bottles.",     new Color(0.84f, 0.66f, 0.24f), new Color(0.88f, 0.74f, 0.42f), 64, 60, 62, 66, 64, 72, 58, 56, "arch_h27"),
+                R("r23", "Tasha (Atlanta)",     RecruitTier.Silver, 3, 74,  84000, "Teal cutout mini, black twintails & gold chains",      "High-energy dancer who keeps VIP booths buzzing.",       new Color(0.12f, 0.60f, 0.62f), new Color(0.08f, 0.08f, 0.10f), 66, 60, 58, 70, 64, 74, 56, 58, "arch_h28"),
+                R("r24", "Yuna-Rae (Incheon)",  RecruitTier.Silver, 3, 74,  88000, "Onyx cutout mini, icy-platinum twintails & silver hoop","Cool K-pop stylist with razor-sharp fashion sense.",    new Color(0.14f, 0.14f, 0.18f), new Color(0.80f, 0.84f, 0.94f), 64, 66, 60, 62, 66, 72, 58, 62, "arch_h29"),
+                R("r25", "Bianca (Rio)",        RecruitTier.Silver, 4, 75,  92000, "Magenta cutout mini, auburn twintails & gold chains",  "Carnival spirit—unstoppable charisma during rushes.",    new Color(0.84f, 0.18f, 0.54f), new Color(0.62f, 0.26f, 0.14f), 68, 62, 62, 70, 66, 74, 62, 58, "arch_h30"),
+                R("r26", "Soo-Hyun (Gyeongju)", RecruitTier.Silver, 4, 75,  96000, "Indigo kimono, jade kanzashi & pearl drop earrings",   "Graceful heritage guide with calming, royal bearing.",   new Color(0.16f, 0.20f, 0.40f), new Color(0.08f, 0.08f, 0.10f), 50, 70, 48, 44, 70, 52, 68, 70, "arch_h32"),
+                R("r27", "Sako (Nagasaki)",     RecruitTier.Silver, 4, 76, 100000, "Blush-pink kimono, chestnut updo & lacquer comb",      "Warm traditional hostess beloved by older patrons.",     new Color(0.88f, 0.58f, 0.68f), new Color(0.38f, 0.22f, 0.14f), 52, 72, 56, 48, 72, 56, 72, 70, "arch_h33"),
 
-                // 6 GOLD RECRUITS (Elite non-Platinum aces with high starting levels & fixed luxury outfits)
-                R("r21", "Natsuki", RecruitTier.Gold,   4, 120000, "Onyx-and-gold couture gown, sleek updo & diamond studs",  "Former rival club captain with razor-sharp Skill.",      new Color(0.10f, 0.10f, 0.14f), new Color(0.05f, 0.04f, 0.04f), 78, 84, 52, 58, 84, 74, 72, 88, "h1"),
-                R("r22", "Eriko",   RecruitTier.Gold,   4, 130000, "Pearl-white silk gown, chestnut waves & pearl necklace",  "Graceful stage actress adored by Mega-Rich VIPs.",       new Color(0.92f, 0.89f, 0.83f), new Color(0.16f, 0.09f, 0.06f), 68, 90, 74, 56, 82, 70, 84, 78, "h8"),
-                R("r23", "Misaki",  RecruitTier.Gold,   4, 140000, "Scarlet-gold brocade gown, honey waves & ruby choker",    "Legendary Osaka party queen who doubles Fever energy.",  new Color(0.74f, 0.10f, 0.16f), new Color(0.50f, 0.32f, 0.14f), 84, 78, 60, 82, 78, 92, 74, 72, "h5"),
-                R("r24", "Fumiko",  RecruitTier.Gold,   5, 160000, "Imperial-plum velvet gown, silver haircomb & spectacles", "Retired hostess-bar owner with encyclopedic Talk skill.",new Color(0.32f, 0.08f, 0.28f), new Color(0.08f, 0.06f, 0.07f), 70, 82, 54, 76, 92, 72, 78, 90, "h3"),
-                R("r25", "Kiyomi",  RecruitTier.Gold,   5, 175000, "Gold-sequin evening gown, platinum waves & chandelier",   "Glamorous high-roller specialist from Roppongi.",        new Color(0.88f, 0.68f, 0.24f), new Color(0.84f, 0.76f, 0.56f), 88, 88, 62, 66, 82, 88, 80, 82, "h12"),
-                R("r26", "Sayuri",  RecruitTier.Gold,   5, 190000, "Deep-sapphire couture gown, chignon & diamond pendant",   "Unflappable Ginza legend—steady under any crisis.",      new Color(0.08f, 0.20f, 0.52f), new Color(0.04f, 0.03f, 0.04f), 80, 92, 68, 64, 88, 78, 88, 92, "h11"),
+                // ============================================================
+                // GOLD TIER (13) — Prettiest, Glamorous & Statuesque Aces (Max Cap 78..86)
+                // ============================================================
+                R("r28", "Tsubaki (Nara)",      RecruitTier.Gold,   4, 78, 118000, "Crimson kimono, black updo & gold kanzashi",           "Poised traditional beauty with classic Ginza grace.",    new Color(0.56f, 0.10f, 0.18f), new Color(0.06f, 0.06f, 0.08f), 62, 76, 50, 48, 74, 58, 74, 76, "arch_h31"),
+                R("r29", "Xinyi (Suzhou)",      RecruitTier.Gold,   4, 79, 126000, "Emerald kimono, silver kanzashi & jade drops",         "Serene silk-weaver's daughter with magnetic elegance.",  new Color(0.12f, 0.40f, 0.22f), new Color(0.06f, 0.06f, 0.08f), 62, 78, 52, 50, 76, 60, 76, 76, "arch_h34"),
+                R("r30", "Maeve (Dublin)",      RecruitTier.Gold,   4, 79, 134000, "Cobalt kimono, auburn side braid & pearl studs",       "Striking Celtic-Kyoto fusion beauty with sharp wit.",    new Color(0.16f, 0.22f, 0.44f), new Color(0.62f, 0.24f, 0.12f), 64, 76, 54, 60, 76, 66, 74, 74, "arch_h35"),
+                R("r31", "Valentina (Milan)",   RecruitTier.Gold,   4, 80, 145000, "Crimson off-shoulder gown, chestnut waves & rubies",   "Sultry runway stunner who commands every VIP table.",    new Color(0.64f, 0.08f, 0.16f), new Color(0.36f, 0.18f, 0.10f), 78, 76, 52, 54, 74, 72, 72, 72, "arch_h16"),
+                R("r32", "Reina (Yokohama)",    RecruitTier.Gold,   4, 81, 155000, "Wine off-shoulder gown, black waves & gold choker",    "Confident lounge queen who closes huge champagne.",     new Color(0.46f, 0.06f, 0.16f), new Color(0.06f, 0.06f, 0.08f), 78, 78, 50, 56, 76, 74, 74, 74, "arch_h17"),
+                R("r33", "Isabela (CDMX)",      RecruitTier.Gold,   4, 82, 165000, "Royal-violet gown, auburn side braid & silver drops",  "Passionate, glamorous conversationalist with huge heart.",new Color(0.44f, 0.14f, 0.60f), new Color(0.56f, 0.24f, 0.14f), 76, 78, 56, 62, 78, 76, 78, 74, "arch_h18"),
+                R("r34", "Jiwon (Daegu)",       RecruitTier.Gold,   4, 82, 175000, "Sapphire off-shoulder gown, platinum waves & choker",  "Cool luxury model with flawless Beauty & Style.",        new Color(0.14f, 0.28f, 0.72f), new Color(0.84f, 0.86f, 0.94f), 76, 80, 58, 56, 78, 74, 74, 78, "arch_h19"),
+                R("r35", "Simone (Montreal)",   RecruitTier.Gold,   5, 83, 185000, "Ruby off-shoulder gown, gold headband & pearl choker", "Velvet-voiced jazz diva adored by Mega-Rich VIPs.",      new Color(0.56f, 0.08f, 0.14f), new Color(0.06f, 0.06f, 0.08f), 80, 80, 54, 60, 80, 76, 78, 76, "arch_h20"),
+                R("r36", "Svetlana (SPb)",      RecruitTier.Gold,   5, 84, 200000, "Midnight-navy slit gown, platinum bun & silver drops", "Statuesque ballet alumna with icy aristocratic poise.",  new Color(0.08f, 0.12f, 0.30f), new Color(0.90f, 0.90f, 0.92f), 76, 82, 52, 54, 80, 70, 74, 82, "arch_h11"),
+                R("r37", "Camila (Sao Paulo)",  RecruitTier.Gold,   5, 84, 215000, "Emerald slit gown, chestnut updo, gold band & chain",  "Sun-kissed supermodel who dazzles the entire floor.",    new Color(0.10f, 0.50f, 0.28f), new Color(0.36f, 0.20f, 0.12f), 80, 82, 58, 64, 80, 78, 78, 78, "arch_h12"),
+                R("r38", "Ayaka (Tokyo)",       RecruitTier.Gold,   5, 85, 230000, "Obsidian slit gown, sleek black updo & pearl choker",  "Haughty Ginza legend—second only to Platinum aces.",     new Color(0.12f, 0.12f, 0.16f), new Color(0.06f, 0.06f, 0.08f), 78, 84, 54, 58, 82, 74, 78, 84, "arch_h13"),
+                R("r39", "Nadia (Amman)",       RecruitTier.Gold,   5, 85, 245000, "Champagne slit gown, black side braid & gold hoops",   "Regal diplomat's daughter with captivating presence.",   new Color(0.84f, 0.74f, 0.58f), new Color(0.08f, 0.08f, 0.10f), 78, 84, 56, 60, 84, 76, 80, 82, "arch_h14"),
+                R("r40", "Freya (Stockholm)",   RecruitTier.Gold,   5, 86, 260000, "Forest-emerald slit gown, blonde bun & silver drops",  "Crowned jewel of the non-Platinum roster (Max Cap 86).",new Color(0.08f, 0.38f, 0.24f), new Color(0.92f, 0.84f, 0.56f), 80, 85, 60, 62, 84, 78, 82, 84, "arch_h15"),
             };
         }
 
-        private static RecruitProfile R(string id, string name, RecruitTier tier, int lv, int cost, string outfit, string bio,
+        private static RecruitProfile R(string id, string name, RecruitTier tier, int lv, int maxCap, int cost, string outfit, string bio,
             Color dress, Color hair, int sx, int bt, int ct, int fn, int tk, int pt, int lvStat, int sk, string pKey) =>
             new RecruitProfile
             {
-                id = id, displayName = name, tier = tier, startLevel = lv, hireCost = cost,
+                id = id, displayName = name, tier = tier, startLevel = lv, maxStatCap = maxCap, hireCost = 0, // 0 for testing
                 outfitSummary = outfit, bio = bio, fixedDressColor = dress, fixedHairColor = hair,
                 sexy = sx, beauty = bt, cute = ct, funny = fn,
                 talk = tk, party = pt, love = lvStat, skill = sk, portraitKey = pKey

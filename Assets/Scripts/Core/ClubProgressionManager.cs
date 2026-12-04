@@ -31,6 +31,9 @@ namespace CabaretClub.Core
         public List<RivalLeagueData> leagues = new List<RivalLeagueData>();
         public List<ClubChallenge> challenges = new List<ClubChallenge>();
         public List<VipRegularData> vipRegulars = new List<VipRegularData>();
+        public List<string> recruitedHostessIds = new List<string>();
+
+        public event Action OnGameSaved;
 
         private void Awake()
         {
@@ -159,11 +162,14 @@ namespace CabaretClub.Core
         [Serializable]
         private class SaveBlob
         {
-            public int clubCash, totalFans, endlessWins, bestShiftRecord;
+            public int clubCash, totalFans, shiftsCompleted, endlessWins, bestShiftRecord;
             public List<InventoryItem> inventory;
             public List<ClubUpgradeItem> clubUpgrades;
+            public List<MarketingCampaign> marketing;
+            public List<DistrictPartnership> districts;
             public List<RivalLeagueData> leagues;
             public List<ClubChallenge> challenges;
+            public List<string> recruitedHostessIds;
         }
 
         public void SaveGame()
@@ -172,15 +178,20 @@ namespace CabaretClub.Core
             {
                 clubCash = clubCash,
                 totalFans = totalFans,
+                shiftsCompleted = shiftsCompleted,
                 endlessWins = endlessWins,
                 bestShiftRecord = bestShiftRecord,
                 inventory = inventory,
                 clubUpgrades = clubUpgrades,
+                marketing = marketing,
+                districts = districts,
                 leagues = leagues,
-                challenges = challenges
+                challenges = challenges,
+                recruitedHostessIds = recruitedHostessIds
             };
             PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(blob));
             PlayerPrefs.Save();
+            OnGameSaved?.Invoke();
         }
 
         public void LoadGame()
@@ -190,12 +201,16 @@ namespace CabaretClub.Core
             if (blob == null) return;
             clubCash = blob.clubCash;
             totalFans = blob.totalFans;
+            shiftsCompleted = blob.shiftsCompleted;
             endlessWins = blob.endlessWins;
             bestShiftRecord = blob.bestShiftRecord;
             if (blob.inventory?.Count > 0) inventory = blob.inventory;
             if (blob.clubUpgrades?.Count > 0) clubUpgrades = blob.clubUpgrades;
+            if (blob.marketing?.Count > 0) marketing = blob.marketing;
+            if (blob.districts?.Count > 0) districts = blob.districts;
             if (blob.leagues?.Count > 0) leagues = blob.leagues;
             if (blob.challenges?.Count > 0) challenges = blob.challenges;
+            if (blob.recruitedHostessIds != null) recruitedHostessIds = blob.recruitedHostessIds;
         }
     }
 }

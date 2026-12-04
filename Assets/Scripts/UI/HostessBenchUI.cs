@@ -92,6 +92,22 @@ namespace CabaretClub.UI
         private void EnsureYakuzaBottomHudGeometry()
         {
             hudGeometryApplied = true;
+            // Ensure all 8 standby slots fit cleanly in the left column without clipping
+            if (TryGetComponent<RectTransform>(out var benchRt))
+            {
+                benchRt.anchorMin = new Vector2(0.012f, 0.02f);
+                benchRt.anchorMax = new Vector2(0.098f, 0.90f);
+                benchRt.offsetMin = Vector2.zero; benchRt.offsetMax = Vector2.zero;
+            }
+            if (TryGetComponent<VerticalLayoutGroup>(out var benchVlg))
+            {
+                benchVlg.childControlWidth = true;
+                benchVlg.childControlHeight = true;
+                benchVlg.childForceExpandWidth = true;
+                benchVlg.childForceExpandHeight = true;
+                benchVlg.spacing = 4f;
+                benchVlg.padding = new RectOffset(6, 6, 6, 6);
+            }
             // Match Yakuza 0 exact non-overlapping bottom layout:
             // - Left (0.110..0.370, y:0.02..0.27): SelectedHostessDetail
             // - Center (0.380..0.655): ClubEventLog (y:0.02..0.135 on Floor; hidden on Zoom!)
@@ -264,18 +280,25 @@ namespace CabaretClub.UI
         public void SetHoveredBenchSlot(int slotIndex)
         {
             if (zoomedPopupTable != null || gameManager == null) return;
-            if (slotIndex < 0 || slotIndex >= gameManager.roster.Count) return;
-            hoveredBenchHostess = gameManager.roster[slotIndex];
+            var standby = gameManager.GetActiveStandbyRoster();
+            if (slotIndex < 0 || slotIndex >= standby.Count) return;
+            hoveredBenchHostess = standby[slotIndex];
         }
 
         public void ClearHoveredBenchSlot(int slotIndex)
         {
-            if (gameManager == null || slotIndex < 0 || slotIndex >= gameManager.roster.Count)
+            if (gameManager == null)
             {
                 hoveredBenchHostess = null;
                 return;
             }
-            if (hoveredBenchHostess == gameManager.roster[slotIndex])
+            var standby = gameManager.GetActiveStandbyRoster();
+            if (slotIndex < 0 || slotIndex >= standby.Count)
+            {
+                hoveredBenchHostess = null;
+                return;
+            }
+            if (hoveredBenchHostess == standby[slotIndex])
                 hoveredBenchHostess = null;
         }
 
@@ -434,11 +457,12 @@ namespace CabaretClub.UI
         public void RefreshBenchBindings()
         {
             if (gameManager == null) return;
+            var standby = gameManager.GetActiveStandbyRoster();
 
             for (int i = 0; i < benchSlots.Count; i++)
             {
                 HostessBenchSlot slot = benchSlots[i];
-                bool hasHostess = i < gameManager.roster.Count;
+                bool hasHostess = i < standby.Count;
 
                 if (slot.selectButton != null)
                 {
@@ -446,7 +470,7 @@ namespace CabaretClub.UI
                     slot.selectButton.onClick.RemoveAllListeners();
                     if (hasHostess)
                     {
-                        HostessData hostess = gameManager.roster[i];
+                        HostessData hostess = standby[i];
                         slot.selectButton.onClick.AddListener(() => SelectHostess(hostess));
                         var dragHandler = slot.selectButton.GetComponent<BenchSlotDragHandler>();
                         if (dragHandler == null)
@@ -485,10 +509,11 @@ namespace CabaretClub.UI
                 EnsureYakuzaBottomHudGeometry();
             }
 
-            for (int i = 0; i < benchSlots.Count && i < gameManager.roster.Count; i++)
+            var standby = gameManager.GetActiveStandbyRoster();
+            for (int i = 0; i < benchSlots.Count && i < standby.Count; i++)
             {
                 HostessBenchSlot slot = benchSlots[i];
-                HostessData hostess = gameManager.roster[i];
+                HostessData hostess = standby[i];
                 int assignedTableNum = GetAssignedTableNumber(hostess);
                 bool isBusy = assignedTableNum > 0;
                 bool isResting = !isBusy && hostess.currentStamina <= 10f;

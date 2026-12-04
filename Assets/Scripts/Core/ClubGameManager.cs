@@ -109,7 +109,10 @@ namespace CabaretClub.Core
                 OnClubLogMessage?.Invoke(msg);
         }
 
+        public const int MaxStandbyLineup = 8;
+        public static bool AllRecruitsUnlockedForTesting = true;
         public List<HostessData> roster = new List<HostessData>();
+        public List<string> activeLineupIds = new List<string>();
         private float spawnTimer = 0f;
 
         public event Action<int> OnRevenueChanged;
@@ -138,6 +141,7 @@ namespace CabaretClub.Core
 
         private void Start()
         {
+            SyncRecruitedHostessesFromProgression();
             cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
             ConfigureActiveTables();
 
@@ -878,7 +882,104 @@ namespace CabaretClub.Core
                 roster = wrapper.hostesses;
                 for (int i = 0; i < roster.Count; i++)
                     roster[i]?.LoadProgressFromPrefs();
+                SyncRecruitedHostessesFromProgression();
             }
+        }
+
+        public void SyncRecruitedHostessesFromProgression()
+        {
+            if (AllRecruitsUnlockedForTesting)
+            {
+                foreach (var p in RecruitRosterCatalog.AllRecruits)
+                {
+                    if (p == null || roster.Exists(h => h != null && h.id == p.id)) continue;
+                    var h = RecruitRosterCatalog.CreateHostessData(p);
+                    h.LoadProgressFromPrefs();
+                    roster.Add(h);
+                }
+            }
+            if (progression != null && progression.recruitedHostessIds != null)
+            {
+                foreach (string recId in progression.recruitedHostessIds)
+                {
+                    if (string.IsNullOrEmpty(recId) || roster.Exists(h => h != null && h.id == recId)) continue;
+                    var profile = RecruitRosterCatalog.FindById(recId);
+                    if (profile != null)
+                    {
+                        var h = RecruitRosterCatalog.CreateHostessData(profile);
+                        h.LoadProgressFromPrefs();
+                        roster.Add(h);
+                    }
+                }
+            }
+            LoadActiveLineupFromPrefs();
+        }
+
+        public void LoadActiveLineupFromPrefs()
+        {
+            activeLineupIds.Clear();
+            string saved = PlayerPrefs.GetString("KOC_ActiveLineup", "");
+            if (!string.IsNullOrEmpty(saved))
+            {
+                foreach (var id in saved.Split(','))
+                {
+                    string tid = id.Trim();
+                    if (!string.IsNullOrEmpty(tid) && roster.Exists(h => h != null && h.id == tid) && !activeLineupIds.Contains(tid))
+                    {
+                        activeLineupIds.Add(tid);
+                        if (activeLineupIds.Count >= MaxStandbyLineup) break;
+                    }
+                }
+            }
+            if (activeLineupIds.Count == 0)
+            {
+                for (int i = 0; i < roster.Count && activeLineupIds.Count < MaxStandbyLineup; i++)
+                    if (roster[i] != null && !activeLineupIds.Contains(roster[i].id))
+                        activeLineupIds.Add(roster[i].id);
+            }
+        }
+
+        public void SaveActiveLineupToPrefs()
+        {
+            PlayerPrefs.SetString("KOC_ActiveLineup", string.Join(",", activeLineupIds));
+            PlayerPrefs.Save();
+        }
+
+        public bool IsInActiveLineup(string id) => !string.IsNullOrEmpty(id) && activeLineupIds.Contains(id);
+
+        public bool ToggleActiveLineup(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            if (activeLineupIds.Contains(id))
+            {
+                activeLineupIds.Remove(id);
+                SaveActiveLineupToPrefs();
+                return true;
+            }
+            if (activeLineupIds.Count >= MaxStandbyLineup) return false;
+            activeLineupIds.Add(id);
+            SaveActiveLineupToPrefs();
+            return true;
+        }
+
+        public bool RemoveFromActiveLineup(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= activeLineupIds.Count) return false;
+            activeLineupIds.RemoveAt(slotIndex);
+            SaveActiveLineupToPrefs();
+            return true;
+        }
+
+        public List<HostessData> GetActiveStandbyRoster()
+        {
+            if (activeLineupIds.Count == 0) LoadActiveLineupFromPrefs();
+            var result = new List<HostessData>(MaxStandbyLineup);
+            for (int i = 0; i < activeLineupIds.Count && result.Count < MaxStandbyLineup; i++)
+            {
+                var h = roster.Find(x => x != null && x.id == activeLineupIds[i]);
+                if (h != null) result.Add(h);
+            }
+            return result;
         }
     }
 }
