@@ -106,7 +106,7 @@ namespace CabaretClub.UI
 
         private static int GetTierOrder(HostessData h) => CabaretMenuChrome.GetRarityCode(h) switch
         {
-            "P" => 0, "G" => 1, "S" => 2, _ => 3
+            "H" => 0, "G" => 1, "S" => 2, _ => 3
         };
 
         private void EnsureRoot()
@@ -180,7 +180,7 @@ namespace CabaretClub.UI
         {
             var left   = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Prepare", 0.035f, 0.270f, "PRE-SHIFT");
             var center = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Cast",    0.278f, 0.720f, "FLOOR LINEUP");
-            var right  = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Status",  0.728f, 0.965f, "OVERALL STATUS");
+            var right  = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Status",  0.728f, 0.965f, "CLUB LINEUP STATUS");
 
             var activeReg = progression != null ? progression.GetSelectedDistrictLeague() : null;
             string[] items = { "TOKYO REGIONS", "SCOUT & HIRE", "BAR & CIGARS", "CLUB UPGRADES", "BOSS BATTLE", "OPEN CLUB" };
@@ -1309,7 +1309,7 @@ namespace CabaretClub.UI
             selectedSlotIdx = Mathf.Clamp(selectedSlotIdx, 0, 7);
             var left   = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Cast",    0.035f, 0.480f, "FLOOR LINEUP");
             var middle = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Profile", 0.488f, 0.720f, null);
-            var right  = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Status",  0.728f, 0.965f, "OVERALL STATUS");
+            var right  = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Status",  0.728f, 0.965f, "CLUB LINEUP STATUS");
 
             var lineup = GetSlotHostessList();
             Draw2x4CastGrid(left, lineup, selectedSlotIdx, slotIdx =>

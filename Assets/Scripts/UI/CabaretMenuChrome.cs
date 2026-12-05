@@ -115,7 +115,7 @@ namespace CabaretClub.UI
         public static string GetRarityCode(HostessData h)
         {
             if (h == null) return "-";
-            if (PlatinumWardrobeCatalog.IsPlatinum(h.id)) return "P";
+            if (PlatinumWardrobeCatalog.IsPlatinum(h.id)) return "H";
             var rec = RecruitRosterCatalog.FindById(h.id);
             if (rec == null) return "B";
             return rec.tier switch { RecruitTier.Gold => "G", RecruitTier.Silver => "S", _ => "B" };
@@ -123,7 +123,7 @@ namespace CabaretClub.UI
 
         public static string GetRarityBanner(HostessData h) => GetRarityCode(h) switch
         {
-            "P" => "HEADLINER HOSTESS",
+            "H" => "HEADLINER HOSTESS",
             "G" => "GOLD HOSTESS",
             "S" => "SILVER HOSTESS",
             _   => "BRONZE HOSTESS"
@@ -131,7 +131,7 @@ namespace CabaretClub.UI
 
         public static Color GetRarityColor(string code) => code switch
         {
-            "P" => new Color(0.92f, 0.96f, 1.00f, 1f),
+            "H" => new Color(0.92f, 0.96f, 1.00f, 1f),
             "G" => new Color(0.96f, 0.78f, 0.26f, 1f),
             "S" => new Color(0.68f, 0.74f, 0.84f, 1f),
             _   => new Color(0.74f, 0.46f, 0.26f, 1f),
@@ -165,7 +165,8 @@ namespace CabaretClub.UI
         public static Sprite GetRankBadgeSprite(string rarityCode)
         {
             string c = string.IsNullOrEmpty(rarityCode) ? "B" : rarityCode.Trim().ToUpperInvariant();
-            if (c != "P" && c != "G" && c != "S" && c != "B") c = "B";
+            if (c == "P") c = "H";
+            if (c != "H" && c != "G" && c != "S" && c != "B") c = "B";
             return Resources.Load<Sprite>($"UI/Icons/Rank_Badge_{c}");
         }
 
