@@ -1016,8 +1016,7 @@ namespace CabaretClub.UI
                 float y0 = y1 - 0.185f;
 
                 string tierReq = (it.id == "tequila" || it.id == "champagne" || it.id == "cuban") ? "MegaRich/VIP"
-                               : (it.id == "sake" || it.id == "wine" || it.id == "clove") ? "Wealthy"
-                               : "Poor/Avg";
+                               : "Wealthy";
                 string tag = !it.unlocked ? $"<color=#FF7788>LOCKED · ¥{it.unlockCost:N0}</color>"
                            : it.stock > 0 ? $"<color=#66FF99>STOCK: {it.stock}/99</color> · <color=#FFD766>¥{it.unitCost * 5:N0}/+5</color>"
                            : $"<color=#FF7788>OUT (0/99)</color> · <color=#FFD766>¥{it.unitCost * 5:N0}/+5</color>";
@@ -1084,10 +1083,10 @@ namespace CabaretClub.UI
                 "wine"      => "Wealthy & Cabinet Minister",
                 "sake"      => "Wealthy & Cabinet Minister",
                 "clove"     => "Wealthy guests",
-                _           => "Poor & Average guests (free starter)"
+                _           => "Wealthy & VIP guests"
             };
             string stockWarn = (!progression.HasWealthyBarStock() && !progression.HasTopShelfBarStock())
-                ? "<color=#FF7788>Warning: No Wealthy/VIP stock! Only Poor & Average spawn.</color>"
+                ? "<color=#FF7788>Warning: No Wealthy/VIP stock! Stock Junmai Sake, Vintage Wine, or Clove Cigars to attract high spenders.</color>"
                 : !progression.HasTopShelfBarStock()
                     ? "<color=#FFD766>Guide: Stock Tequila, Champagne, or Cubans for MegaRich & VIPs!</color>"
                     : "<color=#66FF99>Stock Ready: Wealthy, MegaRich & VIPs can spawn!</color>";

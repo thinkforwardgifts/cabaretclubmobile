@@ -69,12 +69,10 @@ namespace CabaretClub.Core
             {
                 inventory.AddRange(new[]
                 {
-                    new InventoryItem { id="beer",      itemName="Draft Beer",    category="Liquor", unlocked=true,  unlockCost=0,      stock=8, unitCost=1500,  sellPrice=5000 },
                     new InventoryItem { id="sake",      itemName="Junmai Sake",   category="Liquor", unlocked=false, unlockCost=30000,  stock=0, unitCost=4000,  sellPrice=12000 },
                     new InventoryItem { id="wine",      itemName="Vintage Wine",  category="Liquor", unlocked=false, unlockCost=75000,  stock=0, unitCost=8500,  sellPrice=25000 },
                     new InventoryItem { id="tequila",   itemName="Gold Tequila",  category="Liquor", unlocked=false, unlockCost=150000, stock=0, unitCost=15000, sellPrice=45000 },
                     new InventoryItem { id="champagne", itemName="Dom Champagne", category="Liquor", unlocked=false, unlockCost=300000, stock=0, unitCost=28000, sellPrice=90000 },
-                    new InventoryItem { id="cigs",      itemName="Cigarettes",    category="Smokes", unlocked=true,  unlockCost=0,      stock=8, unitCost=1200,  sellPrice=4000 },
                     new InventoryItem { id="clove",     itemName="Clove Cigars",  category="Smokes", unlocked=false, unlockCost=50000,  stock=0, unitCost=5000,  sellPrice=15000 },
                     new InventoryItem { id="cuban",     itemName="Cuban Cigars",  category="Smokes", unlocked=false, unlockCost=180000, stock=0, unitCost=13000, sellPrice=40000 }
                 });
@@ -489,7 +487,7 @@ namespace CabaretClub.Core
                 "Promote in your active Tokyo region (TOKYO REGIONS) to boost fan growth & guest traffic.");
         }
 
-        /// <summary>Posts or clears [STOCK] alerts for any unlocked bar/smoke item (including Draft Beer & Cigarettes) running low (<= 2).</summary>
+        /// <summary>Posts or clears [STOCK] alerts for any unlocked bar/smoke item running low (<= 2).</summary>
         public void CheckLowStockNews()
         {
             if (clubNews == null) clubNews = new List<ClubNewsItem>();
@@ -674,6 +672,7 @@ namespace CabaretClub.Core
             if (!string.IsNullOrEmpty(blob.selectedDistrictId)) selectedDistrictId = blob.selectedDistrictId;
             if (!string.IsNullOrEmpty(blob.activeThemeId)) activeThemeId = blob.activeThemeId;
             if (blob.inventory?.Count > 0) inventory = blob.inventory;
+            inventory.RemoveAll(i => i == null || i.id == "beer" || i.id == "cigs");
             if (blob.clubUpgrades?.Count > 0) clubUpgrades = blob.clubUpgrades;
             if (blob.marketing?.Count > 0) marketing = blob.marketing;
             if (blob.districts?.Count > 0) districts = blob.districts;
@@ -872,7 +871,7 @@ namespace CabaretClub.Core
                 {
                     CustomerTier.VIP or CustomerTier.MegaRich => new[] { "champagne", "tequila", "cuban" },
                     CustomerTier.Wealthy                      => new[] { "wine", "sake", "clove", "champagne", "tequila", "cuban" },
-                    _                                         => new[] { "beer", "cigs" }
+                    _                                         => Array.Empty<string>()
                 }
             };
         }
