@@ -338,6 +338,8 @@ namespace CabaretClub.Floor
                         var vPose = clone.GetComponent<CabaretVrmPoseDriver>();
                         if (vPose == null) vPose = clone.AddComponent<CabaretVrmPoseDriver>();
                         vPose.isHostess = true;
+                        if (modelKey.Contains("Hostess_Plat_"))
+                            vPose.vrmFacingOffsetYaw = 0f;
 
                         chosen = clone.GetComponent<ClubNPCMover>();
                         if (chosen == null) chosen = clone.AddComponent<ClubNPCMover>();
