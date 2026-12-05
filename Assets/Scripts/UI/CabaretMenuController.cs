@@ -668,7 +668,7 @@ namespace CabaretClub.UI
 
             // Header stats strip above the map
             CabaretMenuChrome.MakeTMP(mapPanel,
-                $"<b>Awareness:</b> <color=#00E5FF>{aware}%</color>   ·   <b>Passive Fans:</b> <color=#66FF99>+{passiveFans}/shift</color>   ·   <b>Cadence:</b> {minInt:0.0}–{maxInt:0.0}s   ·   <b>Cash:</b> <color=#FFD766>¥{progression.clubCash:N0}</color>",
+                $"<b>Awareness:</b> <color=#00E5FF>{aware}%</color>   ·   <b>Passive Fans:</b> <color=#66FF99>+{passiveFans}/shift</color>   ·   <b>Cash:</b> <color=#FFD766>¥{progression.clubCash:N0}</color>",
                 15, Color.white, new Vector2(0.04f, 0.852f), new Vector2(0.96f, 0.902f), TextAlignmentOptions.MidlineLeft);
 
             // GTA 6-style dark-neon vector street map container
