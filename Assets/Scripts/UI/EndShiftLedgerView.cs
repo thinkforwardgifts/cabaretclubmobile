@@ -353,7 +353,7 @@ namespace CabaretClub.UI
             if (primaryNavText != null)
                 primaryNavText.text = page == 0 ? "Cast Results  ▶" : "Continue  ✓";
             if (page == 1 && cachedGm != null && cachedGm.lastShiftHostessResults.Count > 0)
-                SelectHostess(selectedCastIdx);
+                SelectHostess(selectedHostessIdx);
         }
 
         private void BindLedger(int bonusDoubled)

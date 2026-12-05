@@ -939,10 +939,9 @@ namespace CabaretClub.Core
                 }
             }
 
-            // Per-hostess & club sales milestone callouts (authentic Classic Cabaret Event Log!) + Level-Up XP Placeholder
+            // Per-hostess & club sales milestone callouts (authentic Classic Cabaret Event Log!)
             if (amount > 0 && table != null && table.assignedHostess != null)
             {
-                table.assignedHostess.AddShiftExperiencePlaceholder(amount);
                 string hid = table.assignedHostess.id;
                 hostessShiftSales.TryGetValue(hid, out int prevSales);
                 int newSales = prevSales + amount;
