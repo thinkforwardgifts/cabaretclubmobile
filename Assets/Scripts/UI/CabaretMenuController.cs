@@ -251,8 +251,8 @@ namespace CabaretClub.UI
 
             if (!string.IsNullOrEmpty(comingSoonNotice))
             {
-                var nTmp = CabaretMenuChrome.MakeTMP(left, $"<color=#FFD766>{comingSoonNotice}</color>", 16, Color.white, new Vector2(0.06f, 0.05f), new Vector2(0.94f, 0.37f), TextAlignmentOptions.Center);
-                nTmp.enableAutoSizing = true; nTmp.fontSizeMin = 14f; nTmp.fontSizeMax = 18f;
+                var nTmp = CabaretMenuChrome.MakeTMP(left, $"<color=#FFD766>{comingSoonNotice}</color>", 16, Color.white, new Vector2(0.06f, 0.19f), new Vector2(0.94f, 0.38f), TextAlignmentOptions.Center);
+                nTmp.enableAutoSizing = true; nTmp.fontSizeMin = 13f; nTmp.fontSizeMax = 17f;
             }
             else if (activeReg != null)
             {
@@ -260,9 +260,28 @@ namespace CabaretClub.UI
                 string rkStr = activeReg.defeated ? "<color=#00FF99>RANK #1 CHAMPION</color>" : $"<color=#FFD766>RANK #{rk}</color> · {activeReg.regionFans}/{activeReg.bossUnlockFans} Fans";
                 ClubProgressionManager.GetLeagueVibePriorities(activeReg, out var pT1, out var pT2, out var pS1, out var pS2);
                 string comboStr = $"<color=#66DDFF>Guests Prefer: {pT1.GetDisplayName()} & {pT2.GetDisplayName()}</color>\n<color=#E8DCE4>Service Focus: {pS1.GetDisplayName()} & {pS2.GetDisplayName()}</color>";
-                var rTmp = CabaretMenuChrome.MakeTMP(left, $"<color=#66FF99>ACTIVE:</color> <b>{activeReg.leagueTitle}</b>\n{rkStr}\n{comboStr}", 16, Color.white, new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.37f), TextAlignmentOptions.Center);
-                rTmp.enableAutoSizing = true; rTmp.fontSizeMin = 14f; rTmp.fontSizeMax = 18f;
+                var rTmp = CabaretMenuChrome.MakeTMP(left, $"<color=#66FF99>ACTIVE:</color> <b>{activeReg.leagueTitle}</b>\n{rkStr}\n{comboStr}", 15, Color.white, new Vector2(0.05f, 0.19f), new Vector2(0.95f, 0.38f), TextAlignmentOptions.Center);
+                rTmp.enableAutoSizing = true; rTmp.fontSizeMin = 13f; rTmp.fontSizeMax = 17f;
             }
+
+            // Current Yen & Diamonds count box at bottom of PRE-SHIFT panel
+            var curBox = new GameObject("CurrencyBox", typeof(RectTransform));
+            curBox.transform.SetParent(left, false);
+            var crt = curBox.GetComponent<RectTransform>();
+            crt.anchorMin = new Vector2(0.06f, 0.03f);
+            crt.anchorMax = new Vector2(0.94f, 0.17f);
+            crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
+            var curImg = curBox.AddComponent<Image>();
+            var boxSp = Resources.Load<Sprite>("UI/Studio_HairlineBox");
+            if (boxSp != null) { curImg.sprite = boxSp; curImg.type = Image.Type.Sliced; curImg.pixelsPerUnitMultiplier = 1f; curImg.color = Color.white; }
+            else curImg.color = new Color(0.05f, 0.04f, 0.06f, 0.85f);
+
+            int yenVal = progression != null ? progression.clubCash : 0;
+            int diaVal = progression != null ? progression.diamonds : 0;
+            CabaretMenuChrome.MakeTMP(curBox.transform, "<color=#CFC6D4>YEN</color>", 14, Color.white, new Vector2(0.08f, 0.52f), new Vector2(0.45f, 0.92f), TextAlignmentOptions.MidlineLeft);
+            CabaretMenuChrome.MakeTMP(curBox.transform, $"<color=#FFD766><b>¥{yenVal:N0}</b></color>", 16, Color.white, new Vector2(0.42f, 0.52f), new Vector2(0.92f, 0.92f), TextAlignmentOptions.MidlineRight);
+            CabaretMenuChrome.MakeTMP(curBox.transform, "<color=#CFC6D4>DIAMONDS</color>", 14, Color.white, new Vector2(0.08f, 0.08f), new Vector2(0.48f, 0.48f), TextAlignmentOptions.MidlineLeft);
+            CabaretMenuChrome.MakeTMP(curBox.transform, $"<color=#66DDFF><b>◆ {diaVal:N0}</b></color>", 16, Color.white, new Vector2(0.48f, 0.08f), new Vector2(0.92f, 0.48f), TextAlignmentOptions.MidlineRight);
 
             var lineupSlots = GetSlotHostessList();
             DrawClubNewsBox(center);
