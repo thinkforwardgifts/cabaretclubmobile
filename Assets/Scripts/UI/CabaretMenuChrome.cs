@@ -378,7 +378,7 @@ namespace CabaretClub.UI
         public static void BuildHoverStatsContent(RectTransform parent, HostessData h)
         {
             for (int i = parent.childCount - 1; i >= 0; i--)
-                Object.Destroy(parent.GetChild(i).gameObject);
+                UnityEngine.Object.Destroy(parent.GetChild(i).gameObject);
             if (h == null) return;
 
             var (smCol, smSym) = GetSmiley(h);
