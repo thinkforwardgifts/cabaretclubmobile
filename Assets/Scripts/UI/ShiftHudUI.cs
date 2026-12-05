@@ -528,7 +528,7 @@ namespace CabaretClub.UI
 
                 var kickerRt = CreateUIObject(feverSlashBanner.transform, "FeverKickerTxt", new Vector2(0.18f, 0.74f), new Vector2(0.82f, 0.92f));
                 var kicker = kickerRt.gameObject.AddComponent<TextMeshProUGUI>();
-                kicker.text = "CABARET CLIMAX";
+                kicker.text = "VIP SHOWTIME";
                 kicker.fontSize = 18f;
                 kicker.characterSpacing = 6f;
                 kicker.alignment = TextAlignmentOptions.Center;

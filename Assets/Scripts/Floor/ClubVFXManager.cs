@@ -321,8 +321,12 @@ namespace CabaretClub.Floor
             var bVel = psBills.velocityOverLifetime;
             bVel.enabled = true;
             bVel.space = ParticleSystemSimulationSpace.Local;
+            bVel.orbitalX = new ParticleSystem.MinMaxCurve(0f, 0f);
             bVel.orbitalY = new ParticleSystem.MinMaxCurve(2.4f, 3.4f);
+            bVel.orbitalZ = new ParticleSystem.MinMaxCurve(0f, 0f);
+            bVel.x = new ParticleSystem.MinMaxCurve(0f, 0f);
             bVel.y = new ParticleSystem.MinMaxCurve(0.55f, 0.95f);
+            bVel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
             bVel.radial = new ParticleSystem.MinMaxCurve(-0.15f, 0.22f);
 
             var bRot = psBills.rotationOverLifetime;
@@ -375,8 +379,12 @@ namespace CabaretClub.Floor
             var cVel = psCoins.velocityOverLifetime;
             cVel.enabled = true;
             cVel.space = ParticleSystemSimulationSpace.Local;
+            cVel.orbitalX = new ParticleSystem.MinMaxCurve(0f, 0f);
             cVel.orbitalY = new ParticleSystem.MinMaxCurve(-3.6f, -2.5f);
+            cVel.orbitalZ = new ParticleSystem.MinMaxCurve(0f, 0f);
+            cVel.x = new ParticleSystem.MinMaxCurve(0f, 0f);
             cVel.y = new ParticleSystem.MinMaxCurve(0.65f, 1.15f);
+            cVel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
 
             var cRot = psCoins.rotationOverLifetime;
             cRot.enabled = true;

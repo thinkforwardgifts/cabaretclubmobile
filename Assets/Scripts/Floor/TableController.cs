@@ -396,16 +396,19 @@ namespace CabaretClub.Floor
                 sessionTimer += deltaTime;
                 bool tableFever = isFeverActive && isInFever;
 
-                // Fever pauses HP drain & resets Trouble; otherwise drain scales with Match Quality & Guest Tier!
+                // Champagne Time pauses HP drain for all working hostesses; targeted tables also heal & reset Trouble.
                 if (assignedHostess != null)
                 {
-                    if (tableFever)
+                    if (isFeverActive)
                     {
-                        float healRate = feverLevel >= 3 ? 4.0f : feverLevel == 2 ? 2.0f : 0f;
-                        if (healRate > 0f)
-                            assignedHostess.currentStamina = Mathf.Min(assignedHostess.maxStamina, assignedHostess.currentStamina + deltaTime * healRate);
-                        customerMood = Mathf.Min(100f, customerMood + deltaTime * 6f);
-                        troubleMeter = 0f;
+                        if (tableFever)
+                        {
+                            float healRate = feverLevel >= 3 ? 4.0f : feverLevel == 2 ? 2.0f : 0f;
+                            if (healRate > 0f)
+                                assignedHostess.currentStamina = Mathf.Min(assignedHostess.maxStamina, assignedHostess.currentStamina + deltaTime * healRate);
+                            customerMood = Mathf.Min(100f, customerMood + deltaTime * 6f);
+                            troubleMeter = 0f;
+                        }
                     }
                     else
                     {

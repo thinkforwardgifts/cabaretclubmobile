@@ -22,8 +22,12 @@ namespace CabaretClub.UI
         public void OnBeginDrag(PointerEventData eventData)
         {
             if (HostessDragDropController.Instance == null || benchUI == null || benchUI.gameManager == null) return;
-            if (slotIndex < 0 || slotIndex >= benchUI.gameManager.roster.Count) return;
-            HostessDragDropController.Instance.BeginDragFromBench(benchUI.gameManager.roster[slotIndex], slotIndex, eventData.position);
+            var standby = benchUI.gameManager.GetActiveStandbyRoster();
+            if (slotIndex < 0 || slotIndex >= standby.Count) return;
+            var hostess = standby[slotIndex];
+            if (hostess == null) return;
+            int rosterIdx = benchUI.gameManager.roster != null ? benchUI.gameManager.roster.IndexOf(hostess) : slotIndex;
+            HostessDragDropController.Instance.BeginDragFromBench(hostess, Mathf.Max(0, rosterIdx), eventData.position);
         }
 
         public void OnDrag(PointerEventData eventData)
