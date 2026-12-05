@@ -224,39 +224,81 @@ namespace CabaretClub.UI
 
         public static void ApplyFrameAndCrest(Image portraitImg, string rarityCode, Color rCol)
         {
-            if (portraitImg == null) return;
-            Transform pt = portraitImg.transform;
+            if (portraitImg == null || portraitImg.transform.parent == null) return;
+            RectTransform prt = portraitImg.rectTransform;
+            Transform hostParent = prt.parent;
+            int pid = prt.GetInstanceID();
+            string frameName = $"PortraitFrame_{pid}";
+            string crestName = $"RankCrest_{pid}";
             Color frameTint = Color.Lerp(Color.white, rCol, 0.35f);
+
+            var fTf = hostParent.Find(frameName);
+            bool firstAttach = (fTf == null);
 
             var frameSp = GetPortraitFrameSprite();
             if (frameSp != null)
             {
-                var fTf = pt.Find("PortraitFrame");
-                GameObject fGo = fTf != null ? fTf.gameObject : new GameObject("PortraitFrame", typeof(RectTransform), typeof(Image));
-                if (fTf == null) fGo.transform.SetParent(pt, false);
-                var frt = fGo.GetComponent<RectTransform>();
-                // Expand frame slightly beyond portrait bounds so every character sits neatly inside the filigree window
-                frt.anchorMin = new Vector2(-0.08f, -0.06f);
-                frt.anchorMax = new Vector2(1.08f, 1.06f);
-                frt.offsetMin = Vector2.zero; frt.offsetMax = Vector2.zero;
+                GameObject fGo = fTf != null ? fTf.gameObject : new GameObject(frameName, typeof(RectTransform), typeof(Image));
+                if (fTf == null)
+                {
+                    fGo.transform.SetParent(hostParent, false);
+                    var frt = fGo.GetComponent<RectTransform>();
+                    frt.anchorMin = prt.anchorMin;
+                    frt.anchorMax = prt.anchorMax;
+                    frt.offsetMin = prt.offsetMin;
+                    frt.offsetMax = prt.offsetMax;
+                    frt.anchoredPosition = prt.anchoredPosition;
+                    frt.sizeDelta = prt.sizeDelta;
+                }
                 var fImg = fGo.GetComponent<Image>();
                 fImg.sprite = frameSp;
                 fImg.color = frameTint;
                 fImg.preserveAspect = false;
                 fImg.raycastTarget = false;
+                fGo.transform.SetSiblingIndex(prt.GetSiblingIndex() + 1);
+            }
+
+            // Shrink the portrait image once so the character sits cleanly inside the frame window
+            if (firstAttach)
+            {
+                Vector2 span = prt.anchorMax - prt.anchorMin;
+                if (span.x > 0.01f && span.y > 0.01f)
+                {
+                    prt.anchorMin += new Vector2(span.x * 0.11f, span.y * 0.08f);
+                    prt.anchorMax -= new Vector2(span.x * 0.11f, span.y * 0.08f);
+                }
+                else
+                {
+                    prt.sizeDelta *= 0.80f;
+                }
             }
 
             var crestSp = GetRankBadgeSprite(rarityCode);
             if (crestSp != null)
             {
-                var cTf = pt.Find("RankCrest");
-                GameObject cGo = cTf != null ? cTf.gameObject : new GameObject("RankCrest", typeof(RectTransform), typeof(Image));
-                if (cTf == null) cGo.transform.SetParent(pt, false);
-                var crt = cGo.GetComponent<RectTransform>();
-                // Overlapping top-left corner of the portrait frame
-                crt.anchorMin = new Vector2(-0.08f, 0.70f);
-                crt.anchorMax = new Vector2(0.30f, 1.08f);
-                crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
+                var cTf = hostParent.Find(crestName);
+                GameObject cGo = cTf != null ? cTf.gameObject : new GameObject(crestName, typeof(RectTransform), typeof(Image));
+                if (cTf == null)
+                {
+                    cGo.transform.SetParent(hostParent, false);
+                    var fRect = hostParent.Find(frameName) as RectTransform ?? prt;
+                    Vector2 fMin = fRect.anchorMin;
+                    Vector2 fMax = fRect.anchorMax;
+                    Vector2 fSpan = fMax - fMin;
+                    var crt = cGo.GetComponent<RectTransform>();
+                    if (fSpan.x > 0.01f && fSpan.y > 0.01f)
+                    {
+                        crt.anchorMin = new Vector2(fMin.x - fSpan.x * 0.08f, fMax.y - fSpan.y * 0.30f);
+                        crt.anchorMax = new Vector2(fMin.x + fSpan.x * 0.30f, fMax.y + fSpan.y * 0.08f);
+                        crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
+                    }
+                    else
+                    {
+                        crt.anchorMin = fRect.anchorMin; crt.anchorMax = fRect.anchorMax;
+                        crt.sizeDelta = fRect.sizeDelta * 0.36f;
+                        crt.anchoredPosition = fRect.anchoredPosition + new Vector2(-fRect.sizeDelta.x * 0.36f, fRect.sizeDelta.y * 0.36f);
+                    }
+                }
                 var cImg = cGo.GetComponent<Image>();
                 cImg.sprite = crestSp;
                 cImg.color = Color.white;
