@@ -436,13 +436,8 @@ namespace CabaretClub.UI
                     serviceHeaderText.gameObject.SetActive(true);
                     if (feverActive)
                     {
-                        serviceHeaderText.text = "★ SHOWTIME SHIELD ★";
+                        serviceHeaderText.text = "★ CHAMPAGNE TIME ★";
                         serviceHeaderText.color = new Color(0.18f, 0.08f, 0.02f, 1f);
-                    }
-                    else if (cachedGm != null && cachedGm.isFeverActive && hasHostess)
-                    {
-                        serviceHeaderText.text = $"UNPROTECTED · {table.currentCustomer.preferredService.GetDisplayName().ToUpper()}";
-                        serviceHeaderText.color = new Color(1f, 0.80f, 0.82f, 1f);
                     }
                     else
                     {
