@@ -37,7 +37,7 @@ namespace CabaretClub.Floor
                                   : (sm.HasProperty("baseColorFactor") ? sm.GetColor("baseColorFactor") : Color.white));
                     if (mainTex == null && baseCol == Color.white)
                     {
-                        if (mn.Contains("bodyskin") || rn.Contains("body_skin"))
+                        if (mn.Contains("skin") || rn.Contains("body_skin"))
                             baseCol = new Color(0.98f, 0.87f, 0.80f, 1f);
                         else if (mn.Contains("shoemat"))
                             baseCol = new Color(0.14f, 0.12f, 0.15f, 1f);
