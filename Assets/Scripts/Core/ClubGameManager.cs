@@ -112,6 +112,14 @@ namespace CabaretClub.Core
             hostessWorkSeconds.TryGetValue(hostessId, out float cur);
             hostessWorkSeconds[hostessId] = cur + seconds;
         }
+
+        public void AddCheckoutFans(int fans)
+        {
+            if (fans <= 0 || progression == null) return;
+            progression.totalFans += fans;
+            var reg = IsValidRival(activeRival) ? activeRival : progression.GetSelectedDistrictLeague();
+            if (reg != null) reg.regionFans += fans;
+        }
         private float closingSequenceTimer = 0f;
 
         /// <summary>True only for genuine Boss/Rival League encounters (ignores Unity-serialized empty RivalLeagueData instances).</summary>

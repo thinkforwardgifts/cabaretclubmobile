@@ -337,8 +337,7 @@ namespace CabaretClub.UI
                 int expCost = currentTable.GetCheckoutGiftCost(expensive: true);
                 int fans = currentTable.GetCheckoutGiftFanGain(expensive: true);
                 int net = Mathf.RoundToInt(currentTable.EstimateCurrentBill() * 1.20f) - expCost;
-                if (gameManager != null && gameManager.progression != null)
-                    gameManager.progression.totalFans += fans;
+                gameManager?.AddCheckoutFans(fans);
                 currentTable.FinalizeCheckout(1.20f, expCost, ClubGameManager.ShiftExpenseCategory.GuestGift);
                 string netTxt = net >= 0 ? $"+¥{net:N0} Net" : $"-¥{Mathf.Abs(net):N0} Net";
                 ShowOutcomeAndClose(
@@ -360,8 +359,7 @@ namespace CabaretClub.UI
                 int fans = currentTable.GetCheckoutGiftFanGain(expensive: false);
                 int net = Mathf.RoundToInt(currentTable.EstimateCurrentBill() * 1.15f) - giftFee;
                 currentTable.customerMood = Mathf.Clamp(currentTable.customerMood + 25f, 0f, 100f);
-                if (gameManager != null && gameManager.progression != null)
-                    gameManager.progression.totalFans += fans;
+                gameManager?.AddCheckoutFans(fans);
                 currentTable.FinalizeCheckout(1.15f, giftFee, ClubGameManager.ShiftExpenseCategory.GuestGift);
                 string netTxt = net >= 0 ? $"+¥{net:N0} Net" : $"-¥{Mathf.Abs(net):N0} Net";
                 ShowOutcomeAndClose(
@@ -378,8 +376,7 @@ namespace CabaretClub.UI
                     currentTable.assignedHostess.currentStamina = Mathf.Min(
                         currentTable.assignedHostess.maxStamina,
                         currentTable.assignedHostess.currentStamina + 5f);
-                if (gameManager != null && gameManager.progression != null)
-                    gameManager.progression.totalFans += 12;
+                gameManager?.AddCheckoutFans(12);
                 currentTable.FinalizeCheckout(1.05f);
                 ShowOutcomeAndClose(
                     "Gracious send-off!",
@@ -398,8 +395,7 @@ namespace CabaretClub.UI
                 // Tier 1: Thank you. (Ends session immediately, +5 Fans if happy, 1.0x bill, no free HP heal)
                 int paid = Mathf.Max(0, currentTable.EstimateCurrentBill());
                 bool gotFans = currentTable.customerMood >= 60f;
-                if (gotFans && gameManager != null && gameManager.progression != null)
-                    gameManager.progression.totalFans += 5;
+                if (gotFans) gameManager?.AddCheckoutFans(5);
                 currentTable.FinalizeCheckout(1.0f);
                 ShowOutcomeAndClose(
                     "Guest left satisfied.",
