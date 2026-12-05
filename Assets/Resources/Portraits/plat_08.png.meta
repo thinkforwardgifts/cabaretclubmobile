@@ -3,8 +3,8 @@ guid: ff831dc37f134d14b91c658458ae6f25
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 604903713814021962
-    second: plat_08_0
+      213: -4210603279101473682
+    second: h1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: plat_08_0
+      name: h1_0
       rect:
         serializedVersion: 2
-        x: 107
-        y: 19
-        width: 298
-        height: 662
+        x: 0
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a47033909bc056800800000000000000
-      internalID: 604903713814021962
+      spriteID: e6ccf0b50aee095c0800000000000000
+      internalID: -4210603279101473682
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      plat_08_0: 604903713814021962
+      h1_0: -4210603279101473682
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
