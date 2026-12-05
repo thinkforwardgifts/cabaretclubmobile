@@ -502,18 +502,19 @@ namespace CabaretClub.UI
                 }
 
                 int tNum = targetTable.tableNumber;
-                int bonusOrder = TableController.GetBonusOrderPayout(targetTable.currentCustomer);
+                float ecoScale = FindAnyObjectByType<ClubGameManager>()?.GetEconomyScale() ?? 0.068f;
+                int bonusOrder = TableController.GetBonusOrderPayout(targetTable.currentCustomer, ecoScale);
 
                 bool isCorrect = targetTable.activeSignal.Value == signal;
                 targetTable.ResolveHandSignal(signal);
 
                 string headline = isCorrect ? "Got a bonus order!" : "Wrong order!";
                 string detail = isCorrect
-                    ? $"<color=#FFE066>+¥{bonusOrder:N0}</color>  ·  <color=#88FFAA>Mood +20</color>  ·  <color=#FF99CC>HP +10</color>  ·  <color=#88DDFF>Showtime +12%</color>"
-                    : "<color=#FF6677>Mood -16</color>  ·  <color=#FF8866>HP -10</color>  ·  <color=#FF4455>Trouble +28%</color>";
+                    ? $"<color=#FFE066>+¥{bonusOrder:N0}</color>  ·  <color=#88FFAA>Mood +20</color>  ·  <color=#88DDFF>Champagne +12%</color>"
+                    : "";
                 string logMsg = isCorrect
                     ? $"<color=#88FFAA>Table No. {tNum}: Bonus order! (+¥{bonusOrder:N0}, Mood +20)</color>"
-                    : $"<color=#FF6677>Table No. {tNum}: Wrong order! (Mood -16, HP -10)</color>";
+                    : $"<color=#FF6677>Table No. {tNum}: Wrong order!</color>";
 
                 FindAnyObjectByType<ClubGameManager>()?.LogClubEvent(logMsg);
                 SetMenuVisibleForHold(false);

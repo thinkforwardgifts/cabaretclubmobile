@@ -316,7 +316,7 @@ namespace CabaretClub.UI
                     TriggerHostessHearts();
                     ShowOutcomeAndClose(
                         "Session extended!",
-                        "<color=#FFE066>+30% Bill Bonus</color>  ·  <color=#FF99CC>New 45s Session</color>  ·  <color=#88FFAA>1 New Signal</color>",
+                        "<color=#FFE066>+30% Bill Bonus</color>  ·  <color=#FF99CC>New 45s Session</color>",
                         new Color(1f, 0.90f, 0.45f),
                         $"<color=#88FFAA>Table No. {tNum}: Guest extended session! (+30% bill bonus)</color>");
                 }
@@ -395,21 +395,17 @@ namespace CabaretClub.UI
             int tNum = currentTable.tableNumber;
             if (!isTier2SendOff)
             {
-                // Tier 1: Thank you. (Ends session immediately: +10 Hostess HP, +5 Fans if happy, 1.0x bill)
+                // Tier 1: Thank you. (Ends session immediately, +5 Fans if happy, 1.0x bill, no free HP heal)
                 int paid = Mathf.Max(0, currentTable.EstimateCurrentBill());
-                if (currentTable.assignedHostess != null)
-                    currentTable.assignedHostess.currentStamina = Mathf.Min(
-                        currentTable.assignedHostess.maxStamina,
-                        currentTable.assignedHostess.currentStamina + 10f);
                 bool gotFans = currentTable.customerMood >= 60f;
                 if (gotFans && gameManager != null && gameManager.progression != null)
                     gameManager.progression.totalFans += 5;
                 currentTable.FinalizeCheckout(1.0f);
                 ShowOutcomeAndClose(
                     "Guest left satisfied.",
-                    $"<color=#FFE066>+¥{paid:N0}</color>  ·  <color=#FF99CC>Girl HP +10</color>{(gotFans ? "  ·  <color=#88DDFF>+5 Fans</color>" : "")}",
+                    $"<color=#FFE066>+¥{paid:N0}</color>{(gotFans ? "  ·  <color=#88DDFF>+5 Fans</color>" : "")}",
                     new Color(1f, 0.94f, 0.78f),
-                    $"Table No. {tNum}: Checkout complete (+¥{paid:N0}, Girl HP +10).");
+                    $"Table No. {tNum}: Checkout complete (+¥{paid:N0}).");
             }
             else
             {

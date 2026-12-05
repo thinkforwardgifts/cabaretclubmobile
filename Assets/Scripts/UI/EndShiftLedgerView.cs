@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -56,6 +57,8 @@ namespace CabaretClub.UI
         private TMP_Text profLvText;
         private TMP_Text profSalesText;
         private TMP_Text profXpText;
+        private Image profXpFill;
+        private Coroutine animRoutine;
         private readonly List<(Image fill, TMP_Text valText)> profStatBars = new List<(Image, TMP_Text)>();
         private readonly List<TMP_Text> profLookRanks = new List<TMP_Text>();
 
@@ -215,7 +218,7 @@ namespace CabaretClub.UI
                 new Color(0.24f, 0.04f, 0.17f, 0.97f), "UI/Studio_HairlineBox");
             var castPill = MakeImage("CastPill", castPanel.transform, new Vector2(0.05f, 0.885f), new Vector2(0.95f, 0.965f),
                 new Color(0.56f, 0.08f, 0.30f, 0.98f), "UI/Studio_SelectedRow");
-            MakeText(castPill.transform, "CastTitle", "Stable Upgrades & Cast Sales", 20, Color.white,
+            MakeText(castPill.transform, "CastTitle", "Cast Results & Level-Up", 20, Color.white,
                 Vector2.zero, Vector2.one, TextAlignmentOptions.Center, FontStyles.Bold);
             castListContent = MakeRect("CastListArea", castPanel.transform, new Vector2(0.035f, 0.03f), new Vector2(0.965f, 0.865f)).GetComponent<RectTransform>();
 
@@ -239,7 +242,13 @@ namespace CabaretClub.UI
             profSalesText = MakeText(profPanel.transform, "ProfSales", "Sales: ¥0", 19, new Color(0.94f, 0.94f, 0.98f),
                 new Vector2(0.41f, 0.62f), new Vector2(0.95f, 0.70f), TextAlignmentOptions.Left, FontStyles.Normal);
             profXpText = MakeText(profPanel.transform, "ProfXp", "XP: 0 / 100", 15, new Color(0.78f, 0.88f, 1f),
-                new Vector2(0.41f, 0.55f), new Vector2(0.95f, 0.62f), TextAlignmentOptions.Left, FontStyles.Normal);
+                new Vector2(0.41f, 0.56f), new Vector2(0.95f, 0.62f), TextAlignmentOptions.Left, FontStyles.Normal);
+            var xpTrack = MakeImage("Track_XP", profPanel.transform, new Vector2(0.41f, 0.535f), new Vector2(0.95f, 0.558f),
+                new Color(0.09f, 0.05f, 0.11f, 0.95f), "UI/Studio_GaugeTrack");
+            var xpFillGo = MakeImage("Fill_XP", xpTrack.transform, Vector2.zero, new Vector2(0f, 1f),
+                new Color(0.98f, 0.82f, 0.24f), "UI/Studio_GaugeFill");
+            profXpFill = xpFillGo.GetComponent<Image>();
+            profXpFill.type = Image.Type.Simple;
 
             // 5 Colored Ability Progress Bars matching Classic Cabaret
             string[] statLabels = { "HP", "BANTER", "ENERGY", "ROMANCE", "SERVICE" };
@@ -342,7 +351,9 @@ namespace CabaretClub.UI
                 pnRt.offsetMin = Vector2.zero; pnRt.offsetMax = Vector2.zero;
             }
             if (primaryNavText != null)
-                primaryNavText.text = page == 0 ? "Complete Session  ▶" : "Continue  ✓";
+                primaryNavText.text = page == 0 ? "Cast Results  ▶" : "Continue  ✓";
+            if (page == 1 && cachedGm != null && cachedGm.lastShiftHostessResults.Count > 0)
+                SelectHostess(selectedCastIdx);
         }
 
         private void BindLedger(int bonusDoubled)
@@ -519,15 +530,20 @@ namespace CabaretClub.UI
                     : $"Lv. {r.newLevel}";
 
             if (profSalesText != null) profSalesText.text = $"Shift Sales: ¥{r.sales:N0}";
+            int maxLv = h != null ? h.MaxLevel : 30;
             if (profXpText != null)
-                profXpText.text = r.newLevel >= 30 ? "MAX LEVEL" : $"Next Lv XP: {r.xpAfter} / {r.xpNeeded}";
+                profXpText.text = r.newLevel >= maxLv ? "MAX LEVEL" : $"Next Lv XP: {r.xpAfter} / {r.xpNeeded}";
 
-            // Ability bars: HP, TALK, PARTY, LOVE, SKILL
-            SetBarRow(0, r.maxHpAfter / 180f, Mathf.RoundToInt(r.maxHpAfter), Mathf.RoundToInt(r.maxHpAfter - r.maxHpBefore));
-            SetBarRow(1, r.talkAfter / 100f,  r.talkAfter,  r.talkAfter  - r.talkBefore);
-            SetBarRow(2, r.partyAfter / 100f, r.partyAfter, r.partyAfter - r.partyBefore);
-            SetBarRow(3, r.loveAfter / 100f,  r.loveAfter,  r.loveAfter  - r.loveBefore);
-            SetBarRow(4, r.skillAfter / 100f, r.skillAfter, r.skillAfter - r.skillBefore);
+            var runner = modalRoot != null ? modalRoot.GetComponentInParent<MonoBehaviour>() : null;
+            if (runner != null && modalRoot.activeInHierarchy && currentPage == 1)
+            {
+                if (animRoutine != null) runner.StopCoroutine(animRoutine);
+                animRoutine = runner.StartCoroutine(AnimateProfileRoutine(r, maxLv));
+            }
+            else
+            {
+                ApplyFinalProfileState(r, maxLv);
+            }
 
             // Look ranks: Sexy / Beauty / Cute / Funny
             AppealTrait[] traits = { AppealTrait.Sexy, AppealTrait.Beauty, AppealTrait.Cute, AppealTrait.Funny };
@@ -541,6 +557,78 @@ namespace CabaretClub.UI
                                         : sym == "▲" ? new Color(0.945f, 0.769f, 0.059f)
                                         :              new Color(0.906f, 0.298f, 0.235f);
             }
+        }
+
+        private void ApplyFinalProfileState(ClubGameManager.ShiftHostessResult r, int maxLv)
+        {
+            if (profXpFill != null)
+            {
+                float xpRatio = r.newLevel >= maxLv ? 1f : (r.xpNeeded > 0 ? Mathf.Clamp01(r.xpAfter / (float)r.xpNeeded) : 0f);
+                profXpFill.rectTransform.anchorMax = new Vector2(xpRatio, 1f);
+            }
+            SetBarRow(0, r.maxHpAfter / 180f, Mathf.RoundToInt(r.maxHpAfter), Mathf.RoundToInt(r.maxHpAfter - r.maxHpBefore));
+            SetBarRow(1, r.talkAfter / 100f,  r.talkAfter,  r.talkAfter  - r.talkBefore);
+            SetBarRow(2, r.partyAfter / 100f, r.partyAfter, r.partyAfter - r.partyBefore);
+            SetBarRow(3, r.loveAfter / 100f,  r.loveAfter,  r.loveAfter  - r.loveBefore);
+            SetBarRow(4, r.skillAfter / 100f, r.skillAfter, r.skillAfter - r.skillBefore);
+        }
+
+        private IEnumerator AnimateProfileRoutine(ClubGameManager.ShiftHostessResult r, int maxLv)
+        {
+            bool leveled = r.newLevel > r.prevLevel;
+            float startXp = r.xpNeededBefore > 0 ? Mathf.Clamp01(r.xpBefore / (float)r.xpNeededBefore) : 0f;
+            float endXp = r.newLevel >= maxLv ? 1f : (r.xpNeeded > 0 ? Mathf.Clamp01(r.xpAfter / (float)r.xpNeeded) : 0f);
+
+            // Start stat bars at BEFORE values; they only move if a level-up happens!
+            SetBarRow(0, r.maxHpBefore / 180f, Mathf.RoundToInt(r.maxHpBefore), 0);
+            SetBarRow(1, r.talkBefore / 100f,  r.talkBefore,  0);
+            SetBarRow(2, r.partyBefore / 100f, r.partyBefore, 0);
+            SetBarRow(3, r.loveBefore / 100f,  r.loveBefore,  0);
+            SetBarRow(4, r.skillBefore / 100f, r.skillBefore, 0);
+            if (profLvText != null) profLvText.text = $"Lv. {r.prevLevel}";
+
+            // 1. Animate XP bar
+            float xpDur = 0.55f;
+            float elapsed = 0f;
+            float targetSpan = leveled ? ((r.newLevel - r.prevLevel) + endXp - startXp) : Mathf.Max(0f, endXp - startXp);
+            while (elapsed < xpDur)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / xpDur));
+                float cur = startXp + targetSpan * u;
+                float frac = cur >= 1f && leveled ? (cur % 1f) : Mathf.Clamp01(cur);
+                if (r.newLevel >= maxLv && u >= 0.99f) frac = 1f;
+                if (profXpFill != null) profXpFill.rectTransform.anchorMax = new Vector2(frac, 1f);
+                yield return null;
+            }
+            if (profXpFill != null) profXpFill.rectTransform.anchorMax = new Vector2(endXp, 1f);
+
+            // 2. LEVEL UP flash, then animate all 5 stat bars together!
+            if (leveled)
+            {
+                if (profLvText != null)
+                    profLvText.text = $"<color=#FFE066>★ LEVEL UP! ★</color>  Lv. {r.prevLevel} → <color=#66FFAA>Lv. {r.newLevel}</color>";
+
+                float barDur = 0.55f;
+                float bElapsed = 0f;
+                while (bElapsed < barDur)
+                {
+                    bElapsed += Time.unscaledDeltaTime;
+                    float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(bElapsed / barDur));
+                    float hpCur = Mathf.Lerp(r.maxHpBefore, r.maxHpAfter, u);
+                    int tCur = Mathf.RoundToInt(Mathf.Lerp(r.talkBefore,  r.talkAfter,  u));
+                    int pCur = Mathf.RoundToInt(Mathf.Lerp(r.partyBefore, r.partyAfter, u));
+                    int lCur = Mathf.RoundToInt(Mathf.Lerp(r.loveBefore,  r.loveAfter,  u));
+                    int sCur = Mathf.RoundToInt(Mathf.Lerp(r.skillBefore, r.skillAfter, u));
+                    SetBarRow(0, hpCur / 180f, Mathf.RoundToInt(hpCur), Mathf.RoundToInt(r.maxHpAfter - r.maxHpBefore));
+                    SetBarRow(1, tCur / 100f,  tCur,  r.talkAfter  - r.talkBefore);
+                    SetBarRow(2, pCur / 100f,  pCur,  r.partyAfter - r.partyBefore);
+                    SetBarRow(3, lCur / 100f,  lCur,  r.loveAfter  - r.loveBefore);
+                    SetBarRow(4, sCur / 100f,  sCur,  r.skillAfter - r.skillBefore);
+                    yield return null;
+                }
+            }
+            ApplyFinalProfileState(r, maxLv);
         }
 
         private void SetBarRow(int index, float fillRatio, int currentVal, int gain)

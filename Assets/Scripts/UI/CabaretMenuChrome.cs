@@ -145,26 +145,25 @@ namespace CabaretClub.UI
 
         public static int GetFatigueLevel(HostessData h)
         {
-            if (h == null || string.IsNullOrEmpty(h.id)) return 0;
-            return PlayerPrefs.GetInt($"KOC_Fatigue_{h.id}", 0);
+            if (h == null || h.maxStamina <= 0f) return 0;
+            float ratio = Mathf.Clamp01(h.currentStamina / h.maxStamina);
+            if (ratio < 0.50f) return 2;
+            if (ratio < 0.80f) return 1;
+            return 0;
         }
 
         public static float GetEffectivePreShiftStamina(HostessData h)
         {
             if (h == null || h.maxStamina <= 0f) return 0f;
-            int fat = GetFatigueLevel(h);
-            float fatRatio = fat >= 2 ? 0.65f : fat == 1 ? 0.85f : 1.0f;
-            float fatCap = h.maxStamina * fatRatio;
-            return h.currentStamina > 0f ? Mathf.Min(h.currentStamina, fatCap) : fatCap;
+            return Mathf.Clamp(h.currentStamina, 0f, h.maxStamina);
         }
 
         public static (Color col, string sym) GetSmiley(HostessData h)
         {
             if (h == null || h.maxStamina <= 0f) return (new Color(0.30f, 0.92f, 0.36f), "RESTED");
-            int fat = GetFatigueLevel(h);
             float ratio = GetEffectivePreShiftStamina(h) / h.maxStamina;
-            if (fat >= 2 || ratio < 0.72f) return (new Color(1.00f, 0.35f, 0.31f), "FATIGUED");
-            if (fat == 1 || ratio < 0.92f) return (new Color(1.00f, 0.82f, 0.28f), "TIRED");
+            if (ratio < 0.50f) return (new Color(1.00f, 0.35f, 0.31f), "FATIGUED");
+            if (ratio < 0.80f) return (new Color(1.00f, 0.82f, 0.28f), "TIRED");
             return (new Color(0.30f, 0.92f, 0.36f), "RESTED");
         }
 

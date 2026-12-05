@@ -274,21 +274,29 @@ namespace CabaretClub.Core
             return Mathf.Clamp(raw + outfitMod, 0, cap);
         }
 
-        /// <summary>XP needed to level up from current level to level + 1 (Level 1..30).</summary>
-        public int GetXpRequiredForNextLevel() => 100 + Mathf.Max(0, level - 1) * 75;
+        public bool IsHeadliner => id == "h1" || id == "h2" || id == "h3" || id == "h4"
+                                || id == "h5" || id == "h6" || id == "h7" || id == "h8"
+                                || id == "hos_01" || id == "hos_02" || id == "hos_03" || id == "hos_04"
+                                || id == "hos_05" || id == "hos_06" || id == "hos_07" || id == "hos_08";
 
-        /// <summary>Placeholder XP hook for post-shift Hostess Leveling Up screen (1 XP per ¥1,000 earned).</summary>
-        public void AddShiftExperiencePlaceholder(int yenGenerated)
+        public int MaxLevel => 30;
+
+        /// <summary>XP needed to level up from current level to level + 1 (Lv.1->30 over ~75 shifts).</summary>
+        public int GetXpRequiredForNextLevel() => 140 + Mathf.Max(0, level - 1) * 15;
+
+        /// <summary>Time-based XP: 1 XP per second actively working at a table (~135 XP/shift -> ~95-100 shifts to Lv.40).</summary>
+        public void AddTimeWorkedExperience(float secondsWorked)
         {
-            if (yenGenerated <= 0) return;
-            xp += Mathf.Max(1, yenGenerated / 1000);
+            if (secondsWorked <= 0f || level >= MaxLevel) return;
+            xp += Mathf.Max(1, Mathf.RoundToInt(secondsWorked));
         }
 
-        /// <summary>Converts accumulated shift XP into real Level-Ups (capped at Lv.30) and upgrades Max HP.</summary>
+        /// <summary>Converts accumulated shift XP into real Level-Ups (Lv.40 Headliner / Lv.30 Recruit) and upgrades Max HP.</summary>
         public int ApplyXpAndCheckLevelUps()
         {
             int gained = 0;
-            while (level < 30)
+            int capLv = MaxLevel;
+            while (level < capLv)
             {
                 int req = GetXpRequiredForNextLevel();
                 if (xp < req) break;
@@ -297,7 +305,7 @@ namespace CabaretClub.Core
                 maxStamina = Mathf.Min(220f, maxStamina + 4f);
                 gained++;
             }
-            if (level >= 30) xp = 0;
+            if (level >= capLv) xp = 0;
             return gained;
         }
 

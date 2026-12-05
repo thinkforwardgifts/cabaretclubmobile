@@ -33,6 +33,8 @@ namespace CabaretClub.Core
             public bool worked;
             public int prevLevel;
             public int newLevel;
+            public int xpBefore;
+            public int xpNeededBefore;
             public int xpAfter;
             public int xpNeeded;
             public int talkBefore, talkAfter;
@@ -94,6 +96,22 @@ namespace CabaretClub.Core
         private float rowdyFloorCooldown = 40f;
         private int shiftTroubleCount = 0;
         private int maxTroublesPerShift = 2;
+        private readonly Dictionary<string, float> hostessWorkSeconds = new Dictionary<string, float>();
+
+        public float GetEconomyScale()
+        {
+            var reg = activeRival ?? progression?.GetSelectedDistrictLeague();
+            int regIdx = (progression != null && reg != null) ? progression.leagues.IndexOf(reg) : 0;
+            regIdx = Mathf.Max(0, regIdx);
+            return 0.068f + regIdx * 0.044f;
+        }
+
+        public void RecordHostessWorkTime(string hostessId, float seconds)
+        {
+            if (string.IsNullOrEmpty(hostessId) || seconds <= 0f) return;
+            hostessWorkSeconds.TryGetValue(hostessId, out float cur);
+            hostessWorkSeconds[hostessId] = cur + seconds;
+        }
         private float closingSequenceTimer = 0f;
 
         /// <summary>True only for genuine Boss/Rival League encounters (ignores Unity-serialized empty RivalLeagueData instances).</summary>
@@ -257,15 +275,14 @@ namespace CabaretClub.Core
             shiftFoodBevCost = 0;
             shiftFansStart = progression != null ? progression.totalFans : 100;
             suppressNextPayoutLedgerAdd = false;
+            hostessWorkSeconds.Clear();
 
-            // Apply Between-Shift Fatigue Condition: Ecstatic (0) = 100% HP, Normal (1) = 85% HP, Tired (2+) = 65% HP!
+            // No between-shift overnight HP recovery: keep each hostess's actual persisted HP (clamped 0..maxStamina).
             for (int i = 0; i < roster.Count; i++)
             {
                 var h = roster[i];
                 if (h == null) continue;
-                int fatigue = PlayerPrefs.GetInt($"KOC_Fatigue_{h.id}", 0);
-                float startRatio = fatigue >= 2 ? 0.65f : fatigue == 1 ? 0.85f : 1.0f;
-                h.currentStamina = h.maxStamina * startRatio;
+                h.currentStamina = Mathf.Clamp(h.currentStamina, 0f, h.maxStamina);
             }
 
             foreach (var table in tables)
@@ -391,7 +408,7 @@ namespace CabaretClub.Core
                     }
                 }
                 if (!seated)
-                    h.currentStamina = Mathf.Min(h.maxStamina, h.currentStamina + dt * 4.5f);
+                    h.currentStamina = Mathf.Min(h.maxStamina, h.currentStamina + dt * 0.75f);
             }
 
             float decorMult = (progression != null ? 1f + progression.GetUpgradeLevel("decor") * 0.15f : 1f)
@@ -827,7 +844,7 @@ namespace CabaretClub.Core
         {
             if (isClosingShift || !isShiftRunning) return;
             shiftGuestsServed++;
-            int cover = customer != null ? customer.tier switch
+            int rawCover = customer != null ? customer.tier switch
             {
                 CustomerTier.VIP      => 40000,
                 CustomerTier.MegaRich => 25000,
@@ -835,8 +852,9 @@ namespace CabaretClub.Core
                 CustomerTier.Average  => 8000,
                 _                     => 5000
             } : 5000;
+            int cover = Mathf.Max(300, Mathf.RoundToInt(rawCover * GetEconomyScale()));
             shiftCoverCharges += cover;
-            shiftFoodBevCost += 1200; // Complimentary table ice, mixer & oshibori overhead per guest
+            shiftFoodBevCost += 300; // Complimentary table ice, mixer & oshibori overhead per guest
             totalShiftRevenue = Mathf.Max(0, totalShiftRevenue + cover);
             if (progression != null)
             {
@@ -958,11 +976,11 @@ namespace CabaretClub.Core
             {
                 var h = roster[i];
                 if (h != null && hostessesWorkedThisShift.Contains(h.id))
-                    totalWages += Mathf.Max(5000, h.hourlyWage * 10);
+                    totalWages += Mathf.Max(1200, Mathf.RoundToInt(h.hourlyWage * 2.2f));
             }
 
             int activeTableCount = GetActiveTableCountForRegion();
-            int rentCost = activeTableCount * 3500;
+            int rentCost = activeTableCount * 1200;
             int foodBevCost = shiftFoodBevCost;
             int endOverhead = totalWages + rentCost + foodBevCost;
 
@@ -993,14 +1011,17 @@ namespace CabaretClub.Core
                 hostessShiftSales.TryGetValue(h.id, out int sales);
 
                 int prevLv = h.level;
+                int xpBefore = h.xp;
+                int xpNeedBefore = h.GetXpRequiredForNextLevel();
                 int talkBefore = h.GetEffectiveServiceStat(ServiceStat.Talk);
                 int partyBefore = h.GetEffectiveServiceStat(ServiceStat.Party);
                 int loveBefore = h.GetEffectiveServiceStat(ServiceStat.Love);
                 int skillBefore = h.GetEffectiveServiceStat(ServiceStat.Skill);
                 float hpBefore = h.maxStamina;
 
-                // Ensure active cast always earn baseline shift XP even on quieter shifts
-                if (worked) h.AddShiftExperiencePlaceholder(Mathf.Max(25000, sales / 2));
+                // Time-based XP: 1 XP per second actively working at tables
+                hostessWorkSeconds.TryGetValue(h.id, out float workedSecs);
+                if (workedSecs > 0f) h.AddTimeWorkedExperience(workedSecs);
                 h.ApplyXpAndCheckLevelUps();
                 h.SaveProgressToPrefs();
 
@@ -1012,6 +1033,8 @@ namespace CabaretClub.Core
                     worked = worked,
                     prevLevel = prevLv,
                     newLevel = h.level,
+                    xpBefore = xpBefore,
+                    xpNeededBefore = xpNeedBefore,
                     xpAfter = h.xp,
                     xpNeeded = h.GetXpRequiredForNextLevel(),
                     talkBefore = talkBefore,
@@ -1032,23 +1055,13 @@ namespace CabaretClub.Core
                 return sc != 0 ? sc : b.newLevel.CompareTo(a.newLevel);
             });
 
-            // Update Between-Shift Fatigue Condition for every roster hostess!
-            // Worked -> +1 fatigue (+2 if finished < 25% HP); Rested off-floor -> recovers to 0 (Ecstatic)!
+            // Update Fatigue Condition purely from end-of-shift HP % (not binary worked/not-worked)!
             for (int i = 0; i < roster.Count; i++)
             {
                 var h = roster[i];
                 if (h == null) continue;
-                int prevFatigue = PlayerPrefs.GetInt($"KOC_Fatigue_{h.id}", 0);
-                int nextFatigue;
-                if (hostessesWorkedThisShift.Contains(h.id))
-                {
-                    float hpRatio = h.maxStamina > 0f ? h.currentStamina / h.maxStamina : 1f;
-                    nextFatigue = Mathf.Min(2, prevFatigue + (hpRatio < 0.25f ? 2 : 1));
-                }
-                else
-                {
-                    nextFatigue = 0; // Full shift of rest restores Ecstatic condition!
-                }
+                float hpRatio = h.maxStamina > 0f ? Mathf.Clamp01(h.currentStamina / h.maxStamina) : 1f;
+                int nextFatigue = hpRatio < 0.50f ? 2 : hpRatio < 0.80f ? 1 : 0;
                 PlayerPrefs.SetInt($"KOC_Fatigue_{h.id}", nextFatigue);
             }
             PlayerPrefs.Save();

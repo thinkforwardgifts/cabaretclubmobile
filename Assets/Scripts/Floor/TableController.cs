@@ -263,14 +263,18 @@ namespace CabaretClub.Floor
             OnTableNeedsAttentionChanged?.Invoke(this);
         }
 
-        public static int GetBonusOrderPayout(CustomerData customer) => customer != null ? customer.tier switch
+        public static int GetBonusOrderPayout(CustomerData customer, float economyScale = 0.068f)
         {
-            CustomerTier.VIP      => 120000,
-            CustomerTier.MegaRich => 75000,
-            CustomerTier.Wealthy  => 40000,
-            CustomerTier.Average  => 20000,
-            _                     => 10000
-        } : 10000;
+            int raw = customer != null ? customer.tier switch
+            {
+                CustomerTier.VIP      => 120000,
+                CustomerTier.MegaRich => 75000,
+                CustomerTier.Wealthy  => 40000,
+                CustomerTier.Average  => 20000,
+                _                     => 10000
+            } : 10000;
+            return Mathf.Max(400, Mathf.RoundToInt(raw * economyScale));
+        }
 
         public int GetApologyGiftCost() =>
             currentCustomer != null && (currentCustomer.tier == CustomerTier.VIP || currentCustomer.tier == CustomerTier.MegaRich || currentCustomer.tier == CustomerTier.Wealthy)
@@ -339,9 +343,10 @@ namespace CabaretClub.Floor
             {
                 troubleMeter = Mathf.Max(0f, troubleMeter - 30f);
                 if (assignedHostess != null)
-                    assignedHostess.currentStamina = Mathf.Min(assignedHostess.maxStamina, assignedHostess.currentStamina + 10f);
-                // Authentic Classic Cabaret "Got a bonus order!" cash payout scaled by customer tier
-                int bonusOrder = GetBonusOrderPayout(currentCustomer);
+                    assignedHostess.currentStamina = Mathf.Min(assignedHostess.maxStamina, assignedHostess.currentStamina + 2f);
+                // Authentic Classic Cabaret "Got a bonus order!" cash payout scaled by customer tier & league economy
+                float ecoScale = GetGameManager()?.GetEconomyScale() ?? 0.068f;
+                int bonusOrder = GetBonusOrderPayout(currentCustomer, ecoScale);
                 OnTablePayout?.Invoke(this, bonusOrder);
                 OnHandSignalCorrect?.Invoke(this);
             }
@@ -474,7 +479,11 @@ namespace CabaretClub.Floor
                         }
                     }
 
-                    // Help Hand Signal: ONLY once per base session (and 1-2 if extended), varying on time!
+                    // Track active working time for time-based XP
+                    if (assignedHostess != null)
+                        GetGameManager()?.RecordHostessWorkTime(assignedHostess.id, deltaTime);
+
+                    // Help Hand Signal: ONLY once per base session (and 1 if extended), varying on time!
                     if (signalsRemainingInSegment > 0 && sessionTimer <= (sessionDuration - 7f))
                     {
                         requestCooldown -= deltaTime;
@@ -589,7 +598,8 @@ namespace CabaretClub.Floor
             float nomMult = (assignedHostess != null && currentCustomer.requestedHostessId == assignedHostess.id) ? 2.0f : 1f;
             bool isRevenueAce = assignedHostess != null && (assignedHostess.id == "h2" || assignedHostess.id == "h4" || assignedHostess.id == "hos_02" || assignedHostess.id == "hos_04");
             float perkMult = isRevenueAce ? 1.15f : 1f;
-            return Mathf.RoundToInt(currentCustomer.baseSpendPerMinute * moodMultiplier * svcMult * lookMult * pendingFeverMult * pendingDecorMult * nomMult * perkMult);
+            float ecoScale = GetGameManager()?.GetEconomyScale() ?? 0.068f;
+            return Mathf.Max(500, Mathf.RoundToInt(currentCustomer.baseSpendPerMinute * moodMultiplier * svcMult * lookMult * pendingFeverMult * pendingDecorMult * nomMult * perkMult * ecoScale));
         }
 
         /// <summary>
@@ -597,13 +607,14 @@ namespace CabaretClub.Floor
         /// </summary>
         public bool TryExtendSession()
         {
-            if (extensionsUsed >= 2) return false;
-            float compatMod = (currentMatchScore - 60f) * 0.0035f; // -0.14 on mismatch up to +0.12 on ◎ match
-            float baseChance = customerMood >= 82f ? 0.90f
-                             : customerMood >= 65f ? 0.60f
-                             : customerMood >= 45f ? 0.22f
-                             : 0.05f;
-            float acceptChance = Mathf.Clamp(baseChance + compatMod, 0.03f, 0.98f);
+            // Strict: max 1 extension per guest (no 2nd extension), and even Mood 90+ declines 55% of the time!
+            if (extensionsUsed >= 1) return false;
+            float compatMod = Mathf.Clamp((currentMatchScore - 60f) * 0.002f, -0.08f, 0.05f);
+            float baseChance = customerMood >= 90f ? 0.45f
+                             : customerMood >= 75f ? 0.25f
+                             : customerMood >= 60f ? 0.10f
+                             : 0.00f;
+            float acceptChance = baseChance <= 0f ? 0f : Mathf.Clamp(baseChance + compatMod, 0f, 0.45f);
             if (UnityEngine.Random.value > acceptChance) return false;
             ExtendSession();
             return true;
