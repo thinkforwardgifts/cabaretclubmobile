@@ -34,7 +34,7 @@ namespace CabaretClub.Editor
             const string titlePath = "Assets/Scenes/TitleScreen.unity";
             const string gameplayPath = "Assets/Scenes/Gameplay.unity";
 
-            // 1. Build & Save Gameplay Scene (clean Yakuza 0 6-booth floor, NO TitleStage/aisle blocking booths!)
+            // 1. Build & Save Gameplay Scene (clean Classic Cabaret 6-booth floor, NO TitleStage/aisle blocking booths!)
             var gpScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Build3DClubScene();
             foreach (var removeName in new[] { "TitleScreen", "TitlePlaques3D", "TitleDecorRoot" })
@@ -122,9 +122,6 @@ namespace CabaretClub.Editor
             var trainCam = cam.gameObject.GetComponent<Training3DCameraController>();
             if (trainCam == null) trainCam = cam.gameObject.AddComponent<Training3DCameraController>();
             trainCam.floorCamera = camCtrl;
-            var duCam = cam.gameObject.GetComponent<DressUp3DCameraController>();
-            if (duCam == null) duCam = cam.gameObject.AddComponent<DressUp3DCameraController>();
-            duCam.floorCamera = camCtrl;
 
             // 2. Build Moody Sotenbori Cabaret Lighting (Practical-only warm pools, killed flat ambient fill)
             RenderSettings.ambientMode = AmbientMode.Flat;
@@ -152,9 +149,9 @@ namespace CabaretClub.Editor
             vig.intensity.Override(0.32f);
             vol.sharedProfile = profile;
 
-            // Yakuza 0 Club Sunshine High-Pile Crimson Damask Carpet Floor + Normal Map (Proper URP _BaseMap & _BumpMap tiling!)
-            var floorObj = CreateBox(room.transform, "YakuzaDiamondFloor", new Vector3(6f, -0.25f, 0.5f), new Vector3(44f, 0.5f, 20f), Color.white, metallic: 0.0f, smoothness: 0.08f);
-            var yCarpet = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/yakuza_carpet.png");
+            // Classic Cabaret Club High-Pile Crimson Damask Carpet Floor + Normal Map (Proper URP _BaseMap & _BumpMap tiling!)
+            var floorObj = CreateBox(room.transform, "CabaretDiamondFloor", new Vector3(6f, -0.25f, 0.5f), new Vector3(44f, 0.5f, 20f), Color.white, metallic: 0.0f, smoothness: 0.08f);
+            var yCarpet = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/cabaret_carpet.png");
             var yCarpetN = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/carpet_normal.png");
             if (yCarpet != null)
             {
@@ -188,7 +185,7 @@ namespace CabaretClub.Editor
             CreateBox(room.transform, "CarpetGoldTrimL", new Vector3(-1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
             CreateBox(room.transform, "CarpetGoldTrimR", new Vector3(1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
 
-            // Real Faceted Mirror-Tile 3D Disco Ball (Iconic Yakuza 0 Club Sunshine centerpiece!)
+            // Real Faceted Mirror-Tile 3D Disco Ball (Iconic Classic Cabaret Club centerpiece!)
             var discoPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_DiscoBall.glb");
             if (discoPrefab != null)
             {
@@ -249,7 +246,7 @@ namespace CabaretClub.Editor
             ps.intensity = 6.5f;
             ps.color = new Color(1f, 0.45f, 0.72f);
 
-            // Yakuza 0 Brass Railings & Mahogany Low Partitions framing the Red Carpet Aisle
+            // Classic Cabaret Brass Railings & Mahogany Low Partitions framing the Red Carpet Aisle
             foreach (float rx in new[] { -2.25f, 2.25f })
             {
                 CreateTexturedBox(room.transform, "AislePartitionBase", new Vector3(rx, 0.32f, -3.2f), new Vector3(0.18f, 0.64f, 9.6f), "wood", new Vector2(4f, 1f), smoothness: 0.55f);
@@ -258,7 +255,7 @@ namespace CabaretClub.Editor
                     CreateCylinder(room.transform, "RailPost", new Vector3(rx, 0.42f, rz), new Vector3(0.09f, 0.42f, 0.09f), new Color(1f, 0.84f, 0.22f), metallic: 0.92f, smoothness: 0.82f);
             }
 
-            // Drifting Yakuza 0 Disco-Ball Floor Caustics (warm amber/ruby bokeh speckles dancing across crimson carpet)
+            // Drifting Classic Cabaret Disco-Ball Floor Caustics (warm amber/ruby bokeh speckles dancing across crimson carpet)
             var causticsTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/disco_caustics.png");
             if (causticsTex != null)
             {
@@ -332,7 +329,7 @@ namespace CabaretClub.Editor
             CreateTexturedBox(room.transform, "RightWall", new Vector3(24.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.40f);
             CreateBox(room.transform, "GoldCorniceTrim", new Vector3(6f, 5.5f, 5.9f), new Vector3(44f, 0.14f, 0.16f), new Color(0.95f, 0.78f, 0.22f), metallic: 0.9f, smoothness: 0.78f);
 
-            // Warm Wood Pilasters framing the intimate Club Sunshine walls
+            // Warm Wood Pilasters framing the intimate Cabaret Club walls
             foreach (float px in new[] { -6.0f, -2.0f, 2.0f, 6.0f, 10.5f, 14.5f, 18.5f })
                 CreateTexturedBox(room.transform, "Pilaster", new Vector3(px, 3f, 5.85f), new Vector3(0.45f, 6.5f, 0.45f), "wood", new Vector2(1f, 3f), metallic: 0.1f, smoothness: 0.5f);
 
@@ -400,7 +397,7 @@ namespace CabaretClub.Editor
                 }
                 if (Mathf.Abs(cx) > 3.5f || cx > 13f)
                     CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 4.2f, 1.4f), new Color(1f, 0.80f, 0.50f), 7.5f, 8.2f);
-                // Soft warm amber volumetric halo orb around each crystal chandelier for Yakuza 0 late-night haze
+                // Soft warm amber volumetric halo orb around each crystal chandelier for Classic Cabaret late-night haze
                 var halo = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 halo.name = "ChandelierHazeHalo";
                 halo.transform.SetParent(chand.transform, false);
@@ -512,11 +509,6 @@ namespace CabaretClub.Editor
             gm.tierConfig = tierConfig;
             gm.progression = gmObj.AddComponent<ClubProgressionManager>();
             gmObj.AddComponent<SpecialTrainingManager>();
-            var du3d = gmObj.AddComponent<DressUp3DController>();
-            du3d.options.Add(new DressUp3DOption { id="tiara_gold", optionName="Golden Tiara", slot=DressUp3DSlot.Tiara, price=45000, beautyMod=20, sexyMod=10, cuteMod=-10, meshPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Tiara.glb") });
-            du3d.options.Add(new DressUp3DOption { id="glasses_chic", optionName="Chic Glasses", slot=DressUp3DSlot.Glasses, price=9000, beautyMod=14, funnyMod=8, sexyMod=-6, meshPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Glasses.glb") });
-            du3d.options.Add(new DressUp3DOption { id="neck_pearl", optionName="Pearl Necklace", slot=DressUp3DSlot.Necklace, price=25000, beautyMod=18, sexyMod=6, funnyMod=-10, meshPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Necklace.glb") });
-            du3d.options.Add(new DressUp3DOption { id="arm_gold", optionName="Gold Bracelet", slot=DressUp3DSlot.ArmAccessory, price=18000, sexyMod=15, beautyMod=10, cuteMod=-8, meshPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_Bracelet.glb") });
             gmObj.AddComponent<AudioSource>();
             gmObj.AddComponent<MusicManager>();
             gmObj.AddComponent<HostessVoiceManager>();
@@ -549,7 +541,7 @@ namespace CabaretClub.Editor
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
             canvasObj.AddComponent<GraphicRaycaster>();
-            canvasObj.AddComponent<YakuzaUITheme>();
+            canvasObj.AddComponent<CabaretUITheme>();
             // Crisp Screen-Space Layer for Booth Speech Bubbles (Child 0 so SafeAreaRoot, Bench & Modals always sit on top)
             var boothHudLayer = new GameObject("BoothHUDLayer", typeof(RectTransform));
             boothHudLayer.transform.SetParent(canvasObj.transform, false);
@@ -565,7 +557,7 @@ namespace CabaretClub.Editor
             var dragCtrl = canvasObj.AddComponent<HostessDragDropController>();
             dragCtrl.rootCanvas = canvas;
 
-            // Yakuza 0 Pure Minimalist Top Bar with subtle dark contrast scrim so chandeliers/disco ball remain visible behind crisp text
+            // Classic Cabaret Pure Minimalist Top Bar with subtle dark contrast scrim so chandeliers/disco ball remain visible behind crisp text
             var hudObj = new GameObject("TopHUD", typeof(RectTransform));
             hudObj.transform.SetParent(safeRootObj.transform, false);
             SetAnchors(hudObj, new Vector2(0.0f, 0.90f), new Vector2(1.0f, 1.0f));
@@ -582,9 +574,9 @@ namespace CabaretClub.Editor
             hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", new Color(0.96f, 0.82f, 0.26f), new Vector2(0.40f, 0.04f), new Vector2(0.60f, 0.10f));
             var chargesLbl = CreateText(hudObj.transform, "ChargesLbl", "Charges", 23, new Color(0.94f, 0.90f, 0.80f, 0.92f), new Vector2(0.65f, 0.18f), new Vector2(0.755f, 0.90f));
             chargesLbl.alignment = TextAlignmentOptions.Right;
-            var chargesBox = CreatePanel(hudObj.transform, "ChargesBox", new Color(1f, 0.96f, 0.84f, 0.96f), "UI/Yakuza_BubbleGold");
+            var chargesBox = CreatePanel(hudObj.transform, "ChargesBox", new Color(1f, 0.96f, 0.84f, 0.96f), "UI/Cabaret_BubbleGold");
             SetAnchors(chargesBox, new Vector2(0.765f, 0.20f), new Vector2(0.985f, 0.86f));
-            // Authentic Yakuza 0 square gold ¥ badge on left side of Charges box
+            // Authentic Classic Cabaret square gold ¥ badge on left side of Charges box
             var yenBadge = CreatePanel(chargesBox.transform, "YenBadge", new Color(0.98f, 0.80f, 0.22f, 1f), null);
             SetAnchors(yenBadge, new Vector2(0.03f, 0.16f), new Vector2(0.13f, 0.84f));
             CreateText(yenBadge.transform, "YenSym", "¥", 22, new Color(0.14f, 0.08f, 0.01f), Vector2.zero, Vector2.one).fontStyle = FontStyles.Bold;
@@ -593,10 +585,10 @@ namespace CabaretClub.Editor
             hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.82f, 0.20f), new Vector2(0.672f, -8.27f), new Vector2(0.863f, -8.01f));
             hud.feverLevelText = CreateText(hudObj.transform, "FeverLv", "Lv.0", 22, new Color(0.76f, 0.80f, 0.92f), new Vector2(0.670f, -8.81f), new Vector2(0.722f, -8.33f));
             hud.feverLevelText.fontStyle = FontStyles.Bold | FontStyles.Italic;
-            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER", Color.white, new Vector2(0.878f, -8.84f), new Vector2(0.988f, -7.92f), "UI/Yakuza_BubbleGold", 25f);
+            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER", Color.white, new Vector2(0.878f, -8.84f), new Vector2(0.988f, -7.92f), "UI/Cabaret_BubbleGold", 25f);
 
-            // FEVER TIME!! Slash Banner (1.8s celebration — slanted Yakuza 0 cut-in ribbon)
-            var slashBanner = CreatePanel(canvasObj.transform, "FeverSlashBanner", new Color(0.54f, 0.06f, 0.34f, 0.96f), "UI/Yakuza_BubbleGold");
+            // FEVER TIME!! Slash Banner (1.8s celebration — slanted Classic Cabaret cut-in ribbon)
+            var slashBanner = CreatePanel(canvasObj.transform, "FeverSlashBanner", new Color(0.54f, 0.06f, 0.34f, 0.96f), "UI/Cabaret_BubbleGold");
             SetAnchors(slashBanner, new Vector2(0.14f, 0.39f), new Vector2(0.86f, 0.61f));
             slashBanner.GetComponent<RectTransform>().localRotation = Quaternion.Euler(0f, 0f, -3.5f);
             var slashTxt = CreateText(slashBanner.transform, "Txt", "FEVER TIME!!", 56, Color.white, new Vector2(0.13f, 0.24f), new Vector2(0.87f, 0.78f));
@@ -621,7 +613,6 @@ namespace CabaretClub.Editor
             fullUI.trainingManager = gmObj.GetComponent<SpecialTrainingManager>();
             fullUI.adAndIap = ads;
             fullUI.trainingCamera = trainCam;
-            fullUI.dressUpCamera = duCam;
 
             var manageModal = CreatePanel(canvasObj.transform, "ManageModal", Color.white, "UI/Studio_HairlineBox");
             SetAnchors(manageModal, new Vector2(0.50f, 0.16f), new Vector2(0.97f, 0.86f));
@@ -703,7 +694,7 @@ namespace CabaretClub.Editor
             openCut.cameraController = camCtrl;
             openCut.bannerGroup = obCg;
             openCut.bannerText = obTxt;
-            // First-Time Interactive Gameplay Tutorial Modal (Yakuza 0 Style — crisp Studio frame & 24px readable text)
+            // First-Time Interactive Gameplay Tutorial Modal (Classic Cabaret Style — crisp Studio frame & 24px readable text)
             var tutModal = CreatePanel(canvasObj.transform, "GameplayTutorialModal", Color.white, "UI/Studio_HairlineBox");
             SetAnchors(tutModal, new Vector2(0.16f, 0.12f), new Vector2(0.84f, 0.88f));
             var tutUI = tutModal.AddComponent<GameplayTutorialUI>();
@@ -749,10 +740,6 @@ namespace CabaretClub.Editor
             office.leaguesBtn = CreateButton(officePanel.transform, "OfficeLeaguesBtn", "RIVAL BATTLES\n<size=17><color=#E8D8C8>10 Cabaret Leagues</color></size>", Color.white, new Vector2(0.04f, 0.19f), new Vector2(0.485f, 0.42f), "UI/Studio_HairlineBox", 23);
             office.leaguesBtn.onClick.AddListener(fullUI.OpenLeagues);
             AddButtonIcon(office.leaguesBtn, "Icon_Crown");
-
-            var dressBtn = CreateButton(officePanel.transform, "OfficeDressBtn", "HOSTESS MAKEOVER\n<size=17><color=#E8D8C8>3D Dress-Up</color></size>", Color.white, new Vector2(0.515f, 0.19f), new Vector2(0.96f, 0.42f), "UI/Studio_HairlineBox", 23);
-            dressBtn.onClick.AddListener(fullUI.OpenDressUp);
-            AddButtonIcon(dressBtn, "Icon_Dress");
 
             // Bottom Navigation Bar (Clean 20px bold tabs)
             CreateButton(officePanel.transform, "OfficeRecruitBtn", "Recruit", Color.white, new Vector2(0.04f, 0.03f), new Vector2(0.21f, 0.15f), "UI/Studio_HairlineBox", 20).onClick.AddListener(fullUI.OpenRecruit);
@@ -832,13 +819,13 @@ namespace CabaretClub.Editor
                 "King of Cabaret — ThinkForwardGifts\n\n" +
                 "3D Anime Characters: VRoid Studio / VRoid Hub Commercial-Use VRM Models (Unity glTFast)\n" +
                 "Environment & Shading: Custom Unity URP Anime Cel Shaders (CabaretAnimeToon & CabaretAnimeEnv)\n" +
-                "UI & Audio: Original Procedural Audio Suite & Yakuza-Inspired Thin-Box Cabaret HUD",
+                "UI & Audio: Original Procedural Audio Suite & Classic Thin-Box Cabaret HUD",
                 19, new Color(0.98f, 0.96f, 0.92f), new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.80f));
             CreateButton(creditsPanel.transform, "CloseCredits", "Close", Color.white, new Vector2(0.36f, 0.05f), new Vector2(0.64f, 0.16f), "UI/Studio_SelectedRow", 20).onClick.AddListener(() => creditsPanel.SetActive(false));
             creditsPanel.SetActive(false);
             titleUI.creditsModalRoot = creditsPanel;
 
-            // Hide legacy LogoBanner / TitleMenuGroup — TitleScreenUI builds the sleek 1px Yakuza2DTitleOverlay stack over the live 3D club backdrop (ZERO chunky 3D carpet plaques!)
+            // Hide legacy LogoBanner / TitleMenuGroup — TitleScreenUI builds the sleek 1px Cabaret2DTitleOverlay stack over the live 3D club backdrop (ZERO chunky 3D carpet plaques!)
             logoBanner.SetActive(false);
             menuGroupObj.SetActive(false);
             titleUI.titleWorldRoot = null;
@@ -862,10 +849,10 @@ namespace CabaretClub.Editor
             sigVlg.childControlHeight = true; sigVlg.childForceExpandHeight = true;
             var signalPopup = signalPopupObj.AddComponent<HandSignalPopupUI>();
             signalPopup.panelRoot = signalPopupObj;
-            var sigHdr = CreatePanel(signalPopupObj.transform, "HeaderBox", Color.white, "UI/Yakuza_Bubble");
+            var sigHdr = CreatePanel(signalPopupObj.transform, "HeaderBox", Color.white, "UI/Cabaret_Bubble");
             signalPopup.headerText = CreateText(sigHdr.transform, "Header", "She's giving a signal.", 26, new Color(1f, 0.94f, 0.74f), new Vector2(0.055f, 0.04f), new Vector2(0.96f, 0.96f));
             signalPopup.headerText.alignment = TextAlignmentOptions.Left;
-            YakuzaUITheme.StylePromptHeaderBox(signalPopupObj.transform, signalPopup.headerText, addGapSpacer: true);
+            CabaretUITheme.StylePromptHeaderBox(signalPopupObj.transform, signalPopup.headerText, addGapSpacer: true);
             signalPopup.guestGlassBtn = CreateStudioMenuRow(signalPopupObj.transform, "GuestGlass", "Guest glass",   "UI/Studio_HairlineBox", "Icon_Cocktail");
             signalPopup.ladysGlassBtn = CreateStudioMenuRow(signalPopupObj.transform, "LadysGlass", "Ladies' glass", "UI/Studio_HairlineBox", "Icon_Cocktail");
             signalPopup.iceBtn        = CreateStudioMenuRow(signalPopupObj.transform, "Ice",        "Refill ice",    "UI/Studio_HairlineBox", "Icon_Ice");
@@ -880,7 +867,7 @@ namespace CabaretClub.Editor
             signalPopup.progression = gm.progression;
             signalPopupObj.SetActive(false);
 
-            // Yakuza 0 "Time for the check." 4-Choice Checkout Menu (Exact Top-Left stack + Bottom-Center Thought Card!)
+            // Classic Cabaret "Time for the check." 4-Choice Checkout Menu (Exact Top-Left stack + Bottom-Center Thought Card!)
             var checkoutObj = new GameObject("CheckoutPopup", typeof(RectTransform));
             checkoutObj.transform.SetParent(canvasObj.transform, false);
             SetAnchors(checkoutObj, Vector2.zero, Vector2.one);
@@ -895,23 +882,23 @@ namespace CabaretClub.Editor
             chkVlg.spacing = 4; chkVlg.padding = new RectOffset(0, 0, 0, 0);
             chkVlg.childControlWidth = true; chkVlg.childForceExpandWidth = true;
             chkVlg.childControlHeight = true; chkVlg.childForceExpandHeight = true;
-            var chkHdr = CreatePanel(chkStack.transform, "HeaderBox", Color.white, "UI/Yakuza_Bubble");
+            var chkHdr = CreatePanel(chkStack.transform, "HeaderBox", Color.white, "UI/Cabaret_Bubble");
             checkoutPopup.headerText   = CreateText(chkHdr.transform, "Header", "Time for the check.", 26, new Color(1f, 0.94f, 0.74f), new Vector2(0.055f, 0.04f), new Vector2(0.96f, 0.96f));
             checkoutPopup.headerText.alignment = TextAlignmentOptions.Left;
-            YakuzaUITheme.StylePromptHeaderBox(chkStack.transform, checkoutPopup.headerText, addGapSpacer: true);
+            CabaretUITheme.StylePromptHeaderBox(chkStack.transform, checkoutPopup.headerText, addGapSpacer: true);
             checkoutPopup.extendBtn    = CreateStudioMenuRow(chkStack.transform, "ExtendBtn",    "Extend session?", "UI/Studio_HairlineBox", null);
             checkoutPopup.giftBtn      = CreateStudioMenuRow(chkStack.transform, "GiftBtn",      "Give gift.",      "UI/Studio_HairlineBox", null);
             checkoutPopup.thankYouBtn  = CreateStudioMenuRow(chkStack.transform, "ThankYouBtn",  "Thank you.",      "UI/Studio_HairlineBox", null);
             checkoutPopup.apologizeBtn = CreateStudioMenuRow(chkStack.transform, "ApologizeBtn", "Our apologies.",  "UI/Studio_HairlineBox", null);
 
-            // Authentic Yakuza 0 Warm Olive-Gold Translucent Guest Preference Box + Compact Centered 1px Outcome Toast Banner above it!
+            // Authentic Classic Cabaret Warm Olive-Gold Translucent Guest Preference Box + Compact Centered 1px Outcome Toast Banner above it!
             var toastBanner = CreatePanel(checkoutObj.transform, "ToastBanner", Color.white, "UI/Studio_HairlineBox");
             SetAnchors(toastBanner, new Vector2(0.31f, 0.285f), new Vector2(0.69f, 0.368f));
             checkoutPopup.toastText = CreateText(toastBanner.transform, "ToastText", "", 27, new Color(1f, 0.96f, 0.86f), new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.95f));
             checkoutPopup.toastText.alignment = TextAlignmentOptions.Center;
             toastBanner.SetActive(false);
 
-            var thoughtCard = CreatePanel(checkoutObj.transform, "GuestThoughtCard", Color.white, "UI/Yakuza_BubbleGold");
+            var thoughtCard = CreatePanel(checkoutObj.transform, "GuestThoughtCard", Color.white, "UI/Cabaret_BubbleGold");
             SetAnchors(thoughtCard, new Vector2(0.380f, 0.02f), new Vector2(0.655f, 0.220f));
             var gPortFrame = CreatePanel(thoughtCard.transform, "GuestPortraitFrame", Color.white, "UI/Studio_HairlineBox");
             SetAnchors(gPortFrame, new Vector2(0.03f, 0.10f), new Vector2(0.24f, 0.90f));
@@ -930,15 +917,15 @@ namespace CabaretClub.Editor
             var panRightBtn = CreateButton(canvasObj.transform, "PanRightBtn", ">", Color.white, new Vector2(0.955f, 0.45f), new Vector2(0.99f, 0.55f), "UI/Studio_HairlineBox");
             panRightBtn.onClick.AddListener(camCtrl.PanRight);
 
-            // Ultra-Slim Yakuza 0 Left Standby Portrait Column (Clean portraits + thin HP bar)
-            var benchObj = CreatePanel(safeRootObj.transform, "HostessBench", Color.white, "UI/Yakuza_Frame");
+            // Ultra-Slim Classic Cabaret Left Standby Portrait Column (Clean portraits + thin HP bar)
+            var benchObj = CreatePanel(safeRootObj.transform, "HostessBench", Color.white, "UI/Cabaret_Frame");
             SetAnchors(benchObj, new Vector2(0.015f, 0.04f), new Vector2(0.095f, 0.89f));
             var bench = benchObj.AddComponent<HostessBenchUI>();
             bench.gameManager = gm;
             bench.benchSlots = new List<HostessBenchSlot>();
 
-            // Authentic Yakuza 0 Olive-Gold Guest Thought Card (Floor hover/select AND Help/Trouble zoom!)
-            var guestPrevBox = CreatePanel(safeRootObj.transform, "FloorGuestPreview", Color.white, "UI/Yakuza_BubbleGold");
+            // Authentic Classic Cabaret Olive-Gold Guest Thought Card (Floor hover/select AND Help/Trouble zoom!)
+            var guestPrevBox = CreatePanel(safeRootObj.transform, "FloorGuestPreview", Color.white, "UI/Cabaret_BubbleGold");
             SetAnchors(guestPrevBox, new Vector2(0.380f, 0.125f), new Vector2(0.655f, 0.255f));
             bench.waitingGuestPreviewRoot = guestPrevBox;
             bench.waitingGuestPreviewText = CreateText(guestPrevBox.transform, "GuestPrevTxt", "", 21, new Color(0.99f, 0.96f, 0.88f), new Vector2(0.255f, 0.05f), new Vector2(0.975f, 0.95f));
@@ -954,7 +941,7 @@ namespace CabaretClub.Editor
             string[] portraitIds = { "h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8" };
             for (int i = 0; i < 8; i++)
             {
-                var cardObj = CreatePanel(benchObj.transform, $"BenchCard_{i + 1}", Color.white, "UI/Yakuza_Slot");
+                var cardObj = CreatePanel(benchObj.transform, $"BenchCard_{i + 1}", Color.white, "UI/Cabaret_Slot");
                 var btn = cardObj.AddComponent<Button>();
                 var portObj = new GameObject("Portrait", typeof(RectTransform));
                 portObj.transform.SetParent(cardObj.transform, false);
@@ -966,7 +953,7 @@ namespace CabaretClub.Editor
                 if (sprite != null) portImg.sprite = sprite;
 
                 var stamBar = CreateSlider(cardObj.transform, "Stamina", new Color(0.94f, 0.24f, 0.30f), new Vector2(0.08f, 0.04f), new Vector2(0.92f, 0.13f));
-                var hl = CreatePanel(cardObj.transform, "SelectedHighlight", new Color(1f, 0.86f, 0.20f, 0.38f), "UI/Yakuza_BubbleGold");
+                var hl = CreatePanel(cardObj.transform, "SelectedHighlight", new Color(1f, 0.86f, 0.20f, 0.38f), "UI/Cabaret_BubbleGold");
                 SetAnchors(hl, Vector2.zero, Vector2.one);
                 if (hl.TryGetComponent<Image>(out var hlImg)) hlImg.raycastTarget = false;
                 hl.SetActive(false);
@@ -1000,7 +987,7 @@ namespace CabaretClub.Editor
             dragCtrl.benchUI = bench;
             dragCtrl.standbyDropZone = benchObj.GetComponent<RectTransform>();
 
-            // Selected Hostess 5-Stat Detail Card (Exact Yakuza 0 bottom-left geometry next to Standby & Guest Thought Card!)
+            // Selected Hostess 5-Stat Detail Card (Exact Classic Cabaret bottom-left geometry next to Standby & Guest Thought Card!)
             var detailPanel = CreatePanel(canvasObj.transform, "SelectedHostessDetail", Color.white, "UI/Studio_HairlineBox");
             SetAnchors(detailPanel, new Vector2(0.110f, 0.02f), new Vector2(0.370f, 0.270f));
             bench.selectedDetailRoot = detailPanel;
@@ -1020,15 +1007,15 @@ namespace CabaretClub.Editor
             CreateGoldRule(detailPanel.transform, "NameRule", new Vector2(0.305f, 0.755f), new Vector2(0.97f, 0.775f));
             CreateText(detailPanel.transform, "LblHP",    "HP",    21, new Color(1.00f, 0.62f, 0.22f), new Vector2(0.305f, 0.63f), new Vector2(0.47f, 0.75f)).alignment = TextAlignmentOptions.Left;
             bench.detailHpBar    = CreateSlider(detailPanel.transform, "BarHP",    new Color(1.00f, 0.52f, 0.14f), new Vector2(0.48f, 0.66f), new Vector2(0.97f, 0.72f));
-            CreateText(detailPanel.transform, "LblTalk",  "TALK",  21, new Color(0.22f, 0.78f, 1.00f), new Vector2(0.305f, 0.52f), new Vector2(0.47f, 0.64f)).alignment = TextAlignmentOptions.Left;
+            CreateText(detailPanel.transform, "LblTalk",  "BANTER",  21, new Color(0.22f, 0.78f, 1.00f), new Vector2(0.305f, 0.52f), new Vector2(0.47f, 0.64f)).alignment = TextAlignmentOptions.Left;
             bench.detailTalkBar  = CreateSlider(detailPanel.transform, "BarTalk",  new Color(0.22f, 0.78f, 1.00f), new Vector2(0.48f, 0.55f), new Vector2(0.97f, 0.61f));
-            CreateText(detailPanel.transform, "LblParty", "PARTY", 21, new Color(1.00f, 0.86f, 0.22f), new Vector2(0.305f, 0.41f), new Vector2(0.47f, 0.53f)).alignment = TextAlignmentOptions.Left;
+            CreateText(detailPanel.transform, "LblParty", "ENERGY", 21, new Color(1.00f, 0.86f, 0.22f), new Vector2(0.305f, 0.41f), new Vector2(0.47f, 0.53f)).alignment = TextAlignmentOptions.Left;
             bench.detailPartyBar = CreateSlider(detailPanel.transform, "BarParty", new Color(1.00f, 0.86f, 0.22f), new Vector2(0.48f, 0.44f), new Vector2(0.97f, 0.50f));
-            CreateText(detailPanel.transform, "LblLove",  "LOVE",  21, new Color(1.00f, 0.24f, 0.62f), new Vector2(0.305f, 0.30f), new Vector2(0.47f, 0.42f)).alignment = TextAlignmentOptions.Left;
+            CreateText(detailPanel.transform, "LblLove",  "ROMANCE",  21, new Color(1.00f, 0.24f, 0.62f), new Vector2(0.305f, 0.30f), new Vector2(0.47f, 0.42f)).alignment = TextAlignmentOptions.Left;
             bench.detailLoveBar  = CreateSlider(detailPanel.transform, "BarLove",  new Color(1.00f, 0.24f, 0.62f), new Vector2(0.48f, 0.33f), new Vector2(0.97f, 0.39f));
-            CreateText(detailPanel.transform, "LblSkill", "SKILL", 21, new Color(0.24f, 0.90f, 0.42f), new Vector2(0.305f, 0.19f), new Vector2(0.47f, 0.31f)).alignment = TextAlignmentOptions.Left;
+            CreateText(detailPanel.transform, "LblSkill", "SERVICE", 21, new Color(0.24f, 0.90f, 0.42f), new Vector2(0.305f, 0.19f), new Vector2(0.47f, 0.31f)).alignment = TextAlignmentOptions.Left;
             bench.detailSkillBar = CreateSlider(detailPanel.transform, "BarSkill", new Color(0.24f, 0.90f, 0.42f), new Vector2(0.48f, 0.22f), new Vector2(0.97f, 0.28f));
-            bench.detailLooksText = CreateText(detailPanel.transform, "DetailLooks", "Sexy: 80  |  Beauty: 80  |  Cute: 80  |  Funny: 80", 20, new Color(1f, 0.95f, 0.85f), new Vector2(0.025f, 0.02f), new Vector2(0.975f, 0.19f));
+            bench.detailLooksText = CreateText(detailPanel.transform, "DetailLooks", "Bold: 80  |  Elegant: 80  |  Sweet: 80  |  Playful: 80", 20, new Color(1f, 0.95f, 0.85f), new Vector2(0.025f, 0.02f), new Vector2(0.975f, 0.19f));
             detailPanel.SetActive(false);
 
             // Only include PanLeft/PanRight arrows when VIP 12-table second wing is unlocked (no floating arrows in 6-table mode!)
@@ -1092,32 +1079,6 @@ namespace CabaretClub.Editor
                 var shVrm = shInst.AddComponent<CabaretVrmPoseDriver>();
                 shVrm.isHostess = true;
                 shVrm.isStandingShowcase = true;
-            }
-
-            // Dedicated Backstage 3D Platinum Dressing Room Studio (Turntable Podium, Hollywood Vanity Mirror, Wardrobe Rack & Velvet Curtains!)
-            var duStudioPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Environment/DressUp_Studio.glb");
-            if (duStudioPrefab != null)
-            {
-                var duStudio = (GameObject)PrefabUtility.InstantiatePrefab(duStudioPrefab, room.transform);
-                duStudio.name = "DressUpStudio3D";
-                duStudio.transform.localPosition = new Vector3(-13.5f, 0f, 3.0f);
-                CreatePointLight(duStudio.transform, "DressUpVanityWarm", new Vector3(1.1f, 1.8f, -0.4f), new Color(1.0f, 0.86f, 0.62f), 8.5f, 6.5f);
-                CreatePointLight(duStudio.transform, "DressUpRimBack", new Vector3(-1.2f, 2.2f, 1.2f), new Color(1.0f, 0.72f, 0.82f), 5.5f, 6.0f);
-            }
-            if (shPrefab != null)
-            {
-                var duHost = (GameObject)PrefabUtility.InstantiatePrefab(shPrefab, room.transform);
-                duHost.name = "DressUpStageHostess";
-                ApplyAnimeToonShader(duHost);
-                duHost.transform.localPosition = new Vector3(-13.5f, 0f, 3.0f);
-                duHost.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-                var duVrm = duHost.AddComponent<CabaretVrmPoseDriver>();
-                duVrm.isHostess = true;
-                duVrm.isStandingShowcase = true;
-                CreatePointLight(duHost.transform, "DressUpKeyLight", new Vector3(0f, 2.0f, 2.0f), new Color(1f, 0.94f, 0.88f), 11f, 7f);
-                fullUI.dressUpPreviewHostess = duHost.transform;
-                var duCtrl = gmObj.GetComponent<DressUp3DController>();
-                if (duCtrl != null) duCtrl.targetHostessRoot = duHost;
             }
 
             // Living 3D Anime Bartender behind the Hero Bar central mirror arch
@@ -1196,15 +1157,29 @@ namespace CabaretClub.Editor
             }
 
             gm.tables = new List<TableController>();
+            float[] mainColsX = { -6.75f, -2.25f, 2.25f, 6.75f };
             for (int i = 0; i < 12; i++)
             {
-                ClubWing wing = i < 6 ? ClubWing.Left : ClubWing.Right;
-                int localIdx = i % 6;
-                int col = localIdx % 3;
-                int row = localIdx / 3;
-                float wingOffsetX = wing == ClubWing.Left ? -4.95f : 10.55f;
-                float tierY = (row == 0) ? 0.16f : 0f; // +0.16m elevated back tier so back booths are never occluded!
-                Vector3 pos = new Vector3(wingOffsetX + col * 4.95f, tierY, 2.35f - row * 4.20f);
+                ClubWing wing = i < 8 ? ClubWing.Left : ClubWing.Right;
+                int col, row;
+                Vector3 pos;
+                if (i < 8)
+                {
+                    // 8-booth symmetric 4x2 grid: 2 Curved Ends (col 0, col 3) + 2 Straight Middles (col 1, col 2)
+                    // Booths 1..6 occupy cols 0..2; Booths 7..8 open col 3 (Right Curved End) at Lv.7+
+                    if (i < 6) { col = i % 3; row = i / 3; }
+                    else       { col = 3;     row = i - 6; }
+                    float tierY = (row == 0) ? 0.16f : 0f; // +0.16m elevated back tier so back booths are never occluded!
+                    pos = new Vector3(mainColsX[col], tierY, 2.35f - row * 4.20f);
+                }
+                else
+                {
+                    int localIdx = i - 8;
+                    col = localIdx % 2;
+                    row = localIdx / 2;
+                    float tierY = (row == 0) ? 0.16f : 0f;
+                    pos = new Vector3(13.5f + col * 4.5f, tierY, 2.35f - row * 4.20f);
+                }
 
                 var boothObj = new GameObject($"Booth3D_{i + 1}");
                 boothObj.transform.SetParent(room.transform);
@@ -1224,8 +1199,9 @@ namespace CabaretClub.Editor
                 click.signalPopup = signalPopup;
                 click.checkoutPopup = checkoutPopup;
 
-                // Sculpted 3D Velvet Sofa (Curved Corner Booths on outer columns, Straight U-Booths in center) + Ottomans
-                var chosenSofa = (col != 1 && cornerSofaPrefab != null) ? cornerSofaPrefab : sofaPrefab;
+                // Sculpted 3D Velvet Sofa (2 Curved Corner Ends on col 0 & col 3, 2 Straight U-Booth Middles on col 1 & col 2)
+                bool isEndBooth = (i < 8) ? (col == 0 || col == 3) : (col != 1);
+                var chosenSofa = (isEndBooth && cornerSofaPrefab != null) ? cornerSofaPrefab : sofaPrefab;
                 if (chosenSofa != null)
                 {
                     var sofaInst = (GameObject)PrefabUtility.InstantiatePrefab(chosenSofa, boothObj.transform);
@@ -1272,7 +1248,7 @@ namespace CabaretClub.Editor
 
                 GameObject lamp;
                 var chosenTable = col == 0 && vipTablePrefab != null ? vipTablePrefab
-                                : col == 2 && midTablePrefab != null ? midTablePrefab
+                                : (!isEndBooth && midTablePrefab != null) ? midTablePrefab
                                 : tablePrefab;
                 if (chosenTable != null)
                 {
@@ -1484,7 +1460,7 @@ namespace CabaretClub.Editor
                 whud.worldAnchor = boothObj.transform;
                 whud.useScreenSpaceOverlay = true;
                 whud.bubbleBg = wPanel.GetComponent<Image>();
-                whud.serviceHeaderText = CreateText(wPanel.transform, "ServiceHdr", "TALK", 24, new Color(0.22f, 0.86f, 0.92f), new Vector2(-0.08f, 1.00f), new Vector2(1.08f, 1.32f));
+                whud.serviceHeaderText = CreateText(wPanel.transform, "ServiceHdr", "BANTER", 24, new Color(0.22f, 0.86f, 0.92f), new Vector2(-0.08f, 1.00f), new Vector2(1.08f, 1.32f));
                 whud.serviceHeaderText.raycastTarget = false;
                 whud.serviceHeaderText.gameObject.SetActive(false);
                 whud.hostessPortrait = hPortImg;
@@ -1499,7 +1475,7 @@ namespace CabaretClub.Editor
                 whud.helpBannerText.raycastTarget = false;
                 whud.helpBannerText.gameObject.SetActive(false);
 
-                // Circular Red Radial Pie-Chart Session Timer (Yakuza 0 style)
+                // Circular Red Radial Pie-Chart Session Timer (Classic Cabaret style)
                 var pieObj = new GameObject("RadialPieTimer", typeof(RectTransform));
                 pieObj.transform.SetParent(wPanel.transform, false);
                 SetAnchors(pieObj, new Vector2(0.06f, -0.34f), new Vector2(0.24f, -0.02f));
@@ -1590,7 +1566,7 @@ namespace CabaretClub.Editor
         private static void ConfigureGeneratedTexturesAndSprites()
         {
             AssetDatabase.Refresh();
-            var carpetAlbImp = AssetImporter.GetAtPath("Assets/Textures/yakuza_carpet.png") as TextureImporter;
+            var carpetAlbImp = AssetImporter.GetAtPath("Assets/Textures/cabaret_carpet.png") as TextureImporter;
             if (carpetAlbImp != null && (carpetAlbImp.textureType != TextureImporterType.Default || carpetAlbImp.wrapMode != TextureWrapMode.Repeat || !carpetAlbImp.mipmapEnabled))
             {
                 carpetAlbImp.textureType = TextureImporterType.Default;
@@ -1632,7 +1608,7 @@ namespace CabaretClub.Editor
                     mImp.SaveAndReimport();
                 }
             }
-            foreach (var uiName in new[] { "Panel_Glass", "Card_Velvet", "Btn_NeonPink", "Btn_Gold", "Btn_DarkGlass", "Bar_Track", "Bar_Fill", "Badge_Circle", "Yakuza_Frame", "Yakuza_Bubble", "Yakuza_BubbleGold", "Yakuza_Slot", "Yakuza_AlertPill", "Yakuza_TailDown", "Yakuza_CountBadge", "Studio_HairlineBox", "Studio_ThinCell", "Studio_SelectedRow", "Studio_GaugeTrack", "Studio_GaugeFill", "Studio_GoldRule" })
+            foreach (var uiName in new[] { "Panel_Glass", "Card_Velvet", "Btn_NeonPink", "Btn_Gold", "Btn_DarkGlass", "Bar_Track", "Bar_Fill", "Badge_Circle", "Cabaret_Frame", "Cabaret_Bubble", "Cabaret_BubbleGold", "Cabaret_Slot", "Cabaret_AlertPill", "Cabaret_TailDown", "Cabaret_CountBadge", "Studio_HairlineBox", "Studio_ThinCell", "Studio_SelectedRow", "Studio_GaugeTrack", "Studio_GaugeFill", "Studio_GoldRule" })
             {
                 string path = $"Assets/Resources/UI/{uiName}.png";
                 var imp = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -1646,7 +1622,7 @@ namespace CabaretClub.Editor
                     if (imp.textureCompression != TextureImporterCompression.Uncompressed) { imp.textureCompression = TextureImporterCompression.Uncompressed; dirty = true; }
                     if (imp.filterMode != FilterMode.Bilinear) { imp.filterMode = FilterMode.Bilinear; dirty = true; }
                     if (imp.mipmapEnabled) { imp.mipmapEnabled = false; dirty = true; }
-                    Vector4 border = (uiName == "Studio_GoldRule" || uiName == "Yakuza_TailDown") ? Vector4.zero :
+                    Vector4 border = (uiName == "Studio_GoldRule" || uiName == "Cabaret_TailDown") ? Vector4.zero :
                                      (uiName.StartsWith("Bar_") || uiName == "Badge_Circle") ? new Vector4(14, 14, 14, 14) :
                                      new Vector4(4, 4, 4, 4);
                     if (imp.spriteBorder != border) { imp.spriteBorder = border; dirty = true; }
@@ -1878,7 +1854,7 @@ namespace CabaretClub.Editor
             var obj = CreatePanel(parent, name, Color.white, spritePath);
             var btn = obj.AddComponent<Button>();
             btn.targetGraphic = obj.GetComponent<Image>();
-            // Authentic Yakuza 0 vivid Magenta-Fuchsia hover/selected state!
+            // Authentic Classic Cabaret vivid Magenta-Fuchsia hover/selected state!
             var cb = btn.colors;
             cb.normalColor      = Color.white;
             cb.highlightedColor = new Color(0.92f, 0.22f, 0.56f, 1f);
@@ -1904,7 +1880,7 @@ namespace CabaretClub.Editor
                 mat = new Material(font.material);
                 AssetDatabase.CreateAsset(mat, matPath);
             }
-            // Refined Yakuza 0 AAA typography: slender strokes (0 dilate), delicate hairline edge, tight soft studio shadow!
+            // Refined Classic Cabaret AAA typography: slender strokes (0 dilate), delicate hairline edge, tight soft studio shadow!
             mat.SetFloat("_FaceDilate", 0.00f);
             mat.EnableKeyword("OUTLINE_ON");
             mat.SetFloat("_OutlineWidth", 0.032f);
@@ -1921,13 +1897,13 @@ namespace CabaretClub.Editor
         }
         private static TMP_FontAsset s_editorCleanFont;
         private static TMP_FontAsset s_editorFlareFont;
-        private static TMP_FontAsset GetOrCreateYakuzaFontAsset(bool isFlareStat)
+        private static TMP_FontAsset GetOrCreatecabaretFontAsset(bool isFlareStat)
         {
             var cached = isFlareStat ? s_editorFlareFont : s_editorCleanFont;
             if (cached != null && cached.material != null && cached.atlasTexture != null) return cached;
 
-            string assetPath = isFlareStat ? "Assets/Resources/UI/YakuzaFlareStat_SDF.asset" : "Assets/Resources/UI/YakuzaCleanSans_SDF.asset";
-            string ttfPath   = isFlareStat ? "Assets/Resources/Fonts/YakuzaFlareStat.ttf"    : "Assets/Resources/Fonts/YakuzaCleanSans.ttf";
+            string assetPath = isFlareStat ? "Assets/Resources/UI/CabaretFlareStat_SDF.asset" : "Assets/Resources/UI/CabaretCleanSans_SDF.asset";
+            string ttfPath   = isFlareStat ? "Assets/Resources/Fonts/CabaretFlareStat.ttf"    : "Assets/Resources/Fonts/CabaretCleanSans.ttf";
 
             var fa = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(assetPath);
             if (fa != null && (fa.material == null || fa.atlasTexture == null))
@@ -1941,7 +1917,7 @@ namespace CabaretClub.Editor
                 if (ttf != null)
                 {
                     fa = TMP_FontAsset.CreateFontAsset(ttf);
-                    fa.name = isFlareStat ? "YakuzaFlareStat_SDF" : "YakuzaCleanSans_SDF";
+                    fa.name = isFlareStat ? "CabaretFlareStat_SDF" : "CabaretCleanSans_SDF";
                     AssetDatabase.CreateAsset(fa, assetPath);
                     if (fa.atlasTextures != null && fa.atlasTextures.Length > 0 && fa.atlasTextures[0] != null)
                     {
@@ -1951,7 +1927,7 @@ namespace CabaretClub.Editor
                     if (fa.material != null)
                     {
                         fa.material.name = fa.name + " Material";
-                        YakuzaUITheme.StyleFontMaterial(fa.material, isFlareStat);
+                        CabaretUITheme.StyleFontMaterial(fa.material, isFlareStat);
                         AssetDatabase.AddObjectToAsset(fa.material, fa);
                     }
                     EditorUtility.SetDirty(fa);
@@ -1960,14 +1936,14 @@ namespace CabaretClub.Editor
             }
             else if (fa.material != null)
             {
-                YakuzaUITheme.StyleFontMaterial(fa.material, isFlareStat);
+                CabaretUITheme.StyleFontMaterial(fa.material, isFlareStat);
                 EditorUtility.SetDirty(fa.material);
             }
 
             // Pre-bake the ellipsis (…) + HUD glyphs so TMP never warns "character used for Ellipsis is not available"
             if (fa != null)
             {
-                fa.TryAddCharacters(YakuzaUITheme.PrebakedGlyphs, out _);
+                fa.TryAddCharacters(CabaretUITheme.PrebakedGlyphs, out _);
                 EditorUtility.SetDirty(fa);
             }
 
@@ -1984,15 +1960,15 @@ namespace CabaretClub.Editor
             var tmp = obj.AddComponent<TextMeshProUGUI>();
             tmp.text = text;
             bool isStatTag = name == "ServiceHdr" || name == "LblHP" || name == "LblTalk" || name == "LblParty" || name == "LblLove" || name == "LblSkill"
-                          || text == "HP" || text == "TALK" || text == "PARTY" || text == "LOVE" || text == "SKILL";
-            var yakuzaFont = GetOrCreateYakuzaFontAsset(isFlareStat: isStatTag);
-            if (yakuzaFont != null)
+                          || text == "HP" || text == "BANTER" || text == "ENERGY" || text == "ROMANCE" || text == "SERVICE";
+            var cabaretFont = GetOrCreatecabaretFontAsset(isFlareStat: isStatTag);
+            if (cabaretFont != null)
             {
-                tmp.font = yakuzaFont;
-                if (yakuzaFont.material != null)
-                    tmp.fontSharedMaterial = yakuzaFont.material;
+                tmp.font = cabaretFont;
+                if (cabaretFont.material != null)
+                    tmp.fontSharedMaterial = cabaretFont.material;
             }
-            // Crisp Yakuza 0 typography scale: honor requested readable font sizes with tight box margins
+            // Crisp Classic Cabaret typography scale: honor requested readable font sizes with tight box margins
             float uniformSize = Mathf.Clamp(size, 15f, 54f);
             tmp.fontSize = uniformSize;
             tmp.enableAutoSizing = true;
@@ -2007,7 +1983,7 @@ namespace CabaretClub.Editor
             tmp.textWrappingMode = TextWrappingModes.Normal;
             tmp.overflowMode = TextOverflowModes.Ellipsis;
             tmp.extraPadding = true;
-            if (yakuzaFont == null)
+            if (cabaretFont == null)
             {
                 var crispMat = GetCrispTMPMaterial(tmp.font);
                 if (crispMat != null) tmp.fontSharedMaterial = crispMat;
@@ -2035,7 +2011,7 @@ namespace CabaretClub.Editor
             go.transform.SetParent(p, false);
             go.transform.localPosition = pos;
             var tmp = go.AddComponent<TextMeshPro>();
-            var cleanFont = GetOrCreateYakuzaFontAsset(isFlareStat: false);
+            var cleanFont = GetOrCreatecabaretFontAsset(isFlareStat: false);
             if (cleanFont != null) tmp.font = cleanFont;
             tmp.text = txt;
             tmp.fontSize = size;
