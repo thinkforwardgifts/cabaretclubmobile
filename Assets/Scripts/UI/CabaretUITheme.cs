@@ -42,42 +42,33 @@ namespace CabaretClub.UI
             if (s_initialized && s_cleanSans != null && s_cleanSans.material != null && s_cleanSans.atlasTexture != null) return;
             s_initialized = true;
 
-            s_cleanSans = Resources.Load<TMP_FontAsset>("UI/CabaretCleanSans_SDF");
-            if (s_cleanSans != null && (s_cleanSans.material == null || s_cleanSans.atlasTexture == null))
-                s_cleanSans = null;
+            // Build universal dynamic SDF from CabaretCleanSans.ttf (Bahnschrift) so every screen shares one crisp font
+            var ttf = Resources.Load<Font>("Fonts/CabaretCleanSans");
+            if (ttf != null)
+            {
+                s_cleanSans = TMP_FontAsset.CreateFontAsset(ttf, 64, 6, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 1024, 1024);
+                s_cleanSans.name = "CabaretCleanSans_UniversalSDF";
+                s_cleanSans.atlasPopulationMode = AtlasPopulationMode.Dynamic;
+                StyleFontMaterial(s_cleanSans.material, isFlareStat: false);
+
+                // Share the same universal Bahnschrift family for stat tags with pop-out outline/underlay
+                s_flareStat = TMP_FontAsset.CreateFontAsset(ttf, 64, 6, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 1024, 1024);
+                s_flareStat.name = "CabaretFlareStat_UniversalSDF";
+                s_flareStat.atlasPopulationMode = AtlasPopulationMode.Dynamic;
+                StyleFontMaterial(s_flareStat.material, isFlareStat: true);
+            }
 
             if (s_cleanSans == null)
             {
-                var ttf = Resources.Load<Font>("Fonts/CabaretCleanSans");
-                if (ttf != null)
-                {
-                    s_cleanSans = TMP_FontAsset.CreateFontAsset(ttf);
-                    s_cleanSans.name = "CabaretCleanSans_RuntimeSDF";
+                s_cleanSans = Resources.Load<TMP_FontAsset>("UI/CabaretCleanSans_SDF");
+                if (s_cleanSans != null && s_cleanSans.material != null)
                     StyleFontMaterial(s_cleanSans.material, isFlareStat: false);
-                }
             }
-            else if (s_cleanSans.material != null)
-            {
-                StyleFontMaterial(s_cleanSans.material, isFlareStat: false);
-            }
-
-            s_flareStat = Resources.Load<TMP_FontAsset>("UI/CabaretFlareStat_SDF");
-            if (s_flareStat != null && (s_flareStat.material == null || s_flareStat.atlasTexture == null))
-                s_flareStat = null;
-
             if (s_flareStat == null)
             {
-                var flareTtf = Resources.Load<Font>("Fonts/CabaretFlareStat");
-                if (flareTtf != null)
-                {
-                    s_flareStat = TMP_FontAsset.CreateFontAsset(flareTtf);
-                    s_flareStat.name = "CabaretFlareStat_RuntimeSDF";
+                s_flareStat = Resources.Load<TMP_FontAsset>("UI/CabaretFlareStat_SDF");
+                if (s_flareStat != null && s_flareStat.material != null)
                     StyleFontMaterial(s_flareStat.material, isFlareStat: true);
-                }
-            }
-            else if (s_flareStat.material != null)
-            {
-                StyleFontMaterial(s_flareStat.material, isFlareStat: true);
             }
 
             PrebakeGlyphs(s_cleanSans);
@@ -193,10 +184,6 @@ namespace CabaretClub.UI
                         t.enableVertexGradient = true;
                         t.colorGradient = new VertexGradient(topGold, topGold, botGold, botGold);
                     }
-                }
-                else if (t.fontSize < 34f)
-                {
-                    t.fontStyle = FontStyles.Normal;
                 }
             }
 
