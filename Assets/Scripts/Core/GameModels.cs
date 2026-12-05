@@ -281,8 +281,8 @@ namespace CabaretClub.Core
 
         public int MaxLevel => 30;
 
-        /// <summary>XP needed to level up from current level to level + 1 (Lv.1->30 over ~75 shifts).</summary>
-        public int GetXpRequiredForNextLevel() => 140 + Mathf.Max(0, level - 1) * 15;
+        /// <summary>XP needed to level up from current level to level + 1 (Lv.1->30 paced across ~120 shifts).</summary>
+        public int GetXpRequiredForNextLevel() => 170 + Mathf.Max(0, level - 1) * 22;
 
         /// <summary>Time-based XP: 1 XP per second actively working at a table (~135 XP/shift -> ~95-100 shifts to Lv.40).</summary>
         public void AddTimeWorkedExperience(float secondsWorked)

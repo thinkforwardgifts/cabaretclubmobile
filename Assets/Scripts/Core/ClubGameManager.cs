@@ -103,7 +103,7 @@ namespace CabaretClub.Core
             var reg = activeRival ?? progression?.GetSelectedDistrictLeague();
             int regIdx = (progression != null && reg != null) ? progression.leagues.IndexOf(reg) : 0;
             regIdx = Mathf.Max(0, regIdx);
-            return 0.068f + regIdx * 0.044f;
+            return 0.064f + regIdx * 0.036f;
         }
 
         public void RecordHostessWorkTime(string hostessId, float seconds)
