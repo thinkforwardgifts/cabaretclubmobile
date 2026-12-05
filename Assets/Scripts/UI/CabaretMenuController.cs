@@ -1496,7 +1496,7 @@ namespace CabaretClub.UI
             glg.constraintCount = 4;
             glg.spacing = new Vector2(8f, 8f);
             float w = gridWidth;
-            float h = 640f;
+            float h = yMin > 0.1f ? 515f : 640f;
             glg.cellSize = new Vector2((w - 24f) / 4f, (h - 8f) / 2f);
 
             for (int i = 0; i < 8; i++)

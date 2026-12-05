@@ -54,7 +54,7 @@ namespace CabaretClub.Core
                 return id;
             if (id.StartsWith("hos_") && int.TryParse(id.Substring(4), out int n))
             {
-                if (n >= 1 && n <= 8) return $"plat_{n:02d}";
+                if (n >= 1 && n <= 8) return $"plat_{n:D2}";
             }
             return id;
         }
