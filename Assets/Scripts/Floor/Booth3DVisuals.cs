@@ -268,13 +268,11 @@ namespace CabaretClub.Floor
             var recruit = CabaretClub.Core.RecruitRosterCatalog.FindById(hostess.id);
             if (recruit != null)
             {
-                CabaretClub.Customization.PlatinumWardrobeCatalog.ClearSculptedProps(mover.gameObject);
                 CabaretClub.Core.StylingSuite3DApplier.ClearInShiftStyling(mover.gameObject);
                 mover.ApplyHostessLook(recruit.fixedDressColor, recruit.fixedHairColor);
             }
             else
             {
-                CabaretClub.Customization.PlatinumWardrobeCatalog.ClearSculptedProps(mover.gameObject);
                 CabaretClub.Core.StylingSuite3DApplier.ClearInShiftStyling(mover.gameObject);
                 if (!mover.usesBespokeModel)
                 {

@@ -5,7 +5,6 @@ using UnityEngine.UI;
 using TMPro;
 using CabaretClub.Core;
 using CabaretClub.Floor;
-using CabaretClub.Customization;
 
 namespace CabaretClub.UI
 {
@@ -594,10 +593,7 @@ namespace CabaretClub.UI
                 {
                     slot.selectButton.interactable = !isBusy && !isResting;
                     if (slot.selectButton.targetGraphic != null)
-                    {
-                        Color accent = CabaretClub.Customization.PlatinumWardrobeCatalog.GetPortraitAccentColor(hostess.id, Color.white);
-                        slot.selectButton.targetGraphic.color = Color.Lerp(Color.white, accent, 0.35f);
-                    }
+                        slot.selectButton.targetGraphic.color = Color.white;
                 }
             }
 

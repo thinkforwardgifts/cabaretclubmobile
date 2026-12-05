@@ -7,7 +7,6 @@ using CabaretClub.Core;
 using CabaretClub.Floor;
 using CabaretClub.Hostesses;
 using CabaretClub.Monetization;
-using CabaretClub.Customization;
 
 namespace CabaretClub.UI
 {
@@ -550,7 +549,7 @@ namespace CabaretClub.UI
 
             var selected = filtered[recruitIdx];
             bool alreadyHired = progression.recruitedHostessIds.Contains(selected.id);
-            int effCost = PlatinumWardrobeCatalog.FreeTestMode ? 0 : selected.hireCost;
+            int effCost = selected.hireCost;
             string priceTag = effCost <= 0 ? "¥0 (FREE)" : $"¥{effCost:N0}";
 
             string tierScopeLabel = recruitTierFilter.HasValue ? $"{recruitTierFilter.Value} Tier" : "All (Bronze -> Gold)";

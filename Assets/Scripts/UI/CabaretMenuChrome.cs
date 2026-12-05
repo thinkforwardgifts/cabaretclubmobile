@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using CabaretClub.Core;
-using CabaretClub.Customization;
 
 namespace CabaretClub.UI
 {
@@ -112,10 +111,17 @@ namespace CabaretClub.UI
         public static readonly Color MagentaSel    = new Color(0.78f, 0.20f, 0.48f, 0.95f);
         public static readonly Color DividerRose   = new Color(0.65f, 0.32f, 0.45f, 0.70f);
 
+        public static bool IsHeadliner(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            return id == "h1" || id == "h2" || id == "h3" || id == "h4" || id == "h5" || id == "h6" || id == "h7" || id == "h8"
+                || id == "hos_01" || id == "hos_02" || id == "hos_03" || id == "hos_04" || id == "hos_05" || id == "hos_06" || id == "hos_07" || id == "hos_08";
+        }
+
         public static string GetRarityCode(HostessData h)
         {
             if (h == null) return "-";
-            if (PlatinumWardrobeCatalog.IsPlatinum(h.id)) return "H";
+            if (IsHeadliner(h.id)) return "H";
             var rec = RecruitRosterCatalog.FindById(h.id);
             if (rec == null) return "B";
             return rec.tier switch { RecruitTier.Gold => "G", RecruitTier.Silver => "S", _ => "B" };

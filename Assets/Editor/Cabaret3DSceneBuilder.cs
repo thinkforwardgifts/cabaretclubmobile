@@ -15,7 +15,6 @@ using CabaretClub.Audio;
 using CabaretClub.Monetization;
 using CabaretClub.UI;
 using CabaretClub.Hostesses;
-using CabaretClub.Customization;
 
 namespace CabaretClub.Editor
 {

@@ -267,7 +267,7 @@ namespace CabaretClub.UI
                 if (sp != null) pImg.sprite = sp;
 
                 // Name + Rank Badge (Platinum 6 vs Gold/Silver/Bronze recruits)
-                bool isPlat = CabaretClub.Customization.PlatinumWardrobeCatalog.IsPlatinum(h.id);
+                bool isPlat = CabaretMenuChrome.IsHeadliner(h.id);
                 var recProf = RecruitRosterCatalog.FindById(h.id);
                 string rank = isPlat ? "HEADLINER" : recProf != null ? recProf.tier.ToString().ToUpperInvariant() : "HOSTESS";
                 Color rankCol = isPlat ? new Color(0.85f, 0.96f, 1f)

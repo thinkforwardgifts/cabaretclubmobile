@@ -5,6 +5,20 @@ using CabaretClub.Core;
 
 namespace CabaretClub.Customization
 {
+    public enum DressUp3DSlot
+    {
+        Dress,
+        Hairstyle,
+        Tiara,
+        Makeup,
+        Glasses,
+        Earrings,
+        Necklace,
+        ArmAccessory,
+        Stockings,
+        Heels
+    }
+
     [Serializable]
     public class PlatinumWardrobeItem
     {
@@ -76,8 +90,8 @@ namespace CabaretClub.Customization
         private const string SaveKey = "CabaretClub_PlatinumWardrobe_v1";
         private static readonly HashSet<string> PlatinumIds = new HashSet<string>
         {
-            "h1", "h2", "h3", "h4", "h5", "h6", "h8",
-            "hos_01", "hos_02", "hos_03", "hos_04", "hos_05", "hos_06"
+            "h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8",
+            "hos_01", "hos_02", "hos_03", "hos_04", "hos_05", "hos_06", "hos_07", "hos_08"
         };
         private static List<PlatinumWardrobeItem> _allItems;
         private static PlatinumWardrobeSaveData _save;
@@ -243,6 +257,21 @@ namespace CabaretClub.Customization
                 if (rn.Contains("modular_acc_tiara") || rn.Contains("modular_acc_necklace"))
                 {
                     r.enabled = false;
+                    continue;
+                }
+                if (rn.StartsWith("acc_"))
+                {
+                    if (rn.Contains("tiara"))         r.enabled = tiara    != null && tiara.id != "ti_none";
+                    else if (rn.Contains("pearlband"))r.enabled = tiara    != null && tiara.id.Contains("band");
+                    else if (rn.Contains("silkbow"))  r.enabled = tiara    != null && tiara.id.Contains("bow");
+                    else if (rn.Contains("glasses_f"))r.enabled = glasses  != null && glasses.id != "gl_none" && !glasses.id.Contains("round");
+                    else if (rn.Contains("glasses_r"))r.enabled = glasses  != null && glasses.id.Contains("round");
+                    else if (rn.Contains("ear_s"))    r.enabled = earrings != null && earrings.id != "ea_none" && earrings.id.Contains("stud");
+                    else if (rn.Contains("ear_d"))    r.enabled = earrings != null && earrings.id != "ea_none" && !earrings.id.Contains("stud") && !earrings.id.Contains("hoop");
+                    else if (rn.Contains("ear_h"))    r.enabled = earrings != null && earrings.id.Contains("hoop");
+                    else if (rn.Contains("neck_p"))   r.enabled = necklace != null && necklace.id != "nk_none" && necklace.id.Contains("pearl");
+                    else if (rn.Contains("neck_g"))   r.enabled = necklace != null && necklace.id != "nk_none" && !necklace.id.Contains("pearl") && !necklace.id.Contains("choker");
+                    else if (rn.Contains("neck_c"))   r.enabled = necklace != null && necklace.id.Contains("choker");
                     continue;
                 }
 
