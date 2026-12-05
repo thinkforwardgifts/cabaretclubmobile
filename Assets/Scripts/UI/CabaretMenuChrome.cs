@@ -351,45 +351,28 @@ namespace CabaretClub.UI
                 }
             }
 
-            MakeRowPair(parent, "DIAMONDS", $"{diamonds:N0}", 0.83f, 0.89f, new Color(0.55f, 0.92f, 1.00f));
-            var diamondSp = Resources.Load<Sprite>("UI/Icons/Icon_Diamond");
-            if (diamondSp != null)
-            {
-                var dGo = new GameObject("StatusDiamondIcon", typeof(RectTransform), typeof(Image));
-                dGo.transform.SetParent(parent, false);
-                var drt = dGo.GetComponent<RectTransform>();
-                drt.anchorMin = new Vector2(0.54f, 0.842f);
-                drt.anchorMax = new Vector2(0.64f, 0.878f);
-                drt.offsetMin = Vector2.zero;
-                drt.offsetMax = Vector2.zero;
-                var dimg = dGo.GetComponent<Image>();
-                dimg.sprite = diamondSp;
-                dimg.preserveAspect = true;
-                dimg.raycastTarget = false;
-            }
-            MakeRowPair(parent, "FLOOR LINEUP", count.ToString(), 0.77f, 0.83f, Color.white);
-            MakeRowPair(parent, "SHIFT WAGE", $"¥{totalWage:N0}", 0.71f, 0.77f, new Color(1f, 0.88f, 0.45f));
+            MakeRowPair(parent, "FLOOR LINEUP", count.ToString(), 0.81f, 0.88f, Color.white);
+            MakeRowPair(parent, "SHIFT WAGE", $"¥{totalWage:N0}", 0.74f, 0.81f, new Color(1f, 0.88f, 0.45f));
 
-            // Customer Service HP
-            MakeTMP(parent, "CUSTOMER SERVICE", 16, new Color(0.98f, 0.86f, 0.90f), new Vector2(0.06f, 0.65f), new Vector2(0.94f, 0.70f), TextAlignmentOptions.MidlineLeft).fontStyle = FontStyles.Bold;
-            MakeTMP(parent, "<color=#FFCC55><b>HP</b></color>", 18, Color.white, new Vector2(0.06f, 0.605f), new Vector2(0.30f, 0.655f), TextAlignmentOptions.MidlineLeft);
-            MakeTMP(parent, $"<b>{curHp}/{maxHp}</b>", 17, Color.white, new Vector2(0.32f, 0.605f), new Vector2(0.94f, 0.655f), TextAlignmentOptions.MidlineRight);
-            MakeBar(parent, maxHp > 0 ? curHp / (float)maxHp : 0f, 1f, new Color(0.96f, 0.60f, 0.14f), new Vector2(0.06f, 0.578f), new Vector2(0.94f, 0.600f));
+            // Lineup HP
+            MakeTMP(parent, "<color=#FFCC55><b>HP</b></color>", 18, Color.white, new Vector2(0.06f, 0.665f), new Vector2(0.30f, 0.715f), TextAlignmentOptions.MidlineLeft).fontStyle = FontStyles.Bold;
+            MakeTMP(parent, $"<b>{curHp}/{maxHp}</b>", 17, Color.white, new Vector2(0.32f, 0.665f), new Vector2(0.94f, 0.715f), TextAlignmentOptions.MidlineRight).fontStyle = FontStyles.Bold;
+            MakeBar(parent, maxHp > 0 ? curHp / (float)maxHp : 0f, 1f, new Color(0.96f, 0.60f, 0.14f), new Vector2(0.06f, 0.635f), new Vector2(0.94f, 0.660f));
 
             // 4-Axis Diamond Radar Chart (explicit CanvasRenderer!)
             var radarObj = new GameObject("RadarChart", typeof(RectTransform), typeof(CanvasRenderer));
             radarObj.transform.SetParent(parent, false);
             var rrt = radarObj.GetComponent<RectTransform>();
-            rrt.anchorMin = new Vector2(0.14f, 0.17f);
-            rrt.anchorMax = new Vector2(0.86f, 0.50f);
+            rrt.anchorMin = new Vector2(0.14f, 0.19f);
+            rrt.anchorMax = new Vector2(0.86f, 0.53f);
             rrt.offsetMin = Vector2.zero; rrt.offsetMax = Vector2.zero;
             var radar = radarObj.AddComponent<DiamondRadarGraphic>();
             radar.SetValues(sumTalk, sumParty, sumLove, sumSkill, 600f);
 
-            MakeTMP(parent, $"<b>ENERGY</b>\n{sumParty}",  16, Color.white, new Vector2(0.25f, 0.500f), new Vector2(0.75f, 0.575f), TextAlignmentOptions.Center);
-            MakeTMP(parent, $"<b>ROMANCE</b>\n{sumLove}",  16, Color.white, new Vector2(0.74f, 0.290f), new Vector2(0.99f, 0.380f), TextAlignmentOptions.Center);
-            MakeTMP(parent, $"<b>SERVICE</b>\n{sumSkill}", 16, Color.white, new Vector2(0.25f, 0.090f), new Vector2(0.75f, 0.165f), TextAlignmentOptions.Center);
-            MakeTMP(parent, $"<b>BANTER</b>\n{sumTalk}",   16, Color.white, new Vector2(0.01f, 0.290f), new Vector2(0.26f, 0.380f), TextAlignmentOptions.Center);
+            MakeTMP(parent, $"<b>ENERGY</b>\n<b>{sumParty}</b>",  16, Color.white, new Vector2(0.25f, 0.530f), new Vector2(0.75f, 0.605f), TextAlignmentOptions.Center).fontStyle = FontStyles.Bold;
+            MakeTMP(parent, $"<b>ROMANCE</b>\n<b>{sumLove}</b>",  16, Color.white, new Vector2(0.74f, 0.315f), new Vector2(0.99f, 0.405f), TextAlignmentOptions.Center).fontStyle = FontStyles.Bold;
+            MakeTMP(parent, $"<b>SERVICE</b>\n<b>{sumSkill}</b>", 16, Color.white, new Vector2(0.25f, 0.110f), new Vector2(0.75f, 0.185f), TextAlignmentOptions.Center).fontStyle = FontStyles.Bold;
+            MakeTMP(parent, $"<b>BANTER</b>\n<b>{sumTalk}</b>",   16, Color.white, new Vector2(0.01f, 0.315f), new Vector2(0.26f, 0.405f), TextAlignmentOptions.Center).fontStyle = FontStyles.Bold;
         }
 
         public static void BuildHoverStatsContent(RectTransform parent, HostessData h)
