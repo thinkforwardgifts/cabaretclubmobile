@@ -8,7 +8,7 @@ using CabaretClub.Core;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// Builds and binds the 2-page Yakuza 0 End-of-Shift menu inside ShiftSummaryModal:
+    /// Builds and binds the 2-page Classic Cabaret End-of-Shift menu inside ShiftSummaryModal:
     /// Page 0: Sales Results Ledger (Guests, Cover Charge, Food/Drink Sales, Girl/Guest Gifts, Staff Costs, Rent, F&amp;B Cost, Net Profit + optional Rival comparison).
     /// Page 1: Stable Upgrades &amp; Cast Ranking (Left ranked hostess rows with LV UP tags, Right selected hostess XP/stat upgrade profile).
     /// Plain helper class (not a MonoBehaviour) attached dynamically to CabaretFullUIManager.summaryModalRoot.
@@ -158,7 +158,7 @@ namespace CabaretClub.UI
             MakeText(clubPill.transform, "ClubName", "King of Cabaret", 22, Color.white,
                 Vector2.zero, Vector2.one, TextAlignmentOptions.Center, FontStyles.Bold);
 
-            // 8 Clean Tabular Financial Rows matching Yakuza 0 + itemized deduction clarity
+            // 8 Clean Tabular Financial Rows matching Classic Cabaret + itemized deduction clarity
             guestsValText       = BuildLedgerRow(clubCard.transform, 0, "Guests",               false, out _);
             coverValText        = BuildLedgerRow(clubCard.transform, 1, "Cover Charge",         false, out _);
             salesValText        = BuildLedgerRow(clubCard.transform, 2, "Food / Drink Sales",   false, out _);
@@ -241,8 +241,8 @@ namespace CabaretClub.UI
             profXpText = MakeText(profPanel.transform, "ProfXp", "XP: 0 / 100", 15, new Color(0.78f, 0.88f, 1f),
                 new Vector2(0.41f, 0.55f), new Vector2(0.95f, 0.62f), TextAlignmentOptions.Left, FontStyles.Normal);
 
-            // 5 Colored Ability Progress Bars matching Yakuza 0
-            string[] statLabels = { "HP", "TALK", "PARTY", "LOVE", "SKILL" };
+            // 5 Colored Ability Progress Bars matching Classic Cabaret
+            string[] statLabels = { "HP", "BANTER", "ENERGY", "ROMANCE", "SERVICE" };
             Color[] statColors = {
                 new Color(0.92f, 0.32f, 0.66f),
                 new Color(0.28f, 0.76f, 0.96f),
@@ -273,14 +273,14 @@ namespace CabaretClub.UI
             // Look Appeal Badges at Bottom of Profile Card
             MakeText(profPanel.transform, "LookHeader", "LOOKS", 14, new Color(1f, 0.84f, 0.94f),
                 new Vector2(0.06f, 0.115f), new Vector2(0.94f, 0.17f), TextAlignmentOptions.Center, FontStyles.Bold);
-            string[] lookNames = { "Sexy", "Beauty", "Cute", "Funny" };
+            string[] lookNames = { "Bold", "Elegant", "Sweet", "Playful" };
             profLookRanks.Clear();
             for (int li = 0; li < 4; li++)
             {
                 float x0 = 0.06f + li * 0.225f;
                 MakeText(profPanel.transform, $"LookLbl_{li}", lookNames[li], 14, new Color(0.86f, 0.84f, 0.90f),
                     new Vector2(x0, 0.07f), new Vector2(x0 + 0.205f, 0.12f), TextAlignmentOptions.Center, FontStyles.Normal);
-                var rankTxt = MakeText(profPanel.transform, $"LookVal_{li}", "○", 20, new Color(1f, 0.88f, 0.42f),
+                var rankTxt = MakeText(profPanel.transform, $"LookVal_{li}", "●", 20, new Color(0.180f, 0.800f, 0.443f),
                     new Vector2(x0, 0.015f), new Vector2(x0 + 0.205f, 0.075f), TextAlignmentOptions.Center, FontStyles.Bold);
                 profLookRanks.Add(rankTxt);
             }
@@ -317,7 +317,7 @@ namespace CabaretClub.UI
                 primaryNavText = primaryNavBtn.GetComponentInChildren<TMP_Text>();
             }
 
-            YakuzaUITheme.ApplyToHierarchy(modalRoot.transform);
+            CabaretUITheme.ApplyToHierarchy(modalRoot.transform);
         }
 
         private void HandlePrimaryButton()
@@ -362,17 +362,30 @@ namespace CabaretClub.UI
                 rivalCardGo.SetActive(showRival);
                 if (showRival)
                 {
+                    var rivalData = cachedGm.progression?.leagues?.Find(l => l != null && l.clubName == cachedGm.lastShiftRivalClubName);
                     if (rivalClubHeaderText != null) rivalClubHeaderText.text = cachedGm.lastShiftRivalClubName;
                     if (rivalTargetValText != null) rivalTargetValText.text = $"¥{cachedGm.lastShiftRivalTargetRevenue:N0}";
                     if (rivalBonusValText != null)
-                        rivalBonusValText.text = cachedGm.lastShiftRivalWon
-                            ? $"Win Bonus: +¥{cachedGm.lastShiftRivalWinBonus:N0}"
-                            : $"Your Sales: ¥{cachedGm.totalShiftRevenue:N0}";
-                    if (rivalStampText != null) rivalStampText.text = cachedGm.lastShiftRivalWon ? "VICTORY" : "DEFEAT";
+                    {
+                        if (cachedGm.lastShiftRivalWon)
+                        {
+                            string victoryLine = rivalData != null && !string.IsNullOrEmpty(rivalData.storyVictory)
+                                ? $"\n\"{rivalData.storyVictory}\""
+                                : "";
+                            rivalBonusValText.text = $"+¥{cachedGm.lastShiftRivalWinBonus:N0} · +20 ◆ · +80 Fans{victoryLine}";
+                        }
+                        else
+                        {
+                            int shortfall = Mathf.Max(0, cachedGm.lastShiftRivalTargetRevenue - cachedGm.totalShiftRevenue);
+                            rivalBonusValText.text = $"Your Sales: ¥{cachedGm.totalShiftRevenue:N0} (Short by ¥{shortfall:N0})\nUpgrade club & bar stock, then retry!";
+                        }
+                    }
+                    if (rivalStampText != null)
+                        rivalStampText.text = cachedGm.lastShiftRivalWon ? "★ BOSS VICTORY ★" : "✖ BOSS DEFEAT ✖";
                     if (rivalStampBg != null)
                         rivalStampBg.color = cachedGm.lastShiftRivalWon
-                            ? new Color(0.72f, 0.48f, 0.10f, 0.94f)
-                            : new Color(0.32f, 0.12f, 0.18f, 0.94f);
+                            ? new Color(0.76f, 0.50f, 0.08f, 0.96f)
+                            : new Color(0.46f, 0.10f, 0.16f, 0.96f);
                 }
             }
 
@@ -449,6 +462,8 @@ namespace CabaretClub.UI
                 var thumbImg = thumbGo.GetComponent<Image>();
                 thumbImg.sprite = PortraitCache.Get(r.hostessId);
                 thumbImg.preserveAspect = true;
+                var resH = cachedGm.roster.Find(x => x != null && x.id == r.hostessId);
+                CabaretMenuChrome.ApplyFrameAndCrest(thumbImg, resH);
 
                 bool lvUp = r.newLevel > r.prevLevel;
                 string badge = lvUp ? "  <color=#FF77DD><b>Lv.up!</b></color>" : "";
@@ -467,7 +482,7 @@ namespace CabaretClub.UI
                 btn.onClick.AddListener(() => SelectHostess(idx));
             }
 
-            YakuzaUITheme.ApplyToHierarchy(castListContent);
+            CabaretUITheme.ApplyToHierarchy(castListContent);
             SelectHostess(Mathf.Clamp(selectedHostessIdx, 0, list.Count - 1));
         }
 
@@ -486,12 +501,16 @@ namespace CabaretClub.UI
             var r = cachedGm.lastShiftHostessResults[idx];
             var h = cachedGm.roster.Find(x => x != null && x.id == r.hostessId);
 
-            if (profPortraitImg != null) profPortraitImg.sprite = PortraitCache.Get(r.hostessId);
+            if (profPortraitImg != null)
+            {
+                profPortraitImg.sprite = PortraitCache.Get(r.hostessId);
+                CabaretMenuChrome.ApplyFrameAndCrest(profPortraitImg, h);
+            }
             if (profNameText != null) profNameText.text = r.displayName;
             if (profTierBadge != null)
             {
                 bool isTopStar = r.newLevel >= 10 || (h != null && h.hourlyWage >= 2500);
-                profTierBadge.text = isTopStar ? "PLATINUM HOSTESS PROFILE" : "CABARET CAST PROFILE";
+                profTierBadge.text = isTopStar ? "HEADLINER HOSTESS PROFILE" : "CABARET CAST PROFILE";
             }
 
             bool leveled = r.newLevel > r.prevLevel;
@@ -518,10 +537,10 @@ namespace CabaretClub.UI
                 int val = h != null ? h.GetEffectiveLookAppeal(traits[li]) : 50;
                 string sym = HostessData.GetLookRankSymbol(val);
                 profLookRanks[li].text = sym;
-                profLookRanks[li].color = sym == "◎" ? new Color(1f, 0.38f, 0.72f)
-                                        : sym == "○" ? new Color(1f, 0.88f, 0.36f)
-                                        : sym == "△" ? new Color(0.55f, 0.86f, 1f)
-                                        :              new Color(0.55f, 0.52f, 0.58f);
+                profLookRanks[li].color = sym == "★" ? new Color(1.00f, 0.843f, 0.00f)
+                                        : sym == "●" ? new Color(0.180f, 0.800f, 0.443f)
+                                        : sym == "▲" ? new Color(0.945f, 0.769f, 0.059f)
+                                        :              new Color(0.906f, 0.298f, 0.235f);
             }
         }
 

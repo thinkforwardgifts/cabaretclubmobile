@@ -208,6 +208,61 @@ namespace CabaretClub.UI
             img.raycastTarget = false;
         }
 
+        /// <summary>
+        /// Universal helper: attaches Portrait_Frame_Cabaret around any hostess portrait Image
+        /// and places the Rank_Badge_{P,G,S,B} crest overlapping the top-left corner of the frame.
+        /// Safe to call repeatedly on pooled/reused UI slots.
+        /// </summary>
+        public static void ApplyFrameAndCrest(Image portraitImg, HostessData h)
+        {
+            if (portraitImg == null) return;
+            string code = GetRarityCode(h);
+            Color rCol = h != null ? GetRarityColor(code) : Color.white;
+            ApplyFrameAndCrest(portraitImg, code, rCol);
+        }
+
+        public static void ApplyFrameAndCrest(Image portraitImg, string rarityCode, Color rCol)
+        {
+            if (portraitImg == null) return;
+            Transform pt = portraitImg.transform;
+            Color frameTint = Color.Lerp(Color.white, rCol, 0.35f);
+
+            var frameSp = GetPortraitFrameSprite();
+            if (frameSp != null)
+            {
+                var fTf = pt.Find("PortraitFrame");
+                GameObject fGo = fTf != null ? fTf.gameObject : new GameObject("PortraitFrame", typeof(RectTransform), typeof(Image));
+                if (fTf == null) fGo.transform.SetParent(pt, false);
+                var frt = fGo.GetComponent<RectTransform>();
+                frt.anchorMin = Vector2.zero; frt.anchorMax = Vector2.one;
+                frt.offsetMin = Vector2.zero; frt.offsetMax = Vector2.zero;
+                var fImg = fGo.GetComponent<Image>();
+                fImg.sprite = frameSp;
+                fImg.color = frameTint;
+                fImg.preserveAspect = false;
+                fImg.raycastTarget = false;
+            }
+
+            var crestSp = GetRankBadgeSprite(rarityCode);
+            if (crestSp != null)
+            {
+                var cTf = pt.Find("RankCrest");
+                GameObject cGo = cTf != null ? cTf.gameObject : new GameObject("RankCrest", typeof(RectTransform), typeof(Image));
+                if (cTf == null) cGo.transform.SetParent(pt, false);
+                var crt = cGo.GetComponent<RectTransform>();
+                // Overlapping top-left corner of the portrait frame
+                crt.anchorMin = new Vector2(-0.08f, 0.70f);
+                crt.anchorMax = new Vector2(0.30f, 1.08f);
+                crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
+                var cImg = cGo.GetComponent<Image>();
+                cImg.sprite = crestSp;
+                cImg.color = Color.white;
+                cImg.preserveAspect = true;
+                cImg.raycastTarget = false;
+                cGo.transform.SetAsLastSibling();
+            }
+        }
+
         public static Sprite GetLookIconSprite(int val, bool allowStar = true)
         {
             string path = (allowStar && val >= 90) ? "UI/Icons/Match_Star"
@@ -350,24 +405,23 @@ namespace CabaretClub.UI
             string rCode = GetRarityCode(h);
             Color rCol = GetRarityColor(rCode);
 
-            // Header row: Rank Badge + Name · Lv · Wage | Condition (% HP)
-            AddRankBadge(parent, rCode, rCol, new Vector2(0.025f, 0.785f), new Vector2(0.075f, 0.955f));
+            // Header row: Name · Lv · Wage | Condition (% HP)
             MakeTMP(parent, $"<b>{h.displayName}</b>  · Lv.{h.level}  <color=#FFD766>¥{h.hourlyWage:N0}</color>",
-                16, Color.white, new Vector2(0.085f, 0.78f), new Vector2(0.62f, 0.96f), TextAlignmentOptions.MidlineLeft);
+                16, Color.white, new Vector2(0.20f, 0.78f), new Vector2(0.62f, 0.96f), TextAlignmentOptions.MidlineLeft);
             MakeTMP(parent, $"<color=#{smHex}><b>{smSym} ({pct}% HP)</b></color>",
                 16, Color.white, new Vector2(0.62f, 0.78f), new Vector2(0.97f, 0.96f), TextAlignmentOptions.MidlineRight);
 
-            // Portrait on left with ornate cabaret frame
+            // Portrait on left with universal frame + overlapping top-left crest
             var port = new GameObject("HoverPortrait", typeof(RectTransform));
             port.transform.SetParent(parent, false);
             var prt = port.GetComponent<RectTransform>();
-            prt.anchorMin = new Vector2(0.025f, 0.08f); prt.anchorMax = new Vector2(0.175f, 0.74f);
+            prt.anchorMin = new Vector2(0.025f, 0.08f); prt.anchorMax = new Vector2(0.175f, 0.86f);
             prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
             var pImg = port.AddComponent<Image>();
             pImg.preserveAspect = true;
             pImg.sprite = PortraitCache.Get(h.id);
             pImg.raycastTarget = false;
-            AddPortraitFrame(parent, Color.Lerp(Color.white, rCol, 0.35f), new Vector2(0.02f, 0.06f), new Vector2(0.18f, 0.76f));
+            ApplyFrameAndCrest(pImg, rCode, rCol);
 
             // Middle column: HP + 4 Service Bars
             MakeTMP(parent, "<color=#FFCC55><b>HP</b></color>", 15, Color.white, new Vector2(0.20f, 0.59f), new Vector2(0.30f, 0.73f), TextAlignmentOptions.MidlineLeft);

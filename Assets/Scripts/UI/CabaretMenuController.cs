@@ -877,12 +877,14 @@ namespace CabaretClub.UI
                 pImg.preserveAspect = true;
                 pImg.sprite = PortraitCache.Get(rp.id, i);
                 if (!regUnlocked) pImg.color = new Color(0.40f, 0.38f, 0.44f, 0.85f);
-                CabaretMenuChrome.AddPortraitFrame(inner.transform, Color.Lerp(Color.white, rCol, 0.35f), new Vector2(0.04f, 0.21f), new Vector2(0.96f, 0.95f));
 
                 if (regUnlocked)
-                    CabaretMenuChrome.AddRankBadge(inner.transform, code, rCol, new Vector2(0.05f, 0.77f), new Vector2(0.24f, 0.96f));
+                    CabaretMenuChrome.ApplyFrameAndCrest(pImg, code, rCol);
                 else
+                {
+                    CabaretMenuChrome.AddPortraitFrame(inner.transform, Color.Lerp(Color.white, rCol, 0.35f), new Vector2(0.04f, 0.21f), new Vector2(0.96f, 0.95f));
                     CabaretMenuChrome.MakeTMP(inner.transform, $"<b>Lv.{rp.requiredRegionLevel}</b>", 15, rCol, new Vector2(0.04f, 0.78f), new Vector2(0.45f, 0.98f), TextAlignmentOptions.TopLeft);
+                }
                 string subCost = regUnlocked ? $"<color=#FFD766>¥{rp.hireCost:N0}</color>" : $"<color=#FF7788>LOCKED (Lv.{rp.requiredRegionLevel})</color>";
                 var recNameTmp = CabaretMenuChrome.MakeTMP(inner.transform, $"<b>{rp.displayName}</b>\n{subCost}", 14, Color.white, new Vector2(0.04f, 0.01f), new Vector2(0.96f, 0.24f), TextAlignmentOptions.Center);
                 recNameTmp.enableAutoSizing = true; recNameTmp.fontSizeMin = 13f; recNameTmp.fontSizeMax = 16f;
@@ -1410,9 +1412,7 @@ namespace CabaretClub.UI
                 pImg.preserveAspect = true;
                 pImg.sprite = PortraitCache.Get(h.id, i);
                 pImg.color = assignedSlot >= 0 ? new Color(0.55f, 0.55f, 0.55f, 1f) : Color.white;
-                CabaretMenuChrome.AddPortraitFrame(inner.transform, Color.Lerp(Color.white, rCol, 0.35f), new Vector2(0.04f, 0.16f), new Vector2(0.96f, 0.94f));
-
-                CabaretMenuChrome.AddRankBadge(inner.transform, code, rCol, new Vector2(0.05f, 0.77f), new Vector2(0.24f, 0.96f));
+                CabaretMenuChrome.ApplyFrameAndCrest(pImg, code, rCol);
                 CabaretMenuChrome.MakeTMP(inner.transform, $"<b>{h.displayName}</b>", 15, Color.white, new Vector2(0.04f, 0.01f), new Vector2(0.96f, 0.18f), TextAlignmentOptions.Center);
 
                 if (assignedSlot >= 0)
@@ -1539,9 +1539,7 @@ namespace CabaretClub.UI
                     var pImg = port.AddComponent<Image>();
                     pImg.preserveAspect = true;
                     pImg.sprite = PortraitCache.Get(hd.id, i);
-                    CabaretMenuChrome.AddPortraitFrame(inner.transform, Color.Lerp(Color.white, rCol, 0.35f), new Vector2(0.04f, 0.17f), new Vector2(0.96f, 0.82f));
-
-                    CabaretMenuChrome.AddRankBadge(inner.transform, code, rCol, new Vector2(0.06f, 0.65f), new Vector2(0.25f, 0.81f));
+                    CabaretMenuChrome.ApplyFrameAndCrest(pImg, code, rCol);
                     if (showStylingBadges)
                     {
                         int eqCount = (!string.IsNullOrEmpty(hd.equippedDressId) ? 1 : 0)

@@ -8,7 +8,7 @@ using CabaretClub.Floor;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// Authentic Yakuza 0 Cabaret Club Czar 2-Slot Visual Booth Speech Bubble:
+    /// Authentic Classic Cabaret Club 2-Slot Visual Booth Speech Bubble:
     /// - Crisp 1px hairline border + downward speech-bubble V-tail ("▼").
     /// - Separate thin-bordered dark-rose alert pill ("Check please!" / "Help please!" / "Trouble!") above Service header.
     /// - High-contrast Flare-Sans header (TALK / PARTY / LOVE / SKILL) + Clean Sans numerals/labels.
@@ -21,7 +21,7 @@ namespace CabaretClub.UI
         public TableUI tableUI;
         public GameObject hudPanelRoot;
 
-        [Header("Yakuza 0 2-Slot Visual References")]
+        [Header("Classic Cabaret 2-Slot Visual References")]
         public Image bubbleBg;
         public Image bubbleTailImage;
         public GameObject alertPillRoot;
@@ -85,14 +85,14 @@ namespace CabaretClub.UI
             spMatchCircle  = Resources.Load<Sprite>("UI/Icons/Match_Circle");
             spMatchTri     = Resources.Load<Sprite>("UI/Icons/Match_Triangle");
             spMatchCross   = Resources.Load<Sprite>("UI/Icons/Match_Cross");
-            spBubbleNormal = Resources.Load<Sprite>("UI/Yakuza_Bubble");
-            spBubbleGold   = Resources.Load<Sprite>("UI/Yakuza_BubbleGold");
+            spBubbleNormal = Resources.Load<Sprite>("UI/Cabaret_Bubble");
+            spBubbleGold   = Resources.Load<Sprite>("UI/Cabaret_BubbleGold");
 
-            EnsureYakuzaBubbleChrome();
-            YakuzaUITheme.ApplyToHierarchy(transform);
+            EnsureCabaretBubbleChrome();
+            CabaretUITheme.ApplyToHierarchy(transform);
         }
 
-        private void EnsureYakuzaBubbleChrome()
+        private void EnsureCabaretBubbleChrome()
         {
             if (hudPanelRoot == null) return;
 
@@ -103,7 +103,7 @@ namespace CabaretClub.UI
                 bubbleBg.pixelsPerUnitMultiplier = 1f;
             }
 
-            // 1. Downward speech-bubble pointer tail ("▼") at bottom-center (exact Yakuza 0 silhouette!)
+            // 1. Downward speech-bubble pointer tail ("▼") at bottom-center (exact Classic Cabaret silhouette!)
             if (bubbleTailImage == null)
             {
                 var tailTr = hudPanelRoot.transform.Find("BubbleTail");
@@ -111,7 +111,7 @@ namespace CabaretClub.UI
             }
             if (bubbleTailImage == null)
             {
-                var tailSp = Resources.Load<Sprite>("UI/Yakuza_TailDown");
+                var tailSp = Resources.Load<Sprite>("UI/Cabaret_TailDown");
                 if (tailSp != null)
                 {
                     var tailObj = new GameObject("BubbleTail", typeof(RectTransform));
@@ -137,7 +137,7 @@ namespace CabaretClub.UI
                 }
                 else
                 {
-                    var pillSp = Resources.Load<Sprite>("UI/Yakuza_AlertPill") ?? Resources.Load<Sprite>("UI/Studio_HairlineBox");
+                    var pillSp = Resources.Load<Sprite>("UI/Cabaret_AlertPill") ?? Resources.Load<Sprite>("UI/Studio_HairlineBox");
                     alertPillRoot = new GameObject("AlertPillBox", typeof(RectTransform));
                     alertPillRoot.transform.SetParent(hudPanelRoot.transform, false);
                     var prt = alertPillRoot.GetComponent<RectTransform>();
@@ -200,7 +200,7 @@ namespace CabaretClub.UI
             }
             if (countdownBadgeRoot == null)
             {
-                var badgeSp = Resources.Load<Sprite>("UI/Yakuza_CountBadge") ?? Resources.Load<Sprite>("UI/Studio_HairlineBox");
+                var badgeSp = Resources.Load<Sprite>("UI/Cabaret_CountBadge") ?? Resources.Load<Sprite>("UI/Studio_HairlineBox");
                 countdownBadgeRoot = new GameObject("CountdownBadge", typeof(RectTransform));
                 countdownBadgeRoot.transform.SetParent(hudPanelRoot.transform, false);
                 var brt = countdownBadgeRoot.GetComponent<RectTransform>();
@@ -248,7 +248,7 @@ namespace CabaretClub.UI
             if (leftOpenText != null) { leftOpenText.fontSize = 18f; leftOpenText.fontSizeMax = 18f; leftOpenText.margin = Vector4.zero; }
             if (rightOpenText != null) { rightOpenText.fontSize = 18f; rightOpenText.fontSizeMax = 18f; rightOpenText.margin = Vector4.zero; }
 
-            // Style table number badge like Yakuza 0 (clean white square in top-left of LeftSlot with dark numeral)
+            // Style table number badge like Classic Cabaret (clean white square in top-left of LeftSlot with dark numeral)
             var leftSlot = hudPanelRoot.transform.Find("LeftSlot");
             if (leftSlot != null)
             {
@@ -337,7 +337,7 @@ namespace CabaretClub.UI
                     {
                         if (zoomedTarget)
                         {
-                            // Keep zoomed booth bubble crisp near top-center below Time Left (matching Yakuza 0!)
+                            // Keep zoomed booth bubble crisp near top-center below Time Left (matching Classic Cabaret!)
                             sp.x = Mathf.Clamp(sp.x, Screen.width * 0.36f, Screen.width * 0.76f);
                             sp.y = Mathf.Clamp(sp.y, Screen.height * 0.62f, Screen.height * 0.80f);
                         }
@@ -373,7 +373,7 @@ namespace CabaretClub.UI
             bool checkOut   = !isEmpty && table.currentState == TableState.ReadyToCheckout;
             bool waiting    = !isEmpty && table.currentState == TableState.WaitingForHostess;
 
-            // 1. Bubble Tint & Service Desire Header (Yakuza 0: dark smoky charcoal when Open; emerald/olive-gold/magenta/teal when Seated; glowing gold on Help/Fever!)
+            // 1. Bubble Tint & Service Desire Header (Classic Cabaret: dark smoky charcoal when Open; emerald/olive-gold/magenta/teal when Seated; glowing gold on Help/Fever!)
             if (isEmpty)
             {
                 if (bubbleBg != null)
@@ -434,10 +434,23 @@ namespace CabaretClub.UI
                 if (serviceHeaderText != null)
                 {
                     serviceHeaderText.gameObject.SetActive(true);
-                    serviceHeaderText.text = isReq
-                        ? $"REQUEST! {table.currentCustomer.requestedHostessName}"
-                        : table.currentCustomer.preferredService.ToString().ToUpper();
-                    serviceHeaderText.color = svcHdrCol;
+                    if (feverActive)
+                    {
+                        serviceHeaderText.text = "★ SHOWTIME SHIELD ★";
+                        serviceHeaderText.color = new Color(0.18f, 0.08f, 0.02f, 1f);
+                    }
+                    else if (cachedGm != null && cachedGm.isFeverActive && hasHostess)
+                    {
+                        serviceHeaderText.text = $"UNPROTECTED · {table.currentCustomer.preferredService.GetDisplayName().ToUpper()}";
+                        serviceHeaderText.color = new Color(1f, 0.80f, 0.82f, 1f);
+                    }
+                    else
+                    {
+                        serviceHeaderText.text = isReq
+                            ? $"REQUEST! {table.currentCustomer.requestedHostessName}"
+                            : table.currentCustomer.preferredService.GetDisplayName().ToUpper();
+                        serviceHeaderText.color = svcHdrCol;
+                    }
                 }
             }
 
@@ -451,16 +464,17 @@ namespace CabaretClub.UI
                     bool wasSwapped = !string.IsNullOrEmpty(lastPortraitId);
                     lastPortraitId = table.assignedHostess.id;
                     hostessPortrait.sprite = PortraitCache.Get(lastPortraitId);
+                    CabaretMenuChrome.ApplyFrameAndCrest(hostessPortrait, table.assignedHostess);
                     swapPunchTimer = 0.32f;
                     if (wasSwapped)
                     {
-                        string mark = table.currentMatchScore >= 76f ? "◎"
-                                    : table.currentMatchScore >= 60f ? "○"
-                                    : table.currentMatchScore >= 42f ? "△" : "✕";
-                        Color col = table.currentMatchScore >= 76f ? new Color(1f, 0.86f, 0.25f)
-                                  : table.currentMatchScore >= 60f ? new Color(0.55f, 1f, 0.65f)
-                                  : table.currentMatchScore >= 42f ? new Color(1f, 0.72f, 0.28f)
-                                  : new Color(1f, 0.35f, 0.42f);
+                        string mark = table.currentMatchScore >= 76f ? "★"
+                                    : table.currentMatchScore >= 60f ? "●"
+                                    : table.currentMatchScore >= 42f ? "▲" : "×";
+                        Color col = table.currentMatchScore >= 76f ? new Color(1.00f, 0.843f, 0.00f)
+                                  : table.currentMatchScore >= 60f ? new Color(0.180f, 0.800f, 0.443f)
+                                  : table.currentMatchScore >= 42f ? new Color(0.945f, 0.769f, 0.059f)
+                                  : new Color(0.906f, 0.298f, 0.235f);
                         ShowFloatingBonus($"⇄ {table.assignedHostess.displayName} {mark}", col);
                     }
                 }
@@ -499,7 +513,8 @@ namespace CabaretClub.UI
                 {
                     affluenceBadge.text = table.currentCustomer.tier switch
                     {
-                        CustomerTier.MegaRich => "Mega-Rich",
+                        CustomerTier.VIP      => "VIP",
+                CustomerTier.MegaRich => "Mega-Rich",
                         CustomerTier.Wealthy  => "Wealthy",
                         CustomerTier.Poor     => "Poor",
                         _                     => "Average"
@@ -540,7 +555,7 @@ namespace CabaretClub.UI
                 }
             }
 
-            // 6. Raised-Hand Icon ("✋") + Crimson [7]..[1] Countdown Badge (Exact Yakuza 0 Table 2 & Table 3!)
+            // 6. Raised-Hand Icon ("✋") + Crimson [7]..[1] Countdown Badge (Exact Classic Cabaret Table 2 & Table 3!)
             bool showHandAlert = needHelp && !table.isPopupOpen;
             if (handUpAlertIcon != null)
             {
@@ -570,7 +585,7 @@ namespace CabaretClub.UI
                     }
                     else
                     {
-                        // Centered below Open/Waiting bubble just like Table 3 in Yakuza 0!
+                        // Centered below Open/Waiting bubble just like Table 3 in Classic Cabaret!
                         brt.anchorMin = new Vector2(0.41f, -0.36f);
                         brt.anchorMax = new Vector2(0.59f, -0.05f);
                     }
@@ -588,7 +603,7 @@ namespace CabaretClub.UI
                 }
             }
 
-            // 7. Live Vector Match Quality Preview (◎ / ○ / △ / ✕)
+            // 7. Live Custom Match Ring Preview (Gold Double / Emerald Solid / Amber Dashed / Coral Broken)
             bool showCompat = benchUI != null && benchUI.selectedHostess != null && table.CanAcceptHostess;
             if (matchPreviewIcon != null)
             {
@@ -600,6 +615,23 @@ namespace CabaretClub.UI
                                             : score >= 60f ? spMatchCircle
                                             : score >= 42f ? spMatchTri
                                             : spMatchCross;
+                    if (score >= 76f)
+                    {
+                        float pulse = 1.0f + 0.09f * Mathf.Sin(Time.unscaledTime * 5.2f);
+                        matchPreviewIcon.rectTransform.localScale = Vector3.one * pulse;
+                        matchPreviewIcon.color = Color.white;
+                    }
+                    else if (score < 42f)
+                    {
+                        matchPreviewIcon.rectTransform.localScale = Vector3.one;
+                        float blink = 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 7.5f);
+                        matchPreviewIcon.color = new Color(1f, 1f, 1f, blink);
+                    }
+                    else
+                    {
+                        matchPreviewIcon.rectTransform.localScale = Vector3.one;
+                        matchPreviewIcon.color = Color.white;
+                    }
                 }
             }
             if (compatibilityBadge != null)

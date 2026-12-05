@@ -83,13 +83,13 @@ namespace CabaretClub.UI
             spMoodOrange  = Resources.Load<Sprite>("UI/Icons/Mood_OrangeNeutral");
 
             EnsureFiveCellLooksGrid();
-            EnsureYakuzaBottomHudGeometry();
+            EnsurecabaretBottomHudGeometry();
             RefreshBenchBindings();
             if (transform.root != null)
-                YakuzaUITheme.ApplyToHierarchy(transform.root);
+                CabaretUITheme.ApplyToHierarchy(transform.root);
         }
 
-        private void EnsureYakuzaBottomHudGeometry()
+        private void EnsurecabaretBottomHudGeometry()
         {
             hudGeometryApplied = true;
             // Ensure all 8 standby slots fit cleanly in the left column without clipping
@@ -108,7 +108,7 @@ namespace CabaretClub.UI
                 benchVlg.spacing = 4f;
                 benchVlg.padding = new RectOffset(6, 6, 6, 6);
             }
-            // Match Yakuza 0 exact non-overlapping bottom layout:
+            // Match Classic Cabaret exact non-overlapping bottom layout:
             // - Left (0.110..0.370, y:0.02..0.27): SelectedHostessDetail
             // - Center (0.380..0.655): ClubEventLog (y:0.02..0.135 on Floor; hidden on Zoom!)
             //                          FloorGuestPreview (y:0.145..0.275 on Floor; expands to y:0.02..0.255 on Zoom!)
@@ -176,7 +176,7 @@ namespace CabaretClub.UI
                 }
                 if (waitingGuestPreviewRoot.TryGetComponent<Image>(out var gImg))
                 {
-                    var oliveSp = Resources.Load<Sprite>("UI/Yakuza_BubbleGold");
+                    var oliveSp = Resources.Load<Sprite>("UI/Cabaret_BubbleGold");
                     if (oliveSp != null)
                     {
                         gImg.sprite = oliveSp;
@@ -187,7 +187,7 @@ namespace CabaretClub.UI
                     gImg.raycastTarget = false;
                 }
 
-                // Add a crisp left-side Guest Portrait frame inside FloorGuestPreview (just like Yakuza 0!)
+                // Add a crisp left-side Guest Portrait frame inside FloorGuestPreview (just like Classic Cabaret!)
                 if (waitingGuestPortrait == null)
                 {
                     var existingFrame = waitingGuestPreviewRoot.transform.Find("GuestPortraitFrame");
@@ -247,7 +247,7 @@ namespace CabaretClub.UI
             zoomedHostessSnapshot = table != null ? table.assignedHostess : null;
             showZoomedGuestCard = showGuestCard;
             EnsureFiveCellLooksGrid();
-            EnsureYakuzaBottomHudGeometry();
+            EnsurecabaretBottomHudGeometry();
             if (table != null)
             {
                 hoveredFloorTable = null;
@@ -330,18 +330,18 @@ namespace CabaretClub.UI
             if (detailLooksText != null)
                 detailLooksText.gameObject.SetActive(false);
 
-            var existingGrid = selectedDetailRoot.transform.Find("YakuzaLooksGrid5");
+            var existingGrid = selectedDetailRoot.transform.Find("cabaretLooksGrid5");
             if (existingGrid != null) Destroy(existingGrid.gameObject);
 
             var thinCell = Resources.Load<Sprite>("UI/Studio_ThinCell") ?? Resources.Load<Sprite>("UI/Studio_HairlineBox");
-            var gridRoot = new GameObject("YakuzaLooksGrid5", typeof(RectTransform));
+            var gridRoot = new GameObject("cabaretLooksGrid5", typeof(RectTransform));
             gridRoot.transform.SetParent(selectedDetailRoot.transform, false);
             var grt = gridRoot.GetComponent<RectTransform>();
             grt.anchorMin = new Vector2(0.02f, 0.02f);
             grt.anchorMax = new Vector2(0.98f, 0.25f);
             grt.offsetMin = Vector2.zero; grt.offsetMax = Vector2.zero;
 
-            // Cell 0: Hostess Condition Face Icon (exact Yakuza 0 bottom-left corner cell!)
+            // Cell 0: Hostess Condition Face Icon (exact Classic Cabaret bottom-left corner cell!)
             var condCell = CreateThinCell(gridRoot.transform, "CondCell", new Vector2(0.00f, 0f), new Vector2(0.16f, 1f), thinCell);
             var condIconObj = new GameObject("CondIcon", typeof(RectTransform));
             condIconObj.transform.SetParent(condCell.transform, false);
@@ -354,7 +354,7 @@ namespace CabaretClub.UI
             if (spMoodPurple != null) detailConditionIcon.sprite = spMoodPurple;
 
             // Cells 1..4: Sexy | Beauty | Cute | Funny with crisp 1px thin vertical separators + vector ◎/○/△/✕ icons!
-            string[] lookNames = { "Sexy", "Beauty", "Cute", "Funny" };
+            string[] lookNames = { "Bold", "Elegant", "Sweet", "Playful" };
             for (int li = 0; li < 4; li++)
             {
                 float x0 = 0.16f + li * 0.21f;
@@ -376,7 +376,7 @@ namespace CabaretClub.UI
                 tmp.color = new Color(0.98f, 0.96f, 0.92f, 1f);
                 tmp.alignment = TextAlignmentOptions.Center;
                 tmp.raycastTarget = false;
-                if (YakuzaUITheme.CleanSansFont != null) tmp.font = YakuzaUITheme.CleanSansFont;
+                if (CabaretUITheme.CleanSansFont != null) tmp.font = CabaretUITheme.CleanSansFont;
 
                 var symObj = new GameObject("SymIcon", typeof(RectTransform));
                 symObj.transform.SetParent(cell.transform, false);
@@ -442,7 +442,7 @@ namespace CabaretClub.UI
                         tmp.alignment = TextAlignmentOptions.Right;
                         tmp.fontStyle = FontStyles.Bold;
                         tmp.raycastTarget = false;
-                        if (YakuzaUITheme.CleanSansFont != null) tmp.font = YakuzaUITheme.CleanSansFont;
+                        if (CabaretUITheme.CleanSansFont != null) tmp.font = CabaretUITheme.CleanSansFont;
                         detailStatValueTexts[i] = tmp;
                     }
                 }
@@ -494,6 +494,7 @@ namespace CabaretClub.UI
                         {
                             var sp = PortraitCache.Get(hostess.id, i);
                             if (sp != null) portImg.sprite = sp;
+                            CabaretMenuChrome.ApplyFrameAndCrest(portImg, hostess);
                         }
                     }
                 }
@@ -506,7 +507,7 @@ namespace CabaretClub.UI
             if (!hudGeometryApplied)
             {
                 EnsureFiveCellLooksGrid();
-                EnsureYakuzaBottomHudGeometry();
+                EnsurecabaretBottomHudGeometry();
             }
 
             var standby = gameManager.GetActiveStandbyRoster();
@@ -605,7 +606,10 @@ namespace CabaretClub.UI
                         lastDetailHostess = displayHostess;
                         int rosterIdx = gameManager.roster.IndexOf(displayHostess);
                         if (detailPortrait != null)
+                        {
                             detailPortrait.sprite = PortraitCache.Get(displayHostess.id, Mathf.Max(0, rosterIdx));
+                            CabaretMenuChrome.ApplyFrameAndCrest(detailPortrait, displayHostess);
+                        }
                         if (detailRankText != null)
                         {
                             detailRankText.text = rosterIdx < 5 ? "P" : rosterIdx < 10 ? "G" : rosterIdx < 16 ? "S" : "B";
@@ -651,7 +655,7 @@ namespace CabaretClub.UI
                 }
             }
 
-            // Authentic Yakuza 0 Olive-Gold Guest Thought Card (visible on Floor hover/select AND while zoomed into Help/Trouble!)
+            // Authentic Classic Cabaret Olive-Gold Guest Thought Card (visible on Floor hover/select AND while zoomed into Help/Trouble!)
             if (waitingGuestPreviewRoot != null)
             {
                 bool allowCard = zoomedPopupTable == null || showZoomedGuestCard;
@@ -689,7 +693,7 @@ namespace CabaretClub.UI
                         string txt =
                             $"{c.ServiceDesireText}.\n" +
                             $"{statusNote}\n" +
-                            $"Prefers <b>{c.preferredTrait.ToString().ToLower()}</b>\n" +
+                            $"Prefers <b>{c.preferredTrait.GetDisplayName().ToLower()}</b>\n" +
                             $"<color=#FFD700>Table No. {previewTable.tableNumber}  ·  {c.tier}{billStr}</color>";
 
                         if (txt != lastWaitingGuestText)
@@ -780,7 +784,7 @@ namespace CabaretClub.UI
         }
 
         /// <summary>
-        /// Returns Yakuza-style compatibility tier using the exact 55% Service / 45% Looks formula.
+        /// Returns cabaret-style compatibility tier using the exact 55% Service / 45% Looks formula.
         /// </summary>
         public string GetCompatibilitySymbol(HostessData hostess, CustomerData customer)
         {
