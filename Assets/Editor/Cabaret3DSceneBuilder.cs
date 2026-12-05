@@ -442,13 +442,6 @@ namespace CabaretClub.Editor
             {
                 var envInst = (GameObject)PrefabUtility.InstantiatePrefab(customEnv, room.transform);
                 envInst.name = "ClubInterior_StudioGLB";
-                foreach (var tr in envInst.GetComponentsInChildren<Transform>(true))
-                {
-                    if (tr == null) continue;
-                    string n = tr.name;
-                    if (n.StartsWith("ServiceCredenza") || n.StartsWith("Credenza") || n.StartsWith("ForeChampStandR"))
-                        tr.gameObject.SetActive(false);
-                }
             }
 
             // Studio ReflectionProbe for real marble/chrome/glass reflections
