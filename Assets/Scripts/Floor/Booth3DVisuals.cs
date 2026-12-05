@@ -31,8 +31,12 @@ namespace CabaretClub.Floor
         private CabaretVrmPoseDriver hostessPose;
         private RuntimeAnimatorController _customerAnimCtrlTemplate;
         private ClubNPCMover _fallbackCustomerMover;
+        private RuntimeAnimatorController _hostessAnimCtrlTemplate;
+        private ClubNPCMover _fallbackHostessMover;
         private readonly System.Collections.Generic.Dictionary<int, ClubNPCMover> _archetypeMoverPool
             = new System.Collections.Generic.Dictionary<int, ClubNPCMover>();
+        private readonly System.Collections.Generic.Dictionary<string, ClubNPCMover> _hostessModelPool
+            = new System.Collections.Generic.Dictionary<string, ClubNPCMover>();
         private ClubNPCMover altHostessMover; // Dual-buffer mover so outgoing & incoming hostesses rotate simultaneously!
         private bool wavedForCheckout = false;
         private ParticleSystem feverCurrencyPs;
@@ -81,6 +85,9 @@ namespace CabaretClub.Floor
             }
             if (hostessMover != null)
             {
+                _fallbackHostessMover = hostessMover;
+                var hAnim = hostessMover.GetComponentInChildren<Animator>(true);
+                if (hAnim != null) _hostessAnimCtrlTemplate = hAnim.runtimeAnimatorController;
                 hostessPose = hostessMover.GetComponent<CabaretVrmPoseDriver>();
                 ApplyPropTemplatesToDriver(hostessPose, isHostess: true);
                 EnsureAltHostessMover();
@@ -262,14 +269,111 @@ namespace CabaretClub.Floor
             if (recruit != null)
             {
                 CabaretClub.Customization.PlatinumWardrobeCatalog.ClearSculptedProps(mover.gameObject);
+                CabaretClub.Core.StylingSuite3DApplier.ClearInShiftStyling(mover.gameObject);
                 mover.ApplyHostessLook(recruit.fixedDressColor, recruit.fixedHairColor);
             }
             else
             {
                 var (dressCol, hairCol) = GetHostessSignatureColors(hostess.id);
-                mover.ApplyHostessLook(dressCol, hairCol);
+                var styDress = CabaretClub.Core.StylingSuiteCatalog.FindById(hostess.equippedDressId);
+                if (styDress != null) dressCol = styDress.primaryColor;
+                if (!mover.usesBespokeModel || styDress != null)
+                    mover.ApplyHostessLook(dressCol, hairCol);
                 CabaretClub.Customization.PlatinumWardrobeCatalog.ApplyPermanentLookTo3D(mover.gameObject, hostess.id);
+                CabaretClub.Core.StylingSuite3DApplier.ApplyToInShiftHostess(mover.gameObject, hostess);
             }
+        }
+
+        private static string ResolveHostessModelKey(CabaretClub.Core.HostessData hostess)
+        {
+            if (hostess == null) return null;
+            var recruit = CabaretClub.Core.RecruitRosterCatalog.FindById(hostess.id);
+            if (recruit != null && !string.IsNullOrEmpty(recruit.portraitKey) && recruit.portraitKey.StartsWith("arch_h"))
+            {
+                if (int.TryParse(recruit.portraitKey.Substring(6), out int hNum))
+                {
+                    int archNum = Mathf.Clamp(((hNum - 1) / 5) + 1, 1, 8);
+                    return $"HostessModels/Hostess_Arch_{archNum:00}";
+                }
+            }
+            if (!string.IsNullOrEmpty(hostess.id))
+            {
+                string digits = "";
+                for (int i = 0; i < hostess.id.Length; i++)
+                {
+                    if (char.IsDigit(hostess.id[i])) digits += hostess.id[i];
+                }
+                if (int.TryParse(digits, out int platNum) && platNum >= 1 && platNum <= 8)
+                    return $"HostessModels/Hostess_Plat_{platNum:00}";
+            }
+            return null;
+        }
+
+        private ClubNPCMover SelectHostessMoverForHostess(CabaretClub.Core.HostessData hostess, ClubNPCMover outgoing)
+        {
+            string modelKey = ResolveHostessModelKey(hostess);
+            ClubNPCMover chosen = null;
+            if (!string.IsNullOrEmpty(modelKey))
+            {
+                string slotKey = modelKey + "_A";
+                if (_hostessModelPool.TryGetValue(slotKey, out var slotA) && slotA == outgoing)
+                    slotKey = modelKey + "_B";
+
+                if (!_hostessModelPool.TryGetValue(slotKey, out chosen) || chosen == null)
+                {
+                    var prefab = Resources.Load<GameObject>(modelKey);
+                    if (prefab != null)
+                    {
+                        var clone = Instantiate(prefab, transform);
+                        clone.name = $"Hostess3D_{hostess.id}_{slotKey[^1]}";
+                        clone.transform.localPosition = new Vector3(0.56f, 0.24f, 0.84f);
+                        clone.transform.localScale = _fallbackHostessMover != null
+                            ? _fallbackHostessMover.transform.localScale
+                            : Vector3.one * 1.16f;
+                        CabaretCharacterShaderHelper.ApplyAnimeToonShader(clone);
+
+                        var vAnim = clone.GetComponent<Animator>();
+                        if (vAnim == null) vAnim = clone.AddComponent<Animator>();
+                        if (_hostessAnimCtrlTemplate != null)
+                            vAnim.runtimeAnimatorController = _hostessAnimCtrlTemplate;
+
+                        var vPose = clone.GetComponent<CabaretVrmPoseDriver>();
+                        if (vPose == null) vPose = clone.AddComponent<CabaretVrmPoseDriver>();
+                        vPose.isHostess = true;
+
+                        chosen = clone.GetComponent<ClubNPCMover>();
+                        if (chosen == null) chosen = clone.AddComponent<ClubNPCMover>();
+                        chosen.isCustomer = false;
+                        chosen.usesBespokeModel = true;
+
+                        clone.SetActive(false);
+                        _hostessModelPool[slotKey] = chosen;
+                    }
+                }
+            }
+
+            if (chosen == null)
+            {
+                chosen = (_fallbackHostessMover != null && _fallbackHostessMover != outgoing)
+                    ? _fallbackHostessMover
+                    : EnsureAltHostessMover();
+            }
+
+            foreach (var kv in _hostessModelPool)
+            {
+                if (kv.Value != null && kv.Value != chosen && kv.Value != outgoing && kv.Value.gameObject.activeSelf)
+                    kv.Value.gameObject.SetActive(false);
+            }
+            if (_fallbackHostessMover != null && _fallbackHostessMover != chosen && _fallbackHostessMover != outgoing && _fallbackHostessMover.gameObject.activeSelf)
+                _fallbackHostessMover.gameObject.SetActive(false);
+            if (altHostessMover != null && altHostessMover != chosen && altHostessMover != outgoing && altHostessMover.gameObject.activeSelf)
+                altHostessMover.gameObject.SetActive(false);
+
+            hostessMover = chosen;
+            hostessPose = chosen != null ? chosen.GetComponent<CabaretVrmPoseDriver>() : null;
+            if (hostessPose != null)
+                ApplyPropTemplatesToDriver(hostessPose, isHostess: true);
+            return chosen;
         }
 
         private void Start()
@@ -312,7 +416,7 @@ namespace CabaretClub.Floor
                 if (cachedVfx != null) cachedVfx.PlayRedCrossBurst(hostessMover.transform.position);
             }
             if (customerMover != null) customerMover.TriggerReaction("ReactNeg");
-            ShowBoothHudBonus("✕", new Color(1f, 0.18f, 0.24f));
+            ShowBoothHudBonus("×", new Color(0.906f, 0.298f, 0.235f));
         }
 
         private void HandleHandSignalMissed(TableController t)
@@ -323,7 +427,7 @@ namespace CabaretClub.Floor
                 if (cachedVfx != null) cachedVfx.PlayRedCrossBurst(hostessMover.transform.position);
             }
             if (customerMover != null) customerMover.TriggerReaction("ReactNeg");
-            ShowBoothHudBonus("✕ Missed!", new Color(1f, 0.20f, 0.26f));
+            ShowBoothHudBonus("Missed!", new Color(0.906f, 0.298f, 0.235f));
         }
 
         private void ShowBoothHudBonus(string msg, Color col)
@@ -486,22 +590,15 @@ namespace CabaretClub.Floor
             }
 
             string currentHostessId = hasHostess ? table.assignedHostess.id : null;
-            if (hostessMover != null && (hasHostess != prevHasHostess || (hasHostess && currentHostessId != prevHostessId)))
+            if ((hostessMover != null || _fallbackHostessMover != null) && (hasHostess != prevHasHostess || (hasHostess && currentHostessId != prevHostessId)))
             {
                 if (hasHostess)
                 {
                     bool isDirectRotation = prevHasHostess && !string.IsNullOrEmpty(prevHostessId);
-                    if (isDirectRotation)
+                    var outgoing = isDirectRotation ? hostessMover : null;
+                    var incoming = SelectHostessMoverForHostess(table.assignedHostess, outgoing);
+                    if (isDirectRotation && outgoing != null && outgoing != incoming)
                     {
-                        // Immediate Yakuza 0 simultaneous rotation: outgoing bows & exits while incoming enters cleanly!
-                        var outgoing = hostessMover;
-                        var incoming = EnsureAltHostessMover();
-                        if (incoming != null)
-                        {
-                            hostessMover = incoming;
-                            altHostessMover = outgoing;
-                            hostessPose = hostessMover.GetComponent<CabaretVrmPoseDriver>();
-                        }
                         outgoing.SetHostess3DAnim(false, false, -1);
                         outgoing.WalkOut();
                     }
