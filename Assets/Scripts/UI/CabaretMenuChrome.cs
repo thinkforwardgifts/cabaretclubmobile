@@ -534,6 +534,13 @@ namespace CabaretClub.UI
             prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
             pFrame.AddComponent<Image>().color = rCol;
 
+            var pBgObj = new GameObject("PortraitBg", typeof(RectTransform));
+            pBgObj.transform.SetParent(pFrame.transform, false);
+            var pbgrt = pBgObj.GetComponent<RectTransform>();
+            pbgrt.anchorMin = Vector2.zero; pbgrt.anchorMax = Vector2.one;
+            pbgrt.offsetMin = new Vector2(2f, 2f); pbgrt.offsetMax = new Vector2(-2f, -2f);
+            pBgObj.AddComponent<Image>().color = new Color(0.14f, 0.03f, 0.08f, 0.96f);
+
             var pImgObj = new GameObject("Portrait", typeof(RectTransform));
             pImgObj.transform.SetParent(pFrame.transform, false);
             var pirt = pImgObj.GetComponent<RectTransform>();
