@@ -90,14 +90,17 @@ namespace CabaretClub.UI
                 SetStatus($"Added ¥500,000. Club Cash: ¥{prog.clubCash:N0}");
             });
 
-            MakeBtn(frame, "Max Money", new Vector2(0.275f, 0.41f), new Vector2(0.495f, 0.495f), () =>
+            MakeBtn(frame, "Max Money & Fans", new Vector2(0.275f, 0.41f), new Vector2(0.495f, 0.495f), () =>
             {
                 if (prog == null) return;
                 prog.clubCash = 99999999;
                 prog.diamonds = 9999;
+                prog.totalFans = 99999;
+                var reg = prog.GetSelectedDistrictLeague();
+                if (reg != null) reg.regionFans = Mathf.Max(reg.regionFans, reg.bossUnlockFans);
                 prog.SaveGame();
                 RefreshHubIfVisible();
-                SetStatus($"Maxed out! Cash: ¥{prog.clubCash:N0} · Diamonds: {prog.diamonds:N0}");
+                SetStatus($"Maxed! Cash: ¥{prog.clubCash:N0} · Gems: {prog.diamonds:N0} · Fans: {prog.totalFans:N0}");
             });
 
             MakeBtn(frame, "+100 Fans", new Vector2(0.51f, 0.41f), new Vector2(0.73f, 0.495f), () =>
