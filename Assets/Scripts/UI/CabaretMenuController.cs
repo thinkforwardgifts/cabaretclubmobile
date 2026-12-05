@@ -244,7 +244,7 @@ namespace CabaretClub.UI
                     }
                     else if (idx == 5)
                     {
-                        progression?.Save();
+                        progression?.SaveGame();
                         HideAll();
                         if (officeScreen != null && officeScreen.officeRoot != null)
                             officeScreen.officeRoot.SetActive(false);
