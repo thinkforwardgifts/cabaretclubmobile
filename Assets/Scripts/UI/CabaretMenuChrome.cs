@@ -562,13 +562,13 @@ namespace CabaretClub.UI
                 bioTmp.fontSizeMax = 14.5f;
             }
 
-            // Ability Sub-Header + 5 Bars (HP shows cur/max; service stats show current value only, no stat cap)
+            // Ability Sub-Header + 5 Two-Layer Bars (including per-stat caps)
             MakeSubHeader(parent, "Ability", 0.55f);
             DrawAbilityRow(parent, "HP",    Mathf.RoundToInt(GetEffectivePreShiftStamina(h)), Mathf.RoundToInt(h.maxStamina), Mathf.Max(1f, h.maxStamina), new Color(0.96f, 0.60f, 0.14f), 0.495f, showCap: true);
-            DrawAbilityRow(parent, "BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk),  100, 100f, new Color(0.22f, 0.78f, 1.00f), 0.435f, showCap: false);
-            DrawAbilityRow(parent, "ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party), 100, 100f, new Color(1.00f, 0.86f, 0.22f), 0.375f, showCap: false);
-            DrawAbilityRow(parent, "ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love),  100, 100f, new Color(0.80f, 0.24f, 1.00f), 0.315f, showCap: false);
-            DrawAbilityRow(parent, "SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill), 100, 100f, new Color(0.24f, 0.90f, 0.40f), 0.255f, showCap: false);
+            DrawAbilityRow(parent, "BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk),  h.GetServiceStatCap(ServiceStat.Talk),  100f, new Color(0.22f, 0.78f, 1.00f), 0.435f, showCap: true);
+            DrawAbilityRow(parent, "ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party), h.GetServiceStatCap(ServiceStat.Party), 100f, new Color(1.00f, 0.86f, 0.22f), 0.375f, showCap: true);
+            DrawAbilityRow(parent, "ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love),  h.GetServiceStatCap(ServiceStat.Love),  100f, new Color(0.80f, 0.24f, 1.00f), 0.315f, showCap: true);
+            DrawAbilityRow(parent, "SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill), h.GetServiceStatCap(ServiceStat.Skill), 100f, new Color(0.24f, 0.90f, 0.40f), 0.255f, showCap: true);
 
             // Personality Sub-Header + 4-Column Table
             MakeSubHeader(parent, "Personality", 0.205f);

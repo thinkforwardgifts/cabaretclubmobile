@@ -513,7 +513,7 @@ namespace CabaretClub.UI
             string hexTier = ColorUtility.ToHtmlStringRGB(GetRecruitTierColor(p.tier));
             string feeStr = p.hireCost <= 0 ? "¥0 (FREE)" : $"¥{p.hireCost:N0}";
             return
-                $"<b>{p.displayName}</b>  <color=#{hexTier}>[{p.tier}] Lv.{p.startLevel}</color>\n" +
+                $"<b>{p.displayName}</b>  <color=#{hexTier}>[{p.tier}] Lv.{p.startLevel} · Max Stat Cap: {p.maxStatCap}/100</color>  <color=#B8A8B8>(Headliner Max: 100/85)</color>\n" +
                 $"<size=13><b>Backstory:</b> {p.bio}  |  <b>Outfit:</b> {p.outfitSummary}\n" +
                 $"<b>Personality:</b> Bold {p.sexy} · Elegant {p.beauty} · Sweet {p.cute} · Playful {p.funny}   |   " +
                 $"<b>Skills:</b> Banter {p.talk} · Energy {p.party} · Romance {p.love} · Service {p.skill}   |   " +
@@ -719,7 +719,7 @@ namespace CabaretClub.UI
                 lrt.offsetMax = Vector2.zero;
                 var lblTmp = lblObj.AddComponent<TextMeshProUGUI>();
                 string statusStr = isHired ? "<color=#66FF99>HIRED</color>" : (p.hireCost <= 0 ? "<color=#FFD766>¥0</color>" : $"<color=#FFD766>¥{p.hireCost / 1000}k</color>");
-                lblTmp.text = $"<b>{p.displayName}</b>\n<size=12>{statusStr}</size>";
+                lblTmp.text = $"<b>{p.displayName}</b>\n<size=12><color=#D8C8B8>Max {p.maxStatCap}</color> · {statusStr}</size>";
                 lblTmp.fontSize = 14;
                 lblTmp.alignment = TextAlignmentOptions.Center;
                 lblTmp.color = Color.white;

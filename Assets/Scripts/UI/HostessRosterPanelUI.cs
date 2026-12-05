@@ -274,7 +274,7 @@ namespace CabaretClub.UI
                     : recProf != null && recProf.tier == RecruitTier.Gold ? new Color(1f, 0.84f, 0f)
                     : recProf != null && recProf.tier == RecruitTier.Silver ? new Color(0.82f, 0.84f, 0.90f)
                     : new Color(0.85f, 0.58f, 0.35f);
-                MakeText(card.transform, $"{h.displayName}  <size=14><color=#FFF5E4>Lv.{h.level}</color></size>", 20, new Color(1f, 0.92f, 0.65f), new Vector2(0.18f, 0.72f), new Vector2(0.56f, 0.96f), TextAlignmentOptions.Left, crispMat);
+                MakeText(card.transform, $"{h.displayName}  <size=14><color=#FFF5E4>Lv.{h.level} · Max {h.maxStatCap}</color></size>", 20, new Color(1f, 0.92f, 0.65f), new Vector2(0.18f, 0.72f), new Vector2(0.56f, 0.96f), TextAlignmentOptions.Left, crispMat);
                 MakeText(card.transform, rank, 15, rankCol, new Vector2(0.57f, 0.74f), new Vector2(0.76f, 0.94f), TextAlignmentOptions.Center, crispMat);
 
                 // 5 Horizontal Color-Coded Razor-Thin Stat Bars (Using Effective Service Stats!)
