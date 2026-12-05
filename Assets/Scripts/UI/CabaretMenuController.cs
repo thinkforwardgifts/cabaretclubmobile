@@ -1074,7 +1074,6 @@ namespace CabaretClub.UI
 
             int addQty = Mathf.Min(5, 99 - selIt.stock);
             int restockCost = selIt.unitCost * Mathf.Max(1, addQty);
-            int margin = Mathf.Max(0, selIt.sellPrice - selIt.unitCost);
             string vipReq = selIt.id switch
             {
                 "champagne" => "Corporate CEO, Jewelry Magnate & MegaRich",
@@ -1093,8 +1092,8 @@ namespace CabaretClub.UI
 
             string detailSummary =
                 $"<b>CLUB CASH:</b> <color=#FFD766>¥{cash:N0}</color>\n<b>DIAMONDS:</b> <color=#66DDFF>{Diamonds:N0} Diamonds</color>\n\n" +
-                $"<b>{selIt.itemName}</b> ({selIt.category})\nStock: <b>{selIt.stock}/99</b>  ·  Margin: <color=#66FF99>+¥{margin:N0}/guest</color>\n" +
-                $"<color=#66DDFF>Attracts: {vipReq}</color>\nConsumes 1 on entry (stops spawning if 0).\n\n{stockWarn}";
+                $"<b>{selIt.itemName}</b> ({selIt.category})\nStock: <b>{selIt.stock}/99</b>\n" +
+                $"<color=#66DDFF>Attracts: {vipReq}</color>\nConsumes 1 per session while in stock (stops spawning those tiers at 0).\n\n{stockWarn}";
 
             var sumTmp = CabaretMenuChrome.MakeTMP(right, detailSummary, 16, Color.white,
                 new Vector2(0.06f, 0.35f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.TopLeft);

@@ -922,6 +922,16 @@ namespace CabaretClub.Core
             return bestMargin;
         }
 
+        public void ConsumeSessionBarStock()
+        {
+            if (inventory == null) return;
+            foreach (var item in inventory)
+            {
+                if (item != null && item.unlocked && item.stock > 0)
+                    item.stock = Mathf.Max(0, item.stock - 1);
+            }
+        }
+
         public void CheckAndPostLowStockNews()
         {
             if (inventory == null) return;

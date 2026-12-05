@@ -920,25 +920,6 @@ namespace CabaretClub.Core
                 feverGauge = Mathf.Min(300f, feverGauge + 14f * (1f + soundLvl * 0.15f) * showtimeMult);
             }
 
-            if (amount > 0 && progression != null && table != null && table.currentCustomer != null)
-            {
-                var cust = table.currentCustomer;
-                int barMargin = progression.GetBarMarginForArchetype(cust.archetype, cust.tier);
-                if (progression.TryConsumeStockForArchetype(cust.archetype, cust.tier, out var depletedItem)
-                    && depletedItem != null
-                    && ClubProgressionManager.IsExpensiveBarItem(depletedItem.id)
-                    && promptedRestockIdsThisShift.Add(depletedItem.id))
-                {
-                    CabaretClub.UI.MidShiftRestockPopupUI.Open(progression, depletedItem);
-                }
-                if (barMargin > 0)
-                {
-                    shiftFoodDrinkSales += barMargin;
-                    totalShiftRevenue += barMargin;
-                    progression.clubCash += barMargin;
-                }
-            }
-
             // Per-hostess & club sales milestone callouts (authentic Classic Cabaret Event Log!)
             if (amount > 0 && table != null && table.assignedHostess != null)
             {
@@ -1115,6 +1096,7 @@ namespace CabaretClub.Core
                 }
                 lastShiftFansAfter = progression.totalFans;
                 activeRival = null;
+                progression.ConsumeSessionBarStock();
                 progression.CheckAndPostLowStockNews();
                 progression.SaveGame();
             }
