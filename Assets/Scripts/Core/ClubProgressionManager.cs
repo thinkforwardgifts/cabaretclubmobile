@@ -10,6 +10,7 @@ namespace CabaretClub.Core
     /// </summary>
     public class ClubProgressionManager : MonoBehaviour
     {
+        public const string PlayerClubName = "Club Velvet";
         private const string SaveKey = "CabaretClub_UnitySave_v1";
 
         [Header("Economy & Fans")]

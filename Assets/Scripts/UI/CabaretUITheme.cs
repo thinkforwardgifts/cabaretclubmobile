@@ -14,6 +14,7 @@ namespace CabaretClub.UI
     {
         private static TMP_FontAsset s_cleanSans;
         private static TMP_FontAsset s_flareStat;
+        private static TMP_FontAsset s_symbolFallback;
         private static bool s_initialized;
 
         /// <summary>Glyphs pre-added to both font atlases (ellipsis is required by TMP's Ellipsis overflow mode).</summary>
@@ -69,6 +70,27 @@ namespace CabaretClub.UI
                 s_flareStat = Resources.Load<TMP_FontAsset>("UI/CabaretFlareStat_SDF");
                 if (s_flareStat != null && s_flareStat.material != null)
                     StyleFontMaterial(s_flareStat.material, isFlareStat: true);
+            }
+
+            // Attach symbol fallback (Segoe UI Symbol) so ★, ✖, ✓, ◎, ●, ▲, ◆, → never render as missing □ boxes
+            var symTtf = Resources.Load<Font>("Fonts/CabaretSymbols");
+            if (symTtf != null)
+            {
+                s_symbolFallback = TMP_FontAsset.CreateFontAsset(symTtf, 64, 6, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 512, 512);
+                s_symbolFallback.name = "CabaretSymbols_FallbackSDF";
+                s_symbolFallback.atlasPopulationMode = AtlasPopulationMode.Dynamic;
+                StyleFontMaterial(s_symbolFallback.material, isFlareStat: false);
+                PrebakeGlyphs(s_symbolFallback);
+                if (s_cleanSans != null)
+                {
+                    if (s_cleanSans.fallbackFontAssetTable == null) s_cleanSans.fallbackFontAssetTable = new System.Collections.Generic.List<TMP_FontAsset>();
+                    if (!s_cleanSans.fallbackFontAssetTable.Contains(s_symbolFallback)) s_cleanSans.fallbackFontAssetTable.Add(s_symbolFallback);
+                }
+                if (s_flareStat != null)
+                {
+                    if (s_flareStat.fallbackFontAssetTable == null) s_flareStat.fallbackFontAssetTable = new System.Collections.Generic.List<TMP_FontAsset>();
+                    if (!s_flareStat.fallbackFontAssetTable.Contains(s_symbolFallback)) s_flareStat.fallbackFontAssetTable.Add(s_symbolFallback);
+                }
             }
 
             PrebakeGlyphs(s_cleanSans);

@@ -561,7 +561,7 @@ namespace CabaretClub.UI
             lb.AppendLine($"<i>{storyTxt}</i>\n");
             lb.AppendLine("<b>REGIONAL CLUB STANDINGS</b>");
             lb.AppendLine(cur.defeated
-                ? "<color=#66FF99>#1  ★ YOUR CLUB (CHAMPION)</color>"
+                ? $"<color=#66FF99>#1  ★ {ClubProgressionManager.PlayerClubName} ★ (CHAMPION)</color>"
                 : $"<color=#FF77AA>#1  {cur.clubName} (Boss: {cur.bossName}) — ¥{cur.targetRevenue:N0}</color>");
 
             bool insertedPlayer = cur.defeated;
@@ -571,7 +571,7 @@ namespace CabaretClub.UI
                 if (!insertedPlayer && curRank == rankSlot)
                 {
                     string bossReady = curRank == 2 ? " — BOSS READY!" : "";
-                    lb.AppendLine($"<color=#FFD766>#{rankSlot}  ★ YOUR CLUB ({cur.regionFans}/{cur.bossUnlockFans} Fans){bossReady}</color>");
+                    lb.AppendLine($"<color=#FFD766>#{rankSlot}  ★ {ClubProgressionManager.PlayerClubName} ★ ({cur.regionFans}/{cur.bossUnlockFans} Fans){bossReady}</color>");
                     rankSlot++;
                     insertedPlayer = true;
                 }
@@ -579,7 +579,7 @@ namespace CabaretClub.UI
                 rankSlot++;
             }
             if (!insertedPlayer)
-                lb.AppendLine($"<color=#FFD766>#{rankSlot}  ★ YOUR CLUB ({cur.regionFans}/{cur.bossUnlockFans} Fans)</color>");
+                lb.AppendLine($"<color=#FFD766>#{rankSlot}  ★ {ClubProgressionManager.PlayerClubName} ★ ({cur.regionFans}/{cur.bossUnlockFans} Fans)</color>");
 
             if (curUnlocked)
             {
