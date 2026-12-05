@@ -220,7 +220,12 @@ namespace CabaretClub.Core
             rivalAttackBannerText = "";
             rivalAttackBannerTimer = 0f;
             shiftTroubleCount = 0;
-            maxTroublesPerShift = IsValidRival(activeRival) ? 3 : ((progression != null && progression.shiftsCompleted < 2) ? 1 : 2);
+            var troubleReg = activeRival ?? progression?.GetSelectedDistrictLeague();
+            int troubleRegIdx = (progression != null && troubleReg != null) ? progression.leagues.IndexOf(troubleReg) : 0;
+            // Rowdy customers do not appear in Level 1 or Level 2 (regIdx < 2) on regular shifts
+            maxTroublesPerShift = IsValidRival(activeRival)
+                ? 3
+                : (troubleRegIdx < 2 ? 0 : ((progression != null && progression.shiftsCompleted < 2) ? 1 : 2));
             rowdyFloorCooldown = 40f; // Opening grace period so Trouble paces naturally across the shift rather than hitting early
             sabotageTimer = 55f;
             spawnTimer = 1.5f; // Spawn first guest quickly
