@@ -308,22 +308,6 @@ namespace CabaretClub.UI
             });
 
             CabaretMenuChrome.BuildOverallStatusContent(right, GetSlotHostessList(), progression != null ? progression.diamonds : 0);
-            // Top-right Settings button on Hub (matching TitleScreen hairline style)
-            var boxSp = Resources.Load<Sprite>("UI/Studio_HairlineBox");
-            var setGo = new GameObject("Btn_Settings", typeof(RectTransform));
-            setGo.transform.SetParent(right, false);
-            var srt = setGo.GetComponent<RectTransform>();
-            srt.anchorMin = new Vector2(0.68f, 0.914f); srt.anchorMax = new Vector2(0.965f, 0.970f);
-            srt.offsetMin = Vector2.zero; srt.offsetMax = Vector2.zero;
-            var sImg = setGo.AddComponent<Image>();
-            if (boxSp != null) { sImg.sprite = boxSp; sImg.type = Image.Type.Sliced; sImg.pixelsPerUnitMultiplier = 1f; sImg.color = Color.white; }
-            else sImg.color = new Color(0.06f, 0.05f, 0.08f, 0.88f);
-            var sBtn = setGo.AddComponent<Button>();
-            sBtn.targetGraphic = sImg;
-            sBtn.onClick.AddListener(() => SettingsMenuUI.Open(rootCanvasPanel.transform));
-            setGo.AddComponent<StudioButtonPolish>();
-            var sTxt = CabaretMenuChrome.MakeTMP(setGo.transform, "Settings", 16, new Color(0.99f, 0.95f, 0.84f), Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
-            sTxt.raycastTarget = false;
 
             DrawPromptBar(right, new (string, Action)[] {
                 ("OK", () => { state = ScreenState.LineupInspect; Redraw(); }),
