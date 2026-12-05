@@ -64,7 +64,7 @@ namespace CabaretClub.UI
             if (newGameBtn != null)
             {
                 newGameBtn.onClick.RemoveAllListeners();
-                newGameBtn.onClick.AddListener(StartNewGame);
+                newGameBtn.onClick.AddListener(OnStartGameClicked);
             }
             if (creditsBtn != null)
             {
@@ -116,7 +116,7 @@ namespace CabaretClub.UI
             // Bottom-Center Vertical Classic Cabaret Menu Stack (compact slim rows hugging crisp 26px text)
             var stack = new GameObject("cabaretMenuStack", typeof(RectTransform));
             stack.transform.SetParent(overlay.transform, false);
-            SetAnchors(stack, new Vector2(0.38f, 0.14f), new Vector2(0.62f, hasSave ? 0.32f : 0.265f));
+            SetAnchors(stack, new Vector2(0.35f, 0.12f), new Vector2(0.65f, hasSave ? 0.34f : 0.27f));
             var vlg = stack.AddComponent<VerticalLayoutGroup>();
             vlg.spacing = 6f;
             vlg.padding = new RectOffset(0, 0, 0, 0);
@@ -124,6 +124,7 @@ namespace CabaretClub.UI
             vlg.childControlHeight = true; vlg.childForceExpandHeight = true;
 
             continueBtn = CreatecabaretMenuRow(stack.transform, "ContinueRow", "Continue", boxSp);
+            RefreshContinueLabel();
             newGameBtn  = CreatecabaretMenuRow(stack.transform, "NewGameRow",  "Start Game", boxSp);
             var settingsBtn = CreatecabaretMenuRow(stack.transform, "SettingsRow", "Settings", boxSp);
             settingsBtn.onClick.AddListener(() => SettingsMenuUI.Open(transform.root));
@@ -222,6 +223,71 @@ namespace CabaretClub.UI
                 || PlayerPrefs.HasKey("CabaretClub_UnitySave_v1");
         }
 
+        private GameObject confirmNewGameModal;
+
+        private void RefreshContinueLabel()
+        {
+            if (continueBtn == null) return;
+            var lbl = continueBtn.GetComponentInChildren<TMP_Text>(true);
+            if (lbl == null) return;
+            string summary = ClubProgressionManager.ReadSaveSummary();
+            lbl.text = string.IsNullOrEmpty(summary)
+                ? "Continue"
+                : $"Continue\n<size=13><color=#FFD766>{summary}</color></size>";
+            lbl.fontSizeMin = 12f;
+        }
+
+        private void OnStartGameClicked()
+        {
+            if (!HasLocalSave())
+            {
+                StartNewGame();
+                return;
+            }
+            ShowNewGameConfirmModal();
+        }
+
+        private void ShowNewGameConfirmModal()
+        {
+            if (confirmNewGameModal != null) Destroy(confirmNewGameModal);
+            Transform parent = titleRoot != null ? titleRoot.transform : transform;
+            confirmNewGameModal = new GameObject("ConfirmNewGameModal", typeof(RectTransform), typeof(Image));
+            confirmNewGameModal.transform.SetParent(parent, false);
+            SetAnchors(confirmNewGameModal, Vector2.zero, Vector2.one);
+            confirmNewGameModal.GetComponent<Image>().color = new Color(0.02f, 0.01f, 0.03f, 0.80f);
+            confirmNewGameModal.transform.SetAsLastSibling();
+
+            var boxSp = Resources.Load<Sprite>("UI/Studio_HairlineBox");
+            var card = CreateThinPanel(confirmNewGameModal.transform, "ConfirmCard", new Vector2(0.30f, 0.30f), new Vector2(0.70f, 0.70f), boxSp);
+            CreateCleanText(card.transform, "Title", "START NEW GAME?", 28f, new Color(1f, 0.85f, 0.28f), new Vector2(0.06f, 0.76f), new Vector2(0.94f, 0.94f), FontStyles.Bold);
+
+            string summary = ClubProgressionManager.ReadSaveSummary();
+            string bodyStr = string.IsNullOrEmpty(summary)
+                ? "Your existing save data will be overwritten.\nAre you sure you want to start fresh?"
+                : $"Your existing save will be overwritten:\n\n<color=#FFD766>{summary}</color>\n\nAre you sure you want to start fresh?";
+            var body = CreateCleanText(card.transform, "Body", bodyStr, 17f, new Color(0.96f, 0.94f, 0.92f), new Vector2(0.06f, 0.28f), new Vector2(0.94f, 0.74f), FontStyles.Normal);
+            body.enableAutoSizing = true; body.fontSizeMin = 13f; body.fontSizeMax = 18f;
+
+            var confirmBtn = CreatecabaretMenuRow(card.transform, "ConfirmBtn", "Start New Game", boxSp);
+            SetAnchors(confirmBtn.gameObject, new Vector2(0.06f, 0.07f), new Vector2(0.48f, 0.23f));
+            var cImg = confirmBtn.GetComponent<Image>();
+            if (cImg != null) cImg.color = new Color(0.78f, 0.14f, 0.36f, 0.95f);
+            confirmBtn.onClick.AddListener(() =>
+            {
+                if (confirmNewGameModal != null) Destroy(confirmNewGameModal);
+                StartNewGame();
+            });
+
+            var cancelBtn = CreatecabaretMenuRow(card.transform, "CancelBtn", "Cancel", boxSp);
+            SetAnchors(cancelBtn.gameObject, new Vector2(0.52f, 0.07f), new Vector2(0.94f, 0.23f));
+            cancelBtn.onClick.AddListener(() =>
+            {
+                if (confirmNewGameModal != null) Destroy(confirmNewGameModal);
+            });
+
+            CabaretUITheme.ApplyToHierarchy(confirmNewGameModal.transform);
+        }
+
         private void StartNewGame()
         {
             try
@@ -288,7 +354,11 @@ namespace CabaretClub.UI
             if (introRoot != null) introRoot.SetActive(false);
             if (titleRoot != null) titleRoot.SetActive(true);
             if (continueBtn != null)
-                continueBtn.gameObject.SetActive(HasLocalSave());
+            {
+                bool hasSave = HasLocalSave();
+                continueBtn.gameObject.SetActive(hasSave);
+                if (hasSave) RefreshContinueLabel();
+            }
         }
     }
 }

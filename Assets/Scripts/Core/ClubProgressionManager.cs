@@ -607,6 +607,32 @@ namespace CabaretClub.Core
         private static string SaveFilePath => System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json");
         private static string BackupFilePath => System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json.bak");
 
+        public static string ReadSaveSummary()
+        {
+            string json = null;
+            try
+            {
+                if (System.IO.File.Exists(SaveFilePath))
+                    json = System.IO.File.ReadAllText(SaveFilePath);
+                else if (System.IO.File.Exists(BackupFilePath))
+                    json = System.IO.File.ReadAllText(BackupFilePath);
+            }
+            catch { }
+            if (string.IsNullOrEmpty(json) && PlayerPrefs.HasKey(SaveKey))
+                json = PlayerPrefs.GetString(SaveKey);
+            if (string.IsNullOrEmpty(json)) return "";
+            var blob = JsonUtility.FromJson<SaveBlob>(json);
+            if (blob == null) return "";
+            string regLabel = "Lv.1";
+            if (blob.leagues != null && !string.IsNullOrEmpty(blob.selectedDistrictId))
+            {
+                int idx = blob.leagues.FindIndex(l => l != null && l.id == blob.selectedDistrictId);
+                if (idx >= 0) regLabel = $"Lv.{idx + 1}";
+            }
+            string shiftLabel = blob.shiftsCompleted == 1 ? "1 Shift" : $"{blob.shiftsCompleted} Shifts";
+            return $"{regLabel} · ¥{blob.clubCash:N0} · {blob.totalFans:N0} Fans · {shiftLabel}";
+        }
+
         public void SaveGame()
         {
             var blob = new SaveBlob
