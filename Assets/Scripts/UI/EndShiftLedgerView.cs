@@ -289,14 +289,7 @@ namespace CabaretClub.UI
             // BOTTOM BUTTON BAR (REUSES EXISTING DOUBLE & CONTINUE BUTTONS + BACK BTN)
             // =========================================================================
             if (doubleCashBtn != null)
-            {
-                var rt = doubleCashBtn.GetComponent<RectTransform>();
-                rt.anchorMin = new Vector2(0.04f, 0.03f);
-                rt.anchorMax = new Vector2(0.36f, 0.115f);
-                rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
-                doubleBtnText = doubleCashBtn.GetComponentInChildren<TMP_Text>();
-                if (doubleBtnText != null) doubleBtnText.text = "2x Profit (Ad / VIP)";
-            }
+                doubleCashBtn.gameObject.SetActive(false);
 
             var backGo = MakeImage("BackToLedgerBtn", rootContainer.transform, new Vector2(0.04f, 0.03f), new Vector2(0.36f, 0.115f),
                 Color.white, "UI/Studio_HairlineBox");
@@ -339,11 +332,17 @@ namespace CabaretClub.UI
             if (pageLedger != null) pageLedger.SetActive(page == 0);
             if (pageStable != null) pageStable.SetActive(page == 1);
 
-            if (doubleCashBtn != null) doubleCashBtn.gameObject.SetActive(page == 0);
+            if (doubleCashBtn != null) doubleCashBtn.gameObject.SetActive(false);
             if (secondaryBackBtn != null) secondaryBackBtn.gameObject.SetActive(page == 1);
 
+            if (primaryNavBtn != null && primaryNavBtn.TryGetComponent<RectTransform>(out var pnRt))
+            {
+                pnRt.anchorMin = page == 0 ? new Vector2(0.30f, 0.03f) : new Vector2(0.56f, 0.03f);
+                pnRt.anchorMax = page == 0 ? new Vector2(0.70f, 0.115f) : new Vector2(0.96f, 0.115f);
+                pnRt.offsetMin = Vector2.zero; pnRt.offsetMax = Vector2.zero;
+            }
             if (primaryNavText != null)
-                primaryNavText.text = page == 0 ? "Next  ▶  Stable Upgrades" : "Continue  ✓";
+                primaryNavText.text = page == 0 ? "Complete Session  ▶" : "Continue  ✓";
         }
 
         private void BindLedger(int bonusDoubled)

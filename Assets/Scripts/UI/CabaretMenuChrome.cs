@@ -220,7 +220,7 @@ namespace CabaretClub.UI
         /// and places the Rank_Badge_{P,G,S,B} crest overlapping the top-left corner of the frame.
         /// Safe to call repeatedly on pooled/reused UI slots.
         /// </summary>
-        public static void ApplyFrameAndCrest(Image portraitImg, HostessData h)
+        public static void ApplyFrameAndCrest(Image portraitImg, HostessData h, bool showCrest = true)
         {
             if (portraitImg == null) return;
             if (h == null)
@@ -230,7 +230,7 @@ namespace CabaretClub.UI
             }
             string code = GetRarityCode(h);
             Color rCol = GetRarityColor(code);
-            ApplyFrameAndCrest(portraitImg, code, rCol);
+            ApplyFrameAndCrest(portraitImg, code, rCol, showCrest);
         }
 
         public static void HideFrameAndCrest(Image portraitImg)
@@ -244,7 +244,7 @@ namespace CabaretClub.UI
             if (cTf != null) cTf.gameObject.SetActive(false);
         }
 
-        public static void ApplyFrameAndCrest(Image portraitImg, string rarityCode, Color rCol)
+        public static void ApplyFrameAndCrest(Image portraitImg, string rarityCode, Color rCol, bool showCrest = true)
         {
             if (portraitImg == null || portraitImg.transform.parent == null) return;
             RectTransform prt = portraitImg.rectTransform;
@@ -296,7 +296,12 @@ namespace CabaretClub.UI
                 }
             }
 
-            var crestSp = GetRankBadgeSprite(rarityCode);
+            var crestSp = showCrest ? GetRankBadgeSprite(rarityCode) : null;
+            if (!showCrest)
+            {
+                var oldCrest = hostParent.Find(crestName);
+                if (oldCrest != null) oldCrest.gameObject.SetActive(false);
+            }
             if (crestSp != null)
             {
                 var cTf = hostParent.Find(crestName);

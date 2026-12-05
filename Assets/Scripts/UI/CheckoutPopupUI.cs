@@ -7,10 +7,10 @@ using CabaretClub.Floor;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// Authentic Yakuza 0 2-Tier "Time for the check." Checkout & Send-Off Menu:
+    /// Authentic Classic Cabaret 2-Tier "Time for the check." Checkout & Send-Off Menu:
     /// Tier 1: Extend session? / Give gift. / Thank you. / Our apologies.
     /// Tier 2 (Send-off): Give expensive gift / Gracious send off / Give girl a reward / Praise girl.
-    /// Triggers Pink Hearts VFX on rewards/extensions and displays centered Yakuza 0 toast banners!
+    /// Triggers Pink Hearts VFX on rewards/extensions and displays centered Classic Cabaret toast banners!
     /// </summary>
     public class CheckoutPopupUI : MonoBehaviour
     {
@@ -37,7 +37,7 @@ namespace CabaretClub.UI
             if (thankYouBtn != null)  thankYouBtn.onClick.AddListener(OnSlot3);
             if (apologizeBtn != null) apologizeBtn.onClick.AddListener(OnSlot4);
 
-            // Normalize checkout row sprites and apply compact Yakuza 0 text-to-box proportions
+            // Normalize checkout row sprites and apply compact Classic Cabaret text-to-box proportions
             var boxSp = Resources.Load<Sprite>("UI/Studio_HairlineBox");
             foreach (var b in new[] { extendBtn, giftBtn, thankYouBtn, apologizeBtn })
             {
@@ -67,9 +67,9 @@ namespace CabaretClub.UI
             {
                 Transform root = panelRoot != null ? panelRoot.transform : transform;
                 Transform stack = root.Find("CheckoutStack") ?? headerText.transform.parent?.parent;
-                YakuzaUITheme.StylePromptHeaderBox(stack, headerText, addGapSpacer: true);
+                CabaretUITheme.StylePromptHeaderBox(stack, headerText, addGapSpacer: true);
             }
-            YakuzaUITheme.ApplyToHierarchy(transform);
+            CabaretUITheme.ApplyToHierarchy(transform);
         }
 
         private static readonly System.Collections.Generic.Dictionary<string, Sprite> CustomerPortraitCache = new System.Collections.Generic.Dictionary<string, Sprite>(16);
@@ -98,14 +98,14 @@ namespace CabaretClub.UI
             checkoutHoldTimer = -1f;
             SetStackVisible(true);
             currentTable = table;
-            // Authentic Yakuza 0 rule:
+            // Authentic Classic Cabaret rule:
             // - First session end -> Tier 1 ("Extend session? / Give gift. / Thank you. / Our apologies.")
             // - Post-Extension session end (extensionsUsed > 0) -> Tier 2 Send-Off ("Give expensive gift / Gracious send off / Give girl a reward / Praise girl")!
             isTier2SendOff = table.extensionsUsed > 0;
             ApplyCheckoutOptionLabelsAndAffordability();
 
             if (panelRoot != null) panelRoot.SetActive(true);
-            EnsureYakuzaCheckoutCardGeometry();
+            EnsureCabaretCheckoutCardGeometry();
             var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);
             if (bench != null) bench.SetZoomedPopupContext(table, showGuestCard: false);
 
@@ -132,7 +132,7 @@ namespace CabaretClub.UI
             SetToast("");
         }
 
-        private void EnsureYakuzaCheckoutCardGeometry()
+        private void EnsureCabaretCheckoutCardGeometry()
         {
             Transform root = panelRoot != null ? panelRoot.transform : transform;
             var stack = root.Find("CheckoutStack") as RectTransform;
@@ -309,14 +309,14 @@ namespace CabaretClub.UI
             int tNum = currentTable.tableNumber;
             if (!isTier2SendOff)
             {
-                // Tier 1: Extend session? — Authentic Yakuza 0 1-SHOT GAMBLE!
+                // Tier 1: Extend session? — Authentic Classic Cabaret 1-SHOT GAMBLE!
                 // If guest declines, the session ends IMMEDIATELY at 1.0x bill (NO second pick!).
                 if (currentTable.TryExtendSession())
                 {
                     TriggerHostessHearts();
                     ShowOutcomeAndClose(
                         "Session extended!",
-                        "<color=#FFE066>+30% Bill Bonus</color>  ·  <color=#FF99CC>New 45s Session</color>  ·  <color=#88FFAA>1-2 New Signals</color>",
+                        "<color=#FFE066>+30% Bill Bonus</color>  ·  <color=#FF99CC>New 45s Session</color>  ·  <color=#88FFAA>1 New Signal</color>",
                         new Color(1f, 0.90f, 0.45f),
                         $"<color=#88FFAA>Table No. {tNum}: Guest extended session! (+30% bill bonus)</color>");
                 }
@@ -333,7 +333,7 @@ namespace CabaretClub.UI
             }
             else
             {
-                // Tier 2 (Post-Extension): Give expensive gift (deducts full Yakuza 0 cost, awards tier-scaled Fans, 1.20x bill)
+                // Tier 2 (Post-Extension): Give expensive gift (deducts full Classic Cabaret cost, awards tier-scaled Fans, 1.20x bill)
                 int expCost = currentTable.GetCheckoutGiftCost(expensive: true);
                 int fans = currentTable.GetCheckoutGiftFanGain(expensive: true);
                 int net = Mathf.RoundToInt(currentTable.EstimateCurrentBill() * 1.20f) - expCost;

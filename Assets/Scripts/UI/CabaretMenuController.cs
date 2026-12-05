@@ -1332,7 +1332,6 @@ namespace CabaretClub.UI
 
             DrawPromptBar(right, new (string, Action)[] {
                 ("Remove", () => { slotIds[selectedSlotIdx] = ""; PushSlotsToGameManager(); Redraw(); }),
-                ("OK (Swap)", () => { swapRosterCursor = 0; state = ScreenState.LineupSwap; Redraw(); }),
                 ("Back", () => { state = ScreenState.Hub; Redraw(); })
             });
         }

@@ -433,14 +433,13 @@ namespace CabaretClub.UI
 
                 if (serviceHeaderText != null)
                 {
-                    serviceHeaderText.gameObject.SetActive(true);
                     if (feverActive)
                     {
-                        serviceHeaderText.text = "★ CHAMPAGNE TIME ★";
-                        serviceHeaderText.color = new Color(0.18f, 0.08f, 0.02f, 1f);
+                        serviceHeaderText.gameObject.SetActive(false);
                     }
                     else
                     {
+                        serviceHeaderText.gameObject.SetActive(true);
                         serviceHeaderText.text = isReq
                             ? $"REQUEST! {table.currentCustomer.requestedHostessName}"
                             : table.currentCustomer.preferredService.GetDisplayName().ToUpper();
@@ -459,7 +458,7 @@ namespace CabaretClub.UI
                     bool wasSwapped = !string.IsNullOrEmpty(lastPortraitId);
                     lastPortraitId = table.assignedHostess.id;
                     hostessPortrait.sprite = PortraitCache.Get(lastPortraitId);
-                    CabaretMenuChrome.ApplyFrameAndCrest(hostessPortrait, table.assignedHostess);
+                    CabaretMenuChrome.ApplyFrameAndCrest(hostessPortrait, table.assignedHostess, showCrest: false);
                     swapPunchTimer = 0.32f;
                     if (wasSwapped)
                     {
