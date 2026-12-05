@@ -195,12 +195,12 @@ namespace CabaretClub.UI
             var right  = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Status",  0.728f, 0.965f, "CLUB LINEUP STATUS");
 
             var activeReg = progression != null ? progression.GetSelectedDistrictLeague() : null;
-            string[] items = { "TOKYO REGIONS", "SCOUT & HIRE", "BAR & CIGARS", "CLUB UPGRADES", "LEAGUE CHAMPIONSHIP BATTLE", "MAIN MENU" };
+            string[] items = { "TOKYO REGIONS", "SCOUT & HIRE", "BAR & CIGARS", "CLUB UPGRADES", "LEAGUE CHAMPIONSHIP BATTLE", "MAIN MENU", "SETTINGS" };
             for (int i = 0; i < items.Length; i++)
             {
                 int idx = i;
-                float yTop = 0.885f - i * 0.083f;
-                CreateMenuRow(left, items[i], idx == hubCursor, yTop - 0.072f, yTop, () =>
+                float yTop = 0.885f - i * 0.072f;
+                CreateMenuRow(left, items[i], idx == hubCursor, yTop - 0.063f, yTop, () =>
                 {
                     hubCursor = idx;
                     comingSoonNotice = null;
@@ -264,6 +264,10 @@ namespace CabaretClub.UI
                             titleUI.ReturnToTitle();
                         else
                             UnityEngine.SceneManagement.SceneManager.LoadScene("TitleScreen");
+                    }
+                    else if (idx == 6)
+                    {
+                        SettingsMenuUI.Open(rootCanvasPanel != null ? rootCanvasPanel.transform.root : transform.root);
                     }
                 });
             }
