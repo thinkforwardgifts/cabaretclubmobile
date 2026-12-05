@@ -265,12 +265,22 @@ namespace CabaretClub.UI
             }
         }
 
-        private bool CanAffordAfterBill(int cost, float billMult)
+        private bool CanAffordInHand(int cost)
         {
-            if (currentTable == null) return false;
-            int cash = gameManager != null ? gameManager.AvailableClubFunds : 0;
-            int billGain = Mathf.RoundToInt(currentTable.EstimateCurrentBill() * billMult);
-            return (cash + billGain) >= cost;
+            if (cost <= 0) return true;
+            return gameManager != null && gameManager.CanAffordShiftExpense(cost);
+        }
+
+        private static void SetButtonAvailability(Button btn, bool available)
+        {
+            if (btn == null) return;
+            btn.interactable = available;
+            var cb = btn.colors;
+            cb.disabledColor = new Color(0.28f, 0.28f, 0.32f, 0.55f);
+            btn.colors = cb;
+            var lbl = btn.GetComponentInChildren<TMP_Text>(true);
+            if (lbl != null)
+                lbl.color = available ? Color.white : new Color(0.50f, 0.50f, 0.54f, 0.65f);
         }
 
         private void ApplyCheckoutOptionLabelsAndAffordability()
@@ -283,10 +293,10 @@ namespace CabaretClub.UI
                 SetBtnLabel(giftBtn,      $"Give gift. (¥{giftCost:N0})");
                 SetBtnLabel(thankYouBtn,  "Thank you.");
                 SetBtnLabel(apologizeBtn, "Our apologies.");
-                if (extendBtn != null)    extendBtn.interactable = true;
-                if (giftBtn != null)      giftBtn.interactable = CanAffordAfterBill(giftCost, 1.15f);
-                if (thankYouBtn != null)  thankYouBtn.interactable = true;
-                if (apologizeBtn != null) apologizeBtn.interactable = true;
+                SetButtonAvailability(extendBtn,    true);
+                SetButtonAvailability(giftBtn,      CanAffordInHand(giftCost));
+                SetButtonAvailability(thankYouBtn,  true);
+                SetButtonAvailability(apologizeBtn, true);
             }
             else
             {
@@ -296,10 +306,10 @@ namespace CabaretClub.UI
                 SetBtnLabel(giftBtn,      "Gracious send off");
                 SetBtnLabel(thankYouBtn,  $"Give girl a reward (¥{rewardCost:N0})");
                 SetBtnLabel(apologizeBtn, "Praise girl");
-                if (extendBtn != null)    extendBtn.interactable = CanAffordAfterBill(expCost, 1.20f);
-                if (giftBtn != null)      giftBtn.interactable = true;
-                if (thankYouBtn != null)  thankYouBtn.interactable = CanAffordAfterBill(rewardCost, 1.00f);
-                if (apologizeBtn != null) apologizeBtn.interactable = true;
+                SetButtonAvailability(extendBtn,    CanAffordInHand(expCost));
+                SetButtonAvailability(giftBtn,      true);
+                SetButtonAvailability(thankYouBtn,  CanAffordInHand(rewardCost));
+                SetButtonAvailability(apologizeBtn, true);
             }
         }
 

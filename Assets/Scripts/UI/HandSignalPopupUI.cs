@@ -309,8 +309,15 @@ namespace CabaretClub.UI
                     var gm = FindAnyObjectByType<ClubGameManager>();
                     bool canAfford = gm == null || gm.CanAffordShiftExpense(giftCost);
                     apologyGiftBtn.interactable = canAfford;
+                    var cb = apologyGiftBtn.colors;
+                    cb.disabledColor = new Color(0.28f, 0.28f, 0.32f, 0.55f);
+                    apologyGiftBtn.colors = cb;
                     var lbl = apologyGiftBtn.GetComponentInChildren<TMP_Text>(true);
-                    if (lbl != null) lbl.text = $"Give apology gift (¥{giftCost:N0})";
+                    if (lbl != null)
+                    {
+                        lbl.text = $"Give apology gift (¥{giftCost:N0})";
+                        lbl.color = canAfford ? Color.white : new Color(0.50f, 0.50f, 0.54f, 0.65f);
+                    }
                 }
             }
             if (protectGirlBtn != null) protectGirlBtn.gameObject.SetActive(isRowdy);

@@ -310,7 +310,8 @@ namespace CabaretClub.UI
             Draw2x4CastGrid(center, lineupSlots, -1, slotIdx =>
             {
                 selectedSlotIdx = slotIdx;
-                state = ScreenState.LineupInspect;
+                bool isEmpty = slotIdx >= 0 && slotIdx < lineupSlots.Count && lineupSlots[slotIdx] == null;
+                state = isEmpty ? ScreenState.LineupSwap : ScreenState.LineupInspect;
                 Redraw();
             }, 0.27f, 780f, false,
             onSlotHover: slotIdx =>
@@ -1357,10 +1358,14 @@ namespace CabaretClub.UI
             CabaretMenuChrome.BuildProfileCardContent(middle, sel);
             CabaretMenuChrome.BuildOverallStatusContent(right, lineup, progression != null ? progression.diamonds : 0);
 
-            DrawPromptBar(right, new (string, Action)[] {
-                ("Remove", () => { slotIds[selectedSlotIdx] = ""; PushSlotsToGameManager(); Redraw(); }),
-                ("Back", () => { state = ScreenState.Hub; Redraw(); })
-            });
+            var prompts = new List<(string, Action)>
+            {
+                (sel != null ? "Swap" : "Assign", () => { state = ScreenState.LineupSwap; Redraw(); })
+            };
+            if (sel != null)
+                prompts.Add(("Remove", () => { slotIds[selectedSlotIdx] = ""; PushSlotsToGameManager(); Redraw(); }));
+            prompts.Add(("Back", () => { state = ScreenState.Hub; Redraw(); }));
+            DrawPromptBar(right, prompts.ToArray());
         }
 
         // =====================================================================
