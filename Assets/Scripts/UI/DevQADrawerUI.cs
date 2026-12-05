@@ -210,7 +210,7 @@ namespace CabaretClub.UI
         {
             FindAnyObjectByType<ClubOfficeScreen>(FindObjectsInactive.Include)?.RefreshOfficeUI();
             var menu = FindAnyObjectByType<CabaretMenuController>(FindObjectsInactive.Include);
-            if (menu != null && menu.gameObject.activeInHierarchy && menu.state != CabaretMenuController.ScreenState.Hidden)
+            if (menu != null && menu.gameObject.activeInHierarchy && menu.IsOpen)
                 menu.OpenHub();
         }
 

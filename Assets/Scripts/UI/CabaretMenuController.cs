@@ -24,6 +24,7 @@ namespace CabaretClub.UI
         public ClubGameManager gameManager;
         public ClubProgressionManager progression;
         public CabaretFullUIManager fullUI;
+        public bool IsOpen => state != ScreenState.Hidden;
 
         private GameObject rootCanvasPanel;
         private ScreenState state = ScreenState.Hidden;
