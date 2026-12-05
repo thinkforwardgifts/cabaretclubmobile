@@ -471,8 +471,9 @@ namespace CabaretClub.Floor
         public void ApplyHostessLook(Color dressColor, Color hairColor)
         {
             if (suitMpb == null) suitMpb = new MaterialPropertyBlock();
-            Color dressTint = Color.Lerp(Color.white, dressColor, 0.65f);
-            Color hairTint  = Color.Lerp(Color.white, hairColor, 0.42f);
+            Color dressTint = Color.Lerp(Color.white, dressColor, usesBespokeModel ? 0.92f : 0.65f);
+            Color accentTint = Color.Lerp(Color.black, dressColor, 0.72f);
+            Color hairTint  = Color.Lerp(Color.white, hairColor, usesBespokeModel ? 0.85f : 0.42f);
             foreach (var r in GetComponentsInChildren<Renderer>(true))
             {
                 string rn = r.name.ToLower();
@@ -481,16 +482,25 @@ namespace CabaretClub.Floor
                 {
                     if (mats[mi] == null) continue;
                     string mn = mats[mi].name.ToLower();
-                    if (mn.Contains("skin") || mn.Contains("face") || mn.Contains("eye") || mn.Contains("lash"))
+                    if (mn.Contains("skin") || mn.Contains("face") || mn.Contains("eye") || mn.Contains("lash")
+                        || mn.Contains("pearl") || mn.Contains("silver") || mn.Contains("gold") || mn.Contains("ruby")
+                        || mn.Contains("glasses") || mn.Contains("juban") || mn.Contains("shoemat") || mn.Contains("buckle"))
                         continue;
 
-                    if (rn.Contains("dress") || mn.Contains("onepiece") || mn.Contains("dress") || mn.Contains("tops") || mn.Contains("skirt") || mn.Contains("cloth"))
+                    bool isAccent = mn.Contains("sash") || mn.Contains("obi") || mn.Contains("belt") || mn.Contains("tie") || mn.Contains("bolero");
+                    bool isDress = isAccent || rn.Contains("dress") || mn.Contains("onepiece") || mn.Contains("dress")
+                                || mn.Contains("tops") || mn.Contains("skirt") || mn.Contains("cloth")
+                                || mn.Contains("wrap") || mn.Contains("satin") || mn.Contains("sheath")
+                                || mn.Contains("kimono") || mn.Contains("dustyrose") || mn.Contains("powderblue")
+                                || mn.Contains("midnightnavy") || mn.Contains("magenta") || mn.Contains("burgundy");
+                    if (isDress)
                     {
                         r.GetPropertyBlock(suitMpb, mi);
-                        suitMpb.SetColor(BaseColorPropId, dressTint);
+                        suitMpb.SetColor(BaseColorPropId, isAccent ? accentTint : dressTint);
                         r.SetPropertyBlock(suitMpb, mi);
                     }
-                    else if (rn.Contains("hair") || mn.Contains("hair") || mn.Contains("brow"))
+                    else if (rn.Contains("hair") || mn.Contains("hair") || mn.Contains("brow")
+                          || mn.Contains("plattoon") || mn.Contains("blacktoon"))
                     {
                         r.GetPropertyBlock(suitMpb, mi);
                         suitMpb.SetColor(BaseColorPropId, hairTint);

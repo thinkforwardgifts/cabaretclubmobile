@@ -28,11 +28,20 @@ namespace CabaretClub.Floor
                     string mn = sm.name.ToLower();
 
                     Texture mainTex = sm.HasProperty("_BaseMap") ? sm.GetTexture("_BaseMap")
-                                    : (sm.HasProperty("_MainTex") ? sm.GetTexture("_MainTex") : sm.mainTexture);
+                                    : (sm.HasProperty("_MainTex") ? sm.GetTexture("_MainTex")
+                                    : (sm.HasProperty("baseColorTexture") ? sm.GetTexture("baseColorTexture") : sm.mainTexture));
                     if (mainTex != null) nm.SetTexture("_BaseMap", mainTex);
 
                     Color baseCol = sm.HasProperty("_BaseColor") ? sm.GetColor("_BaseColor")
-                                  : (sm.HasProperty("_Color") ? sm.GetColor("_Color") : Color.white);
+                                  : (sm.HasProperty("_Color") ? sm.GetColor("_Color")
+                                  : (sm.HasProperty("baseColorFactor") ? sm.GetColor("baseColorFactor") : Color.white));
+                    if (mainTex == null && baseCol == Color.white)
+                    {
+                        if (mn.Contains("bodyskin") || rn.Contains("body_skin"))
+                            baseCol = new Color(0.98f, 0.87f, 0.80f, 1f);
+                        else if (mn.Contains("shoemat"))
+                            baseCol = new Color(0.14f, 0.12f, 0.15f, 1f);
+                    }
                     nm.SetColor("_BaseColor", baseCol);
 
                     bool needsCutout = mn.Contains("eyelash") || mn.Contains("lash") || mn.Contains("brow")
