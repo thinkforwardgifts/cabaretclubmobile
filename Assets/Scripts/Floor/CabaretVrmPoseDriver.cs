@@ -55,7 +55,7 @@ namespace CabaretClub.Floor
     /// - Full upper-body chain including Clavicles (Shoulders), Wrists (Hands), and Finger-Pose Presets.
     /// - Live VRM Face blendshape controller (natural auto-blink, Joy/Fun/Angry/Sorrow/Surprised, talking lip-flap).
     /// - Conversational Social Facing (~48-54 deg partner-facing across Spine/Chest/Neck/Head).
-    /// - 6 unmistakable Yakuza 0 Hand Signals (2-pass playback triggered on booth arrival).
+    /// - 6 unmistakable Classic Cabaret Hand Signals (2-pass playback triggered on booth arrival).
     /// - Live one-shot reactions (ReactPos, ReactNeg, Wave) & gender-distinct walk cycles.
     /// </summary>
     public class CabaretVrmPoseDriver : MonoBehaviour
@@ -163,7 +163,7 @@ namespace CabaretClub.Floor
         private float _reactionTimer = 0f;
         private float _reactionDuration = 1.2f;
 
-        // Yakuza 0 authentic 2-pass Hand Signal state (once + 1 repeat = 3.4s, triggered on booth zoom arrival!)
+        // Classic Cabaret authentic 2-pass Hand Signal state (once + 1 repeat = 3.4s, triggered on booth zoom arrival!)
         private bool _signalTwoPassActive = false;
         private bool _signalTwoPassCompleted = false;
         private float _signalElapsed = 0f;
@@ -305,11 +305,11 @@ namespace CabaretClub.Floor
             if (_head != null)      _headRest      = _head.localRotation;
             if (_lShoulder != null) _lShoulderRest = _lShoulder.localRotation;
             if (_rShoulder != null) _rShoulderRest = _rShoulder.localRotation;
-            if (_lUpperArm != null) _lUpperArmRest = _lUpperArm.localRotation;
-            if (_lLowerArm != null) _lLowerArmRest = _lLowerArm.localRotation;
+            if (_lUpperArm != null) _lUpperArmRest = Quaternion.Angle(_lUpperArm.localRotation, Quaternion.identity) > 25f ? Quaternion.identity : _lUpperArm.localRotation;
+            if (_lLowerArm != null) _lLowerArmRest = Quaternion.Angle(_lLowerArm.localRotation, Quaternion.identity) > 25f ? Quaternion.identity : _lLowerArm.localRotation;
             if (_lHand != null)     _lHandRest     = _lHand.localRotation;
-            if (_rUpperArm != null) _rUpperArmRest = _rUpperArm.localRotation;
-            if (_rLowerArm != null) _rLowerArmRest = _rLowerArm.localRotation;
+            if (_rUpperArm != null) _rUpperArmRest = Quaternion.Angle(_rUpperArm.localRotation, Quaternion.identity) > 25f ? Quaternion.identity : _rUpperArm.localRotation;
+            if (_rLowerArm != null) _rLowerArmRest = Quaternion.Angle(_rLowerArm.localRotation, Quaternion.identity) > 25f ? Quaternion.identity : _rLowerArm.localRotation;
             if (_rHand != null)     _rHandRest     = _rHand.localRotation;
             if (_lUpperLeg != null) _lUpperLegRest = _lUpperLeg.localRotation;
             if (_lLowerLeg != null) _lLowerLegRest = _lLowerLeg.localRotation;
@@ -688,7 +688,7 @@ namespace CabaretClub.Floor
             //    tables in Fever celebrate with swirling airborne currency VFX while keeping natural service animations!
 
             // 4. Priority 2a: Hostess Reaction on Troublemaker / Rowdy Events
-            //    Odd booths: Sofa Recoil synced to Table Slam; Even booths: Standing Defensive Confrontation (Yakuza 0 frame_050!)
+            //    Odd booths: Sofa Recoil synced to Table Slam; Even booths: Standing Defensive Confrontation (Classic Cabaret frame_050!)
             if (isHostess && isPartnerRowdy)
             {
                 bool tableSlamVariant = (tableSeed % 2) == 1;
@@ -725,7 +725,7 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // 4b. Priority 2b: Authentic Yakuza 0 2-Pass Hand Signals (Starts cleanly when manager arrives at the booth!)
+            // 4b. Priority 2b: Authentic Classic Cabaret 2-Pass Hand Signals (Starts cleanly when manager arrives at the booth!)
             if (isHostess && sigIdx >= 0)
             {
                 if (_signalTwoPassActive)
@@ -819,7 +819,7 @@ namespace CabaretClub.Floor
                 }
                 else
                 {
-                    // Variant A: Authentic Yakuza 0 Standing Trouble Confrontation (rises to standing, leans forward wagging index finger!)
+                    // Variant A: Authentic Classic Cabaret Standing Trouble Confrontation (rises to standing, leans forward wagging index finger!)
                     activeState = CabaretAnimStateName.Customer_Trouble_ConfrontStand;
                     _hips.localPosition = Vector3.Lerp(_hips.localPosition, _hipsRestPos + new Vector3(0f, 0f, 0.05f), fastLerp);
                     BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3(0f, 0f, -4f), fastLerp);
@@ -856,7 +856,7 @@ namespace CabaretClub.Floor
                     float nod = Mathf.Sin(_reactionTimer * 10f) * 8f * rPulse;
                     if (isHostess)
                     {
-                        // Authentic Yakuza 0 Delighted Clasped-Hands Pose (frame_018, paired with floating Pink Hearts!)
+                        // Authentic Classic Cabaret Delighted Clasped-Hands Pose (frame_018, paired with floating Pink Hearts!)
                         ApplyTorsoAndHead(fastLerp, leanFwd: 7f * rPulse, yawTotal: partnerYawSign * 48f, headPitch: nod, headTilt: partnerYawSign * 7f);
                         ApplyArm(true,  new Vector3(42f,  28f, -52f), new Vector3(0f,  96f, 0f), new Vector3(0f,  16f,  10f), FingerPose.OpenFlat, fastLerp);
                         ApplyArm(false, new Vector3(42f, -28f,  52f), new Vector3(0f, -96f, 0f), new Vector3(0f, -16f, -10f), FingerPose.OpenFlat, fastLerp);
@@ -904,7 +904,7 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // 7c. Hostess Checkout Polite Clasped-Hands Pose (Yakuza 0 frame_012!)
+            // 7c. Hostess Checkout Polite Clasped-Hands Pose (Classic Cabaret frame_012!)
             if (isHostess && isReadyToCheckout)
             {
                 activeState = CabaretAnimStateName.Hostess_Checkout_Polite;
@@ -1122,7 +1122,7 @@ namespace CabaretClub.Floor
         }
 
         /// <summary>
-        /// All 6 Yakuza 0 Cabaret Club Czar Hostess Hand Signals — 6 completely distinct silhouettes
+        /// All 6 Classic Cabaret Club Hostess Hand Signals — 6 completely distinct silhouettes
         /// using clavicles, wrists, and finger poses so players read them visually with zero spoiler text!
         /// </summary>
         private void ApplyHostessHandSignal(int sigIdx, float s1, float s2, float passNorm, float lerp)
