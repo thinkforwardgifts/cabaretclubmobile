@@ -265,6 +265,7 @@ namespace CabaretClub.Floor
 
         public static int GetBonusOrderPayout(CustomerData customer) => customer != null ? customer.tier switch
         {
+            CustomerTier.VIP      => 120000,
             CustomerTier.MegaRich => 75000,
             CustomerTier.Wealthy  => 40000,
             CustomerTier.Average  => 20000,
@@ -272,8 +273,8 @@ namespace CabaretClub.Floor
         } : 10000;
 
         public int GetApologyGiftCost() =>
-            currentCustomer != null && (currentCustomer.tier == CustomerTier.Wealthy || currentCustomer.tier == CustomerTier.MegaRich)
-                ? 20000 : 10000;
+            currentCustomer != null && (currentCustomer.tier == CustomerTier.VIP || currentCustomer.tier == CustomerTier.MegaRich || currentCustomer.tier == CustomerTier.Wealthy)
+                ? (currentCustomer.tier == CustomerTier.VIP ? 30000 : 20000) : 10000;
 
         public int GetCheckoutGiftCost(bool expensive)
         {
@@ -282,6 +283,7 @@ namespace CabaretClub.Floor
             {
                 return tier switch
                 {
+                    CustomerTier.VIP      => 75000,
                     CustomerTier.MegaRich => 50000,
                     CustomerTier.Wealthy  => 35000,
                     CustomerTier.Average  => 20000,
@@ -290,6 +292,7 @@ namespace CabaretClub.Floor
             }
             return tier switch
             {
+                CustomerTier.VIP      => 120000,
                 CustomerTier.MegaRich => 80000,
                 CustomerTier.Wealthy  => 55000,
                 CustomerTier.Average  => 35000,
@@ -304,6 +307,7 @@ namespace CabaretClub.Floor
             {
                 return tier switch
                 {
+                    CustomerTier.VIP      => 70,
                     CustomerTier.MegaRich => 45,
                     CustomerTier.Wealthy  => 32,
                     CustomerTier.Average  => 22,
@@ -312,6 +316,7 @@ namespace CabaretClub.Floor
             }
             return tier switch
             {
+                CustomerTier.VIP      => 140,
                 CustomerTier.MegaRich => 90,
                 CustomerTier.Wealthy  => 65,
                 CustomerTier.Average  => 45,
@@ -320,8 +325,8 @@ namespace CabaretClub.Floor
         }
 
         public int GetGirlRewardCost() =>
-            currentCustomer != null && (currentCustomer.tier == CustomerTier.Wealthy || currentCustomer.tier == CustomerTier.MegaRich)
-                ? 15000 : 10000;
+            currentCustomer != null && (currentCustomer.tier == CustomerTier.VIP || currentCustomer.tier == CustomerTier.MegaRich || currentCustomer.tier == CustomerTier.Wealthy)
+                ? (currentCustomer.tier == CustomerTier.VIP ? 25000 : 15000) : 10000;
 
         public void ResolveHandSignal(HandSignalType chosenSignal)
         {
@@ -335,7 +340,7 @@ namespace CabaretClub.Floor
                 troubleMeter = Mathf.Max(0f, troubleMeter - 30f);
                 if (assignedHostess != null)
                     assignedHostess.currentStamina = Mathf.Min(assignedHostess.maxStamina, assignedHostess.currentStamina + 10f);
-                // Authentic Yakuza 0 "Got a bonus order!" cash payout scaled by customer tier
+                // Authentic Classic Cabaret "Got a bonus order!" cash payout scaled by customer tier
                 int bonusOrder = GetBonusOrderPayout(currentCustomer);
                 OnTablePayout?.Invoke(this, bonusOrder);
                 OnHandSignalCorrect?.Invoke(this);
@@ -399,8 +404,9 @@ namespace CabaretClub.Floor
                     }
                     else
                     {
-                        float matchDrain = currentMatchScore >= 82f ? 1.1f : currentMatchScore >= 62f ? 1.6f : currentMatchScore >= 40f ? 2.4f : 3.4f;
-                        float tierDrain = (currentCustomer != null && currentCustomer.tier == CustomerTier.MegaRich) ? 1.25f : 1.0f;
+                        float matchDrain = currentMatchScore >= 82f ? 0.55f : currentMatchScore >= 62f ? 0.85f : currentMatchScore >= 40f ? 1.25f : 1.85f;
+                        float tierDrain = currentCustomer != null && currentCustomer.tier == CustomerTier.VIP ? 1.35f
+                            : (currentCustomer != null && currentCustomer.tier == CustomerTier.MegaRich) ? 1.25f : 1.0f;
                         assignedHostess.currentStamina = Mathf.Max(0f, assignedHostess.currentStamina - deltaTime * matchDrain * tierDrain * stamMult);
                     }
                 }
@@ -488,7 +494,7 @@ namespace CabaretClub.Floor
                         float drainRate = isRowdyEvent ? 2.6f : 1.15f;
                         customerMood -= deltaTime * drainRate * decayMult * perkCalm;
 
-                        // 3. Missed Hand Signal (10s Yakuza 0 arcade window): flashes missed feedback, drops mood, and spikes Trouble!
+                        // 3. Missed Hand Signal (10s Classic Cabaret arcade window): flashes missed feedback, drops mood, and spikes Trouble!
                         if (!isRowdyEvent && activeSignal.HasValue)
                         {
                             signalTimeRemaining -= deltaTime;
@@ -587,7 +593,7 @@ namespace CabaretClub.Floor
         }
 
         /// <summary>
-        /// Attempts a Yakuza 0 session extension (max 2 per guest) driven by Customer Mood + Hostess Compatibility!
+        /// Attempts a Classic Cabaret session extension (max 2 per guest) driven by Customer Mood + Hostess Compatibility!
         /// </summary>
         public bool TryExtendSession()
         {
@@ -611,11 +617,9 @@ namespace CabaretClub.Floor
             sessionDuration = UniformSessionDuration;
             pendingDecorMult *= 1.30f;
 
-            // Extended guests can ask for more Help hand signals (1 or 2), varying on time!
-            signalsRemainingInSegment = UnityEngine.Random.value < 0.60f ? 2 : 1;
-            requestCooldown = signalsRemainingInSegment == 2
-                ? UnityEngine.Random.Range(7f, 15f)
-                : UnityEngine.Random.Range(9f, 29f);
+            // Extended sessions use the exact same 1-signal rule as non-extended base sessions
+            signalsRemainingInSegment = 1;
+            requestCooldown = UnityEngine.Random.Range(10f, 30f);
 
             currentState = TableState.ActiveService;
             OnTableNeedsAttentionChanged?.Invoke(this);
@@ -670,6 +674,13 @@ namespace CabaretClub.Floor
         private void LeaveUnhappy()
         {
             OnGuestWalkedOutUnhappy?.Invoke(this);
+            OnTablePayout?.Invoke(this, 0);
+            ClearTable();
+        }
+
+        public void ForceBossKickOut()
+        {
+            if (isInFever || currentState == TableState.Empty) return;
             OnTablePayout?.Invoke(this, 0);
             ClearTable();
         }
