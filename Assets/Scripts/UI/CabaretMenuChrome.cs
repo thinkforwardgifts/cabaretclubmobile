@@ -564,6 +564,7 @@ namespace CabaretClub.UI
 
             // Ability Sub-Header + 5 Two-Layer Bars (including per-stat caps)
             MakeSubHeader(parent, "Ability", 0.55f);
+            int cap = Mathf.Clamp(h.maxStatCap, 1, 100);
             DrawAbilityRow(parent, "HP",    Mathf.RoundToInt(GetEffectivePreShiftStamina(h)), Mathf.RoundToInt(h.maxStamina), Mathf.Max(1f, h.maxStamina), new Color(0.96f, 0.60f, 0.14f), 0.495f, showCap: true);
             DrawAbilityRow(parent, "BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk),  h.GetServiceStatCap(ServiceStat.Talk),  100f, new Color(0.22f, 0.78f, 1.00f), 0.435f, showCap: true);
             DrawAbilityRow(parent, "ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party), h.GetServiceStatCap(ServiceStat.Party), 100f, new Color(1.00f, 0.86f, 0.22f), 0.375f, showCap: true);
