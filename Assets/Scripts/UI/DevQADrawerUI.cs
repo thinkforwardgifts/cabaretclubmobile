@@ -31,26 +31,35 @@ namespace CabaretClub.UI
         private void Show(Transform parent)
         {
             if (modalRoot != null) Destroy(modalRoot);
-            Canvas canvas = parent != null ? parent.GetComponentInParent<Canvas>() : null;
-            if (canvas == null)
-                canvas = FindAnyObjectByType<Canvas>();
-            parent = canvas != null ? canvas.transform : transform;
+            modalRoot = new GameObject("DevQADrawerCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvas = modalRoot.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 650;
+            var scaler = modalRoot.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280f, 720f);
+            scaler.matchWidthOrHeight = 0.5f;
 
-            modalRoot = new GameObject("DevQADrawerModal", typeof(RectTransform));
-            modalRoot.transform.SetParent(parent, false);
-            var rt = modalRoot.GetComponent<RectTransform>();
+            var dimObj = new GameObject("DevQADrawerModal", typeof(RectTransform), typeof(Image));
+            dimObj.transform.SetParent(modalRoot.transform, false);
+            var rt = dimObj.GetComponent<RectTransform>();
             rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
             rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
-            modalRoot.transform.SetAsLastSibling();
+            dimObj.GetComponent<Image>().color = new Color(0.02f, 0.01f, 0.03f, 0.82f);
 
-            var dim = modalRoot.AddComponent<Image>();
-            dim.color = new Color(0.02f, 0.01f, 0.03f, 0.82f);
-
-            var frame = CabaretMenuChrome.CreatePanelFrame(modalRoot.transform, "DevQABox", 0.16f, 0.84f, "DEV QA DRAWER (STRIPPED IN RELEASE)");
+            var frame = CabaretMenuChrome.CreatePanelFrame(dimObj.transform, "DevQABox", 0.16f, 0.84f, "DEV QA DRAWER (STRIPPED IN RELEASE)");
             frame.anchorMin = new Vector2(0.16f, 0.10f);
             frame.anchorMax = new Vector2(0.84f, 0.90f);
 
             var prog = FindAnyObjectByType<ClubProgressionManager>(FindObjectsInactive.Include);
+            bool tempProg = false;
+            if (prog == null)
+            {
+                var pGo = new GameObject("TempQAProgression");
+                prog = pGo.AddComponent<ClubProgressionManager>();
+                prog.LoadGame();
+                tempProg = true;
+            }
             var gm   = FindAnyObjectByType<ClubGameManager>(FindObjectsInactive.Include);
 
             CabaretMenuChrome.MakeTMP(frame, "<b>JUMP TO TOKYO REGION</b> (unlocks Headliners, Recruits & Rank #2 Boss Battle)", 13,
@@ -91,7 +100,7 @@ namespace CabaretClub.UI
 
             MakeBtn(frame, "Max Money & Fans", new Vector2(0.275f, 0.41f), new Vector2(0.495f, 0.495f), () =>
             {
-                if (prog == null) { SetStatus("Enter the Club Hub first (no progression in Title scene)."); return; }
+                if (prog == null) { SetStatus("No progression found."); return; }
                 prog.clubCash = 99999999;
                 prog.diamonds = 9999;
                 prog.totalFans = 99999;
@@ -182,7 +191,9 @@ namespace CabaretClub.UI
 
             MakeBtn(frame, "Close", new Vector2(0.75f, 0.03f), new Vector2(0.96f, 0.11f), () =>
             {
+                if (tempProg && prog != null) Destroy(prog.gameObject);
                 if (modalRoot != null) Destroy(modalRoot);
+                RefreshHubIfVisible();
             });
 
             CabaretUITheme.ApplyToHierarchy(modalRoot.transform);

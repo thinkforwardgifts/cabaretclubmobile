@@ -49,23 +49,24 @@ namespace CabaretClub.UI
             if (modalRoot != null) Destroy(modalRoot);
             confirmResetArmed = false;
 
-            // Always attach to an active Canvas so raycasts & rendering work regardless of caller root
-            Canvas canvas = parent != null ? parent.GetComponentInParent<Canvas>() : null;
-            if (canvas == null)
-                canvas = FindAnyObjectByType<Canvas>();
-            parent = canvas != null ? canvas.transform : transform;
+            // Dedicated ScreenSpaceOverlay Canvas so Settings always renders and receives clicks above Hub & WorldSpace HUDs
+            modalRoot = new GameObject("SettingsModalCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvas = modalRoot.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 600;
+            var scaler = modalRoot.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280f, 720f);
+            scaler.matchWidthOrHeight = 0.5f;
 
-            modalRoot = new GameObject("SettingsModal", typeof(RectTransform));
-            modalRoot.transform.SetParent(parent, false);
-            var rt = modalRoot.GetComponent<RectTransform>();
+            var dimObj = new GameObject("SettingsModal", typeof(RectTransform), typeof(Image));
+            dimObj.transform.SetParent(modalRoot.transform, false);
+            var rt = dimObj.GetComponent<RectTransform>();
             rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
             rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
-            modalRoot.transform.SetAsLastSibling();
+            dimObj.GetComponent<Image>().color = new Color(0.03f, 0.01f, 0.02f, 0.78f);
 
-            var dim = modalRoot.AddComponent<Image>();
-            dim.color = new Color(0.03f, 0.01f, 0.02f, 0.78f);
-
-            var frame = CabaretMenuChrome.CreatePanelFrame(modalRoot.transform, "SettingsBox", 0.24f, 0.76f, "SETTINGS & SAVE DATA");
+            var frame = CabaretMenuChrome.CreatePanelFrame(dimObj.transform, "SettingsBox", 0.24f, 0.76f, "SETTINGS & SAVE DATA");
             frame.anchorMin = new Vector2(0.24f, 0.12f);
             frame.anchorMax = new Vector2(0.76f, 0.88f);
 
