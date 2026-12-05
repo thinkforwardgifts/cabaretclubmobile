@@ -8,7 +8,7 @@ using CabaretClub.Floor;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// 4.5-second Yakuza 0 Cabaret Club Czar shift-opening cutscene:
+    /// 4.5-second Classic Cabaret Club shift-opening cutscene:
     /// Lights On / Club Awakens -> Floor Sweep -> Manager Overview -> Live Shift Start!
     /// Tap anywhere to skip straight into gameplay.
     /// </summary>
@@ -82,7 +82,19 @@ namespace CabaretClub.UI
             Transform camT = cameraController != null ? cameraController.transform : (Camera.main != null ? Camera.main.transform : null);
             if (cameraController != null) cameraController.enabled = false;
             if (bannerGroup != null) bannerGroup.alpha = 0f;
-            if (bannerText != null) bannerText.text = "OPEN FOR BUSINESS!";
+            if (bannerText != null)
+            {
+                var gm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
+                var rival = gm != null ? gm.activeRival : null;
+                if (rival != null)
+                {
+                    bannerText.text = $"<color=#FFD766>BOSS BATTLE: {rival.clubName}</color>\n<size=56%>Boss: {rival.bossName}  ·  Target: ¥{rival.targetRevenue:N0}\n\"{rival.storyIntro}\"</size>";
+                }
+                else
+                {
+                    bannerText.text = "OPEN FOR BUSINESS!";
+                }
+            }
 
             // 1. Lights On / Club Awakens (0 - 1.8s): Push down red carpet as chandeliers & stage spots illuminate
             float t = 0f;

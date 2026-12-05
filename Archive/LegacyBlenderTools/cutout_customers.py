@@ -1,6 +1,6 @@
 """
 Creates clean seated 2.5D customer cutouts (Assets/Resources/Characters/Customers/cust_01.png .. cust_20.png)
-from our 8 photorealistic Yakuza 0 customer renders (Assets/Resources/Portraits/Customers/cust_01..08.png)
+from our 8 photorealistic Classic Cabaret customer renders (Assets/Resources/Portraits/Customers/cust_01..08.png)
 plus 12 subtle suit-tone variants for archetypes 9..20 so EVERY guest in EVERY booth has a real face,
 hair, suit, tie, and warm club lighting — zero grey mannequins!
 """
@@ -92,7 +92,7 @@ def extract_seated_customer(src_path, out_size=768, suit_hue_shift=0.0, flip_x=F
 
 
 def main():
-    # Base 8 unique photorealistic Yakuza 0 customers
+    # Base 8 unique photorealistic Classic Cabaret customers
     for i in range(1, 9):
         src = os.path.join(SRC_DIR, f"cust_{i:02d}.png")
         if not os.path.exists(src):

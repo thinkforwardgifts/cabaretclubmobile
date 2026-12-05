@@ -5,7 +5,7 @@ namespace CabaretClub.Floor
 {
     /// <summary>
     /// Studio-grade 3D Particle VFX & Fever Disco Beams for King of Cabaret.
-    /// Includes authentic Yakuza 0 feedback juice:
+    /// Includes authentic Classic Cabaret feedback juice:
     /// - Floating Pink Hearts + Concentric Target Ring burst above the hostess on correct orders & happy moments
     /// - Rising Golden Bokeh Orbs & Confetti during Fever Time
     /// - Crimson Distress burst on Rowdy Trouble events
@@ -231,7 +231,7 @@ namespace CabaretClub.Floor
             boothBurst.Play();
         }
 
-        /// <summary>Authentic Yakuza 0 floating pink hearts + glowing concentric target ring above the hostess!</summary>
+        /// <summary>Authentic Classic Cabaret floating pink hearts + glowing concentric target ring above the hostess!</summary>
         public void PlayPinkHeartsBurst(Vector3 hostessWorldPos)
         {
             Vector3 anchor = hostessWorldPos + new Vector3(0f, 1.48f, 0f);
@@ -543,7 +543,7 @@ namespace CabaretClub.Floor
                     float dx = (x - sz * 0.5f) / (sz * 0.5f);
                     float dy = (y - sz * 0.5f) / (sz * 0.5f);
                     float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    // Concentric double-ring (Yakuza 0 ◎ target ring)
+                    // Concentric double-ring (Classic Cabaret ◎ target ring)
                     float outer = Mathf.Clamp01(1f - Mathf.Abs(r - 0.80f) / 0.14f);
                     float inner = Mathf.Clamp01(1f - Mathf.Abs(r - 0.44f) / 0.12f);
                     float a = Mathf.Clamp01(outer + inner * 0.85f);

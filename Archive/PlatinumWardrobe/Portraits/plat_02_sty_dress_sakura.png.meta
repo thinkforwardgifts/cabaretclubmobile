@@ -1,0 +1,418 @@
+fileFormatVersion: 2
+guid: b99a7c451f0e2cc4e9c2a683d302a3d3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1058788261061542213
+    second: plat_02_sty_dress_sakura_0
+  - first:
+      213: -5678660742618052311
+    second: plat_02_sty_dress_sakura_1
+  - first:
+      213: -6012588917266421827
+    second: plat_02_sty_dress_sakura_2
+  - first:
+      213: 8518014091585652088
+    second: plat_02_sty_dress_sakura_3
+  - first:
+      213: 2524544348211735576
+    second: plat_02_sty_dress_sakura_4
+  - first:
+      213: 4158449462440203034
+    second: plat_02_sty_dress_sakura_5
+  - first:
+      213: 8069241051357502477
+    second: plat_02_sty_dress_sakura_6
+  - first:
+      213: -3767717808592944888
+    second: plat_02_sty_dress_sakura_7
+  - first:
+      213: 5869852376722597834
+    second: plat_02_sty_dress_sakura_8
+  - first:
+      213: 8619035013725172547
+    second: plat_02_sty_dress_sakura_9
+  - first:
+      213: -5489462409500994589
+    second: plat_02_sty_dress_sakura_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_0
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 446
+        width: 36
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbeb21fafad6e41f0800000000000000
+      internalID: -1058788261061542213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_1
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 465
+        width: 31
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9298b4434285131b0800000000000000
+      internalID: -5678660742618052311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_2
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 461
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db762ed5c3efe8ca0800000000000000
+      internalID: -6012588917266421827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_3
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 434
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8750cb89fa0163670800000000000000
+      internalID: 8518014091585652088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_4
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 440
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c61e685bbf80320800000000000000
+      internalID: 2524544348211735576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_5
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 441
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a139921f0c7c5b930800000000000000
+      internalID: 4158449462440203034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_6
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 438
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0cd929cbf3bbff60800000000000000
+      internalID: 8069241051357502477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_7
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 416
+        width: 13
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80187e48d9066bbc0800000000000000
+      internalID: -3767717808592944888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_8
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 317
+        height: 428
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7688603a7e57150800000000000000
+      internalID: 5869852376722597834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_9
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 419
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3433ebbeda6fc9770800000000000000
+      internalID: 8619035013725172547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sakura_10
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 415
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e355d1e50381d3b0800000000000000
+      internalID: -5489462409500994589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_02_sty_dress_sakura_0: -1058788261061542213
+      plat_02_sty_dress_sakura_1: -5678660742618052311
+      plat_02_sty_dress_sakura_10: -5489462409500994589
+      plat_02_sty_dress_sakura_2: -6012588917266421827
+      plat_02_sty_dress_sakura_3: 8518014091585652088
+      plat_02_sty_dress_sakura_4: 2524544348211735576
+      plat_02_sty_dress_sakura_5: 4158449462440203034
+      plat_02_sty_dress_sakura_6: 8069241051357502477
+      plat_02_sty_dress_sakura_7: -3767717808592944888
+      plat_02_sty_dress_sakura_8: 5869852376722597834
+      plat_02_sty_dress_sakura_9: 8619035013725172547
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

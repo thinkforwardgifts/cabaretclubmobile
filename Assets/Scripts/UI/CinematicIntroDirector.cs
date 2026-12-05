@@ -29,7 +29,7 @@ namespace CabaretClub.UI
 
         private readonly (string id, string name, string role)[] featuredHostesses =
         {
-            ("h1", "SAKURA", "Platinum Ace  ·  Glamour & Charisma"),
+            ("h1", "SAKURA", "Headliner Ace  ·  Glamour & Charisma"),
             ("h5", "KOHARU", "Sweetheart  ·  Warmth & Charm"),
             ("h3", "YUZUKI", "Elegance  ·  Sophisticated Grace")
         };

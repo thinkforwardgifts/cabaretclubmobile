@@ -1,6 +1,6 @@
 """
 Generates the complete modular Path B 2.5D Character Asset Pack for King of Cabaret:
-  1. All 6 Yakuza 0 Hand-Signal Gesture Sprites (Assets/Resources/Characters/Gestures/sig_*.png)
+  1. All 6 Classic Cabaret Hand-Signal Gesture Sprites (Assets/Resources/Characters/Gestures/sig_*.png)
   2. All 6 Live Social & Reaction Emote Sprites (Assets/Resources/Characters/Emotes/emote_*.png)
   3. Full 12-Hostess Realistic Roster Cutouts & Portraits (host_h1..h12.png & Portraits/h1..h12.png)
      derived from our 3 realistic studio renders so ZERO broken anime models remain anywhere

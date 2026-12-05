@@ -7,7 +7,7 @@ using CabaretClub.Floor;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// Yakuza 0 bottom-center 3-line rolling Activity Log during live shifts:
+    /// Classic Cabaret bottom-center 3-line rolling Activity Log during live shifts:
     /// "Guest has arrived.", "Guest seated at table No. 1.", "Help requested at table No. 2."
     /// </summary>
     public class ClubEventLogUI : MonoBehaviour

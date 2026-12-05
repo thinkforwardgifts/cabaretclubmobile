@@ -1,6 +1,6 @@
 """
 King of Cabaret — Focused 2-Hero Character Craft Pipeline (100% CC0 MakeHuman + MPFB2)
-Crafts ONLY our 2 benchmark Hero Characters to true Yakuza 0 / Kiwami quality before scaling up:
+Crafts ONLY our 2 benchmark Hero Characters to true Classic Cabaret / Kiwami quality before scaling up:
   1. Assets/Models/Hostesses/Hero_Hostess_Sakura.fbx
   2. Assets/Models/Customers/Hero_Customer_Businessman.fbx
 
@@ -10,7 +10,7 @@ Key URP/Visual Fixes:
     limbal ring, radial fibers, and baked specular catchlights so eyes sparkle alive in Unity!
   - Warm, sculpted matte-satin skin (roughness 0.48 female / 0.54 male) + natural rose-lip & blush balance
   - Crisp matte wool pinstripe suit (roughness 0.84) & royal sapphire satin evening gown (roughness 0.42)
-  - Graceful, natural Yakuza 0 seated & chatting poses (zero awkward elbow bends or prayer hands)
+  - Graceful, natural Classic Cabaret seated & chatting poses (zero awkward elbow bends or prayer hands)
 """
 import math
 import os

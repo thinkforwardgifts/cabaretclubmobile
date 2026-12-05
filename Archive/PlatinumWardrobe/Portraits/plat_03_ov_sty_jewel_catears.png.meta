@@ -1,0 +1,496 @@
+fileFormatVersion: 2
+guid: 89d7d2279f0d1b94bb6249cbf0d63e4b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4872657600286771637
+    second: plat_03_ov_sty_jewel_catears_0
+  - first:
+      213: -8511320472219061788
+    second: plat_03_ov_sty_jewel_catears_1
+  - first:
+      213: -4977543946154216470
+    second: plat_03_ov_sty_jewel_catears_2
+  - first:
+      213: -220357375183471547
+    second: plat_03_ov_sty_jewel_catears_3
+  - first:
+      213: 2640460744462034409
+    second: plat_03_ov_sty_jewel_catears_4
+  - first:
+      213: -6843930333279783039
+    second: plat_03_ov_sty_jewel_catears_5
+  - first:
+      213: 4499631360316685408
+    second: plat_03_ov_sty_jewel_catears_6
+  - first:
+      213: -3205028562663678373
+    second: plat_03_ov_sty_jewel_catears_7
+  - first:
+      213: 7525036210126867985
+    second: plat_03_ov_sty_jewel_catears_8
+  - first:
+      213: 7791463536881274933
+    second: plat_03_ov_sty_jewel_catears_9
+  - first:
+      213: -1270649327359415143
+    second: plat_03_ov_sty_jewel_catears_10
+  - first:
+      213: 9080102789456056153
+    second: plat_03_ov_sty_jewel_catears_11
+  - first:
+      213: 4031194335118057622
+    second: plat_03_ov_sty_jewel_catears_12
+  - first:
+      213: -8173450896968968266
+    second: plat_03_ov_sty_jewel_catears_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_0
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 466
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b9433165482f9340800000000000000
+      internalID: 4872657600286771637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_1
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 467
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e17fdb1027b1e980800000000000000
+      internalID: -8511320472219061788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_2
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 366
+        width: 129
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3f49337263ceab0800000000000000
+      internalID: -4977543946154216470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_3
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 443
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c3d80822221fcf0800000000000000
+      internalID: -220357375183471547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_4
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 430
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5e50dae0dc4a420800000000000000
+      internalID: 2640460744462034409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_5
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 424
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18776516f997501a0800000000000000
+      internalID: -6843930333279783039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_6
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 405
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c32e3d1e6e17e30800000000000000
+      internalID: 4499631360316685408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_7
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 400
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e5373d0837583d0800000000000000
+      internalID: -3205028562663678373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_8
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 391
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e4092509c4e6860800000000000000
+      internalID: 7525036210126867985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_9
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 394
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530973c4ec6d02c60800000000000000
+      internalID: 7791463536881274933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_10
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 383
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c27a04b2fbd5ee0800000000000000
+      internalID: -1270649327359415143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_11
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 365
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95fcf89e061030e70800000000000000
+      internalID: 9080102789456056153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_12
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 370
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 690674db3eda1f730800000000000000
+      internalID: 4031194335118057622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_catears_13
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 363
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b71119c6b1129e80800000000000000
+      internalID: -8173450896968968266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_03_ov_sty_jewel_catears_0: 4872657600286771637
+      plat_03_ov_sty_jewel_catears_1: -8511320472219061788
+      plat_03_ov_sty_jewel_catears_10: -1270649327359415143
+      plat_03_ov_sty_jewel_catears_11: 9080102789456056153
+      plat_03_ov_sty_jewel_catears_12: 4031194335118057622
+      plat_03_ov_sty_jewel_catears_13: -8173450896968968266
+      plat_03_ov_sty_jewel_catears_2: -4977543946154216470
+      plat_03_ov_sty_jewel_catears_3: -220357375183471547
+      plat_03_ov_sty_jewel_catears_4: 2640460744462034409
+      plat_03_ov_sty_jewel_catears_5: -6843930333279783039
+      plat_03_ov_sty_jewel_catears_6: 4499631360316685408
+      plat_03_ov_sty_jewel_catears_7: -3205028562663678373
+      plat_03_ov_sty_jewel_catears_8: 7525036210126867985
+      plat_03_ov_sty_jewel_catears_9: 7791463536881274933
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

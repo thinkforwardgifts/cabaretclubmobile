@@ -1,0 +1,1588 @@
+fileFormatVersion: 2
+guid: 8252c9c71818f344c8a132cba1e38950
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 161756999990642907
+    second: plat_01_ov_sty_acc_oud_perf_0
+  - first:
+      213: -2339417567838877510
+    second: plat_01_ov_sty_acc_oud_perf_1
+  - first:
+      213: 6104534879235749518
+    second: plat_01_ov_sty_acc_oud_perf_2
+  - first:
+      213: 5022484209418819422
+    second: plat_01_ov_sty_acc_oud_perf_3
+  - first:
+      213: -5377948419615893104
+    second: plat_01_ov_sty_acc_oud_perf_4
+  - first:
+      213: 6745831809144882384
+    second: plat_01_ov_sty_acc_oud_perf_5
+  - first:
+      213: -5737417089671969059
+    second: plat_01_ov_sty_acc_oud_perf_6
+  - first:
+      213: 2535751237414892670
+    second: plat_01_ov_sty_acc_oud_perf_7
+  - first:
+      213: 670784304223768286
+    second: plat_01_ov_sty_acc_oud_perf_8
+  - first:
+      213: -7732097961352377922
+    second: plat_01_ov_sty_acc_oud_perf_9
+  - first:
+      213: -1109607829788096584
+    second: plat_01_ov_sty_acc_oud_perf_10
+  - first:
+      213: 206506588588548541
+    second: plat_01_ov_sty_acc_oud_perf_11
+  - first:
+      213: -1178820217432963942
+    second: plat_01_ov_sty_acc_oud_perf_12
+  - first:
+      213: -755806576455743548
+    second: plat_01_ov_sty_acc_oud_perf_13
+  - first:
+      213: 3130940586903099025
+    second: plat_01_ov_sty_acc_oud_perf_14
+  - first:
+      213: -8722357393600286889
+    second: plat_01_ov_sty_acc_oud_perf_15
+  - first:
+      213: 6405444352736263863
+    second: plat_01_ov_sty_acc_oud_perf_16
+  - first:
+      213: -4994362909270411277
+    second: plat_01_ov_sty_acc_oud_perf_17
+  - first:
+      213: 2026286639706741794
+    second: plat_01_ov_sty_acc_oud_perf_18
+  - first:
+      213: -1348635044785023850
+    second: plat_01_ov_sty_acc_oud_perf_19
+  - first:
+      213: -4998919879137608056
+    second: plat_01_ov_sty_acc_oud_perf_20
+  - first:
+      213: 2840080975278043974
+    second: plat_01_ov_sty_acc_oud_perf_21
+  - first:
+      213: -6829563200323519712
+    second: plat_01_ov_sty_acc_oud_perf_22
+  - first:
+      213: -70406953690996842
+    second: plat_01_ov_sty_acc_oud_perf_23
+  - first:
+      213: 1842108356637791219
+    second: plat_01_ov_sty_acc_oud_perf_24
+  - first:
+      213: -6034540982221767204
+    second: plat_01_ov_sty_acc_oud_perf_25
+  - first:
+      213: 283824334736168789
+    second: plat_01_ov_sty_acc_oud_perf_26
+  - first:
+      213: -5935153744324973058
+    second: plat_01_ov_sty_acc_oud_perf_27
+  - first:
+      213: -3060610297608695624
+    second: plat_01_ov_sty_acc_oud_perf_28
+  - first:
+      213: -1755432703392600279
+    second: plat_01_ov_sty_acc_oud_perf_29
+  - first:
+      213: 8135394356938206595
+    second: plat_01_ov_sty_acc_oud_perf_30
+  - first:
+      213: 8232031940716450240
+    second: plat_01_ov_sty_acc_oud_perf_31
+  - first:
+      213: -5277537484019066972
+    second: plat_01_ov_sty_acc_oud_perf_32
+  - first:
+      213: -3660864663299474981
+    second: plat_01_ov_sty_acc_oud_perf_33
+  - first:
+      213: 511045719985609091
+    second: plat_01_ov_sty_acc_oud_perf_34
+  - first:
+      213: -1330622689409106302
+    second: plat_01_ov_sty_acc_oud_perf_35
+  - first:
+      213: -5688878361110672229
+    second: plat_01_ov_sty_acc_oud_perf_36
+  - first:
+      213: -1891159481147706212
+    second: plat_01_ov_sty_acc_oud_perf_37
+  - first:
+      213: -4078437968648269970
+    second: plat_01_ov_sty_acc_oud_perf_38
+  - first:
+      213: -6307030376460291313
+    second: plat_01_ov_sty_acc_oud_perf_39
+  - first:
+      213: -4549673631703005359
+    second: plat_01_ov_sty_acc_oud_perf_40
+  - first:
+      213: 944497036041283863
+    second: plat_01_ov_sty_acc_oud_perf_41
+  - first:
+      213: 5569430640576835757
+    second: plat_01_ov_sty_acc_oud_perf_42
+  - first:
+      213: 4905163198447243245
+    second: plat_01_ov_sty_acc_oud_perf_43
+  - first:
+      213: 503846534094130584
+    second: plat_01_ov_sty_acc_oud_perf_44
+  - first:
+      213: 173292873514781614
+    second: plat_01_ov_sty_acc_oud_perf_45
+  - first:
+      213: -7695434381021478829
+    second: plat_01_ov_sty_acc_oud_perf_46
+  - first:
+      213: 5658373576619928363
+    second: plat_01_ov_sty_acc_oud_perf_47
+  - first:
+      213: -6056930971754313469
+    second: plat_01_ov_sty_acc_oud_perf_48
+  - first:
+      213: 2586616724728523191
+    second: plat_01_ov_sty_acc_oud_perf_49
+  - first:
+      213: 6582592986482130490
+    second: plat_01_ov_sty_acc_oud_perf_50
+  - first:
+      213: -7977972495661210977
+    second: plat_01_ov_sty_acc_oud_perf_51
+  - first:
+      213: 3629272879456380813
+    second: plat_01_ov_sty_acc_oud_perf_52
+  - first:
+      213: -2264777039178579941
+    second: plat_01_ov_sty_acc_oud_perf_53
+  - first:
+      213: 5603690245008069883
+    second: plat_01_ov_sty_acc_oud_perf_54
+  - first:
+      213: -4603755701228911306
+    second: plat_01_ov_sty_acc_oud_perf_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_0
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 343
+        width: 20
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd8006c622dae3200800000000000000
+      internalID: 161756999990642907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_1
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 369
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab8c7a7ed18b88fd0800000000000000
+      internalID: -2339417567838877510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_2
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 364
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8634d3212aa7b450800000000000000
+      internalID: 6104534879235749518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_3
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 372
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57da6837c273b540800000000000000
+      internalID: 5022484209418819422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_4
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 178
+        width: 137
+        height: 207
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099db6ce760bd55b0800000000000000
+      internalID: -5377948419615893104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_5
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 351
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d48c9a1a420e9d50800000000000000
+      internalID: 6745831809144882384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_6
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 340
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd6c8d91e899060b0800000000000000
+      internalID: -5737417089671969059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_7
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 352
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e743fd0c05cc03320800000000000000
+      internalID: 2535751237414892670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_8
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 215
+        width: 92
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ede4a2e45ca1f4900800000000000000
+      internalID: 670784304223768286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_9
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 325
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9c11dded112b490800000000000000
+      internalID: -7732097961352377922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_10
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 178
+        width: 103
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b70d79ce81e990f0800000000000000
+      internalID: -1109607829788096584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_11
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 309
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db12990f5a8add200800000000000000
+      internalID: 206506588588548541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_12
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 295
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a940cd5024df3afe0800000000000000
+      internalID: -1178820217432963942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_13
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 242
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c783735ce5d285f0800000000000000
+      internalID: -755806576455743548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_14
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 238
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 196563710e5537b20800000000000000
+      internalID: 3130940586903099025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_15
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 248
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75fe37ed926f3f680800000000000000
+      internalID: -8722357393600286889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_16
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 239
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7be706983b5b4e850800000000000000
+      internalID: 6405444352736263863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_17
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 240
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f7fc81356570bab0800000000000000
+      internalID: -4994362909270411277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_18
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 230
+        width: 14
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c17dc86f0de1c10800000000000000
+      internalID: 2026286639706741794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_19
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 244
+        width: 13
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69412f7729fa84de0800000000000000
+      internalID: -1348635044785023850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_20
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 235
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e3d57fad440aab0800000000000000
+      internalID: -4998919879137608056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_21
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 229
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 643fac0899ef96720800000000000000
+      internalID: 2840080975278043974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_22
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 226
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02bf2a134748831a0800000000000000
+      internalID: -6829563200323519712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_23
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 227
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69fd787af3dd50ff0800000000000000
+      internalID: -70406953690996842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_24
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 236
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f39c2b5acb709910800000000000000
+      internalID: 1842108356637791219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_25
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 236
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd7224f2f0014ca0800000000000000
+      internalID: -6034540982221767204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_26
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 201
+        width: 12
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5579f8a8ab850f300800000000000000
+      internalID: 283824334736168789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_27
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 216
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd2e268d1912ada0800000000000000
+      internalID: -5935153744324973058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_28
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 226
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0912f66278685d0800000000000000
+      internalID: -3060610297608695624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_29
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 222
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f2e27c14373a7e0800000000000000
+      internalID: -1755432703392600279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_30
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 221
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38de401801ab6e070800000000000000
+      internalID: 8135394356938206595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_31
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 222
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1d2165f6d0e3270800000000000000
+      internalID: 8232031940716450240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_32
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 198
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a71c30be9b62c6b0800000000000000
+      internalID: -5277537484019066972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_33
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 207
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9314d1cfef13dc0800000000000000
+      internalID: -3660864663299474981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_34
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 211
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 389d9bbef59971700800000000000000
+      internalID: 511045719985609091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_35
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 216
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ef1b3c6bda88de0800000000000000
+      internalID: -1330622689409106302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_36
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 214
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9c8793854b0d01b0800000000000000
+      internalID: -5688878361110672229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_37
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 197
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c943490c87041c5e0800000000000000
+      internalID: -1891159481147706212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_38
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 206
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f0148a64a7667c0800000000000000
+      internalID: -4078437968648269970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_39
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 198
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f037c77e94de878a0800000000000000
+      internalID: -6307030376460291313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_40
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 206
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157816aefef4cd0c0800000000000000
+      internalID: -4549673631703005359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_41
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 204
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71966a4dc078b1d00800000000000000
+      internalID: 944497036041283863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_42
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 195
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da032c4d8a79a4d40800000000000000
+      internalID: 5569430640576835757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_43
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 194
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def44c8b0f3a21440800000000000000
+      internalID: 4905163198447243245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_44
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 184
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d0ef5d0c50ef600800000000000000
+      internalID: 503846534094130584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_45
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 178
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab84f743f8a76200800000000000000
+      internalID: 173292873514781614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_46
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 189
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35003eed333543590800000000000000
+      internalID: -7695434381021478829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_47
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 186
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2b23e0e9c4968e40800000000000000
+      internalID: 5658373576619928363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_48
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 185
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309c5874f5571fba0800000000000000
+      internalID: -6056930971754313469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_49
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 178
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b92787e43285e320800000000000000
+      internalID: 2586616724728523191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_50
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 178
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ebe34f1711a5b50800000000000000
+      internalID: 6582592986482130490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_51
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 178
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f92e648c84c884190800000000000000
+      internalID: -7977972495661210977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_52
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 178
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87e4f48474cd5230800000000000000
+      internalID: 3629272879456380813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_53
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 178
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b10cc4c3845e190e0800000000000000
+      internalID: -2264777039178579941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_54
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 178
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf41705969e44cd40800000000000000
+      internalID: 5603690245008069883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_oud_perf_55
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 178
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 635429bd49c2c10c0800000000000000
+      internalID: -4603755701228911306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_01_ov_sty_acc_oud_perf_0: 161756999990642907
+      plat_01_ov_sty_acc_oud_perf_1: -2339417567838877510
+      plat_01_ov_sty_acc_oud_perf_10: -1109607829788096584
+      plat_01_ov_sty_acc_oud_perf_11: 206506588588548541
+      plat_01_ov_sty_acc_oud_perf_12: -1178820217432963942
+      plat_01_ov_sty_acc_oud_perf_13: -755806576455743548
+      plat_01_ov_sty_acc_oud_perf_14: 3130940586903099025
+      plat_01_ov_sty_acc_oud_perf_15: -8722357393600286889
+      plat_01_ov_sty_acc_oud_perf_16: 6405444352736263863
+      plat_01_ov_sty_acc_oud_perf_17: -4994362909270411277
+      plat_01_ov_sty_acc_oud_perf_18: 2026286639706741794
+      plat_01_ov_sty_acc_oud_perf_19: -1348635044785023850
+      plat_01_ov_sty_acc_oud_perf_2: 6104534879235749518
+      plat_01_ov_sty_acc_oud_perf_20: -4998919879137608056
+      plat_01_ov_sty_acc_oud_perf_21: 2840080975278043974
+      plat_01_ov_sty_acc_oud_perf_22: -6829563200323519712
+      plat_01_ov_sty_acc_oud_perf_23: -70406953690996842
+      plat_01_ov_sty_acc_oud_perf_24: 1842108356637791219
+      plat_01_ov_sty_acc_oud_perf_25: -6034540982221767204
+      plat_01_ov_sty_acc_oud_perf_26: 283824334736168789
+      plat_01_ov_sty_acc_oud_perf_27: -5935153744324973058
+      plat_01_ov_sty_acc_oud_perf_28: -3060610297608695624
+      plat_01_ov_sty_acc_oud_perf_29: -1755432703392600279
+      plat_01_ov_sty_acc_oud_perf_3: 5022484209418819422
+      plat_01_ov_sty_acc_oud_perf_30: 8135394356938206595
+      plat_01_ov_sty_acc_oud_perf_31: 8232031940716450240
+      plat_01_ov_sty_acc_oud_perf_32: -5277537484019066972
+      plat_01_ov_sty_acc_oud_perf_33: -3660864663299474981
+      plat_01_ov_sty_acc_oud_perf_34: 511045719985609091
+      plat_01_ov_sty_acc_oud_perf_35: -1330622689409106302
+      plat_01_ov_sty_acc_oud_perf_36: -5688878361110672229
+      plat_01_ov_sty_acc_oud_perf_37: -1891159481147706212
+      plat_01_ov_sty_acc_oud_perf_38: -4078437968648269970
+      plat_01_ov_sty_acc_oud_perf_39: -6307030376460291313
+      plat_01_ov_sty_acc_oud_perf_4: -5377948419615893104
+      plat_01_ov_sty_acc_oud_perf_40: -4549673631703005359
+      plat_01_ov_sty_acc_oud_perf_41: 944497036041283863
+      plat_01_ov_sty_acc_oud_perf_42: 5569430640576835757
+      plat_01_ov_sty_acc_oud_perf_43: 4905163198447243245
+      plat_01_ov_sty_acc_oud_perf_44: 503846534094130584
+      plat_01_ov_sty_acc_oud_perf_45: 173292873514781614
+      plat_01_ov_sty_acc_oud_perf_46: -7695434381021478829
+      plat_01_ov_sty_acc_oud_perf_47: 5658373576619928363
+      plat_01_ov_sty_acc_oud_perf_48: -6056930971754313469
+      plat_01_ov_sty_acc_oud_perf_49: 2586616724728523191
+      plat_01_ov_sty_acc_oud_perf_5: 6745831809144882384
+      plat_01_ov_sty_acc_oud_perf_50: 6582592986482130490
+      plat_01_ov_sty_acc_oud_perf_51: -7977972495661210977
+      plat_01_ov_sty_acc_oud_perf_52: 3629272879456380813
+      plat_01_ov_sty_acc_oud_perf_53: -2264777039178579941
+      plat_01_ov_sty_acc_oud_perf_54: 5603690245008069883
+      plat_01_ov_sty_acc_oud_perf_55: -4603755701228911306
+      plat_01_ov_sty_acc_oud_perf_6: -5737417089671969059
+      plat_01_ov_sty_acc_oud_perf_7: 2535751237414892670
+      plat_01_ov_sty_acc_oud_perf_8: 670784304223768286
+      plat_01_ov_sty_acc_oud_perf_9: -7732097961352377922
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

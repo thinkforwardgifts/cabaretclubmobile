@@ -1,0 +1,1588 @@
+fileFormatVersion: 2
+guid: b3f1a38b95fd80645994083cc32a56c1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2717593460148829991
+    second: plat_01_ov_sty_acc_sakura_perf_0
+  - first:
+      213: 8009047136880520763
+    second: plat_01_ov_sty_acc_sakura_perf_1
+  - first:
+      213: 3099750629770896247
+    second: plat_01_ov_sty_acc_sakura_perf_2
+  - first:
+      213: 7251867960815295429
+    second: plat_01_ov_sty_acc_sakura_perf_3
+  - first:
+      213: 8653351075920139538
+    second: plat_01_ov_sty_acc_sakura_perf_4
+  - first:
+      213: 3882226550176497627
+    second: plat_01_ov_sty_acc_sakura_perf_5
+  - first:
+      213: 3004972156713276783
+    second: plat_01_ov_sty_acc_sakura_perf_6
+  - first:
+      213: -2022349386829384611
+    second: plat_01_ov_sty_acc_sakura_perf_7
+  - first:
+      213: -1959991237867580700
+    second: plat_01_ov_sty_acc_sakura_perf_8
+  - first:
+      213: -2852397829374378498
+    second: plat_01_ov_sty_acc_sakura_perf_9
+  - first:
+      213: 2492119279918039836
+    second: plat_01_ov_sty_acc_sakura_perf_10
+  - first:
+      213: -1749442559321585635
+    second: plat_01_ov_sty_acc_sakura_perf_11
+  - first:
+      213: 9058871474229676928
+    second: plat_01_ov_sty_acc_sakura_perf_12
+  - first:
+      213: 6785206652702305542
+    second: plat_01_ov_sty_acc_sakura_perf_13
+  - first:
+      213: -3037977827840319633
+    second: plat_01_ov_sty_acc_sakura_perf_14
+  - first:
+      213: 595057418548002503
+    second: plat_01_ov_sty_acc_sakura_perf_15
+  - first:
+      213: 9007683538261966196
+    second: plat_01_ov_sty_acc_sakura_perf_16
+  - first:
+      213: 7241672920544382937
+    second: plat_01_ov_sty_acc_sakura_perf_17
+  - first:
+      213: -434525685634382605
+    second: plat_01_ov_sty_acc_sakura_perf_18
+  - first:
+      213: -676923244394929118
+    second: plat_01_ov_sty_acc_sakura_perf_19
+  - first:
+      213: -7288592026471114429
+    second: plat_01_ov_sty_acc_sakura_perf_20
+  - first:
+      213: 7995023868541645281
+    second: plat_01_ov_sty_acc_sakura_perf_21
+  - first:
+      213: -1200910362225670388
+    second: plat_01_ov_sty_acc_sakura_perf_22
+  - first:
+      213: 4950624657807578324
+    second: plat_01_ov_sty_acc_sakura_perf_23
+  - first:
+      213: -1610269234365215348
+    second: plat_01_ov_sty_acc_sakura_perf_24
+  - first:
+      213: 4873509390647730018
+    second: plat_01_ov_sty_acc_sakura_perf_25
+  - first:
+      213: 6662477289517546227
+    second: plat_01_ov_sty_acc_sakura_perf_26
+  - first:
+      213: -1143803387833061197
+    second: plat_01_ov_sty_acc_sakura_perf_27
+  - first:
+      213: -9149305389666279129
+    second: plat_01_ov_sty_acc_sakura_perf_28
+  - first:
+      213: 7694731868373039180
+    second: plat_01_ov_sty_acc_sakura_perf_29
+  - first:
+      213: 2746265362439708923
+    second: plat_01_ov_sty_acc_sakura_perf_30
+  - first:
+      213: 23390567557688451
+    second: plat_01_ov_sty_acc_sakura_perf_31
+  - first:
+      213: -9013295276567475347
+    second: plat_01_ov_sty_acc_sakura_perf_32
+  - first:
+      213: 3899122050860596856
+    second: plat_01_ov_sty_acc_sakura_perf_33
+  - first:
+      213: -1248496445571291546
+    second: plat_01_ov_sty_acc_sakura_perf_34
+  - first:
+      213: 408631795586571351
+    second: plat_01_ov_sty_acc_sakura_perf_35
+  - first:
+      213: -7833102682887093615
+    second: plat_01_ov_sty_acc_sakura_perf_36
+  - first:
+      213: 3422482678096546149
+    second: plat_01_ov_sty_acc_sakura_perf_37
+  - first:
+      213: -8666631347923931554
+    second: plat_01_ov_sty_acc_sakura_perf_38
+  - first:
+      213: 8016594540488160031
+    second: plat_01_ov_sty_acc_sakura_perf_39
+  - first:
+      213: 7084388899927058762
+    second: plat_01_ov_sty_acc_sakura_perf_40
+  - first:
+      213: -5490175395778492700
+    second: plat_01_ov_sty_acc_sakura_perf_41
+  - first:
+      213: -7631303210128201678
+    second: plat_01_ov_sty_acc_sakura_perf_42
+  - first:
+      213: -7795571509707229182
+    second: plat_01_ov_sty_acc_sakura_perf_43
+  - first:
+      213: -1243543276146105689
+    second: plat_01_ov_sty_acc_sakura_perf_44
+  - first:
+      213: 1470337108973647676
+    second: plat_01_ov_sty_acc_sakura_perf_45
+  - first:
+      213: -6605104176997021947
+    second: plat_01_ov_sty_acc_sakura_perf_46
+  - first:
+      213: 8206097153217358735
+    second: plat_01_ov_sty_acc_sakura_perf_47
+  - first:
+      213: 4079794976781529545
+    second: plat_01_ov_sty_acc_sakura_perf_48
+  - first:
+      213: -606656530667409388
+    second: plat_01_ov_sty_acc_sakura_perf_49
+  - first:
+      213: -8321876266953324235
+    second: plat_01_ov_sty_acc_sakura_perf_50
+  - first:
+      213: 8668205075513963210
+    second: plat_01_ov_sty_acc_sakura_perf_51
+  - first:
+      213: 1590730770607838934
+    second: plat_01_ov_sty_acc_sakura_perf_52
+  - first:
+      213: -8447282775888188778
+    second: plat_01_ov_sty_acc_sakura_perf_53
+  - first:
+      213: 7159916172529956647
+    second: plat_01_ov_sty_acc_sakura_perf_54
+  - first:
+      213: -985224525284261924
+    second: plat_01_ov_sty_acc_sakura_perf_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_0
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 343
+        width: 20
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f78148ad4d6b520800000000000000
+      internalID: 2717593460148829991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_1
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 369
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3e6f1fefe9d52f60800000000000000
+      internalID: 8009047136880520763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_2
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 364
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773a9cb46c6840b20800000000000000
+      internalID: 3099750629770896247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_3
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 372
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb9e620d7fc3a460800000000000000
+      internalID: 7251867960815295429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_4
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 178
+        width: 137
+        height: 207
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 215d6f4c4f0e61870800000000000000
+      internalID: 8653351075920139538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_5
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 351
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf3cdc7a7070e530800000000000000
+      internalID: 3882226550176497627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_6
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 340
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6595d8614ec3b920800000000000000
+      internalID: 3004972156713276783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_7
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 352
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d543e4292fb2fe3e0800000000000000
+      internalID: -2022349386829384611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_8
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 215
+        width: 92
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e256088a56bcc4e0800000000000000
+      internalID: -1959991237867580700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_9
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 325
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd7b0e694f3a68d0800000000000000
+      internalID: -2852397829374378498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_10
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 178
+        width: 103
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13ca610849c59220800000000000000
+      internalID: 2492119279918039836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_11
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 309
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18cfa0e24bb8b7e0800000000000000
+      internalID: -1749442559321585635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_12
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 295
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b016f1c9397bd70800000000000000
+      internalID: 9058871474229676928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_13
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 242
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d20f54085e92e50800000000000000
+      internalID: 6785206652702305542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_14
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 238
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f9010f24fe6d5d0800000000000000
+      internalID: -3037977827840319633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_15
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 248
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ceb385c191124800800000000000000
+      internalID: 595057418548002503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_16
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 239
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47dfc3b0478b10d70800000000000000
+      internalID: 9007683538261966196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_17
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 240
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df0d9837279f7460800000000000000
+      internalID: 7241672920544382937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_18
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 230
+        width: 14
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4cafde03148f9f0800000000000000
+      internalID: -434525685634382605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_19
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 244
+        width: 13
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 224a2ad45e51b96f0800000000000000
+      internalID: -676923244394929118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_20
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 235
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349d1752b28b9da90800000000000000
+      internalID: -7288592026471114429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_21
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 229
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e1b13759d704fe60800000000000000
+      internalID: 7995023868541645281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_22
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 226
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0704746362855fe0800000000000000
+      internalID: -1200910362225670388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_23
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 227
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d419e095e624b440800000000000000
+      internalID: 4950624657807578324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_24
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 236
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8dcbe4b9ac27a9e0800000000000000
+      internalID: -1610269234365215348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_25
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 236
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f961748fe22a340800000000000000
+      internalID: 4873509390647730018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_26
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 201
+        width: 12
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fafcc5abcfd57c50800000000000000
+      internalID: 6662477289517546227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_27
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 216
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0725ff0e46020f0800000000000000
+      internalID: -1143803387833061197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_28
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 226
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 721ef532933270180800000000000000
+      internalID: -9149305389666279129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_29
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 222
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c48b048addd29ca60800000000000000
+      internalID: 7694731868373039180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_30
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 221
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf0ad2bfbc1bc1620800000000000000
+      internalID: 2746265362439708923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_31
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 222
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cee56e899135000800000000000000
+      internalID: 23390567557688451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_32
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 198
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6b4d7053b75ae280800000000000000
+      internalID: -9013295276567475347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_33
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 207
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e3079c8d67c1630800000000000000
+      internalID: 3899122050860596856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_34
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 211
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 666a26af8137caee0800000000000000
+      internalID: -1248496445571291546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_35
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 216
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75c1edbf370cba500800000000000000
+      internalID: 408631795586571351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_36
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 214
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1920b598c9a3b4390800000000000000
+      internalID: -7833102682887093615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_37
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 197
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5694fd5dcd91f7f20800000000000000
+      internalID: 3422482678096546149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_38
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 206
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5eaab3f4b0f9b780800000000000000
+      internalID: -8666631347923931554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_39
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 198
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13f126c24aa04f60800000000000000
+      internalID: 8016594540488160031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_40
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 206
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a496fd67b2ec05260800000000000000
+      internalID: 7084388899927058762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_41
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 204
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e68804d09afec3b0800000000000000
+      internalID: -5490175395778492700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_42
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 195
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 238a20ba92a281690800000000000000
+      internalID: -7631303210128201678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_43
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 194
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208bebeb30190d390800000000000000
+      internalID: -7795571509707229182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_44
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 184
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a26c7a9afb0ebee0800000000000000
+      internalID: -1243543276146105689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_45
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 178
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37f2787fcfa76410800000000000000
+      internalID: 1470337108973647676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_46
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 189
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507c4a11fb4f554a0800000000000000
+      internalID: -6605104176997021947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_47
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 186
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8b6dd112e9e1e170800000000000000
+      internalID: 8206097153217358735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_48
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 185
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c17c7b6ae75e9830800000000000000
+      internalID: 4079794976781529545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_49
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 178
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410f5ec7919b497f0800000000000000
+      internalID: -606656530667409388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_50
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 178
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5394e7b50a1c28c80800000000000000
+      internalID: -8321876266953324235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_51
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 178
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac27f3e0796ab4870800000000000000
+      internalID: 8668205075513963210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_52
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 178
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d61d533539631610800000000000000
+      internalID: 1590730770607838934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_53
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 178
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69aa8e9221935ca80800000000000000
+      internalID: -8447282775888188778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_54
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 178
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 727f835f2d12d5360800000000000000
+      internalID: 7159916172529956647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_acc_sakura_perf_55
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 178
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdfbd62a387c352f0800000000000000
+      internalID: -985224525284261924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_01_ov_sty_acc_sakura_perf_0: 2717593460148829991
+      plat_01_ov_sty_acc_sakura_perf_1: 8009047136880520763
+      plat_01_ov_sty_acc_sakura_perf_10: 2492119279918039836
+      plat_01_ov_sty_acc_sakura_perf_11: -1749442559321585635
+      plat_01_ov_sty_acc_sakura_perf_12: 9058871474229676928
+      plat_01_ov_sty_acc_sakura_perf_13: 6785206652702305542
+      plat_01_ov_sty_acc_sakura_perf_14: -3037977827840319633
+      plat_01_ov_sty_acc_sakura_perf_15: 595057418548002503
+      plat_01_ov_sty_acc_sakura_perf_16: 9007683538261966196
+      plat_01_ov_sty_acc_sakura_perf_17: 7241672920544382937
+      plat_01_ov_sty_acc_sakura_perf_18: -434525685634382605
+      plat_01_ov_sty_acc_sakura_perf_19: -676923244394929118
+      plat_01_ov_sty_acc_sakura_perf_2: 3099750629770896247
+      plat_01_ov_sty_acc_sakura_perf_20: -7288592026471114429
+      plat_01_ov_sty_acc_sakura_perf_21: 7995023868541645281
+      plat_01_ov_sty_acc_sakura_perf_22: -1200910362225670388
+      plat_01_ov_sty_acc_sakura_perf_23: 4950624657807578324
+      plat_01_ov_sty_acc_sakura_perf_24: -1610269234365215348
+      plat_01_ov_sty_acc_sakura_perf_25: 4873509390647730018
+      plat_01_ov_sty_acc_sakura_perf_26: 6662477289517546227
+      plat_01_ov_sty_acc_sakura_perf_27: -1143803387833061197
+      plat_01_ov_sty_acc_sakura_perf_28: -9149305389666279129
+      plat_01_ov_sty_acc_sakura_perf_29: 7694731868373039180
+      plat_01_ov_sty_acc_sakura_perf_3: 7251867960815295429
+      plat_01_ov_sty_acc_sakura_perf_30: 2746265362439708923
+      plat_01_ov_sty_acc_sakura_perf_31: 23390567557688451
+      plat_01_ov_sty_acc_sakura_perf_32: -9013295276567475347
+      plat_01_ov_sty_acc_sakura_perf_33: 3899122050860596856
+      plat_01_ov_sty_acc_sakura_perf_34: -1248496445571291546
+      plat_01_ov_sty_acc_sakura_perf_35: 408631795586571351
+      plat_01_ov_sty_acc_sakura_perf_36: -7833102682887093615
+      plat_01_ov_sty_acc_sakura_perf_37: 3422482678096546149
+      plat_01_ov_sty_acc_sakura_perf_38: -8666631347923931554
+      plat_01_ov_sty_acc_sakura_perf_39: 8016594540488160031
+      plat_01_ov_sty_acc_sakura_perf_4: 8653351075920139538
+      plat_01_ov_sty_acc_sakura_perf_40: 7084388899927058762
+      plat_01_ov_sty_acc_sakura_perf_41: -5490175395778492700
+      plat_01_ov_sty_acc_sakura_perf_42: -7631303210128201678
+      plat_01_ov_sty_acc_sakura_perf_43: -7795571509707229182
+      plat_01_ov_sty_acc_sakura_perf_44: -1243543276146105689
+      plat_01_ov_sty_acc_sakura_perf_45: 1470337108973647676
+      plat_01_ov_sty_acc_sakura_perf_46: -6605104176997021947
+      plat_01_ov_sty_acc_sakura_perf_47: 8206097153217358735
+      plat_01_ov_sty_acc_sakura_perf_48: 4079794976781529545
+      plat_01_ov_sty_acc_sakura_perf_49: -606656530667409388
+      plat_01_ov_sty_acc_sakura_perf_5: 3882226550176497627
+      plat_01_ov_sty_acc_sakura_perf_50: -8321876266953324235
+      plat_01_ov_sty_acc_sakura_perf_51: 8668205075513963210
+      plat_01_ov_sty_acc_sakura_perf_52: 1590730770607838934
+      plat_01_ov_sty_acc_sakura_perf_53: -8447282775888188778
+      plat_01_ov_sty_acc_sakura_perf_54: 7159916172529956647
+      plat_01_ov_sty_acc_sakura_perf_55: -985224525284261924
+      plat_01_ov_sty_acc_sakura_perf_6: 3004972156713276783
+      plat_01_ov_sty_acc_sakura_perf_7: -2022349386829384611
+      plat_01_ov_sty_acc_sakura_perf_8: -1959991237867580700
+      plat_01_ov_sty_acc_sakura_perf_9: -2852397829374378498
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

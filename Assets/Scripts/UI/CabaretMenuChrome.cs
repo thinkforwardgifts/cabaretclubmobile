@@ -610,20 +610,6 @@ namespace CabaretClub.UI
             MakeSubHeader(parent, "Personality", 0.205f);
             string[] lbls = { "Bold", "Elegant", "Sweet", "Playful" };
             AppealTrait[] traits = { AppealTrait.Sexy, AppealTrait.Beauty, AppealTrait.Cute, AppealTrait.Funny };
-            int[] previewVals = null;
-            bool curAllowStar = StylingSuiteCatalog.HasDiamondItemEquipped(h);
-            bool prevAllowStar = previewOutfit != null && (previewOutfit.equippedOutfitId == "diamond_preview" || curAllowStar);
-            if (previewOutfit != null)
-            {
-                previewVals = new int[4];
-                int prevCap = prevAllowStar ? 100 : cap;
-                for (int i = 0; i < 4; i++)
-                {
-                    int newRaw = h.stats != null ? h.stats.GetAppeal(traits[i]) + previewOutfit.GetLookBonus(traits[i]) : h.GetEffectiveLookAppeal(traits[i]);
-                    previewVals[i] = Mathf.Clamp(newRaw, 0, prevCap);
-                }
-                StylingSuiteCatalog.EnforceLookConstraints(previewVals, prevAllowStar);
-            }
 
             for (int i = 0; i < 4; i++)
             {
@@ -639,20 +625,8 @@ namespace CabaretClub.UI
                 var lookLbl = MakeTMP(cell.transform, lbls[i], 14, Color.white, new Vector2(0.03f, 0.56f), new Vector2(0.97f, 1f), TextAlignmentOptions.Center);
                 lookLbl.enableAutoSizing = true; lookLbl.fontSizeMin = 10f; lookLbl.fontSizeMax = 14f;
                 int curVal = h.GetEffectiveLookAppeal(traits[i]);
-                Sprite curSp = GetLookIconSprite(curVal, curAllowStar);
-                Sprite newSp = previewVals != null ? GetLookIconSprite(previewVals[i], prevAllowStar) : curSp;
-                bool changed = previewVals != null && newSp != curSp;
-
-                if (changed)
-                {
-                    AddLookIconImage(cell.transform, "CurIcon", curSp, new Vector2(0.06f, 0.08f), new Vector2(0.42f, 0.54f));
-                    MakeTMP(cell.transform, "→", 15, new Color(1f, 0.85f, 0.35f), new Vector2(0.38f, 0.08f), new Vector2(0.62f, 0.54f), TextAlignmentOptions.Center);
-                    AddLookIconImage(cell.transform, "NewIcon", newSp, new Vector2(0.58f, 0.08f), new Vector2(0.94f, 0.54f));
-                }
-                else
-                {
-                    AddLookIconImage(cell.transform, "CurIcon", curSp, new Vector2(0.24f, 0.06f), new Vector2(0.76f, 0.56f));
-                }
+                Sprite curSp = GetLookIconSprite(curVal, false);
+                AddLookIconImage(cell.transform, "CurIcon", curSp, new Vector2(0.24f, 0.06f), new Vector2(0.76f, 0.56f));
             }
         }
 

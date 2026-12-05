@@ -4,7 +4,7 @@ namespace CabaretClub.Floor
 {
     /// <summary>
     /// Gently drifts warm amber & ruby disco-ball caustic bokeh speckles across the club carpet
-    /// (authentic Yakuza 0 Club Sunshine atmospheric detail). Zero GC via MaterialPropertyBlock.
+    /// (authentic Classic Cabaret Club atmospheric detail). Zero GC via MaterialPropertyBlock.
     /// </summary>
     public class DiscoCausticsDrifter : MonoBehaviour
     {

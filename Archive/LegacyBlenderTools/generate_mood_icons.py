@@ -36,7 +36,7 @@ def main():
     make_mood_face("Mood_GreenHappy.png",   (65, 235, 110, 255), "happy")
     make_mood_face("Mood_OrangeNeutral.png",(255, 165, 45, 255), "neutral")
     make_mood_face("Mood_RedAngry.png",     (255, 52, 68, 255),  "angry")
-    print("Generated 4 Yakuza 0 Mood Face icons in", ICON_DIR)
+    print("Generated 4 Classic Cabaret Mood Face icons in", ICON_DIR)
 
 
 if __name__ == "__main__":

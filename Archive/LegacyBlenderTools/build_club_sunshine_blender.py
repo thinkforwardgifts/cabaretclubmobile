@@ -187,7 +187,7 @@ def get_common_mats():
         "leather": make_mat("BurgundyLeather", (0.18, 0.035, 0.045, 1.0), metallic=0.04, roughness=0.45),
         "carpet_tier": make_mat(
             "TierCarpetOxblood", (0.28, 0.04, 0.06, 1.0), metallic=0.0, roughness=0.95,
-            albedo_tex=os.path.join(TEX_DIR, "yakuza_carpet.png"),
+            albedo_tex=os.path.join(TEX_DIR, "cabaret_carpet.png"),
             normal_tex=os.path.join(TEX_DIR, "carpet_normal.png"), normal_strength=0.65
         ),
         "whisky": make_mat("WhiskyAmber", (0.68, 0.28, 0.04, 1.0), metallic=0.08, roughness=0.12, emission_color=(0.82, 0.36, 0.05, 1.0), emission_strength=0.45),
@@ -245,7 +245,7 @@ def add_palm_planter(prefix, x, y, m):
         add_box(f"{prefix}_TopFrond_{fi}", (x + math.cos(ang) * 0.08, y + math.sin(ang) * 0.08, 0.72), (0.07, 0.26, 0.018), m["palm_leaf"], rot=(0.35, 0.08, ang - math.pi * 0.5), bevel=0.004)
 
 
-def build_yakuza_booth_sofa_glb():
+def build_cabaret_booth_sofa_glb():
     clear_scene()
     m = get_common_mats()
 
@@ -290,7 +290,7 @@ def build_yakuza_booth_sofa_glb():
     print("Exported Booth_Sofa.glb ->", out_path)
 
 
-def build_yakuza_corner_booth_glb():
+def build_cabaret_corner_booth_glb():
     """Curved Corner VIP Banquette with TILED CRIMSON CARPET floor (kills shiny wood disc!) + aged brass curb."""
     clear_scene()
     m = get_common_mats()
@@ -373,7 +373,7 @@ def add_champagne_flute(prefix, x, y, z0, m, filled=True):
 
 
 def add_folded_leather_menu(prefix, x, y, z0, m, rot_z=0.18, standing=True):
-    """Burgundy leather Club Sunshine drink menu — either standing A-frame tent or angled folded folio with brass crest & corners."""
+    """Burgundy leather Cabaret Club drink menu — either standing A-frame tent or angled folded folio with brass crest & corners."""
     if standing:
         # Standing tented A-frame leather menu
         add_box(f"{prefix}_PanelA", (x - 0.024, y, z0 + 0.095), (0.012, 0.17, 0.19), m["leather"], rot=(0, 0.16, rot_z), bevel=0.003)
@@ -437,8 +437,8 @@ def add_folded_linen_napkin(prefix, x, y, z0, m, rot_z=0.22, with_ring=False):
         add_cyl(f"{prefix}_Ring", (x, y, z0 + 0.017), 0.018, 0.036, m["brass"], rot=(0, math.pi * 0.5, rot_z), verts=14)
 
 
-def build_yakuza_booth_table_variant(filename, variant="center"):
-    """Dense, lived-in Yakuza 0 Club Sunshine tabletop: amber whisky decanter, crystal rocks tumblers with ice, tall champagne flutes, brass coasters under every glass, folded leather menu, crystal ashtray, metallic lighter, snack plate & folded linen napkins — distinct asymmetric layout per variant!"""
+def build_cabaret_booth_table_variant(filename, variant="center"):
+    """Dense, lived-in Classic Cabaret Club tabletop: amber whisky decanter, crystal rocks tumblers with ice, tall champagne flutes, brass coasters under every glass, folded leather menu, crystal ashtray, metallic lighter, snack plate & folded linen napkins — distinct asymmetric layout per variant!"""
     clear_scene()
     m = get_common_mats()
 
@@ -455,7 +455,7 @@ def build_yakuza_booth_table_variant(filename, variant="center"):
 
     z0 = 0.698  # Top surface of Nero Marquina marble slab
 
-    # DISTINCT ASYMMETRIC YAKUZA 0 LAYOUTS PER TABLE VARIANT
+    # DISTINCT ASYMMETRIC Classic Cabaret LAYOUTS PER TABLE VARIANT
     if variant == "vip":
         # High-Roller VIP Booth: Whisky decanter + 3 rocks tumblers with ice + 3 tall champagne flutes + VIP snack platter + crimson rose + gold lighter + bill tray
         add_whisky_decanter("VIPDecanter", -0.22, 0.34, z0, m, rot_z=0.18)
@@ -907,7 +907,7 @@ def build_club_sunshine_interior_glb():
             add_cyl(f"StepLEDLow_{wing_x}_{lx_off}", (wing_x + lx_off, -0.18, 0.045), 0.028, 0.025, m["warm_led"], rot=(math.pi * 0.5, 0, 0), verts=12)
 
     # 100% FOREGROUND HIGH-PILE CRIMSON DAMASK CARPET FLOOR (matches BackTierPlatform 1.5m world-scale UV tiling seamlessly!)
-    # Top surface sits cleanly at z = +0.003 (above Unity YakuzaDiamondFloor at 0.000, below contact shadows at 0.006/0.012 & brass inlays at 0.014)
+    # Top surface sits cleanly at z = +0.003 (above Unity cabaretDiamondFloor at 0.000, below contact shadows at 0.006/0.012 & brass inlays at 0.014)
     add_box("ForegroundCarpetFloor", (6.0, 4.78, -0.007), (33.5, 10.0, 0.020), m["carpet_tier"], bevel=0.0, world_uv_tile=1.5)
 
     # GRAND CLUB ENTRANCE + PLEATED VELVET FOYER DRAPES + COAT RACK + HOST PODIUM
@@ -1056,11 +1056,11 @@ def build_club_sunshine_interior_glb():
 
 
 if __name__ == "__main__":
-    build_yakuza_booth_sofa_glb()
-    build_yakuza_corner_booth_glb()
-    build_yakuza_booth_table_variant("Booth_Table.glb", variant="center")
-    build_yakuza_booth_table_variant("Booth_Table_VIP.glb", variant="vip")
-    build_yakuza_booth_table_variant("Booth_Table_Mid.glb", variant="mid")
+    build_cabaret_booth_sofa_glb()
+    build_cabaret_corner_booth_glb()
+    build_cabaret_booth_table_variant("Booth_Table.glb", variant="center")
+    build_cabaret_booth_table_variant("Booth_Table_VIP.glb", variant="vip")
+    build_cabaret_booth_table_variant("Booth_Table_Mid.glb", variant="mid")
     build_champagne_service_set_glb()
     build_hero_bar_and_backbar_glb()
     build_hero_bar_stool_glb()

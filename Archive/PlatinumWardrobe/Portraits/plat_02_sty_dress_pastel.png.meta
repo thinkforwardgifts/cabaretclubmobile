@@ -1,0 +1,600 @@
+fileFormatVersion: 2
+guid: 43dce1de9162fa546a9034cbec8c8267
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 156644404762196792
+    second: plat_02_sty_dress_pastel_0
+  - first:
+      213: 4314428267204823656
+    second: plat_02_sty_dress_pastel_1
+  - first:
+      213: -4261274729943173327
+    second: plat_02_sty_dress_pastel_2
+  - first:
+      213: -1723768883139945877
+    second: plat_02_sty_dress_pastel_3
+  - first:
+      213: 8755721492670034784
+    second: plat_02_sty_dress_pastel_4
+  - first:
+      213: 1657757220890813393
+    second: plat_02_sty_dress_pastel_5
+  - first:
+      213: 1283033497971762325
+    second: plat_02_sty_dress_pastel_6
+  - first:
+      213: -3924418507679929017
+    second: plat_02_sty_dress_pastel_7
+  - first:
+      213: -1242566134271155002
+    second: plat_02_sty_dress_pastel_8
+  - first:
+      213: 7274758791418696924
+    second: plat_02_sty_dress_pastel_9
+  - first:
+      213: 342397371536234711
+    second: plat_02_sty_dress_pastel_10
+  - first:
+      213: 7848028029487739274
+    second: plat_02_sty_dress_pastel_11
+  - first:
+      213: -4873812765362543191
+    second: plat_02_sty_dress_pastel_12
+  - first:
+      213: 8477938175797162530
+    second: plat_02_sty_dress_pastel_13
+  - first:
+      213: -1220347525220135936
+    second: plat_02_sty_dress_pastel_14
+  - first:
+      213: -254087391906364030
+    second: plat_02_sty_dress_pastel_15
+  - first:
+      213: -3323059963657324462
+    second: plat_02_sty_dress_pastel_16
+  - first:
+      213: -601979115504127392
+    second: plat_02_sty_dress_pastel_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_0
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 445
+        width: 36
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83b37e591438c2200800000000000000
+      internalID: 156644404762196792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_1
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 464
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ac5a376adefdb30800000000000000
+      internalID: 4314428267204823656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_2
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 465
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1377367d539ecd4c0800000000000000
+      internalID: -4261274729943173327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_3
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 461
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a529d6551f318e0800000000000000
+      internalID: -1723768883139945877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_4
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 430
+        width: 9
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 063b9dace42928970800000000000000
+      internalID: 8755721492670034784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_5
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 439
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d32903c869810710800000000000000
+      internalID: 1657757220890813393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_6
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 438
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 594a8892b204ec110800000000000000
+      internalID: 1283033497971762325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_7
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 430
+        width: 9
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74de4c3e82aa989c0800000000000000
+      internalID: -3924418507679929017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_8
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 417
+        width: 7
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c466dc2fa481cee0800000000000000
+      internalID: -1242566134271155002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_9
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 419
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd45925d39225f460800000000000000
+      internalID: 7274758791418696924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_10
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 390
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8d176689070c400800000000000000
+      internalID: 342397371536234711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_11
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 405
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a81fce489ebc9ec60800000000000000
+      internalID: 7848028029487739274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_12
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 358
+        width: 64
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a52dcacc1dbc5cb0800000000000000
+      internalID: -4873812765362543191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_13
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 317
+        height: 391
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 222fc145adfa7a570800000000000000
+      internalID: 8477938175797162530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_14
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 375
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c0ab83464701fe0800000000000000
+      internalID: -1220347525220135936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_15
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 383
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 285048ffcdc497cf0800000000000000
+      internalID: -254087391906364030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 386
+        width: 15
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 258f1e2c19e12e1d0800000000000000
+      internalID: -3323059963657324462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_pastel_17
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 379
+        width: 6
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0623c221f2755a7f0800000000000000
+      internalID: -601979115504127392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_02_sty_dress_pastel_0: 156644404762196792
+      plat_02_sty_dress_pastel_1: 4314428267204823656
+      plat_02_sty_dress_pastel_10: 342397371536234711
+      plat_02_sty_dress_pastel_11: 7848028029487739274
+      plat_02_sty_dress_pastel_12: -4873812765362543191
+      plat_02_sty_dress_pastel_13: 8477938175797162530
+      plat_02_sty_dress_pastel_14: -1220347525220135936
+      plat_02_sty_dress_pastel_15: -254087391906364030
+      plat_02_sty_dress_pastel_16: -3323059963657324462
+      plat_02_sty_dress_pastel_17: -601979115504127392
+      plat_02_sty_dress_pastel_2: -4261274729943173327
+      plat_02_sty_dress_pastel_3: -1723768883139945877
+      plat_02_sty_dress_pastel_4: 8755721492670034784
+      plat_02_sty_dress_pastel_5: 1657757220890813393
+      plat_02_sty_dress_pastel_6: 1283033497971762325
+      plat_02_sty_dress_pastel_7: -3924418507679929017
+      plat_02_sty_dress_pastel_8: -1242566134271155002
+      plat_02_sty_dress_pastel_9: 7274758791418696924
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

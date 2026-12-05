@@ -1,0 +1,418 @@
+fileFormatVersion: 2
+guid: 1579cbff52bffa047ae07ab8f98050e2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8215555134808307023
+    second: plat_01_ov_sty_jewel_pearls_0
+  - first:
+      213: 4550702122434286483
+    second: plat_01_ov_sty_jewel_pearls_1
+  - first:
+      213: -4761473445613569232
+    second: plat_01_ov_sty_jewel_pearls_2
+  - first:
+      213: 8208335851550527148
+    second: plat_01_ov_sty_jewel_pearls_3
+  - first:
+      213: -7651287217733145594
+    second: plat_01_ov_sty_jewel_pearls_4
+  - first:
+      213: -2493540261259453872
+    second: plat_01_ov_sty_jewel_pearls_5
+  - first:
+      213: -8041453269340989680
+    second: plat_01_ov_sty_jewel_pearls_6
+  - first:
+      213: 3273548422593056017
+    second: plat_01_ov_sty_jewel_pearls_7
+  - first:
+      213: -1083799405662124439
+    second: plat_01_ov_sty_jewel_pearls_8
+  - first:
+      213: 5034496453769750110
+    second: plat_01_ov_sty_jewel_pearls_9
+  - first:
+      213: -5407760589096572162
+    second: plat_01_ov_sty_jewel_pearls_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_0
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 364
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f45b2e20ed3830270800000000000000
+      internalID: 8215555134808307023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_1
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 369
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393df4e3877572f30800000000000000
+      internalID: 4550702122434286483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_2
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 338
+        width: 30
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03b7fbae029dbedb0800000000000000
+      internalID: -4761473445613569232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_3
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 367
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caec5c4a7fdd9e170800000000000000
+      internalID: 8208335851550527148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_4
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 342
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c678050da21d590800000000000000
+      internalID: -7651287217733145594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_5
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 345
+        width: 33
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ade7ef75a256dd0800000000000000
+      internalID: -2493540261259453872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_6
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 326
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 017d6036bd4076090800000000000000
+      internalID: -8041453269340989680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_7
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 341
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d03b342fafd6d20800000000000000
+      internalID: 3273548422593056017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_8
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 326
+        width: 11
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 966cab9ce2295f0f0800000000000000
+      internalID: -1083799405662124439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_9
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 337
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56e8edc9df1ed540800000000000000
+      internalID: 5034496453769750110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_01_ov_sty_jewel_pearls_10
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 326
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efaaa805566c3f4b0800000000000000
+      internalID: -5407760589096572162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_01_ov_sty_jewel_pearls_0: 8215555134808307023
+      plat_01_ov_sty_jewel_pearls_1: 4550702122434286483
+      plat_01_ov_sty_jewel_pearls_10: -5407760589096572162
+      plat_01_ov_sty_jewel_pearls_2: -4761473445613569232
+      plat_01_ov_sty_jewel_pearls_3: 8208335851550527148
+      plat_01_ov_sty_jewel_pearls_4: -7651287217733145594
+      plat_01_ov_sty_jewel_pearls_5: -2493540261259453872
+      plat_01_ov_sty_jewel_pearls_6: -8041453269340989680
+      plat_01_ov_sty_jewel_pearls_7: 3273548422593056017
+      plat_01_ov_sty_jewel_pearls_8: -1083799405662124439
+      plat_01_ov_sty_jewel_pearls_9: 5034496453769750110
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

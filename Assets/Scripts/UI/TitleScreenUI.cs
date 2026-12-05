@@ -7,7 +7,7 @@ using CabaretClub.Core;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// Sleek 2D Yakuza 0-style Title Screen over the live 3D club backdrop:
+    /// Sleek 2D Classic Cabaret-style Title Screen over the live 3D club backdrop:
     /// - Removes chunky 3D carpet plaques completely.
     /// - Uses uniform 1px thin-bordered dark-glass menu rows with magenta-fuchsia hover highlight & clean sans typography.
     /// </summary>
@@ -26,8 +26,6 @@ namespace CabaretClub.UI
         public Button newGameBtn;
         public Button creditsBtn;
         public GameObject creditsModalRoot;
-        public WorldButton3D continuePlaque3D;
-        public WorldButton3D newGamePlaque3D;
         public Button nextIntroBtn;
         public Button skipIntroBtn;
         public TMP_Text introBodyText;
@@ -36,7 +34,7 @@ namespace CabaretClub.UI
         private readonly string[] introSlides =
         {
             "<b>A City of Neon & Ambition...</b>\n\nClub Velvet was once the crown jewel of the nightlife district—until rival syndicates drove it to the brink.",
-            "<b>Your Mission as Manager:</b>\n\nScout unique hostesses, customize your Platinum aces, read live hand signals, and win over the city.",
+            "<b>Your Mission as Manager:</b>\n\nScout unique hostesses, customize your Headliner aces, read live hand signals, and win over the city.",
             "<b>Claim the Crown!</b>\n\nConquer all 10 Cabaret Leagues—from Rookie Alley to the Grand Prix Final—and become the <b>KING OF CABARET</b>!"
         };
 
@@ -54,8 +52,8 @@ namespace CabaretClub.UI
                 foreach (var g in gameplayHudObjects)
                     if (g != null) g.SetActive(false);
 
-            bool hasSave = PlayerPrefs.HasKey("CabaretClub_UnitySave_v1");
-            EnsureSleek2DYakuzaTitleMenu(hasSave);
+            bool hasSave = HasLocalSave();
+            EnsureSleek2DcabaretTitleMenu(hasSave);
 
             if (continueBtn != null)
             {
@@ -77,33 +75,33 @@ namespace CabaretClub.UI
             if (skipIntroBtn != null) skipIntroBtn.onClick.AddListener(EnterOffice);
 
             if (transform.root != null)
-                YakuzaUITheme.ApplyToHierarchy(transform.root);
+                CabaretUITheme.ApplyToHierarchy(transform.root);
 
             if (introDirector != null)
                 introDirector.SkipToTitle();
         }
 
-        private void EnsureSleek2DYakuzaTitleMenu(bool hasSave)
+        private void EnsureSleek2DcabaretTitleMenu(bool hasSave)
         {
             if (titleRoot == null) return;
 
-            // Hide legacy LogoBanner / TitleMenuGroup if present and build clean uniform Yakuza 0 1px Title Stack
+            // Hide legacy LogoBanner / TitleMenuGroup if present and build clean uniform Classic Cabaret 1px Title Stack
             var oldLogo = titleRoot.transform.Find("LogoBanner");
             if (oldLogo != null) oldLogo.gameObject.SetActive(false);
             var oldMenu = titleRoot.transform.Find("TitleMenuGroup");
             if (oldMenu != null) oldMenu.gameObject.SetActive(false);
 
-            if (titleRoot.transform.Find("Yakuza2DTitleOverlay") != null)
+            if (titleRoot.transform.Find("Cabaret2DTitleOverlay") != null)
                 return;
 
             var boxSp  = Resources.Load<Sprite>("UI/Studio_HairlineBox");
             var ruleSp = Resources.Load<Sprite>("UI/Studio_GoldRule");
 
-            var overlay = new GameObject("Yakuza2DTitleOverlay", typeof(RectTransform));
+            var overlay = new GameObject("Cabaret2DTitleOverlay", typeof(RectTransform));
             overlay.transform.SetParent(titleRoot.transform, false);
             SetAnchors(overlay, Vector2.zero, Vector2.one);
 
-            // Top-Center Sleek Yakuza 0 Title Header Box (1px hairline border + diamond rule, tight around large type)
+            // Top-Center Sleek Classic Cabaret Title Header Box (1px hairline border + diamond rule, tight around large type)
             var hdrBox = CreateThinPanel(overlay.transform, "TitleHeaderBox", new Vector2(0.30f, 0.72f), new Vector2(0.70f, 0.89f), boxSp);
             CreateCleanText(hdrBox.transform, "MainTitle", "KING OF CABARET", 44f, new Color(0.99f, 0.95f, 0.84f, 1f), new Vector2(0.04f, 0.40f), new Vector2(0.96f, 0.94f), FontStyles.Bold);
             var ruleObj = new GameObject("DiamondRule", typeof(RectTransform));
@@ -115,8 +113,8 @@ namespace CabaretClub.UI
             rImg.raycastTarget = false;
             CreateCleanText(hdrBox.transform, "SubTitle", "CABARET CLUB MANAGEMENT", 18f, new Color(0.90f, 0.86f, 0.78f, 0.92f), new Vector2(0.06f, 0.06f), new Vector2(0.94f, 0.34f), FontStyles.Normal).characterSpacing = 4f;
 
-            // Bottom-Center Vertical Yakuza 0 Menu Stack (compact slim rows hugging crisp 26px text)
-            var stack = new GameObject("YakuzaMenuStack", typeof(RectTransform));
+            // Bottom-Center Vertical Classic Cabaret Menu Stack (compact slim rows hugging crisp 26px text)
+            var stack = new GameObject("cabaretMenuStack", typeof(RectTransform));
             stack.transform.SetParent(overlay.transform, false);
             SetAnchors(stack, new Vector2(0.38f, 0.14f), new Vector2(0.62f, hasSave ? 0.32f : 0.265f));
             var vlg = stack.AddComponent<VerticalLayoutGroup>();
@@ -125,9 +123,11 @@ namespace CabaretClub.UI
             vlg.childControlWidth = true; vlg.childForceExpandWidth = true;
             vlg.childControlHeight = true; vlg.childForceExpandHeight = true;
 
-            continueBtn = CreateYakuzaMenuRow(stack.transform, "ContinueRow", "Continue", boxSp);
-            newGameBtn  = CreateYakuzaMenuRow(stack.transform, "NewGameRow",  "Start Game", boxSp);
-            creditsBtn  = CreateYakuzaMenuRow(stack.transform, "CreditsRow",  "Credits & Licenses", boxSp);
+            continueBtn = CreatecabaretMenuRow(stack.transform, "ContinueRow", "Continue", boxSp);
+            newGameBtn  = CreatecabaretMenuRow(stack.transform, "NewGameRow",  "Start Game", boxSp);
+            var settingsBtn = CreatecabaretMenuRow(stack.transform, "SettingsRow", "Settings", boxSp);
+            settingsBtn.onClick.AddListener(() => SettingsMenuUI.Open(transform.root));
+            creditsBtn  = CreatecabaretMenuRow(stack.transform, "CreditsRow",  "Credits & Licenses", boxSp);
 
             if (creditsModalRoot == null && transform.root != null)
             {
@@ -146,7 +146,7 @@ namespace CabaretClub.UI
             if (creditsModalRoot != null)
             {
                 creditsModalRoot.SetActive(true);
-                YakuzaUITheme.ApplyToHierarchy(creditsModalRoot.transform);
+                CabaretUITheme.ApplyToHierarchy(creditsModalRoot.transform);
             }
         }
 
@@ -161,7 +161,7 @@ namespace CabaretClub.UI
             return go;
         }
 
-        private static Button CreateYakuzaMenuRow(Transform parent, string name, string label, Sprite boxSp)
+        private static Button CreatecabaretMenuRow(Transform parent, string name, string label, Sprite boxSp)
         {
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
@@ -200,8 +200,8 @@ namespace CabaretClub.UI
             tmp.color = col;
             tmp.fontStyle = style;
             tmp.alignment = TextAlignmentOptions.Center;
-            if (YakuzaUITheme.CleanSansFont != null)
-                tmp.font = YakuzaUITheme.CleanSansFont;
+            if (CabaretUITheme.CleanSansFont != null)
+                tmp.font = CabaretUITheme.CleanSansFont;
             return tmp;
         }
 
@@ -213,10 +213,40 @@ namespace CabaretClub.UI
             rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
         }
 
+        private static bool HasLocalSave()
+        {
+            string savePath = System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json");
+            string bakPath  = System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json.bak");
+            return System.IO.File.Exists(savePath)
+                || System.IO.File.Exists(bakPath)
+                || PlayerPrefs.HasKey("CabaretClub_UnitySave_v1");
+        }
+
         private void StartNewGame()
         {
-            PlayerPrefs.DeleteKey("CabaretClub_UnitySave_v1");
+            try
+            {
+                string savePath = System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json");
+                string bakPath  = System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json.bak");
+                if (System.IO.File.Exists(savePath)) System.IO.File.Delete(savePath);
+                if (System.IO.File.Exists(bakPath))  System.IO.File.Delete(bakPath);
+            }
+            catch { }
+
+            float music = PlayerPrefs.GetFloat("KOC_MusicVol", 0.75f);
+            float sfx   = PlayerPrefs.GetFloat("KOC_SfxVol", 0.85f);
+            int fps     = PlayerPrefs.GetInt("KOC_FpsCap", 60);
+            int paid    = PlayerPrefs.GetInt("Cabaret_PaidUnlocked", 0);
+            PlayerPrefs.DeleteAll();
+            PlayerPrefs.SetFloat("KOC_MusicVol", music);
+            PlayerPrefs.SetFloat("KOC_SfxVol", sfx);
+            PlayerPrefs.SetInt("KOC_FpsCap", fps);
+            if (paid != 0) PlayerPrefs.SetInt("Cabaret_PaidUnlocked", paid);
             PlayerPrefs.Save();
+
+            if (clubOffice != null && clubOffice.progression != null)
+                clubOffice.progression.ResetAllProgress();
+
             EnterOffice();
         }
 

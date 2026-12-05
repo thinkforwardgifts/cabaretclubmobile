@@ -13,7 +13,12 @@ namespace CabaretClub.UI
 
         private void Awake()
         {
-            Application.targetFrameRate = 60;
+            Screen.orientation = ScreenOrientation.AutoRotation;
+            Screen.autorotateToPortrait = false;
+            Screen.autorotateToPortraitUpsideDown = false;
+            Screen.autorotateToLandscapeLeft = true;
+            Screen.autorotateToLandscapeRight = true;
+            SettingsMenuUI.ApplySavedSettings();
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             QualitySettings.globalTextureMipmapLimit = 0;
             QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;

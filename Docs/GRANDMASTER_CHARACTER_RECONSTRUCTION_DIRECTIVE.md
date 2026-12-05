@@ -1,5 +1,5 @@
 # Grandmaster Blender Character Artist – Full Reconstruction Directive
-> **Permanent Character Build Standard & QA Gate** for *King of Cabaret* (*Yakuza 0* / *Kiwami* Bar)
+> **Permanent Character Build Standard & QA Gate** for *King of Cabaret* (*Classic Cabaret* / *Kiwami* Bar)
 
 ## Non-Negotiable Standards
 - [ ] Facial structure is built in strict order and must be structurally sound before any surface work.
@@ -16,7 +16,7 @@
 - [ ] Hand length roughly equal to face height.
 - [ ] Finger proportions must be correct with visible knuckles.
 - [ ] Female proportions remain realistic and elegant, not exaggerated.
-- [ ] Head-to-body ratio matches adult *Yakuza 0* characters.
+- [ ] Head-to-body ratio matches adult *Classic Cabaret* characters.
 
 ## Mandatory Face Construction Order
 1. [ ] Skull shape and jaw structure

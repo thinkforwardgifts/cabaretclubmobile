@@ -124,3 +124,23 @@ To eliminate uniform "clone" silhouettes while keeping sleeves, lapels, waistban
   7. **Kanae (`Hostess07_Kanae`):** `CH_Hostess07_Kanae.blend` / `.glb` (`24,414` tris)
   8. **Mirai (`Hostess08_Mirai`):** `CH_Hostess08_Mirai.blend` / `.glb` (`20,876` tris — hot-pink strapless bodycon mini dress, bronze-tan skin, platinum-silver collarbone bob with blunt bangs, icy-blue eyes, silver ankle-strap pumps; fur boa and neck scarf removed per user direction for a clean silhouette)
 - **GitHub Sync (`origin/main`):** Saved all 88 final production files (`.blend`, `.glb`, build scripts, and renders) into `RawAssets/HeadlinerHostesses3D/`, committed (`5524e2d`), and pushed to `https://github.com/thinkforwardgifts/cabaretclubmobile.git`.
+
+---
+
+## Part IV — Legacy Archive & Cleanup (Dec 4–5, 2026)
+
+### Pre-Cleanup Snapshot (`archive-12-4`)
+- Tagged commit `2d6fd07` on `origin/main` as **`archive-12-4`** before removing any legacy files, preserving the full pre-cleanup project state in Git history.
+
+### Legacy Removal: Groups 1, 2 & 4
+1. **Group 1 — Dead / Unreferenced Scripts (Archived to `Archive/LegacyScripts/`):**
+   - Moved `FirstShiftTutorial.cs`, `TableUI.cs`, `WorldButton3D.cs`, and `SpecialTrainingManager.cs` (with `.meta` files) out of `Assets/Scripts/`.
+   - Removed unused fields/wiring from `CabaretFullUIManager.cs`, `BoothWorldHUD.cs`, `TitleScreenUI.cs`, and `Cabaret3DSceneBuilder.cs` (including the unused `Create3DPlaque` helper).
+2. **Group 2 — Legacy Dress-Up / Styling System (Archived to `Archive/DressingRoom/` & `Archive/PlatinumWardrobe/Portraits/`):**
+   - Moved `StylingSuiteCatalog.cs` and `StylingSuite3DApplier.cs` (with `.meta` files) to `Archive/DressingRoom/`.
+   - Removed `StylingSuiteCatalog` preview calls from `CabaretMenuChrome.cs` and `StylingSuite3DApplier.ClearInShiftStyling` calls from `Booth3DVisuals.cs`.
+   - Moved 80 `plat_*_sty_*` / `plat_*_ov_sty_*` portrait overlay PNGs (+ 80 `.meta` files) from `Assets/Resources/Portraits/` to `Archive/PlatinumWardrobe/Portraits/`.
+3. **Group 4 — Legacy & Duplicate 3D Hostess Models (Archived to `Archive/LegacyHostessBases/Models_Hostesses_20261204/`):**
+   - Moved `Hero_Hostess_Sakura.glb` and the 16 duplicate/older `Hostess_Arch_01..08.glb` & `Hostess_Plat_01..08.glb` files (+ `.meta` files, 34 files total) out of `Assets/Models/Hostesses/`, keeping `Assets/Resources/HostessModels/` as the single runtime source.
+   - Updated `CabaretAnimatorSetup.cs` and `CabaretPortraitStudioGenerator.cs` to reference `Assets/Resources/HostessModels/Hostess_Plat_01.glb`.
+- **Retained:** Group 3 monetization/tier stubs (`AdAndIapManager.cs`, `ClubTierConfig.cs`) remain in place for now.

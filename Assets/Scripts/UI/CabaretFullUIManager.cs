@@ -21,7 +21,6 @@ namespace CabaretClub.UI
         public ClubGameManager gameManager;
         public ClubProgressionManager progression;
         public ClubOfficeScreen clubOffice;
-        public SpecialTrainingManager trainingManager;
         public AdAndIapManager adAndIap;
         public Training3DCameraController trainingCamera;
 

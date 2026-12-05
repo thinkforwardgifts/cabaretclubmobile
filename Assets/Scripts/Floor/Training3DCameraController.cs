@@ -30,7 +30,7 @@ namespace CabaretClub.Floor
 
         private void LateUpdate()
         {
-            // NEVER fight Club3DCameraController, CinematicIntroDirector, or DressUp3DCameraController when not in Date mode!
+            // NEVER fight Club3DCameraController or CinematicIntroDirector when not in Date mode!
             if (!inDateMode) return;
 
             float smooth = 1f - Mathf.Exp(-transitionSpeed * Mathf.Min(Time.deltaTime, 0.05f));

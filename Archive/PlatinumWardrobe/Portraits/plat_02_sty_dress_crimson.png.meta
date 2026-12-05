@@ -1,0 +1,444 @@
+fileFormatVersion: 2
+guid: 812bdd0dd215dbc459ac3f119dfc1000
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6984845945206612336
+    second: plat_02_sty_dress_crimson_0
+  - first:
+      213: 7777530170013202798
+    second: plat_02_sty_dress_crimson_1
+  - first:
+      213: -8651038343451679997
+    second: plat_02_sty_dress_crimson_2
+  - first:
+      213: 1354751853488915084
+    second: plat_02_sty_dress_crimson_3
+  - first:
+      213: -2124690369554919338
+    second: plat_02_sty_dress_crimson_4
+  - first:
+      213: -71881369997082051
+    second: plat_02_sty_dress_crimson_5
+  - first:
+      213: -5919382243919371419
+    second: plat_02_sty_dress_crimson_6
+  - first:
+      213: 5225195504284235610
+    second: plat_02_sty_dress_crimson_7
+  - first:
+      213: 5278262346451449562
+    second: plat_02_sty_dress_crimson_8
+  - first:
+      213: -872689443520746573
+    second: plat_02_sty_dress_crimson_9
+  - first:
+      213: -5224095096000817683
+    second: plat_02_sty_dress_crimson_10
+  - first:
+      213: -714364656858326555
+    second: plat_02_sty_dress_crimson_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_0
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 438
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ed121ce97d01f90800000000000000
+      internalID: -6984845945206612336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_1
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 447
+        width: 36
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6935858b765feb60800000000000000
+      internalID: 7777530170013202798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_2
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 465
+        width: 27
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3036748367651f780800000000000000
+      internalID: -8651038343451679997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_3
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 462
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82420a02ab0dc210800000000000000
+      internalID: 1354751853488915084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_4
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 419
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6505cf0bd559382e0800000000000000
+      internalID: -2124690369554919338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_5
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 435
+        width: 8
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d320b5b5640a00ff0800000000000000
+      internalID: -71881369997082051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_6
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 438
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5636e6d16312adda0800000000000000
+      internalID: -5919382243919371419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_7
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 433
+        width: 9
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5774da70af938840800000000000000
+      internalID: 5225195504284235610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_8
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 417
+        width: 7
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6fe8f73a7204940800000000000000
+      internalID: 5278262346451449562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_9
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 317
+        height: 427
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bb66b7239593e3f0800000000000000
+      internalID: -872689443520746573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_10
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 403
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5d20a40394087b0800000000000000
+      internalID: -5224095096000817683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_crimson_11
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 413
+        width: 31
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e99dd321211616f0800000000000000
+      internalID: -714364656858326555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_02_sty_dress_crimson_0: -6984845945206612336
+      plat_02_sty_dress_crimson_1: 7777530170013202798
+      plat_02_sty_dress_crimson_10: -5224095096000817683
+      plat_02_sty_dress_crimson_11: -714364656858326555
+      plat_02_sty_dress_crimson_2: -8651038343451679997
+      plat_02_sty_dress_crimson_3: 1354751853488915084
+      plat_02_sty_dress_crimson_4: -2124690369554919338
+      plat_02_sty_dress_crimson_5: -71881369997082051
+      plat_02_sty_dress_crimson_6: -5919382243919371419
+      plat_02_sty_dress_crimson_7: 5225195504284235610
+      plat_02_sty_dress_crimson_8: 5278262346451449562
+      plat_02_sty_dress_crimson_9: -872689443520746573
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

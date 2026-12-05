@@ -7,11 +7,11 @@
 
 ## 1. Git Recovery Anchors (100% Recoverable)
 
-All realistic / Yakuza-inspired work is permanently preserved in Git and on disk. No systems, environments, scripts, or models have been deleted.
+All realistic / cabaret-inspired work is permanently preserved in Git and on disk. No systems, environments, scripts, or models have been deleted.
 
 | Recovery Anchor | Git Ref / Commit | Contents Preserved |
 | :--- | :--- | :--- |
-| **Legacy Realistic Branch** | `legacy-realistic-branch` (`cb7fc70`) | Complete playable realistic/Yakuza-style build: full club environment, 12 booths, Hero Bar, Trophy Case, Champagne Tower, Platinum 3D Dressing Room, lighting, audio, UI, and AAA-reconstructed MPFB2 Hero Pair |
+| **Legacy Realistic Branch** | `legacy-realistic-branch` (`cb7fc70`) | Complete playable realistic/cabaret-style build: full club environment, 12 booths, Hero Bar, Trophy Case, Champagne Tower, Platinum 3D Dressing Room, lighting, audio, UI, and AAA-reconstructed MPFB2 Hero Pair |
 | **Immutable Archive Tag** | `v0-legacy-realistic-archive` (`cb7fc70`) | Permanent tagged snapshot of `legacy-realistic-branch` pushed to `origin` |
 | **Full 26-Character Realistic Roster** | `088e25d` | 20 Male Customers + 6 Platinum Hostesses (MPFB2 realistic builds) |
 | **Local Disk Character Archive** | `Archive/Characters/Customers/` (40 files) & `Archive/Characters/Hostesses/` (20 files) | All extra realistic FBX & `.meta` files safely stored outside active scene build |
@@ -41,11 +41,11 @@ git checkout v0-legacy-realistic-archive
 ### C. Legacy Realistic Characters & Staff
 - **Active Legacy Staff (FBX):** `Bartender_MPFB.fbx`, `Waiter_MPFB.fbx`, `Bouncer_MPFB.fbx` (retained until Step 2/4 staff conversion).
 - **Archived Realistic Cast:** `Hero_Hostess_Sakura.fbx`, `Hero_Customer_Businessman.fbx`, plus 20 Customers and 10 Hostesses in `Archive/Characters/`.
-- **Legacy Realistic Documentation:** `Docs/BLENDER_CHARACTER_CHECKLIST_YAKUZA0.md`, `Docs/GRANDMASTER_CHARACTER_RECONSTRUCTION_DIRECTIVE.md`.
+- **Legacy Realistic Documentation:** `Docs/BLENDER_CHARACTER_CHECKLIST_Classic Cabaret.md`, `Docs/GRANDMASTER_CHARACTER_RECONSTRUCTION_DIRECTIVE.md`.
 
 ### D. Lighting, Materials & Shaders
 - Warm cabaret three-point booth lighting, stage footlights, disco caustics (`DiscoCausticsDrifter.cs`), vanity mirror lights (`DressUpVanityWarm`, `DressUpRimBack`, `DressUpKeyLight`).
-- PBR floor/wall/booth textures (`yakuza_carpet`, `carpet_normal`, `marble_normal`, `velvet_normal`, `wood_normal`, `Assets/Textures/PBR/`).
+- PBR floor/wall/booth textures (`cabaret_carpet`, `carpet_normal`, `marble_normal`, `velvet_normal`, `wood_normal`, `Assets/Textures/PBR/`).
 - Foundation URP cel-shader already in place: `Assets/Shaders/CabaretAnimeToon.shader`.
 
 ### E. Gameplay Systems, Cameras, Audio & UI (100% Intact & Unbroken)

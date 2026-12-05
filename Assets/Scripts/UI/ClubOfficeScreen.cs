@@ -30,14 +30,18 @@ namespace CabaretClub.UI
         public Button areaCycleBtn;
         public TMP_Text areaLabelText;
 
-        private readonly string[] targetAreas = { "Sotenbori East", "Shofukucho", "Riverside VIP", "Grand Canal", "Neon Center" };
+        private readonly string[] targetAreas = { "Minami Velvet Row", "Shinsekai Neon", "Riverside VIP", "Grand Canal", "Neon Center" };
         private int areaIdx = 0;
+
+        private CabaretMenuController cabaretMenu;
 
         private void Start()
         {
             if (fullUI == null)
                 fullUI = FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
 
+            if (dateBtn != null)
+                dateBtn.gameObject.SetActive(false);
             if (openClubBtn != null)
                 openClubBtn.onClick.AddListener(EnterShift);
             if (areaCycleBtn != null)
@@ -51,9 +55,20 @@ namespace CabaretClub.UI
 
             RefreshOfficeUI();
             if (transform.root != null)
-                YakuzaUITheme.ApplyToHierarchy(transform.root);
-            if (officeRoot != null && officeRoot.activeSelf && tutorialUI != null)
-                tutorialUI.ShowIfFirstTime();
+                CabaretUITheme.ApplyToHierarchy(transform.root);
+
+            cabaretMenu = FindAnyObjectByType<CabaretMenuController>(FindObjectsInactive.Include);
+            if (cabaretMenu == null)
+                cabaretMenu = gameObject.AddComponent<CabaretMenuController>();
+            cabaretMenu.officeScreen = this;
+            cabaretMenu.gameManager = gameManager;
+            cabaretMenu.progression = progression;
+            cabaretMenu.fullUI = fullUI;
+
+            if (officeRoot != null && officeRoot.activeSelf)
+            {
+                cabaretMenu.OpenHub();
+            }
         }
 
         private void BindOfficeButton(string childName, UnityEngine.Events.UnityAction action)
@@ -79,6 +94,7 @@ namespace CabaretClub.UI
         public void EnterShift()
         {
             Time.timeScale = 1f;
+            cabaretMenu?.HideAll();
             if (officeRoot != null) officeRoot.SetActive(false);
             if (openingCutscene != null)
             {
@@ -97,18 +113,22 @@ namespace CabaretClub.UI
             var camCtrl = FindAnyObjectByType<CabaretClub.Floor.Club3DCameraController>();
             if (camCtrl != null) camCtrl.cinematicShowcase = false;
             if (gameManager != null) gameManager.StartShift();
+            if (tutorialUI != null) tutorialUI.ShowIfFirstTime();
         }
 
         public void ShowOffice()
         {
             Time.timeScale = 1f;
-            if (officeRoot != null) officeRoot.SetActive(true);
             if (gameplayHudObjects != null)
                 foreach (var g in gameplayHudObjects)
                     if (g != null) g.SetActive(false);
             var camCtrl = FindAnyObjectByType<CabaretClub.Floor.Club3DCameraController>();
             if (camCtrl != null) camCtrl.cinematicShowcase = true;
             RefreshOfficeUI();
+            if (cabaretMenu != null)
+                cabaretMenu.OpenHub();
+            else if (officeRoot != null)
+                officeRoot.SetActive(true);
         }
 
         private void ShowOfficeAfterSummary()

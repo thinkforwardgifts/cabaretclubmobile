@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: 9ab819a86b7478544839bd683f932fb7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5775456883857643395
+    second: plat_02_ov_sty_jewel_watch_0
+  - first:
+      213: 4735024824242230432
+    second: plat_02_ov_sty_jewel_watch_1
+  - first:
+      213: -4879020305117074908
+    second: plat_02_ov_sty_jewel_watch_2
+  - first:
+      213: 5298022116241393482
+    second: plat_02_ov_sty_jewel_watch_3
+  - first:
+      213: 5229892862887273480
+    second: plat_02_ov_sty_jewel_watch_4
+  - first:
+      213: -8141364181225344978
+    second: plat_02_ov_sty_jewel_watch_5
+  - first:
+      213: -7749933523972891701
+    second: plat_02_ov_sty_jewel_watch_6
+  - first:
+      213: -6613780277307382185
+    second: plat_02_ov_sty_jewel_watch_7
+  - first:
+      213: -7503536197037000114
+    second: plat_02_ov_sty_jewel_watch_8
+  - first:
+      213: 5383445864459194405
+    second: plat_02_ov_sty_jewel_watch_9
+  - first:
+      213: -6533668361903576830
+    second: plat_02_ov_sty_jewel_watch_10
+  - first:
+      213: -8371292437220032929
+    second: plat_02_ov_sty_jewel_watch_11
+  - first:
+      213: 758386078259640994
+    second: plat_02_ov_sty_jewel_watch_12
+  - first:
+      213: 3141988738937150499
+    second: plat_02_ov_sty_jewel_watch_13
+  - first:
+      213: -4980742604559599034
+    second: plat_02_ov_sty_jewel_watch_14
+  - first:
+      213: -5690322347892319962
+    second: plat_02_ov_sty_jewel_watch_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_0
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 160
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78a416509479dfa0800000000000000
+      internalID: -5775456883857643395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_1
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 149
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a45d9b8dff26b140800000000000000
+      internalID: 4735024824242230432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_2
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 142
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a2495f1ec3a4cb0800000000000000
+      internalID: -4879020305117074908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_3
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 137
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a474bba6b0b568940800000000000000
+      internalID: 5298022116241393482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_4
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 117
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8042fb189df449840800000000000000
+      internalID: 5229892862887273480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_5
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2079f67960140f80800000000000000
+      internalID: -8141364181225344978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_6
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 115
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb54b65584b27490800000000000000
+      internalID: -7749933523972891701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_7
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 107
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756eb9c01e12734a0800000000000000
+      internalID: -6613780277307382185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_8
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 102
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4af25095951ed790800000000000000
+      internalID: -7503536197037000114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_9
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 100
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520d2a2bd77d5ba40800000000000000
+      internalID: 5383445864459194405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_10
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 91
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2096780ed3fb355a0800000000000000
+      internalID: -6533668361903576830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_11
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 82
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ef590a1e133db80800000000000000
+      internalID: -8371292437220032929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_12
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 78
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa744dbe14568a00800000000000000
+      internalID: 758386078259640994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_13
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 72
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c50a07c169a9b20800000000000000
+      internalID: 3141988738937150499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_14
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 60
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64a32918df8d0eab0800000000000000
+      internalID: -4980742604559599034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_jewel_watch_15
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 67
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 629596429f9e701b0800000000000000
+      internalID: -5690322347892319962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_02_ov_sty_jewel_watch_0: -5775456883857643395
+      plat_02_ov_sty_jewel_watch_1: 4735024824242230432
+      plat_02_ov_sty_jewel_watch_10: -6533668361903576830
+      plat_02_ov_sty_jewel_watch_11: -8371292437220032929
+      plat_02_ov_sty_jewel_watch_12: 758386078259640994
+      plat_02_ov_sty_jewel_watch_13: 3141988738937150499
+      plat_02_ov_sty_jewel_watch_14: -4980742604559599034
+      plat_02_ov_sty_jewel_watch_15: -5690322347892319962
+      plat_02_ov_sty_jewel_watch_2: -4879020305117074908
+      plat_02_ov_sty_jewel_watch_3: 5298022116241393482
+      plat_02_ov_sty_jewel_watch_4: 5229892862887273480
+      plat_02_ov_sty_jewel_watch_5: -8141364181225344978
+      plat_02_ov_sty_jewel_watch_6: -7749933523972891701
+      plat_02_ov_sty_jewel_watch_7: -6613780277307382185
+      plat_02_ov_sty_jewel_watch_8: -7503536197037000114
+      plat_02_ov_sty_jewel_watch_9: 5383445864459194405
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

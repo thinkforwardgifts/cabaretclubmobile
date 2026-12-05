@@ -1,0 +1,574 @@
+fileFormatVersion: 2
+guid: 182d6ef1bcf436f408c851afde821222
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8418239762911193259
+    second: plat_02_sty_dress_sequin_0
+  - first:
+      213: -2538303023511519688
+    second: plat_02_sty_dress_sequin_1
+  - first:
+      213: -5882058753918986399
+    second: plat_02_sty_dress_sequin_2
+  - first:
+      213: 8938329035119066035
+    second: plat_02_sty_dress_sequin_3
+  - first:
+      213: -8703491885782945068
+    second: plat_02_sty_dress_sequin_4
+  - first:
+      213: -6590392673501119446
+    second: plat_02_sty_dress_sequin_5
+  - first:
+      213: -4329852952694027224
+    second: plat_02_sty_dress_sequin_6
+  - first:
+      213: 5119287174076171553
+    second: plat_02_sty_dress_sequin_7
+  - first:
+      213: 5172897604211192817
+    second: plat_02_sty_dress_sequin_8
+  - first:
+      213: -6216300735723440700
+    second: plat_02_sty_dress_sequin_9
+  - first:
+      213: 4843116777047321215
+    second: plat_02_sty_dress_sequin_10
+  - first:
+      213: 843037478083672510
+    second: plat_02_sty_dress_sequin_11
+  - first:
+      213: 8397010647615375300
+    second: plat_02_sty_dress_sequin_12
+  - first:
+      213: 1152838592861619777
+    second: plat_02_sty_dress_sequin_13
+  - first:
+      213: -6851196272590902713
+    second: plat_02_sty_dress_sequin_14
+  - first:
+      213: -7911162815137209747
+    second: plat_02_sty_dress_sequin_15
+  - first:
+      213: 6350133429236667463
+    second: plat_02_sty_dress_sequin_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_0
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 440
+        width: 10
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8e36e667893d470800000000000000
+      internalID: 8418239762911193259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_1
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 446
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ebb4f39d226ccd0800000000000000
+      internalID: -2538303023511519688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_2
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 465
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1679ea05ababe5ea0800000000000000
+      internalID: -5882058753918986399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_3
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 461
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bbf4df66e25b0c70800000000000000
+      internalID: 8938329035119066035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_4
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 418
+        width: 8
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2b9623e3cf63780800000000000000
+      internalID: -8703491885782945068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_5
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 434
+        width: 8
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2cf0a5e7c83a84a0800000000000000
+      internalID: -6590392673501119446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_6
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 438
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c0ff81ea549e3c0800000000000000
+      internalID: -4329852952694027224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_7
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 430
+        width: 8
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 125060acf8c5b0740800000000000000
+      internalID: 5119287174076171553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_8
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 417
+        width: 7
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f33a7eb6f2d9c740800000000000000
+      internalID: 5172897604211192817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_9
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 392
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c5743e8a634bb9a0800000000000000
+      internalID: -6216300735723440700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_10
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 399
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ae3ad7c05363340800000000000000
+      internalID: 4843116777047321215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_11
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 412
+        width: 32
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9b485ae1213bb00800000000000000
+      internalID: 843037478083672510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_12
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 368
+        width: 56
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c7894ad1bc288470800000000000000
+      internalID: 8397010647615375300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_13
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 390
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146c0ea9794bfff00800000000000000
+      internalID: 1152838592861619777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_14
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 317
+        height: 404
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a2dbd0a49abe0a0800000000000000
+      internalID: -6851196272590902713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_15
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 382
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d62a773b557e53290800000000000000
+      internalID: -7911162815137209747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_sequin_16
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 401
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7441cfd95b4302850800000000000000
+      internalID: 6350133429236667463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_02_sty_dress_sequin_0: 8418239762911193259
+      plat_02_sty_dress_sequin_1: -2538303023511519688
+      plat_02_sty_dress_sequin_10: 4843116777047321215
+      plat_02_sty_dress_sequin_11: 843037478083672510
+      plat_02_sty_dress_sequin_12: 8397010647615375300
+      plat_02_sty_dress_sequin_13: 1152838592861619777
+      plat_02_sty_dress_sequin_14: -6851196272590902713
+      plat_02_sty_dress_sequin_15: -7911162815137209747
+      plat_02_sty_dress_sequin_16: 6350133429236667463
+      plat_02_sty_dress_sequin_2: -5882058753918986399
+      plat_02_sty_dress_sequin_3: 8938329035119066035
+      plat_02_sty_dress_sequin_4: -8703491885782945068
+      plat_02_sty_dress_sequin_5: -6590392673501119446
+      plat_02_sty_dress_sequin_6: -4329852952694027224
+      plat_02_sty_dress_sequin_7: 5119287174076171553
+      plat_02_sty_dress_sequin_8: 5172897604211192817
+      plat_02_sty_dress_sequin_9: -6216300735723440700
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

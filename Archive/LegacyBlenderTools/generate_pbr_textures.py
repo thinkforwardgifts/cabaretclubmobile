@@ -125,7 +125,7 @@ def gen_nero_stone():
 
 
 def gen_high_pile_carpet():
-    # Shipping Yakuza 0 high-pile tufted damask carpet with visible loop weave, nap variation, & walk-path matting
+    # Shipping Classic Cabaret high-pile tufted damask carpet with visible loop weave, nap variation, & walk-path matting
     y = np.linspace(0, 6 * math.pi, SZ, endpoint=False)
     x = np.linspace(0, 6 * math.pi, SZ, endpoint=False)
     xx, yy = np.meshgrid(x, y)
@@ -148,7 +148,7 @@ def gen_high_pile_carpet():
     h = np.clip(0.5 + diamond * 0.28 + gold_border * 0.20 + fiber * 2.2 - walk_wear * 0.35, 0, 1)
     rough = np.clip(0.86 + walk_wear * 0.07 + fiber * 0.06, 0.84, 0.96)
 
-    save_rgb(albedo, os.path.join(TEX_DIR, "yakuza_carpet.png"))
+    save_rgb(albedo, os.path.join(TEX_DIR, "cabaret_carpet.png"))
     save_rgb(height_to_normal(h, 3.8), os.path.join(TEX_DIR, "carpet_normal.png"))
     save_gray(rough, os.path.join(PBR_DIR, "carpet_rough.png"))
 
@@ -181,7 +181,7 @@ def gen_tiffany_mosaic():
 
 
 def gen_disco_caustics():
-    # Drifting Yakuza 0 warm amber/gold/ruby bokeh light speckles on transparent RGBA for carpet projection
+    # Drifting Classic Cabaret warm amber/gold/ruby bokeh light speckles on transparent RGBA for carpet projection
     rgba = np.zeros((SZ, SZ, 4), dtype=np.float32)
     yy, xx = np.mgrid[0:SZ, 0:SZ]
     colors = [(255, 195, 85), (255, 120, 75), (255, 225, 140), (245, 75, 115)]

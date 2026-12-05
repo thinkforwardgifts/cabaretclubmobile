@@ -46,7 +46,7 @@ namespace CabaretClub.Floor
     /// - Full upper-body chain including Clavicles (Shoulders), Wrists (Hands), and Finger-Pose Presets.
     /// - Live VRM Face blendshape controller (natural auto-blink, Joy/Fun/Angry/Sorrow/Surprised, talking lip-flap).
     /// - Conversational Social Facing (~48-54 deg partner-facing across Spine/Chest/Neck/Head).
-    /// - 6 unmistakable Yakuza 0 Hand Signals (2-pass playback triggered on booth arrival).
+    /// - 6 unmistakable Classic Cabaret Hand Signals (2-pass playback triggered on booth arrival).
     /// - Live one-shot reactions (ReactPos, ReactNeg, Wave) & gender-distinct walk cycles.
     /// </summary>
     public class CabaretVrmPoseDriver : MonoBehaviour
@@ -141,7 +141,7 @@ namespace CabaretClub.Floor
         private float _reactionTimer = 0f;
         private float _reactionDuration = 1.2f;
 
-        // Yakuza 0 authentic 2-pass Hand Signal state (once + 1 repeat = 3.4s, triggered on booth zoom arrival!)
+        // Classic Cabaret authentic 2-pass Hand Signal state (once + 1 repeat = 3.4s, triggered on booth zoom arrival!)
         private bool _signalTwoPassActive = false;
         private float _signalElapsed = 0f;
         private const float SignalPlayDuration = 1.55f;
@@ -622,7 +622,7 @@ namespace CabaretClub.Floor
             //    tables in Fever celebrate with swirling airborne currency VFX while keeping natural service animations!
 
             // 4. Priority 2a: Hostess Reaction on Troublemaker / Rowdy Events
-            //    Odd booths: Sofa Recoil synced to Table Slam; Even booths: Standing Defensive Confrontation (Yakuza 0 frame_050!)
+            //    Odd booths: Sofa Recoil synced to Table Slam; Even booths: Standing Defensive Confrontation (Classic Cabaret frame_050!)
             if (isHostess && isPartnerRowdy)
             {
                 bool tableSlamVariant = (tableSeed % 2) == 1;
@@ -659,7 +659,7 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // 4b. Priority 2b: Authentic Yakuza 0 2-Pass Hand Signals (Starts cleanly when manager arrives at the booth!)
+            // 4b. Priority 2b: Authentic Classic Cabaret 2-Pass Hand Signals (Starts cleanly when manager arrives at the booth!)
             if (isHostess && sigIdx >= 0)
             {
                 if (_signalTwoPassActive)
@@ -695,7 +695,7 @@ namespace CabaretClub.Floor
                 }
                 else
                 {
-                    // On the floor before zoom-in (Yakuza 0 Table 2 reference!): hostess raises her right hand HIGH UP
+                    // On the floor before zoom-in (Classic Cabaret Table 2 reference!): hostess raises her right hand HIGH UP
                     // so the player immediately spots her calling "Help please!" from the elevated floor camera!
                     float callWave = Mathf.Sin(t * 4.8f) * 8f;
                     ApplyTorsoAndHead(fastLerp, leanFwd: 4f, yawTotal: -18f, headPitch: -4f, headTilt: 3f);
@@ -750,7 +750,7 @@ namespace CabaretClub.Floor
                 }
                 else
                 {
-                    // Variant A: Authentic Yakuza 0 Standing Trouble Confrontation (rises to standing, leans forward wagging index finger!)
+                    // Variant A: Authentic Classic Cabaret Standing Trouble Confrontation (rises to standing, leans forward wagging index finger!)
                     activeState = CabaretAnimStateName.Customer_Trouble_ConfrontStand;
                     _hips.localPosition = Vector3.Lerp(_hips.localPosition, _hipsRestPos + new Vector3(0f, 0f, 0.05f), fastLerp);
                     BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3(0f, 0f, -4f), fastLerp);
@@ -787,7 +787,7 @@ namespace CabaretClub.Floor
                     float nod = Mathf.Sin(_reactionTimer * 10f) * 8f * rPulse;
                     if (isHostess)
                     {
-                        // Authentic Yakuza 0 Delighted Clasped-Hands Pose (frame_018, paired with floating Pink Hearts!)
+                        // Authentic Classic Cabaret Delighted Clasped-Hands Pose (frame_018, paired with floating Pink Hearts!)
                         ApplyTorsoAndHead(fastLerp, leanFwd: 7f * rPulse, yawTotal: partnerYawSign * 48f, headPitch: nod, headTilt: partnerYawSign * 7f);
                         ApplyArm(true,  new Vector3(42f,  28f, -52f), new Vector3(0f,  96f, 0f), new Vector3(0f,  16f,  10f), FingerPose.OpenFlat, fastLerp);
                         ApplyArm(false, new Vector3(42f, -28f,  52f), new Vector3(0f, -96f, 0f), new Vector3(0f, -16f, -10f), FingerPose.OpenFlat, fastLerp);
@@ -835,7 +835,7 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // 7c. Hostess Checkout Polite Clasped-Hands Pose (Yakuza 0 frame_012!)
+            // 7c. Hostess Checkout Polite Clasped-Hands Pose (Classic Cabaret frame_012!)
             if (isHostess && isReadyToCheckout)
             {
                 activeState = CabaretAnimStateName.Hostess_Checkout_Polite;
@@ -927,7 +927,7 @@ namespace CabaretClub.Floor
                     float g2 = s2 * 6f;
                     if (isHostess && talkVariation == 0)
                     {
-                        // Authentic Yakuza 0 Hostess Giggle / Hand-Over-Mouth Laugh! Right hand gracefully near mouth, Left hand resting on lap!
+                        // Authentic Classic Cabaret Hostess Giggle / Hand-Over-Mouth Laugh! Right hand gracefully near mouth, Left hand resting on lap!
                         float giggle = Mathf.Sin(t * 7.5f) * 3.5f;
                         ApplyTorsoAndHead(lerp, leanFwd: 5.5f + giggle * 0.4f, yawTotal: socialYaw, headPitch: 3f + giggle, headTilt: partnerYawSign * (6.5f + s1 * 2f));
                         ApplyArm(false, new Vector3(44f + giggle * 0.5f, -24f, 46f), new Vector3(0f, -104f, 0f), new Vector3(-18f, 0f, -14f), FingerPose.OpenFlat, lerp);
@@ -954,7 +954,7 @@ namespace CabaretClub.Floor
                     float listenLean = (isHostess ? 5.5f : (isHappy ? 4.5f : 2.5f)) + slow * 1.2f;
                     ApplyTorsoAndHead(lerp, leanFwd: listenLean, yawTotal: socialYaw, headPitch: nodCycle, headTilt: partnerYawSign * (isHostess ? 4.5f : 2.0f));
 
-                    // Natural low lap posture (plus asymmetric Yakuza 0 Draped-Arm Sofa Lounge on 1/3 of guests!)
+                    // Natural low lap posture (plus asymmetric Classic Cabaret Draped-Arm Sofa Lounge on 1/3 of guests!)
                     if (!isHostess && (tableSeed % 3) == 1 && !isHappy)
                     {
                         // Casual lounge: Left arm draped along curved velvet sofa backrest, Right hand resting on thigh!
@@ -998,7 +998,7 @@ namespace CabaretClub.Floor
         }
 
         /// <summary>
-        /// All 6 Yakuza 0 Cabaret Club Czar Hostess Hand Signals — 6 completely distinct silhouettes
+        /// All 6 Classic Cabaret Club Hostess Hand Signals — 6 completely distinct silhouettes
         /// using clavicles, wrists, and finger poses so players read them visually with zero spoiler text!
         /// </summary>
         private void ApplyHostessHandSignal(int sigIdx, float s1, float s2, float passNorm, float lerp)

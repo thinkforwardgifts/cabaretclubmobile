@@ -1,0 +1,600 @@
+fileFormatVersion: 2
+guid: f66c01cc56cf18f43971cdbfeadb8247
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8011298795152352399
+    second: plat_03_ov_sty_acc_minibag_0
+  - first:
+      213: -6442213260610415249
+    second: plat_03_ov_sty_acc_minibag_1
+  - first:
+      213: -7458717992316537861
+    second: plat_03_ov_sty_acc_minibag_2
+  - first:
+      213: 6281676076413542471
+    second: plat_03_ov_sty_acc_minibag_3
+  - first:
+      213: -6285937887686960152
+    second: plat_03_ov_sty_acc_minibag_4
+  - first:
+      213: -5368553432617482088
+    second: plat_03_ov_sty_acc_minibag_5
+  - first:
+      213: -7035841880301867883
+    second: plat_03_ov_sty_acc_minibag_6
+  - first:
+      213: 4774240391310311188
+    second: plat_03_ov_sty_acc_minibag_7
+  - first:
+      213: -6197155409833253421
+    second: plat_03_ov_sty_acc_minibag_8
+  - first:
+      213: -2356136959662084561
+    second: plat_03_ov_sty_acc_minibag_9
+  - first:
+      213: -785858312365531600
+    second: plat_03_ov_sty_acc_minibag_10
+  - first:
+      213: -1230817442540295611
+    second: plat_03_ov_sty_acc_minibag_11
+  - first:
+      213: -2951796312287175989
+    second: plat_03_ov_sty_acc_minibag_12
+  - first:
+      213: 6872137763665674397
+    second: plat_03_ov_sty_acc_minibag_13
+  - first:
+      213: -9035083583944401919
+    second: plat_03_ov_sty_acc_minibag_14
+  - first:
+      213: 8051526363558105337
+    second: plat_03_ov_sty_acc_minibag_15
+  - first:
+      213: -2214761976271155719
+    second: plat_03_ov_sty_acc_minibag_16
+  - first:
+      213: -7784714127910329365
+    second: plat_03_ov_sty_acc_minibag_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_0
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 12
+        width: 103
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f84229afec9dd2f60800000000000000
+      internalID: 8011298795152352399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_1
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 116
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65510afb29a896a0800000000000000
+      internalID: -6442213260610415249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_2
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 105
+        width: 78
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf37824018f4d7890800000000000000
+      internalID: -7458717992316537861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_3
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 112
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 740e2b81c1ffc2750800000000000000
+      internalID: 6281676076413542471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_4
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 84
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ebdf34abccd3c8a0800000000000000
+      internalID: -6285937887686960152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_5
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 77
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 898812bc8111f75b0800000000000000
+      internalID: -5368553432617482088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_6
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 68
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c6acc561bab5e90800000000000000
+      internalID: -7035841880301867883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_7
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 62
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f7f544752814240800000000000000
+      internalID: 4774240391310311188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_8
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 60
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5affa1df74ff9a0800000000000000
+      internalID: -6197155409833253421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_9
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 38
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e2c252be15d4fd0800000000000000
+      internalID: -2356136959662084561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_10
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 37
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e1aaf47021815f0800000000000000
+      internalID: -785858312365531600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_11
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 45
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ae702ae024beee0800000000000000
+      internalID: -1230817442540295611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_12
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 36
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca90dca4ec1907d0800000000000000
+      internalID: -2951796312287175989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_13
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 27
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9007dac2ecbe5f50800000000000000
+      internalID: 6872137763665674397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_14
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 22
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10cd70fa95fec9280800000000000000
+      internalID: -9035083583944401919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_15
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 20
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0d29f9194ccbf60800000000000000
+      internalID: 8051526363558105337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_16
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 17
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fdc05687b59341e0800000000000000
+      internalID: -2214761976271155719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_acc_minibag_17
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 10
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3a0ffeeb327f390800000000000000
+      internalID: -7784714127910329365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_03_ov_sty_acc_minibag_0: 8011298795152352399
+      plat_03_ov_sty_acc_minibag_1: -6442213260610415249
+      plat_03_ov_sty_acc_minibag_10: -785858312365531600
+      plat_03_ov_sty_acc_minibag_11: -1230817442540295611
+      plat_03_ov_sty_acc_minibag_12: -2951796312287175989
+      plat_03_ov_sty_acc_minibag_13: 6872137763665674397
+      plat_03_ov_sty_acc_minibag_14: -9035083583944401919
+      plat_03_ov_sty_acc_minibag_15: 8051526363558105337
+      plat_03_ov_sty_acc_minibag_16: -2214761976271155719
+      plat_03_ov_sty_acc_minibag_17: -7784714127910329365
+      plat_03_ov_sty_acc_minibag_2: -7458717992316537861
+      plat_03_ov_sty_acc_minibag_3: 6281676076413542471
+      plat_03_ov_sty_acc_minibag_4: -6285937887686960152
+      plat_03_ov_sty_acc_minibag_5: -5368553432617482088
+      plat_03_ov_sty_acc_minibag_6: -7035841880301867883
+      plat_03_ov_sty_acc_minibag_7: 4774240391310311188
+      plat_03_ov_sty_acc_minibag_8: -6197155409833253421
+      plat_03_ov_sty_acc_minibag_9: -2356136959662084561
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

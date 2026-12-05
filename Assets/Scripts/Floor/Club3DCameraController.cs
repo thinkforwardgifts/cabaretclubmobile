@@ -13,7 +13,7 @@ namespace CabaretClub.Floor
     public class Club3DCameraController : MonoBehaviour
     {
         public ClubTierConfig tierConfig;
-        public Vector3 leftWingCamPos = new Vector3(-0.15f, 5.55f, -9.65f);
+        public Vector3 leftWingCamPos = new Vector3(-0.15f, 6.20f, -11.50f);
         public Vector3 rightWingCamPos = new Vector3(15.45f, 5.55f, -9.65f);
         public Quaternion gameplayRot = Quaternion.Euler(23.5f, 0f, 0f);
         public bool cinematicShowcase = true;
@@ -74,7 +74,11 @@ namespace CabaretClub.Floor
         private bool wasPinching = false;
         private float lastEmptyTapTime = -10f;
 
+        private Vector3? menuPreviewFocusPos;
+
         public bool IsViewingRightWing => viewingRightWing;
+
+        public void SetMenuPreviewFocus(Vector3? worldPos) => menuPreviewFocusPos = worldPos;
 
         public void PanLeft()  => viewingRightWing = false;
 
@@ -126,10 +130,11 @@ namespace CabaretClub.Floor
                     return;
                 }
 
-                float ot = Time.time * 0.16f;
-                // Keep Management Hub showcase framing the lit booths, Hero Bar, chandeliers & disco ball (never empty floor!)
-                Vector3 oFocus = new Vector3(1.2f + Mathf.Sin(ot * 0.6f) * 1.1f, 1.9f, 2.4f);
-                Vector3 oPos   = new Vector3(0.4f + Mathf.Sin(ot) * 1.8f, 3.85f + Mathf.Sin(ot * 0.5f) * 0.25f, -7.8f + Mathf.Cos(ot) * 0.6f);
+                // Static wide overview of the club floor, or framed on the currently selected Club Upgrade / Centerpiece
+                Vector3 oFocus = menuPreviewFocusPos.HasValue ? menuPreviewFocusPos.Value : new Vector3(0f, 1.60f, 2.0f);
+                Vector3 oPos   = menuPreviewFocusPos.HasValue
+                    ? new Vector3(oFocus.x * 0.65f, Mathf.Clamp(oFocus.y + 2.15f, 2.2f, 5.2f), oFocus.z - 4.4f)
+                    : new Vector3(0f, 4.10f, -8.2f);
                 transform.position = Vector3.Lerp(transform.position, oPos, smooth);
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(oFocus - transform.position), smooth);
                 return;

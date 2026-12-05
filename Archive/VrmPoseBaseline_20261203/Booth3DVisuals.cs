@@ -204,7 +204,7 @@ namespace CabaretClub.Floor
                     bool isDirectRotation = prevHasHostess && !string.IsNullOrEmpty(prevHostessId);
                     if (isDirectRotation)
                     {
-                        // Immediate Yakuza 0 simultaneous rotation: outgoing bows & exits while incoming enters cleanly!
+                        // Immediate Classic Cabaret simultaneous rotation: outgoing bows & exits while incoming enters cleanly!
                         var outgoing = hostessMover;
                         var incoming = EnsureAltHostessMover();
                         if (incoming != null)

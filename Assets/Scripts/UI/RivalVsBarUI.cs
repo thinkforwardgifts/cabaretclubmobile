@@ -6,7 +6,7 @@ using CabaretClub.Core;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// Live Yakuza-style two-sided Tug-of-War VS Bar during Rival League Battles.
+    /// Live cabaret-style two-sided Tug-of-War VS Bar during Rival League Battles.
     /// </summary>
     public class RivalVsBarUI : MonoBehaviour
     {

@@ -268,12 +268,10 @@ namespace CabaretClub.Floor
             var recruit = CabaretClub.Core.RecruitRosterCatalog.FindById(hostess.id);
             if (recruit != null)
             {
-                CabaretClub.Core.StylingSuite3DApplier.ClearInShiftStyling(mover.gameObject);
                 mover.ApplyHostessLook(recruit.fixedDressColor, recruit.fixedHairColor);
             }
             else
             {
-                CabaretClub.Core.StylingSuite3DApplier.ClearInShiftStyling(mover.gameObject);
                 if (!mover.usesBespokeModel)
                 {
                     var (dressCol, hairCol) = GetHostessSignatureColors(hostess.id);

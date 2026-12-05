@@ -1,0 +1,470 @@
+fileFormatVersion: 2
+guid: 1327d3502f01a294780c5425c6de00a0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3116879499760452250
+    second: plat_05_ov_sty_jewel_tiara_0
+  - first:
+      213: -8631387061804703630
+    second: plat_05_ov_sty_jewel_tiara_1
+  - first:
+      213: -5549928690023953316
+    second: plat_05_ov_sty_jewel_tiara_2
+  - first:
+      213: -1175464767398841304
+    second: plat_05_ov_sty_jewel_tiara_3
+  - first:
+      213: 7887814437861985195
+    second: plat_05_ov_sty_jewel_tiara_4
+  - first:
+      213: -9164022461208397934
+    second: plat_05_ov_sty_jewel_tiara_5
+  - first:
+      213: -1449621287561568857
+    second: plat_05_ov_sty_jewel_tiara_6
+  - first:
+      213: -2364965952455817294
+    second: plat_05_ov_sty_jewel_tiara_7
+  - first:
+      213: 6625488783194649042
+    second: plat_05_ov_sty_jewel_tiara_8
+  - first:
+      213: -3865075413523614434
+    second: plat_05_ov_sty_jewel_tiara_9
+  - first:
+      213: 5555704401084746687
+    second: plat_05_ov_sty_jewel_tiara_10
+  - first:
+      213: 3518315295395868823
+    second: plat_05_ov_sty_jewel_tiara_11
+  - first:
+      213: -4872160258253976664
+    second: plat_05_ov_sty_jewel_tiara_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_0
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 441
+        width: 98
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66db411eb9e9eb4d0800000000000000
+      internalID: -3116879499760452250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_1
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 440
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2706a36c237273880800000000000000
+      internalID: -8631387061804703630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_2
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 435
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c8f5ed241baf2b0800000000000000
+      internalID: -5549928690023953316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_3
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 381
+        width: 6
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 824743d9509efafe0800000000000000
+      internalID: -1175464767398841304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_4
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 406
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bab06f69075277d60800000000000000
+      internalID: 7887814437861985195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_5
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 409
+        width: 8
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297f8f5ef1ad2d080800000000000000
+      internalID: -9164022461208397934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_6
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 396
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad5c009e19e1ebe0800000000000000
+      internalID: -1449621287561568857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_7
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 391
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b74af11ff3fd2fd0800000000000000
+      internalID: -2364965952455817294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_8
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 383
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d1f6a9e1f672fb50800000000000000
+      internalID: 6625488783194649042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_9
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 388
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1534d2b36e7c5ac0800000000000000
+      internalID: -3865075413523614434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_10
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 388
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb0bb7a7b3d91d40800000000000000
+      internalID: 5555704401084746687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_11
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 368
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 790f4edce1193d030800000000000000
+      internalID: 3518315295395868823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_05_ov_sty_jewel_tiara_12
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 367
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab0ff51f0c926cb0800000000000000
+      internalID: -4872160258253976664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_05_ov_sty_jewel_tiara_0: -3116879499760452250
+      plat_05_ov_sty_jewel_tiara_1: -8631387061804703630
+      plat_05_ov_sty_jewel_tiara_10: 5555704401084746687
+      plat_05_ov_sty_jewel_tiara_11: 3518315295395868823
+      plat_05_ov_sty_jewel_tiara_12: -4872160258253976664
+      plat_05_ov_sty_jewel_tiara_2: -5549928690023953316
+      plat_05_ov_sty_jewel_tiara_3: -1175464767398841304
+      plat_05_ov_sty_jewel_tiara_4: 7887814437861985195
+      plat_05_ov_sty_jewel_tiara_5: -9164022461208397934
+      plat_05_ov_sty_jewel_tiara_6: -1449621287561568857
+      plat_05_ov_sty_jewel_tiara_7: -2364965952455817294
+      plat_05_ov_sty_jewel_tiara_8: 6625488783194649042
+      plat_05_ov_sty_jewel_tiara_9: -3865075413523614434
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,5 +1,5 @@
 """
-Builds 7 Yakuza 0 studio-grade 3D Characters with custom 3D skeletal animations directly in Blender 5.3
+Builds 7 Classic Cabaret studio-grade 3D Characters with custom 3D skeletal animations directly in Blender 5.3
 using MPFB2 + Official CC0 MakeHuman Asset Packs (100% CC0 Public Domain, zero Sketchfab, zero Mixamo, zero VRoid!):
 
   - Matte tailored wool suits (ZERO wet plastic glare, ZERO blobby cardigans)
@@ -378,7 +378,7 @@ def build_customer_animations(rig):
             set_pose_bone_rot(r, "lowerarm_r", (0.0, 0.0, 18.0), f)
 
     def anim_seated_idle(r):
-        # Reference-matched Yakuza 0 seated customer: relaxed shoulders, hands resting naturally on thighs/knees!
+        # Reference-matched Classic Cabaret seated customer: relaxed shoulders, hands resting naturally on thighs/knees!
         for f, b in ((1, 0.0), (20, 2.0), (40, 0.0)):
             apply_seated_base(r, f, spine_lean=4.0 + b, spread=12.0)
             set_pose_bone_rot(r, "upperarm_l", (-10.0, 26.0, -4.0), f)
@@ -592,4 +592,4 @@ if __name__ == "__main__":
     build_customer_variant("Customer_MPFB_VIP.fbx",    age=0.76, weight=0.64, muscle=0.58, hair_style="slick",     hair_col=(0.50, 0.49, 0.48), suit_col=(0.13, 0.13, 0.15))
     build_customer_variant("Customer_MPFB_Flashy.fbx", age=0.46, weight=0.48, muscle=0.62, hair_style="pompadour", hair_col=(0.14, 0.09, 0.05), suit_col=(0.24, 0.07, 0.14))
     build_customer_variant("Bartender_MPFB.fbx",       age=0.54, weight=0.48, muscle=0.52, hair_style="business",  hair_col=(0.06, 0.05, 0.04), suit_col=(0.08, 0.06, 0.07), is_bartender=True)
-    print("ALL 7 Yakuza-grade CC0 MakeHuman MPFB2 3D characters exported cleanly!")
+    print("ALL 7 cabaret-grade CC0 MakeHuman MPFB2 3D characters exported cleanly!")

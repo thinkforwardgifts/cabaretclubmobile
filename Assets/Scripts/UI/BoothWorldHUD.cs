@@ -18,7 +18,6 @@ namespace CabaretClub.UI
     {
         public TableController table;
         public HostessBenchUI benchUI;
-        public TableUI tableUI;
         public GameObject hudPanelRoot;
 
         [Header("Classic Cabaret 2-Slot Visual References")]

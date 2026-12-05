@@ -515,7 +515,6 @@ namespace CabaretClub.Editor
             var gm = gmObj.AddComponent<ClubGameManager>();
             gm.tierConfig = tierConfig;
             gm.progression = gmObj.AddComponent<ClubProgressionManager>();
-            gmObj.AddComponent<SpecialTrainingManager>();
             gmObj.AddComponent<AudioSource>();
             gmObj.AddComponent<MusicManager>();
             gmObj.AddComponent<HostessVoiceManager>();
@@ -617,7 +616,6 @@ namespace CabaretClub.Editor
             var fullUI = gmObj.AddComponent<CabaretFullUIManager>();
             fullUI.gameManager = gm;
             fullUI.progression = gm.progression;
-            fullUI.trainingManager = gmObj.GetComponent<SpecialTrainingManager>();
             fullUI.adAndIap = ads;
             fullUI.trainingCamera = trainCam;
 
@@ -1421,9 +1419,6 @@ namespace CabaretClub.Editor
                 boothDrag.signalPopup = signalPopup;
                 boothDrag.checkoutPopup = checkoutPopup;
 
-                var tui = boothObj.AddComponent<TableUI>();
-                tui.floatingCashText = CreateText(wPanel.transform, "Cash", "+¥0", 24, new Color(1f, 0.84f, 0f), new Vector2(0.05f, 1.05f), new Vector2(0.95f, 1.38f));
-                tui.floatingCashText.gameObject.SetActive(false);
                 wPanel.SetActive(false); // Hidden by default until gameplay shift begins (never floats on TitleScreen!)
 
                 // Left Square Slot (Table # badge + Hostess Portrait or "Open")
@@ -1462,7 +1457,6 @@ namespace CabaretClub.Editor
                 var whud = whudObj.AddComponent<BoothWorldHUD>();
                 whud.table = tc;
                 whud.benchUI = bench;
-                whud.tableUI = tui;
                 whud.hudPanelRoot = wPanel;
                 whud.worldAnchor = boothObj.transform;
                 whud.useScreenSpaceOverlay = true;
@@ -2026,23 +2020,6 @@ namespace CabaretClub.Editor
             tmp.fontStyle = FontStyles.Bold;
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.rectTransform.sizeDelta = new Vector2(7.4f, 1.2f);
-        }
-        private static WorldButton3D Create3DPlaque(Transform p, string n, string label, Vector3 pos, Vector3 size, Color bodyCol, Color textCol)
-        {
-            var root = new GameObject(n);
-            root.transform.SetParent(p, false);
-            root.transform.localPosition = pos;
-            root.transform.localRotation = Quaternion.Euler(24f, 0f, 0f);
-            var body = CreateBox(root.transform, "PlaqueBody", Vector3.zero, size, bodyCol, metallic: 0.35f, smoothness: 0.65f, emission: 0.18f);
-            Object.DestroyImmediate(body.GetComponent<Collider>());
-            var rim = CreateBox(root.transform, "PlaqueGoldRim", new Vector3(0f, 0f, 0.02f), new Vector3(size.x + 0.12f, size.y + 0.12f, size.z * 0.7f), new Color(1f, 0.84f, 0.2f), metallic: 0.92f, smoothness: 0.82f, emission: 0.35f);
-            Object.DestroyImmediate(rim.GetComponent<Collider>());
-            CreateWorldText(root.transform, "Label", label, new Vector3(0f, 0f, -size.z * 0.6f), label.Length > 12 ? 1.45f : 2.2f, textCol);
-            var col = root.AddComponent<BoxCollider>();
-            col.size = new Vector3(size.x + 0.2f, size.y + 0.2f, 0.3f);
-            var wb = root.AddComponent<WorldButton3D>();
-            wb.glowTarget = body.GetComponent<Renderer>();
-            return wb;
         }
 
         private static void ApplyAnimeToonShader(GameObject root)

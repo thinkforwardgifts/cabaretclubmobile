@@ -24,7 +24,7 @@
 | **4** | **Restyle Environment Materials & Surfaces** | Replace high-frequency realistic normal maps and noisy PBR textures on floor carpet, walls, wood trim, and booth velvet with clean, stylized anime painted/cel-friendly surfaces — **keeping exact room geometry and 12-booth layout intact**. | Pending |
 | **5** | **Update Props & Furniture Readability** | Restyle booth tables, champagne sets, lamps, trophy case, bar bottles, and Dressing Room props with clean anime silhouette contrast, simplified speculars, and matching toon shading. | Pending |
 | **6** | **Convert UI to Match Anime Direction** | Refresh HUD frames, booth world badges, hostess portrait cards (rendered from the new VRoid bases), hand-signal popups, and office menus into a sleek modern anime cabaret aesthetic. | Pending |
-| **7** | **Full Hand Signals & Animations on VRM Rigs** | Polish `CabaretVrmPoseDriver.cs` (and optional Unity Humanoid animation clips) for all 6 Yakuza-style hand signals, walking, seated idle/chat, Fever cheering, rowdy gestures, and VRM facial expression blendshapes (`Joy`, `Blink`, `Sorrow`, `Angry`, `Fun`). | Pending (Baseline driver live) |
+| **7** | **Full Hand Signals & Animations on VRM Rigs** | Polish `CabaretVrmPoseDriver.cs` (and optional Unity Humanoid animation clips) for all 6 cabaret-style hand signals, walking, seated idle/chat, Fever cheering, rowdy gestures, and VRM facial expression blendshapes (`Joy`, `Blink`, `Sorrow`, `Angry`, `Fun`). | Pending (Baseline driver live) |
 | **8** | **Final Cohesion & Roster Expansion Pass** | Once the 2 Hero Benchmarks + club cohesion are 100% locked, duplicate the uniform VRoid bases into the full hostess & customer cast, verify mobile FPS/memory, and lock final build. | Pending |
 
 ---

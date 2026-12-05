@@ -12,10 +12,10 @@ namespace CabaretClub.Editor
             "Assets/Models/Customers/Hero_Customer_Businessman.glb"
         };
         public static readonly string[] HostessFbxPaths = {
-            "Assets/Models/Hostesses/Hero_Hostess_Sakura.glb"
+            "Assets/Resources/HostessModels/Hostess_Plat_01.glb"
         };
         public const string CustomerFbxPath  = "Assets/Models/Customers/Hero_Customer_Businessman.glb";
-        public const string HostessFbxPath   = "Assets/Models/Hostesses/Hero_Hostess_Sakura.glb";
+        public const string HostessFbxPath   = "Assets/Resources/HostessModels/Hostess_Plat_01.glb";
         public const string BartenderFbxPath = "Assets/Models/Customers/Hero_Customer_Businessman.glb";
         public const string WaiterFbxPath    = "Assets/Models/Customers/Hero_Customer_Businessman.glb";
         public const string BouncerFbxPath   = "Assets/Models/Customers/Hero_Customer_Businessman.glb";

@@ -1,0 +1,418 @@
+fileFormatVersion: 2
+guid: 2d9a43ac83336de44973e9744b7a7459
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8227769837300187198
+    second: plat_02_sty_dress_champagne_0
+  - first:
+      213: 3690049574304040096
+    second: plat_02_sty_dress_champagne_1
+  - first:
+      213: 5341393342731133753
+    second: plat_02_sty_dress_champagne_2
+  - first:
+      213: -6590539248814789335
+    second: plat_02_sty_dress_champagne_3
+  - first:
+      213: 2232621212463654167
+    second: plat_02_sty_dress_champagne_4
+  - first:
+      213: -8464707529770491511
+    second: plat_02_sty_dress_champagne_5
+  - first:
+      213: -6780341485019906373
+    second: plat_02_sty_dress_champagne_6
+  - first:
+      213: 2080438253046516035
+    second: plat_02_sty_dress_champagne_7
+  - first:
+      213: -3422958496992636975
+    second: plat_02_sty_dress_champagne_8
+  - first:
+      213: 5330852970179464281
+    second: plat_02_sty_dress_champagne_9
+  - first:
+      213: -2694445334055452764
+    second: plat_02_sty_dress_champagne_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_0
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 440
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3083fd0319ee2270800000000000000
+      internalID: 8227769837300187198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_1
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 446
+        width: 36
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a449ff7980b53330800000000000000
+      internalID: 3690049574304040096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_2
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 466
+        width: 27
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 933202ff1f0702a40800000000000000
+      internalID: 5341393342731133753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_3
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 461
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92def1ca873b984a0800000000000000
+      internalID: -6590539248814789335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_4
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 417
+        width: 8
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 715e5eee92ddbfe10800000000000000
+      internalID: 2232621212463654167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_5
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 435
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 981a4708951578a80800000000000000
+      internalID: -8464707529770491511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_6
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 438
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe3b89d75367e1a0800000000000000
+      internalID: -6780341485019906373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_7
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 435
+        width: 8
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349c8f981933fdc10800000000000000
+      internalID: 2080438253046516035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_8
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 417
+        width: 7
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df49d1f1653f70d0800000000000000
+      internalID: -3422958496992636975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_9
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 317
+        height: 427
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c0265488efaf940800000000000000
+      internalID: 5330852970179464281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_champagne_10
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 414
+        width: 29
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4af7ae49e386b9ad0800000000000000
+      internalID: -2694445334055452764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_02_sty_dress_champagne_0: 8227769837300187198
+      plat_02_sty_dress_champagne_1: 3690049574304040096
+      plat_02_sty_dress_champagne_10: -2694445334055452764
+      plat_02_sty_dress_champagne_2: 5341393342731133753
+      plat_02_sty_dress_champagne_3: -6590539248814789335
+      plat_02_sty_dress_champagne_4: 2232621212463654167
+      plat_02_sty_dress_champagne_5: -8464707529770491511
+      plat_02_sty_dress_champagne_6: -6780341485019906373
+      plat_02_sty_dress_champagne_7: 2080438253046516035
+      plat_02_sty_dress_champagne_8: -3422958496992636975
+      plat_02_sty_dress_champagne_9: 5330852970179464281
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

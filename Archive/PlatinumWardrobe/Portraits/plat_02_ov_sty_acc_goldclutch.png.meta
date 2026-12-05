@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: 077802027daa03b478a257f25dbfcb60
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8138350782152749185
+    second: plat_02_ov_sty_acc_goldclutch_0
+  - first:
+      213: 677834235979853207
+    second: plat_02_ov_sty_acc_goldclutch_1
+  - first:
+      213: 1574058429332204961
+    second: plat_02_ov_sty_acc_goldclutch_2
+  - first:
+      213: -6982863288302412319
+    second: plat_02_ov_sty_acc_goldclutch_3
+  - first:
+      213: -8934219745278432191
+    second: plat_02_ov_sty_acc_goldclutch_4
+  - first:
+      213: 8686305613529318624
+    second: plat_02_ov_sty_acc_goldclutch_5
+  - first:
+      213: -2014016482577633410
+    second: plat_02_ov_sty_acc_goldclutch_6
+  - first:
+      213: -8532324144178174632
+    second: plat_02_ov_sty_acc_goldclutch_7
+  - first:
+      213: -3664123758532876613
+    second: plat_02_ov_sty_acc_goldclutch_8
+  - first:
+      213: 8486125018930935642
+    second: plat_02_ov_sty_acc_goldclutch_9
+  - first:
+      213: -375490509815649227
+    second: plat_02_ov_sty_acc_goldclutch_10
+  - first:
+      213: 7627670630669856512
+    second: plat_02_ov_sty_acc_goldclutch_11
+  - first:
+      213: -5736335974799896918
+    second: plat_02_ov_sty_acc_goldclutch_12
+  - first:
+      213: 4100224117547058773
+    second: plat_02_ov_sty_acc_goldclutch_13
+  - first:
+      213: -2589926056715758365
+    second: plat_02_ov_sty_acc_goldclutch_14
+  - first:
+      213: 5798519935993491699
+    second: plat_02_ov_sty_acc_goldclutch_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_0
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 154
+        width: 11
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f434c1515ce0f80800000000000000
+      internalID: -8138350782152749185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_1
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 114
+        width: 42
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79d6d2475a6286900800000000000000
+      internalID: 677834235979853207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_2
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 145
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad2e004dcd28d510800000000000000
+      internalID: 1574058429332204961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_3
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 111
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ed5e9906d2e71f90800000000000000
+      internalID: -6982863288302412319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_4
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 111
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ce5692a76430480800000000000000
+      internalID: -8934219745278432191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_5
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 113
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e485e8fee4fb8870800000000000000
+      internalID: 8686305613529318624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_6
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 85
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fad280ea6cc04e0800000000000000
+      internalID: -2014016482577633410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_7
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 104
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85565c5a568179980800000000000000
+      internalID: -8532324144178174632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_8
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 92
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6249fdada662dc0800000000000000
+      internalID: -3664123758532876613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_9
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 75
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57fee84eb5c4c570800000000000000
+      internalID: 8486125018930935642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_10
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 47
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c68e9ee5df9caf0800000000000000
+      internalID: -375490509815649227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_11
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 60
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00fa1c4860eead960800000000000000
+      internalID: 7627670630669856512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_12
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 29
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae02c5c2d07460b0800000000000000
+      internalID: -5736335974799896918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_13
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556c1e96c1ce6e830800000000000000
+      internalID: 4100224117547058773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_14
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 21
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4dde239fbbe0cd0800000000000000
+      internalID: -2589926056715758365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_ov_sty_acc_goldclutch_15
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 20
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f0b9efe82b787050800000000000000
+      internalID: 5798519935993491699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_02_ov_sty_acc_goldclutch_0: -8138350782152749185
+      plat_02_ov_sty_acc_goldclutch_1: 677834235979853207
+      plat_02_ov_sty_acc_goldclutch_10: -375490509815649227
+      plat_02_ov_sty_acc_goldclutch_11: 7627670630669856512
+      plat_02_ov_sty_acc_goldclutch_12: -5736335974799896918
+      plat_02_ov_sty_acc_goldclutch_13: 4100224117547058773
+      plat_02_ov_sty_acc_goldclutch_14: -2589926056715758365
+      plat_02_ov_sty_acc_goldclutch_15: 5798519935993491699
+      plat_02_ov_sty_acc_goldclutch_2: 1574058429332204961
+      plat_02_ov_sty_acc_goldclutch_3: -6982863288302412319
+      plat_02_ov_sty_acc_goldclutch_4: -8934219745278432191
+      plat_02_ov_sty_acc_goldclutch_5: 8686305613529318624
+      plat_02_ov_sty_acc_goldclutch_6: -2014016482577633410
+      plat_02_ov_sty_acc_goldclutch_7: -8532324144178174632
+      plat_02_ov_sty_acc_goldclutch_8: -3664123758532876613
+      plat_02_ov_sty_acc_goldclutch_9: 8486125018930935642
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

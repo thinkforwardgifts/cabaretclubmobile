@@ -2,7 +2,7 @@
 Phase 1-3 Workbench: Preparation (Metric, real-world scale), Adult Proportions, and
 Head & Face Sculpting (Highest Priority) — Front, 3/4, and Side neutral-lighting turnarounds!
 
-Do NOT proceed to Phases 4-12 until BOTH faces read unmistakably as Yakuza 0 / Kiwami in neutral lighting.
+Do NOT proceed to Phases 4-12 until BOTH faces read unmistakably as Classic Cabaret / Kiwami in neutral lighting.
 """
 import math
 import os

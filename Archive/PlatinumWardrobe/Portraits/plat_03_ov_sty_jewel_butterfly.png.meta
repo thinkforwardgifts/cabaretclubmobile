@@ -1,0 +1,392 @@
+fileFormatVersion: 2
+guid: 4973e4f4ad6ce3547a911420449e7fce
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3770663314471337969
+    second: plat_03_ov_sty_jewel_butterfly_0
+  - first:
+      213: 4791420367126235639
+    second: plat_03_ov_sty_jewel_butterfly_1
+  - first:
+      213: -1810443669704753022
+    second: plat_03_ov_sty_jewel_butterfly_2
+  - first:
+      213: -3811189618036577593
+    second: plat_03_ov_sty_jewel_butterfly_3
+  - first:
+      213: -4773246159255343346
+    second: plat_03_ov_sty_jewel_butterfly_4
+  - first:
+      213: 7515065520495201560
+    second: plat_03_ov_sty_jewel_butterfly_5
+  - first:
+      213: -3160688223059666547
+    second: plat_03_ov_sty_jewel_butterfly_6
+  - first:
+      213: 745601307654899281
+    second: plat_03_ov_sty_jewel_butterfly_7
+  - first:
+      213: -5626577163984695116
+    second: plat_03_ov_sty_jewel_butterfly_8
+  - first:
+      213: -5000343836903587249
+    second: plat_03_ov_sty_jewel_butterfly_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_butterfly_0
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 462
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00c65d71b9ebabc0800000000000000
+      internalID: -3770663314471337969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_butterfly_1
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 460
+        width: 26
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f98128107b8e7240800000000000000
+      internalID: 4791420367126235639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_butterfly_2
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 444
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 280c465131300e6e0800000000000000
+      internalID: -1810443669704753022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_butterfly_3
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 353
+        width: 64
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cae5452c3feb1bc0800000000000000
+      internalID: -3811189618036577593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_butterfly_4
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 416
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0f661c68e502cdb0800000000000000
+      internalID: -4773246159255343346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_butterfly_5
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 394
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d07ec3640ea4860800000000000000
+      internalID: 7515065520495201560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_butterfly_6
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 338
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8994c2aecaf224d0800000000000000
+      internalID: -3160688223059666547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_butterfly_7
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 335
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15646de5078e85a00800000000000000
+      internalID: 745601307654899281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_butterfly_8
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 326
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b01e5751e16ae1b0800000000000000
+      internalID: -5626577163984695116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_03_ov_sty_jewel_butterfly_9
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 330
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f424c86f5c53b9ab0800000000000000
+      internalID: -5000343836903587249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_03_ov_sty_jewel_butterfly_0: -3770663314471337969
+      plat_03_ov_sty_jewel_butterfly_1: 4791420367126235639
+      plat_03_ov_sty_jewel_butterfly_2: -1810443669704753022
+      plat_03_ov_sty_jewel_butterfly_3: -3811189618036577593
+      plat_03_ov_sty_jewel_butterfly_4: -4773246159255343346
+      plat_03_ov_sty_jewel_butterfly_5: 7515065520495201560
+      plat_03_ov_sty_jewel_butterfly_6: -3160688223059666547
+      plat_03_ov_sty_jewel_butterfly_7: 745601307654899281
+      plat_03_ov_sty_jewel_butterfly_8: -5626577163984695116
+      plat_03_ov_sty_jewel_butterfly_9: -5000343836903587249
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

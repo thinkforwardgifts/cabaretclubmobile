@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: 0855229bf60ed9447a300b009ba8d8d3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5075549805991996732
+    second: plat_02_sty_dress_velvet_0
+  - first:
+      213: 1051072032783039912
+    second: plat_02_sty_dress_velvet_1
+  - first:
+      213: 6344878019672645579
+    second: plat_02_sty_dress_velvet_2
+  - first:
+      213: 7880959875299945742
+    second: plat_02_sty_dress_velvet_3
+  - first:
+      213: 5780900365041279203
+    second: plat_02_sty_dress_velvet_4
+  - first:
+      213: 7430552311941519102
+    second: plat_02_sty_dress_velvet_5
+  - first:
+      213: 442760273445483210
+    second: plat_02_sty_dress_velvet_6
+  - first:
+      213: 5675325465552592535
+    second: plat_02_sty_dress_velvet_7
+  - first:
+      213: 539330261401981395
+    second: plat_02_sty_dress_velvet_8
+  - first:
+      213: 3673707006251225554
+    second: plat_02_sty_dress_velvet_9
+  - first:
+      213: -6900008930490781246
+    second: plat_02_sty_dress_velvet_10
+  - first:
+      213: -6550918977876815425
+    second: plat_02_sty_dress_velvet_11
+  - first:
+      213: 2145066160883558495
+    second: plat_02_sty_dress_velvet_12
+  - first:
+      213: 987826703216895373
+    second: plat_02_sty_dress_velvet_13
+  - first:
+      213: 7595708982788419447
+    second: plat_02_sty_dress_velvet_14
+  - first:
+      213: 5607419451811286931
+    second: plat_02_sty_dress_velvet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_0
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 452
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c25b06c7560099b0800000000000000
+      internalID: -5075549805991996732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_1
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 446
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ad716be178269e00800000000000000
+      internalID: 1051072032783039912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_2
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 464
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf95c931f88d0850800000000000000
+      internalID: 6344878019672645579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_3
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 466
+        width: 26
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d2c50604bce5d60800000000000000
+      internalID: 7880959875299945742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_4
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 461
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e02634e042e93050800000000000000
+      internalID: 5780900365041279203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_5
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 418
+        width: 8
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef65b3e75ff9e1760800000000000000
+      internalID: 7430552311941519102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_6
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 434
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac27f537f10052600800000000000000
+      internalID: 442760273445483210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_7
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 437
+        width: 10
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e9df6117ec2ce40800000000000000
+      internalID: 5675325465552592535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_8
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 438
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d1db77e3061c7700800000000000000
+      internalID: 539330261401981395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_9
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 434
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d1d77cde01abf230800000000000000
+      internalID: 3673707006251225554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_10
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 417
+        width: 7
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1f21f7f6e3e30a0800000000000000
+      internalID: -6900008930490781246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_11
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 411
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1994bd5e57615a0800000000000000
+      internalID: -6550918977876815425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_12
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 390
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f58ec2bee4ec4cd10800000000000000
+      internalID: 2145066160883558495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_13
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 370
+        width: 69
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8563e0272775bd00800000000000000
+      internalID: 987826703216895373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_14
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 396
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fe8587311696960800000000000000
+      internalID: 7595708982788419447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: plat_02_sty_dress_velvet_15
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 317
+        height: 410
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fc3d3384e81dd40800000000000000
+      internalID: 5607419451811286931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      plat_02_sty_dress_velvet_0: -5075549805991996732
+      plat_02_sty_dress_velvet_1: 1051072032783039912
+      plat_02_sty_dress_velvet_10: -6900008930490781246
+      plat_02_sty_dress_velvet_11: -6550918977876815425
+      plat_02_sty_dress_velvet_12: 2145066160883558495
+      plat_02_sty_dress_velvet_13: 987826703216895373
+      plat_02_sty_dress_velvet_14: 7595708982788419447
+      plat_02_sty_dress_velvet_15: 5607419451811286931
+      plat_02_sty_dress_velvet_2: 6344878019672645579
+      plat_02_sty_dress_velvet_3: 7880959875299945742
+      plat_02_sty_dress_velvet_4: 5780900365041279203
+      plat_02_sty_dress_velvet_5: 7430552311941519102
+      plat_02_sty_dress_velvet_6: 442760273445483210
+      plat_02_sty_dress_velvet_7: 5675325465552592535
+      plat_02_sty_dress_velvet_8: 539330261401981395
+      plat_02_sty_dress_velvet_9: 3673707006251225554
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

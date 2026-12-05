@@ -148,7 +148,7 @@ def main():
     make_carpet_textures()
     make_wood_textures()
 
-    # Studio Yakuza-style 256x256 9-slice UI sprites (thick metallic gold frames + deep crimson velvet)
+    # Studio cabaret-style 256x256 9-slice UI sprites (thick metallic gold frames + deep crimson velvet)
     make_rounded_ui("Panel_Glass.png", (256, 256), 28, (30, 10, 18, 240), (14, 5, 10, 246), (255, 215, 64, 245), border_w=5)
     make_rounded_ui("Card_Velvet.png", (256, 256), 24, (118, 14, 38, 242), (52, 6, 18, 246), (255, 215, 64, 235), border_w=4)
     make_rounded_ui("Btn_NeonPink.png", (256, 128), 22, (255, 45, 95, 255), (168, 12, 48, 255), (255, 215, 85, 255), border_w=4)

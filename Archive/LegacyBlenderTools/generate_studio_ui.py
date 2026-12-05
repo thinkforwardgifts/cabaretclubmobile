@@ -19,7 +19,7 @@ def make_selected_row(filename, size=(128, 64)):
     arr = np.zeros((h, w, 4), dtype=np.uint8)
     for y in range(h):
         t = y / max(1, h - 1)
-        # Rich Yakuza 0 magenta-crimson gradient
+        # Rich Classic Cabaret magenta-crimson gradient
         arr[y, :, 0] = int(215 * (1 - t) + 135 * t)
         arr[y, :, 1] = int(24 * (1 - t) + 12 * t)
         arr[y, :, 2] = int(115 * (1 - t) + 75 * t)

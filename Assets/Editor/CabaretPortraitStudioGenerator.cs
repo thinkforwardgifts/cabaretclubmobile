@@ -81,7 +81,7 @@ namespace CabaretClub.Editor
                 return;
             }
 
-            var hostessPrefab = LoadModelPrefab("Assets/Models/Hostesses/Hero_Hostess_Sakura.glb");
+            var hostessPrefab = LoadModelPrefab("Assets/Resources/HostessModels/Hostess_Plat_01.glb");
             var customerPrefab = LoadModelPrefab("Assets/Models/Customers/Hero_Customer_Businessman.glb");
             var toonShader = Shader.Find("CabaretClub/URP/AnimeToon");
 

@@ -79,7 +79,7 @@ def build_staff(filename, is_bouncer=False):
                            roughness=0.24, specular=0.50, metallic=0.05)
 
     if is_bouncer:
-        # REAL CC0 sculpted MakeHuman glasses tinted dark for Yakuza security shades!
+        # REAL CC0 sculpted MakeHuman glasses tinted dark for cabaret security shades!
         mpfb_base.attach_asset(bm_obj, "spamrakuen_sagerfrogs_glasses_01.mhclo", subdir="clothes", asset_type="Clothes",
                                rename="Prop_BouncerShades", tint_rgb=(0.05, 0.05, 0.07), tex_tag="Bouncer_shades",
                                solid_satin=True, roughness=0.10, specular=0.80, metallic=0.40)
@@ -115,4 +115,4 @@ def build_staff(filename, is_bouncer=False):
 if __name__ == "__main__":
     build_staff("Waiter_MPFB.fbx", is_bouncer=False)
     build_staff("Bouncer_MPFB.fbx", is_bouncer=True)
-    print("Exported Yakuza-grade Tuxedo Host & Security Bouncer!")
+    print("Exported cabaret-grade Tuxedo Host & Security Bouncer!")

@@ -66,6 +66,28 @@ namespace CabaretClub.Core
         public int targetRevenue;
         public int winBonus;
         public bool defeated;
+        public int regionFans;
+        public int bossUnlockFans;
+        public string[] ladderClubs;
+        public string storyIntro;
+        public string storyVictory;
+    }
+
+    [Serializable]
+    public class DistrictBusiness
+    {
+        public string id;
+        public string regionId;
+        public string businessName;
+        public string category;
+        public string description;
+        public int partnerCost;
+        public int fansGain;
+        public int awarenessGainPct;
+        public int passiveFansPerShift;
+        public float mapX; // 0.12 .. 0.88 normalized map position
+        public float mapY; // 0.15 .. 0.85 normalized map position
+        public bool partnered;
     }
 
     [Serializable]
