@@ -227,7 +227,7 @@ namespace CabaretClub.UI
             if (portraitImg == null || portraitImg.transform.parent == null) return;
             RectTransform prt = portraitImg.rectTransform;
             Transform hostParent = prt.parent;
-            int pid = prt.GetInstanceID();
+            int pid = System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(prt);
             string frameName = $"PortraitFrame_{pid}";
             string crestName = $"RankCrest_{pid}";
             Color frameTint = Color.Lerp(Color.white, rCol, 0.35f);
