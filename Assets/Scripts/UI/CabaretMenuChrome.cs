@@ -235,7 +235,9 @@ namespace CabaretClub.UI
                 GameObject fGo = fTf != null ? fTf.gameObject : new GameObject("PortraitFrame", typeof(RectTransform), typeof(Image));
                 if (fTf == null) fGo.transform.SetParent(pt, false);
                 var frt = fGo.GetComponent<RectTransform>();
-                frt.anchorMin = Vector2.zero; frt.anchorMax = Vector2.one;
+                // Expand frame slightly beyond portrait bounds so every character sits neatly inside the filigree window
+                frt.anchorMin = new Vector2(-0.08f, -0.06f);
+                frt.anchorMax = new Vector2(1.08f, 1.06f);
                 frt.offsetMin = Vector2.zero; frt.offsetMax = Vector2.zero;
                 var fImg = fGo.GetComponent<Image>();
                 fImg.sprite = frameSp;
