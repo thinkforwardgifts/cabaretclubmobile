@@ -666,16 +666,16 @@ namespace CabaretClub.UI
             var mapPanel   = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Map",     0.035f, 0.640f, $"{cur.leagueTitle} — STREET MAP");
             var detailPanel = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_BizInfo", 0.648f, 0.965f, "BUSINESS PARTNERSHIP");
 
-            // Header stats strip above the map
+            // Header stats strip above the map (clean gap below header underline)
             CabaretMenuChrome.MakeTMP(mapPanel,
                 $"<b>Awareness:</b> <color=#00E5FF>{aware}%</color>   ·   <b>Passive Fans:</b> <color=#66FF99>+{passiveFans}/shift</color>   ·   <b>Cash:</b> <color=#FFD766>¥{progression.clubCash:N0}</color>",
-                15, Color.white, new Vector2(0.04f, 0.852f), new Vector2(0.96f, 0.902f), TextAlignmentOptions.MidlineLeft);
+                15, Color.white, new Vector2(0.04f, 0.835f), new Vector2(0.96f, 0.880f), TextAlignmentOptions.MidlineLeft);
 
             // GTA 6-style dark-neon vector street map container
             var mapObj = new GameObject("VectorStreetMap", typeof(RectTransform));
             mapObj.transform.SetParent(mapPanel, false);
             var mRt = mapObj.GetComponent<RectTransform>();
-            mRt.anchorMin = new Vector2(0.04f, 0.05f); mRt.anchorMax = new Vector2(0.96f, 0.845f);
+            mRt.anchorMin = new Vector2(0.04f, 0.05f); mRt.anchorMax = new Vector2(0.96f, 0.825f);
             mRt.offsetMin = Vector2.zero; mRt.offsetMax = Vector2.zero;
             var mapGraphic = mapObj.AddComponent<TokyoRegionMapGraphic>();
             mapGraphic.SetRegion(cur.id);
@@ -734,7 +734,7 @@ namespace CabaretClub.UI
                 $"<b>Immediate Fans:</b> <color=#66FF99>+{sel.fansGain} Region Fans</color>\n" +
                 $"<b>Awareness Boost:</b> <color=#00E5FF>+{sel.awarenessGainPct}%</color>\n" +
                 $"<b>Passive Boost:</b> <color=#66FF99>+{sel.passiveFansPerShift} Fans / Shift</color>",
-                16, Color.white, new Vector2(0.06f, 0.28f), new Vector2(0.94f, 0.87f), TextAlignmentOptions.TopLeft);
+                16, Color.white, new Vector2(0.06f, 0.28f), new Vector2(0.94f, 0.855f), TextAlignmentOptions.TopLeft);
             bizDetailTmp.enableAutoSizing = true;
             bizDetailTmp.fontSizeMin = 13f;
             bizDetailTmp.fontSizeMax = 17f;
