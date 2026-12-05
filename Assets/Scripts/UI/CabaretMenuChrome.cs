@@ -223,9 +223,25 @@ namespace CabaretClub.UI
         public static void ApplyFrameAndCrest(Image portraitImg, HostessData h)
         {
             if (portraitImg == null) return;
+            if (h == null)
+            {
+                HideFrameAndCrest(portraitImg);
+                return;
+            }
             string code = GetRarityCode(h);
-            Color rCol = h != null ? GetRarityColor(code) : Color.white;
+            Color rCol = GetRarityColor(code);
             ApplyFrameAndCrest(portraitImg, code, rCol);
+        }
+
+        public static void HideFrameAndCrest(Image portraitImg)
+        {
+            if (portraitImg == null || portraitImg.transform.parent == null) return;
+            Transform hostParent = portraitImg.transform.parent;
+            int pid = System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(portraitImg.rectTransform);
+            var fTf = hostParent.Find($"PortraitFrame_{pid}");
+            if (fTf != null) fTf.gameObject.SetActive(false);
+            var cTf = hostParent.Find($"RankCrest_{pid}");
+            if (cTf != null) cTf.gameObject.SetActive(false);
         }
 
         public static void ApplyFrameAndCrest(Image portraitImg, string rarityCode, Color rCol)
@@ -258,6 +274,7 @@ namespace CabaretClub.UI
                 }
                 var fImg = fGo.GetComponent<Image>();
                 fImg.sprite = frameSp;
+                fGo.SetActive(true);
                 fImg.color = frameTint;
                 fImg.preserveAspect = false;
                 fImg.raycastTarget = false;
@@ -307,6 +324,7 @@ namespace CabaretClub.UI
                 }
                 var cImg = cGo.GetComponent<Image>();
                 cImg.sprite = crestSp;
+                cGo.SetActive(true);
                 cImg.color = Color.white;
                 cImg.preserveAspect = true;
                 cImg.raycastTarget = false;

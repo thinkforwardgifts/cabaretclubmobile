@@ -473,9 +473,10 @@ namespace CabaretClub.UI
                         ShowFloatingBonus($"⇄ {table.assignedHostess.displayName} {mark}", col);
                     }
                 }
-                else if (!hasHostess)
+                else if (!hasHostess && !string.IsNullOrEmpty(lastPortraitId))
                 {
                     lastPortraitId = null;
+                    CabaretMenuChrome.HideFrameAndCrest(hostessPortrait);
                 }
                 if (swapPunchTimer > 0f)
                 {
