@@ -162,6 +162,52 @@ namespace CabaretClub.UI
             return (new Color(0.30f, 0.92f, 0.36f), "RESTED");
         }
 
+        public static Sprite GetRankBadgeSprite(string rarityCode)
+        {
+            string c = string.IsNullOrEmpty(rarityCode) ? "B" : rarityCode.Trim().ToUpperInvariant();
+            if (c != "P" && c != "G" && c != "S" && c != "B") c = "B";
+            return Resources.Load<Sprite>($"UI/Icons/Rank_Badge_{c}");
+        }
+
+        public static Sprite GetPortraitFrameSprite() => Resources.Load<Sprite>("UI/Icons/Portrait_Frame_Cabaret");
+
+        public static void AddRankBadge(Transform parent, string rarityCode, Color fallbackCol, Vector2 min, Vector2 max)
+        {
+            var sp = GetRankBadgeSprite(rarityCode);
+            if (sp != null)
+            {
+                var go = new GameObject($"RankBadge_{rarityCode}", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(parent, false);
+                var rt = go.GetComponent<RectTransform>();
+                rt.anchorMin = min; rt.anchorMax = max;
+                rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+                var img = go.GetComponent<Image>();
+                img.sprite = sp;
+                img.preserveAspect = true;
+                img.raycastTarget = false;
+            }
+            else
+            {
+                MakeTMP(parent, $"<b>{rarityCode}</b>", 15, fallbackCol, min, max, TextAlignmentOptions.TopLeft);
+            }
+        }
+
+        public static void AddPortraitFrame(Transform parent, Color tint, Vector2 min, Vector2 max)
+        {
+            var sp = GetPortraitFrameSprite();
+            if (sp == null) return;
+            var go = new GameObject("PortraitFrame", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = min; rt.anchorMax = max;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            var img = go.GetComponent<Image>();
+            img.sprite = sp;
+            img.color = tint;
+            img.preserveAspect = false;
+            img.raycastTarget = false;
+        }
+
         public static Sprite GetLookIconSprite(int val, bool allowStar = true)
         {
             string path = (allowStar && val >= 90) ? "UI/Icons/Match_Star"
@@ -304,22 +350,24 @@ namespace CabaretClub.UI
             string rCode = GetRarityCode(h);
             Color rCol = GetRarityColor(rCode);
 
-            // Header row: Name · Tier · Lv | Condition (% HP)
-            MakeTMP(parent, $"<b>{h.displayName}</b>  <color=#{ColorUtility.ToHtmlStringRGB(rCol)}>{rCode}</color> · Lv.{h.level}  <color=#FFD766>¥{h.hourlyWage:N0}</color>",
-                16, Color.white, new Vector2(0.03f, 0.78f), new Vector2(0.62f, 0.96f), TextAlignmentOptions.MidlineLeft);
+            // Header row: Rank Badge + Name · Lv · Wage | Condition (% HP)
+            AddRankBadge(parent, rCode, rCol, new Vector2(0.025f, 0.785f), new Vector2(0.075f, 0.955f));
+            MakeTMP(parent, $"<b>{h.displayName}</b>  · Lv.{h.level}  <color=#FFD766>¥{h.hourlyWage:N0}</color>",
+                16, Color.white, new Vector2(0.085f, 0.78f), new Vector2(0.62f, 0.96f), TextAlignmentOptions.MidlineLeft);
             MakeTMP(parent, $"<color=#{smHex}><b>{smSym} ({pct}% HP)</b></color>",
                 16, Color.white, new Vector2(0.62f, 0.78f), new Vector2(0.97f, 0.96f), TextAlignmentOptions.MidlineRight);
 
-            // Portrait on left
+            // Portrait on left with ornate cabaret frame
             var port = new GameObject("HoverPortrait", typeof(RectTransform));
             port.transform.SetParent(parent, false);
             var prt = port.GetComponent<RectTransform>();
-            prt.anchorMin = new Vector2(0.02f, 0.08f); prt.anchorMax = new Vector2(0.18f, 0.74f);
+            prt.anchorMin = new Vector2(0.025f, 0.08f); prt.anchorMax = new Vector2(0.175f, 0.74f);
             prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
             var pImg = port.AddComponent<Image>();
             pImg.preserveAspect = true;
             pImg.sprite = PortraitCache.Get(h.id);
             pImg.raycastTarget = false;
+            AddPortraitFrame(parent, Color.Lerp(Color.white, rCol, 0.35f), new Vector2(0.02f, 0.06f), new Vector2(0.18f, 0.76f));
 
             // Middle column: HP + 4 Service Bars
             MakeTMP(parent, "<color=#FFCC55><b>HP</b></color>", 15, Color.white, new Vector2(0.20f, 0.59f), new Vector2(0.30f, 0.73f), TextAlignmentOptions.MidlineLeft);
