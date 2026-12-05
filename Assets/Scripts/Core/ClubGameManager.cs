@@ -169,6 +169,18 @@ namespace CabaretClub.Core
 
         public void ConfigureActiveTables()
         {
+            var env = GameObject.Find("ClubInterior_StudioGLB");
+            if (env != null)
+            {
+                foreach (var tr in env.GetComponentsInChildren<Transform>(true))
+                {
+                    if (tr == null) continue;
+                    string n = tr.name;
+                    if (n.StartsWith("ServiceCredenza") || n.StartsWith("Credenza")
+                        || n.StartsWith("ForeChampStandR") || n.StartsWith("PlanterForeL") || n.StartsWith("ForeStanchionR"))
+                        tr.gameObject.SetActive(false);
+                }
+            }
             int maxTables = GetActiveTableCountForRegion();
             for (int i = 0; i < tables.Count; i++)
             {
