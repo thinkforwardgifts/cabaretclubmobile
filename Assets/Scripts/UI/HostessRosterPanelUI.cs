@@ -7,7 +7,7 @@ using CabaretClub.Core;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// Full-screen Hostess Lineup & Stats UI (Yakuza 0 Cabaret Club Czar style).
+    /// Full-screen Hostess Lineup & Stats UI (Classic Cabaret Club style).
     /// Left column: 8 Active Standby Slots (with empty spaces you can fill or clear).
     /// Right column: Scrollable roster of Platinum 6 + all 40 varietals.
     /// Bottom bar: BACK and OK buttons.
@@ -269,27 +269,27 @@ namespace CabaretClub.UI
                 // Name + Rank Badge (Platinum 6 vs Gold/Silver/Bronze recruits)
                 bool isPlat = CabaretClub.Customization.PlatinumWardrobeCatalog.IsPlatinum(h.id);
                 var recProf = RecruitRosterCatalog.FindById(h.id);
-                string rank = isPlat ? "PLATINUM" : recProf != null ? recProf.tier.ToString().ToUpperInvariant() : "HOSTESS";
+                string rank = isPlat ? "HEADLINER" : recProf != null ? recProf.tier.ToString().ToUpperInvariant() : "HOSTESS";
                 Color rankCol = isPlat ? new Color(0.85f, 0.96f, 1f)
                     : recProf != null && recProf.tier == RecruitTier.Gold ? new Color(1f, 0.84f, 0f)
                     : recProf != null && recProf.tier == RecruitTier.Silver ? new Color(0.82f, 0.84f, 0.90f)
                     : new Color(0.85f, 0.58f, 0.35f);
-                MakeText(card.transform, $"{h.displayName}  <size=14><color=#FFF5E4>Lv.{h.level} · Max {h.maxStatCap}</color></size>", 20, new Color(1f, 0.92f, 0.65f), new Vector2(0.18f, 0.72f), new Vector2(0.56f, 0.96f), TextAlignmentOptions.Left, crispMat);
+                MakeText(card.transform, $"{h.displayName}  <size=14><color=#FFF5E4>Lv.{h.level}</color></size>", 20, new Color(1f, 0.92f, 0.65f), new Vector2(0.18f, 0.72f), new Vector2(0.56f, 0.96f), TextAlignmentOptions.Left, crispMat);
                 MakeText(card.transform, rank, 15, rankCol, new Vector2(0.57f, 0.74f), new Vector2(0.76f, 0.94f), TextAlignmentOptions.Center, crispMat);
 
                 // 5 Horizontal Color-Coded Razor-Thin Stat Bars (Using Effective Service Stats!)
                 MakeStatBar(card.transform, "HP",    h.maxStamina > 0 ? h.currentStamina / h.maxStamina : 1f, new Color(1.00f, 0.52f, 0.14f), new Vector2(0.18f, 0.52f), new Vector2(0.46f, 0.68f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "TALK",  h.GetEffectiveServiceStat(ServiceStat.Talk)  / 100f, new Color(0.22f, 0.78f, 1.00f), new Vector2(0.48f, 0.52f), new Vector2(0.76f, 0.68f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "PARTY", h.GetEffectiveServiceStat(ServiceStat.Party) / 100f, new Color(1.00f, 0.86f, 0.22f), new Vector2(0.18f, 0.32f), new Vector2(0.46f, 0.48f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "LOVE",  h.GetEffectiveServiceStat(ServiceStat.Love)  / 100f, new Color(1.00f, 0.24f, 0.62f), new Vector2(0.48f, 0.32f), new Vector2(0.76f, 0.48f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "SKILL", h.GetEffectiveServiceStat(ServiceStat.Skill) / 100f, new Color(0.24f, 0.90f, 0.42f), new Vector2(0.18f, 0.12f), new Vector2(0.46f, 0.28f), trackSprite, fillSprite, crispMat);
+                MakeStatBar(card.transform, "BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk)  / 100f, new Color(0.22f, 0.78f, 1.00f), new Vector2(0.48f, 0.52f), new Vector2(0.76f, 0.68f), trackSprite, fillSprite, crispMat);
+                MakeStatBar(card.transform, "ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party) / 100f, new Color(1.00f, 0.86f, 0.22f), new Vector2(0.18f, 0.32f), new Vector2(0.46f, 0.48f), trackSprite, fillSprite, crispMat);
+                MakeStatBar(card.transform, "ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love)  / 100f, new Color(1.00f, 0.24f, 0.62f), new Vector2(0.48f, 0.32f), new Vector2(0.76f, 0.48f), trackSprite, fillSprite, crispMat);
+                MakeStatBar(card.transform, "SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill) / 100f, new Color(0.24f, 0.90f, 0.42f), new Vector2(0.18f, 0.12f), new Vector2(0.46f, 0.28f), trackSprite, fillSprite, crispMat);
 
-                // 4 Looks Ratings (Authentic Yakuza 0 ◎ / ○ / △ / ✕ symbols!)
+                // 4 Looks Ratings (Authentic Classic Cabaret ◎ / ○ / △ / ✕ symbols!)
                 string sSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Sexy));
                 string bSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Beauty));
                 string cSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Cute));
                 string fSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Funny));
-                string looks = $"Sexy {sSym}   Beauty {bSym}   Cute {cSym}   Funny {fSym}";
+                string looks = $"Bold {sSym}   Elegant {bSym}   Sweet {cSym}   Playful {fSym}";
                 MakeText(card.transform, looks, 14, new Color(0.96f, 0.94f, 0.90f), new Vector2(0.48f, 0.08f), new Vector2(0.78f, 0.28f), TextAlignmentOptions.Left, crispMat);
 
                 // Lineup Standby Toggle (Pick up to 8 for the Standby Bench)
@@ -339,14 +339,9 @@ namespace CabaretClub.UI
                         fullUI?.progression?.SaveGame();
                         RebuildCards();
                     }
-                    else if (fullUI != null)
-                    {
-                        CloseRoster();
-                        fullUI.OpenDressUp();
-                    }
                 });
             }
-            YakuzaUITheme.ApplyToHierarchy(contentContainer);
+            CabaretUITheme.ApplyToHierarchy(contentContainer);
         }
 
         private static string Rating(int val) => val >= 85 ? "S" : val >= 68 ? "A" : val >= 50 ? "B" : "C";

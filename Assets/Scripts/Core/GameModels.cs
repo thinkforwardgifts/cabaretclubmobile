@@ -27,7 +27,8 @@ namespace CabaretClub.Core
         Poor,
         Average,
         Wealthy,
-        MegaRich
+        MegaRich,
+        VIP
     }
 
     public enum CustomerArchetype
@@ -77,7 +78,7 @@ namespace CabaretClub.Core
         ArtCollector = 35,
         ShippingTycoon = 36,
         CabinetMinister = 37,
-        YakuzaUnderboss = 38,
+        MobUnderboss = 38,
         JewelryMagnate = 39,
 
         // Expanded Poor (40..54)
@@ -167,6 +168,7 @@ namespace CabaretClub.Core
         public int beautyBonus = 0;
         public int cuteBonus = 0;
         public int funnyBonus = 0;
+        public int serviceBonus = 0;
 
         public int GetLookBonus(AppealTrait trait) => trait switch
         {
@@ -200,6 +202,12 @@ namespace CabaretClub.Core
         /// </summary>
         public HostessOutfitPlaceholder outfitPlaceholder = new HostessOutfitPlaceholder();
 
+        // Per-hostess Styling Suite unlocks & 3 equipped slots (Dress, Jewelry/Hair, Perfume/Accent)
+        public List<string> unlockedStylingIds = new List<string>();
+        public string equippedDressId = "";
+        public string equippedJewelryId = "";
+        public string equippedPerfumeId = "";
+
         /// <summary>
         /// Placeholder for Girl Leveling Up (Level 1..30): upgrades Talk / Party / Love / Skill!
         /// Preserves her 1-Good / 2-Mediocre / 1-Bad identity (specialty grows fastest, weakness stays lowest).
@@ -220,7 +228,27 @@ namespace CabaretClub.Core
             return Mathf.RoundToInt(lvAbove1 * growthPerLv);
         }
 
-        /// <summary>Effective Service Skill (Base + Level-Up Placeholder Bonus, clamped 0..100).</summary>
+        /// <summary>Per-stat cap: Headliners (hos_01..08) cap their top 2 signature stats at 100 and their other 2 at 85.</summary>
+        public int GetServiceStatCap(ServiceStat stat)
+        {
+            int baseCap = Mathf.Clamp(maxStatCap, 1, 100);
+            if (stats == null || string.IsNullOrEmpty(id) || !id.StartsWith("hos_"))
+                return baseCap;
+            int[] vals = { stats.talk, stats.party, stats.love, stats.skill };
+            int myVal = stat switch
+            {
+                ServiceStat.Party => stats.party,
+                ServiceStat.Love  => stats.love,
+                ServiceStat.Skill => stats.skill,
+                _                 => stats.talk
+            };
+            int higherCount = 0;
+            for (int i = 0; i < vals.Length; i++)
+                if (vals[i] > myVal) higherCount++;
+            return higherCount < 2 ? 100 : 85;
+        }
+
+        /// <summary>Effective Service Skill (Base + Level-Up Placeholder Bonus, clamped 0..statCap).</summary>
         public int GetEffectiveServiceStat(ServiceStat stat)
         {
             if (stats == null) return 0;
@@ -231,17 +259,18 @@ namespace CabaretClub.Core
                 ServiceStat.Skill => stats.skill,
                 _                 => stats.talk
             };
-            int cap = Mathf.Clamp(maxStatCap, 1, 100);
-            return Mathf.Clamp(raw + GetLevelServiceBonus(stat), 0, cap);
+            int svcMod = outfitPlaceholder != null ? outfitPlaceholder.serviceBonus : 0;
+            int cap = GetServiceStatCap(stat);
+            return Mathf.Clamp(raw + GetLevelServiceBonus(stat) + svcMod, 0, cap);
         }
 
-        /// <summary>Effective Look Appeal (Base Default Look + Outfit/Dressing-Room Placeholder Bonus, clamped 0..maxStatCap).</summary>
+        /// <summary>Effective Look Appeal (Base Default Look + Outfit/Dressing-Room Bonus, clamped 0..100 when styled).</summary>
         public int GetEffectiveLookAppeal(AppealTrait trait)
         {
             if (stats == null) return 0;
             int raw = stats.GetAppeal(trait);
             int outfitMod = outfitPlaceholder != null ? outfitPlaceholder.GetLookBonus(trait) : 0;
-            int cap = Mathf.Clamp(maxStatCap, 1, 100);
+            int cap = outfitMod > 0 ? 100 : Mathf.Clamp(maxStatCap, 1, 100);
             return Mathf.Clamp(raw + outfitMod, 0, cap);
         }
 
@@ -307,11 +336,11 @@ namespace CabaretClub.Core
             }
         }
 
-        /// <summary>Authentic Yakuza 0 4-tier Look rating badge: ◎ (Good >=76), ○ (Solid 56..75), △ (Mediocre 38..55), ✕ (Bad &lt;38).</summary>
+        /// <summary>4-tier Look rating badge: ★ (Perfect >=76), ● (Good 56..75), ▲ (Okay 38..55), × (Poor &lt;38).</summary>
         public static string GetLookRankSymbol(int effectiveAppeal) =>
-            effectiveAppeal >= 76 ? "◎" :
-            effectiveAppeal >= 56 ? "○" :
-            effectiveAppeal >= 38 ? "△" : "✕";
+            effectiveAppeal >= 76 ? "★" :
+            effectiveAppeal >= 56 ? "●" :
+            effectiveAppeal >= 38 ? "▲" : "×";
     }
 
     [Serializable]
@@ -435,13 +464,13 @@ namespace CabaretClub.Core
 
             // MegaRich (32..39)
             new(CustomerArchetype.RichKid,           "Rich Kid",            CustomerTier.MegaRich, 1.70f, 315000, 15f, 1.01f, 33, CustomerOutfitStyle.DesignerBlazer,CustomerHairStyle.MessyPart,    CustomerHeadProp.None,    CustomerEyeProp.DarkShades,    CustomerChestProp.SilkScarf, new Color(0.84f, 0.80f, 0.72f), HairBlond),
-            new(CustomerArchetype.CorporateCEO,      "Corporate CEO",       CustomerTier.MegaRich, 1.10f, 330000, 16f, 1.01f, 34, CustomerOutfitStyle.Suit,          CustomerHairStyle.SlickBack,    CustomerHeadProp.None,    CustomerEyeProp.SquareGlasses, CustomerChestProp.GoldPin,   new Color(0.08f, 0.08f, 0.10f), HairSilver),
+            new(CustomerArchetype.CorporateCEO,      "Corporate CEO",       CustomerTier.VIP,      1.20f, 460000, 15f, 1.01f, 34, CustomerOutfitStyle.Suit,          CustomerHairStyle.SlickBack,    CustomerHeadProp.None,    CustomerEyeProp.SquareGlasses, CustomerChestProp.GoldPin,   new Color(0.08f, 0.08f, 0.10f), HairSilver),
             new(CustomerArchetype.FilmProducer,      "Film Producer",       CustomerTier.MegaRich, 1.50f, 325000, 16f, 1.02f, 35, CustomerOutfitStyle.DesignerBlazer,CustomerHairStyle.SlickBack,    CustomerHeadProp.None,    CustomerEyeProp.DarkShades,    CustomerChestProp.SilkScarf, new Color(0.20f, 0.10f, 0.18f), HairAsh),
             new(CustomerArchetype.ArtCollector,      "Art Collector",       CustomerTier.MegaRich, 0.70f, 310000, 18f, 0.99f, 36, CustomerOutfitStyle.DesignerBlazer,CustomerHairStyle.MessyPart,    CustomerHeadProp.None,    CustomerEyeProp.RoundGlasses,  CustomerChestProp.SilkScarf, new Color(0.22f, 0.13f, 0.24f), HairSilver),
             new(CustomerArchetype.ShippingTycoon,    "Shipping Tycoon",     CustomerTier.MegaRich, 1.60f, 340000, 16f, 1.03f, 37, CustomerOutfitStyle.Suit,          CustomerHairStyle.CrewBuzz,     CustomerHeadProp.None,    CustomerEyeProp.None,          CustomerChestProp.GoldPin,   new Color(0.09f, 0.13f, 0.22f), HairSlate),
-            new(CustomerArchetype.CabinetMinister,   "Cabinet Minister",    CustomerTier.MegaRich, 1.80f, 360000, 15f, 1.00f, 38, CustomerOutfitStyle.Suit,          CustomerHairStyle.SlickBack,    CustomerHeadProp.None,    CustomerEyeProp.SquareGlasses, CustomerChestProp.GoldPin,   new Color(0.07f, 0.07f, 0.09f), HairSilver),
-            new(CustomerArchetype.YakuzaUnderboss,   "Yakuza Underboss",    CustomerTier.MegaRich, 2.20f, 375000, 15f, 1.04f, 39, CustomerOutfitStyle.Suit,          CustomerHairStyle.Pompadour,    CustomerHeadProp.None,    CustomerEyeProp.DarkShades,    CustomerChestProp.GoldPin,   new Color(0.14f, 0.11f, 0.12f), HairBlack),
-            new(CustomerArchetype.JewelryMagnate,    "Jewelry Magnate",     CustomerTier.MegaRich, 1.20f, 345000, 17f, 1.01f, 40, CustomerOutfitStyle.DesignerBlazer,CustomerHairStyle.SlickBack,    CustomerHeadProp.None,    CustomerEyeProp.None,          CustomerChestProp.SilkScarf, new Color(0.30f, 0.06f, 0.12f), HairSilver),
+            new(CustomerArchetype.CabinetMinister,   "Cabinet Minister",    CustomerTier.VIP,      1.80f, 520000, 14f, 1.00f, 38, CustomerOutfitStyle.Suit,          CustomerHairStyle.SlickBack,    CustomerHeadProp.None,    CustomerEyeProp.SquareGlasses, CustomerChestProp.GoldPin,   new Color(0.07f, 0.07f, 0.09f), HairSilver),
+            new(CustomerArchetype.MobUnderboss,   "Mob Underboss", CustomerTier.VIP,      2.20f, 560000, 14f, 1.04f, 39, CustomerOutfitStyle.Suit,          CustomerHairStyle.Pompadour,    CustomerHeadProp.None,    CustomerEyeProp.DarkShades,    CustomerChestProp.GoldPin,   new Color(0.14f, 0.11f, 0.12f), HairBlack),
+            new(CustomerArchetype.JewelryMagnate,    "Jewelry Magnate",     CustomerTier.VIP,      1.30f, 480000, 16f, 1.01f, 40, CustomerOutfitStyle.DesignerBlazer,CustomerHairStyle.SlickBack,    CustomerHeadProp.None,    CustomerEyeProp.None,          CustomerChestProp.SilkScarf, new Color(0.30f, 0.06f, 0.12f), HairSilver),
 
             // Expanded Poor (40..54)
             new(CustomerArchetype.RamenApprentice,     "Ramen Apprentice",      CustomerTier.Poor,    0.70f,  34000, 22f, 0.99f, 41, CustomerOutfitStyle.Workwear,      CustomerHairStyle.CrewBuzz,     CustomerHeadProp.Bandana, CustomerEyeProp.None,          CustomerChestProp.NeckTowel, new Color(0.14f, 0.14f, 0.16f), HairBlack),
@@ -493,10 +522,32 @@ namespace CabaretClub.Core
 
         public string ServiceDesireText => preferredService switch
         {
-            ServiceStat.Party => "Wants to party",
-            ServiceStat.Love  => "Wants love",
-            ServiceStat.Skill => "Wants to be pampered",
-            _                 => "Wants to talk"
+            ServiceStat.Party => "Wants energy",
+            ServiceStat.Love  => "Wants romance",
+            ServiceStat.Skill => "Wants service",
+            _                 => "Wants banter"
+        };
+    }
+
+    public static class StatDisplayExtensions
+    {
+        public static string GetDisplayName(this ServiceStat stat) => stat switch
+        {
+            ServiceStat.Party => "Energy",
+            ServiceStat.Love  => "Romance",
+            ServiceStat.Skill => "Service",
+            _                 => "Banter"
+        };
+
+        public static string GetDisplayName(this AppealTrait trait) => trait switch
+        {
+            AppealTrait.Sexy   => "Bold",
+            AppealTrait.Beauty => "Elegant",
+            AppealTrait.Cute   => "Sweet",
+            AppealTrait.Funny  => "Playful",
+            AppealTrait.Classy => "Classy",
+            AppealTrait.Wild   => "Wild",
+            _                  => trait.ToString()
         };
     }
 }

@@ -25,8 +25,6 @@ namespace CabaretClub.UI
         public SpecialTrainingManager trainingManager;
         public AdAndIapManager adAndIap;
         public Training3DCameraController trainingCamera;
-        public DressUp3DCameraController dressUpCamera;
-        public Transform dressUpPreviewHostess;
 
         [Header("Panels")]
         public GameObject manageModalRoot;
@@ -44,9 +42,6 @@ namespace CabaretClub.UI
 
         private int lastShiftRevenue = 0;
         private EndShiftLedgerView endShiftLedgerView;
-        private int dressUpHostessIdx = 0;
-        private int dressUpSlotIdx = 0;
-        private int dressUpItemIdx = 0;
         private int recruitIdx = 0;
         private int recruitPage = 0;
         private RecruitTier? recruitTierFilter = null;
@@ -61,10 +56,6 @@ namespace CabaretClub.UI
         private TMP_Text saveToastText;
         private CanvasGroup saveToastGroup;
         private float saveToastTimer = 0f;
-        private readonly DressUp3DSlot[] dressUpSlots = {
-            DressUp3DSlot.Dress, DressUp3DSlot.Hairstyle, DressUp3DSlot.Makeup,
-            DressUp3DSlot.Tiara, DressUp3DSlot.Glasses, DressUp3DSlot.Earrings, DressUp3DSlot.Necklace
-        };
 
         private void Awake()
         {
@@ -116,11 +107,13 @@ namespace CabaretClub.UI
         public void SetOfficeVisible(bool visible)
         {
             var office = ResolveOffice();
-            if (office != null && office.officeRoot != null)
+            if (office != null)
             {
                 bool allowShow = visible && (gameManager == null || !gameManager.isShiftRunning);
-                office.officeRoot.SetActive(allowShow);
-                if (allowShow) office.RefreshOfficeUI();
+                if (allowShow)
+                    office.ShowOffice();
+                else if (office.officeRoot != null)
+                    office.officeRoot.SetActive(false);
             }
         }
 
@@ -173,8 +166,8 @@ namespace CabaretClub.UI
                 saveToastText.color = new Color(0.72f, 1f, 0.84f);
                 saveToastText.alignment = TextAlignmentOptions.Center;
                 saveToastText.raycastTarget = false;
-                if (YakuzaUITheme.CleanSansFont != null)
-                    saveToastText.font = YakuzaUITheme.CleanSansFont;
+                if (CabaretUITheme.CleanSansFont != null)
+                    saveToastText.font = CabaretUITheme.CleanSansFont;
             }
 
             saveToastRoot.transform.SetAsLastSibling();
@@ -239,7 +232,6 @@ namespace CabaretClub.UI
             ClearSubNav();
             if (manageModalRoot != null) manageModalRoot.SetActive(false);
             if (trainingCamera != null) trainingCamera.ExitDateView();
-            if (dressUpCamera != null) dressUpCamera.ExitDressUp();
             SetOfficeVisible(true);
 
             if (gameManager == null || !gameManager.isShiftRunning)
@@ -370,10 +362,10 @@ namespace CabaretClub.UI
             {
                 manageBodyText.text =
                     $"<b>☕ Cozy Jazz Cafe — {ace.displayName}</b>\n" +
-                    $"Service Stats: Talk {ace.stats.talk} · Party {ace.stats.party} · Love {ace.stats.love} · Skill {ace.stats.skill}\n\n" +
+                    $"Service Stats: Banter {ace.stats.talk} · Energy {ace.stats.party} · Romance {ace.stats.love} · Service {ace.stats.skill}\n\n" +
                     $"\"{ace.displayName}: Manager, how should I win over tough VIP guests tonight?\"";
             }
-            BindPrimaryAction("Coach: \"Anticipate their favorite drink!\" (+12 Skill)", ace != null, () =>
+            BindPrimaryAction("Coach: \"Anticipate their favorite drink!\" (+12 Service)", ace != null, () =>
             {
                 if (ace != null)
                 {
@@ -521,10 +513,10 @@ namespace CabaretClub.UI
             string hexTier = ColorUtility.ToHtmlStringRGB(GetRecruitTierColor(p.tier));
             string feeStr = p.hireCost <= 0 ? "¥0 (FREE)" : $"¥{p.hireCost:N0}";
             return
-                $"<b>{p.displayName}</b>  <color=#{hexTier}>[{p.tier}] Lv.{p.startLevel} · Max Stat Cap: {p.maxStatCap}/100</color>  <color=#B8A8B8>(Platinum Max: 100)</color>\n" +
+                $"<b>{p.displayName}</b>  <color=#{hexTier}>[{p.tier}] Lv.{p.startLevel}</color>\n" +
                 $"<size=13><b>Backstory:</b> {p.bio}  |  <b>Outfit:</b> {p.outfitSummary}\n" +
-                $"<b>Looks:</b> Sexy {p.sexy} · Beauty {p.beauty} · Cute {p.cute} · Funny {p.funny}   |   " +
-                $"<b>Skills:</b> Talk {p.talk} · Party {p.party} · Love {p.love} · Skill {p.skill}   |   " +
+                $"<b>Personality:</b> Bold {p.sexy} · Elegant {p.beauty} · Sweet {p.cute} · Playful {p.funny}   |   " +
+                $"<b>Skills:</b> Banter {p.talk} · Energy {p.party} · Romance {p.love} · Service {p.skill}   |   " +
                 $"<b>Fee:</b> {feeStr} · <b>Cash:</b> ¥{progression.clubCash:N0}</size>";
         }
 
@@ -727,7 +719,7 @@ namespace CabaretClub.UI
                 lrt.offsetMax = Vector2.zero;
                 var lblTmp = lblObj.AddComponent<TextMeshProUGUI>();
                 string statusStr = isHired ? "<color=#66FF99>HIRED</color>" : (p.hireCost <= 0 ? "<color=#FFD766>¥0</color>" : $"<color=#FFD766>¥{p.hireCost / 1000}k</color>");
-                lblTmp.text = $"<b>{p.displayName}</b>\n<size=12><color=#D8C8B8>Max {p.maxStatCap}</color> · {statusStr}</size>";
+                lblTmp.text = $"<b>{p.displayName}</b>\n<size=12>{statusStr}</size>";
                 lblTmp.fontSize = 14;
                 lblTmp.alignment = TextAlignmentOptions.Center;
                 lblTmp.color = Color.white;
@@ -768,71 +760,6 @@ namespace CabaretClub.UI
             });
         }
 
-        public void OpenDressUp()
-        {
-            if (manageModalRoot == null || gameManager == null) return;
-            manageModalRoot.SetActive(true);
-
-            // Strictly Platinum Hostesses ONLY (h1, h2, h3, h4, h5, h8)!
-            var platinums = gameManager.roster.FindAll(h => PlatinumWardrobeCatalog.IsPlatinum(h.id));
-            if (platinums.Count == 0)
-            {
-                ClearSubNav();
-                if (manageTitleText != null) manageTitleText.text = "Platinum Dressing Room";
-                if (manageBodyText != null) manageBodyText.text = "Only Platinum Hostesses can enter the Dressing Room.";
-                return;
-            }
-
-            dressUpHostessIdx = (dressUpHostessIdx + platinums.Count) % platinums.Count;
-            var ace = platinums[dressUpHostessIdx];
-            var slot = dressUpSlots[dressUpSlotIdx % dressUpSlots.Length];
-            var items = PlatinumWardrobeCatalog.GetBySlot(slot);
-            dressUpItemIdx = (dressUpItemIdx + items.Count) % items.Count;
-            var item = items[dressUpItemIdx];
-
-            // Zoom 3D Camera directly onto the body region being customized + apply live permanent look!
-            if (dressUpCamera != null && dressUpPreviewHostess != null)
-            {
-                dressUpCamera.EnterDressUp(dressUpPreviewHostess);
-                dressUpCamera.SetFocus(slot);
-                PlatinumWardrobeCatalog.ApplyPermanentLookTo3D(dressUpPreviewHostess.gameObject, ace.id);
-            }
-
-            var outfit = PlatinumWardrobeCatalog.GetOrCreateOutfit(ace.id);
-            bool isEquipped = outfit.GetSlot(slot) == item.id;
-            string priceTag = PlatinumWardrobeCatalog.FreeTestMode ? $"FREE (Reg. ¥{item.price:N0})" : $"¥{item.price:N0}";
-
-            if (manageTitleText != null) manageTitleText.text = $"Dressing Room · {ace.displayName} (Platinum)";
-            ShowVisualPreview(ace.id, PlatinumWardrobeCatalog.GetPortraitAccentColor(ace.id, new Color(1f, 0.84f, 0.25f)), item.primaryColor);
-            if (manageBodyText != null)
-            {
-                manageBodyText.text =
-                    $"<b>Category:</b> <color=#FFD766>{slot}</color> ({dressUpItemIdx + 1}/{items.Count} · 48 Total Items)\n" +
-                    $"<b>Item:</b> {item.itemName}  {(isEquipped ? "<color=#44FF88>[EQUIPPED]</color>" : "")}\n" +
-                    $"<b>Price:</b> {priceTag}   |   <i>Drag left screen to rotate 360°</i>\n\n" +
-                    $"<b>Item Bonuses:</b> Sexy {item.sexyMod:+#;-#;0} · Beauty {item.beautyMod:+#;-#;0} · Cute {item.cuteMod:+#;-#;0} · Funny {item.funnyMod:+#;-#;0}\n" +
-                    $"<b>Current {ace.displayName}:</b> Sexy {ace.stats.sexy} · Beauty {ace.stats.beauty} · Cute {ace.stats.cute} · Funny {ace.stats.funny}\n" +
-                    $"<i>Equipped items save permanently on her 3D booth model & portrait!</i>";
-            }
-
-            BuildSubNav(new (string, System.Action)[] {
-                ("Next Girl", () => { dressUpHostessIdx++; OpenDressUp(); }),
-                ($"Slot: {slot} >", () => { dressUpSlotIdx = (dressUpSlotIdx + 1) % dressUpSlots.Length; dressUpItemIdx = 0; OpenDressUp(); }),
-                ("< Item", () => { dressUpItemIdx = (dressUpItemIdx - 1 + items.Count) % items.Count; OpenDressUp(); }),
-                ("Item >", () => { dressUpItemIdx = (dressUpItemIdx + 1) % items.Count; OpenDressUp(); })
-            });
-
-            BindPrimaryAction(isEquipped ? $"Equipped: {item.itemName}" : $"Equip {item.itemName} ({priceTag})", !isEquipped, () =>
-            {
-                if (PlatinumWardrobeCatalog.BuyAndEquip(ace, item, progression))
-                {
-                    if (dressUpPreviewHostess != null)
-                        PlatinumWardrobeCatalog.ApplyPermanentLookTo3D(dressUpPreviewHostess.gameObject, ace.id);
-                    OpenDressUp();
-                }
-            });
-        }
-
         public void OpenVipStore()
         {
             if (manageModalRoot == null || adAndIap == null) return;
@@ -868,7 +795,7 @@ namespace CabaretClub.UI
         private void BindPrimaryAction(string label, bool interactable, UnityEngine.Events.UnityAction onClick)
         {
             if (actionPrimaryLabel != null) actionPrimaryLabel.text = label;
-            if (manageModalRoot != null) YakuzaUITheme.ApplyToHierarchy(manageModalRoot.transform);
+            if (manageModalRoot != null) CabaretUITheme.ApplyToHierarchy(manageModalRoot.transform);
             if (actionPrimaryBtn == null) return;
             actionPrimaryBtn.onClick.RemoveAllListeners();
             actionPrimaryBtn.interactable = interactable;

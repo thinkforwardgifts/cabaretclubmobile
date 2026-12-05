@@ -896,7 +896,7 @@ namespace CabaretClub.UI
             bool canRecruit = selRegionUnlocked && canAfford;
 
             var recBioTmp = CabaretMenuChrome.MakeTMP(middle,
-                $"<b>{sel.displayName}</b>\n<color=#FFD766>{sel.tier} Tier · Max Cap {sel.maxStatCap}/100</color>\n\n" +
+                $"<b>{sel.displayName}</b>\n<color=#FFD766>{sel.tier} Tier</color>\n\n" +
                 $"<b>Backstory:</b>\n{sel.bio}\n\n" +
                 $"<b>Outfit:</b>\n{sel.outfitSummary}\n\n" +
                 $"<b>Region Unlock:</b> <color={(selRegionUnlocked ? "#66FF99" : "#FF6677")}>{reqRegionName} {(selRegionUnlocked ? "[UNLOCKED]" : "[LOCKED]")}</color>\n" +

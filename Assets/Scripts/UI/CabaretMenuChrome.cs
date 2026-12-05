@@ -470,8 +470,8 @@ namespace CabaretClub.UI
                 MakeTMP(parent, $"<b>{svc[i].val}</b>", 14, Color.white, new Vector2(0.55f, y0), new Vector2(0.63f, y0 + 0.11f), TextAlignmentOptions.MidlineRight);
             }
 
-            // Right column: 4 Look Appeal values
-            MakeTMP(parent, "<color=#E2C890><b>LOOKS</b></color>", 14, Color.white, new Vector2(0.66f, 0.59f), new Vector2(0.97f, 0.73f), TextAlignmentOptions.MidlineLeft);
+            // Right column: 4 Personality traits
+            MakeTMP(parent, "<color=#E2C890><b>PERSONALITY</b></color>", 14, Color.white, new Vector2(0.66f, 0.59f), new Vector2(0.97f, 0.73f), TextAlignmentOptions.MidlineLeft);
             (string lbl, AppealTrait tr)[] looks = {
                 ("Sexy", AppealTrait.Sexy), ("Beauty", AppealTrait.Beauty), ("Cute", AppealTrait.Cute), ("Funny", AppealTrait.Funny)
             };
@@ -562,17 +562,16 @@ namespace CabaretClub.UI
                 bioTmp.fontSizeMax = 14.5f;
             }
 
-            // Ability Sub-Header + 5 Two-Layer Bars
+            // Ability Sub-Header + 5 Bars (HP shows cur/max; service stats show current value only, no stat cap)
             MakeSubHeader(parent, "Ability", 0.55f);
-            int cap = Mathf.Clamp(h.maxStatCap, 1, 100);
-            DrawAbilityRow(parent, "HP",    Mathf.RoundToInt(GetEffectivePreShiftStamina(h)), Mathf.RoundToInt(h.maxStamina), Mathf.Max(1f, h.maxStamina), new Color(0.96f, 0.60f, 0.14f), 0.495f);
-            DrawAbilityRow(parent, "BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk),  cap, 100f, new Color(0.22f, 0.78f, 1.00f), 0.435f);
-            DrawAbilityRow(parent, "ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party), cap, 100f, new Color(1.00f, 0.86f, 0.22f), 0.375f);
-            DrawAbilityRow(parent, "ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love),  cap, 100f, new Color(0.80f, 0.24f, 1.00f), 0.315f);
-            DrawAbilityRow(parent, "SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill), cap, 100f, new Color(0.24f, 0.90f, 0.40f), 0.255f);
+            DrawAbilityRow(parent, "HP",    Mathf.RoundToInt(GetEffectivePreShiftStamina(h)), Mathf.RoundToInt(h.maxStamina), Mathf.Max(1f, h.maxStamina), new Color(0.96f, 0.60f, 0.14f), 0.495f, showCap: true);
+            DrawAbilityRow(parent, "BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk),  100, 100f, new Color(0.22f, 0.78f, 1.00f), 0.435f, showCap: false);
+            DrawAbilityRow(parent, "ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party), 100, 100f, new Color(1.00f, 0.86f, 0.22f), 0.375f, showCap: false);
+            DrawAbilityRow(parent, "ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love),  100, 100f, new Color(0.80f, 0.24f, 1.00f), 0.315f, showCap: false);
+            DrawAbilityRow(parent, "SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill), 100, 100f, new Color(0.24f, 0.90f, 0.40f), 0.255f, showCap: false);
 
-            // Looks Sub-Header + 4-Column Table
-            MakeSubHeader(parent, "Looks", 0.205f);
+            // Personality Sub-Header + 4-Column Table
+            MakeSubHeader(parent, "Personality", 0.205f);
             string[] lbls = { "Bold", "Elegant", "Sweet", "Playful" };
             AppealTrait[] traits = { AppealTrait.Sexy, AppealTrait.Beauty, AppealTrait.Cute, AppealTrait.Funny };
             int[] previewVals = null;
@@ -646,11 +645,12 @@ namespace CabaretClub.UI
             MakeTMP(tag.transform, $"<b>{text}</b>", 16, Color.white, Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
         }
 
-        private static void DrawAbilityRow(RectTransform parent, string label, int cur, int max, float scale, Color col, float y)
+        private static void DrawAbilityRow(RectTransform parent, string label, int cur, int max, float scale, Color col, float y, bool showCap = true)
         {
             MakeTMP(parent, $"<b>{label}</b>", 15, col, new Vector2(0.06f, y + 0.015f), new Vector2(0.38f, y + 0.055f), TextAlignmentOptions.MidlineLeft);
-            MakeTMP(parent, $"<b>{cur}/{max}</b>", 15, Color.white, new Vector2(0.40f, y + 0.015f), new Vector2(0.94f, y + 0.055f), TextAlignmentOptions.MidlineRight);
-            MakeBar(parent, cur / scale, max / scale, col, new Vector2(0.06f, y), new Vector2(0.94f, y + 0.014f));
+            string valStr = showCap ? $"<b>{cur}/{max}</b>" : $"<b>{cur}</b>";
+            MakeTMP(parent, valStr, 15, Color.white, new Vector2(0.40f, y + 0.015f), new Vector2(0.94f, y + 0.055f), TextAlignmentOptions.MidlineRight);
+            MakeBar(parent, cur / scale, showCap ? max / scale : 0f, col, new Vector2(0.06f, y), new Vector2(0.94f, y + 0.014f));
         }
 
         public static void MakeBar(RectTransform parent, float curNorm, float capNorm, Color col, Vector2 min, Vector2 max)
