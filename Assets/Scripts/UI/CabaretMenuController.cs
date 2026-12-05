@@ -79,11 +79,22 @@ namespace CabaretClub.UI
             bench?.RefreshBenchBindings();
         }
 
-        private bool HasAssignedHostess()
+        private int CountAssignedHostesses()
         {
-            for (int i = 0; i < 8; i++)
-                if (!string.IsNullOrEmpty(slotIds[i])) return true;
-            return false;
+            int count = 0;
+            for (int i = 0; i < slotIds.Length; i++)
+                if (!string.IsNullOrEmpty(slotIds[i])) count++;
+            return count;
+        }
+
+        private void CompactSlotsLeft()
+        {
+            var packed = new List<string>(slotIds.Length);
+            for (int i = 0; i < slotIds.Length; i++)
+                if (!string.IsNullOrEmpty(slotIds[i]) && !packed.Contains(slotIds[i]))
+                    packed.Add(slotIds[i]);
+            for (int i = 0; i < slotIds.Length; i++)
+                slotIds[i] = i < packed.Count ? packed[i] : "";
         }
 
         private List<HostessData> GetSlotHostessList()
@@ -345,10 +356,10 @@ namespace CabaretClub.UI
 
         private void LaunchShift(RivalLeagueData rival)
         {
-            if (!HasAssignedHostess())
+            if (CountAssignedHostesses() < 3)
             {
                 state = ScreenState.Hub;
-                comingSoonNotice = "Assign at least 1 hostess in FLOOR LINEUP before opening!";
+                comingSoonNotice = "Assign at least 3 hostesses in FLOOR LINEUP before opening!";
                 Redraw();
                 return;
             }
@@ -862,7 +873,7 @@ namespace CabaretClub.UI
             glg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             glg.constraintCount = 3;
             glg.spacing = new Vector2(8f, 8f);
-            glg.cellSize = new Vector2(220f, 195f);
+            glg.cellSize = new Vector2(168f, 165f);
             contentObj.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             sr.content = crt;
 
@@ -1361,7 +1372,13 @@ namespace CabaretClub.UI
                 (sel != null ? "Swap" : "Assign", () => { state = ScreenState.LineupSwap; Redraw(); })
             };
             if (sel != null)
-                prompts.Add(("Remove", () => { slotIds[selectedSlotIdx] = ""; PushSlotsToGameManager(); Redraw(); }));
+                prompts.Add(("Remove", () =>
+                {
+                    slotIds[selectedSlotIdx] = "";
+                    CompactSlotsLeft();
+                    PushSlotsToGameManager();
+                    Redraw();
+                }));
             prompts.Add(("Back", () => { state = ScreenState.Hub; Redraw(); }));
             DrawPromptBar(right, prompts.ToArray());
         }
@@ -1398,7 +1415,7 @@ namespace CabaretClub.UI
             glg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             glg.constraintCount = 3;
             glg.spacing = new Vector2(8f, 8f);
-            glg.cellSize = new Vector2(220f, 195f);
+            glg.cellSize = new Vector2(168f, 165f);
             var csf = contentObj.AddComponent<ContentSizeFitter>();
             csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             sr.content = crt;
@@ -1449,14 +1466,6 @@ namespace CabaretClub.UI
 
                 var btn = tile.AddComponent<Button>();
                 btn.onClick.AddListener(() => { swapRosterCursor = idx; Redraw(); });
-
-                var trig = tile.AddComponent<EventTrigger>();
-                var ent = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-                ent.callback.AddListener(_ =>
-                {
-                    if (swapRosterCursor != idx) { swapRosterCursor = idx; RefreshInCardOnly(right, all[idx]); }
-                });
-                trig.triggers.Add(ent);
             }
 
             var lineup = GetSlotHostessList();

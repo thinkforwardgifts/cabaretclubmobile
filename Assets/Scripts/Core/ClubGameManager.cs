@@ -1231,6 +1231,7 @@ namespace CabaretClub.Core
         public void LoadActiveLineupFromPrefs()
         {
             activeLineupIds.Clear();
+            bool hasSavedKey = PlayerPrefs.HasKey("KOC_ActiveLineup");
             string saved = PlayerPrefs.GetString("KOC_ActiveLineup", "");
             if (!string.IsNullOrEmpty(saved))
             {
@@ -1244,7 +1245,7 @@ namespace CabaretClub.Core
                     }
                 }
             }
-            if (activeLineupIds.Count == 0 || (activeLineupIds.Count <= 1 && roster.Count > 1 && (progression == null || progression.shiftsCompleted == 0)))
+            if (!hasSavedKey && activeLineupIds.Count == 0)
             {
                 for (int i = 0; i < roster.Count && activeLineupIds.Count < MaxStandbyLineup; i++)
                     if (roster[i] != null && !activeLineupIds.Contains(roster[i].id))
