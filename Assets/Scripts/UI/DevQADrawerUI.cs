@@ -31,11 +31,10 @@ namespace CabaretClub.UI
         private void Show(Transform parent)
         {
             if (modalRoot != null) Destroy(modalRoot);
-            if (parent == null)
-            {
-                var c = FindAnyObjectByType<Canvas>();
-                parent = c != null ? c.transform : transform;
-            }
+            Canvas canvas = parent != null ? parent.GetComponentInParent<Canvas>() : null;
+            if (canvas == null)
+                canvas = FindAnyObjectByType<Canvas>();
+            parent = canvas != null ? canvas.transform : transform;
 
             modalRoot = new GameObject("DevQADrawerModal", typeof(RectTransform));
             modalRoot.transform.SetParent(parent, false);
@@ -92,7 +91,7 @@ namespace CabaretClub.UI
 
             MakeBtn(frame, "Max Money & Fans", new Vector2(0.275f, 0.41f), new Vector2(0.495f, 0.495f), () =>
             {
-                if (prog == null) return;
+                if (prog == null) { SetStatus("Enter the Club Hub first (no progression in Title scene)."); return; }
                 prog.clubCash = 99999999;
                 prog.diamonds = 9999;
                 prog.totalFans = 99999;
@@ -196,8 +195,9 @@ namespace CabaretClub.UI
 
         private static void RefreshHubIfVisible()
         {
+            FindAnyObjectByType<ClubOfficeScreen>(FindObjectsInactive.Include)?.RefreshOfficeUI();
             var menu = FindAnyObjectByType<CabaretMenuController>(FindObjectsInactive.Include);
-            if (menu != null && menu.gameObject.activeInHierarchy)
+            if (menu != null && menu.gameObject.activeInHierarchy && menu.state != CabaretMenuController.ScreenState.Hidden)
                 menu.OpenHub();
         }
 

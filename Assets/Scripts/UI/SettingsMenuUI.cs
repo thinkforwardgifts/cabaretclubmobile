@@ -49,12 +49,11 @@ namespace CabaretClub.UI
             if (modalRoot != null) Destroy(modalRoot);
             confirmResetArmed = false;
 
-            // Find an active overlay canvas if parent is null
-            if (parent == null)
-            {
-                var c = FindAnyObjectByType<Canvas>();
-                parent = c != null ? c.transform : transform;
-            }
+            // Always attach to an active Canvas so raycasts & rendering work regardless of caller root
+            Canvas canvas = parent != null ? parent.GetComponentInParent<Canvas>() : null;
+            if (canvas == null)
+                canvas = FindAnyObjectByType<Canvas>();
+            parent = canvas != null ? canvas.transform : transform;
 
             modalRoot = new GameObject("SettingsModal", typeof(RectTransform));
             modalRoot.transform.SetParent(parent, false);
@@ -152,7 +151,7 @@ namespace CabaretClub.UI
             else qImg.color = new Color(0.10f, 0.08f, 0.14f, 0.92f);
             var qBtn = qaGo.AddComponent<Button>();
             qBtn.targetGraphic = qImg;
-            qBtn.onClick.AddListener(() => DevQADrawerUI.Open(parent));
+            qBtn.onClick.AddListener(() => DevQADrawerUI.Open(modalRoot != null ? modalRoot.transform.parent : parent));
             qaGo.AddComponent<StudioButtonPolish>();
             var qTxt = CabaretMenuChrome.MakeTMP(qaGo.transform, "QA", 13, new Color(0.65f, 0.95f, 0.78f), Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
             qTxt.raycastTarget = false;
