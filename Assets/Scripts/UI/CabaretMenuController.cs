@@ -184,7 +184,7 @@ namespace CabaretClub.UI
             var right  = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Status",  0.728f, 0.965f, "CLUB LINEUP STATUS");
 
             var activeReg = progression != null ? progression.GetSelectedDistrictLeague() : null;
-            string[] items = { "TOKYO REGIONS", "SCOUT & HIRE", "BAR & CIGARS", "CLUB UPGRADES", "BOSS BATTLE", "OPEN CLUB" };
+            string[] items = { "TOKYO REGIONS", "SCOUT & HIRE", "BAR & CIGARS", "CLUB UPGRADES", "LEAGUE CHAMPIONSHIP BATTLE", "MAIN MENU" };
             for (int i = 0; i < items.Length; i++)
             {
                 int idx = i;
@@ -244,7 +244,15 @@ namespace CabaretClub.UI
                     }
                     else if (idx == 5)
                     {
-                        LaunchShift(null);
+                        progression?.Save();
+                        HideAll();
+                        if (officeScreen != null && officeScreen.officeRoot != null)
+                            officeScreen.officeRoot.SetActive(false);
+                        var titleUI = FindAnyObjectByType<TitleScreenUI>(FindObjectsInactive.Include);
+                        if (titleUI != null)
+                            titleUI.ReturnToTitle();
+                        else
+                            UnityEngine.SceneManagement.SceneManager.LoadScene("TitleScreen");
                     }
                 });
             }
@@ -1629,7 +1637,7 @@ namespace CabaretClub.UI
                 centerLabel ? new Vector2(0.02f, 0.04f) : new Vector2(0.04f, 0.04f),
                 centerLabel ? new Vector2(0.98f, 0.96f) : new Vector2(0.96f, 0.96f), align, pad);
             txt.enableAutoSizing = true;
-            txt.fontSizeMin = 15f;
+            txt.fontSizeMin = 12f;
             txt.fontSizeMax = 21f;
             txt.raycastTarget = false;
             return rrt;

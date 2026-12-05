@@ -277,5 +277,18 @@ namespace CabaretClub.UI
             if (introRoot != null) introRoot.SetActive(false);
             if (clubOffice != null) clubOffice.ShowOffice();
         }
+
+        public void ReturnToTitle()
+        {
+            if (clubOffice != null && clubOffice.officeRoot != null)
+                clubOffice.officeRoot.SetActive(false);
+            if (gameplayHudObjects != null)
+                foreach (var g in gameplayHudObjects)
+                    if (g != null) g.SetActive(false);
+            if (introRoot != null) introRoot.SetActive(false);
+            if (titleRoot != null) titleRoot.SetActive(true);
+            if (continueBtn != null)
+                continueBtn.gameObject.SetActive(HasLocalSave());
+        }
     }
 }
