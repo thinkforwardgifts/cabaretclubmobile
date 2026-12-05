@@ -1607,9 +1607,10 @@ namespace CabaretClub.UI
 
             string display = (!centerLabel && selected) ? $">  {label}" : label;
             var align = centerLabel ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
-            var pad = centerLabel ? new Vector4(4f, 1f, 4f, 1f) : new Vector4(10f, 1f, 6f, 1f);
+            var pad = centerLabel ? Vector4.zero : new Vector4(10f, 1f, 6f, 1f);
             var txt = CabaretMenuChrome.MakeTMP(row.transform, display, 20, new Color(0.98f, 0.96f, 0.93f, 1f),
-                new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.96f), align, pad);
+                centerLabel ? new Vector2(0.02f, 0.04f) : new Vector2(0.04f, 0.04f),
+                centerLabel ? new Vector2(0.98f, 0.96f) : new Vector2(0.96f, 0.96f), align, pad);
             txt.enableAutoSizing = true;
             txt.fontSizeMin = 15f;
             txt.fontSizeMax = 21f;
