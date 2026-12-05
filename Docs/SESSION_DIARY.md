@@ -140,7 +140,8 @@ To eliminate uniform "clone" silhouettes while keeping sleeves, lapels, waistban
    - Moved `StylingSuiteCatalog.cs` and `StylingSuite3DApplier.cs` (with `.meta` files) to `Archive/DressingRoom/`.
    - Removed `StylingSuiteCatalog` preview calls from `CabaretMenuChrome.cs` and `StylingSuite3DApplier.ClearInShiftStyling` calls from `Booth3DVisuals.cs`.
    - Moved 80 `plat_*_sty_*` / `plat_*_ov_sty_*` portrait overlay PNGs (+ 80 `.meta` files) from `Assets/Resources/Portraits/` to `Archive/PlatinumWardrobe/Portraits/`.
-3. **Group 4 — Legacy & Duplicate 3D Hostess Models (Archived to `Archive/LegacyHostessBases/Models_Hostesses_20261204/`):**
-   - Moved `Hero_Hostess_Sakura.glb` and the 16 duplicate/older `Hostess_Arch_01..08.glb` & `Hostess_Plat_01..08.glb` files (+ `.meta` files, 34 files total) out of `Assets/Models/Hostesses/`, keeping `Assets/Resources/HostessModels/` as the single runtime source.
+3. **Group 4 — Duplicate 3D Hostess Models (Archived to `Archive/LegacyHostessBases/Models_Hostesses_20261204/`):**
+   - Moved the 16 duplicate/older `Hostess_Arch_01..08.glb` & `Hostess_Plat_01..08.glb` files (+ `.meta` files, 32 files total) out of `Assets/Models/Hostesses/`, keeping `Assets/Resources/HostessModels/` as the single runtime source.
+   - Retained `Hero_Hostess_Sakura.glb` in `Assets/Models/Hostesses/` because `Gameplay.unity` and `TitleScreen.unity` still serialize `Hostess3D_h*` prefab instances against its sub-asset `fileID`s.
    - Updated `CabaretAnimatorSetup.cs` and `CabaretPortraitStudioGenerator.cs` to reference `Assets/Resources/HostessModels/Hostess_Plat_01.glb`.
 - **Retained:** Group 3 monetization/tier stubs (`AdAndIapManager.cs`, `ClubTierConfig.cs`) remain in place for now.
