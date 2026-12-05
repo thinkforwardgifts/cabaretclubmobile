@@ -5,7 +5,6 @@ using UnityEngine.EventSystems;
 using TMPro;
 using CabaretClub.Core;
 using CabaretClub.Floor;
-using CabaretClub.Hostesses;
 using CabaretClub.Monetization;
 
 namespace CabaretClub.UI

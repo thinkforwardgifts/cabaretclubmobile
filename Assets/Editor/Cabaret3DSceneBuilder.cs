@@ -14,7 +14,6 @@ using CabaretClub.Floor;
 using CabaretClub.Audio;
 using CabaretClub.Monetization;
 using CabaretClub.UI;
-using CabaretClub.Hostesses;
 
 namespace CabaretClub.Editor
 {
