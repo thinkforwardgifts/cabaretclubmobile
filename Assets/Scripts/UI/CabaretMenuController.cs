@@ -438,6 +438,7 @@ namespace CabaretClub.UI
                     "RECRUIT"   => "66DDFF",
                     "BOSS"      => "FFD766",
                     "STOCK"     => "FF9955",
+                    "MARKETING" => "55EECC",
                     _           => "E8C8D8"
                 };
                 string dot = !n.read ? "<color=#FFD766>● </color>" : "";
