@@ -541,7 +541,7 @@ namespace CabaretClub.Core
                     rivalLiveRevenue += kicked * 4500;
 
                 rivalAttackBannerText = shielded > 0
-                    ? $"CHAMPAGNE ATTACK! Kicked {kicked}/{maxKick} ({shielded} SHIELDED by SHOWTIME!)"
+                    ? $"CHAMPAGNE ATTACK! Kicked {kicked}/{maxKick} ({shielded} SHIELDED by CHAMPAGNE TIME!)"
                     : $"CHAMPAGNE ATTACK! {activeRival.clubName} kicked {kicked} guests!";
                 rivalAttackBannerTimer = 4.2f;
                 OnClubLogMessage?.Invoke($"<color=#FF6688>{rivalAttackBannerText}</color>");
@@ -578,7 +578,7 @@ namespace CabaretClub.Core
                     maxTables--;
                 }
             }
-            OnClubLogMessage?.Invoke($"<color=#F5D033>CHAMPAGNE SHOWTIME Lv.{lv}! Spend multiplier active!</color>");
+            OnClubLogMessage?.Invoke($"<color=#F5D033>CHAMPAGNE TIME Lv.{lv}! Spend multiplier active!</color>");
         }
 
         private bool IsEntranceDoorwayCrowded()

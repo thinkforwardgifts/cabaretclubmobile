@@ -592,13 +592,13 @@ namespace CabaretClub.Editor
             hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.82f, 0.20f), new Vector2(0.672f, -8.27f), new Vector2(0.863f, -8.01f));
             hud.feverLevelText = CreateText(hudObj.transform, "FeverLv", "Lv.0", 22, new Color(0.76f, 0.80f, 0.92f), new Vector2(0.670f, -8.81f), new Vector2(0.722f, -8.33f));
             hud.feverLevelText.fontStyle = FontStyles.Bold | FontStyles.Italic;
-            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "FEVER", Color.white, new Vector2(0.878f, -8.84f), new Vector2(0.988f, -7.92f), "UI/Cabaret_BubbleGold", 25f);
+            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "CHAMPAGNE", Color.white, new Vector2(0.878f, -8.84f), new Vector2(0.988f, -7.92f), "UI/Cabaret_BubbleGold", 25f);
 
             // FEVER TIME!! Slash Banner (1.8s celebration — slanted Classic Cabaret cut-in ribbon)
             var slashBanner = CreatePanel(canvasObj.transform, "FeverSlashBanner", new Color(0.54f, 0.06f, 0.34f, 0.96f), "UI/Cabaret_BubbleGold");
             SetAnchors(slashBanner, new Vector2(0.14f, 0.39f), new Vector2(0.86f, 0.61f));
             slashBanner.GetComponent<RectTransform>().localRotation = Quaternion.Euler(0f, 0f, -3.5f);
-            var slashTxt = CreateText(slashBanner.transform, "Txt", "FEVER TIME!!", 56, Color.white, new Vector2(0.13f, 0.24f), new Vector2(0.87f, 0.78f));
+            var slashTxt = CreateText(slashBanner.transform, "Txt", "CHAMPAGNE TIME!!", 56, Color.white, new Vector2(0.13f, 0.24f), new Vector2(0.87f, 0.78f));
             slashTxt.fontStyle = FontStyles.Bold | FontStyles.Italic;
             slashBanner.SetActive(false);
             hud.feverSlashBanner = slashBanner;

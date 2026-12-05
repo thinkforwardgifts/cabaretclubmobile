@@ -86,7 +86,7 @@ namespace CabaretClub.Core
                 {
                     new ClubUpgradeItem { id="decor",    upgradeName="Velvet Booths & Tables",     description="+10% Guest Spend per level",                  maxLevel=10, baseCost=15 },
                     new ClubUpgradeItem { id="ambiance", upgradeName="Marble Flooring & Lighting", description="8% slower guest mood decay per level",        maxLevel=10, baseCost=12 },
-                    new ClubUpgradeItem { id="sound",    upgradeName="Crystal Chandelier & Sound", description="+15% faster Showtime charge & +2s duration/lvl", maxLevel=10, baseCost=18 },
+                    new ClubUpgradeItem { id="sound",    upgradeName="Crystal Chandelier & Sound", description="+15% faster Champagne Time charge & +2s duration/lvl", maxLevel=10, baseCost=18 },
                     new ClubUpgradeItem { id="spa",      upgradeName="Backstage Spa & Bar",        description="8% slower hostess stamina drain per level",   maxLevel=10, baseCost=14 }
                 });
             }
@@ -156,7 +156,7 @@ namespace CabaretClub.Core
                     new ClubChallenge { id="c1", title="Master Bartender",  description="Serve 10 Liquor/Cigar orders",      goal=10,       rewardCash=100000 },
                     new ClubChallenge { id="c2", title="Dedicated Manager", description="Complete 5 full shifts",            goal=5,        rewardCash=150000 },
                     new ClubChallenge { id="c3", title="High-Roller Night", description="Serve 3 Champagne or Cuban Cigars", goal=3,        rewardCash=250000 },
-                    new ClubChallenge { id="c4", title="Showtime Conductor", description="Activate Lv.2 or Lv.3 Showtime",   goal=1,        rewardCash=180000 },
+                    new ClubChallenge { id="c4", title="Champagne Master",  description="Activate Lv.2 or Lv.3 Champagne Time", goal=1,      rewardCash=180000 },
                     new ClubChallenge { id="c5", title="Millionaire Club",  description="Earn ¥5,000,000 lifetime",          goal=5000000,  rewardCash=600000 }
                 });
             }

@@ -5,7 +5,7 @@ using TMPro;
 namespace CabaretClub.UI
 {
     /// <summary>
-    /// First-time multi-page Yakuza 0 Cabaret Club tutorial overlay (no story dialogue—pure gameplay rules).
+    /// First-time multi-page Classic Cabaret Cabaret Club tutorial overlay (no story dialogue—pure gameplay rules).
     /// Auto-opens once on first visit to the Management Hub; can be reopened via the Help button.
     /// </summary>
     public class GameplayTutorialUI : MonoBehaviour
@@ -24,13 +24,13 @@ namespace CabaretClub.UI
         private readonly (string title, string body)[] pages =
         {
             ("Cabaret Club: Management Hub",
-             "<b>1. PREPARE TO OPEN:</b> Inspect your hostesses' <b>HP</b>, <b>Talk / Party / Love / Skill</b> bars, and <b>Looks</b> ratings, and rest tired girls.\n\n" +
+             "<b>1. PRE-SHIFT:</b> Inspect your hostesses' <b>HP</b>, <b>Banter / Energy / Romance / Service</b> bars, and <b>Looks</b> ratings, and rest tired girls.\n\n" +
              "<b>2. TARGET AREA & OPEN:</b> Pick a target district to grow your Fanbase, then click <b>OPEN FOR BUSINESS</b> to launch a 3-minute shift.\n\n" +
-             "<b>3. MAKEOVER & RIVAL BATTLES:</b> Customize Platinum hostesses in 3D Dress-Up and challenge all 10 Rival Leagues!"),
+             "<b>3. STYLING SUITE & RIVAL BATTLES:</b> Customize Headliner hostesses in 3D Dress-Up and challenge all 10 Rival Leagues!"),
 
             ("Cabaret Club: Matching, Drag & Zoom",
              "<b>DRAG OR TAP TO SEAT:</b> Drag any hostess from the left <b>Standby</b> column directly onto a booth (or tap her, then tap a booth). Drag a seated hostess back to Standby anytime to let her rest!\n\n" +
-             "<b>MATCH PREVIEW & CAMERA:</b> Preview match icons (<b>Gold Double-Circle / Green Circle / Orange Triangle / Red Cross</b>) before dropping. Pinch or scroll to zoom, drag empty floor to pan, and double-tap to reset!"),
+             "<b>MATCH PREVIEW & CAMERA:</b> Preview match rings (<b>Gold Double Ring / Emerald Ring / Amber Dashed Ring / Coral Broken Ring</b>) before dropping. Pinch or scroll to zoom, drag empty floor to pan, and double-tap to reset!"),
 
             ("Cabaret Club: Hand Signals & Help",
              "<b>HELP PLEASE!:</b> When a booth flashes <b>Help please!</b> with a countdown, tap the booth immediately to answer her hand signal:\n\n" +
@@ -38,10 +38,10 @@ namespace CabaretClub.UI
              "• Correct service boosts guest mood, extends spending, and recovers the hostess's HP!\n" +
              "• Serve Champagne & Cigars from your Bar to maximize Mega-Rich tips."),
 
-            ("Cabaret Club: Fever Time & Rivals",
-             "<b>FEVER GAUGE (Lv.1 / Lv.2 / Lv.3):</b> Happy guests fill your gold Fever Gauge at the bottom-right.\n\n" +
-             "<b>FEVER TIME:</b> Tap <b>FEVER!</b> to put tables into a spending frenzy and restore hostess HP! Higher levels affect more tables.\n\n" +
-             "<b>RIVAL BATTLES:</b> Out-earn rival clubs before time runs out to conquer their district and unlock new Platinum hostesses!")
+            ("Cabaret Club: Champagne Time & Rivals",
+             "<b>CHAMPAGNE GAUGE (Lv.1 / Lv.2 / Lv.3):</b> Happy guests fill your gold Champagne Time Gauge at the bottom-right.\n\n" +
+             "<b>CHAMPAGNE TIME:</b> Tap <b>CHAMPAGNE!</b> to uncork VIP bottles, boost spending, restore hostess HP, and shield tables from Boss kick-out attacks! Higher levels affect more tables.\n\n" +
+             "<b>RIVAL BATTLES:</b> Out-earn rival clubs before time runs out to conquer their district and unlock new Headliner hostesses!")
         };
 
         private void Awake()
