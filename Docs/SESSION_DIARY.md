@@ -53,13 +53,13 @@ To eliminate uniform "clone" silhouettes while keeping sleeves, lapels, waistban
 - **Seating & Signal Rules:** Fixed booth gating so hostesses only sit after a customer is seated; restricted help hand signals to 1 per base session (`1–2` when extended based on time), standardized session durations, and weighted guest mood drops + signal timeout penalties cleanly.
 - **Pure-Unity 3D Anime Portraits:** Added `CabaretPortraitStudioGenerator.cs` to purge legacy corrupted `.jpg` portraits and render crisp 3D VRoid bust portraits directly with `CabaretAnimeToon`.
 
-### 11:40 AM – 12:35 PM CST | Authentic *Yakuza 0* UI Overhaul & Interaction Fixes
-- **Typography & Borders (`YakuzaUITheme.cs`):** Stripped heavy white panels and legacy fonts; built `YakuzaCleanSans_SDF` and `YakuzaFlareStat_SDF` (wide stat tags `TALK / PARTY / LOVE / SKILL`, gold gradient currency/titles, compact `168x88` booth bubbles, magenta hover/selected rows).
+### 11:40 AM – 12:35 PM CST | Authentic *Classic Cabaret* UI Overhaul & Interaction Fixes
+- **Typography & Borders (`cabaretUITheme.cs`):** Stripped heavy white panels and legacy fonts; built `cabaretCleanSans_SDF` and `cabaretFlareStat_SDF` (wide stat tags `TALK / PARTY / LOVE / SKILL`, gold gradient currency/titles, compact `168x88` booth bubbles, magenta hover/selected rows).
 - **1-Tap Auto-Popup & HUD Polish:** Added `IPointerClickHandler` on `BoothWorldHUD` and instant pointer-down triggers on `BoothHudDragHandler` so Help/Trouble/Checkout booths open their menu on the very first click; fixed stuck camera lock after checkout, hid `Standby X / Y` while zoomed in, added the Olive-Gold Guest Preference Card, Outcome Toast Banners, and 2-tier Checkout flow (`Extend session?` 1-shot gamble + Tier-2 send-off).
 
 ### 12:40 PM – 1:40 PM CST | Fever Decoupling, Economics & End-of-Shift Ledger
 - **Fever Decoupling & Styled Gauge:** Stopped Fever from overriding normal booth conversation animations; switched booths in Fever to swirling currency particle systems + golden Fever crest button, starburst halo, glint sweep, and slanted `FEVER TIME!!` slash banner.
-- **Yakuza 0 Economics & Trouble Tuning:** Wired real cash deductions on gifts/apology gifts (`SpendShiftExpense` + expense categories), adjusted Trouble cooldown/cap behavior, and implemented instant dual-hostess booth rotation with pink hearts burst.
+- **Classic Cabaret Economics & Trouble Tuning:** Wired real cash deductions on gifts/apology gifts (`SpendShiftExpense` + expense categories), adjusted Trouble cooldown/cap behavior, and implemented instant dual-hostess booth rotation with pink hearts burst.
 - **Two-Page End-of-Shift Menu (`EndShiftLedgerView.cs`):** Built Page 0 (*Business Results*: Guests, Cover Charge, Food/Drink Sales, Girls' Gifts, Guest Gifts, Staff Costs, Club Rent, F&B Cost, Net Profit + optional Rival comparison) and Page 1 (*Stable Upgrades & Cast Sales*: ranked cast rows with `Lv.up!` badges and 5-bar stat growth profiles).
 
 ### 1:10 PM – 2:35 PM CST | Animation Exploration, Mixamo Removal & Prop Hosting
@@ -79,3 +79,48 @@ To eliminate uniform "clone" silhouettes while keeping sleeves, lapels, waistban
 5. **Centered Non-Boss Business Results (`ClubGameManager.cs`, `EndShiftLedgerView.cs`, `RivalVsBarUI.cs`):** Fixed Unity-serialized empty `RivalLeagueData` falsely triggering the Boss/Rival split screen (`IsValidRival` check + `[NonSerialized]`), cleanly hiding the Boss card and centering `ClubLedgerCard` (`0.20..0.80` anchors).
 6. **Softer Trouble-Only Audio (`SFX_Trouble_Alert_Soft.wav`, `ClubAudioEvents.cs`, `HandSignalPopupUI.cs`):** Generated a warm muted low-mid alert chime (`330 Hz -> 277 Hz -> 330 Hz`) triggered strictly for Trouble/Rowdy alerts and Trouble booth zoom-ins (leaving normal `"Help please!"` signals untouched).
 7. **GitHub Push (`origin/main`):** Committed all models, portraits, scripts, scenes, audio, textures, and documentation (`85fdb58`), followed by adding this chronological diary (`Docs/SESSION_DIARY.md`).
+
+---
+
+## Part III — Chronological Session Diary (Dec 4, 2026)
+
+### Morning – Midday CST | 3D Platinum Props, Club Upgrades, UI Polish & Portrait Pipeline
+- **3D Styling & Club Decor Exports:**
+  - Exported 136 `.glb` assets to `Assets/Resources/Props3D/PlatinumStyling/` covering all 8 Platinum hostesses (`{girl}_{default,velvet,sakura,sequin,champagne,pastel,crimson}`) and 10 modular accessories, verified via Blender export and 4×4 preview sheets.
+  - Built and exported 12 `.glb` club assets to `Assets/Resources/Props3D/ClubDecor/` (`up_decor`, `up_ambiance`, `up_sound`, `up_spa`, `cp_champagne`, `cp_disco`, `cp_koi`, `cp_vip_statue`, `cp_chandelier`, `cp_orchid`, `booth_vip_bucket`, `booth_vip_crest`).
+  - Updated `ClubDecorManager.cs` for mobile performance (`LightRenderMode.ForceVertex`, `LightShadows.None`, shared `MaterialPropertyBlock`, `ApplyPreview`, `GetPreviewFocusWorldPos`, `DecorPreviewRing`) and `Club3DCameraController.cs` (static overview + `SetMenuPreviewFocus`).
+- **UI Alignment, Currency & Shortfall Messaging:**
+  - Centered action/tab/back buttons in `CabaretMenuController.cs`, vertically centered slider rows in `SettingsMenuUI.cs`, fixed `Mathf.CeilToInt` cast in `CabaretMenuController.cs`, standardized `◆`/`DIA` labels to `Diamonds`, and added `"Need X more"` shortfall prompts across `CabaretMenuController.cs`, `StylingSuiteCatalog.cs`, `DevQADrawerUI.cs`, and `MidShiftRestockPopupUI.cs`.
+- **Static Portrait Cache Fix (`PortraitCache.cs`):**
+  - Added `Resources.LoadAll<Sprite>` fallback in `PortraitCache.cs` to handle `spriteMode: 2` `.meta` files so `hos_01`–`hos_08` resolve cleanly to `plat_01`–`plat_08`.
+
+### 1:30 PM – 2:00 PM CST | Dressing Room Removal & Archiving
+- **Removed Dressing Room / Styling Suite from Game:**
+  - Initially renamed the room to **Accessory Room** without dress editing, then removed the Dressing Room feature from the game altogether per user request.
+  - Archived `DressUp3DCameraController.cs`, `DressUp3DController.cs`, `HostessStylingOverlayUI.cs`, and `StylingItem3DSpinner.cs` (with `.meta` files) to `Archive/DressingRoom/`.
+  - Removed `MakeoverPicker` / `MakeoverRoom` states and hub menu entry from `CabaretMenuController.cs`, `OpenDressUp()` and `dressUpCamera` references from `CabaretFullUIManager.cs`, `HostessStylingOverlayUI.Apply(...)` calls from `CabaretMenuChrome.cs` and `BoothWorldHUD.cs`, `OpenDressUp()` call from `HostessRosterPanelUI.cs`, and comment reference in `Training3DCameraController.cs` (while keeping `DressUp3DSlot` in `PlatinumWardrobeCatalog.cs` so existing data compiles cleanly).
+
+### 1:35 PM – 2:24 PM CST | Headliner Portraits (`plat_01`–`plat_08`), Skin Matching & Yuzuki Cel-Shaded 3D Rebuild
+- **Face-to-Body Skin Tone Fix (`render_all_8_plat_uniform.py`):**
+  - Identified that `tmp_glam_v18_1..8.blend` had overly bright `BodySkin_*` color ramps (and mismatched tan/light tones on `plat_06` and `plat_08`).
+  - Added per-girl `Face_00_SKIN` texture sampling (`sRGB -> linear`) and matched `plat_08`'s tinted face shader `(0.687, 0.421, 0.231)`, achieving pixel-accurate cheek/neck/chest continuity across all 8 portraits (e.g., Yuzuki `(244, 218, 189)` and Mirai `(215, 172, 131)`).
+- **Smooth Quad-Loop Bodices (`build_headliner_smooth_portraits.py`):**
+  - Replaced sawtooth triangle-deleted `extract_fitted_garment` edges with BVH-raycast quad-loop bodices (`build_smooth_bodice` + `Subsurf` + `Solidify`) for clean, smooth necklines.
+- **Anime Reference Sheet & Quota Pause:**
+  - Located existing anime archives (`Prototype/assets/portraits/h1.jpg`–`h8.jpg` and `platinum_8_anime_verified.png`).
+  - Attempted to generate a clean accessory-free `master_anime_headliners.png` from `platinum_8_anime_verified.png` via `image-generator`, which hit `RESOURCE_EXHAUSTED` (HTTP 429, resetting ~3:40 PM CST).
+- **One-by-One Blender Upgrade — #1 Yuzuki (`build_yuzuki_anime_3d.py`):**
+  - Rebuilt `plat_01.png` (without tiara or choker) using 2-tone anime cel-shading (`make_cel_mat`) + inverted-hull `Solidify` ink outlines (`make_outline_mat`), an overlapping diagonal wrap-front sweetheart bodice with sculpted pleats, a visible pleated bronze-champagne waist sash outside the bodice radius, flared pleated A-line skirt, tapered flat-ribbon wavy hair strands, and amber-gold tinted eyes.
+  - **Next Up (after ~3:40 PM CST reset):** Generate the clean accessory-free `master_anime_headliners.png` once `image-generator` is back online, then continue one-by-one from `plat_02` (Sakura) through `plat_08` (Mirai).
+
+### Evening – 8:06 PM CST | All 8 Headliner Hostess 3D Models (Blender 5.3 -> GitHub)
+- **Full 8-Character 3D Roster (`RawAssets/HeadlinerHostesses3D/`):** Built and visually verified all 8 headliner hostesses one-by-one in Blender 5.3 off `RawAssets/VRoid/Backup_AvatarSample_A.vrm` using `scripts/hostess_aaa_common.py`, exporting rigged `.blend` + `.glb` assets and 5-angle `AgX` studio renders (`cabaret_front`, `cabaret_face_closeup`, `cabaret_bodice_closeup`, `cabaret_34`, `cabaret_back`) for each character:
+  1. **Yuzuki (`Hostess01_Yuzuki`):** `CH_Hostess01_Yuzuki.blend` / `.glb` (`27,620` tris)
+  2. **Sakura (`Hostess02_Sakura`):** `CH_Hostess02_Sakura_v5.blend` / `.glb` (`24,490` tris)
+  3. **Hinata (`Hostess03_Hinata`):** `CH_Hostess03_Hinata.blend` / `.glb` (`32,962` tris)
+  4. **Reiko (`Hostess04_Reiko`):** `CH_Hostess04_Reiko.blend` / `.glb` (`32,431` tris)
+  5. **Koharu (`Hostess05_Koharu`):** `CH_Hostess05_Koharu.blend` / `.glb` (`31,346` tris)
+  6. **Chika (`Hostess06_Chika`):** `CH_Hostess06_Chika.blend` / `.glb` (`22,070` tris)
+  7. **Kanae (`Hostess07_Kanae`):** `CH_Hostess07_Kanae.blend` / `.glb` (`24,414` tris)
+  8. **Mirai (`Hostess08_Mirai`):** `CH_Hostess08_Mirai.blend` / `.glb` (`20,876` tris — hot-pink strapless bodycon mini dress, bronze-tan skin, platinum-silver collarbone bob with blunt bangs, icy-blue eyes, silver ankle-strap pumps; fur boa and neck scarf removed per user direction for a clean silhouette)
+- **GitHub Sync (`origin/main`):** Saved all 88 final production files (`.blend`, `.glb`, build scripts, and renders) into `RawAssets/HeadlinerHostesses3D/`, committed (`5524e2d`), and pushed to `https://github.com/thinkforwardgifts/cabaretclubmobile.git`.
