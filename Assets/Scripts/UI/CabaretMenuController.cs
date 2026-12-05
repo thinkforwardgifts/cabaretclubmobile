@@ -557,7 +557,7 @@ namespace CabaretClub.UI
 
             string storyTxt = cur.defeated && !string.IsNullOrEmpty(cur.storyVictory) ? cur.storyVictory : cur.storyIntro;
             var lb = new System.Text.StringBuilder();
-            lb.AppendLine($"<b><color=#FFD766>{cur.leagueTitle}</color></b>  <color=#D6CED4>[{cur.tier}]</color>");
+            lb.AppendLine($"<b><color=#FFD766>{cur.leagueTitle}</color></b>");
             lb.AppendLine($"<i>{storyTxt}</i>\n");
             lb.AppendLine("<b>REGIONAL CLUB STANDINGS</b>");
             lb.AppendLine(cur.defeated
@@ -591,7 +591,7 @@ namespace CabaretClub.UI
                 lb.AppendLine("\n<color=#B8AEB6><i>District Priority Combo: Unlock region to reveal</i></color>");
             }
             var midTmp = CabaretMenuChrome.MakeTMP(middle, lb.ToString(), 17, Color.white,
-                new Vector2(0.05f, 0.04f), new Vector2(0.95f, 0.88f), TextAlignmentOptions.TopLeft);
+                new Vector2(0.05f, 0.04f), new Vector2(0.95f, 0.865f), TextAlignmentOptions.TopLeft);
             midTmp.enableAutoSizing = true;
             midTmp.fontSizeMin = 14f;
             midTmp.fontSizeMax = 18f;
@@ -614,7 +614,7 @@ namespace CabaretClub.UI
                     ? $"<b>RANK #2 ACHIEVED!</b>\n\nChallenge <b>#1 {cur.clubName}</b>!\nBoss Target: <b>¥{cur.targetRevenue:N0}</b>\nWin Bonus: <b>+¥{cur.winBonus:N0}</b>"
                     : $"<b>CURRENT RANK: #{curRank}</b>\n\nEarn <b>{cur.bossUnlockFans - cur.regionFans}</b> more fans in Normal Shifts to reach Rank #2 and unlock the Boss Battle!";
             var rightTmp = CabaretMenuChrome.MakeTMP(right, statusSummary, 17, Color.white,
-                new Vector2(0.07f, 0.48f), new Vector2(0.93f, 0.87f), TextAlignmentOptions.TopLeft);
+                new Vector2(0.07f, 0.48f), new Vector2(0.93f, 0.865f), TextAlignmentOptions.TopLeft);
             rightTmp.enableAutoSizing = true;
             rightTmp.fontSizeMin = 14f;
             rightTmp.fontSizeMax = 18f;
