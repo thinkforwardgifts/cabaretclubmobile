@@ -138,9 +138,11 @@ namespace CabaretClub.UI
                 {
                     if (h == null) continue;
                     h.currentStamina = h.maxStamina;
-                    PlayerPrefs.SetInt($"KOC_Fatigue_{h.id}", 0);
+                    if (prog != null) prog.SaveHostessState(h, 0);
+                    else PlayerPrefs.SetInt($"KOC_Fatigue_{h.id}", 0);
                 }
-                PlayerPrefs.Save();
+                if (prog != null) prog.SaveGame();
+                else PlayerPrefs.Save();
                 RefreshHubIfVisible();
                 SetStatus("All hostesses restored to 100% stamina (Great condition).");
             });

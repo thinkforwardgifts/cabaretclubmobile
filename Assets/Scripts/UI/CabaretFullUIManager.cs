@@ -403,8 +403,12 @@ namespace CabaretClub.UI
                     {
                         if (h == null) continue;
                         h.currentStamina = h.maxStamina;
-                        PlayerPrefs.SetInt($"KOC_Fatigue_{h.id}", 0);
-                        h.SaveProgressToPrefs();
+                        if (progression != null) progression.SaveHostessState(h, 0);
+                        else
+                        {
+                            PlayerPrefs.SetInt($"KOC_Fatigue_{h.id}", 0);
+                            h.SaveProgressToPrefs();
+                        }
                     }
                     progression?.SaveGame();
                     OpenLineup();

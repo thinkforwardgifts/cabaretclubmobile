@@ -49,8 +49,19 @@ namespace CabaretClub.Core
             public bool read;
         }
 
+        [Serializable]
+        public class HostessSaveState
+        {
+            public string id;
+            public int level, xp, fatigue, talk, party, love, skill;
+            public float currentStamina;
+        }
+
         public List<string> recruitedHostessIds = new List<string>();
         public List<ClubNewsItem> clubNews = new List<ClubNewsItem>();
+        public List<string> activeLineupIds = new List<string>();
+        public bool hasCustomLineup = false;
+        public List<HostessSaveState> hostessStates = new List<HostessSaveState>();
 
         public event Action OnGameSaved;
 
@@ -602,6 +613,9 @@ namespace CabaretClub.Core
             public List<string> ownedThemeIds;
             public List<string> ownedCenterpieceIds;
             public List<string> activeCenterpieceIds;
+            public List<string> activeLineupIds;
+            public bool hasCustomLineup;
+            public List<HostessSaveState> hostessStates;
         }
 
         private static string SaveFilePath => System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json");
@@ -656,7 +670,10 @@ namespace CabaretClub.Core
                 clubNews = clubNews,
                 ownedThemeIds = ownedThemeIds,
                 ownedCenterpieceIds = ownedCenterpieceIds,
-                activeCenterpieceIds = activeCenterpieceIds
+                activeCenterpieceIds = activeCenterpieceIds,
+                activeLineupIds = activeLineupIds,
+                hasCustomLineup = hasCustomLineup,
+                hostessStates = hostessStates
             };
             string json = JsonUtility.ToJson(blob, prettyPrint: false);
             try
@@ -710,6 +727,9 @@ namespace CabaretClub.Core
             if (blob.ownedThemeIds?.Count > 0) ownedThemeIds = blob.ownedThemeIds;
             if (blob.ownedCenterpieceIds != null) ownedCenterpieceIds = blob.ownedCenterpieceIds;
             if (blob.activeCenterpieceIds != null) activeCenterpieceIds = blob.activeCenterpieceIds;
+            activeLineupIds = blob.activeLineupIds ?? new List<string>();
+            hasCustomLineup = blob.hasCustomLineup;
+            hostessStates = blob.hostessStates ?? new List<HostessSaveState>();
         }
 
         public void ResetAllProgress()
@@ -741,6 +761,7 @@ namespace CabaretClub.Core
             inventory.Clear(); clubUpgrades.Clear(); marketing.Clear(); districts.Clear();
             leagues.Clear(); regionBusinesses.Clear(); challenges.Clear(); vipRegulars.Clear();
             recruitedHostessIds.Clear(); clubNews.Clear();
+            activeLineupIds.Clear(); hasCustomLineup = false; hostessStates.Clear();
             InitializeDefaults();
             EnsureStarterRecruits();
             EnsureStarterNews();
@@ -755,6 +776,78 @@ namespace CabaretClub.Core
                 gm.SyncRecruitedHostessesFromProgression();
                 gm.SaveActiveLineupToPrefs();
             }
+        }
+
+        public HostessSaveState FindHostessState(string id)
+        {
+            if (string.IsNullOrEmpty(id) || hostessStates == null) return null;
+            for (int i = 0; i < hostessStates.Count; i++)
+                if (hostessStates[i] != null && hostessStates[i].id == id) return hostessStates[i];
+            return null;
+        }
+
+        public void SaveHostessState(HostessData h, int? fatigueOverride = null)
+        {
+            if (h == null || string.IsNullOrEmpty(h.id)) return;
+            if (hostessStates == null) hostessStates = new List<HostessSaveState>();
+            var st = FindHostessState(h.id);
+            if (st == null)
+            {
+                st = new HostessSaveState { id = h.id, fatigue = PlayerPrefs.GetInt($"KOC_Fatigue_{h.id}", 0) };
+                hostessStates.Add(st);
+            }
+            st.level = h.level;
+            st.xp = h.xp;
+            st.currentStamina = h.currentStamina;
+            if (fatigueOverride.HasValue) st.fatigue = fatigueOverride.Value;
+            if (h.stats != null)
+            {
+                st.talk = h.stats.talk;
+                st.party = h.stats.party;
+                st.love = h.stats.love;
+                st.skill = h.stats.skill;
+            }
+        }
+
+        public void LoadHostessState(HostessData h)
+        {
+            if (h == null || string.IsNullOrEmpty(h.id)) return;
+            var st = FindHostessState(h.id);
+            if (st == null)
+            {
+                h.LoadProgressFromPrefs();
+                return;
+            }
+            h.level = Mathf.Clamp(st.level, 1, 30);
+            h.maxStamina = Mathf.Max(h.maxStamina, 100f + (h.level - 1) * 4f);
+            h.xp = Mathf.Max(0, st.xp);
+            h.currentStamina = Mathf.Clamp(st.currentStamina, 0f, h.maxStamina);
+            if (h.stats != null)
+            {
+                h.stats.talk = st.talk;
+                h.stats.party = st.party;
+                h.stats.love = st.love;
+                h.stats.skill = st.skill;
+            }
+        }
+
+        public int GetHostessFatigue(string id)
+        {
+            var st = FindHostessState(id);
+            return st != null ? st.fatigue : PlayerPrefs.GetInt($"KOC_Fatigue_{id}", 0);
+        }
+
+        public void SetHostessFatigue(string id, int fatigue)
+        {
+            if (string.IsNullOrEmpty(id)) return;
+            if (hostessStates == null) hostessStates = new List<HostessSaveState>();
+            var st = FindHostessState(id);
+            if (st == null)
+            {
+                st = new HostessSaveState { id = id, level = 1, currentStamina = 100f };
+                hostessStates.Add(st);
+            }
+            st.fatigue = fatigue;
         }
 
         public int GetUpgradeCost(ClubUpgradeItem u) =>

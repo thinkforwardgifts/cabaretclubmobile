@@ -334,8 +334,13 @@ namespace CabaretClub.UI
                     if (needsRest)
                     {
                         captured.currentStamina = captured.maxStamina;
-                        PlayerPrefs.SetInt($"KOC_Fatigue_{captured.id}", 0);
-                        captured.SaveProgressToPrefs();
+                        if (fullUI != null && fullUI.progression != null)
+                            fullUI.progression.SaveHostessState(captured, 0);
+                        else
+                        {
+                            PlayerPrefs.SetInt($"KOC_Fatigue_{captured.id}", 0);
+                            captured.SaveProgressToPrefs();
+                        }
                         fullUI?.progression?.SaveGame();
                         RebuildCards();
                     }

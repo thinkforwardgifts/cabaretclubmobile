@@ -1011,7 +1011,8 @@ namespace CabaretClub.Core
                 hostessWorkSeconds.TryGetValue(h.id, out float workedSecs);
                 if (workedSecs > 0f) h.AddTimeWorkedExperience(workedSecs);
                 h.ApplyXpAndCheckLevelUps();
-                h.SaveProgressToPrefs();
+                if (progression != null) progression.SaveHostessState(h);
+                else h.SaveProgressToPrefs();
 
                 lastShiftHostessResults.Add(new ShiftHostessResult
                 {
@@ -1050,9 +1051,10 @@ namespace CabaretClub.Core
                 if (h == null) continue;
                 float hpRatio = h.maxStamina > 0f ? Mathf.Clamp01(h.currentStamina / h.maxStamina) : 1f;
                 int nextFatigue = hpRatio < 0.50f ? 2 : hpRatio < 0.80f ? 1 : 0;
-                PlayerPrefs.SetInt($"KOC_Fatigue_{h.id}", nextFatigue);
+                if (progression != null) progression.SaveHostessState(h, nextFatigue);
+                else PlayerPrefs.SetInt($"KOC_Fatigue_{h.id}", nextFatigue);
             }
-            PlayerPrefs.Save();
+            if (progression == null) PlayerPrefs.Save();
 
             bool hadRival = IsValidRival(activeRival);
             lastShiftHadRival = hadRival;
@@ -1144,7 +1146,8 @@ namespace CabaretClub.Core
                 foreach (var h in _allHeadlinersFromJson)
                 {
                     if (h == null || !IsHeadlinerUnlocked(h.id)) continue;
-                    h.LoadProgressFromPrefs();
+                    if (progression != null) progression.LoadHostessState(h);
+                    else h.LoadProgressFromPrefs();
                     roster.Add(h);
                 }
                 SyncRecruitedHostessesFromProgression();
@@ -1156,7 +1159,8 @@ namespace CabaretClub.Core
             foreach (var h in _allHeadlinersFromJson)
             {
                 if (h == null || !IsHeadlinerUnlocked(h.id) || roster.Exists(r => r != null && r.id == h.id)) continue;
-                h.LoadProgressFromPrefs();
+                if (progression != null) progression.LoadHostessState(h);
+                else h.LoadProgressFromPrefs();
                 roster.Add(h);
             }
             if (AllRecruitsUnlockedForTesting)
@@ -1165,7 +1169,8 @@ namespace CabaretClub.Core
                 {
                     if (p == null || roster.Exists(h => h != null && h.id == p.id)) continue;
                     var h = RecruitRosterCatalog.CreateHostessData(p);
-                    h.LoadProgressFromPrefs();
+                    if (progression != null) progression.LoadHostessState(h);
+                    else h.LoadProgressFromPrefs();
                     roster.Add(h);
                 }
             }
@@ -1178,7 +1183,7 @@ namespace CabaretClub.Core
                     if (profile != null)
                     {
                         var h = RecruitRosterCatalog.CreateHostessData(profile);
-                        h.LoadProgressFromPrefs();
+                        progression.LoadHostessState(h);
                         roster.Add(h);
                     }
                 }
@@ -1231,17 +1236,31 @@ namespace CabaretClub.Core
         public void LoadActiveLineupFromPrefs()
         {
             activeLineupIds.Clear();
-            bool hasSavedKey = PlayerPrefs.HasKey("KOC_ActiveLineup");
-            string saved = PlayerPrefs.GetString("KOC_ActiveLineup", "");
-            if (!string.IsNullOrEmpty(saved))
+            bool hasSavedKey = (progression != null && progression.hasCustomLineup) || PlayerPrefs.HasKey("KOC_ActiveLineup");
+            if (progression != null && progression.hasCustomLineup)
             {
-                foreach (var id in saved.Split(','))
+                foreach (var tid in progression.activeLineupIds)
                 {
-                    string tid = id.Trim();
                     if (!string.IsNullOrEmpty(tid) && roster.Exists(h => h != null && h.id == tid) && !activeLineupIds.Contains(tid))
                     {
                         activeLineupIds.Add(tid);
                         if (activeLineupIds.Count >= MaxStandbyLineup) break;
+                    }
+                }
+            }
+            else
+            {
+                string saved = PlayerPrefs.GetString("KOC_ActiveLineup", "");
+                if (!string.IsNullOrEmpty(saved))
+                {
+                    foreach (var id in saved.Split(','))
+                    {
+                        string tid = id.Trim();
+                        if (!string.IsNullOrEmpty(tid) && roster.Exists(h => h != null && h.id == tid) && !activeLineupIds.Contains(tid))
+                        {
+                            activeLineupIds.Add(tid);
+                            if (activeLineupIds.Count >= MaxStandbyLineup) break;
+                        }
                     }
                 }
             }
@@ -1255,8 +1274,17 @@ namespace CabaretClub.Core
 
         public void SaveActiveLineupToPrefs()
         {
-            PlayerPrefs.SetString("KOC_ActiveLineup", string.Join(",", activeLineupIds));
-            PlayerPrefs.Save();
+            if (progression != null)
+            {
+                progression.activeLineupIds = new List<string>(activeLineupIds);
+                progression.hasCustomLineup = true;
+                progression.SaveGame();
+            }
+            else
+            {
+                PlayerPrefs.SetString("KOC_ActiveLineup", string.Join(",", activeLineupIds));
+                PlayerPrefs.Save();
+            }
         }
 
         public bool IsInActiveLineup(string id) => !string.IsNullOrEmpty(id) && activeLineupIds.Contains(id);

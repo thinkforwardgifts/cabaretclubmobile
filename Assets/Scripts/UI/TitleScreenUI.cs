@@ -290,28 +290,24 @@ namespace CabaretClub.UI
 
         private void StartNewGame()
         {
-            try
-            {
-                string savePath = System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json");
-                string bakPath  = System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json.bak");
-                if (System.IO.File.Exists(savePath)) System.IO.File.Delete(savePath);
-                if (System.IO.File.Exists(bakPath))  System.IO.File.Delete(bakPath);
-            }
-            catch { }
-
-            float music = PlayerPrefs.GetFloat("KOC_MusicVol", 0.75f);
-            float sfx   = PlayerPrefs.GetFloat("KOC_SfxVol", 0.85f);
-            int fps     = PlayerPrefs.GetInt("KOC_FpsCap", 60);
-            int paid    = PlayerPrefs.GetInt("Cabaret_PaidUnlocked", 0);
-            PlayerPrefs.DeleteAll();
-            PlayerPrefs.SetFloat("KOC_MusicVol", music);
-            PlayerPrefs.SetFloat("KOC_SfxVol", sfx);
-            PlayerPrefs.SetInt("KOC_FpsCap", fps);
-            if (paid != 0) PlayerPrefs.SetInt("Cabaret_PaidUnlocked", paid);
-            PlayerPrefs.Save();
-
             if (clubOffice != null && clubOffice.progression != null)
+            {
                 clubOffice.progression.ResetAllProgress();
+            }
+            else
+            {
+                try
+                {
+                    string savePath = System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json");
+                    string bakPath  = System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json.bak");
+                    if (System.IO.File.Exists(savePath)) System.IO.File.Delete(savePath);
+                    if (System.IO.File.Exists(bakPath))  System.IO.File.Delete(bakPath);
+                }
+                catch { }
+                PlayerPrefs.DeleteKey("KOC_ActiveLineup");
+                PlayerPrefs.DeleteKey("CabaretClub_TutorialDone");
+                PlayerPrefs.Save();
+            }
 
             EnterOffice();
         }

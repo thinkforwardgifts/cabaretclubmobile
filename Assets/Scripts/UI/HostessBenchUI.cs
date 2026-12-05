@@ -637,7 +637,9 @@ namespace CabaretClub.UI
                         {
                             detailNameText.text = $"{displayHostess.displayName}  <size=19><color=#E8DFC8>Lv.{displayHostess.level}</color></size>";
                         }
-                        int fat = PlayerPrefs.GetInt($"KOC_Fatigue_{displayHostess.id}", 0);
+                        int fat = gameManager != null && gameManager.progression != null
+                            ? gameManager.progression.GetHostessFatigue(displayHostess.id)
+                            : PlayerPrefs.GetInt($"KOC_Fatigue_{displayHostess.id}", 0);
                         if (detailConditionIcon != null)
                         {
                             detailConditionIcon.sprite = fat >= 2 ? spMoodOrange : fat == 1 ? spMoodGreen : spMoodPurple;
