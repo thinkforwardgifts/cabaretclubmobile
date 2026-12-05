@@ -606,17 +606,24 @@ namespace CabaretClub.Core
             }
             if (occupied >= GetMaxSimultaneousOccupiedTables()) return;
 
-            // Prefer the empty table that has been empty longest for even floor distribution
-            TableController best = null;
+            // Vary seating across all open tables (front and back) instead of always filling 1..3 first
+            var emptyTables = new List<TableController>();
+            var restedEmptyTables = new List<TableController>();
+            float now = Time.time;
             for (int i = 0; i < tables.Count; i++)
             {
                 var t = tables[i];
                 if (t == null || !t.gameObject.activeInHierarchy || t.currentState != TableState.Empty) continue;
-                if (best == null || t.lastClearedTime < best.lastClearedTime)
-                    best = t;
+                emptyTables.Add(t);
+                if (t.lastClearedTime <= 0f || (now - t.lastClearedTime) >= 1.5f)
+                    restedEmptyTables.Add(t);
             }
-            if (best != null)
-                best.SeatCustomer(GenerateRandomCustomer());
+            var pool = restedEmptyTables.Count > 0 ? restedEmptyTables : emptyTables;
+            if (pool.Count > 0)
+            {
+                var chosen = pool[UnityEngine.Random.Range(0, pool.Count)];
+                chosen.SeatCustomer(GenerateRandomCustomer());
+            }
         }
 
         private CustomerData GenerateRandomCustomer()
