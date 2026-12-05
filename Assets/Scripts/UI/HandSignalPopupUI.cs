@@ -66,7 +66,7 @@ namespace CabaretClub.UI
 
             NormalizeButtonSprites();
             EnsureResultFeedbackOverlay();
-            YakuzaUITheme.ApplyToHierarchy(transform);
+            CabaretUITheme.ApplyToHierarchy(transform);
 
             // IMPORTANT: panelRoot IS this GameObject, and the scene builder saves it inactive.
             // Awake therefore only runs on the FIRST OpenForTable() -> panelRoot.SetActive(true).
@@ -99,7 +99,7 @@ namespace CabaretClub.UI
                 ApplyCompactRowTypography(serveDrinkBtn.transform);
 
             if (headerText != null)
-                YakuzaUITheme.StylePromptHeaderBox(transform, headerText, addGapSpacer: true);
+                CabaretUITheme.StylePromptHeaderBox(transform, headerText, addGapSpacer: true);
         }
 
         private static void ApplyCompactRowTypography(Transform rowTransform)
@@ -161,7 +161,7 @@ namespace CabaretClub.UI
             rootRt.offsetMin = Vector2.zero;
             rootRt.offsetMax = Vector2.zero;
 
-            // Prominent Yakuza 0 judgment stamp (Red X or Pink Double-Circle) centered next to hostess!
+            // Prominent Classic Cabaret judgment stamp (Red X or Pink Double-Circle) centered next to hostess!
             var stampObj = new GameObject("JudgmentStamp", typeof(RectTransform));
             stampObj.transform.SetParent(resultOverlayRoot.transform, false);
             var srt = stampObj.GetComponent<RectTransform>();
@@ -226,7 +226,7 @@ namespace CabaretClub.UI
             resultBannerText.alignment = TextAlignmentOptions.Center;
             resultBannerText.raycastTarget = false;
 
-            YakuzaUITheme.ApplyToHierarchy(resultOverlayRoot.transform);
+            CabaretUITheme.ApplyToHierarchy(resultOverlayRoot.transform);
             resultOverlayRoot.SetActive(false);
         }
 
@@ -247,12 +247,16 @@ namespace CabaretClub.UI
             if (targetTable != null && targetTable != table)
                 targetTable.isPopupOpen = false;
 
-            targetTable = table;
-            targetTable.isPopupOpen = true;
+            if (table == null) return;
             bool isRowdy = table.isRowdyEvent;
             bool showSignals = !isRowdy && table.activeSignal.HasValue;
+            bool hasDrink = !isRowdy && table.activeDrinkOrder != null && serveDrinkBtn != null;
+            if (!isRowdy && !showSignals && !hasDrink) return;
 
-            // Authentic Yakuza 0 4-Choice Randomized Hand Signal Menu (1 correct signal + 3 random decoys, shuffled!)
+            targetTable = table;
+            targetTable.isPopupOpen = true;
+
+            // Authentic Classic Cabaret 4-Choice Randomized Hand Signal Menu (1 correct signal + 3 random decoys, shuffled!)
             Button[] allSignalBtns = { guestGlassBtn, ladysGlassBtn, iceBtn, ashtrayBtn, menuBtn, towelBtn };
             if (showSignals)
             {
@@ -322,7 +326,7 @@ namespace CabaretClub.UI
             var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);
             if (bench != null) bench.SetZoomedPopupContext(table, showGuestCard: true);
 
-            // Keep top-left Yakuza 0 choice menu compact around crisp large text
+            // Keep top-left Classic Cabaret choice menu compact around crisp large text
             int activeRows = 1 + (showSignals ? 4 : 0) + (!isRowdy && table.activeDrinkOrder != null && serveDrinkBtn != null ? 1 : 0) + (isRowdy ? 4 : 0);
             ApplyCompactMenuLayout(activeRows);
 
@@ -505,7 +509,7 @@ namespace CabaretClub.UI
 
                 string headline = isCorrect ? "Got a bonus order!" : "Wrong order!";
                 string detail = isCorrect
-                    ? $"<color=#FFE066>+¥{bonusOrder:N0}</color>  ·  <color=#88FFAA>Mood +20</color>  ·  <color=#FF99CC>HP +10</color>  ·  <color=#88DDFF>Fever +12%</color>"
+                    ? $"<color=#FFE066>+¥{bonusOrder:N0}</color>  ·  <color=#88FFAA>Mood +20</color>  ·  <color=#FF99CC>HP +10</color>  ·  <color=#88DDFF>Showtime +12%</color>"
                     : "<color=#FF6677>Mood -16</color>  ·  <color=#FF8866>HP -10</color>  ·  <color=#FF4455>Trouble +28%</color>";
                 string logMsg = isCorrect
                     ? $"<color=#88FFAA>Table No. {tNum}: Bonus order! (+¥{bonusOrder:N0}, Mood +20)</color>"
@@ -540,10 +544,10 @@ namespace CabaretClub.UI
             if (resultSymbolFallback != null)
             {
                 resultSymbolFallback.gameObject.SetActive(showStamp && icon == null);
-                resultSymbolFallback.text = isPositive ? "◎" : "✕";
+                resultSymbolFallback.text = isPositive ? "★" : "×";
                 resultSymbolFallback.color = isPositive
-                    ? new Color(1f, 0.45f, 0.78f, 1f)
-                    : new Color(1f, 0.16f, 0.22f, 1f);
+                    ? new Color(1.00f, 0.843f, 0.00f, 1f)
+                    : new Color(0.906f, 0.298f, 0.235f, 1f);
             }
             if (resultBannerText != null)
             {

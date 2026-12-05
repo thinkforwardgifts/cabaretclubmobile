@@ -574,8 +574,33 @@ namespace CabaretClub.Core
             return false;
         }
 
+        public int GetMaxSimultaneousOccupiedTables()
+        {
+            int activeMax = GetActiveTableCountForRegion();
+            if (progression != null && progression.IsDistrictUnlocked(6)) return activeMax; // Lv.7+ = 8
+            var reg = activeRival ?? progression?.GetSelectedDistrictLeague();
+            int regIdx = (progression != null && reg != null) ? progression.leagues.IndexOf(reg) : 0;
+            if (regIdx <= 0)
+            {
+                int fans = reg != null ? reg.regionFans : 0;
+                if (fans < 150) return Mathf.Min(activeMax, 3);
+                if (fans < 300) return Mathf.Min(activeMax, 4);
+                return Mathf.Min(activeMax, 5);
+            }
+            return activeMax;
+        }
+
         private void TrySpawnCustomer()
         {
+            int occupied = 0;
+            for (int i = 0; i < tables.Count; i++)
+            {
+                var t = tables[i];
+                if (t != null && t.gameObject.activeInHierarchy && t.currentState != TableState.Empty)
+                    occupied++;
+            }
+            if (occupied >= GetMaxSimultaneousOccupiedTables()) return;
+
             // Prefer the empty table that has been empty longest for even floor distribution
             TableController best = null;
             for (int i = 0; i < tables.Count; i++)
