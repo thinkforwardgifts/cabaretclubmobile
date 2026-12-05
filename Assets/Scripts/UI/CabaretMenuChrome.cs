@@ -573,7 +573,8 @@ namespace CabaretClub.UI
                 crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
                 cell.AddComponent<Image>().color = new Color(0.14f, 0.03f, 0.08f, 0.92f);
 
-                MakeTMP(cell.transform, lbls[i], 14, Color.white, new Vector2(0f, 0.56f), Vector2.one, TextAlignmentOptions.Center);
+                var lookLbl = MakeTMP(cell.transform, lbls[i], 14, Color.white, new Vector2(0.03f, 0.56f), new Vector2(0.97f, 1f), TextAlignmentOptions.Center);
+                lookLbl.enableAutoSizing = true; lookLbl.fontSizeMin = 10f; lookLbl.fontSizeMax = 14f;
                 int curVal = h.GetEffectiveLookAppeal(traits[i]);
                 Sprite curSp = GetLookIconSprite(curVal, curAllowStar);
                 Sprite newSp = previewVals != null ? GetLookIconSprite(previewVals[i], prevAllowStar) : curSp;
