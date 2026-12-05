@@ -274,13 +274,13 @@ namespace CabaretClub.Floor
             }
             else
             {
-                var (dressCol, hairCol) = GetHostessSignatureColors(hostess.id);
-                var styDress = CabaretClub.Core.StylingSuiteCatalog.FindById(hostess.equippedDressId);
-                if (styDress != null) dressCol = styDress.primaryColor;
-                if (!mover.usesBespokeModel || styDress != null)
+                CabaretClub.Customization.PlatinumWardrobeCatalog.ClearSculptedProps(mover.gameObject);
+                CabaretClub.Core.StylingSuite3DApplier.ClearInShiftStyling(mover.gameObject);
+                if (!mover.usesBespokeModel)
+                {
+                    var (dressCol, hairCol) = GetHostessSignatureColors(hostess.id);
                     mover.ApplyHostessLook(dressCol, hairCol);
-                CabaretClub.Customization.PlatinumWardrobeCatalog.ApplyPermanentLookTo3D(mover.gameObject, hostess.id);
-                CabaretClub.Core.StylingSuite3DApplier.ApplyToInShiftHostess(mover.gameObject, hostess);
+                }
             }
         }
 
