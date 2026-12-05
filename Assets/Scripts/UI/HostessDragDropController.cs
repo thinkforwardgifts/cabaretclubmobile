@@ -75,10 +75,10 @@ namespace CabaretClub.UI
         public void BeginDragFromBench(HostessData hostess, int rosterIndex, Vector2 screenPos)
         {
             if (hostess == null || hostess.currentStamina <= 10f) return;
-            if (benchUI != null && benchUI.IsHostessBusy(hostess)) return;
+            if (benchUI != null && !benchUI.CanSwapHostess(hostess)) return;
 
             draggingHostess = hostess;
-            dragSourceTable = null;
+            dragSourceTable = benchUI != null ? benchUI.FindAssignedTable(hostess) : null;
             if (benchUI != null) benchUI.selectedHostess = hostess;
 
             ShowGhost(hostess, rosterIndex, screenPos);
@@ -144,12 +144,17 @@ namespace CabaretClub.UI
             TableController targetTable = FindBoothAtScreenPoint(screenPos);
             if (targetTable != null && targetTable != src && targetTable.CanAcceptHostess)
             {
-                if (src != null) src.RemoveHostessToStandby();
-                int idx = (benchUI != null && benchUI.gameManager != null)
-                    ? Mathf.Max(0, benchUI.gameManager.roster.IndexOf(h))
-                    : 0;
-                targetTable.AssignHostess(h, idx);
-                if (benchUI != null) { benchUI.selectedHostess = null; benchUI.selectedWaitingTable = null; }
+                if (benchUI != null)
+                {
+                    benchUI.AssignOrSwapHostess(h, targetTable);
+                    benchUI.selectedHostess = null;
+                    benchUI.selectedWaitingTable = null;
+                }
+                else
+                {
+                    if (src != null) src.RemoveHostessToStandby();
+                    targetTable.AssignHostess(h, 0);
+                }
                 return;
             }
 

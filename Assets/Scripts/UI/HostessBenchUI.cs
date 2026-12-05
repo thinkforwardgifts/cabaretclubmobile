@@ -534,7 +534,8 @@ namespace CabaretClub.UI
             {
                 HostessBenchSlot slot = benchSlots[i];
                 HostessData hostess = standby[i];
-                int assignedTableNum = GetAssignedTableNumber(hostess);
+                TableController assignedTable = FindAssignedTable(hostess);
+                int assignedTableNum = assignedTable != null ? assignedTable.tableNumber : 0;
                 bool isBusy = assignedTableNum > 0;
                 bool isResting = !isBusy && hostess.currentStamina <= 10f;
 
@@ -591,7 +592,8 @@ namespace CabaretClub.UI
 
                 if (slot.selectButton != null)
                 {
-                    slot.selectButton.interactable = !isBusy && !isResting;
+                    bool canSwapFromBench = !isBusy || (assignedTable != null && assignedTable.currentState == TableState.ActiveService);
+                    slot.selectButton.interactable = !isResting && canSwapFromBench;
                     if (slot.selectButton.targetGraphic != null)
                         slot.selectButton.targetGraphic.color = Color.white;
                 }
@@ -739,22 +741,18 @@ namespace CabaretClub.UI
         {
             if (hostess == null) return;
             // Table-First Flow: if a seated waiting table is already locked in focus, assign immediately!
-            if (selectedWaitingTable != null && selectedWaitingTable.CanAcceptHostess)
+            if (selectedWaitingTable != null && AssignOrSwapHostess(hostess, selectedWaitingTable))
             {
-                int idx = gameManager != null ? Mathf.Max(0, gameManager.roster.IndexOf(hostess)) : 0;
-                if (selectedWaitingTable.AssignHostess(hostess, idx))
-                {
-                    selectedWaitingTable = null;
-                    selectedHostess = null;
-                    return;
-                }
+                selectedWaitingTable = null;
+                selectedHostess = null;
+                return;
             }
             selectedHostess = (selectedHostess == hostess) ? null : hostess;
         }
 
         /// <summary>
         /// Supports BOTH Bench-First (hostess selected -> tap table) AND Table-First (tap waiting table -> tap hostess),
-        /// plus Mid-Session Swap when a fresh standby hostess is tapped onto an active table.
+        /// plus Mid-Session Swap (bench-to-table or table-to-table).
         /// </summary>
         public void OnTableTapped(TableController table)
         {
@@ -774,21 +772,28 @@ namespace CabaretClub.UI
 
             if (selectedHostess != null)
             {
-                if (table.CanAcceptHostess)
+                if (table.assignedHostess == selectedHostess)
                 {
-                    int idx = gameManager != null ? Mathf.Max(0, gameManager.roster.IndexOf(selectedHostess)) : 0;
-                    if (table.AssignHostess(selectedHostess, idx))
-                    {
-                        selectedHostess = null;
-                        selectedWaitingTable = null;
-                    }
+                    selectedHostess = null;
+                    selectedWaitingTable = null;
+                    return;
+                }
+                if (AssignOrSwapHostess(selectedHostess, table))
+                {
+                    selectedHostess = null;
+                    selectedWaitingTable = null;
                 }
                 return;
             }
 
-            // Table-First Flow: tapping a waiting table locks it in focus ONLY once the customer has sat down!
+            // Table-First Flow: tapping a waiting table locks it in focus, or tapping an active table selects its hostess to swap!
             if (table.currentState == TableState.WaitingForHostess && !table.isGuestWalkingIn)
                 selectedWaitingTable = (selectedWaitingTable == table) ? null : table;
+            else if (table.currentState == TableState.ActiveService && table.assignedHostess != null)
+            {
+                selectedHostess = table.assignedHostess;
+                selectedWaitingTable = null;
+            }
             else
                 selectedWaitingTable = null;
         }
@@ -813,18 +818,52 @@ namespace CabaretClub.UI
 
         public bool IsHostessBusy(HostessData hostess) => GetAssignedTableNumber(hostess) > 0;
 
-        private int GetAssignedTableNumber(HostessData hostess)
+        public bool CanSwapHostess(HostessData hostess)
         {
+            var t = FindAssignedTable(hostess);
+            return t == null || t.currentState == TableState.ActiveService;
+        }
+
+        public TableController FindAssignedTable(HostessData hostess)
+        {
+            if (hostess == null || gameManager == null) return null;
             foreach (var table in gameManager.tables)
             {
                 if (table != null && table.gameObject.activeInHierarchy &&
                     table.currentState != TableState.Empty &&
                     table.assignedHostess == hostess)
                 {
-                    return table.tableNumber;
+                    return table;
                 }
             }
-            return 0;
+            return null;
+        }
+
+        public bool AssignOrSwapHostess(HostessData hostess, TableController targetTable)
+        {
+            if (hostess == null || targetTable == null || !targetTable.CanAcceptHostess) return false;
+            var srcTable = FindAssignedTable(hostess);
+            if (srcTable == targetTable) return false;
+            if (srcTable != null && srcTable.currentState != TableState.ActiveService) return false;
+
+            var targetPrev = targetTable.assignedHostess;
+            int idxA = gameManager != null ? Mathf.Max(0, gameManager.roster.IndexOf(hostess)) : 0;
+            if (srcTable != null)
+                srcTable.RemoveHostessToStandby();
+
+            bool assigned = targetTable.AssignHostess(hostess, idxA);
+            if (assigned && srcTable != null && targetPrev != null)
+            {
+                int idxB = gameManager != null ? Mathf.Max(0, gameManager.roster.IndexOf(targetPrev)) : 0;
+                srcTable.AssignHostess(targetPrev, idxB);
+            }
+            return assigned;
+        }
+
+        private int GetAssignedTableNumber(HostessData hostess)
+        {
+            var t = FindAssignedTable(hostess);
+            return t != null ? t.tableNumber : 0;
         }
     }
 }
