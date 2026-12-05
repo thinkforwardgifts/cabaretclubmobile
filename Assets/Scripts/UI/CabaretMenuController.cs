@@ -393,14 +393,21 @@ namespace CabaretClub.UI
             svRt.anchorMin = new Vector2(0.02f, 0.04f); svRt.anchorMax = new Vector2(0.98f, 0.76f);
             svRt.offsetMin = Vector2.zero; svRt.offsetMax = Vector2.zero;
             svObj.AddComponent<RectMask2D>();
+            var svHit = svObj.AddComponent<Image>();
+            svHit.color = new Color(0f, 0f, 0f, 0f);
+            svHit.raycastTarget = true;
             var sr = svObj.AddComponent<ScrollRect>();
-            sr.horizontal = false; sr.vertical = true; sr.scrollSensitivity = 28f;
+            sr.viewport = svRt;
+            sr.horizontal = false; sr.vertical = true;
+            sr.inertia = true; sr.decelerationRate = 0.135f;
+            sr.scrollSensitivity = 28f;
 
             var contentObj = new GameObject("Content", typeof(RectTransform));
             contentObj.transform.SetParent(svObj.transform, false);
             var cRt = contentObj.GetComponent<RectTransform>();
             cRt.anchorMin = new Vector2(0f, 1f); cRt.anchorMax = new Vector2(1f, 1f);
             cRt.pivot = new Vector2(0.5f, 1f);
+            cRt.anchoredPosition = Vector2.zero;
             sr.content = cRt;
 
             var items = progression != null && progression.clubNews != null
