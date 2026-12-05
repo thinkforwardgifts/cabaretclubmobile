@@ -124,6 +124,7 @@ namespace CabaretClub.UI
         public void OpenHub()
         {
             ResolveRefs();
+            gameManager?.SyncRecruitedHostessesFromProgression();
             SyncSlotsFromGameManager();
             if (officeScreen != null && officeScreen.officeRoot != null)
                 officeScreen.officeRoot.SetActive(false);
@@ -310,7 +311,6 @@ namespace CabaretClub.UI
             CabaretMenuChrome.BuildOverallStatusContent(right, GetSlotHostessList(), progression != null ? progression.diamonds : 0);
 
             DrawPromptBar(right, new (string, Action)[] {
-                ("OK", () => { state = ScreenState.LineupInspect; Redraw(); }),
                 ("OPEN CLUB", () => LaunchShift(null))
             });
         }

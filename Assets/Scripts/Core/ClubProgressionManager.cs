@@ -721,6 +721,15 @@ namespace CabaretClub.Core
             EnsureStarterNews();
             CheckLowStockNews();
             SaveGame();
+
+            var gm = FindAnyObjectByType<ClubGameManager>(FindObjectsInactive.Include);
+            if (gm != null)
+            {
+                gm.roster.Clear();
+                gm.activeLineupIds.Clear();
+                gm.SyncRecruitedHostessesFromProgression();
+                gm.SaveActiveLineupToPrefs();
+            }
         }
 
         public int GetUpgradeCost(ClubUpgradeItem u) =>
