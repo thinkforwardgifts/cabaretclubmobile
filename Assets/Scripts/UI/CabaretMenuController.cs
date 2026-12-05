@@ -250,8 +250,8 @@ namespace CabaretClub.UI
 
             if (!string.IsNullOrEmpty(comingSoonNotice))
             {
-                var nTmp = CabaretMenuChrome.MakeTMP(left, $"<color=#FFD766>{comingSoonNotice}</color>", 16, Color.white, new Vector2(0.06f, 0.04f), new Vector2(0.94f, 0.27f), TextAlignmentOptions.Center);
-                nTmp.enableAutoSizing = true; nTmp.fontSizeMin = 13f; nTmp.fontSizeMax = 17f;
+                var nTmp = CabaretMenuChrome.MakeTMP(left, $"<color=#FFD766>{comingSoonNotice}</color>", 16, Color.white, new Vector2(0.06f, 0.05f), new Vector2(0.94f, 0.37f), TextAlignmentOptions.Center);
+                nTmp.enableAutoSizing = true; nTmp.fontSizeMin = 14f; nTmp.fontSizeMax = 18f;
             }
             else if (activeReg != null)
             {
@@ -259,8 +259,8 @@ namespace CabaretClub.UI
                 string rkStr = activeReg.defeated ? "<color=#00FF99>RANK #1 CHAMPION</color>" : $"<color=#FFD766>RANK #{rk}</color> · {activeReg.regionFans}/{activeReg.bossUnlockFans} Fans";
                 ClubProgressionManager.GetLeagueVibePriorities(activeReg, out var pT1, out var pT2, out var pS1, out var pS2);
                 string comboStr = $"<color=#66DDFF>Guests Prefer: {pT1.GetDisplayName()} & {pT2.GetDisplayName()}</color>\n<color=#E8DCE4>Service Focus: {pS1.GetDisplayName()} & {pS2.GetDisplayName()}</color>";
-                var rTmp = CabaretMenuChrome.MakeTMP(left, $"<color=#66FF99>ACTIVE:</color> <b>{activeReg.leagueTitle}</b>\n{rkStr}\n{comboStr}", 14, Color.white, new Vector2(0.05f, 0.03f), new Vector2(0.95f, 0.28f), TextAlignmentOptions.Center);
-                rTmp.enableAutoSizing = true; rTmp.fontSizeMin = 13f; rTmp.fontSizeMax = 16f;
+                var rTmp = CabaretMenuChrome.MakeTMP(left, $"<color=#66FF99>ACTIVE:</color> <b>{activeReg.leagueTitle}</b>\n{rkStr}\n{comboStr}", 16, Color.white, new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.37f), TextAlignmentOptions.Center);
+                rTmp.enableAutoSizing = true; rTmp.fontSizeMin = 14f; rTmp.fontSizeMax = 18f;
             }
 
             var lineupSlots = GetSlotHostessList();

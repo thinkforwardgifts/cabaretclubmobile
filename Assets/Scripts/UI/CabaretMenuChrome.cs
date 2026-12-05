@@ -335,9 +335,9 @@ namespace CabaretClub.UI
             for (int i = 0; i < svc.Length; i++)
             {
                 float y0 = 0.44f - i * 0.125f;
-                MakeTMP(parent, svc[i].lbl, 13, new Color(0.90f, 0.86f, 0.90f), new Vector2(0.20f, y0), new Vector2(0.33f, y0 + 0.11f), TextAlignmentOptions.MidlineLeft);
+                MakeTMP(parent, svc[i].lbl, 14, new Color(0.94f, 0.90f, 0.94f), new Vector2(0.20f, y0), new Vector2(0.33f, y0 + 0.11f), TextAlignmentOptions.MidlineLeft);
                 MakeBar(parent, Mathf.Clamp01(svc[i].val / 100f), 1f, svc[i].col, new Vector2(0.34f, y0 + 0.025f), new Vector2(0.54f, y0 + 0.085f));
-                MakeTMP(parent, $"<b>{svc[i].val}</b>", 13, Color.white, new Vector2(0.55f, y0), new Vector2(0.63f, y0 + 0.11f), TextAlignmentOptions.MidlineRight);
+                MakeTMP(parent, $"<b>{svc[i].val}</b>", 14, Color.white, new Vector2(0.55f, y0), new Vector2(0.63f, y0 + 0.11f), TextAlignmentOptions.MidlineRight);
             }
 
             // Right column: 4 Look Appeal values
@@ -349,7 +349,7 @@ namespace CabaretClub.UI
             {
                 float y0 = 0.44f - i * 0.125f;
                 int v = h.GetEffectiveLookAppeal(looks[i].tr);
-                MakeTMP(parent, looks[i].lbl, 13, new Color(0.84f, 0.78f, 0.84f), new Vector2(0.66f, y0), new Vector2(0.84f, y0 + 0.11f), TextAlignmentOptions.MidlineLeft);
+                MakeTMP(parent, looks[i].lbl, 14, new Color(0.92f, 0.88f, 0.92f), new Vector2(0.66f, y0), new Vector2(0.84f, y0 + 0.11f), TextAlignmentOptions.MidlineLeft);
                 var iconSp = GetLookIconSprite(v);
                 if (iconSp != null)
                 {
