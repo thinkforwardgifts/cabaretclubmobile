@@ -138,16 +138,29 @@ namespace CabaretClub.UI
                     detailRankText.fontSizeMax = 25f;
                     detailRankText.margin = Vector4.zero;
                 }
-                foreach (var lblName in new[] { "LblHP", "LblTalk", "LblParty", "LblLove", "LblSkill" })
+                string[] statLblNames = { "LblHP", "LblTalk", "LblParty", "LblLove", "LblSkill" };
+                for (int i = 0; i < statLblNames.Length; i++)
                 {
-                    var tr = selectedDetailRoot.transform.Find(lblName);
-                    if (tr != null && tr.TryGetComponent<TMP_Text>(out var statLbl))
+                    float yTop = 0.765f - i * 0.098f;
+                    float yBot = yTop - 0.088f;
+                    var tr = selectedDetailRoot.transform.Find(statLblNames[i]);
+                    if (tr != null)
                     {
-                        statLbl.fontSize = 21f;
-                        statLbl.enableAutoSizing = true;
-                        statLbl.fontSizeMin = 15f;
-                        statLbl.fontSizeMax = 22f;
-                        statLbl.margin = new Vector4(1f, 0f, 1f, 0f);
+                        if (tr.TryGetComponent<RectTransform>(out var lrt))
+                        {
+                            lrt.anchorMin = new Vector2(0.305f, yBot);
+                            lrt.anchorMax = new Vector2(0.465f, yTop);
+                            lrt.offsetMin = Vector2.zero;
+                            lrt.offsetMax = Vector2.zero;
+                        }
+                        if (tr.TryGetComponent<TMP_Text>(out var statLbl))
+                        {
+                            statLbl.fontSize = 18f;
+                            statLbl.enableAutoSizing = true;
+                            statLbl.fontSizeMin = 12f;
+                            statLbl.fontSizeMax = 19f;
+                            statLbl.margin = new Vector4(1f, 0f, 1f, 0f);
+                        }
                     }
                 }
                 EnsureDetailStatValueTexts();
@@ -412,11 +425,15 @@ namespace CabaretClub.UI
             for (int i = 0; i < bars.Length; i++)
             {
                 if (bars[i] == null) continue;
+                float yTop = 0.765f - i * 0.098f;
+                float yBot = yTop - 0.088f;
                 var brt = bars[i].GetComponent<RectTransform>();
                 if (brt != null)
                 {
-                    brt.anchorMin = new Vector2(0.47f, brt.anchorMin.y);
-                    brt.anchorMax = new Vector2(0.845f, brt.anchorMax.y);
+                    brt.anchorMin = new Vector2(0.47f, yBot + 0.020f);
+                    brt.anchorMax = new Vector2(0.845f, yTop - 0.020f);
+                    brt.offsetMin = Vector2.zero;
+                    brt.offsetMax = Vector2.zero;
                 }
                 if (detailStatValueTexts[i] == null)
                 {
@@ -429,15 +446,11 @@ namespace CabaretClub.UI
                     {
                         var valGo = new GameObject(keys[i], typeof(RectTransform));
                         valGo.transform.SetParent(selectedDetailRoot.transform, false);
-                        var vrt = valGo.GetComponent<RectTransform>();
-                        vrt.anchorMin = new Vector2(0.855f, brt.anchorMin.y - 0.025f);
-                        vrt.anchorMax = new Vector2(0.975f, brt.anchorMax.y + 0.025f);
-                        vrt.offsetMin = Vector2.zero; vrt.offsetMax = Vector2.zero;
                         var tmp = valGo.AddComponent<TextMeshProUGUI>();
-                        tmp.fontSize = 18f;
+                        tmp.fontSize = 17f;
                         tmp.enableAutoSizing = true;
-                        tmp.fontSizeMin = 13f;
-                        tmp.fontSizeMax = 19f;
+                        tmp.fontSizeMin = 12f;
+                        tmp.fontSizeMax = 18f;
                         tmp.color = new Color(1f, 0.96f, 0.88f, 1f);
                         tmp.alignment = TextAlignmentOptions.Right;
                         tmp.fontStyle = FontStyles.Bold;
@@ -445,6 +458,13 @@ namespace CabaretClub.UI
                         if (CabaretUITheme.CleanSansFont != null) tmp.font = CabaretUITheme.CleanSansFont;
                         detailStatValueTexts[i] = tmp;
                     }
+                }
+                if (detailStatValueTexts[i] != null && detailStatValueTexts[i].TryGetComponent<RectTransform>(out var vrt))
+                {
+                    vrt.anchorMin = new Vector2(0.855f, yBot);
+                    vrt.anchorMax = new Vector2(0.975f, yTop);
+                    vrt.offsetMin = Vector2.zero;
+                    vrt.offsetMax = Vector2.zero;
                 }
             }
         }
