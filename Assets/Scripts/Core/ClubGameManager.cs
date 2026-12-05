@@ -1222,6 +1222,20 @@ namespace CabaretClub.Core
             return true;
         }
 
+        public int DebugFillAllTablesWithGuests()
+        {
+            if (!isShiftRunning) return 0;
+            int spawned = 0;
+            for (int i = 0; i < tables.Count; i++)
+            {
+                var t = tables[i];
+                if (t == null || !t.gameObject.activeInHierarchy || t.currentState != TableState.Empty) continue;
+                t.SeatCustomer(GenerateRandomCustomer());
+                spawned++;
+            }
+            return spawned;
+        }
+
         public void DebugInstantWinShift()
         {
             if (!isShiftRunning) return;

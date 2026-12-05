@@ -1,0 +1,227 @@
+﻿using System;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using CabaretClub.Core;
+
+namespace CabaretClub.UI
+{
+    /// <summary>
+    /// Dev-Only QA Drawer (#if UNITY_EDITOR || DEVELOPMENT_BUILD).
+    /// Stripped completely from Release App Store / Google Play builds.
+    /// </summary>
+    public class DevQADrawerUI : MonoBehaviour
+    {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private static DevQADrawerUI _instance;
+        private GameObject modalRoot;
+        private TMP_Text statusTxt;
+
+        public static void Open(Transform parent = null)
+        {
+            if (_instance == null)
+            {
+                var go = new GameObject("DevQADrawerUI");
+                DontDestroyOnLoad(go);
+                _instance = go.AddComponent<DevQADrawerUI>();
+            }
+            _instance.Show(parent);
+        }
+
+        private void Show(Transform parent)
+        {
+            if (modalRoot != null) Destroy(modalRoot);
+            if (parent == null)
+            {
+                var c = FindAnyObjectByType<Canvas>();
+                parent = c != null ? c.transform : transform;
+            }
+
+            modalRoot = new GameObject("DevQADrawerModal", typeof(RectTransform));
+            modalRoot.transform.SetParent(parent, false);
+            var rt = modalRoot.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            modalRoot.transform.SetAsLastSibling();
+
+            var dim = modalRoot.AddComponent<Image>();
+            dim.color = new Color(0.02f, 0.01f, 0.03f, 0.82f);
+
+            var frame = CabaretMenuChrome.CreatePanelFrame(modalRoot.transform, "DevQABox", 0.16f, 0.84f, "DEV QA DRAWER (STRIPPED IN RELEASE)");
+            frame.anchorMin = new Vector2(0.16f, 0.10f);
+            frame.anchorMax = new Vector2(0.84f, 0.90f);
+
+            var prog = FindAnyObjectByType<ClubProgressionManager>(FindObjectsInactive.Include);
+            var gm   = FindAnyObjectByType<ClubGameManager>(FindObjectsInactive.Include);
+
+            CabaretMenuChrome.MakeTMP(frame, "<b>JUMP TO TOKYO REGION</b> (unlocks Headliners, Recruits & Rank #2 Boss Battle)", 13,
+                new Color(0.99f, 0.95f, 0.84f), new Vector2(0.04f, 0.81f), new Vector2(0.96f, 0.88f), TextAlignmentOptions.MidlineLeft);
+
+            // 2x5 Grid for Lv.1 .. Lv.10
+            for (int lv = 1; lv <= 10; lv++)
+            {
+                int targetLv = lv;
+                int col = (lv - 1) % 5;
+                int row = (lv - 1) / 5;
+                float x0 = 0.04f + col * 0.186f;
+                float x1 = x0 + 0.172f;
+                float y1 = 0.80f - row * 0.105f;
+                float y0 = y1 - 0.088f;
+
+                MakeBtn(frame, $"Lv.{lv}", new Vector2(x0, y0), new Vector2(x1, y1), () =>
+                {
+                    if (prog == null) return;
+                    prog.DebugJumpToRegion(targetLv);
+                    gm?.SyncRecruitedHostessesFromProgression();
+                    RefreshHubIfVisible();
+                    SetStatus($"Jumped to Lv.{targetLv}. Earlier regions defeated & Boss Battle unlocked!");
+                });
+            }
+
+            CabaretMenuChrome.MakeTMP(frame, "<b>ECONOMY & ROSTER</b>", 13,
+                new Color(0.99f, 0.95f, 0.84f), new Vector2(0.04f, 0.51f), new Vector2(0.96f, 0.57f), TextAlignmentOptions.MidlineLeft);
+
+            MakeBtn(frame, "+¥500k Cash", new Vector2(0.04f, 0.41f), new Vector2(0.26f, 0.495f), () =>
+            {
+                if (prog == null) return;
+                prog.clubCash += 500000;
+                prog.SaveGame();
+                RefreshHubIfVisible();
+                SetStatus($"Added ¥500,000. Club Cash: ¥{prog.clubCash:N0}");
+            });
+
+            MakeBtn(frame, "Max Money", new Vector2(0.275f, 0.41f), new Vector2(0.495f, 0.495f), () =>
+            {
+                if (prog == null) return;
+                prog.clubCash = 99999999;
+                prog.diamonds = 9999;
+                prog.SaveGame();
+                RefreshHubIfVisible();
+                SetStatus($"Maxed out! Cash: ¥{prog.clubCash:N0} · Diamonds: {prog.diamonds:N0}");
+            });
+
+            MakeBtn(frame, "+100 Fans", new Vector2(0.51f, 0.41f), new Vector2(0.73f, 0.495f), () =>
+            {
+                var reg = prog != null ? prog.GetSelectedDistrictLeague() : null;
+                if (reg == null) return;
+                reg.regionFans += 100;
+                prog.totalFans += 100;
+                prog.SaveGame();
+                RefreshHubIfVisible();
+                SetStatus($"{reg.leagueTitle}: {reg.regionFans}/{reg.bossUnlockFans} fans.");
+            });
+
+            MakeBtn(frame, "+50 Gems", new Vector2(0.745f, 0.41f), new Vector2(0.96f, 0.495f), () =>
+            {
+                if (prog == null) return;
+                prog.diamonds += 50;
+                prog.SaveGame();
+                RefreshHubIfVisible();
+                SetStatus($"Added 50 Diamonds. Total: {prog.diamonds} Diamonds");
+            });
+
+            MakeBtn(frame, "Restore All Stamina", new Vector2(0.04f, 0.305f), new Vector2(0.48f, 0.39f), () =>
+            {
+                if (gm == null || gm.roster == null) return;
+                foreach (var h in gm.roster)
+                {
+                    if (h == null) continue;
+                    h.currentStamina = h.maxStamina;
+                    PlayerPrefs.SetInt($"KOC_Fatigue_{h.id}", 0);
+                }
+                PlayerPrefs.Save();
+                RefreshHubIfVisible();
+                SetStatus("All hostesses restored to 100% stamina (Great condition).");
+            });
+
+            string recLabel = $"All 40 Recruits: {(ClubGameManager.AllRecruitsUnlockedForTesting ? "ON" : "OFF")}";
+            MakeBtn(frame, recLabel, new Vector2(0.51f, 0.305f), new Vector2(0.96f, 0.39f), () =>
+            {
+                ClubGameManager.AllRecruitsUnlockedForTesting = !ClubGameManager.AllRecruitsUnlockedForTesting;
+                gm?.SyncRecruitedHostessesFromProgression();
+                RefreshHubIfVisible();
+                Show(parent);
+                SetStatus($"AllRecruitsUnlockedForTesting = {ClubGameManager.AllRecruitsUnlockedForTesting}");
+            });
+
+            CabaretMenuChrome.MakeTMP(frame, "<b>LIVE SHIFT AUDIT</b> (Active during 3D Floor Shift)", 13,
+                new Color(0.99f, 0.95f, 0.84f), new Vector2(0.04f, 0.225f), new Vector2(0.96f, 0.285f), TextAlignmentOptions.MidlineLeft);
+
+            MakeBtn(frame, "Spawn VIP", new Vector2(0.04f, 0.13f), new Vector2(0.26f, 0.215f), () =>
+            {
+                if (gm == null || !gm.isShiftRunning) { SetStatus("Start a shift first to spawn a VIP."); return; }
+                bool ok = gm.DebugSpawnCustomerOfTier(CustomerTier.VIP);
+                SetStatus(ok ? "Spawned a VIP guest at an open booth!" : "No empty booth available right now.");
+            });
+
+            MakeBtn(frame, "Spawn MegaRich", new Vector2(0.275f, 0.13f), new Vector2(0.495f, 0.215f), () =>
+            {
+                if (gm == null || !gm.isShiftRunning) { SetStatus("Start a shift first to spawn MegaRich."); return; }
+                bool ok = gm.DebugSpawnCustomerOfTier(CustomerTier.MegaRich);
+                SetStatus(ok ? "Spawned a MegaRich guest at an open booth!" : "No empty booth available right now.");
+            });
+
+            MakeBtn(frame, "Max Guests", new Vector2(0.51f, 0.13f), new Vector2(0.73f, 0.215f), () =>
+            {
+                if (gm == null || !gm.isShiftRunning) { SetStatus("Start a shift first to fill all booths."); return; }
+                int cnt = gm.DebugFillAllTablesWithGuests();
+                SetStatus(cnt > 0 ? $"Filled {cnt} open booth(s) with guests!" : "All booths are already occupied.");
+            });
+
+            MakeBtn(frame, "Instant Win", new Vector2(0.745f, 0.13f), new Vector2(0.96f, 0.215f), () =>
+            {
+                if (gm == null || !gm.isShiftRunning) { SetStatus("Start a shift first to instant-win."); return; }
+                Destroy(modalRoot);
+                gm.DebugInstantWinShift();
+            });
+
+            statusTxt = CabaretMenuChrome.MakeTMP(frame, "Ready for QA audit.", 12, new Color(0.65f, 0.95f, 0.78f),
+                new Vector2(0.04f, 0.03f), new Vector2(0.72f, 0.11f), TextAlignmentOptions.MidlineLeft);
+
+            MakeBtn(frame, "Close", new Vector2(0.75f, 0.03f), new Vector2(0.96f, 0.11f), () =>
+            {
+                if (modalRoot != null) Destroy(modalRoot);
+            });
+
+            CabaretUITheme.ApplyToHierarchy(modalRoot.transform);
+        }
+
+        private void SetStatus(string msg)
+        {
+            if (statusTxt != null) statusTxt.text = msg;
+        }
+
+        private static void RefreshHubIfVisible()
+        {
+            var menu = FindAnyObjectByType<CabaretMenuController>(FindObjectsInactive.Include);
+            if (menu != null && menu.gameObject.activeInHierarchy)
+                menu.OpenHub();
+        }
+
+        private static void MakeBtn(Transform parent, string label, Vector2 min, Vector2 max, Action onClick)
+        {
+            var boxSp = Resources.Load<Sprite>("UI/Studio_HairlineBox");
+            var go = new GameObject($"QABtn_{label}", typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = min; rt.anchorMax = max;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+
+            var img = go.AddComponent<Image>();
+            if (boxSp != null) { img.sprite = boxSp; img.type = Image.Type.Sliced; img.pixelsPerUnitMultiplier = 1f; img.color = Color.white; }
+            else img.color = new Color(0.08f, 0.06f, 0.10f, 0.92f);
+
+            var btn = go.AddComponent<Button>();
+            btn.targetGraphic = img;
+            btn.onClick.AddListener(() => onClick?.Invoke());
+            go.AddComponent<StudioButtonPolish>();
+
+            var txt = CabaretMenuChrome.MakeTMP(go.transform, label, 13, new Color(0.98f, 0.96f, 0.93f), Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
+            txt.enableAutoSizing = true;
+            txt.fontSizeMin = 10f;
+            txt.fontSizeMax = 14f;
+            txt.raycastTarget = false;
+        }
+#endif
+    }
+}
