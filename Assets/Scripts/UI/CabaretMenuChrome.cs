@@ -385,10 +385,10 @@ namespace CabaretClub.UI
             var radar = radarObj.AddComponent<DiamondRadarGraphic>();
             radar.SetValues(sumTalk, sumParty, sumLove, sumSkill, 600f);
 
-            MakeTMP(parent, $"<b>ENERGY</b>\n{sumParty}",  16, Color.white, new Vector2(0.30f, 0.495f), new Vector2(0.70f, 0.570f), TextAlignmentOptions.Center);
-            MakeTMP(parent, $"<b>ROMANCE</b>\n{sumLove}",  16, Color.white, new Vector2(0.75f, 0.295f), new Vector2(0.99f, 0.390f), TextAlignmentOptions.Center);
-            MakeTMP(parent, $"<b>SERVICE</b>\n{sumSkill}", 16, Color.white, new Vector2(0.30f, 0.095f), new Vector2(0.70f, 0.170f), TextAlignmentOptions.Center);
-            MakeTMP(parent, $"<b>BANTER</b>\n{sumTalk}",   16, Color.white, new Vector2(0.01f, 0.295f), new Vector2(0.25f, 0.390f), TextAlignmentOptions.Center);
+            MakeTMP(parent, $"<b>ENERGY</b>\n{sumParty}",  16, Color.white, new Vector2(0.25f, 0.500f), new Vector2(0.75f, 0.575f), TextAlignmentOptions.Center);
+            MakeTMP(parent, $"<b>ROMANCE</b>\n{sumLove}",  16, Color.white, new Vector2(0.74f, 0.290f), new Vector2(0.99f, 0.380f), TextAlignmentOptions.Center);
+            MakeTMP(parent, $"<b>SERVICE</b>\n{sumSkill}", 16, Color.white, new Vector2(0.25f, 0.090f), new Vector2(0.75f, 0.165f), TextAlignmentOptions.Center);
+            MakeTMP(parent, $"<b>BANTER</b>\n{sumTalk}",   16, Color.white, new Vector2(0.01f, 0.290f), new Vector2(0.26f, 0.380f), TextAlignmentOptions.Center);
         }
 
         public static void BuildHoverStatsContent(RectTransform parent, HostessData h)
