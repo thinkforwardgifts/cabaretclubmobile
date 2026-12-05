@@ -324,7 +324,7 @@ namespace CabaretClub.Editor
             CreateWorldText(marquee.transform, "SignTitle", "KING OF CABARET", new Vector3(0f, 0.28f, -0.14f), 6.2f, new Color(1f, 0.86f, 0.18f));
             CreateWorldText(marquee.transform, "SignSub", "NIGHTLIFE EMPIRE 3D", new Vector3(0f, -0.45f, -0.14f), 2.8f, new Color(1f, 0.95f, 0.85f));
             CreateTexturedBox(room.transform, "BackWall", new Vector3(6f, 3.2f, 6.2f), new Vector3(44f, 7.2f, 0.5f), "wood", new Vector2(12f, 2f), metallic: 0.05f, smoothness: 0.40f);
-            CreateTexturedBox(room.transform, "LeftWall", new Vector3(-8.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.40f);
+            CreateTexturedBox(room.transform, "LeftWall", new Vector3(-19.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.40f);
             CreateTexturedBox(room.transform, "RightWall", new Vector3(24.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.40f);
             CreateBox(room.transform, "GoldCorniceTrim", new Vector3(6f, 5.5f, 5.9f), new Vector3(44f, 0.14f, 0.16f), new Color(0.95f, 0.78f, 0.22f), metallic: 0.9f, smoothness: 0.78f);
 

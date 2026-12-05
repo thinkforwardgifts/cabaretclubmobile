@@ -181,6 +181,9 @@ namespace CabaretClub.Core
                         tr.gameObject.SetActive(false);
                 }
             }
+            var leftWall = GameObject.Find("LeftWall");
+            if (leftWall != null && leftWall.transform.position.x > -12f)
+                leftWall.transform.position = new Vector3(-19.5f, leftWall.transform.position.y, leftWall.transform.position.z);
             int maxTables = GetActiveTableCountForRegion();
             for (int i = 0; i < tables.Count; i++)
             {
