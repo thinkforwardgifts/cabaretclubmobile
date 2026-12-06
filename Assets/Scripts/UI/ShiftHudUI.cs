@@ -255,6 +255,14 @@ namespace CabaretClub.UI
 #endif
             if (transform.root != null)
                 CabaretUITheme.ApplyToHierarchy(transform.root);
+            // Re-apply polished FeverMagentaSubBar colors & gold border after CabaretUITheme pass
+            if (feverSubBar != null)
+            {
+                if (feverSubBar.TryGetComponent<Image>(out var subTrackImg))
+                    subTrackImg.color = new Color(0.10f, 0.05f, 0.12f, 0.96f);
+                if (feverSubBar.fillRect != null && feverSubBar.fillRect.TryGetComponent<Image>(out var subFillImg))
+                    subFillImg.color = new Color(0.86f, 0.24f, 0.62f, 1f);
+            }
             // Re-apply italic arcade slant after theme pass
             if (feverMainLbl != null) feverMainLbl.fontStyle = FontStyles.Bold | FontStyles.Italic;
             if (feverTierLbl != null) feverTierLbl.fontStyle = FontStyles.Bold;
@@ -545,15 +553,18 @@ namespace CabaretClub.UI
                     var trackSp = Resources.Load<Sprite>("UI/Studio_GaugeTrack");
                     var fillSp  = Resources.Load<Sprite>("UI/Studio_GaugeFill");
                     var tImg = subObj.AddComponent<Image>();
-                    if (trackSp != null) { tImg.sprite = trackSp; tImg.type = Image.Type.Sliced; tImg.pixelsPerUnitMultiplier = 1f; }
-                    else tImg.color = new Color(0.08f, 0.05f, 0.08f, 0.92f);
+                    if (trackSp != null) { tImg.sprite = trackSp; tImg.type = Image.Type.Sliced; tImg.pixelsPerUnitMultiplier = 1f; tImg.color = new Color(0.10f, 0.05f, 0.12f, 0.96f); }
+                    else tImg.color = new Color(0.10f, 0.05f, 0.12f, 0.96f);
                     tImg.raycastTarget = false;
+                    var goldBorder = subObj.AddComponent<Outline>();
+                    goldBorder.effectColor = new Color(0.86f, 0.68f, 0.24f, 0.90f);
+                    goldBorder.effectDistance = new Vector2(1.4f, -1.4f);
 
                     var fillArea = CreateUIObject(subObj.transform, "FillArea", Vector2.zero, Vector2.one);
                     var flrt = CreateUIObject(fillArea, "Fill", Vector2.zero, Vector2.one);
                     var fImg = flrt.gameObject.AddComponent<Image>();
                     if (fillSp != null) { fImg.sprite = fillSp; fImg.type = Image.Type.Sliced; fImg.pixelsPerUnitMultiplier = 1f; }
-                    fImg.color = new Color(0.95f, 0.22f, 0.72f, 1f);
+                    fImg.color = new Color(0.86f, 0.24f, 0.62f, 1f);
                     fImg.raycastTarget = false;
 
                     foreach (float tx in new[] { 0.333f, 0.666f })
@@ -561,7 +572,7 @@ namespace CabaretClub.UI
                         var trt = CreateUIObject(subObj.transform, "Tick", new Vector2(tx, 0f), new Vector2(tx, 1f));
                         trt.sizeDelta = new Vector2(1.5f, 0f);
                         var tkImg = trt.gameObject.AddComponent<Image>();
-                        tkImg.color = new Color(0.92f, 0.90f, 0.95f, 0.85f);
+                        tkImg.color = new Color(1f, 0.88f, 0.56f, 0.65f);
                         tkImg.raycastTarget = false;
                     }
 

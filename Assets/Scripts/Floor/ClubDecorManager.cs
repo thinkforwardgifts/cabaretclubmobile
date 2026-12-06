@@ -74,7 +74,7 @@ namespace CabaretClub.Floor
                 name = "Crystal Champagne Tower",
                 yenCost = 150000,
                 perkLabel = "+2% Guest Spend",
-                floorPos = new Vector3(-3.6f, 0.05f, 0.15f),
+                floorPos = new Vector3(-1.85f, 0.24f, 4.75f),
                 glowColor = new Color(1.00f, 0.88f, 0.52f)
             },
             new ClubCenterpieceDef
@@ -83,7 +83,7 @@ namespace CabaretClub.Floor
                 name = "Grand Diamond Disco Orb",
                 yenCost = 320000,
                 perkLabel = "+3% Champagne Time Charge",
-                floorPos = new Vector3(0.0f, 3.85f, 0.15f),
+                floorPos = new Vector3(0.0f, 4.35f, 2.65f),
                 glowColor = new Color(0.75f, 0.92f, 1.00f)
             },
             new ClubCenterpieceDef
@@ -92,17 +92,17 @@ namespace CabaretClub.Floor
                 name = "Illuminated Koi Bar",
                 yenCost = 550000,
                 perkLabel = "+3% Slower Stamina Drain",
-                floorPos = new Vector3(3.6f, 0.05f, 0.15f),
-                glowColor = new Color(0.32f, 0.88f, 1.00f)
+                floorPos = new Vector3(2.40f, 0.24f, 4.46f),
+                glowColor = new Color(0.22f, 0.88f, 1.00f)
             },
             new ClubCenterpieceDef
             {
                 id = "cp_vip_statue",
-                name = "Golden Crown Emblem",
+                name = "Stage Grand Piano",
                 yenCost = 850000,
                 perkLabel = "+3% Guest Spend",
-                floorPos = new Vector3(0.0f, 0.05f, 4.35f),
-                glowColor = new Color(1.00f, 0.82f, 0.22f)
+                floorPos = new Vector3(-5.65f, 0.16f, 4.85f),
+                glowColor = new Color(1.00f, 0.82f, 0.42f)
             },
             new ClubCenterpieceDef
             {
@@ -110,7 +110,7 @@ namespace CabaretClub.Floor
                 name = "Rose Crystal Chandelier",
                 yenCost = 1400000,
                 perkLabel = "+4% Slower Mood Decay",
-                floorPos = new Vector3(-3.6f, 3.40f, 0.15f),
+                floorPos = new Vector3(0.0f, 4.78f, 1.95f),
                 glowColor = new Color(1.00f, 0.58f, 0.80f)
             },
             new ClubCenterpieceDef
@@ -119,7 +119,7 @@ namespace CabaretClub.Floor
                 name = "Imperial Orchid Display",
                 yenCost = 2400000,
                 perkLabel = "+4% Guest Spend",
-                floorPos = new Vector3(3.6f, 0.05f, 4.35f),
+                floorPos = new Vector3(6.45f, 0.0f, 2.35f),
                 glowColor = new Color(0.95f, 0.48f, 0.90f)
             }
         };
@@ -233,10 +233,11 @@ namespace CabaretClub.Floor
             int soundLvl    = EffectiveUpgradeLevel(prog, "sound",    previewUpgradeId);
             int spaLvl      = EffectiveUpgradeLevel(prog, "spa",      previewUpgradeId);
 
-            // 1. Floor Theme tint + Marble Polish (_Smoothness) driven by Ambiance level
-            var floor = GameObject.Find("CabaretDiamondFloor");
-            if (floor != null)
+            // 1. Floor & Aisle Runner Theme tint + Marble Polish (_Smoothness) driven by Ambiance level
+            foreach (var floorName in new[] { "CabaretDiamondFloor", "RedCarpetAisle" })
             {
+                var floor = GameObject.Find(floorName);
+                if (floor == null) continue;
                 var r = floor.GetComponent<Renderer>();
                 if (r != null && r.sharedMaterial != null)
                 {
@@ -246,6 +247,36 @@ namespace CabaretClub.Floor
                     _mpb.SetFloat(SmoothnessProp, smoothness);
                     _mpb.SetFloat(GlossinessProp, smoothness);
                     r.SetPropertyBlock(_mpb);
+                }
+            }
+
+            // 1b. Theme-morphed Micro-Prop colors (throw pillows, oshibori trays, votive glow)
+            Color pillowTint = theme.id == "theme_imperial" ? new Color(0.96f, 0.86f, 0.58f)
+                             : theme.id == "theme_roppongi" ? new Color(0.42f, 0.20f, 0.65f)
+                             : theme.id == "theme_sakura"   ? new Color(0.95f, 0.62f, 0.76f)
+                             : new Color(0.58f, 0.08f, 0.18f);
+            Color trayTint   = theme.id == "theme_imperial" ? new Color(0.85f, 0.68f, 0.24f)
+                             : theme.id == "theme_roppongi" ? new Color(0.10f, 0.11f, 0.15f)
+                             : theme.id == "theme_sakura"   ? new Color(0.76f, 0.58f, 0.42f)
+                             : new Color(0.12f, 0.06f, 0.06f);
+            foreach (var booth in Object.FindObjectsByType<Booth3DVisuals>(FindObjectsSortMode.None))
+            {
+                if (booth == null) continue;
+                foreach (var r in booth.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (r == null) continue;
+                    if (r.name.StartsWith("MicroProp_Pillow"))
+                    {
+                        r.GetPropertyBlock(_mpb);
+                        _mpb.SetColor(BaseColorProp, pillowTint);
+                        r.SetPropertyBlock(_mpb);
+                    }
+                    else if (r.name == "MicroProp_OshiboriTray")
+                    {
+                        r.GetPropertyBlock(_mpb);
+                        _mpb.SetColor(BaseColorProp, trayTint);
+                        r.SetPropertyBlock(_mpb);
+                    }
                 }
             }
 
@@ -335,6 +366,27 @@ namespace CabaretClub.Floor
                 }
             }
 
+            bool hasDisco = (activeCenterpieces != null && activeCenterpieces.Contains("cp_disco")) || extraPreviewCenterpieceId == "cp_disco";
+            bool hasPiano = (activeCenterpieces != null && activeCenterpieces.Contains("cp_vip_statue")) || extraPreviewCenterpieceId == "cp_vip_statue";
+            bool hasRoseChand = (activeCenterpieces != null && activeCenterpieces.Contains("cp_chandelier")) || extraPreviewCenterpieceId == "cp_chandelier";
+
+            var sceneDisco = GameObject.Find("MosaicDiscoBall");
+            if (sceneDisco != null) sceneDisco.SetActive(hasDisco);
+            var trophyCase = GameObject.Find("CabaretTrophyCase3D");
+            if (trophyCase != null) trophyCase.SetActive(!hasPiano);
+
+            // Tint existing ceiling chandeliers to Rose Crystal when cp_chandelier is equipped
+            Color chandTint = hasRoseChand ? new Color(1.00f, 0.68f, 0.82f) : Color.white;
+            foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (r != null && r.transform.parent != null && r.transform.parent.name.StartsWith("Chandelier_"))
+                {
+                    r.GetPropertyBlock(_mpb);
+                    _mpb.SetColor(BaseColorProp, chandTint);
+                    r.SetPropertyBlock(_mpb);
+                }
+            }
+
             foreach (var cp in ClubDecorCatalog.Centerpieces)
             {
                 bool active = (activeCenterpieces != null && activeCenterpieces.Contains(cp.id))
@@ -352,39 +404,86 @@ namespace CabaretClub.Floor
                     holder.transform.SetParent(root.transform, false);
                     holder.transform.position = cp.floorPos;
 
-                    var glbPrefab = Resources.Load<GameObject>($"Props3D/ClubDecor/{cp.id}");
-                    if (glbPrefab != null)
+                    if (cp.id == "cp_koi")
                     {
-                        var model = Object.Instantiate(glbPrefab, holder.transform, false);
-                        model.name = "Model3D";
-                        model.transform.localPosition = Vector3.zero;
-                        model.transform.localRotation = Quaternion.identity;
-                        model.transform.localScale = Vector3.one;
+                        // Integrated Illuminated Koi Aquarium front panel on the existing VIPBarCounter
+                        var tank = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                        tank.name = "KoiAquariumTank";
+                        tank.transform.SetParent(holder.transform, false);
+                        tank.transform.localPosition = new Vector3(0f, 0.56f, 0f);
+                        tank.transform.localScale = new Vector3(7.35f, 0.92f, 0.14f);
+                        var tRend = tank.GetComponent<Renderer>();
+                        if (tRend != null)
+                        {
+                            tRend.material.color = new Color(0.12f, 0.78f, 0.95f);
+                            if (tRend.material.HasProperty("_EmissionColor"))
+                            {
+                                tRend.material.EnableKeyword("_EMISSION");
+                                tRend.material.SetColor("_EmissionColor", new Color(0.18f, 0.86f, 1.0f) * 1.45f);
+                            }
+                        }
+                    }
+                    else if (cp.id == "cp_vip_statue")
+                    {
+                        // Back-left Stage Grand Piano + Bench on round dark-wood podium
+                        var podium = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                        podium.name = "PianoStagePodium";
+                        podium.transform.SetParent(holder.transform, false);
+                        podium.transform.localPosition = new Vector3(0f, 0.08f, 0f);
+                        podium.transform.localScale = new Vector3(2.85f, 0.08f, 2.45f);
+                        podium.GetComponent<Renderer>().material.color = new Color(0.22f, 0.10f, 0.07f);
+
+                        var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                        body.name = "GrandPianoBody";
+                        body.transform.SetParent(holder.transform, false);
+                        body.transform.localPosition = new Vector3(-0.15f, 0.82f, 0.1f);
+                        body.transform.localRotation = Quaternion.Euler(0f, 24f, 0f);
+                        body.transform.localScale = new Vector3(1.45f, 0.34f, 1.85f);
+                        body.GetComponent<Renderer>().material.color = new Color(0.06f, 0.06f, 0.08f);
+
+                        var bench = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                        bench.name = "GrandPianoBench";
+                        bench.transform.SetParent(holder.transform, false);
+                        bench.transform.localPosition = new Vector3(0.45f, 0.44f, -0.68f);
+                        bench.transform.localRotation = Quaternion.Euler(0f, 24f, 0f);
+                        bench.transform.localScale = new Vector3(0.75f, 0.14f, 0.36f);
+                        bench.GetComponent<Renderer>().material.color = new Color(0.08f, 0.07f, 0.09f);
                     }
                     else
                     {
-                        // Fallback pedestal + glowing gem/orb
-                        var ped = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-                        ped.name = "Pedestal";
-                        ped.transform.SetParent(holder.transform, false);
-                        ped.transform.localPosition = new Vector3(0f, 0.45f, 0f);
-                        ped.transform.localScale = new Vector3(0.55f, 0.45f, 0.55f);
-                        var pRend = ped.GetComponent<Renderer>();
-                        if (pRend != null) pRend.material.color = new Color(0.12f, 0.08f, 0.14f);
-
-                        var orb = GameObject.CreatePrimitive(cp.id == "cp_champagne" ? PrimitiveType.Cylinder : PrimitiveType.Sphere);
-                        orb.name = "Accent";
-                        orb.transform.SetParent(holder.transform, false);
-                        orb.transform.localPosition = new Vector3(0f, 1.15f, 0f);
-                        orb.transform.localScale = new Vector3(0.45f, 0.45f, 0.45f);
-                        var oRend = orb.GetComponent<Renderer>();
-                        if (oRend != null)
+                        var glbPrefab = Resources.Load<GameObject>($"Props3D/ClubDecor/{cp.id}");
+                        if (glbPrefab != null && cp.id != "cp_disco" && cp.id != "cp_chandelier")
                         {
-                            oRend.material.color = cp.glowColor;
-                            if (oRend.material.HasProperty("_EmissionColor"))
+                            var model = Object.Instantiate(glbPrefab, holder.transform, false);
+                            model.name = "Model3D";
+                            model.transform.localPosition = Vector3.zero;
+                            model.transform.localRotation = Quaternion.identity;
+                            model.transform.localScale = Vector3.one;
+                        }
+                        else if (cp.id != "cp_disco" && cp.id != "cp_chandelier")
+                        {
+                            var ped = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                            ped.name = "Pedestal";
+                            ped.transform.SetParent(holder.transform, false);
+                            ped.transform.localPosition = new Vector3(0f, 0.45f, 0f);
+                            ped.transform.localScale = new Vector3(0.55f, 0.45f, 0.55f);
+                            var pRend = ped.GetComponent<Renderer>();
+                            if (pRend != null) pRend.material.color = new Color(0.12f, 0.08f, 0.14f);
+
+                            var orb = GameObject.CreatePrimitive(cp.id == "cp_champagne" ? PrimitiveType.Cylinder : PrimitiveType.Sphere);
+                            orb.name = "Accent";
+                            orb.transform.SetParent(holder.transform, false);
+                            orb.transform.localPosition = new Vector3(0f, 1.15f, 0f);
+                            orb.transform.localScale = new Vector3(0.45f, 0.45f, 0.45f);
+                            var oRend = orb.GetComponent<Renderer>();
+                            if (oRend != null)
                             {
-                                oRend.material.EnableKeyword("_EMISSION");
-                                oRend.material.SetColor("_EmissionColor", cp.glowColor * 1.4f);
+                                oRend.material.color = cp.glowColor;
+                                if (oRend.material.HasProperty("_EmissionColor"))
+                                {
+                                    oRend.material.EnableKeyword("_EMISSION");
+                                    oRend.material.SetColor("_EmissionColor", cp.glowColor * 1.4f);
+                                }
                             }
                         }
                     }
