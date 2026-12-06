@@ -145,3 +145,29 @@ To eliminate uniform "clone" silhouettes while keeping sleeves, lapels, waistban
    - Retained `Hero_Hostess_Sakura.glb` in `Assets/Models/Hostesses/` because `Gameplay.unity` and `TitleScreen.unity` still serialize `Hostess3D_h*` prefab instances against its sub-asset `fileID`s.
    - Updated `CabaretAnimatorSetup.cs` and `CabaretPortraitStudioGenerator.cs` to reference `Assets/Resources/HostessModels/Hostess_Plat_01.glb`.
 - **Retained:** Group 3 monetization/tier stubs (`AdAndIapManager.cs`, `ClubTierConfig.cs`) remain in place for now.
+
+---
+
+## Part V — Chronological Session Diary (Dec 5, 2026 | `12/5 v2`)
+
+### 3D Roster Uniformity, 40 Non-Platinum Portraits & Runtime Skin Sync
+- **Uniform 3D Skin, Hair & Accessories (`#1–#40`):**
+  - Fixed Blender shader issues across all 40 non-platinum hostesses (`Face_00_SKIN` using `EMISSION` instead of `Principled BSDF`, `ClassicBlackToon` ColorRamp stop stuck at blue-slate, `FlashyPlatToon` typo `TwinPlatToon`, and per-archetype `FACE_LIN_MAP` for `f_01..f_08`), plus `#36` inner hair cap, `#37` fair skin, and `#40` glasses.
+  - Updated Unity runtime scripts (`RecruitRosterCatalog.cs`, `ClubNPCMover.cs`, `Booth3DVisuals.cs`) to apply `fixedSkinColor` to both `bodyskin` and `face_00_skin` for the 14 tanned/dark recruits, and updated `#23 Mei-Ling` to a crimson-red tailored sheath (`new Color(0.58f, 0.08f, 0.14f)`).
+- **All 40 Non-Platinum 2D Portraits (`arch_h01`–`arch_h40`):**
+  - Updated `#2`, `#3`, `#4`, `#5` (glasses removed on `#2`/`#4`/`#5`, platinum hair on `#3`), `#23` (crimson dress), restored `#29` black dress, applied uniform Bronze/Silver/Gold tier backgrounds matching `RecruitTier`, and centered all 40 (`512x512`) in `Assets/Resources/Portraits/` and `Assets/Resources/Portraits/Hostesses/`.
+- **Platinum Headliner Portraits (`h1`–`h8`):**
+  - Placed all 8 headliner portraits on a uniform `#923086` Platinum background in `Assets/Resources/Portraits/` and `Assets/Resources/Portraits/Headliners/` (left separate to finish individual centering/hair/ponytail fixes on 12/6).
+
+### VOICEVOX Japanese Voiceover Pipeline (97 Cutscenes + 288 Dates) & 4-Table Starter Update
+- **Local VOICEVOX (`0.26.3`, CPU) Setup:**
+  - Installed `HiroshibaKazuyuki.VOICEVOX.CPU` and ran the local headless engine on `127.0.0.1:50021` for all Japanese dubbing (replacing `GoogleTranslator`/`MyMemoryTranslator`).
+- **97 Storyline Cutscenes Dubbed (`Assets/Audio/Voices/Cutscenes/`):**
+  - Re-dubbed all 97 cutscene clips with **Renji** (`青山龍星 しっとり`, id `84`), Narrator (id `13`), 10 distinct Bosses, and 8 feminine Headliner voices (`Yuzuki=15`, `Sakura=80`, `Hinata=8`, `Reiko=17`, `Koharu=0`, `Chika=102`, `Kanae=14`, `Mirai=10`).
+  - Updated Chapter 1 `"3 booths"` -> `"4 tables"` (`"Four tables is plenty. Let's open tonight."`) in `storyline.md`, `Assets/Resources/Data/storyline_dialogue.json` (`C01_S08_L2.mp3`), and re-dubbed `C01_S08_L2.mp3`.
+- **288 Headliner Date Clips Dubbed (`Assets/Audio/Voices/Dates/`):**
+  - Saved natural Japanese `jaText` for all 288 Date lines into `Assets/Resources/Data/headliner_dates_dialogue.json` and synthesized all 288 `.mp3` clips (`D01_B1.mp3` – `D24` clips) via VOICEVOX.
+  - Updated `storyline.md`, `headliner_dates.md` (exact VOICEVOX speaker IDs & speed scales), and `club_expansion_and_decor_plan.md` (`Tier 1 = 4 Booths`, `4 -> 6 -> 8` max).
+- **GitHub Save (`12/5 v2`):**
+  - Committed and pushed `main` (`0a73dd6`) to `https://github.com/thinkforwardgifts/cabaretclubmobile.git`, and logged the **12/6 To-Do List** (Headliner `h1–h8` portrait sprites, Club Expansion implementation, and updating C# + starter layout for 4 tables instead of 3).
+
