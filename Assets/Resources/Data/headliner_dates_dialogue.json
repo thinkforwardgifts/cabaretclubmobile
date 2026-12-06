@@ -1,0 +1,3266 @@
+[
+  {
+    "dateId": "D01",
+    "headliner": "Yuzuki",
+    "title": "Late-Night Ramen Stall in Kita-Senju",
+    "clips": [
+      "D01_Clip1.mp4",
+      "D01_Clip2.mp4",
+      "D01_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Yuzuki",
+        "text": "Two bowls of shoyu ramen, and extra green tea for the Manager... Ah—sorry, I ordered out of habit again.",
+        "voiceFile": "D01_B1.mp3",
+        "jaText": "醤油ラーメンを2つと、マネージャーさんにお茶のおかわり…あ、すみません、またクセで頼んでしまいました。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Yuzuki",
+        "text": "In Kyoto, my grandmother Fumiko raised me in her tea house after my parents walked away. Her clinic bills doubled last winter—so I moved to Tokyo and sent 70% of every check home.",
+        "voiceFile": "D01_B2.mp3",
+        "jaText": "京都で両親がいなくなったあと、祖母のフミコがお茶屋で私を育ててくれました。去年の冬、病院代が倍になって…東京に出てお給料の7割を仕送りしています。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Yuzuki",
+        "text": "Back in Ginza, you put me on quiet tea booths. When Kita-Senju tables get loud like tonight, I worry I'm too quiet for this kind of club.",
+        "voiceFile": "D01_B3.mp3",
+        "jaText": "銀座では静かなお茶の席を任せてくれていましたよね。北千住のように賑やかなお店だと、私みたいな控えめな子では役不足じゃないかと不安になります。"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You still remember my exact tea order after five years.",
+            "replyText": "Hehe... old Kyoto habits never fade.",
+            "voiceFile": "D01_C1_A.mp3",
+            "jaText": "ふふ…昔からの京都のクセはなかなか抜けませんね。"
+          },
+          {
+            "option": "B",
+            "promptText": "Next time order yourself the spicy miso—you earned it.",
+            "replyText": "M-Miso?! Maybe I'll try being bold tonight!",
+            "voiceFile": "D01_C1_B.mp3",
+            "jaText": "み、味噌ですか！？今夜は少し大胆になってみようかしら！"
+          },
+          {
+            "option": "C",
+            "promptText": "Watch how the chef times three bowls at once—great pacing.",
+            "replyText": "Oh! Look at his wrist rhythm... I'll study that.",
+            "voiceFile": "D01_C1_C.mp3",
+            "jaText": "まあ、手首の返しが綺麗…しっかり見て勉強します。"
+          },
+          {
+            "option": "D",
+            "promptText": "Are you always this polite off the clock, Yuzuki?",
+            "replyText": "Only to managers who tip in ramen!",
+            "voiceFile": "D01_C1_D.mp3",
+            "jaText": "ラーメンをご馳走してくださるマネージャーさん限定ですよ！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "She must be so proud of how hard you've fought for her.",
+            "replyText": "I hope so... she still thinks I work at a quiet hotel lounge.",
+            "voiceFile": "D01_C2_A.mp3",
+            "jaText": "そうだといいのですが…祖母は私が静かなホテルのラウンジで働いていると思っているので。"
+          },
+          {
+            "option": "B",
+            "promptText": "Did anyone in Tokyo help you shoulder that?",
+            "replyText": "Only one stubborn manager in Ginza who stood in front of angry VIPs for me.",
+            "voiceFile": "D01_C2_B.mp3",
+            "jaText": "怒ったVIPの前に立って守ってくれた、銀座の頑固なマネージャーさんだけです。"
+          },
+          {
+            "option": "C",
+            "promptText": "Let's make sure your shifts stay steady so you never miss a payment.",
+            "replyText": "Thank you, Renji... that takes a weight off my chest.",
+            "voiceFile": "D01_C2_C.mp3",
+            "jaText": "ありがとうございます、蓮二さん…少し肩の荷が下りました。"
+          },
+          {
+            "option": "D",
+            "promptText": "When this club climbs, we'll get her the best care in Kyoto.",
+            "replyText": "Right—I'll give Kita-Senju everything I've got!",
+            "voiceFile": "D01_C2_D.mp3",
+            "jaText": "はい！北千住でも全力を出し切ります！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "That quiet care is rarer than any loud toast—never lose it.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Next rush, pass me the bottle and keep them smiling at your pace.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Control the table rhythm like our ramen chef, and loud guests will follow you.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Kita-Senju has enough noise—it needs someone real.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Yuzuki",
+      "text": "Hearing that from you makes me feel braver. I won't hold back anymore, Manager!",
+      "voiceFile": "D01_Reaction.mp3",
+      "jaText": "あなたにそう言ってもらえると勇気が湧きます。もう遠慮はしません、マネージャー！"
+    }
+  },
+  {
+    "dateId": "D02",
+    "headliner": "Yuzuki",
+    "title": "Dawn Walk Along the Sumida River",
+    "clips": [
+      "D02_Clip1.mp4",
+      "D02_Clip2.mp4",
+      "D02_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Yuzuki",
+        "text": "Five in the morning, and I just wired this month's clinic transfer before we walked out. I texted Grandmother a sunrise photo so she wouldn't ask why I'm awake.",
+        "voiceFile": "D02_B1.mp3",
+        "jaText": "朝5時ですね。ここを出る前に今月分の病院代を振り込んできました。なぜ起きているのか聞かれないように、祖母には朝日の写真を送っておきました。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Yuzuki",
+        "text": "When Ginza framed you and everyone scattered to save their contracts, you stayed up till dawn making sure my severance cleared first. You don't know what that meant to a girl alone in Tokyo.",
+        "voiceFile": "D02_B2.mp3",
+        "jaText": "銀座であなたが罠にかけられて、みんなが保身に走ったときも、あなたは朝まで私の退職金の手続きを優先してくれました。東京で一人ぼっちだった私に、それがどれだけ心強かったか。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Yuzuki",
+        "text": "If Grandmother knew how fast Tokyo nights move—or what drunk VIPs say—it would break her heart. Should I even be aiming for the top wards?",
+        "voiceFile": "D02_B3.mp3",
+        "jaText": "東京の夜がどれだけ速いか、酔ったVIPが何を言うか祖母が知ったら心を痛めるでしょう。私、本当に上を目指してもいいのでしょうか？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "How long have you been keeping nightlife a secret from her?",
+            "replyText": "Since my very first Ginza shift...",
+            "voiceFile": "D02_C1_A.mp3",
+            "jaText": "銀座で初めてシフトに入ったあの日からずっと…"
+          },
+          {
+            "option": "B",
+            "promptText": "At least the dawn air beats stale cigar smoke.",
+            "replyText": "Haha, true—my lungs feel brand new!",
+            "voiceFile": "D02_C1_B.mp3",
+            "jaText": "あはは、本当ですね！息がすごく楽になりました！"
+          },
+          {
+            "option": "C",
+            "promptText": "Walk with me at this pace—you rushed too much last shift.",
+            "replyText": "Good eye, Manager. I'll breathe between tables tonight.",
+            "voiceFile": "D02_C1_C.mp3",
+            "jaText": "よく見ていらっしゃいますね、マネージャー。今夜は席の合間に深呼吸します。"
+          },
+          {
+            "option": "D",
+            "promptText": "Wait—didn't she wonder why your 'hotel lounge' pays at 5 AM?",
+            "replyText": "Shh! I told her it's... international breakfast prep!",
+            "voiceFile": "D02_C1_D.mp3",
+            "jaText": "シーッ！祖母には…海外向けの朝食準備だって言っておきました！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You were the only one who didn't look away when I lost everything.",
+            "replyText": "Of course I wouldn't. You're the reason I still believe in people here.",
+            "voiceFile": "D02_C2_A.mp3",
+            "jaText": "もちろんです。私が今でも東京で人を信じられるのは、あなたのおかげですから。"
+          },
+          {
+            "option": "B",
+            "promptText": "Good managers protect their floor—that's the bare minimum.",
+            "replyText": "In this city, bare-minimum decency feels like a miracle.",
+            "voiceFile": "D02_C2_B.mp3",
+            "jaText": "この街では、当たり前の優しささえ奇跡みたいに感じられます。"
+          },
+          {
+            "option": "C",
+            "promptText": "Hey, I just couldn't afford to lose my best tea pourer!",
+            "replyText": "Oh, is THAT all I was? Hehe—liar.",
+            "voiceFile": "D02_C2_C.mp3",
+            "jaText": "まあ、それだけだったんですか？ふふ…嘘つきですね。"
+          },
+          {
+            "option": "D",
+            "promptText": "And now we're taking the whole city back together.",
+            "replyText": "All the way to Ginza—count me in!",
+            "voiceFile": "D02_C2_D.mp3",
+            "jaText": "銀座までずっと…私もお供させてください！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You're my #1 confidante, Yuzuki—you belong at the very top.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "We'll drill VIP bottle etiquette tomorrow so nobody rattles you.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Tell me one outrageous story from your Kyoto tea-house days to shake it off.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Race you to the bridge—winner picks tonight's champagne!",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Yuzuki",
+      "text": "Thank you for walking me home, Renji. Let's make tonight unforgettable!",
+      "voiceFile": "D02_Reaction.mp3",
+      "jaText": "家まで送ってくださってありがとうございます、蓮二さん。今夜を忘れられない夜にしましょう！"
+    }
+  },
+  {
+    "dateId": "D03",
+    "headliner": "Yuzuki",
+    "title": "Quiet Jazz Café Before the Boss Shift",
+    "clips": [
+      "D03_Clip1.mp4",
+      "D03_Clip2.mp4",
+      "D03_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Yuzuki",
+        "text": "Look at this letter—Grandmother's vitals are finally stable! She even mailed me her lucky Kyoto hairpin.",
+        "voiceFile": "D03_B1.mp3",
+        "jaText": "この手紙を見てください！祖母の容態がやっと安定したんです！お守りに京都のかんざしまで送ってくれました。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Yuzuki",
+        "text": "I used to hide behind the tea counter because I was terrified of failing. Now we're facing bigger clubs with flashier girls and louder tables.",
+        "voiceFile": "D03_B2.mp3",
+        "jaText": "以前は失敗するのが怖くて、お茶のカウンターの後ろに隠れてばかりいました。これからはもっと大きなお店や派手な子たちと戦うんですよね。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Yuzuki",
+        "text": "Am I really ready to stand beside you as a Headliner when Ginza comes calling?",
+        "voiceFile": "D03_B3.mp3",
+        "jaText": "銀座から声がかかったとき、私は本当にあなたの隣でヘッドライナーとして立てるでしょうか？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Put it in your hair tonight—it suits you.",
+            "replyText": "R-Really? Then I won't take it off all shift!",
+            "voiceFile": "D03_C1_A.mp3",
+            "jaText": "ほ、本当ですか？じゃあシフト中はずっと外しません！"
+          },
+          {
+            "option": "B",
+            "promptText": "That calls for a real celebration after the boss battle!",
+            "replyText": "Yes! Let's win big tonight!",
+            "voiceFile": "D03_C1_B.mp3",
+            "jaText": "はい！今夜も大きく勝ちましょう！"
+          },
+          {
+            "option": "C",
+            "promptText": "Sounds like your family finally gets to breathe.",
+            "replyText": "For the first time in three years, yes.",
+            "voiceFile": "D03_C1_C.mp3",
+            "jaText": "この3年間で初めて…はい、そう思います。"
+          },
+          {
+            "option": "D",
+            "promptText": "Wait—did she ask if you've met a nice Tokyo boy yet?",
+            "replyText": "A-Ah! Maybe she mentioned... 'a dependable manager'!",
+            "voiceFile": "D03_C1_D.mp3",
+            "jaText": "あ、あっ！もしかして…『頼りになるマネージャーさん』のことが書いてあったかも！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You've grown stronger every single shift since Kita-Senju.",
+            "replyText": "Only because you never stopped believing in me.",
+            "voiceFile": "D03_C2_A.mp3",
+            "jaText": "あなたがずっと私を信じ続けてくれたからです。"
+          },
+          {
+            "option": "B",
+            "promptText": "Flash fades fast—warmth keeps regulars coming back.",
+            "replyText": "True... nobody forgets feeling genuinely heard.",
+            "voiceFile": "D03_C2_B.mp3",
+            "jaText": "本当ですね…ちゃんと話を聞いてもらえた温かさは忘れられません。"
+          },
+          {
+            "option": "C",
+            "promptText": "You've got sharper comebacks than half the floor now!",
+            "replyText": "Hehe, maybe your bad influence rubbed off on me!",
+            "voiceFile": "D03_C2_C.mp3",
+            "jaText": "ふふ、マネージャーの悪い影響が移ったのかもしれませんね！"
+          },
+          {
+            "option": "D",
+            "promptText": "Then match their energy and take the spotlight!",
+            "replyText": "Right—no more hiding in the corner booth!",
+            "voiceFile": "D03_C2_D.mp3",
+            "jaText": "はい！もう隅の席に隠れたりしません！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You're not my backup anymore, Yuzuki—you're my #1.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Let's practice quick toast callouts so VIP rushes never rattle you.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Read the bartender's face—what would you pour him right now?",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Just talk to me like I'm a first-time guest tonight.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Yuzuki",
+      "text": "I won't hold back anymore. I'll protect this club—and you—with everything I have!",
+      "voiceFile": "D03_Reaction.mp3",
+      "jaText": "もう迷いません。このお店も、あなたも、私が全力で守ってみせます！"
+    }
+  },
+  {
+    "dateId": "D04",
+    "headliner": "Sakura",
+    "title": "Rooftop Espresso Bar in Katsushika",
+    "clips": [
+      "D04_Clip1.mp4",
+      "D04_Clip2.mp4",
+      "D04_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Sakura",
+        "text": "A quiet rooftop espresso bar? At least you didn't drag me to some noisy izakaya to 'bond with the team.'",
+        "voiceFile": "D04_B1.mp3",
+        "jaText": "静かな屋上のエスプレッソバー？『親睦を深めよう』とか言って騒がしい居酒屋に連れ込まれなかっただけマシね。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Sakura",
+        "text": "My parents in Sendai mortgaged their tailoring shop to send me to Tokyo at 19. When the agency blacklisted me, they billed me for every canceled shoot—I signed Kenji's contract just so Dad wouldn't lose his shop.",
+        "voiceFile": "D04_B2.mp3",
+        "jaText": "仙台の両親は19の私を東京に出すために仕立て屋を担保に入れたの。事務所に干されたとき違約金を請求されて…父の店を守るために健二の契約書にサインしたのよ。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Sakura",
+        "text": "Don't get used to me smiling on command. Half the VIPs in this city are just waiting for a weakness.",
+        "voiceFile": "D04_B3.mp3",
+        "jaText": "言われた通りに笑う私に慣れないで。この街のVIPの半分は、こちらの隙を探してるだけなんだから。"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "I figured you'd want a view without anyone trying to take your picture.",
+            "replyText": "...Thoughtful. Don't expect me to melt over an espresso, though.",
+            "voiceFile": "D04_C1_A.mp3",
+            "jaText": "…気が利くのね。エスプレッソ一杯で私がほだされるとは思わないでよ。"
+          },
+          {
+            "option": "B",
+            "promptText": "Your wit is sharper than any magazine editor's—save the sarcasm for the VIPs.",
+            "replyText": "Hmph. At least you recognize quality.",
+            "voiceFile": "D04_C1_B.mp3",
+            "jaText": "ふっ、少なくとも見る目はあるみたいね。"
+          },
+          {
+            "option": "C",
+            "promptText": "Let's critique the posture of everyone walking down that street.",
+            "replyText": "Easy—that guy in the trench coat wants a quiet booth, not a crowd.",
+            "voiceFile": "D04_C1_C.mp3",
+            "jaText": "簡単よ。あのトレンチコートの客は騒がしい席より静かなブースを望んでる。"
+          },
+          {
+            "option": "D",
+            "promptText": "You look like you need a night off—karaoke after this?",
+            "replyText": "Karaoke?! Fine... just don't record me.",
+            "voiceFile": "D04_C1_D.mp3",
+            "jaText": "カラオケ！？わかったわ…録音だけはしないでよね。"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You carried your whole family's debt alone—that takes real grit.",
+            "replyText": "...Nobody's ever called it grit before. Usually they just call me cold.",
+            "voiceFile": "D04_C2_A.mp3",
+            "jaText": "…根性があるなんて言われたのは初めて。たいてい『冷たい女』で終わりよ。"
+          },
+          {
+            "option": "B",
+            "promptText": "Kenji's contract is over. Nobody owns your name here.",
+            "replyText": "Good. Because I'm done working on borrowed dignity.",
+            "voiceFile": "D04_C2_B.mp3",
+            "jaText": "結構。借り物のプライドで働くのはもううんざりなの。"
+          },
+          {
+            "option": "C",
+            "promptText": "So you turned runway poise into club armor.",
+            "replyText": "Sharp eyes, Kurosawa. Armor's cheaper than therapy.",
+            "voiceFile": "D04_C2_C.mp3",
+            "jaText": "目が鋭いのね、黒沢さん。鎧のほうがセラピーより安上がりだもの。"
+          },
+          {
+            "option": "D",
+            "promptText": "Then let's out-earn Kenji ten times over and bury his ledger!",
+            "replyText": "Now THAT sounds like a plan I can drink to.",
+            "voiceFile": "D04_C2_D.mp3",
+            "jaText": "それなら乾杯する価値がある計画ね。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Use that razor wit on the floor—make them chase your approval.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "You don't have to keep your guard up with me, Sakura.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Pair that sharp eye with flawless bottle timing and you'll own the room.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Drop the ice queen act for one toast tonight and shock everyone.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Sakura",
+      "text": "You really don't play by the usual manager playbook, Kurosawa. Fine—I'll put on a real show.",
+      "voiceFile": "D04_Reaction.mp3",
+      "jaText": "普通のマネージャーのやり方とは大違いね、黒沢さん。いいわ、本物のショーを見せてあげる。"
+    }
+  },
+  {
+    "dateId": "D05",
+    "headliner": "Sakura",
+    "title": "Vintage Boutique Window-Shopping",
+    "clips": [
+      "D05_Clip1.mp4",
+      "D05_Clip2.mp4",
+      "D05_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Sakura",
+        "text": "Look at the darting along that waist. My dad used to make me pin hems until midnight in Sendai—I hated it at fifteen, and now I miss the smell of steam irons.",
+        "voiceFile": "D05_B1.mp3",
+        "jaText": "このウエストのダーツを見て。仙台で父に深夜まで仮縫いのピン打ちをさせられたわ。15の頃は嫌だったのに、今はスチームアイロンの匂いが恋しい。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Sakura",
+        "text": "When those doctored photos leaked, the mentor who discovered me told the press she 'couldn't vouch for my character.' Nobody in fashion even called to ask if it was true.",
+        "voiceFile": "D05_B2.mp3",
+        "jaText": "捏造写真が流出したとき、私を見出した師匠まで『素行は保証できない』とマスコミに言ったの。業界の誰一人、真実を確かめる電話すらくれなかった。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Sakura",
+        "text": "Every time I put on couture, I remember how fast those fashion editors dropped my name.",
+        "voiceFile": "D05_B3.mp3",
+        "jaText": "オートクチュールに袖を通すたび、編集者たちが手のひらを返した速さを思い出すわ。"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Notice how the tailor stitched the hem—that's the detail our VIPs pay for.",
+            "replyText": "Clean drape, zero wasted thread. Respect.",
+            "voiceFile": "D05_C1_A.mp3",
+            "jaText": "綺麗なドレープ、無駄のない縫い目。敬意を表するわ。"
+          },
+          {
+            "option": "B",
+            "promptText": "You talk like a designer, not just a model.",
+            "replyText": "Maybe in another life, I'd have taken over his shop.",
+            "voiceFile": "D05_C1_B.mp3",
+            "jaText": "別の人生なら、父の店を継いでいたかもしれませんね。"
+          },
+          {
+            "option": "C",
+            "promptText": "So you're silently judging my suit's stitching right now, aren't you?",
+            "replyText": "Your shoulders fit fine, Kurosawa—it's that tie knot I'm judging.",
+            "voiceFile": "D05_C1_C.mp3",
+            "jaText": "肩幅は悪くないわ、黒沢さん。問題はそのネクタイの結び方よ。"
+          },
+          {
+            "option": "D",
+            "promptText": "Try the boldest gown in the window—let's see it!",
+            "replyText": "Oh, you want drama? Wait till you see the slit on this one.",
+            "voiceFile": "D05_C1_D.mp3",
+            "jaText": "あら、ドラマチックなのがお好み？このスリットの深さを見たら驚くはずよ。"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "They didn't deserve you—let's make them regret every closed door.",
+            "replyText": "Gladly. Let's make our table the hardest reservation in Tokyo.",
+            "voiceFile": "D05_C2_A.mp3",
+            "jaText": "喜んで。東京で一番予約が取れない席にしてやりましょう。"
+          },
+          {
+            "option": "B",
+            "promptText": "If you ever want to clear your name, I'll back you.",
+            "replyText": "...Why do you care so much about a washed-up model's name?",
+            "voiceFile": "D05_C2_B.mp3",
+            "jaText": "…落ち目のモデルの名前なんて、どうしてそこまで気にかけるの？"
+          },
+          {
+            "option": "C",
+            "promptText": "Your professionalism speaks louder than any tabloid.",
+            "replyText": "Hmph. At least on your floor, results are all that matter.",
+            "voiceFile": "D05_C2_C.mp3",
+            "jaText": "ふっ、少なくともあなたのフロアでは結果だけがすべてなのね。"
+          },
+          {
+            "option": "D",
+            "promptText": "Forget their magazines—light up tonight's shift and steal every eye!",
+            "replyText": "Watch me turn every head at the bar.",
+            "voiceFile": "D05_C2_D.mp3",
+            "jaText": "バーの全員の視線を釘付けにしてみせるわ。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Pitch me this midnight-navy gown like I'm a skeptical VIP.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "You look happier choosing clothes for yourself, not a runway.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Tell me what kind of guest deserves a table with you in that gown.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Grab the flashiest accessories in the shop—shock the room tonight!",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Sakura",
+      "text": "Maybe... because for the first time in years, nobody's grading me right now.",
+      "voiceFile": "D05_Reaction.mp3",
+      "jaText": "たぶん…何年かぶりに、誰にも値踏みされずにいられるからかしら。"
+    }
+  },
+  {
+    "dateId": "D06",
+    "headliner": "Sakura",
+    "title": "Backstage Mirror at the Club",
+    "clips": [
+      "D06_Clip1.mp4",
+      "D06_Clip2.mp4",
+      "D06_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Sakura",
+        "text": "I wired the final installment on my parents' tailoring shop this morning. Dad actually cried on the phone—first time I've ever heard him do that.",
+        "voiceFile": "D06_B1.mp3",
+        "jaText": "今朝、両親の仕立て屋の最後の返済を振り込んだの。電話口で父が泣いてた…あんな声、生まれて初めて聞いたわ。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Sakura",
+        "text": "My old agency called yesterday—now that the lawsuit settled, they want me back for autumn catalog shoots. Part of me wants to prove them wrong...",
+        "voiceFile": "D06_B2.mp3",
+        "jaText": "昨日、前の事務所から連絡が来たわ。裁判が終わったから秋のカタログ撮影に戻ってほしいって。見返してやりたい気持ちも少しはあるけれど…"
+      },
+      {
+        "beat": 3,
+        "speaker": "Sakura",
+        "text": "Honest answer, Kurosawa—if I stay here, am I just another ex-model hiding in nightlife, or are we actually building something real?",
+        "voiceFile": "D06_B3.mp3",
+        "jaText": "正直に答えて、黒沢さん。私がここに残るのは夜の世界に逃げた元モデルでしかないの、それとも本物の何かを一緒に作れるの？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You're officially free, Sakura—no more chains.",
+            "replyText": "Yeah... which means I have no excuse left for standing in front of this mirror.",
+            "voiceFile": "D06_C1_A.mp3",
+            "jaText": "ええ…もう鏡の前で言い訳する理由はなくなったわ。"
+          },
+          {
+            "option": "B",
+            "promptText": "That's huge! Tonight's champagne toast is for your dad!",
+            "replyText": "Haha—don't make me ruin my eyeliner before opening!",
+            "voiceFile": "D06_C1_B.mp3",
+            "jaText": "あはっ、開店前にアイラインが滲むようなこと言わないでよ！"
+          },
+          {
+            "option": "C",
+            "promptText": "Clean books, clean slate—now you play purely for yourself.",
+            "replyText": "Playing for myself... I almost forgot how that feels.",
+            "voiceFile": "D06_C1_C.mp3",
+            "jaText": "自分のために魅せる…そんな感覚、すっかり忘れてたわ。"
+          },
+          {
+            "option": "D",
+            "promptText": "Will you still pass down your floor poise to the younger girls?",
+            "replyText": "Of course—someone has to keep them from slouching.",
+            "voiceFile": "D06_C1_D.mp3",
+            "jaText": "当然よ。誰かがみんなの姿勢を正さないとね。"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Don't go back to people who dropped you once—stay where you're valued.",
+            "replyText": "...You make staying sound dangerously tempting.",
+            "voiceFile": "D06_C2_A.mp3",
+            "jaText": "…そんな言い方をされたら、残りたくなるじゃない。"
+          },
+          {
+            "option": "B",
+            "promptText": "Tell them your hourly rate just tripled!",
+            "replyText": "Hah! Oh, the look on their director's face would be priceless.",
+            "voiceFile": "D06_C2_B.mp3",
+            "jaText": "はっ！あのディレクターの悔しがる顔が目に浮かぶわね。"
+          },
+          {
+            "option": "C",
+            "promptText": "Run both if you want—our Styling Suite will make you unstoppable.",
+            "replyText": "True—nothing beats owning the room on my own terms.",
+            "voiceFile": "D06_C2_C.mp3",
+            "jaText": "本当ね。自分のルールでフロアを支配する爽快感には敵わないわ。"
+          },
+          {
+            "option": "D",
+            "promptText": "Bring that exact fire to our stage tonight!",
+            "replyText": "Three glasses, one toast, zero sweat.",
+            "voiceFile": "D06_C2_D.mp3",
+            "jaText": "グラス3杯、乾杯は1回、汗ひとつかかないわ。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You don't need magazines anymore. Every eye in Tokyo will be on your table—own it.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "If any guest or editor ever talks down to you, I'll handle the check myself.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Let's rehearse handling a three-man party rush without losing your cool.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Walk me through a full VIP champagne presentation.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Sakura",
+      "text": "Let the editors read about us from the cheap seats. I'm staying right here, Renji.",
+      "voiceFile": "D06_Reaction.mp3",
+      "jaText": "編集者たちには安い席から見上げさせておけばいいわ。私はここに残る、蓮二。"
+    }
+  },
+  {
+    "dateId": "D07",
+    "headliner": "Hinata",
+    "title": "Ameyoko Street-Food Crawl",
+    "clips": [
+      "D07_Clip1.mp4",
+      "D07_Clip2.mp4",
+      "D07_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Hinata",
+        "text": "Ooh, smell that sauce! Manager, if you eat takoyaki in Tokyo without burning the roof of your mouth, you're officially an honorary Osakan!",
+        "voiceFile": "D07_B1.mp3",
+        "jaText": "わあ、いい匂い！マネージャー、東京のたこ焼きで口の中を火傷せずに食べられたら、今日から名誉大阪人だよ！"
+      },
+      {
+        "beat": 2,
+        "speaker": "Hinata",
+        "text": "Eldest of four kids above a tiny okonomiyaki shop in Namba—that's me. When Dad hurt his back and couldn't work full shifts, I started cracking dumb jokes at the counter so my brothers wouldn't worry about rent.",
+        "voiceFile": "D07_B2.mp3",
+        "jaText": "難波の小さなお好み焼き屋の4人姉弟の一番上、それが私！父ちゃんが腰を痛めて働けなくなったとき、弟たちに家賃の心配をさせたくなくてカウンターでバカ話始めたんだ。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Hinata",
+        "text": "I can make a whole train car laugh—but when a rich guy here gets all quiet and stares at me romantically, my brain short-circuits and I knock over a glass!",
+        "voiceFile": "D07_B3.mp3",
+        "jaText": "電車一両まるごと笑わせる自信はあるけど、お金持ちに急に黙ってロマンチックに見つめられると、頭がショートしてグラス倒しちゃうんだよね！"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Lead the crowd—turn this whole alley into your stage!",
+            "replyText": "Heck yeah! Watch me get this whole block cheering!",
+            "voiceFile": "D07_C1_A.mp3",
+            "jaText": "よっしゃ！この商店街ごと盛り上げてみせるよ！"
+          },
+          {
+            "option": "B",
+            "promptText": "Bet I can eat mine faster than you without flinching.",
+            "replyText": "Oh, you asked for it, Suit Boy—don't cry when your tongue catches fire!",
+            "voiceFile": "D07_C1_B.mp3",
+            "jaText": "言ったなスーツ男！舌が火を吹いても泣くなよ！"
+          },
+          {
+            "option": "C",
+            "promptText": "Careful—you're about to drip sauce on your own sleeve.",
+            "replyText": "Ooh, good catch! Iron teppan wrists failed me for one second!",
+            "voiceFile": "D07_C1_C.mp3",
+            "jaText": "おっ、ナイスキャッチ！鉄板で鍛えた手首が一瞬だけ油断した！"
+          },
+          {
+            "option": "D",
+            "promptText": "Here, let me grab a napkin for you.",
+            "replyText": "W-Whoa, thanks! Don't look at me all gentle like that out of nowhere!",
+            "voiceFile": "D07_C1_D.mp3",
+            "jaText": "うわっ、ありがとう！急にそんな優しい目で見ないでよ！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You're still looking out for all of them from Tokyo.",
+            "replyText": "Every Friday! Half my tips go straight home for their school tuition.",
+            "voiceFile": "D07_C2_A.mp3",
+            "jaText": "毎週金曜日ね！チップの半分は弟たちの学費に直行だよ！"
+          },
+          {
+            "option": "B",
+            "promptText": "And you brought that same comedy grit to auditions here.",
+            "replyText": "Yup! Bomb an audition at noon, bounce right back on the floor by eight!",
+            "voiceFile": "D07_C2_B.mp3",
+            "jaText": "そうそう！昼のオーディションでスベっても、夜8時にはフロアで笑顔復活！"
+          },
+          {
+            "option": "C",
+            "promptText": "No wonder you can read a noisy table in two seconds flat.",
+            "replyText": "Haha, growing up behind a griddle trains your eyes fast!",
+            "voiceFile": "D07_C2_C.mp3",
+            "jaText": "あはは、鉄板の前で育つと目が鍛えられるからね！"
+          },
+          {
+            "option": "D",
+            "promptText": "Did your brothers ever roast your jokes back?",
+            "replyText": "Constantly! Little brats are tougher critics than Tokyo VIPs!",
+            "voiceFile": "D07_C2_D.mp3",
+            "jaText": "しょっちゅう！東京のVIPよりうちのチビたちのほうがよっぽど手厳しいよ！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Turn up the energy—make the whole table laugh before it gets awkward!",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Hit me with your fastest Osaka comeback—no holding back.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Steady your wrist first, smile second—control the pour.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "You don't always have to be the punchline, Hinata.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Hinata",
+      "text": "Haha, okay! Next time a VIP tries to rattle me, I'll remember what you said!",
+      "voiceFile": "D07_Reaction.mp3",
+      "jaText": "あはは、了解！次にVIPにビビらされそうになったら、今の言葉思い出すね！"
+    }
+  },
+  {
+    "dateId": "D08",
+    "headliner": "Hinata",
+    "title": "Batting Cages at Dusk",
+    "clips": [
+      "D08_Clip1.mp4",
+      "D08_Clip2.mp4",
+      "D08_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Hinata",
+        "text": "*PING!* Haha! Take that, Kuroki! Nothing clears my head like smashing fastballs after wiring Friday's envelope to Osaka!",
+        "voiceFile": "D08_B1.mp3",
+        "jaText": "カキーン！あはは、見たか黒木！金曜の仕送りを大阪に送ったあと、速球を打ち返すのが一番スカッとするんだ！"
+      },
+      {
+        "beat": 2,
+        "speaker": "Hinata",
+        "text": "Sometimes I bomb a comedy audition at noon, cry for five minutes in the station bathroom, then put on my gold bow and walk into the club like I won the lottery.",
+        "voiceFile": "D08_B2.mp3",
+        "jaText": "昼にお笑いのオーディションに落ちて、駅のトイレで5分だけ泣いて、それから金のリボンを着けて宝くじに当たったみたいに店に入る日もあるんだよね。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Hinata",
+        "text": "Every time I send money back to Namba, I swear I won't let anyone see me sweat! If I stop smiling, it feels like the whole house might tip over.",
+        "voiceFile": "D08_B3.mp3",
+        "jaText": "難波に仕送りするたび、弱音は見せないって誓うんだ！私が笑うのをやめたら、家ごと傾いちゃいそうでさ。"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "90 mph! Swing like it's Champagne Showtime!",
+            "replyText": "BOOM! Outta the park!",
+            "voiceFile": "D08_C1_A.mp3",
+            "jaText": "ドッカーン！場外ホームラン！"
+          },
+          {
+            "option": "B",
+            "promptText": "What did you sneak into the envelope this week?",
+            "replyText": "Extra cash for my youngest brother's varsity baseball cleats!",
+            "voiceFile": "D08_C1_B.mp3",
+            "jaText": "末っ子の野球部のスパイク代、これで追加ゲット！"
+          },
+          {
+            "option": "C",
+            "promptText": "Square your shoulders before the pitch—balance first.",
+            "replyText": "Timing first, power second—got it!",
+            "voiceFile": "D08_C1_C.mp3",
+            "jaText": "タイミングが先、パワーは次！よし覚えた！"
+          },
+          {
+            "option": "D",
+            "promptText": "Call the pitches like a sports announcer!",
+            "replyText": "Bottom of the ninth, and Manager Kurosawa is sweating buckets!",
+            "voiceFile": "D08_C1_D.mp3",
+            "jaText": "9回裏、黒沢マネージャーが大ピンチで汗だくです！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You don't have to fake a smile around me, Hinata.",
+            "replyText": "...Careful, Manager. If I stop acting tough around you, I might actually cry.",
+            "voiceFile": "D08_C2_A.mp3",
+            "jaText": "…気をつけてよマネージャー。あなたの前で強がるのをやめたら、本当に泣いちゃうかも。"
+          },
+          {
+            "option": "B",
+            "promptText": "Let's turn that hustle into unstoppable floor stamina.",
+            "replyText": "Yes! Nobody out-works an Osaka girl!",
+            "voiceFile": "D08_C2_B.mp3",
+            "jaText": "うん！大阪の女の根性に勝てるやつなんていないよ！"
+          },
+          {
+            "option": "C",
+            "promptText": "That resilience is why guests love your table.",
+            "replyText": "Really? Even when I feel like a mess inside?",
+            "voiceFile": "D08_C2_C.mp3",
+            "jaText": "本当に？心の中がぐちゃぐちゃのときでも？"
+          },
+          {
+            "option": "D",
+            "promptText": "Next time you bomb an audition, bring the terrible jokes to me first.",
+            "replyText": "Haha, deal! You're my official test audience now!",
+            "voiceFile": "D08_C2_D.mp3",
+            "jaText": "あはは、契約成立！今日からあなたが私の公式テスト客ね！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Swing with everything you've got—we'll carry that weight together!",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Tell me your best crowd-work joke to shake off the pressure.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Pace your breath between shifts like between pitches.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Here, let me adjust your grip—lean on me once in a while.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Hinata",
+      "text": "My heart's beating faster than the pitching machine—let's go win tonight!",
+      "voiceFile": "D08_Reaction.mp3",
+      "jaText": "ピッチングマシンより心臓がバクバクしてる！今夜も勝ちに行こう！"
+    }
+  },
+  {
+    "dateId": "D09",
+    "headliner": "Hinata",
+    "title": "Neon Arcade Before Rush Hour",
+    "clips": [
+      "D09_Clip1.mp4",
+      "D09_Clip2.mp4",
+      "D09_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Hinata",
+        "text": "Manager, look at this text! Dad's okonomiyaki shop finally paid off the kitchen loan—my brothers are already arguing over who gets the front counter!",
+        "voiceFile": "D09_B1.mp3",
+        "jaText": "マネージャー、このメッセージ見て！父ちゃんのお好み焼き屋、キッチンのローンついに完済だって！弟たちがもう店の主導権争いしてるよ！"
+      },
+      {
+        "beat": 2,
+        "speaker": "Hinata",
+        "text": "Next up are Shibuya, Shinjuku, and Ginza. Everyone there wears designer silk and speaks in polite whispers.",
+        "voiceFile": "D09_B2.mp3",
+        "jaText": "次は渋谷に新宿、それに銀座でしょ。あっちはみんなブランド物に身を包んで、上品な小声で話す世界じゃん。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Hinata",
+        "text": "Okay, real talk, Manager—am I too loud for the fancy wards ahead?",
+        "voiceFile": "D09_B3.mp3",
+        "jaText": "ねえ本音で教えて、マネージャー。この先の高級エリアで、私って声が大きすぎるかな？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You carried your whole family across the finish line!",
+            "replyText": "We did it! Now I can finally chase my own stage!",
+            "voiceFile": "D09_C1_A.mp3",
+            "jaText": "やったね！これでやっと、私自身の夢のステージを追いかけられる！"
+          },
+          {
+            "option": "B",
+            "promptText": "High score on the rhythm cabinet to celebrate!",
+            "replyText": "Oh, you're ON, Manager!",
+            "voiceFile": "D09_C1_B.mp3",
+            "jaText": "おっ、受けて立つよマネージャー！"
+          },
+          {
+            "option": "C",
+            "promptText": "Tell your dad I expect an okonomiyaki discount someday.",
+            "replyText": "Free extra pork belly for life, VIP style!",
+            "voiceFile": "D09_C1_C.mp3",
+            "jaText": "一生分の豚バラ増量サービス、VIP特別待遇ね！"
+          },
+          {
+            "option": "D",
+            "promptText": "Smooth handoffs—even here your reaction time is sharp.",
+            "replyText": "Arcade reflexes equal zero spilled drinks!",
+            "voiceFile": "D09_C1_D.mp3",
+            "jaText": "ゲーセンで鍛えた反射神経があれば、グラスは一滴もこぼさないよ！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Rich VIPs get bored of polite whispers—they crave real warmth.",
+            "replyText": "True... maybe a little Osaka sunshine wakes them up!",
+            "voiceFile": "D09_C2_A.mp3",
+            "jaText": "確かに…ちょっとくらい大阪の太陽を浴びせたほうが目を覚ますかもね！"
+          },
+          {
+            "option": "B",
+            "promptText": "Use your fast tempo to break the ice faster than anyone.",
+            "replyText": "Boom—thirty seconds and they're laughing!",
+            "voiceFile": "D09_C2_B.mp3",
+            "jaText": "ドカンと30秒で全員笑わせてみせるよ！"
+          },
+          {
+            "option": "C",
+            "promptText": "Sharpen your wit so nobody talks down to you.",
+            "replyText": "Try looking down on me and I'll roast their Rolex!",
+            "voiceFile": "D09_C2_C.mp3",
+            "jaText": "私を見下そうとしたら、そのロレックスごとネタにして笑いに変えてやる！"
+          },
+          {
+            "option": "D",
+            "promptText": "Back up that humor with spotless bottle service.",
+            "replyText": "Funny AND classy—double threat!",
+            "voiceFile": "D09_C2_D.mp3",
+            "jaText": "面白くて上品って最強の二刀流じゃん！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "When the double-wave hits, you're the spark that keeps the whole floor alive!",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "If a guest gets flirty, pivot smoothly with a warm smile instead of bolting.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Give me your tightest two-minute comedy set for a tough VIP.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Practice handing off empty glasses mid-laugh without missing a beat.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Hinata",
+      "text": "Give me the loudest table in Ginza and I'll light up the whole ward!",
+      "voiceFile": "D09_Reaction.mp3",
+      "jaText": "銀座で一番うるさい席を任せてよ！街ごと明るく照らしてみせるから！"
+    }
+  },
+  {
+    "dateId": "D10",
+    "headliner": "Reiko",
+    "title": "Hidden Wine Cellar in Asakusa",
+    "clips": [
+      "D10_Clip1.mp4",
+      "D10_Clip2.mp4",
+      "D10_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Reiko",
+        "text": "Notice the dust along the shoulder, Renji. My father carved lacquerware for forty years in Fukushima—he taught me people forget prices, never the hands that served them.",
+        "voiceFile": "D10_B1.mp3",
+        "jaText": "ボトルの肩の埃を見て、蓮二。父は福島で40年漆器を彫り続けた職人よ。値段は忘れても、もてなした手の温もりは忘れないって教えてくれたわ。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Reiko",
+        "text": "In Roppongi, a cabinet minister ordered a Grand Cru, billed it to a city contractor, and told me to pour cheap table wine into the decanter. When I refused, every cellar in Minato-ku closed its doors to me by Monday.",
+        "voiceFile": "D10_B2.mp3",
+        "jaText": "六本木である大臣がグラン・クリュを注文して、建設業者にツケを回した挙句、デキャンタに安ワインを移し替えろと命じたの。断ったら月曜には港区中のセラーから出禁よ。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Reiko",
+        "text": "I'd rather pour tap water than fake my craft—but noisy cabaret tables test my patience. Can I really thrive here?",
+        "voiceFile": "D10_B3.mp3",
+        "jaText": "誇りを曲げるくらいなら水道水を注いだほうがマシよ。でも騒がしいキャバクラの席は忍耐が試されるわね。私、本当にここでやっていけるかしら？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Teach me how to spot a fake vintage in ten seconds.",
+            "replyText": "Foil seam, sediment angle, cork stamp—you learn fast.",
+            "voiceFile": "D10_C1_A.mp3",
+            "jaText": "キャップシールの継ぎ目、澱の角度、コルクの刻印…覚えが早いわね。"
+          },
+          {
+            "option": "B",
+            "promptText": "Your father raised someone with real integrity.",
+            "replyText": "...Thank you. I still wonder if he'd understand my life now.",
+            "voiceFile": "D10_C1_B.mp3",
+            "jaText": "…ありがとう。今の私の生き方を父が理解してくれるか、今でも考えることがあるわ。"
+          },
+          {
+            "option": "C",
+            "promptText": "Explain this Burgundy like you're teasing a rookie guest.",
+            "replyText": "Put ice in this glass, darling, and I'm charging you double.",
+            "voiceFile": "D10_C1_C.mp3",
+            "jaText": "このグラスに氷を入れたら、料金は倍いただくわよ、坊や。"
+          },
+          {
+            "option": "D",
+            "promptText": "Even a master sommelier can enjoy a cheap highball once in a while.",
+            "replyText": "Hah! One noisy highball—just don't tell my mentors.",
+            "voiceFile": "D10_C1_D.mp3",
+            "jaText": "はっ！賑やかなハイボールを1杯…私の師匠たちには内緒にしてね。"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "To never selling out—our cellar will always be clean.",
+            "replyText": "A toast like that means something coming from a man who lost Ginza.",
+            "voiceFile": "D10_C2_A.mp3",
+            "jaText": "銀座を失った男の乾杯には、それなりの重みがあるわね。"
+          },
+          {
+            "option": "B",
+            "promptText": "How much do you still owe on your sommelier exam loans?",
+            "replyText": "Less than six months now—thanks to steady shifts here.",
+            "voiceFile": "D10_C2_B.mp3",
+            "jaText": "あと半年足らずよ。ここの安定したシフトのおかげね。"
+          },
+          {
+            "option": "C",
+            "promptText": "Guess those politicians couldn't handle a woman with a backbone.",
+            "replyText": "Cowards in bespoke suits never can.",
+            "voiceFile": "D10_C2_C.mp3",
+            "jaText": "高級スーツを着た臆病者たちには決してできないことよ。"
+          },
+          {
+            "option": "D",
+            "promptText": "Let's out-earn their Roppongi cellars and make them watch!",
+            "replyText": "Now that is a vintage worth aging for.",
+            "voiceFile": "D10_C2_D.mp3",
+            "jaText": "それは熟成させる価値のある極上のヴィンテージね。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Set the gold standard for our whole bar—no compromises.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "You don't have to pretend to be someone else on my floor.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Turn that dry wit on loudmouth guests—they'll respect you instantly.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Channel that passion into Showtime pours tonight!",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Reiko",
+      "text": "To honest craft, Manager. I'll guard your cellar like my own.",
+      "voiceFile": "D10_Reaction.mp3",
+      "jaText": "誠実な仕事に乾杯、マネージャー。あなたのセラーは私自身のものとして守るわ。"
+    }
+  },
+  {
+    "dateId": "D11",
+    "headliner": "Reiko",
+    "title": "Traditional Lacquerware Shop",
+    "clips": [
+      "D11_Clip1.mp4",
+      "D11_Clip2.mp4",
+      "D11_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Reiko",
+        "text": "Look at the urushi sheen on this tray. My father coughed through winter workshop fumes refusing synthetic resin. Sloppy service feels like an insult to people like him.",
+        "voiceFile": "D11_B1.mp3",
+        "jaText": "このお盆の漆の艶を見て。父は合成樹脂を拒んで、冬の工房の煙にむせながら彫っていたわ。雑な接客は、父のような職人への侮辱に思えるの。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Reiko",
+        "text": "My father still worries I wasted my scholarship working in Asakusa lounges. I haven't had the nerve to tell him I'm pouring in a cabaret.",
+        "voiceFile": "D11_B2.mp3",
+        "jaText": "父は今でも、私が浅草のラウンジで働いて奨学金を無駄にしたんじゃないかと心配してるわ。キャバクラで注いでいるとはまだ言えていないの。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Reiko",
+        "text": "Details matter. One chipped rim ruins an entire evening's mood—how do we keep that standard as the club grows?",
+        "voiceFile": "D11_B3.mp3",
+        "jaText": "細部がすべてよ。欠けたグラス一つで一晩の空気が台無しになるわ。店が大きくなっても、どうやってこの基準を保つつもり？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Every movement at your table is effortless—how do you train that poise?",
+            "replyText": "Balance the tray on your fingertips, never your palm.",
+            "voiceFile": "D11_C1_A.mp3",
+            "jaText": "お盆は手のひらではなく、指先でバランスを取るのよ。"
+          },
+          {
+            "option": "B",
+            "promptText": "You carry a lot of pride in those opera gloves, Reiko.",
+            "replyText": "Only because I finally have a floor worth wearing them on.",
+            "voiceFile": "D11_C1_B.mp3",
+            "jaText": "ようやく、これを履く価値のあるフロアに出会えたからよ。"
+          },
+          {
+            "option": "C",
+            "promptText": "Would your father approve of our champagne tower?",
+            "replyText": "He'd inspect the glassware alignment first, then nod.",
+            "voiceFile": "D11_C1_C.mp3",
+            "jaText": "父ならまずグラスの並びを確かめてから、静かに頷くでしょうね。"
+          },
+          {
+            "option": "D",
+            "promptText": "Pick out a tray for the club—let's upgrade our VIP look!",
+            "replyText": "Now you're speaking my language!",
+            "voiceFile": "D11_C1_D.mp3",
+            "jaText": "話がわかってきたじゃない！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Tell him you're setting the standard for Tokyo's finest lounge.",
+            "replyText": "...Maybe once we reclaim Ginza, I'll finally invite him to see it.",
+            "voiceFile": "D11_C2_A.mp3",
+            "jaText": "…銀座を取り戻したあかつきには、父を招待してみようかしら。"
+          },
+          {
+            "option": "B",
+            "promptText": "Hospitality is an art form, just like lacquerware.",
+            "replyText": "True... both demand patience and precision.",
+            "voiceFile": "D11_C2_B.mp3",
+            "jaText": "そうね…どちらも忍耐と正確さが求められるわ。"
+          },
+          {
+            "option": "C",
+            "promptText": "Next time he asks, tell him your manager wears a very serious tie.",
+            "replyText": "Hmph. He'd probably grill you over dinner for two hours.",
+            "voiceFile": "D11_C2_C.mp3",
+            "jaText": "ふっ、きっと夕食の席で2時間質問攻めにされるわよ。"
+          },
+          {
+            "option": "D",
+            "promptText": "Let's make Club Velvet famous enough that he hears about it with pride!",
+            "replyText": "Yes—a name nobody in Tokyo can look down on.",
+            "voiceFile": "D11_C2_D.mp3",
+            "jaText": "ええ、東京の誰も見下せないような名前にしましょう。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Train the entire roster on your fingertip tray technique.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Because I'll back your standards against any pushy VIP.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Give me your sharpest one-liner for a loudmouth flexing his wallet.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Pair vintage champagne with a loud celebration tonight!",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Reiko",
+      "text": "Clean lines, zero shortcuts. We're ready for the big leagues, Renji.",
+      "voiceFile": "D11_Reaction.mp3",
+      "jaText": "美しい所作に手抜きなし。大舞台への準備は万端ね、蓮二。"
+    }
+  },
+  {
+    "dateId": "D12",
+    "headliner": "Reiko",
+    "title": "Lantern Walk Outside Sensoji",
+    "clips": [
+      "D12_Clip1.mp4",
+      "D12_Clip2.mp4",
+      "D12_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Reiko",
+        "text": "I sent the final payment on my sommelier loans today—and shipped my father a new set of Kyoto carving chisels.",
+        "voiceFile": "D12_B1.mp3",
+        "jaText": "今日、ソムリエ資格のローンを完済したわ。それから父に京都の新しい彫刻刀セットを送ったの。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Reiko",
+        "text": "The same Roppongi syndicates and Ginza owners who blackballed me will try burying Club Velvet the moment we cross the river.",
+        "voiceFile": "D12_B2.mp3",
+        "jaText": "私を干した六本木の組合や銀座のオーナーたちは、私たちが川を越えた瞬間にクラブ・ベルベットを潰しにかかるはずよ。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Reiko",
+        "text": "Tell me straight—when Ginza pushes back with real pressure, are you going to fold like the others?",
+        "voiceFile": "D12_B3.mp3",
+        "jaText": "正直に言って。銀座が本気で圧力をかけてきたとき、あなたは他の連中みたいに折れたりしないでしょうね？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "No more debts hanging over your head.",
+            "replyText": "Which leaves only one unfinished business between Roppongi and me.",
+            "voiceFile": "D12_C1_A.mp3",
+            "jaText": "これで六本木との間に残る未練はあと一つだけね。"
+          },
+          {
+            "option": "B",
+            "promptText": "That calls for top-shelf champagne after tonight's shift!",
+            "replyText": "Only if we earn it on the floor first.",
+            "voiceFile": "D12_C1_B.mp3",
+            "jaText": "まずはフロアでその資格を勝ち取ってからね。"
+          },
+          {
+            "option": "C",
+            "promptText": "Your father's going to love those chisels.",
+            "replyText": "He already texted me a photo of his workbench.",
+            "voiceFile": "D12_C1_C.mp3",
+            "jaText": "父からもう作業台の写真を送ってきたわ。"
+          },
+          {
+            "option": "D",
+            "promptText": "So what happens now that you're free to walk away?",
+            "replyText": "Walk away? And let you manage a wine list alone?",
+            "voiceFile": "D12_C1_D.mp3",
+            "jaText": "去るわけないでしょう？あなた一人にワインリストを任せられると思って？"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Let them try—we're settling that score together.",
+            "replyText": "Good. I'm done watching lesser clubs win.",
+            "voiceFile": "D12_C2_A.mp3",
+            "jaText": "結構。格下の店が勝つのを見るのはもう飽き飽きなの。"
+          },
+          {
+            "option": "B",
+            "promptText": "Out-pour them, out-class them, beat them on pure craft.",
+            "replyText": "Precision beats dirty tricks every time.",
+            "voiceFile": "D12_C2_B.mp3",
+            "jaText": "どんな汚い手にも、本物の精度は負けないわ。"
+          },
+          {
+            "option": "C",
+            "promptText": "Walk me through winning over a stubborn elder VIP.",
+            "replyText": "Listen for what he leaves unsaid—then pour before he asks.",
+            "voiceFile": "D12_C2_C.mp3",
+            "jaText": "相手が口にしない本音を聴き取って…頼まれる前に注ぐのよ。"
+          },
+          {
+            "option": "D",
+            "promptText": "We hit back louder and brighter than they expect!",
+            "replyText": "Then don't blink tonight!",
+            "voiceFile": "D12_C2_D.mp3",
+            "jaText": "なら今夜は瞬き厳禁よ！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "My cellar is yours, Reiko. Set the gold standard—nobody's folding.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "You don't have to carry that Roppongi grudge alone anymore.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Keep those elder VIPs wrapped around your finger with sharp wit.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Tonight, let loose for one full song during Showtime.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Reiko",
+      "text": "Clear the VIP booths, Manager. Nobody in Tokyo out-pours Club Velvet.",
+      "voiceFile": "D12_Reaction.mp3",
+      "jaText": "VIP席を空けておきなさい、マネージャー。東京でクラブ・ベルベット以上に注げる店はないわ。"
+    }
+  },
+  {
+    "dateId": "D13",
+    "headliner": "Koharu",
+    "title": "Ikebukuro Crepe Stand",
+    "clips": [
+      "D13_Clip1.mp4",
+      "D13_Clip2.mp4",
+      "D13_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Koharu",
+        "text": "Mmm~! Whipped cream and strawberries! Under Kanzaki, I wasn't allowed to eat sugar within three days of a weekend shift! My mom used to buy half-price crepes at Saitama Station whenever I nailed a school recital.",
+        "voiceFile": "D13_B1.mp3",
+        "jaText": "ん〜！生クリームにいちご！神崎の店では週末シフトの3日前から甘いもの禁止だったんです！埼玉駅の半額クレープ、発表会で上手く歌えた日にママがよく買ってくれました。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Koharu",
+        "text": "My mom still pulls double night shifts at a Saitama konbini so I don't drop out of music—and my duo partner Rio tore her meniscus last winter. I took cabaret shifts to pay for studio mastering and her physical therapy.",
+        "voiceFile": "D13_B2.mp3",
+        "jaText": "ママは今でも私が音楽を続けられるように埼玉のコンビニで夜勤を掛け持ちしてくれてて…相方のリオも去年の冬に半月板を痛めちゃったんです。音源制作とリハビリ代のために働いてます。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Koharu",
+        "text": "Under Kanzaki, if I yawned once backstage, he'd cut my pay! So I just kept smiling until my legs shook... What if I disappoint you when I'm tired?",
+        "voiceFile": "D13_B3.mp3",
+        "jaText": "神崎の店では、楽屋で1回でもあくびしたら罰金だったんです！だから足が震えてもずっと笑ってて…疲れてるとき、マネージャーをがっかりさせちゃったらどうしよう？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "If you're burning calories on my floor, eat whatever keeps you standing.",
+            "replyText": "Hehe, thank you! One bite already tastes like home.",
+            "voiceFile": "D13_C1_A.mp3",
+            "jaText": "えへへ、ありがとうございます！一口食べたら実家の味がしました。"
+          },
+          {
+            "option": "B",
+            "promptText": "Show me the choreography hook for your new single—right here!",
+            "replyText": "Ehh?! Right here?! Okay—one, two, sparkle!",
+            "voiceFile": "D13_C1_B.mp3",
+            "jaText": "えっ！？今ここでですか！？はいっ、ワン・ツー・スパークル！"
+          },
+          {
+            "option": "C",
+            "promptText": "Try pitching your idol group to a skeptical salaryman in 15 seconds.",
+            "replyText": "Give me one chorus and I'll turn Monday into Friday night!",
+            "voiceFile": "D13_C1_C.mp3",
+            "jaText": "1コーラス歌えば、月曜の夜も金曜の夜に変えてみせます！"
+          },
+          {
+            "option": "D",
+            "promptText": "Rule one of pacing: hydrate between tables so you don't crash.",
+            "replyText": "Water breaks count as pro strategy? Yes, sir!",
+            "voiceFile": "D13_C1_D.mp3",
+            "jaText": "お水休憩もプロの戦略なんですか？はいっ、了解です！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You've been carrying your mom, your partner, and your dream all at once.",
+            "replyText": "...I was so scared if I slowed down, everyone depending on me would fall behind.",
+            "voiceFile": "D13_C2_A.mp3",
+            "jaText": "…私が立ち止まったら、支えてくれてるみんなまで倒れちゃう気がして怖かったんです。"
+          },
+          {
+            "option": "B",
+            "promptText": "When Rio heals up, your duo's going to blow the doors off!",
+            "replyText": "Yes! We promised we'd sell out a real venue together!",
+            "voiceFile": "D13_C2_B.mp3",
+            "jaText": "はい！いつか本物のライブ会場を満員にしようって約束したんです！"
+          },
+          {
+            "option": "C",
+            "promptText": "Your mom raised a fighter—just remember to let yourself rest.",
+            "replyText": "Promise I won't skip meal breaks anymore!",
+            "voiceFile": "D13_C2_C.mp3",
+            "jaText": "もう絶対にご飯休憩をサボらないって約束します！"
+          },
+          {
+            "option": "D",
+            "promptText": "Did Rio ever lecture you for working too many shifts?",
+            "replyText": "Every single day! She threatens to hide my heels!",
+            "voiceFile": "D13_C2_D.mp3",
+            "jaText": "毎日です！ヒールを隠すぞって脅してくるんですよ！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Show me that unstoppable idol spark—and tag out whenever you need!",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "You don't have to perform for me, Koharu. Sit down and breathe.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Turn that quick idol banter on VIPs instead of burning yourself out.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Smart table pacing beats six-day marathons every time.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Koharu",
+      "text": "Thank you, Manager. Nobody's told me it's okay to rest in months!",
+      "voiceFile": "D13_Reaction.mp3",
+      "jaText": "ありがとうございます、マネージャー。休んでいいよって言われたの、何ヶ月ぶりだろう！"
+    }
+  },
+  {
+    "dateId": "D14",
+    "headliner": "Koharu",
+    "title": "Empty Recording Booth",
+    "clips": [
+      "D14_Clip1.mp4",
+      "D14_Clip2.mp4",
+      "D14_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Koharu",
+        "text": "Testing, testing... Can you hear me through the glass? Kanzaki always told me to pitch higher and act dumber so the older guys felt smarter.",
+        "voiceFile": "D14_B1.mp3",
+        "jaText": "あーあー、テステス…ガラス越しに聞こえますか？神崎はいつも、年上のお客さんが賢く見えるように高い声でバカっぽく話せって言ってました。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Koharu",
+        "text": "The mastering invoice came in this morning. Even with Rio walking again, our indie label dropped us because we missed ten thousand streams.",
+        "voiceFile": "D14_B2.mp3",
+        "jaText": "今朝マスタリングの請求書が届いたんです。リオは歩けるようになったけど、再生数が1万回に届かなくてインディーズレーベルから契約を切られちゃいました。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Koharu",
+        "text": "Sometimes I wonder if I'm chasing a dream that's too expensive for someone from my family... Maybe I should just quit singing.",
+        "voiceFile": "D14_B3.mp3",
+        "jaText": "時々思うんです…うちの家庭には高すぎる夢を追いかけてるのかなって。もう歌うの、やめたほうがいいのかもしれません。"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Your natural voice sounds clearer—don't fake it for anyone.",
+            "replyText": "Really? You're the first person who said that.",
+            "voiceFile": "D14_C1_A.mp3",
+            "jaText": "本当ですか？そんなふうに言ってくれたの、マネージャーが初めてです。"
+          },
+          {
+            "option": "B",
+            "promptText": "Sing it at full volume—bring that real idol power!",
+            "replyText": "Watch me blow the glass out of this booth!",
+            "voiceFile": "D14_C1_B.mp3",
+            "jaText": "このブースのガラスが震えるくらい歌い上げてみせます！"
+          },
+          {
+            "option": "C",
+            "promptText": "Banter with the mic like it's an MC segment between songs.",
+            "replyText": "Alright Tokyo, who's ready to order the good champagne?!",
+            "voiceFile": "D14_C1_C.mp3",
+            "jaText": "さあ東京のみなさん、最高級シャンパンのご注文はいかがですか〜！？"
+          },
+          {
+            "option": "D",
+            "promptText": "Control your breath support—same trick saves stamina on the floor.",
+            "replyText": "Smart! Less running around, cleaner pours!",
+            "voiceFile": "D14_C1_D.mp3",
+            "jaText": "賢いですね！無駄な動きが減って、サーブも綺麗になります！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Labels chase numbers—real fans remember how your music made them feel.",
+            "replyText": "M-Maybe I wrote this chorus for someone who gave me a second chance...",
+            "voiceFile": "D14_C2_A.mp3",
+            "jaText": "も、もしかしたら…もう一度チャンスをくれた人のために書いたサビかもしれません…"
+          },
+          {
+            "option": "B",
+            "promptText": "We'll pack your live showcase with Club Velvet regulars!",
+            "replyText": "No way—you'd really bring the whole club?!",
+            "voiceFile": "D14_C2_B.mp3",
+            "jaText": "うそっ、本当にスタッフみんなを連れてきてくれるんですか！？"
+          },
+          {
+            "option": "C",
+            "promptText": "Turn that rejection into your sharpest stage banter!",
+            "replyText": "Haha, 'Dropped by our label, picked up by Tokyo's best club!'",
+            "voiceFile": "D14_C2_C.mp3",
+            "jaText": "あはは、『レーベルに切られて、東京一のお店に拾われました！』ですね！"
+          },
+          {
+            "option": "D",
+            "promptText": "Let's tighten your floor rotation so you earn the mastering fee faster.",
+            "replyText": "Cleaner shifts, faster album—deal!",
+            "voiceFile": "D14_C2_D.mp3",
+            "jaText": "スマートなシフトでアルバム完成も早まる…決まりです！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Never quit! Bring that exact idol fire to our club and own both stages!",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Your lyrics are too honest to lock in a drawer—keep singing.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Make every guest at your table your newest fan with sharp charm.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Protect your voice and pacing—smart pros last longest.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Koharu",
+      "text": "Okay! I'll blow the roof off the next Showtime—and finish our album!",
+      "voiceFile": "D14_Reaction.mp3",
+      "jaText": "はいっ！次のショータイムで会場を沸かせて、アルバムも絶対に完成させます！"
+    }
+  },
+  {
+    "dateId": "D15",
+    "headliner": "Koharu",
+    "title": "Rooftop Under the Billboards",
+    "clips": [
+      "D15_Clip1.mp4",
+      "D15_Clip2.mp4",
+      "D15_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Koharu",
+        "text": "Guess what?! Rio got cleared for live choreography next month, and I finally bought my mom a front-row ticket—and told her to quit her second shift!",
+        "voiceFile": "D15_B1.mp3",
+        "jaText": "聞いてください！リオが来月からダンスの許可が出たんです！それでママにも最前列のチケットを買って、夜勤の掛け持ちをやめてって伝えました！"
+      },
+      {
+        "beat": 2,
+        "speaker": "Koharu",
+        "text": "The next clubs we're fighting aren't basement idols or overworked Ikebukuro hosts—they're Tokyo's top-tier lounges in Shibuya and Ginza.",
+        "voiceFile": "D15_B2.mp3",
+        "jaText": "これから戦う相手は地下アイドルや池袋のホスト店じゃありません。渋谷や銀座の超一流ラウンジなんですよね。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Koharu",
+        "text": "Manager... when Shibuya and Ginza come calling, can an underground idol really keep up?",
+        "voiceFile": "D15_B3.mp3",
+        "jaText": "マネージャー…渋谷や銀座が相手でも、地下アイドルだった私で本当についていけますか？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You earned that night for both of them.",
+            "replyText": "Only because you gave me a shift schedule that lets me sleep!",
+            "voiceFile": "D15_C1_A.mp3",
+            "jaText": "ちゃんと眠れるシフトを組んでくれたマネージャーのおかげです！"
+          },
+          {
+            "option": "B",
+            "promptText": "Full power—let's make your comeback month legendary!",
+            "replyText": "Yes!! Zero regrets, full sparkle!",
+            "voiceFile": "D15_C1_B.mp3",
+            "jaText": "はいっ！！後悔ゼロ、キラキラ全開でいきます！"
+          },
+          {
+            "option": "C",
+            "promptText": "Tell Rio she owes our club a guest appearance!",
+            "replyText": "Haha, she's already asking what dress code you allow!",
+            "voiceFile": "D15_C1_C.mp3",
+            "jaText": "あはは、ママったらもう店のドレスコードを聞いてきてます！"
+          },
+          {
+            "option": "D",
+            "promptText": "Keep your hydration and rest locked in right up to showtime.",
+            "replyText": "Ice, water, warm-up—memorized!",
+            "voiceFile": "D15_C1_D.mp3",
+            "jaText": "氷、お水、発声練習…完璧に覚えました！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Whenever you're tired, tag out to Standby. A real manager protects his star.",
+            "replyText": "Promise I'll tell you next time. Thank you for having my back.",
+            "voiceFile": "D15_C2_A.mp3",
+            "jaText": "次は絶対すぐ相談します。背中を支えてくれてありがとうございます。"
+          },
+          {
+            "option": "B",
+            "promptText": "Practice charming a quiet solo guest without raising your voice.",
+            "replyText": "Good evening~ Care to tell me your favorite song?",
+            "voiceFile": "D15_C2_B.mp3",
+            "jaText": "こんばんは〜！お好きな曲を教えていただけますか？"
+          },
+          {
+            "option": "C",
+            "promptText": "Drill VIP drink orders so you never second-guess a tray.",
+            "replyText": "Ice, coaster, menu, warm towel—locked in!",
+            "voiceFile": "D15_C2_C.mp3",
+            "jaText": "氷、コースター、メニュー、おしぼり…しっかり頭に入れました！"
+          },
+          {
+            "option": "D",
+            "promptText": "Use that rooftop wind—aim straight for the biggest spotlight!",
+            "replyText": "Right at the top!",
+            "voiceFile": "D15_C2_D.mp3",
+            "jaText": "一番高い頂点まで行きます！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You're going to own that studio—and tonight, the whole floor is your stage!",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Stand right beside me—you're never carrying this alone again.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Keep their egos spinning with bright, effortless banter.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Match that idol smile with flawless VIP service.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Koharu",
+      "text": "Full power, zero regrets—let's conquer Tokyo, Manager!",
+      "voiceFile": "D15_Reaction.mp3",
+      "jaText": "全力全開、後悔ゼロ！東京の頂点を獲りに行きましょう、マネージャー！"
+    }
+  },
+  {
+    "dateId": "D16",
+    "headliner": "Chika",
+    "title": "Minimalist Shibuya Coffee Counter",
+    "clips": [
+      "D16_Clip1.mp4",
+      "D16_Clip2.mp4",
+      "D16_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Chika",
+        "text": "Single-origin pour-over, zero sugar, served at 68 degrees. Efficiency is attractive, Kurosawa. Your table turnover improved 14% after Katsushika, though your upsell timing is still sloppy.",
+        "voiceFile": "D16_B1.mp3",
+        "jaText": "シングルオリジンのハンドドリップ、無糖、68度抽出。効率の良さは魅力的ですね、黒沢さん。葛飾以降、テーブル回転率は14%向上しましたが、追加注文のタイミングがまだ甘いです。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Chika",
+        "text": "My father kept a ledger for every yen he ever spent—even his own hospital bills before his memory started slipping. I work nightlife to pay for his care home in Osaka.",
+        "voiceFile": "D16_B2.mp3",
+        "jaText": "父は記憶が曖昧になる前まで、自分の入院費さえ1円単位で帳簿につけていました。私が夜の世界で働くのは、大阪の介護施設の費用を払うためです。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Chika",
+        "text": "Don't expect warm loyalty speeches from me, Manager. People lie when it suits them—margins, check sizes, and dwell time never do.",
+        "voiceFile": "D16_B3.mp3",
+        "jaText": "私に温かい忠誠心のスピーチなんて期待しないでください、マネージャー。人は都合が悪くなれば嘘をつきますが、利益率と客単価と滞在時間は嘘をつきませんから。"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Debate me—why is a 10% tip margin better than a loyal regular?",
+            "replyText": "Fascinating—you actually understand lifetime guest value.",
+            "voiceFile": "D16_C1_A.mp3",
+            "jaText": "興味深いですね…顧客生涯価値を本当に理解していらっしゃる。"
+          },
+          {
+            "option": "B",
+            "promptText": "How do you spot what a VIP wants before he opens his mouth?",
+            "replyText": "Watch the cufflinks and the way he holds a menu. Simple.",
+            "voiceFile": "D16_C1_B.mp3",
+            "jaText": "カフスボタンとメニューの持ち方を見れば一目瞭然です。"
+          },
+          {
+            "option": "C",
+            "promptText": "Put the tablet down for five minutes and just look at me.",
+            "replyText": "...Unfair variable, Kurosawa. You're throwing off my focus.",
+            "voiceFile": "D16_C1_C.mp3",
+            "jaText": "…計算外の変数ですね、黒沢さん。集中力が乱れます。"
+          },
+          {
+            "option": "D",
+            "promptText": "Ditch the spreadsheets—let's crash a loud live-music bar!",
+            "replyText": "Loud?! Fine—purely for field research into impulse spending.",
+            "voiceFile": "D16_C1_D.mp3",
+            "jaText": "賑やかですか？…まあ、衝動買いの行動観察ということでお付き合いします。"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You're carrying your father's care quietly while running half our floor.",
+            "replyText": "...Someone had to balance his books when his memory stopped.",
+            "voiceFile": "D16_C2_A.mp3",
+            "jaText": "…父の記憶が止まったあと、誰かが帳簿を合わせなければなりませんでしたから。"
+          },
+          {
+            "option": "B",
+            "promptText": "No wonder you treat every table like an equation.",
+            "replyText": "Equations don't break promises, Manager.",
+            "voiceFile": "D16_C2_B.mp3",
+            "jaText": "数式は約束を裏切りません、マネージャー。"
+          },
+          {
+            "option": "C",
+            "promptText": "Your precision is the backbone of our VIP rotation.",
+            "replyText": "Good. Then pay me what that precision is worth.",
+            "voiceFile": "D16_C2_C.mp3",
+            "jaText": "結構です。ではその精度に見合う報酬をお支払いください。"
+          },
+          {
+            "option": "D",
+            "promptText": "When we take Shinjuku, you won't have to worry about a single bill.",
+            "replyText": "Big talk—now let's see the numbers match it.",
+            "voiceFile": "D16_C2_D.mp3",
+            "jaText": "大きな口を叩きますね。数字で証明してもらいましょう。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Keep that razor-sharp mind locked on our VIPs—out-think every rival!",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Your concierge instincts are unmatched—run our floor playbook.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "You don't have to protect yourself from me, Chika.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Trade the tablet for one real smile when Showtime hits tonight.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Chika",
+      "text": "Keep your numbers clean, Kurosawa, and maybe I'll stick around.",
+      "voiceFile": "D16_Reaction.mp3",
+      "jaText": "帳簿を綺麗に保てるなら、黒沢さん…しばらくここに残ってあげてもいいですよ。"
+    }
+  },
+  {
+    "dateId": "D17",
+    "headliner": "Chika",
+    "title": "Late-Night Bookstore in Center-Gai",
+    "clips": [
+      "D17_Clip1.mp4",
+      "D17_Clip2.mp4",
+      "D17_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Chika",
+        "text": "I used to read three hospitality journals a week at my Osaka hotel. Memorized four hundred regulars' wine preferences by heart. A five-star concierge doesn't quit because of long hours.",
+        "voiceFile": "D17_B1.mp3",
+        "jaText": "大阪のホテル時代は週に3冊はホスピタリティ誌を読んでいました。常連400人のワインの好みも暗記していましたし、五つ星コンシェルジュは長時間労働くらいでは辞めません。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Chika",
+        "text": "A rookie girl on my desk made a minor booking error. My director swore he just wanted my private guest-notes file to smooth things over—then used it to blackmail the VIP and scapegoat that innocent girl's career.",
+        "voiceFile": "D17_B2.mp3",
+        "jaText": "フロントの新人が小さな予約ミスをしたとき、支配人は丸く収めるためだと言って私の顧客ノートを借り出し…その情報でVIPを脅迫し、その子に罪を着せて潰したんです。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Chika",
+        "text": "Last time I handed a boss my notes, he ruined an innocent girl. Why should I trust you with my real playbook?",
+        "voiceFile": "D17_B3.mp3",
+        "jaText": "前の上司にノートを渡したとき、罪のない後輩の人生が壊されました。あなたに私の本当のノウハウを預けても大丈夫な理由はなんです？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You read executives like an open book—teach me your sharpest conversational trap.",
+            "replyText": "Ask them what they're proudest of—then listen to them sell themselves.",
+            "voiceFile": "D17_C1_A.mp3",
+            "jaText": "一番誇りに思っていることを尋ねて、あとは聞き役に徹するだけです。"
+          },
+          {
+            "option": "B",
+            "promptText": "Map out our 8-girl rotation like a hotel floor plan.",
+            "replyText": "Four openers, two closers, two floaters—zero bottlenecks.",
+            "voiceFile": "D17_C1_B.mp3",
+            "jaText": "オープニング4名、クロージング2名、フリー2名…これで渋滞はゼロです。"
+          },
+          {
+            "option": "C",
+            "promptText": "Then why did you walk away from a five-star career?",
+            "replyText": "...Because someone I trusted turned my work into a weapon.",
+            "voiceFile": "D17_C1_C.mp3",
+            "jaText": "…信じていた人間に、私の仕事を凶器に変えられたからです。"
+          },
+          {
+            "option": "D",
+            "promptText": "What's the most chaotic impulsive thing you've ever done?",
+            "replyText": "Quitting Club Mirage mid-shift just to join yours.",
+            "voiceFile": "D17_C1_D.mp3",
+            "jaText": "シフトの途中でミラージュを辞めて、あなたの店に移ったことでしょうか。"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "That wasn't your fault, Chika—you trusted the wrong boss.",
+            "replyText": "...Maybe. Still, I swore I'd never hand anyone my trust again.",
+            "voiceFile": "D17_C2_A.mp3",
+            "jaText": "…そうかもしれません。それでも、二度と誰にも預けないと誓ったんです。"
+          },
+          {
+            "option": "B",
+            "promptText": "I'll never ask you to cover for dirty tricks on my floor.",
+            "replyText": "Good. One clean ledger is all I ask for.",
+            "voiceFile": "D17_C2_B.mp3",
+            "jaText": "結構です。潔白な帳簿が一つあれば十分ですから。"
+          },
+          {
+            "option": "C",
+            "promptText": "Hope that director's hotel tanked after you left.",
+            "replyText": "Lost two Michelin stars the next spring. Karma has decent margins.",
+            "voiceFile": "D17_C2_C.mp3",
+            "jaText": "翌年の春、ミシュランの星を2つ落としました。因果応報の利回りは優秀ですね。"
+          },
+          {
+            "option": "D",
+            "promptText": "Let's build a club where rookies never get thrown under the bus!",
+            "replyText": "Now that's a business model I can get behind.",
+            "voiceFile": "D17_C2_D.mp3",
+            "jaText": "それなら私も乗れるビジネスモデルです。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Because we out-talk and out-plan rivals together—test me.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Even a strategist is allowed to trust someone again, Chika.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Keep your notes in your own hands—I only need your sharp eyes.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Come watch our team back each other up tonight!",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Chika",
+      "text": "...Maybe I already started trusting you, the night I gave you my notes.",
+      "voiceFile": "D17_Reaction.mp3",
+      "jaText": "…あの夜、あなたにノートを渡したときから、もう信頼し始めていたのかもしれません。"
+    }
+  },
+  {
+    "dateId": "D18",
+    "headliner": "Chika",
+    "title": "Overlooking Shibuya Crossing",
+    "clips": [
+      "D18_Clip1.mp4",
+      "D18_Clip2.mp4",
+      "D18_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Chika",
+        "text": "I took the morning Shinkansen to see my father. Even though he didn't recognize my badge, he asked if I was finally working for someone honest.",
+        "voiceFile": "D18_B1.mp3",
+        "jaText": "朝一番の新幹線で父に会ってきました。私の名札はわからなくても、今度こそ誠実な人のもとで働いているのかと聞いてきましたよ。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Chika",
+        "text": "Shinjuku, Akasaka, and Ginza don't play by polite hotel rules. They poach staff, plant fake reviews, and bury newcomers in debt.",
+        "voiceFile": "D18_B2.mp3",
+        "jaText": "新宿や赤坂、銀座は上品なホテルのルールでは動きません。引き抜きにステマレビュー、新参者を借金漬けにして潰しにかかります。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Chika",
+        "text": "When things get ugly up there, what's our actual edge against Ginza?",
+        "voiceFile": "D18_B3.mp3",
+        "jaText": "向こうが汚い手を使ってきたとき、銀座に対する私たちの本当の強みはなんですか？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "What did you tell him?",
+            "replyText": "I told him the jury's still out... though the numbers look promising.",
+            "voiceFile": "D18_C1_A.mp3",
+            "jaText": "まだ審査中だと答えました…もっとも、数字は有望だと付け加えましたが。"
+          },
+          {
+            "option": "B",
+            "promptText": "Next time bring him a bottle from Club Velvet!",
+            "replyText": "Careful—he'll audit your wine margins first.",
+            "voiceFile": "D18_C1_B.mp3",
+            "jaText": "お気をつけください。父はまずワインの利益率を監査しますよ。"
+          },
+          {
+            "option": "C",
+            "promptText": "He raised one sharp daughter.",
+            "replyText": "Naturally. Flattery won't lower my commission, though.",
+            "voiceFile": "D18_C1_C.mp3",
+            "jaText": "当然です。お世辞を言われても私の歩合は下げませんよ。"
+          },
+          {
+            "option": "D",
+            "promptText": "Let's make sure his care home never lacks a single yen.",
+            "replyText": "Agreed. Clean revenue, zero shortcuts.",
+            "voiceFile": "D18_C1_D.mp3",
+            "jaText": "同感です。クリーンな売上、近道は一切なし。"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Nobody out-talks you when you're locked in—turn their egos into our revenue.",
+            "replyText": "Copy that, Manager. Watch me work.",
+            "voiceFile": "D18_C2_A.mp3",
+            "jaText": "了解しました、マネージャー。お手並みをご覧ください。"
+          },
+          {
+            "option": "B",
+            "promptText": "I won't ever use your ledger against you—we're true partners.",
+            "replyText": "Partners. Funny... I actually like how that sounds.",
+            "voiceFile": "D18_C2_B.mp3",
+            "jaText": "パートナー…不思議ですね、その響きは嫌いじゃありません。"
+          },
+          {
+            "option": "C",
+            "promptText": "Fine-tune your champagne upsell sequence for high rollers.",
+            "replyText": "Timing the second bottle at peak mood—locked in.",
+            "voiceFile": "D18_C2_C.mp3",
+            "jaText": "一番盛り上がる瞬間に2本目を提案する…計算通りです。"
+          },
+          {
+            "option": "D",
+            "promptText": "Sounds like your kind of puzzle—let's wreck their projections!",
+            "replyText": "Only if you keep up with my pace.",
+            "voiceFile": "D18_C2_D.mp3",
+            "jaText": "私のペースについてこられるなら、ですが。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You running the VIP tables with surgical wit—nobody beats you.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Trust between a manager and his ace—money can't buy that.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Flawless bottle pacing and zero wasted rotations.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "When Showtime hits, trade that poker face for a real smile.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Chika",
+      "text": "Then let's go break their spreadsheets, Partner.",
+      "voiceFile": "D18_Reaction.mp3",
+      "jaText": "では銀座の計算表を叩き潰しに行きましょう、パートナー。"
+    }
+  },
+  {
+    "dateId": "D19",
+    "headliner": "Kanae",
+    "title": "Quiet Shinjuku Classical Café",
+    "clips": [
+      "D19_Clip1.mp4",
+      "D19_Clip2.mp4",
+      "D19_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Kanae",
+        "text": "Do you hear the cello phrasing in the third measure? My father used to tap his wooden ruler on our Matsumoto violin workbench in time with this exact recording.",
+        "voiceFile": "D19_B1.mp3",
+        "jaText": "3小節目のチェロのフレーズ、聴こえますか？松本のバイオリン工房で、父がこの録音に合わせて木の定規でよく拍子を取っていたんです。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Kanae",
+        "text": "I had my acceptance letter to the Vienna conservatory framed on my wall. Then Dad suffered a stroke at the workbench, and hospital debt nearly closed our shop—so I walked into Kabukicho to keep my little sister Aya in school.",
+        "voiceFile": "D19_B2.mp3",
+        "jaText": "ウィーン音楽院の合格通知を壁に飾っていたんです。でも父が工房で倒れて入院費が重なり、妹の彩を学校に通わせるために歌舞伎町へ入りました。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Kanae",
+        "text": "When I hold a champagne glass instead of a violin bow, I feel like I'm betraying every teacher who believed in me.",
+        "voiceFile": "D19_B3.mp3",
+        "jaText": "弓の代わりにシャンパングラスを持つたび、私を信じてくれた先生たちを裏切っているような気持ちになります。"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Play a soft phrase for me someday—just for yourself and your dad.",
+            "replyText": "You actually listen with your heart, Manager...",
+            "voiceFile": "D19_C1_A.mp3",
+            "jaText": "マネージャーは本当に心で聴いてくださるんですね…"
+          },
+          {
+            "option": "B",
+            "promptText": "Tell me the wildest backstage gossip from your conservatory days.",
+            "replyText": "Oh my—once our conductor forgot which symphony we were playing!",
+            "voiceFile": "D19_C1_B.mp3",
+            "jaText": "まあ、昔コンダクターが演奏する交響曲を間違えたこともありましたわ！"
+          },
+          {
+            "option": "C",
+            "promptText": "Notice how a great violinist paces a room—it's identical to VIP table flow.",
+            "replyText": "Tempo, crescendo, pause... I never thought of hospitality as music.",
+            "voiceFile": "D19_C1_C.mp3",
+            "jaText": "テンポにクレッシェンド、そして休符…接客を音楽だなんて考えたこともありませんでした。"
+          },
+          {
+            "option": "D",
+            "promptText": "Ever tried playing a fast jazz riff at full tempo?",
+            "replyText": "Fast jazz?! My fingers are tingling just thinking about it!",
+            "voiceFile": "D19_C1_D.mp3",
+            "jaText": "テンポの速いジャズですか！？想像しただけで指先がうずきます！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Giving up Vienna for your sister takes immense love.",
+            "replyText": "I'd choose Aya's future a hundred times over—even if it hurt.",
+            "voiceFile": "D19_C2_A.mp3",
+            "jaText": "何度やり直しても、私は彩の未来を選びます。たとえ傷ついても。"
+          },
+          {
+            "option": "B",
+            "promptText": "Aya must look up to you more than anyone.",
+            "replyText": "She still calls me every Sunday to play her new etudes over the phone.",
+            "voiceFile": "D19_C2_B.mp3",
+            "jaText": "今でも毎週日曜に電話をくれて、新しい練習曲を聴かせてくれるんです。"
+          },
+          {
+            "option": "C",
+            "promptText": "Did she ever tease you about your fancy emerald gowns?",
+            "replyText": "She asked if I look like a concert soloist—I let her think I do.",
+            "voiceFile": "D19_C2_C.mp3",
+            "jaText": "コンサートソリストみたい？って聞かれて…否定できませんでした。"
+          },
+          {
+            "option": "D",
+            "promptText": "Someday we'll get you back on a real concert stage too!",
+            "replyText": "Haha—don't tease my heart like that, Renji.",
+            "voiceFile": "D19_C2_D.mp3",
+            "jaText": "ふふ…そんなふうに心を揺さぶらないでください、蓮二さん。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You heal lonely people with warmth—that's music in its own way.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Channel that conservatory discipline into flawless VIP pacing.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Surprise stiff VIPs with that sharp backstage wit of yours.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Let loose tonight and play the floor at allegro tempo!",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Kanae",
+      "text": "Thank you for remembering who I am, Manager.",
+      "voiceFile": "D19_Reaction.mp3",
+      "jaText": "私が何者か、覚えていてくださってありがとうございます、マネージャー。"
+    }
+  },
+  {
+    "dateId": "D20",
+    "headliner": "Kanae",
+    "title": "Instrument Repair Workshop",
+    "clips": [
+      "D20_Clip1.mp4",
+      "D20_Clip2.mp4",
+      "D20_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Kanae",
+        "text": "The luthier here apprenticed under my grandfather. He lets me borrow a practice room whenever my hands ache for real strings—and Dad can finally walk to his workbench for an hour a day now.",
+        "voiceFile": "D20_B1.mp3",
+        "jaText": "ここの職人さんは祖父の弟子なんです。指が弦を恋しがるときは練習室を貸してくれますし、父も今では1日1時間工房に立てるようになりました。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Kanae",
+        "text": "At Saeki's club in Kabukicho, he mocked my 'stiff conservatory manners' every night—until he saw how much lonely executives tipped just to sit in peace with someone gentle.",
+        "voiceFile": "D20_B2.mp3",
+        "jaText": "歌舞伎町の冴木の店では、毎晩『お堅い音大仕込み』ってバカにされました。でも寂しい重役たちが、静かに寄り添うだけで大金を弾むのを見て態度が変わったんです。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Kanae",
+        "text": "Everything I endured under Saeki was for Aya's future. Now that she's safe, I'm finally asking myself what I want.",
+        "voiceFile": "D20_B3.mp3",
+        "jaText": "冴木のもとで耐えたのはすべて彩のためでした。彩が安心できた今、初めて自分がどうしたいのか考えています。"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Your family's workshop is going to survive because of you.",
+            "replyText": "And best of all... Aya starts music university next month.",
+            "voiceFile": "D20_C1_A.mp3",
+            "jaText": "そして何より…来月から彩が音楽大学に進学するんです。"
+          },
+          {
+            "option": "B",
+            "promptText": "Look at the varnish work—you've got a craftsman's eye too.",
+            "replyText": "Smooth and unhurried—just like a clean bow change.",
+            "voiceFile": "D20_C1_B.mp3",
+            "jaText": "滑らかで急がず…綺麗なボーイングの返しのようにですね。"
+          },
+          {
+            "option": "C",
+            "promptText": "Ever try charming an arrogant music producer in three sentences?",
+            "replyText": "Compliment his taste gently—then steer the whole table my way.",
+            "voiceFile": "D20_C1_C.mp3",
+            "jaText": "お相手のお好みをそっと褒めて、席全体の空気をこちらに引き寄せます。"
+          },
+          {
+            "option": "D",
+            "promptText": "Bring that exact passion when the party tables cheer tonight!",
+            "replyText": "Allegro con fuoco! I'll keep up!",
+            "voiceFile": "D20_C1_D.mp3",
+            "jaText": "アレグロ・コン・フオーコ！しっかりついていきます！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You're not a museum piece on display—you're family at Club Velvet.",
+            "replyText": "You gave me a place where I don't have to hide either half of myself.",
+            "voiceFile": "D20_C2_A.mp3",
+            "jaText": "音楽の私も、フロアの私も、どちらも隠さなくていい場所をくださいました。"
+          },
+          {
+            "option": "B",
+            "promptText": "Practice polite, poised refills so no rude VIP interrupts your flow.",
+            "replyText": "Graceful and unhurried—thank you, Renji.",
+            "voiceFile": "D20_C2_B.mp3",
+            "jaText": "優雅に、そして急がず…ありがとうございます、蓮二さん。"
+          },
+          {
+            "option": "C",
+            "promptText": "Next time someone mocks classical poise, roast them politely.",
+            "replyText": "Oh, I've learned a few barbed compliments under your roof!",
+            "voiceFile": "D20_C2_C.mp3",
+            "jaText": "あら、あなたのお店で少しだけ気の利いた皮肉も覚えましたよ！"
+          },
+          {
+            "option": "D",
+            "promptText": "Tonight, turn the tempo up during Showtime!",
+            "replyText": "Yes—let's make the whole room sing!",
+            "voiceFile": "D20_C2_D.mp3",
+            "jaText": "はい！フロア全体を美しい音色で満たしましょう！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You bring warmth to people who forgot what it feels like to be heard.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Refine our VIP lounge service into an art form.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Out-charm Tokyo's sharpest critics with effortless poise.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Play your heart out on our floor—no holding back!",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Kanae",
+      "text": "I finally want to stay—not out of debt, but for us.",
+      "voiceFile": "D20_Reaction.mp3",
+      "jaText": "借金のためではなく、私たちのために…私はここに残りたいです。"
+    }
+  },
+  {
+    "dateId": "D21",
+    "headliner": "Kanae",
+    "title": "Moonlit Park Bench",
+    "clips": [
+      "D21_Clip1.mp4",
+      "D21_Clip2.mp4",
+      "D21_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Kanae",
+        "text": "Aya invited me to sit front-row at her spring chamber recital. She even wrote 'for my hero sister' on the program.",
+        "voiceFile": "D21_B1.mp3",
+        "jaText": "彩が春の室内楽演奏会の最前列に招待してくれたんです。プログラムに『憧れの姉へ』って書いてくれて。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Kanae",
+        "text": "Soon we'll be walking straight into Ginza—the very ward that judges everyone by pedigree and price tag.",
+        "voiceFile": "D21_B2.mp3",
+        "jaText": "もうすぐ銀座へ乗り込むんですね。家柄と値段ですべてを測る、あの街へ。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Kanae",
+        "text": "Do you think someone from my world really belongs in Ginza's spotlight beside you?",
+        "voiceFile": "D21_B3.mp3",
+        "jaText": "私のような世界から来た人間が、本当にあなたの隣で銀座のスポットライトを浴びていいのでしょうか？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Bring your own violin out more often—stop hiding that gift.",
+            "replyText": "Maybe... if I stop feeling ashamed of where I earned her tuition.",
+            "voiceFile": "D21_C1_A.mp3",
+            "jaText": "ええ…学費を稼いだ場所を恥じるのをやめられたら、きっと。"
+          },
+          {
+            "option": "B",
+            "promptText": "I'd love to hear you play an encore after Ginza!",
+            "replyText": "Careful—I might hold you to that promise!",
+            "voiceFile": "D21_C1_B.mp3",
+            "jaText": "お気をつけください、そのお約束を本気にしてしまいますよ！"
+          },
+          {
+            "option": "C",
+            "promptText": "Aya's going to make the whole family proud.",
+            "replyText": "Both of us are finally standing tall.",
+            "voiceFile": "D21_C1_C.mp3",
+            "jaText": "私たち二人とも、ようやく胸を張って立てますね。"
+          },
+          {
+            "option": "D",
+            "promptText": "Wait—did she ask if you're bringing a date to the front row?",
+            "replyText": "M-Manager! You're teasing me on purpose!",
+            "voiceFile": "D21_C1_D.mp3",
+            "jaText": "ま、マネージャー！わざとからかっていますね！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Pedigree means nothing compared to genuine grace.",
+            "replyText": "Then I'll hold my head high beside you.",
+            "voiceFile": "D21_C2_A.mp3",
+            "jaText": "なら、あなたの隣で堂々と顔を上げて立ちます。"
+          },
+          {
+            "option": "B",
+            "promptText": "Drill high-speed glass handoffs so nobody catches us slipping.",
+            "replyText": "Graceful even at double tempo!",
+            "voiceFile": "D21_C2_B.mp3",
+            "jaText": "倍のテンポでも優雅さを忘れません！"
+          },
+          {
+            "option": "C",
+            "promptText": "Keep a witty reply ready for snooty regulars.",
+            "replyText": "Oh, I have a few sharp ones saved up now.",
+            "voiceFile": "D21_C2_C.mp3",
+            "jaText": "あら、切れ味の良い切り返しもいくつか用意してありますわ。"
+          },
+          {
+            "option": "D",
+            "promptText": "Give me one fearless Showtime cheer tonight!",
+            "replyText": "Count on me—I won't hold back a single note!",
+            "voiceFile": "D21_C2_D.mp3",
+            "jaText": "お任せください。一音たりとも妥協しません！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Nightlife doesn't erase your music, Kanae—it's another stage where you heal people.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Your poise sets the bar for every VIP booth in Ginza.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Out-class those snobs with quiet, cutting elegance.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Light up that stage like a sold-out encore!",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Kanae",
+      "text": "Then let me play my finest encore for Club Velvet, Manager.",
+      "voiceFile": "D21_Reaction.mp3",
+      "jaText": "ではクラブ・ベルベットのために、最高のアンコールを奏でさせてください、マネージャー。"
+    }
+  },
+  {
+    "dateId": "D22",
+    "headliner": "Mirai",
+    "title": "Midnight Streetwear Pop-Up in Roppongi",
+    "clips": [
+      "D22_Clip1.mp4",
+      "D22_Clip2.mp4",
+      "D22_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Mirai",
+        "text": "Okay, hold up—don't touch that jacket unless you want three influencers live-streaming your suit, Manager. Half this crowd only knows my handle—skip two uploads and they forget I exist.",
+        "voiceFile": "D22_B1.mp3",
+        "jaText": "ちょっと待って、そのジャケット触んないで！配信中のインフルエンサー3人に撮られちゃうよ、マネージャー。この辺の客は私のアカウント名しか知らないし、2日投稿サボったら即忘れられる世界なんだよね。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Mirai",
+        "text": "I grew up bouncing between tiny Chiba apartments and foster care where nobody remembered my name at school. Building 400K followers felt like proving I existed—until three brands stiffed my invoices and rent doubled.",
+        "voiceFile": "D22_B2.mp3",
+        "jaText": "千葉の狭いアパートと児童養護施設を転々として育って、学校でも名前すら覚えてもらえなかった。フォロワー40万人増やして存在証明した気になったのに、3社にギャラ飛ばれて家賃も倍になってさ。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Mirai",
+        "text": "Ten thousand likes last night, zero calls this morning. That's Roppongi for you—what makes your club any different?",
+        "voiceFile": "D22_B3.mp3",
+        "jaText": "昨夜いいね1万件ついて、今朝の着信ゼロ。それが六本木ってやつ。ねえ、あなたのお店は他と何が違うの？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Walk in like you own the block—light up the room in real life!",
+            "replyText": "Hah! Okay, now you're speaking my language—no filter needed!",
+            "voiceFile": "D22_C1_A.mp3",
+            "jaText": "ははっ！いいね、ストレートで分かりやすい！フィルター要らずじゃん！"
+          },
+          {
+            "option": "B",
+            "promptText": "Style an outfit for a shy mega-rich founder who hates standing out.",
+            "replyText": "Matte navy silk, clean watch, zero logos. Instant confidence.",
+            "voiceFile": "D22_C1_B.mp3",
+            "jaText": "マットなネイビーシルクにシンプルな時計、ロゴなし。秒でキマるよ。"
+          },
+          {
+            "option": "C",
+            "promptText": "Drop the influencer script and tell me what you hate about Roppongi.",
+            "replyText": "Oof, direct hit! Pull up a chair—I've got a whole list.",
+            "voiceFile": "D22_C1_C.mp3",
+            "jaText": "うわ、核心突くじゃん！椅子持ってきて、語りたいこと山ほどあるんだ。"
+          },
+          {
+            "option": "D",
+            "promptText": "You don't have to trend every night to matter here, Mirai.",
+            "replyText": "...Whoa. Nobody in Roppongi's ever said that to me.",
+            "voiceFile": "D22_C1_D.mp3",
+            "jaText": "…マジ？六本木でそんなこと言ってくれたの、あんたが初めてだよ。"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "So you're saving every yen from the floor for your own real-world shop.",
+            "replyText": "Real walls, real keys—something nobody can shadowban.",
+            "voiceFile": "D22_C2_A.mp3",
+            "jaText": "本物の壁に、本物の鍵…誰にもシャドウバンされない居場所か。"
+          },
+          {
+            "option": "B",
+            "promptText": "Nobody's letting you become invisible on my watch.",
+            "replyText": "Tch... stop talking like that, you're gonna ruin my eyeliner.",
+            "voiceFile": "D22_C2_B.mp3",
+            "jaText": "ちっ…そんなこと言わないでよ、アイライン崩れるじゃん。"
+          },
+          {
+            "option": "C",
+            "promptText": "Let's turn those deadbeat brand execs into cautionary tales at the bar.",
+            "replyText": "Oh, I name-drop their cheapness every chance I get!",
+            "voiceFile": "D22_C2_C.mp3",
+            "jaText": "もちろん！あのケチっぷりはチャンスがあれば毎回バラしてるよ！"
+          },
+          {
+            "option": "D",
+            "promptText": "That hustle is going to carry you straight to your own label!",
+            "replyText": "Count on it, Manager!",
+            "voiceFile": "D22_C2_D.mp3",
+            "jaText": "任せてよ、マネージャー！"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Live crowds remember how you made them feel—set the floor on fire!",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "Clean pay, steady VIP tables, and zero fake promises.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Wait till you roast our stiffest regulars—you'll love it here.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Because when you log off, you've got a real crew waiting.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Mirai",
+      "text": "Alright, Manager—let's see what Club Velvet's got!",
+      "voiceFile": "D22_Reaction.mp3",
+      "jaText": "よし、マネージャー！クラブ・ベルベットの実力、見せてもらおうじゃん！"
+    }
+  },
+  {
+    "dateId": "D23",
+    "headliner": "Mirai",
+    "title": "Skydeck Overlooking Tokyo Tower",
+    "clips": [
+      "D23_Clip1.mp4",
+      "D23_Clip2.mp4",
+      "D23_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Mirai",
+        "text": "Look down there—that little side street off Azabu. Someday my own clothing rack sits in that storefront window. Every VIP bottle I close gets me halfway closer to the lease deposit.",
+        "voiceFile": "D23_B1.mp3",
+        "jaText": "ほらあそこ見て、麻布の裏通り。いつかあのショーウィンドウに自分のブランドの服を並べるんだ。VIPのボトルを1本落とすたび、店舗の敷金に半分近づく感じ。"
+      },
+      {
+        "beat": 2,
+        "speaker": "Mirai",
+        "text": "My birthday was two weeks ago. Four thousand comments on my reel, and not a single person called my actual phone.",
+        "voiceFile": "D23_B2.mp3",
+        "jaText": "2週間前が誕生日だったんだよね。リールには4千件コメントついたのに、スマホに直電くれた人はゼロだった。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Mirai",
+        "text": "Everyone wants the sparkling aesthetic, Renji—nobody wants the tired girl holding the ring light.",
+        "voiceFile": "D23_B3.mp3",
+        "jaText": "みんなキラキラした映えだけは欲しがるんだよね、蓮二。リングライトの裏で疲れ切ってる女の子なんて誰も見ちゃいない。"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Let's design a Champagne Showtime entrance that steals every eye in the room!",
+            "replyText": "Gold sparklers, fur drop, spotlight—let's break the room!",
+            "voiceFile": "D23_C1_A.mp3",
+            "jaText": "ゴールド花火にファーショール、スポットライト全開！フロアぶち上げよう！"
+          },
+          {
+            "option": "B",
+            "promptText": "Walk me through your high-roller bottle upsell.",
+            "replyText": "Read the ego first, pitch the rare bottle second. Clockwork.",
+            "voiceFile": "D23_C1_B.mp3",
+            "jaText": "まず相手のプライドを読んで、次にレアボトルを差し込む。完璧な時計仕掛けね。"
+          },
+          {
+            "option": "C",
+            "promptText": "Roast my charcoal suit—what would you change?",
+            "replyText": "Keep the crimson tie, ditch the stiffness—actually, it kinda works.",
+            "voiceFile": "D23_C1_C.mp3",
+            "jaText": "赤いネクタイはそのままで、肩の力だけ抜いて…うん、結構イケてるじゃん。"
+          },
+          {
+            "option": "D",
+            "promptText": "You're going to build something nobody can ever take away from you.",
+            "replyText": "Hope so, Renji... hope so.",
+            "voiceFile": "D23_C1_D.mp3",
+            "jaText": "だといいね、蓮二…ほんと、そう願うよ。"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "If the followers vanished tomorrow, you'd still have a home—and a real friend—at our club.",
+            "replyText": "Tch... stop making me tear up in waterproof eyeliner!",
+            "voiceFile": "D23_C2_A.mp3",
+            "jaText": "ちっ…ウォータープルーフのアイライン試すみたいなこと言わないでよ！"
+          },
+          {
+            "option": "B",
+            "promptText": "Next birthday, we're shutting down the VIP lounge for you!",
+            "replyText": "Don't joke—I'm holding you to an open bar!",
+            "voiceFile": "D23_C2_B.mp3",
+            "jaText": "冗談でも言質取ったからね、飲み放題よろしく！"
+          },
+          {
+            "option": "C",
+            "promptText": "Four thousand strangers can't pour you a drink after a rough shift.",
+            "replyText": "Facts. Real presence beats pixels.",
+            "voiceFile": "D23_C2_C.mp3",
+            "jaText": "ほんとそれ。画面の数字よりリアルな存在感だよね。"
+          },
+          {
+            "option": "D",
+            "promptText": "Wait—didn't you even tell the girls so they'd roast you with cake?",
+            "replyText": "Didn't want to look needy—guess I blew that excuse now.",
+            "voiceFile": "D23_C2_D.mp3",
+            "jaText": "必死に見られたくなかっただけなのに…言い訳バレちゃったね。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Show up tired, loud, or messy—we want the real Mirai on our floor!",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "You don't have to perform for us—just be yourself.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Keep that razor-sharp Roppongi instinct working for your own future.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Trade the ring light for real banter with guests who actually listen.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Mirai",
+      "text": "Okay, okay—you win, Manager. No more hiding behind a screen!",
+      "voiceFile": "D23_Reaction.mp3",
+      "jaText": "はいはい、マネージャーの勝ち！もう画面の後ろに隠れるのはおしまい！"
+    }
+  },
+  {
+    "dateId": "D24",
+    "headliner": "Mirai",
+    "title": "Backstage Styling Mirror",
+    "clips": [
+      "D24_Clip1.mp4",
+      "D24_Clip2.mp4",
+      "D24_Clip3.mp4"
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "speaker": "Mirai",
+        "text": "Yo, Manager—check it! Signed the preliminary deposit for my Azabu studio space this morning. Real keys, real walls—built out of a club that finally paid me what I'm worth.",
+        "voiceFile": "D24_B1.mp3",
+        "jaText": "よっ、マネージャー！見てこれ！今朝、麻布のアトリエの仮契約にサインしてきた！本物の鍵と本物の壁…ちゃんと私を評価してくれたお店のおかげだよ！"
+      },
+      {
+        "beat": 2,
+        "speaker": "Mirai",
+        "text": "Ginza's old-money crowd looks down on flashy girls from Roppongi and Chiba rentals. Sometimes I wonder if I'm just a neon gimmick.",
+        "voiceFile": "D24_B2.mp3",
+        "jaText": "銀座の老舗連中って、六本木や千葉上がりの派手な子を見下すんだよね。私ってただのネオン映えするイロモノなのかなって思うこともある。"
+      },
+      {
+        "beat": 3,
+        "speaker": "Mirai",
+        "text": "Think my street style really plays at the very top, Manager?",
+        "voiceFile": "D24_B3.mp3",
+        "jaText": "ねえマネージャー、私のストリートスタイルって本当にトップでも通用するかな？"
+      }
+    ],
+    "choices": [
+      {
+        "choice": 1,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "You built that out of thin air—proud of you, Mirai!",
+            "replyText": "Couldn't have done it without a manager who backed me.",
+            "voiceFile": "D24_C1_A.mp3",
+            "jaText": "背中を押してくれたマネージャーがいなきゃ無理だったよ。"
+          },
+          {
+            "option": "B",
+            "promptText": "First launch party is at Club Velvet—open champagne!",
+            "replyText": "Done! Wait till you see the custom jackets!",
+            "voiceFile": "D24_C1_B.mp3",
+            "jaText": "決まり！特注ジャケット楽しみにしててよ！"
+          },
+          {
+            "option": "C",
+            "promptText": "Wait—are you designing a custom suit for me or what?",
+            "replyText": "Tailored charcoal with crimson lining—maybe if you survive Ginza!",
+            "voiceFile": "D24_C1_C.mp3",
+            "jaText": "チャコールのテーラードに裏地はクリムゾン…銀座を生き残れたら作ってあげる！"
+          },
+          {
+            "option": "D",
+            "promptText": "Lock in your VIP bottle sequence so tonight hits every bonus.",
+            "replyText": "Every pour on beat, zero wasted seconds!",
+            "voiceFile": "D24_C1_D.mp3",
+            "jaText": "ビートに合わせて一滴も無駄にせず注ぎ切るよ！"
+          }
+        ]
+      },
+      {
+        "choice": 2,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Algorithms fade—live crowds remember how you made them feel!",
+            "replyText": "Watch me turn Ginza's stiffest VIPs into my loudest fans!",
+            "voiceFile": "D24_C2_A.mp3",
+            "jaText": "銀座で一番お堅いVIPたちを、私の一番のファンに変えてみせるから見てて！"
+          },
+          {
+            "option": "B",
+            "promptText": "Save one quiet toast at the end of the night just for us.",
+            "replyText": "Deal. Top shelf, no cameras, just us.",
+            "voiceFile": "D24_C2_B.mp3",
+            "jaText": "乗った！最上段のボトル、カメラなし、私たちだけでね。"
+          },
+          {
+            "option": "C",
+            "promptText": "Trade sharp comebacks with those tech founders until they fold.",
+            "replyText": "Oh, they're not ready for me tonight.",
+            "voiceFile": "D24_C2_C.mp3",
+            "jaText": "あはっ、今夜の私を受け止める準備なんて向こうにはできてないよ。"
+          },
+          {
+            "option": "D",
+            "promptText": "Your Styling Suite eye is sharper than any Ginza boutique.",
+            "replyText": "True—I dress half their wives' favorite influencers anyway.",
+            "voiceFile": "D24_C2_D.mp3",
+            "jaText": "実際、向こうの奥さんたちが推してるインフルエンサーの半分は私が衣装組んでるしね。"
+          }
+        ]
+      },
+      {
+        "choice": 3,
+        "options": [
+          {
+            "option": "A",
+            "promptText": "Set the whole floor on fire tonight—make Ginza chase YOUR trend!",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "B",
+            "promptText": "You belong at the top—right beside me.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "C",
+            "promptText": "Make them laugh, spend big, and beg for your table.",
+            "replyText": "",
+            "voiceFile": ""
+          },
+          {
+            "option": "D",
+            "promptText": "Pair that bold style with flawless VIP pacing.",
+            "replyText": "",
+            "voiceFile": ""
+          }
+        ]
+      }
+    ],
+    "reaction": {
+      "speaker": "Mirai",
+      "text": "No cameras, no filters—just us taking the crown tonight!",
+      "voiceFile": "D24_Reaction.mp3",
+      "jaText": "カメラもフィルターもなし！今夜、私たちが王冠を奪いに行こう！"
+    }
+  }
+]

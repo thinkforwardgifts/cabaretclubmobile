@@ -17,21 +17,9 @@ namespace CabaretClub.UI
 
         private void Update()
         {
-            if (gameManager == null || barRoot == null) return;
-
-            bool hasValidRival = ClubGameManager.IsValidRival(gameManager.activeRival);
-            bool show = gameManager.isShiftRunning && !gameManager.isClosingShift && hasValidRival;
-            if (barRoot.activeSelf != show) barRoot.SetActive(show);
-            if (!show) return;
-
-            int target = Mathf.Max(1, gameManager.activeRival.targetRevenue);
-            int yours = gameManager.totalShiftRevenue;
-
-            if (vsSlider != null)
-                vsSlider.value = Mathf.Clamp01((float)yours / (yours + target));
-
-            if (vsLabel != null)
-                vsLabel.text = $"YOU ¥{yours:N0}  VS  {gameManager.activeRival.clubName} ¥{target:N0}";
+            // ShiftHudUI renders the unified single-row Top-Center Boss Battle HUD to the right of the timer pill.
+            if (barRoot != null && barRoot.activeSelf)
+                barRoot.SetActive(false);
         }
     }
 }

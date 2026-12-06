@@ -466,14 +466,15 @@ namespace CabaretClub.Floor
         }
 
         /// <summary>
-        /// Applies per-hostess signature 3D dress & hair color via MaterialPropertyBlock (works on VRoid .glb sub-materials).
+        /// Applies per-hostess signature 3D dress, hair & uniform skin color via MaterialPropertyBlock (works on VRoid .glb sub-materials).
         /// </summary>
-        public void ApplyHostessLook(Color dressColor, Color hairColor)
+        public void ApplyHostessLook(Color dressColor, Color hairColor, Color? skinColor = null)
         {
             if (suitMpb == null) suitMpb = new MaterialPropertyBlock();
             Color dressTint = Color.Lerp(Color.white, dressColor, usesBespokeModel ? 0.92f : 0.65f);
             Color accentTint = Color.Lerp(Color.black, dressColor, 0.72f);
             Color hairTint  = Color.Lerp(Color.white, hairColor, usesBespokeModel ? 0.85f : 0.42f);
+            bool hasSkinTint = skinColor.HasValue && skinColor.Value != Color.white;
             foreach (var r in GetComponentsInChildren<Renderer>(true))
             {
                 string rn = r.name.ToLower();
@@ -482,6 +483,19 @@ namespace CabaretClub.Floor
                 {
                     if (mats[mi] == null) continue;
                     string mn = mats[mi].name.ToLower();
+
+                    bool isSkinMat = mn.Contains("bodyskin") || mn.Contains("face_00_skin");
+                    if (isSkinMat)
+                    {
+                        if (hasSkinTint)
+                        {
+                            r.GetPropertyBlock(suitMpb, mi);
+                            suitMpb.SetColor(BaseColorPropId, skinColor.Value);
+                            r.SetPropertyBlock(suitMpb, mi);
+                        }
+                        continue;
+                    }
+
                     if (mn.Contains("skin") || mn.Contains("face") || mn.Contains("eye") || mn.Contains("lash")
                         || mn.Contains("pearl") || mn.Contains("silver") || mn.Contains("gold") || mn.Contains("ruby")
                         || mn.Contains("glasses") || mn.Contains("juban") || mn.Contains("shoemat") || mn.Contains("buckle"))

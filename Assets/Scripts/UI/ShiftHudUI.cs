@@ -65,6 +65,177 @@ namespace CabaretClub.UI
 
         private static Sprite s_starburstSprite;
         private static Sprite s_glintSprite;
+        private static Sprite s_gearSprite;
+        private static Sprite s_roundedPillSprite;
+        private static Sprite s_roundedBorderSprite;
+
+        private static Sprite GetRoundedPillSprite()
+        {
+            if (s_roundedPillSprite != null) return s_roundedPillSprite;
+            const int sz = 64;
+            const float rad = 22f;
+            var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            var px = new Color[sz * sz];
+            for (int y = 0; y < sz; y++)
+            {
+                for (int x = 0; x < sz; x++)
+                {
+                    float dx = Mathf.Max(0f, Mathf.Abs(x - (sz - 1) * 0.5f) - ((sz - 1) * 0.5f - rad));
+                    float dy = Mathf.Max(0f, Mathf.Abs(y - (sz - 1) * 0.5f) - ((sz - 1) * 0.5f - rad));
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = Mathf.Clamp01((rad - d) * 1.6f);
+                    px[y * sz + x] = new Color(1f, 1f, 1f, a);
+                }
+            }
+            tex.SetPixels(px);
+            tex.Apply(false, true);
+            s_roundedPillSprite = Sprite.Create(tex, new Rect(0, 0, sz, sz), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(24f, 24f, 24f, 24f));
+            return s_roundedPillSprite;
+        }
+
+        private static Sprite GetRoundedBorderSprite()
+        {
+            if (s_roundedBorderSprite != null) return s_roundedBorderSprite;
+            const int sz = 64;
+            const float rad = 22f;
+            const float thickness = 2.2f;
+            var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            var px = new Color[sz * sz];
+            for (int y = 0; y < sz; y++)
+            {
+                for (int x = 0; x < sz; x++)
+                {
+                    float dx = Mathf.Max(0f, Mathf.Abs(x - (sz - 1) * 0.5f) - ((sz - 1) * 0.5f - rad));
+                    float dy = Mathf.Max(0f, Mathf.Abs(y - (sz - 1) * 0.5f) - ((sz - 1) * 0.5f - rad));
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    float outer = Mathf.Clamp01((rad - d) * 1.6f);
+                    float inner = Mathf.Clamp01(((rad - thickness) - d) * 1.6f);
+                    float a = Mathf.Clamp01(outer - inner);
+                    px[y * sz + x] = new Color(1f, 1f, 1f, a);
+                }
+            }
+            tex.SetPixels(px);
+            tex.Apply(false, true);
+            s_roundedBorderSprite = Sprite.Create(tex, new Rect(0, 0, sz, sz), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(24f, 24f, 24f, 24f));
+            return s_roundedBorderSprite;
+        }
+
+        private static void ApplyRoundedPill(Image img, Color fillColor, Color? borderColor = null)
+        {
+            if (img == null) return;
+            img.sprite = GetRoundedPillSprite();
+            img.type = Image.Type.Sliced;
+            img.pixelsPerUnitMultiplier = 1f;
+            img.color = fillColor;
+            if (borderColor.HasValue)
+            {
+                var existing = img.transform.Find("PillBorder");
+                Image bImg;
+                if (existing == null)
+                {
+                    var bRt = CreateUIObject(img.transform, "PillBorder", Vector2.zero, Vector2.one);
+                    bImg = bRt.gameObject.AddComponent<Image>();
+                    bImg.raycastTarget = false;
+                }
+                else
+                {
+                    bImg = existing.GetComponent<Image>();
+                }
+                bImg.sprite = GetRoundedBorderSprite();
+                bImg.type = Image.Type.Sliced;
+                bImg.pixelsPerUnitMultiplier = 1f;
+                bImg.color = borderColor.Value;
+            }
+        }
+        private static Sprite GetGearSprite()
+        {
+            if (s_gearSprite != null) return s_gearSprite;
+            const int sz = 64;
+            var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            float half = (sz - 1) * 0.5f;
+            var px = new Color[sz * sz];
+            for (int y = 0; y < sz; y++)
+            {
+                for (int x = 0; x < sz; x++)
+                {
+                    float dx = (x - half) / half;
+                    float dy = (y - half) / half;
+                    float r = Mathf.Sqrt(dx * dx + dy * dy);
+                    float ang = Mathf.Atan2(dy, dx);
+                    // 8 gear teeth
+                    float toothWave = Mathf.Cos(ang * 8f);
+                    float outerR = 0.68f + 0.16f * Mathf.Clamp01(toothWave * 2.5f);
+                    float innerHole = 0.28f;
+                    float ringMask = Mathf.Clamp01((outerR - r) * 18f) * Mathf.Clamp01((r - innerHole) * 18f);
+                    px[y * sz + x] = new Color(1f, 1f, 1f, ringMask);
+                }
+            }
+            tex.SetPixels(px);
+            tex.Apply(false, true);
+            s_gearSprite = Sprite.Create(tex, new Rect(0, 0, sz, sz), new Vector2(0.5f, 0.5f), 100f);
+            return s_gearSprite;
+        }
+
+        public void RefreshHudLayoutForQA(bool showBoss)
+        {
+            var ruleTr = transform.Find("StandbyRule");
+            if (ruleTr != null) standbyRuleObj = ruleTr.gameObject;
+            EnsurecabaretDualFeverSubBar();
+            BuildFeverButtonEmblem();
+            ApplyTypographyAndTightBoxes();
+            CreatePauseHudButton();
+            PositionTimerAndBossSingleRow(showBoss);
+            if (shiftTimerText != null)
+                shiftTimerText.text = "<color=#FFE878><b><mspace=0.60em>00:55</mspace></b></color>";
+            if (moneyText != null)
+                moneyText.text = "420,000";
+            if (standbyCountText != null)
+                standbyCountText.text = "Standby  <color=#FFE878><b><mspace=0.60em>4 / 8</mspace></b></color>";
+            if (feverBar != null) feverBar.value = 0.68f;
+            if (feverSubBar != null) feverSubBar.value = 0.68f;
+            if (feverLevelText != null) feverLevelText.text = "Lv.2";
+            if (showBoss)
+            {
+                if (bossHudRoot == null && gameManager != null)
+                {
+                    var prevRival = gameManager.activeRival;
+                    var prevRun = gameManager.isShiftRunning;
+                    int prevRev = gameManager.totalShiftRevenue;
+                    int prevRivalRev = gameManager.rivalLiveRevenue;
+                    float prevAtk = gameManager.rivalAttackGauge;
+                    gameManager.isShiftRunning = true;
+                    gameManager.totalShiftRevenue = 420000;
+                    gameManager.rivalLiveRevenue = 310000;
+                    gameManager.rivalAttackGauge = 42f;
+                    gameManager.activeRival = new RivalLeagueData { id = "r10", clubName = "Club Crescent", targetRevenue = 500000 };
+                    UpdateBossBattleHud();
+                    gameManager.activeRival = prevRival;
+                    gameManager.isShiftRunning = prevRun;
+                    gameManager.totalShiftRevenue = prevRev;
+                    gameManager.rivalLiveRevenue = prevRivalRev;
+                    gameManager.rivalAttackGauge = prevAtk;
+                }
+                if (bossHudRoot != null) bossHudRoot.SetActive(true);
+            }
+            else if (bossHudRoot != null)
+            {
+                bossHudRoot.SetActive(false);
+            }
+        }
+
+        private RectTransform timerPillBgRt;
 
         private void Start()
         {
@@ -176,46 +347,103 @@ namespace CabaretClub.UI
 
         private void ApplyTypographyAndTightBoxes()
         {
-            ConfigureHudText(standbyCountText, 26f, 20f);
-            ConfigureHudText(shiftTimerText, 28f, 21f);
-            ConfigureHudText(moneyText, 30f, 22f);
-            ConfigureHudText(feverLevelText, 22f, 15f);
+            ConfigureHudText(standbyCountText, 21f, 15f);
+            if (standbyCountText != null && standbyCountText.TryGetComponent<RectTransform>(out var sbRt))
+            {
+                sbRt.anchorMin = new Vector2(0.012f, 0.16f);
+                sbRt.anchorMax = new Vector2(0.135f, 0.86f);
+                sbRt.offsetMin = Vector2.zero; sbRt.offsetMax = Vector2.zero;
+                standbyCountText.alignment = TextAlignmentOptions.Center;
+                EnsureStandbyPillBackdrop();
+            }
+            if (standbyRuleObj != null) standbyRuleObj.SetActive(false);
 
-            var chargesLbl = transform.Find("ChargesLbl")?.GetComponent<TMP_Text>();
-            ConfigureHudText(chargesLbl, 23f, 18f);
-            if (chargesLbl != null) chargesLbl.color = new Color(0.94f, 0.90f, 0.80f, 0.92f);
+            ConfigureHudText(shiftTimerText, 25f, 18f);
+            EnsureTimerPillBackdrop();
+            PositionTimerAndBossSingleRow(false);
+
+            ConfigureHudText(moneyText, 28f, 20f);
+            ConfigureHudText(feverLevelText, 20f, 14f);
+
+            var chargesLbl = transform.Find("ChargesLbl");
+            if (chargesLbl != null) chargesLbl.gameObject.SetActive(false);
 
             if (transform.Find("ChargesBox") is RectTransform cbRt)
             {
-                cbRt.anchorMin = new Vector2(0.765f, 0.20f);
-                cbRt.anchorMax = new Vector2(0.985f, 0.86f);
+                cbRt.anchorMin = new Vector2(0.720f, 0.16f);
+                cbRt.anchorMax = new Vector2(0.930f, 0.86f);
                 cbRt.offsetMin = Vector2.zero; cbRt.offsetMax = Vector2.zero;
                 if (cbRt.TryGetComponent<Image>(out var boxImg))
-                {
-                    var goldSp = Resources.Load<Sprite>("UI/Cabaret_BubbleGold");
-                    if (goldSp != null)
-                    {
-                        boxImg.sprite = goldSp;
-                        boxImg.type = Image.Type.Sliced;
-                        boxImg.pixelsPerUnitMultiplier = 1f;
-                        boxImg.color = new Color(1f, 0.96f, 0.84f, 0.96f);
-                    }
-                }
+                    ApplyRoundedPill(boxImg, new Color(0.18f, 0.12f, 0.04f, 0.92f), new Color(0.98f, 0.80f, 0.24f, 0.92f));
                 var yenBadge = cbRt.Find("YenBadge");
                 if (yenBadge != null)
                 {
                     if (yenBadge.TryGetComponent<Image>(out var ybImg))
-                        ybImg.color = new Color(0.98f, 0.80f, 0.22f, 1f);
+                        ApplyRoundedPill(ybImg, new Color(0.98f, 0.80f, 0.22f, 1f));
                     var yenSym = yenBadge.Find("YenSym")?.GetComponent<TMP_Text>();
-                    ConfigureHudText(yenSym, 22f, 16f);
+                    ConfigureHudText(yenSym, 20f, 14f);
                     if (yenSym != null) yenSym.color = new Color(0.14f, 0.08f, 0.01f, 1f);
                 }
             }
 
             if (feverMainLbl != null)
-                ConfigureHudText(feverMainLbl, 25f, 16f);
+                ConfigureHudText(feverMainLbl, 21f, 14f);
             if (feverTierLbl != null)
-                ConfigureHudText(feverTierLbl, 16f, 11f);
+                ConfigureHudText(feverTierLbl, 14f, 10f);
+        }
+
+        private void EnsureStandbyPillBackdrop()
+        {
+            if (standbyCountText == null) return;
+            var parent = standbyCountText.transform.parent;
+            if (parent == null || parent.Find("StandbyPillBg") != null) return;
+            var pillRt = CreateUIObject(parent, "StandbyPillBg", new Vector2(0.012f, 0.16f), new Vector2(0.135f, 0.86f));
+            pillRt.SetSiblingIndex(standbyCountText.transform.GetSiblingIndex());
+            var img = pillRt.gameObject.AddComponent<Image>();
+            img.raycastTarget = false;
+            ApplyRoundedPill(img, new Color(0.12f, 0.06f, 0.10f, 0.92f), new Color(0.92f, 0.76f, 0.32f, 0.85f));
+        }
+
+        private void EnsureTimerPillBackdrop()
+        {
+            if (shiftTimerText == null) return;
+            var parent = shiftTimerText.transform.parent;
+            if (parent == null) return;
+            var existing = parent.Find("TimerPillBg");
+            if (existing != null)
+            {
+                timerPillBgRt = existing.GetComponent<RectTransform>();
+                if (existing.TryGetComponent<Image>(out var exImg))
+                    ApplyRoundedPill(exImg, new Color(0.12f, 0.06f, 0.10f, 0.92f), new Color(0.92f, 0.76f, 0.32f, 0.88f));
+                return;
+            }
+            timerPillBgRt = CreateUIObject(parent, "TimerPillBg", new Vector2(0.445f, 0.16f), new Vector2(0.555f, 0.86f));
+            timerPillBgRt.SetSiblingIndex(shiftTimerText.transform.GetSiblingIndex());
+            var img = timerPillBgRt.gameObject.AddComponent<Image>();
+            img.raycastTarget = false;
+            ApplyRoundedPill(img, new Color(0.12f, 0.06f, 0.10f, 0.92f), new Color(0.92f, 0.76f, 0.32f, 0.88f));
+        }
+
+        private void PositionTimerAndBossSingleRow(bool bossActive)
+        {
+            Vector2 aMin = bossActive ? new Vector2(0.185f, 0.16f) : new Vector2(0.445f, 0.16f);
+            Vector2 aMax = bossActive ? new Vector2(0.285f, 0.86f) : new Vector2(0.555f, 0.86f);
+            if (timerPillBgRt != null)
+            {
+                timerPillBgRt.anchorMin = aMin;
+                timerPillBgRt.anchorMax = aMax;
+                timerPillBgRt.offsetMin = Vector2.zero; timerPillBgRt.offsetMax = Vector2.zero;
+            }
+            if (shiftTimerText != null && shiftTimerText.TryGetComponent<RectTransform>(out var tRt))
+            {
+                tRt.anchorMin = aMin;
+                tRt.anchorMax = aMax;
+                tRt.offsetMin = Vector2.zero; tRt.offsetMax = Vector2.zero;
+                shiftTimerText.alignment = TextAlignmentOptions.Center;
+            }
+            var timerRule = transform.Find("TimerRule")?.GetComponent<RectTransform>();
+            if (timerRule != null) timerRule.gameObject.SetActive(false);
+            if (shiftTimerBar != null) shiftTimerBar.gameObject.SetActive(false);
         }
 
         private void EnsurecabaretDualFeverSubBar()
@@ -224,23 +452,21 @@ namespace CabaretClub.UI
             var parent = feverBar.transform.parent;
             if (parent == null) return;
 
-            // 1. Sleek smoky backing deck behind the Fever gauge + Lv pill (x: 0.660..0.873, bottom-right)
+            // 1. Rounded smoky backing deck behind the Top-Right Dual SHOWTIME widget (leaves bottom-right 100% open!)
             if (parent.Find("FeverDeckBg") == null)
             {
-                var deckRt = CreateUIObject(parent, "FeverDeckBg", new Vector2(0.660f, -8.88f), new Vector2(0.873f, -7.95f));
+                var deckRt = CreateUIObject(parent, "FeverDeckBg", new Vector2(0.720f, -1.16f), new Vector2(0.988f, -0.08f));
                 deckRt.SetSiblingIndex(feverBar.transform.GetSiblingIndex());
                 var deckImg = deckRt.gameObject.AddComponent<Image>();
-                var bubbleSp = Resources.Load<Sprite>("UI/Cabaret_Bubble") ?? Resources.Load<Sprite>("UI/Studio_HairlineBox");
-                if (bubbleSp != null) { deckImg.sprite = bubbleSp; deckImg.type = Image.Type.Sliced; deckImg.pixelsPerUnitMultiplier = 1f; }
-                deckImg.color = new Color(0.16f, 0.09f, 0.18f, 0.86f);
                 deckImg.raycastTarget = false;
+                ApplyRoundedPill(deckImg, new Color(0.14f, 0.07f, 0.16f, 0.90f), new Color(0.88f, 0.68f, 0.30f, 0.65f));
             }
 
-            // 2. Main 3-tier FeverBar with Lv.1 / Lv.2 segment ticks and sweeping glint
+            // 2. Top bar (feverBar): Showtime Duration Left with Lv.1/Lv.2 ticks + sweeping glint
             if (feverBar.TryGetComponent<RectTransform>(out var fbRt))
             {
-                fbRt.anchorMin = new Vector2(0.672f, -8.27f);
-                fbRt.anchorMax = new Vector2(0.863f, -8.01f);
+                fbRt.anchorMin = new Vector2(0.730f, -0.48f);
+                fbRt.anchorMax = new Vector2(0.882f, -0.18f);
                 fbRt.offsetMin = Vector2.zero; fbRt.offsetMax = Vector2.zero;
             }
             if (feverBar.fillRect != null)
@@ -274,11 +500,11 @@ namespace CabaretClub.UI
                 }
             }
 
-            // 3. Styled slanted Lv.0-Lv.3 badge pill
+            // 3. Styled slanted Lv.0-Lv.3 badge pill (Top-Right)
             if (feverLevelText != null && feverLevelText.TryGetComponent<RectTransform>(out var lvRt))
             {
-                lvRt.anchorMin = new Vector2(0.670f, -8.81f);
-                lvRt.anchorMax = new Vector2(0.722f, -8.33f);
+                lvRt.anchorMin = new Vector2(0.728f, -1.04f);
+                lvRt.anchorMax = new Vector2(0.780f, -0.56f);
                 lvRt.offsetMin = Vector2.zero; lvRt.offsetMax = Vector2.zero;
                 lvRt.localRotation = Quaternion.Euler(0f, 0f, -4f);
                 feverLevelText.alignment = TextAlignmentOptions.Center;
@@ -290,10 +516,8 @@ namespace CabaretClub.UI
                     bRt.SetSiblingIndex(lvRt.GetSiblingIndex());
                     bRt.localRotation = Quaternion.Euler(0f, 0f, -4f);
                     feverLvBgImg = bRt.gameObject.AddComponent<Image>();
-                    var pillSp = Resources.Load<Sprite>("UI/Cabaret_AlertPill") ?? Resources.Load<Sprite>("UI/Cabaret_BubbleGold");
-                    if (pillSp != null) { feverLvBgImg.sprite = pillSp; feverLvBgImg.type = Image.Type.Sliced; feverLvBgImg.pixelsPerUnitMultiplier = 1f; }
-                    feverLvBgImg.color = new Color(0.18f, 0.17f, 0.24f, 0.96f);
                     feverLvBgImg.raycastTarget = false;
+                    ApplyRoundedPill(feverLvBgImg, new Color(0.18f, 0.17f, 0.24f, 0.96f), new Color(0.92f, 0.76f, 0.32f, 0.75f));
                 }
                 else
                 {
@@ -310,12 +534,12 @@ namespace CabaretClub.UI
                 }
                 else
                 {
-                    // Build the authentic Classic Cabaret thin 3-segment Magenta Fever Sub-Bar next to the Lv badge
+                    // Bottom bar: Charge Up with 2, 4, MAX spaced cleanly across the 3 segments (ticks at 0.333f & 0.666f)
                     var subObj = new GameObject("FeverMagentaSubBar", typeof(RectTransform));
                     subObj.transform.SetParent(parent, false);
                     var srt = subObj.GetComponent<RectTransform>();
-                    srt.anchorMin = new Vector2(0.728f, -8.64f);
-                    srt.anchorMax = new Vector2(0.863f, -8.38f);
+                    srt.anchorMin = new Vector2(0.784f, -0.98f);
+                    srt.anchorMax = new Vector2(0.882f, -0.58f);
                     srt.offsetMin = Vector2.zero; srt.offsetMax = Vector2.zero;
 
                     var trackSp = Resources.Load<Sprite>("UI/Studio_GaugeTrack");
@@ -341,6 +565,14 @@ namespace CabaretClub.UI
                         tkImg.raycastTarget = false;
                     }
 
+                    // Individual segment-anchored labels so 2, 4, and MAX align cleanly with the 3 segments
+                    var lbl2 = CabaretMenuChrome.MakeTMP(subObj.transform, "2", 11, Color.white, new Vector2(0.18f, 0f), new Vector2(0.36f, 1f), TextAlignmentOptions.Center);
+                    lbl2.fontStyle = FontStyles.Bold; lbl2.raycastTarget = false;
+                    var lbl4 = CabaretMenuChrome.MakeTMP(subObj.transform, "4", 11, Color.white, new Vector2(0.52f, 0f), new Vector2(0.70f, 1f), TextAlignmentOptions.Center);
+                    lbl4.fontStyle = FontStyles.Bold; lbl4.raycastTarget = false;
+                    var lblMax = CabaretMenuChrome.MakeTMP(subObj.transform, "MAX", 10, Color.white, new Vector2(0.70f, 0f), new Vector2(0.97f, 1f), TextAlignmentOptions.Right);
+                    lblMax.fontStyle = FontStyles.Bold; lblMax.raycastTarget = false;
+
                     feverSubBar = subObj.AddComponent<Slider>();
                     feverSubBar.interactable = false;
                     feverSubBar.fillRect = flrt;
@@ -355,8 +587,8 @@ namespace CabaretClub.UI
             var btnRt = feverButton.GetComponent<RectTransform>();
             var parent = feverButton.transform.parent;
 
-            btnRt.anchorMin = new Vector2(0.878f, -8.84f);
-            btnRt.anchorMax = new Vector2(0.988f, -7.92f);
+            btnRt.anchorMin = new Vector2(0.888f, -1.10f);
+            btnRt.anchorMax = new Vector2(0.985f, -0.14f);
             btnRt.offsetMin = Vector2.zero; btnRt.offsetMax = Vector2.zero;
             btnRt.localRotation = Quaternion.Euler(0f, 0f, -3.5f);
 
@@ -371,15 +603,7 @@ namespace CabaretClub.UI
 
             feverBtnBgImg = feverButton.GetComponent<Image>();
             if (feverBtnBgImg != null)
-            {
-                var bubbleGold = Resources.Load<Sprite>("UI/Cabaret_BubbleGold") ?? Resources.Load<Sprite>("UI/Btn_Gold");
-                if (bubbleGold != null)
-                {
-                    feverBtnBgImg.sprite = bubbleGold;
-                    feverBtnBgImg.type = Image.Type.Sliced;
-                    feverBtnBgImg.pixelsPerUnitMultiplier = 1f;
-                }
-            }
+                ApplyRoundedPill(feverBtnBgImg, new Color(0.20f, 0.13f, 0.26f, 0.96f), new Color(0.98f, 0.80f, 0.32f, 0.90f));
 
             if (feverButton.GetComponent<RectMask2D>() == null)
                 feverButton.gameObject.AddComponent<RectMask2D>();
@@ -388,7 +612,7 @@ namespace CabaretClub.UI
             if (parent != null && parent.Find("FeverBurstHalo") == null)
             {
                 feverBurstHaloRt = CreateUIObject(parent, "FeverBurstHalo",
-                    new Vector2(0.858f, -9.04f), new Vector2(1.008f, -7.72f));
+                    new Vector2(0.868f, -1.28f), new Vector2(1.005f, 0.04f));
                 feverBurstHaloRt.SetSiblingIndex(feverButton.transform.GetSiblingIndex());
                 feverBurstHaloImg = feverBurstHaloRt.gameObject.AddComponent<Image>();
                 feverBurstHaloImg.sprite = GetStarburstSprite();
@@ -603,7 +827,7 @@ namespace CabaretClub.UI
                 if (roundedYen != lastShownYen)
                 {
                     lastShownYen = roundedYen;
-                    moneyText.text = $"{roundedYen:N0}¥";
+                    moneyText.text = $"{roundedYen:N0}";
                 }
                 if (moneyPopTimer > 0f)
                 {
@@ -630,12 +854,12 @@ namespace CabaretClub.UI
                     lastShownSec = key;
                     if (gameManager.isClosingShift)
                     {
-                        shiftTimerText.text = "Time Left  <color=#FFE878><b>CLOSING</b></color>";
+                        shiftTimerText.text = "<color=#FFE878><b>CLOSING</b></color>";
                     }
                     else
                     {
                         string numCol = totalSec <= 20 ? "#FF6E7A" : "#FFE878";
-                        shiftTimerText.text = $"Time Left  <color={numCol}><b><mspace=0.60em>{totalSec / 60:00}:{totalSec % 60:00}</mspace></b></color>";
+                        shiftTimerText.text = $"<color={numCol}><b><mspace=0.60em>{totalSec / 60:00}:{totalSec % 60:00}</mspace></b></color>";
                     }
                 }
             }
@@ -803,7 +1027,7 @@ namespace CabaretClub.UI
                     {
                         feverMainLbl.enableVertexGradient = active || ready;
                         feverMainLbl.color = (active || ready) ? Color.white : new Color(0.84f, 0.80f, 0.94f, 0.95f);
-                        feverMainLbl.text = active ? "CHAMPAGNE" : ready ? "CHAMPAGNE!" : "CHAMPAGNE";
+                        feverMainLbl.text = active ? "SHOWTIME" : ready ? "SHOWTIME!" : "SHOWTIME";
                     }
                     if (feverTierLbl != null)
                     {
@@ -902,12 +1126,25 @@ namespace CabaretClub.UI
         private Image bossRivalFill;
         private TMP_Text bossAttackLabel;
         private Image bossAttackFill;
+        private Image bossPortraitImg;
+        private Image youPortraitImg;
         private GameObject bossAlertGo;
         private TMP_Text bossAlertText;
+
+        private static Sprite LoadBossPortraitSprite(RivalLeagueData rival)
+        {
+            int lvl = 1;
+            if (rival != null && !string.IsNullOrEmpty(rival.id) && rival.id.StartsWith("r") && int.TryParse(rival.id.Substring(1), out int parsed))
+                lvl = Mathf.Clamp(parsed, 1, 10);
+            return Resources.Load<Sprite>($"Portraits/Bosses/boss_{lvl:00}")
+                ?? Resources.Load<Sprite>("Portraits/Bosses/boss_01")
+                ?? Resources.Load<Sprite>("Portraits/Customers/cust_08");
+        }
 
         private void UpdateBossBattleHud()
         {
             bool show = gameManager != null && gameManager.isShiftRunning && gameManager.activeRival != null;
+            PositionTimerAndBossSingleRow(show);
             if (!show)
             {
                 if (bossHudRoot != null && bossHudRoot.activeSelf) bossHudRoot.SetActive(false);
@@ -917,48 +1154,88 @@ namespace CabaretClub.UI
 
             if (bossHudRoot == null)
             {
-                var boxSp = Resources.Load<Sprite>("UI/Studio_HairlineBox");
+                var fillSp = Resources.Load<Sprite>("UI/Studio_GaugeFill");
                 bossHudRoot = new GameObject("BossBattleHud", typeof(RectTransform), typeof(Image));
                 bossHudRoot.transform.SetParent(transform, false);
                 var rt = bossHudRoot.GetComponent<RectTransform>();
-                rt.anchorMin = new Vector2(0.27f, 0.805f); rt.anchorMax = new Vector2(0.73f, 0.900f);
+                rt.anchorMin = new Vector2(0.295f, 0.06f); rt.anchorMax = new Vector2(0.705f, 0.94f);
                 rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
-                var bg = bossHudRoot.GetComponent<Image>();
-                if (boxSp != null) { bg.sprite = boxSp; bg.type = Image.Type.Sliced; bg.color = new Color(0.10f, 0.04f, 0.08f, 0.94f); }
-                else bg.color = new Color(0.10f, 0.04f, 0.08f, 0.94f);
 
-                bossYenLabel = CabaretMenuChrome.MakeTMP(bossHudRoot.transform, "", 13, Color.white,
-                    new Vector2(0.03f, 0.66f), new Vector2(0.97f, 0.96f), TextAlignmentOptions.Center);
-                bossYenLabel.enableAutoSizing = true; bossYenLabel.fontSizeMin = 11f; bossYenLabel.fontSizeMax = 14f;
+                // Rounded solid dark container with crisp gold/magenta border (prevents chandelier bleed-through)
+                var bgImg = bossHudRoot.GetComponent<Image>();
+                bgImg.raycastTarget = false;
+                ApplyRoundedPill(bgImg, new Color(0.06f, 0.02f, 0.06f, 0.94f), new Color(0.95f, 0.72f, 0.34f, 0.95f));
+
+                // Renji (Protagonist) Portrait cleanly framed in a centered square on the left (YOU) side
+                var youFrameRt = CreateUIObject(bossHudRoot.transform, "YouPortraitFrame", new Vector2(0.012f, 0.5f), new Vector2(0.012f, 0.5f));
+                youFrameRt.pivot = new Vector2(0f, 0.5f);
+                youFrameRt.sizeDelta = new Vector2(78f, 78f);
+                var yfImg = youFrameRt.gameObject.AddComponent<Image>();
+                yfImg.raycastTarget = false;
+                ApplyRoundedPill(yfImg, new Color(0.04f, 0.12f, 0.18f, 0.98f), new Color(0.32f, 0.88f, 1.00f, 0.95f));
+                var youPortRt = CreateUIObject(youFrameRt, "YouPortrait", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
+                youPortRt.pivot = new Vector2(0.5f, 0.5f);
+                youPortRt.sizeDelta = new Vector2(66f, 66f);
+                youPortraitImg = youPortRt.gameObject.AddComponent<Image>();
+                youPortraitImg.preserveAspect = true;
+                youPortraitImg.raycastTarget = false;
+                youPortraitImg.sprite = Resources.Load<Sprite>("Portraits/Bosses/renji")
+                                     ?? Resources.Load<Sprite>("Portraits/Customers/cust_01");
+
+                // Boss Portrait Sprite cleanly framed in a centered square on the right (RIVAL BOSS) side
+                var portFrameRt = CreateUIObject(bossHudRoot.transform, "BossPortraitFrame", new Vector2(0.988f, 0.5f), new Vector2(0.988f, 0.5f));
+                portFrameRt.pivot = new Vector2(1f, 0.5f);
+                portFrameRt.sizeDelta = new Vector2(78f, 78f);
+                var pfImg = portFrameRt.gameObject.AddComponent<Image>();
+                pfImg.raycastTarget = false;
+                ApplyRoundedPill(pfImg, new Color(0.14f, 0.04f, 0.10f, 0.98f), new Color(0.98f, 0.30f, 0.56f, 0.95f));
+                var portRt = CreateUIObject(portFrameRt, "BossPortrait", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
+                portRt.pivot = new Vector2(0.5f, 0.5f);
+                portRt.sizeDelta = new Vector2(66f, 66f);
+                bossPortraitImg = portRt.gameObject.AddComponent<Image>();
+                bossPortraitImg.preserveAspect = true;
+                bossPortraitImg.raycastTarget = false;
+
+                bossYenLabel = CabaretMenuChrome.MakeTMP(bossHudRoot.transform, "", 16, Color.white,
+                    new Vector2(0.135f, 0.56f), new Vector2(0.865f, 0.94f), TextAlignmentOptions.Center);
+                bossYenLabel.fontStyle = FontStyles.Bold;
+                bossYenLabel.enableAutoSizing = true; bossYenLabel.fontSizeMin = 12f; bossYenLabel.fontSizeMax = 16f;
 
                 // Yen comparison bar track
                 var yTrack = new GameObject("YenTrack", typeof(RectTransform), typeof(Image));
                 yTrack.transform.SetParent(bossHudRoot.transform, false);
                 var ytrt = yTrack.GetComponent<RectTransform>();
-                ytrt.anchorMin = new Vector2(0.03f, 0.48f); ytrt.anchorMax = new Vector2(0.97f, 0.63f);
+                ytrt.anchorMin = new Vector2(0.135f, 0.36f); ytrt.anchorMax = new Vector2(0.865f, 0.54f);
                 ytrt.offsetMin = Vector2.zero; ytrt.offsetMax = Vector2.zero;
-                yTrack.GetComponent<Image>().color = new Color(0.05f, 0.03f, 0.06f, 0.95f);
+                yTrack.GetComponent<Image>().color = new Color(0.14f, 0.08f, 0.16f, 0.98f);
 
-                bossRivalFill = MakeBarFill(yTrack.transform, "RivalFill", new Color(0.88f, 0.20f, 0.36f, 0.85f));
-                bossYourFill  = MakeBarFill(yTrack.transform, "YourFill",  new Color(0.98f, 0.80f, 0.24f, 0.95f));
+                bossRivalFill = MakeBarFill(yTrack.transform, "RivalFill", new Color(0.96f, 0.22f, 0.48f, 0.95f));
+                bossYourFill  = MakeBarFill(yTrack.transform, "YourFill",  new Color(0.28f, 0.88f, 1.00f, 0.98f));
+                if (fillSp != null)
+                {
+                    bossRivalFill.sprite = fillSp; bossRivalFill.type = Image.Type.Sliced;
+                    bossYourFill.sprite = fillSp; bossYourFill.type = Image.Type.Sliced;
+                }
 
-                bossAttackLabel = CabaretMenuChrome.MakeTMP(bossHudRoot.transform, "", 12, new Color(1f, 0.78f, 0.84f),
-                    new Vector2(0.03f, 0.20f), new Vector2(0.97f, 0.44f), TextAlignmentOptions.Center);
+                // Bright readable sub-status text (Goal + Attack %)
+                bossAttackLabel = CabaretMenuChrome.MakeTMP(bossHudRoot.transform, "", 13, new Color(0.98f, 0.94f, 0.82f),
+                    new Vector2(0.135f, 0.12f), new Vector2(0.865f, 0.36f), TextAlignmentOptions.Center);
+                bossAttackLabel.fontStyle = FontStyles.Bold;
                 bossAttackLabel.enableAutoSizing = true; bossAttackLabel.fontSizeMin = 10f; bossAttackLabel.fontSizeMax = 13f;
 
                 var aTrack = new GameObject("AttackTrack", typeof(RectTransform), typeof(Image));
                 aTrack.transform.SetParent(bossHudRoot.transform, false);
                 var atrt = aTrack.GetComponent<RectTransform>();
-                atrt.anchorMin = new Vector2(0.03f, 0.06f); atrt.anchorMax = new Vector2(0.97f, 0.19f);
+                atrt.anchorMin = new Vector2(0.135f, 0.04f); atrt.anchorMax = new Vector2(0.865f, 0.11f);
                 atrt.offsetMin = Vector2.zero; atrt.offsetMax = Vector2.zero;
-                aTrack.GetComponent<Image>().color = new Color(0.05f, 0.03f, 0.06f, 0.95f);
+                aTrack.GetComponent<Image>().color = new Color(0.10f, 0.05f, 0.12f, 0.98f);
 
-                bossAttackFill = MakeBarFill(aTrack.transform, "AttackFill", new Color(0.32f, 0.82f, 1.00f, 0.95f));
+                bossAttackFill = MakeBarFill(aTrack.transform, "AttackFill", new Color(1.00f, 0.78f, 0.24f, 0.98f));
 
                 bossAlertGo = new GameObject("BossAttackAlert", typeof(RectTransform), typeof(Image));
                 bossAlertGo.transform.SetParent(transform, false);
                 var art = bossAlertGo.GetComponent<RectTransform>();
-                art.anchorMin = new Vector2(0.24f, 0.725f); art.anchorMax = new Vector2(0.76f, 0.795f);
+                art.anchorMin = new Vector2(0.24f, -0.82f); art.anchorMax = new Vector2(0.76f, -0.14f);
                 art.offsetMin = Vector2.zero; art.offsetMax = Vector2.zero;
                 bossAlertGo.GetComponent<Image>().color = new Color(0.55f, 0.08f, 0.22f, 0.94f);
                 bossAlertText = CabaretMenuChrome.MakeTMP(bossAlertGo.transform, "", 15, new Color(1f, 0.94f, 0.80f),
@@ -969,9 +1246,11 @@ namespace CabaretClub.UI
 
             if (!bossHudRoot.activeSelf) bossHudRoot.SetActive(true);
             var rival = gameManager.activeRival;
+            if (bossPortraitImg != null)
+                bossPortraitImg.sprite = LoadBossPortraitSprite(rival);
             float denom = Mathf.Max(1f, Mathf.Max(rival.targetRevenue, Mathf.Max(gameManager.totalShiftRevenue, gameManager.rivalLiveRevenue)));
             if (bossYenLabel != null)
-                bossYenLabel.text = $"<color=#FFD766>YOU: ¥{gameManager.totalShiftRevenue:N0}</color>  vs  <color=#FF6688>{rival.clubName}: ¥{gameManager.rivalLiveRevenue:N0}</color>";
+                bossYenLabel.text = $"<color=#55EEFF>YOU ¥{gameManager.totalShiftRevenue:N0}</color>   <color=#FFD766>VS</color>   <color=#FF4D8D>{rival.clubName.ToUpper()} ¥{gameManager.rivalLiveRevenue:N0}</color>";
             if (bossYourFill != null)
                 bossYourFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(gameManager.totalShiftRevenue / denom), 1f);
             if (bossRivalFill != null)
@@ -979,7 +1258,7 @@ namespace CabaretClub.UI
 
             float atkNorm = Mathf.Clamp01(gameManager.rivalAttackGauge / 100f);
             if (bossAttackLabel != null)
-                bossAttackLabel.text = $"BOSS CHAMPAGNE ATTACK · NEXT KICKS {gameManager.NextBossKickCount} GUESTS ({Mathf.RoundToInt(atkNorm * 100f)}%)";
+                bossAttackLabel.text = $"GOAL ¥{rival.targetRevenue:N0}   ·   RIVAL ATTACK {Mathf.RoundToInt(atkNorm * 100f)}%";
             if (bossAttackFill != null)
             {
                 bossAttackFill.rectTransform.anchorMax = new Vector2(atkNorm, 1f);
@@ -1013,18 +1292,20 @@ namespace CabaretClub.UI
             var pGo = new GameObject("Btn_PauseShift", typeof(RectTransform));
             pGo.transform.SetParent(transform, false);
             var prt = pGo.GetComponent<RectTransform>();
-            prt.anchorMin = new Vector2(0.935f, 0.915f); prt.anchorMax = new Vector2(0.992f, 0.985f);
+            prt.anchorMin = new Vector2(0.938f, 0.16f); prt.anchorMax = new Vector2(0.988f, 0.88f);
             prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
-            var boxSp = Resources.Load<Sprite>("UI/Studio_HairlineBox");
             var pImg = pGo.AddComponent<Image>();
-            if (boxSp != null) { pImg.sprite = boxSp; pImg.type = Image.Type.Sliced; pImg.pixelsPerUnitMultiplier = 1f; pImg.color = Color.white; }
-            else pImg.color = new Color(0.08f, 0.06f, 0.10f, 0.88f);
+            ApplyRoundedPill(pImg, new Color(0.10f, 0.05f, 0.10f, 0.92f), new Color(0.92f, 0.76f, 0.32f, 0.88f));
             var pBtn = pGo.AddComponent<Button>();
             pBtn.targetGraphic = pImg;
             pBtn.onClick.AddListener(PauseMenuUI.OpenOrToggle);
             pGo.AddComponent<StudioButtonPolish>();
-            var pTxt = CabaretMenuChrome.MakeTMP(pGo.transform, "<b>II</b>", 17, new Color(0.99f, 0.95f, 0.84f), Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
-            pTxt.raycastTarget = false;
+            var gearRt = CreateUIObject(pGo.transform, "GearIcon", new Vector2(0.22f, 0.18f), new Vector2(0.78f, 0.82f));
+            var gearImg = gearRt.gameObject.AddComponent<Image>();
+            gearImg.sprite = GetGearSprite();
+            gearImg.preserveAspect = true;
+            gearImg.color = new Color(0.98f, 0.94f, 0.84f, 0.96f);
+            gearImg.raycastTarget = false;
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD

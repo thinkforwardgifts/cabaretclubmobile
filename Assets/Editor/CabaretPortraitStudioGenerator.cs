@@ -66,7 +66,7 @@ namespace CabaretClub.Editor
                 EditorApplication.delayCall += TryAutoGenerateOnce;
                 return;
             }
-            if (File.Exists(StampPath))
+            if (File.Exists(StampPath) || File.Exists("Assets/Resources/Portraits/h1.png"))
                 return;
 
             GenerateAll3DAnimePortraits();
@@ -75,6 +75,11 @@ namespace CabaretClub.Editor
         [MenuItem("CabaretClub/Render 3D Anime Portraits (All Hostesses & Customers)")]
         public static void GenerateAll3DAnimePortraits()
         {
+            if (File.Exists(StampPath) || File.Exists("Assets/Resources/Portraits/h1.png"))
+            {
+                Debug.Log("[CabaretPortraitStudio] Skipping 3D portrait generation — 2D Anime Portraits (.stamp or h1.png) already present.");
+                return;
+            }
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 Debug.LogWarning("[CabaretPortraitStudio] Exit Play Mode first before rendering 3D portraits.");

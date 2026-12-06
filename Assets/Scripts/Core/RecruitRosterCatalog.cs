@@ -19,6 +19,7 @@ namespace CabaretClub.Core
         public string bio;
         public Color fixedDressColor;
         public Color fixedHairColor;
+        public Color fixedSkinColor = Color.white;
         public int sexy, beauty, cute, funny;
         public int talk, party, love, skill;
         public string portraitKey; // Maps cleanly to Resources/Portraits/arch_h01..arch_h40
@@ -41,6 +42,7 @@ namespace CabaretClub.Core
                 if (_recruits == null)
                 {
                     BuildRecruits();
+                    ApplySkinTones();
                     // Unlock all 40 recruits progressively across Regions 1..7 (100% available by start of Level 7).
                     int[] regionBuckets = { 6, 6, 6, 6, 6, 5, 5 };
                     int idx = 0;
@@ -107,7 +109,7 @@ namespace CabaretClub.Core
                 R("r05", "Bessie",       RecruitTier.Bronze, 1, 60,  10000, "Mauve wrap dress, silver waves & gold hoops",          "Warm jazz-lounge cook with big motherly energy.",        new Color(0.62f, 0.22f, 0.40f), new Color(0.78f, 0.78f, 0.82f), 24, 30, 52, 58, 52, 56, 40, 38, "arch_h05"),
                 R("r06", "Fumiko",   RecruitTier.Bronze, 1, 61,  15000, "Charcoal sheath, black ponytail & spectacles",         "Strict former accountant who runs tables by the clock.", new Color(0.24f, 0.25f, 0.29f), new Color(0.08f, 0.08f, 0.10f), 28, 54, 24, 26, 50, 32, 34, 58, "arch_h21"),
                 R("r07", "Clara",      RecruitTier.Bronze, 1, 62,  26000, "Navy tailored sheath, chestnut ponytail & silver chain","No-nonsense paralegal with dry wit.",                   new Color(0.12f, 0.22f, 0.44f), new Color(0.36f, 0.20f, 0.12f), 30, 52, 28, 34, 60, 38, 38, 54, "arch_h22"),
-                R("r08", "Mei-Ling",   RecruitTier.Bronze, 2, 63,  28000, "Ivory tailored sheath, side braid & pearl strand",     "Detail-obsessed tea sommelier with poised posture.",     new Color(0.84f, 0.82f, 0.76f), new Color(0.08f, 0.08f, 0.10f), 28, 42, 58, 46, 44, 54, 60, 40, "arch_h23"),
+                R("r08", "Mei-Ling",   RecruitTier.Bronze, 2, 63,  28000, "Crimson tailored sheath, side braid & pearl strand",   "Detail-obsessed tea sommelier with poised posture.",     new Color(0.58f, 0.08f, 0.14f), new Color(0.08f, 0.08f, 0.10f), 28, 42, 58, 46, 44, 54, 60, 40, "arch_h23"),
                 R("r09", "Ananya",     RecruitTier.Bronze, 2, 64,  30000, "Plum tailored sheath, glasses & gold pendant",         "Bookish strategist who remembers every guest's job.",    new Color(0.46f, 0.14f, 0.40f), new Color(0.08f, 0.08f, 0.10f), 30, 44, 56, 50, 46, 56, 62, 42, "arch_h24"),
                 R("r10", "Eleanor", RecruitTier.Bronze, 2, 64,  32000, "Royal-blue sheath, auburn updo, specs & pearl choker", "Prim literature tutor who warms up over whisky.",      new Color(0.14f, 0.24f, 0.50f), new Color(0.56f, 0.24f, 0.12f), 34, 56, 32, 34, 60, 38, 44, 56, "arch_h25"),
                 R("r11", "Kurumi",    RecruitTier.Bronze, 2, 65,  34000, "Dusty-rose tea dress, chestnut bob & pearl strand",    "Gentle bakery sister with comforting small talk.",       new Color(0.68f, 0.36f, 0.42f), new Color(0.38f, 0.20f, 0.12f), 28, 40, 62, 50, 46, 56, 62, 38, "arch_h36"),
@@ -164,10 +166,37 @@ namespace CabaretClub.Core
             return new RecruitProfile
             {
                 id = id, displayName = name, tier = tier, startLevel = lv, maxStatCap = maxCap, hireCost = scaledCost,
-                outfitSummary = outfit, bio = bio, fixedDressColor = dress, fixedHairColor = hair,
+                outfitSummary = outfit, bio = bio, fixedDressColor = dress, fixedHairColor = hair, fixedSkinColor = Color.white,
                 sexy = sx, beauty = bt, cute = ct, funny = fn,
                 talk = tk, party = pt, love = lvStat, skill = sk, portraitKey = pKey
             };
+        }
+
+        private static void ApplySkinTones()
+        {
+            // Uniform body + face skin tint multipliers (for the 14 non-fair varietals; remaining 26 stay Color.white)
+            var map = new Dictionary<string, Color>
+            {
+                { "r02", new Color(0.88f, 0.77f, 0.69f) }, // Mama D
+                { "r05", new Color(0.77f, 0.63f, 0.54f) }, // Bessie
+                { "r18", new Color(0.94f, 0.85f, 0.79f) }, // Linh
+                { "r37", new Color(0.76f, 0.56f, 0.42f) }, // Camila (warm golden tan)
+                { "r39", new Color(0.80f, 0.60f, 0.46f) }, // Nadia (warm olive tan)
+                { "r33", new Color(0.88f, 0.77f, 0.69f) }, // Isabela
+                { "r35", new Color(0.68f, 0.49f, 0.36f) }, // Simone (rich warm brown)
+                { "r09", new Color(0.71f, 0.51f, 0.37f) }, // Ananya (rich warm brown)
+                { "r21", new Color(0.78f, 0.61f, 0.46f) }, // Kiki (warm light tan)
+                { "r22", new Color(0.74f, 0.57f, 0.41f) }, // Ploy (golden tan)
+                { "r23", new Color(0.61f, 0.43f, 0.30f) }, // Tasha (rich warm brown)
+                { "r24", new Color(0.72f, 0.54f, 0.39f) }, // Yuna-Rae (warm bronze tan)
+                { "r25", new Color(0.70f, 0.52f, 0.38f) }, // Bianca (warm medium tan)
+                { "r15", new Color(0.59f, 0.41f, 0.29f) }, // Amina (rich deep brown)
+            };
+            foreach (var r in _recruits)
+            {
+                if (map.TryGetValue(r.id, out var col))
+                    r.fixedSkinColor = col;
+            }
         }
     }
 }

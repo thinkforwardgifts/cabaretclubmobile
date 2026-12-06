@@ -571,26 +571,27 @@ namespace CabaretClub.Editor
             topScrim.raycastTarget = false;
             var hud = hudObj.AddComponent<ShiftHudUI>();
             hud.gameManager = gm;
-            hud.standbyCountText = CreateText(hudObj.transform, "StandbyLbl", "Standby  8 / 8", 26, new Color(0.98f, 0.95f, 0.90f), new Vector2(0.015f, 0.24f), new Vector2(0.21f, 0.92f));
+            hud.standbyCountText = CreateText(hudObj.transform, "StandbyLbl", "Standby  8 / 8", 22, new Color(0.98f, 0.95f, 0.90f), new Vector2(0.012f, 0.22f), new Vector2(0.135f, 0.90f));
             hud.standbyCountText.alignment = TextAlignmentOptions.Left;
-            CreateGoldRule(hudObj.transform, "StandbyRule", new Vector2(0.015f, 0.14f), new Vector2(0.21f, 0.19f));
-            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "Time Left  03:00", 28, Color.white, new Vector2(0.35f, 0.24f), new Vector2(0.65f, 0.92f));
-            CreateGoldRule(hudObj.transform, "TimerRule", new Vector2(0.37f, 0.14f), new Vector2(0.63f, 0.19f));
-            hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", new Color(0.96f, 0.82f, 0.26f), new Vector2(0.40f, 0.04f), new Vector2(0.60f, 0.10f));
-            var chargesLbl = CreateText(hudObj.transform, "ChargesLbl", "Charges", 23, new Color(0.94f, 0.90f, 0.80f, 0.92f), new Vector2(0.65f, 0.18f), new Vector2(0.755f, 0.90f));
+            CreateGoldRule(hudObj.transform, "StandbyRule", new Vector2(0.012f, 0.12f), new Vector2(0.135f, 0.17f));
+            hud.shiftTimerText = CreateText(hudObj.transform, "TimerText", "03:00", 25, Color.white, new Vector2(0.445f, 0.16f), new Vector2(0.555f, 0.86f));
+            CreateGoldRule(hudObj.transform, "TimerRule", new Vector2(0.445f, 0.10f), new Vector2(0.555f, 0.15f));
+            hud.shiftTimerBar = CreateSlider(hudObj.transform, "TimerBar", new Color(0.96f, 0.82f, 0.26f), new Vector2(0.445f, 0.04f), new Vector2(0.555f, 0.09f));
+            var chargesLbl = CreateText(hudObj.transform, "ChargesLbl", "Charges", 20, new Color(0.94f, 0.90f, 0.80f, 0.92f), new Vector2(0.65f, 0.18f), new Vector2(0.715f, 0.90f));
             chargesLbl.alignment = TextAlignmentOptions.Right;
+            chargesLbl.gameObject.SetActive(false);
             var chargesBox = CreatePanel(hudObj.transform, "ChargesBox", new Color(1f, 0.96f, 0.84f, 0.96f), "UI/Cabaret_BubbleGold");
-            SetAnchors(chargesBox, new Vector2(0.765f, 0.20f), new Vector2(0.985f, 0.86f));
+            SetAnchors(chargesBox, new Vector2(0.720f, 0.18f), new Vector2(0.930f, 0.86f));
             // Authentic Classic Cabaret square gold ¥ badge on left side of Charges box
             var yenBadge = CreatePanel(chargesBox.transform, "YenBadge", new Color(0.98f, 0.80f, 0.22f, 1f), null);
-            SetAnchors(yenBadge, new Vector2(0.03f, 0.16f), new Vector2(0.13f, 0.84f));
-            CreateText(yenBadge.transform, "YenSym", "¥", 22, new Color(0.14f, 0.08f, 0.01f), Vector2.zero, Vector2.one).fontStyle = FontStyles.Bold;
-            hud.moneyText = CreateText(chargesBox.transform, "MoneyText", "0¥", 30, Color.white, new Vector2(0.15f, 0.04f), new Vector2(0.96f, 0.96f));
+            SetAnchors(yenBadge, new Vector2(0.03f, 0.16f), new Vector2(0.14f, 0.84f));
+            CreateText(yenBadge.transform, "YenSym", "¥", 20, new Color(0.14f, 0.08f, 0.01f), Vector2.zero, Vector2.one).fontStyle = FontStyles.Bold;
+            hud.moneyText = CreateText(chargesBox.transform, "MoneyText", "0", 28, Color.white, new Vector2(0.16f, 0.04f), new Vector2(0.96f, 0.96f));
             hud.moneyText.alignment = TextAlignmentOptions.Right;
-            hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.82f, 0.20f), new Vector2(0.672f, -8.27f), new Vector2(0.863f, -8.01f));
-            hud.feverLevelText = CreateText(hudObj.transform, "FeverLv", "Lv.0", 22, new Color(0.76f, 0.80f, 0.92f), new Vector2(0.670f, -8.81f), new Vector2(0.722f, -8.33f));
+            hud.feverBar = CreateSlider(hudObj.transform, "FeverBar", new Color(1f, 0.82f, 0.20f), new Vector2(0.730f, -0.48f), new Vector2(0.882f, -0.18f));
+            hud.feverLevelText = CreateText(hudObj.transform, "FeverLv", "Lv.0", 20, new Color(0.76f, 0.80f, 0.92f), new Vector2(0.728f, -1.04f), new Vector2(0.780f, -0.56f));
             hud.feverLevelText.fontStyle = FontStyles.Bold | FontStyles.Italic;
-            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "CHAMPAGNE", Color.white, new Vector2(0.878f, -8.84f), new Vector2(0.988f, -7.92f), "UI/Cabaret_BubbleGold", 25f);
+            hud.feverButton = CreateButton(hudObj.transform, "FeverBtn", "SHOWTIME", Color.white, new Vector2(0.888f, -1.10f), new Vector2(0.985f, -0.14f), "UI/Cabaret_BubbleGold", 21f);
 
             // FEVER TIME!! Slash Banner (1.8s celebration — slanted Classic Cabaret cut-in ribbon)
             var slashBanner = CreatePanel(canvasObj.transform, "FeverSlashBanner", new Color(0.54f, 0.06f, 0.34f, 0.96f), "UI/Cabaret_BubbleGold");
@@ -601,9 +602,9 @@ namespace CabaretClub.Editor
             slashBanner.SetActive(false);
             hud.feverSlashBanner = slashBanner;
 
-            // Live Rival VS Tug-of-War Bar (Crisp 1px Studio_HairlineBox)
+            // Live Rival VS Tug-of-War Bar (Single-row top center; ShiftHudUI handles live boss HUD)
             var vsObj = CreatePanel(canvasObj.transform, "RivalVsBar", Color.white, "UI/Studio_HairlineBox");
-            SetAnchors(vsObj, new Vector2(0.26f, 0.82f), new Vector2(0.74f, 0.875f));
+            SetAnchors(vsObj, new Vector2(0.295f, 0.91f), new Vector2(0.705f, 0.99f));
             var vsComp = vsObj.AddComponent<RivalVsBarUI>();
             vsComp.gameManager = gm;
             vsComp.barRoot = vsObj;
@@ -1595,6 +1596,47 @@ namespace CabaretClub.Editor
                     cImp.textureType = TextureImporterType.Sprite;
                     cImp.mipmapEnabled = false;
                     cImp.SaveAndReimport();
+                }
+            }
+            for (int bi = 1; bi <= 10; bi++)
+            {
+                var bImp = AssetImporter.GetAtPath($"Assets/Resources/Portraits/Bosses/boss_{bi:00}.png") as TextureImporter;
+                if (bImp != null && (bImp.textureType != TextureImporterType.Sprite || bImp.spriteImportMode != SpriteImportMode.Single))
+                {
+                    bImp.textureType = TextureImporterType.Sprite;
+                    bImp.spriteImportMode = SpriteImportMode.Single;
+                    bImp.mipmapEnabled = false;
+                    bImp.SaveAndReimport();
+                }
+            }
+            var rImp = AssetImporter.GetAtPath("Assets/Resources/Portraits/Bosses/renji.png") as TextureImporter;
+            if (rImp != null && (rImp.textureType != TextureImporterType.Sprite || rImp.spriteImportMode != SpriteImportMode.Single))
+            {
+                rImp.textureType = TextureImporterType.Sprite;
+                rImp.spriteImportMode = SpriteImportMode.Single;
+                rImp.mipmapEnabled = false;
+                rImp.SaveAndReimport();
+            }
+            for (int hi = 1; hi <= 12; hi++)
+            {
+                var hImp = AssetImporter.GetAtPath($"Assets/Resources/Portraits/h{hi}.png") as TextureImporter;
+                if (hImp != null && (hImp.textureType != TextureImporterType.Sprite || hImp.spriteImportMode != SpriteImportMode.Single))
+                {
+                    hImp.textureType = TextureImporterType.Sprite;
+                    hImp.spriteImportMode = SpriteImportMode.Single;
+                    hImp.mipmapEnabled = false;
+                    hImp.SaveAndReimport();
+                }
+            }
+            for (int ai = 1; ai <= 40; ai++)
+            {
+                var aImp = AssetImporter.GetAtPath($"Assets/Resources/Portraits/arch_h{ai:00}.png") as TextureImporter;
+                if (aImp != null && (aImp.textureType != TextureImporterType.Sprite || aImp.spriteImportMode != SpriteImportMode.Single))
+                {
+                    aImp.textureType = TextureImporterType.Sprite;
+                    aImp.spriteImportMode = SpriteImportMode.Single;
+                    aImp.mipmapEnabled = false;
+                    aImp.SaveAndReimport();
                 }
             }
             foreach (var mName in new[] { "Match_DoubleCircle", "Match_Circle", "Match_Triangle", "Match_Cross" })

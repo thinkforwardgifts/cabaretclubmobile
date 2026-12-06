@@ -268,7 +268,7 @@ namespace CabaretClub.Floor
             var recruit = CabaretClub.Core.RecruitRosterCatalog.FindById(hostess.id);
             if (recruit != null)
             {
-                mover.ApplyHostessLook(recruit.fixedDressColor, recruit.fixedHairColor);
+                mover.ApplyHostessLook(recruit.fixedDressColor, recruit.fixedHairColor, recruit.fixedSkinColor);
             }
             else
             {
