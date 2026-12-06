@@ -43,8 +43,8 @@ namespace CabaretClub.Floor
                 name = "Imperial Gold Lounge",
                 diamondCost = 250,
                 perkLabel = "+15% Guest Spend",
-                carpetTint = new Color(1.00f, 0.96f, 0.86f),
-                accentLight = new Color(1.00f, 0.84f, 0.40f)
+                carpetTint = new Color(1.18f, 1.06f, 0.84f),
+                accentLight = new Color(1.00f, 0.86f, 0.44f)
             },
             new ClubThemeDef
             {
@@ -174,6 +174,7 @@ namespace CabaretClub.Floor
         private static readonly int ShadowTintProp = Shader.PropertyToID("_ShadowTint");
         private static readonly int AmbientLiftProp = Shader.PropertyToID("_AmbientLift");
         private static readonly int BaseMapProp = Shader.PropertyToID("_BaseMap");
+        private static readonly int BaseMapSTProp = Shader.PropertyToID("_BaseMap_ST");
         private static readonly int MainTexProp = Shader.PropertyToID("_MainTex");
         private static readonly int EmissionColorProp = Shader.PropertyToID("_EmissionColor");
         private static readonly int SmoothnessProp = Shader.PropertyToID("_Smoothness");
@@ -258,6 +259,9 @@ namespace CabaretClub.Floor
                 themeCarpetTex = _roppongiCarpetTex != null ? _roppongiCarpetTex : (_roppongiCarpetTex = Resources.Load<Texture2D>("Textures/cabaret_carpet_roppongi"));
             else if (theme.id == "theme_sakura")
                 themeCarpetTex = _sakuraCarpetTex != null ? _sakuraCarpetTex : (_sakuraCarpetTex = Resources.Load<Texture2D>("Textures/cabaret_carpet_sakura"));
+
+            if (themeCarpetTex != null && themeCarpetTex.wrapMode != TextureWrapMode.Repeat)
+                themeCarpetTex.wrapMode = TextureWrapMode.Repeat;
 
             if (_sakuraWallTex == null) _sakuraWallTex = Resources.Load<Texture2D>("Textures/sakura_wall_panel");
 
@@ -378,14 +382,16 @@ namespace CabaretClub.Floor
                     if (theme.id == "theme_roppongi") _mpb.SetColor(EmissionColorProp, dCol * 0.75f);
                     r.SetPropertyBlock(_mpb);
                 }
-                else if (rn == "BackWall" || rn == "LeftWall" || rn == "RightWall" || rn.StartsWith("Pilaster") || rn.StartsWith("LeftWallPilaster"))
+                else if (rn == "BackWall" || rn == "LeftWall" || rn == "RightWall" || rn == "WallPanel_RightDoorFrame" || rn.Contains("curtain") || rn.StartsWith("Pilaster") || rn.StartsWith("LeftWallPilaster"))
                 {
                     if (!isCustomTheme) { r.SetPropertyBlock(null); continue; }
                     Color woodTint = theme.id == "theme_imperial" ? new Color(1.05f, 0.90f, 0.56f)
-                                   : theme.id == "theme_roppongi" ? new Color(0.16f, 0.18f, 0.34f)
-                                   : new Color(1.08f, 0.92f, 0.88f);
-                    r.GetPropertyBlock(_mpb);
+                                   : theme.id == "theme_roppongi" ? new Color(0.10f, 0.12f, 0.22f)
+                                   : new Color(1.18f, 1.00f, 0.90f);
+                    _mpb.Clear();
                     _mpb.SetColor(BaseColorProp, woodTint);
+                    _mpb.SetColor(ShadowTintProp, woodTint * 0.65f);
+                    _mpb.SetColor(AmbientLiftProp, woodTint * 0.25f);
                     r.SetPropertyBlock(_mpb);
                 }
                 else if (rn.Contains("SconceShade") || rn.Contains("SideSconce"))
@@ -420,22 +426,29 @@ namespace CabaretClub.Floor
                         continue;
                     }
                     r.enabled = true;
-                    if (rn.Contains("panel") || rn.Contains("wall") || rn.Contains("damask") || rn.Contains("curtain") || rn.Contains("drape"))
+                    if (rn.Contains("door"))
+                    {
+                        Color dCol = theme.id == "theme_roppongi" ? new Color(0.08f, 0.10f, 0.18f)
+                                   : theme.id == "theme_imperial" ? new Color(0.62f, 0.46f, 0.20f)
+                                   : new Color(0.76f, 0.56f, 0.44f);
+                        _mpb.Clear();
+                        _mpb.SetColor(BaseColorProp, dCol);
+                        _mpb.SetColor(BaseColorFactorProp, dCol);
+                        _mpb.SetColor(ShadowTintProp, dCol * 0.65f);
+                        _mpb.SetColor(AmbientLiftProp, dCol * 0.20f);
+                        r.SetPropertyBlock(_mpb);
+                    }
+                    else if (rn.Contains("panel") || rn.Contains("wall") || rn.Contains("damask") || rn.Contains("curtain") || rn.Contains("drape"))
                     {
                         Color envTint = theme.id == "theme_imperial" ? new Color(1.16f, 0.96f, 0.58f)
-                                      : theme.id == "theme_roppongi" ? new Color(0.15f, 0.17f, 0.34f)
-                                      : new Color(1.14f, 0.94f, 0.94f);
+                                      : theme.id == "theme_roppongi" ? new Color(0.11f, 0.13f, 0.28f)
+                                      : new Color(1.16f, 1.02f, 0.98f);
                         _mpb.Clear();
                         _mpb.SetColor(BaseColorProp, envTint);
                         _mpb.SetColor(BaseColorFactorProp, envTint);
-                        if (theme.id == "theme_sakura" && _sakuraWallTex != null && (rn.Contains("panel") || rn.Contains("damask")))
-                        {
-                            _mpb.SetTexture(BaseMapProp, _sakuraWallTex);
-                            _mpb.SetTexture(MainTexProp, _sakuraWallTex);
-                        }
                         r.SetPropertyBlock(_mpb);
                     }
-                    else if (rn.Contains("trim") || rn.Contains("gold"))
+                    else if (rn.Contains("trim") || rn.Contains("gold") || rn.Contains("frame"))
                     {
                         Color dCol = (theme.id == "theme_roppongi" && (++panelIdx % 2 == 0)) ? roppongiMagenta : wallAccentTint;
                         _mpb.Clear();
@@ -443,6 +456,7 @@ namespace CabaretClub.Floor
                         _mpb.SetColor(BaseColorFactorProp, dCol);
                         _mpb.SetColor(ShadowTintProp, dCol * 0.70f);
                         _mpb.SetColor(AmbientLiftProp, dCol * 0.35f);
+                        if (theme.id == "theme_roppongi") _mpb.SetColor(EmissionColorProp, dCol * 0.65f);
                         r.SetPropertyBlock(_mpb);
                     }
                 }
@@ -479,18 +493,18 @@ namespace CabaretClub.Floor
             }
 
             // 2. Transform every Booth in the club based on Theme + Decor level
-            // Cream-gold in Imperial, cool slate-charcoal in Roppongi, cream-blush in Sakura!
-            Color themeBoothVelvet = theme.id == "theme_imperial" ? new Color(0.94f, 0.84f, 0.64f)
-                                   : theme.id == "theme_roppongi" ? new Color(0.24f, 0.26f, 0.38f)
-                                   : theme.id == "theme_sakura"   ? new Color(0.96f, 0.84f, 0.86f)
+            // Cream-gold in Imperial, cool slate-charcoal in Roppongi, warm cream-blush in Sakura!
+            Color themeBoothVelvet = theme.id == "theme_imperial" ? new Color(0.96f, 0.88f, 0.68f)
+                                   : theme.id == "theme_roppongi" ? new Color(0.22f, 0.24f, 0.34f)
+                                   : theme.id == "theme_sakura"   ? new Color(1.02f, 0.94f, 0.90f)
                                    : Color.white;
-            Color themeShadowTint  = theme.id == "theme_imperial" ? new Color(0.68f, 0.54f, 0.32f, 1f)
-                                   : theme.id == "theme_roppongi" ? new Color(0.14f, 0.16f, 0.30f, 1f)
-                                   : theme.id == "theme_sakura"   ? new Color(0.68f, 0.48f, 0.54f, 1f)
+            Color themeShadowTint  = theme.id == "theme_imperial" ? new Color(0.70f, 0.56f, 0.34f, 1f)
+                                   : theme.id == "theme_roppongi" ? new Color(0.12f, 0.14f, 0.26f, 1f)
+                                   : theme.id == "theme_sakura"   ? new Color(0.74f, 0.60f, 0.60f, 1f)
                                    : new Color(0.46f, 0.22f, 0.34f, 1f);
-            Color themeAmbientLift = theme.id == "theme_imperial" ? new Color(0.46f, 0.36f, 0.20f, 1f)
-                                   : theme.id == "theme_roppongi" ? new Color(0.10f, 0.12f, 0.24f, 1f)
-                                   : theme.id == "theme_sakura"   ? new Color(0.48f, 0.36f, 0.40f, 1f)
+            Color themeAmbientLift = theme.id == "theme_imperial" ? new Color(0.48f, 0.38f, 0.20f, 1f)
+                                   : theme.id == "theme_roppongi" ? new Color(0.08f, 0.10f, 0.20f, 1f)
+                                   : theme.id == "theme_sakura"   ? new Color(0.50f, 0.42f, 0.42f, 1f)
                                    : new Color(0.18f, 0.09f, 0.14f, 1f);
             Color boothVelvet = decorLvl >= 8 ? new Color(0.14f, 0.10f, 0.18f) // 24K Obsidian & Gold VIP
                               : decorLvl >= 4 ? new Color(0.32f, 0.04f, 0.18f) // Imperial Wine Burgundy
@@ -515,10 +529,40 @@ namespace CabaretClub.Floor
                     if (r == null || r.sharedMaterial == null) continue;
                     string rn = r.name.ToLower();
                     string mn = r.sharedMaterial.name.ToLower();
-                    if (rn.Contains("shadow") || rn.Contains("contact") || rn.Contains("pillar") || rn.Contains("column"))
+                    if (rn.Contains("shadow") || rn.Contains("contact"))
                         continue;
-                    if (rn.Contains("sofa") || rn.Contains("cushion") || rn.Contains("seat") || rn.Contains("booth") || rn.Contains("ottoman")
-                        || mn.Contains("velvet") || mn.Contains("sofa") || mn.Contains("cushion"))
+                    if (!rn.Contains("orb") && (rn.Contains("pillar") || rn.Contains("column") || rn.Contains("pedestal") || rn.Contains("post") || rn.Contains("plinth") || rn.Contains("stand")))
+                    {
+                        if (!isCustomTheme) { r.SetPropertyBlock(null); continue; }
+                        Color pilCol = theme.id == "theme_roppongi" ? new Color(0.08f, 0.09f, 0.14f)
+                                     : theme.id == "theme_imperial" ? new Color(0.96f, 0.90f, 0.76f)
+                                     : new Color(0.98f, 0.92f, 0.90f);
+                        _mpb.Clear();
+                        _mpb.SetColor(BaseColorProp, pilCol);
+                        _mpb.SetColor(BaseColorFactorProp, pilCol);
+                        _mpb.SetColor(ShadowTintProp, pilCol * 0.65f);
+                        _mpb.SetColor(AmbientLiftProp, pilCol * 0.20f);
+                        r.SetPropertyBlock(_mpb);
+                        continue;
+                    }
+                    if (!rn.Contains("orb") && !rn.Contains("stained") && !rn.Contains("curveglass") && !rn.Contains("table") && !rn.Contains("lamp")
+                        && (rn.Contains("wood") || rn.Contains("frame") || rn.Contains("rail") || rn.Contains("skirt")))
+                    {
+                        if (!isCustomTheme) { r.SetPropertyBlock(null); continue; }
+                        Color fCol = theme.id == "theme_roppongi" ? new Color(0.09f, 0.10f, 0.16f)
+                                   : theme.id == "theme_imperial" ? new Color(0.78f, 0.64f, 0.34f)
+                                   : new Color(0.84f, 0.70f, 0.56f);
+                        _mpb.Clear();
+                        _mpb.SetColor(BaseColorProp, fCol);
+                        _mpb.SetColor(BaseColorFactorProp, fCol);
+                        _mpb.SetColor(ShadowTintProp, fCol * 0.65f);
+                        _mpb.SetColor(AmbientLiftProp, fCol * 0.22f);
+                        r.SetPropertyBlock(_mpb);
+                        continue;
+                    }
+                    if (!rn.Contains("wood") && !rn.Contains("frame") && !rn.Contains("rail") && !rn.Contains("skirt")
+                        && (rn.Contains("sofa") || rn.Contains("cushion") || rn.Contains("seat") || rn.Contains("booth") || rn.Contains("ottoman")
+                            || mn.Contains("velvet") || mn.Contains("sofa") || mn.Contains("cushion")))
                     {
                         if (decorLvl == 0 && !isCustomTheme)
                         {
@@ -548,33 +592,47 @@ namespace CabaretClub.Floor
                         _mpb.SetColor(AmbientLiftProp, themeAmbientLift);
                         r.SetPropertyBlock(_mpb);
                     }
-                    else if (rn.StartsWith("stained") || rn.StartsWith("curveglass") || rn.Contains("lampshade") || rn.Contains("shade") || rn.Contains("orb"))
+                    else if (rn.Contains("orb"))
                     {
-                        if (!isCustomTheme)
+                        string wantedLamp = !isCustomTheme ? null
+                                          : theme.id == "theme_imperial" ? "lamp_imperial"
+                                          : theme.id == "theme_sakura"   ? "lamp_sakura"
+                                          : (boothIdx % 2 == 0 ? "lamp_roppongi_magenta" : "lamp_roppongi_cyan");
+                        r.enabled = !isCustomTheme;
+                        if (!isCustomTheme) r.SetPropertyBlock(null);
+                        for (int ci = 0; ci < r.transform.childCount; ci++)
                         {
-                            if (rn.Contains("orb") && _origMainTex.TryGetValue(r.sharedMaterial, out var origOrbTex) && origOrbTex != null)
+                            var ch = r.transform.GetChild(ci);
+                            if (ch.name.StartsWith("ThemeLamp_"))
+                                ch.gameObject.SetActive(wantedLamp != null && ch.name == $"ThemeLamp_{wantedLamp}");
+                        }
+                        if (wantedLamp != null && r.transform.Find($"ThemeLamp_{wantedLamp}") == null)
+                        {
+                            var lampPrefab = Resources.Load<GameObject>($"Props3D/ClubDecor/{wantedLamp}");
+                            if (lampPrefab != null)
                             {
-                                if (r.sharedMaterial.HasProperty(BaseMapProp)) r.sharedMaterial.SetTexture(BaseMapProp, origOrbTex);
-                                r.sharedMaterial.mainTexture = origOrbTex;
+                                var lamp = Object.Instantiate(lampPrefab, r.transform, false);
+                                lamp.name = $"ThemeLamp_{wantedLamp}";
+                                lamp.transform.localPosition = Vector3.zero;
+                                lamp.transform.localRotation = Quaternion.identity;
+                                // Counter-scale if Orb itself is scaled
+                                Vector3 ls = r.transform.localScale;
+                                lamp.transform.localScale = new Vector3(
+                                    ls.x > 0.01f ? 1f / ls.x : 1f,
+                                    ls.y > 0.01f ? 1f / ls.y : 1f,
+                                    ls.z > 0.01f ? 1f / ls.z : 1f);
                             }
-                            r.SetPropertyBlock(null);
-                            continue;
                         }
-                        if (rn.Contains("orb"))
-                        {
-                            if (!_origMainTex.ContainsKey(r.sharedMaterial))
-                                _origMainTex[r.sharedMaterial] = r.sharedMaterial.HasProperty(BaseMapProp) ? r.sharedMaterial.GetTexture(BaseMapProp) : r.sharedMaterial.mainTexture;
-                            if (r.sharedMaterial.HasProperty(BaseMapProp)) r.sharedMaterial.SetTexture(BaseMapProp, Texture2D.whiteTexture);
-                            r.sharedMaterial.mainTexture = Texture2D.whiteTexture;
-                        }
+                    }
+                    else if (rn.StartsWith("stained") || rn.StartsWith("curveglass") || rn.Contains("lampshade") || rn.Contains("shade"))
+                    {
+                        if (!isCustomTheme) { r.SetPropertyBlock(null); continue; }
                         Color acc = theme.id == "theme_roppongi" ? boothNeon
                                   : theme.id == "theme_sakura"   ? new Color(1.0f, 0.72f, 0.84f)
                                   : new Color(1.0f, 0.84f, 0.44f);
                         _mpb.Clear();
                         _mpb.SetColor(BaseColorProp, acc);
                         _mpb.SetColor(BaseColorFactorProp, acc);
-                        if (rn.Contains("orb"))
-                            _mpb.SetColor(EmissionColorProp, acc * (theme.id == "theme_roppongi" ? 0.90f : 0.45f));
                         r.SetPropertyBlock(_mpb);
                     }
                 }
@@ -584,17 +642,47 @@ namespace CabaretClub.Floor
                 ToggleBoothVipProp(booth.transform, "BoothVIP_Crest",  "Props3D/ClubDecor/booth_vip_crest",  decorLvl >= 8, new Vector3(0.0f,  1.05f, -0.55f));
             }
 
-            // 3. Theme-shift room accent lights & apply Sound/Spa boost
+            // 3. Theme-shift room lights (including Directional / MainFillLight for true Roppongi cyber mood!) & chandeliers
+            int chandIdx = 0;
+            foreach (var tf in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (tf == null || tf.name != "UpgradeChandelier") continue;
+                chandIdx++;
+                Color chandCol = theme.id == "theme_roppongi" ? (chandIdx % 2 == 0 ? roppongiMagenta : wallAccentTint)
+                               : theme.id == "theme_sakura"   ? new Color(1.0f, 0.72f, 0.84f)
+                               : theme.id == "theme_imperial" ? new Color(1.0f, 0.86f, 0.44f)
+                               : Color.white;
+                foreach (var cr in tf.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (cr == null) continue;
+                    if (!isCustomTheme) { cr.SetPropertyBlock(null); continue; }
+                    _mpb.Clear();
+                    _mpb.SetColor(BaseColorProp, chandCol);
+                    _mpb.SetColor(BaseColorFactorProp, chandCol);
+                    if (theme.id == "theme_roppongi" || theme.id == "theme_sakura")
+                        _mpb.SetColor(EmissionColorProp, chandCol * 0.45f);
+                    cr.SetPropertyBlock(_mpb);
+                }
+            }
+
             foreach (var lt in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
             {
-                if (lt == null || lt.type == LightType.Directional) continue;
+                if (lt == null) continue;
                 string ln = lt.name.ToLower();
+                if (lt.type == LightType.Directional || ln.Contains("mainfill"))
+                {
+                    lt.color = !isCustomTheme ? new Color(1.0f, 0.93f, 0.82f)
+                             : theme.id == "theme_roppongi" ? new Color(0.58f, 0.72f, 1.00f)
+                             : theme.id == "theme_sakura"   ? new Color(1.00f, 0.86f, 0.90f)
+                             : new Color(1.00f, 0.90f, 0.64f);
+                    continue;
+                }
                 if (ln.Contains("winglight") || ln.Contains("sconce") || ln.Contains("foregroundcarpetfill") || ln.Contains("boothwarmfill") || ln.Contains("discowarmglow") || ln.Contains("entrancefoyerglow"))
                 {
                     Color baseWarm = new Color(1.0f, 0.80f, 0.48f);
                     Color targetCol = theme.id == "theme_roppongi" ? new Color(0.45f, 0.68f, 1.00f)
                                     : theme.id == "theme_sakura"   ? new Color(1.00f, 0.76f, 0.86f)
-                                    : theme.id == "theme_imperial" ? new Color(1.00f, 0.86f, 0.46f)
+                                    : theme.id == "theme_imperial" ? new Color(1.00f, 0.88f, 0.48f)
                                     : baseWarm;
                     lt.color = isCustomTheme ? targetCol : baseWarm;
                 }
