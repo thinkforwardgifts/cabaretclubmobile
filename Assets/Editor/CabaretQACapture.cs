@@ -228,6 +228,23 @@ namespace CabaretClub.Editor
             foreach (var tid in new[] { "theme_classic", "theme_imperial", "theme_roppongi", "theme_sakura" })
             {
                 CabaretClub.Floor.ClubDecorManager.ApplyQAState(tid, addons);
+                if (tid == "theme_imperial")
+                {
+                    foreach (var bName in new[] { "Booth3D_1", "Booth3D_3" })
+                    {
+                        var b = GameObject.Find(bName);
+                        if (b == null) continue;
+                        foreach (var rr in b.GetComponentsInChildren<Renderer>(true))
+                        {
+                            if (rr.bounds.size.x > 1.2f || rr.name.Contains("Plinth") || rr.name.Contains("Brass") || rr.name.Contains("Wood") || rr.name.Contains("Trim"))
+                            {
+                                var pb = new MaterialPropertyBlock();
+                                rr.GetPropertyBlock(pb);
+                                Debug.Log($"[DiagImp] {bName}/{rr.name} mat={rr.sharedMaterial?.name} hasPB={rr.HasPropertyBlock()} matCol={rr.sharedMaterial?.GetColor("_BaseColor")} pbCol={pb.GetColor("_BaseColor")}");
+                            }
+                        }
+                    }
+                }
                 if (hud != null) hud.RefreshHudLayoutForQA(false);
                 Canvas.ForceUpdateCanvases();
                 foreach (var rp in UnityEngine.Object.FindObjectsByType<ReflectionProbe>())

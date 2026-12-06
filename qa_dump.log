@@ -1,0 +1,704 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 8000)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 1912)
+VBCSCompiler prewarm took 18.95 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.11f1 (34837772f4f8) revision 3441527'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-erics" at "2026-12-06T18:19:30.6441808Z"
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 32129 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-06T18:19:30Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 20472, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              51fec70beb12471cbdb0a685b6e1e154
+  Correlation Id:          f1f3d37d0dc4924f9f2fb9a695596af7
+  External correlation Id: 8727295364981287056
+  Machine Id:              JsWpn4WI+h5yr4HMHeir06s7NB0=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-erics" (connect: 0.00s, validation: 0.00s, handshake: 0.07s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-erics-notifications" at "2026-12-06T18:19:30.7152359Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 2476098692563-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.08s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.11f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:\Users\erics\CabaretClubMobile
+-executeMethod
+CabaretClub.Editor.CabaretQACapture.Capture6BoothThemesQA
+-quit
+-logFile
+C:\Users\erics\CabaretClubMobile\qa_dump.log
+Successfully changed project path to: C:\Users\erics\CabaretClubMobile
+C:/Users/erics/CabaretClubMobile
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [45104]  Target information:
+
+Player connection [45104]  * "[IP] 10.5.0.2 [Port] 55504 [Flags] 2 [Guid] 786392723 [EditorId] 786392723 [Version] 1048832 [Id] WindowsEditor(7,EricLaptop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [45104]  * "[IP] 192.168.86.123 [Port] 55504 [Flags] 2 [Guid] 786392723 [EditorId] 786392723 [Version] 1048832 [Id] WindowsEditor(7,EricLaptop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [45104] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [45104] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-29912" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/erics/CabaretClubMobileUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/erics/CabaretClubMobile/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        Intel(R) Graphics (ID=0x7d67)
+    Vendor:          Intel
+    VRAM:            18313 MB
+    App VRAM Budget: 17545 MB
+    Driver:          32.0.101.8826
+    Unified Memory Architecture
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56912
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.008480 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.806 seconds
+Domain Reload Profiling: 1779ms
+	BeginReloadAssembly (265ms)
+		CreateAndSetChildDomain (17ms)
+	RebuildCommonClasses (5ms)
+	RebuildNativeTypeToScriptingClass (21ms)
+	initialDomainReloadingComplete (224ms)
+	LoadAllAssembliesAndSetupDomain (456ms)
+		LoadAssemblies (247ms)
+		TypeCache.Refresh (288ms)
+			TypeCache.ScanAssembly (266ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (807ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (97ms)
+			ProcessInitializeOnLoadAttributes (133ms)
+			ProcessInitializeOnLoadMethodAttributes (253ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 74 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.2d.animation@16.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.animation@899988b542b9)
+    com.unity.2d.aseprite@6.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.aseprite@ab909e3e9b5f)
+    com.unity.2d.psdimporter@15.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.psdimporter@e02a9153d8d9)
+    com.unity.2d.spriteshape@16.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.spriteshape@42798c9d35d3)
+    com.unity.2d.tilemap.extras@9.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.tilemap.extras@9446f3c60919)
+    com.unity.2d.tooling@4.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.tooling@4e93af4036ee)
+    com.unity.cloud.gltfast@6.8.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.cloud.gltfast@65cad5d4a7a7)
+    com.unity.collab-proxy@2.14.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96)
+    com.unity.ide.rider@3.1.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
+    com.unity.learn.iet-framework@6.0.7 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.learn.iet-framework@96330db47073)
+    com.unity.pipeline@1.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.pipeline@c0af79690db1)
+    com.unity.visualscripting@1.9.13 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.settings-manager@2.1.2 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.settings-manager@a15de55d281e)
+    com.unity.2d.common@15.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.common@b779c433ed47)
+    com.unity.searcher@4.9.5 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.sprite@752945c75a6f)
+    com.unity.2d.tilemap@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.tilemap@f4c7bd71ac8a)
+    com.unity.render-pipelines.universal@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.render-pipelines.universal@dd3d9560a6c5)
+    com.unity.test-framework@1.8.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.test-framework@01a8b42f9cf6)
+    com.unity.timeline@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.timeline@da5138fccaf6)
+    com.unity.ugui@2.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ugui@94a7352bff9c)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.render-pipelines.core@8e1845564a47)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.shadergraph@807b608040c3)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.editorcoroutines@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.burst@2.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.collections@c70d71c1212e)
+    com.unity.mathematics@1.4.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.test-framework.performance@816c370aad5b)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.02 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.11f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/erics/CabaretClubMobile
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 3s980ms
+[1056/1382  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1378/1382  1s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+Assets\Editor\CabaretPortraitStudioGenerator.cs(112,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Editor\CabaretPortraitStudioGenerator.cs(112,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\Editor\CabaretQACapture.cs(152,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Editor\CabaretQACapture.cs(152,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[1379/1382  1s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 148 defines and 412 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+[1380/1382  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[1381/1382  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (3.93 seconds), 5 items updated, 1382 evaluated
+Assets\Editor\CabaretPortraitStudioGenerator.cs(112,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Editor\CabaretPortraitStudioGenerator.cs(112,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\Editor\CabaretQACapture.cs(152,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Editor\CabaretQACapture.cs(152,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Total cache size 129707452
+Total cache size after purge 129707452, took 00:00:00.1685222
+AssetDatabase: script compilation time: 5.512658s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 4.65 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Start HTTP server: port:7800
+Pipeline: Descriptor written to C:\Users\erics\CabaretClubMobile\Library\Pipeline\.unity-pipeline-port
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.157 seconds
+Domain Reload Profiling: 2624ms
+	BeginReloadAssembly (287ms)
+		DisableScriptedObjects (22ms)
+		CreateAndSetChildDomain (36ms)
+	RebuildCommonClasses (9ms)
+	RebuildNativeTypeToScriptingClass (14ms)
+	initialDomainReloadingComplete (222ms)
+	LoadAllAssembliesAndSetupDomain (934ms)
+		LoadAssemblies (645ms)
+		TypeCache.Refresh (252ms)
+			TypeCache.ScanAssembly (232ms)
+		AnalyzeDomain (77ms)
+			BuildScriptInfoCaches (68ms)
+			ResolveRequiredComponents (7ms)
+	FinalizeReload (1158ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (102ms)
+			ProcessInitializeOnLoadAttributes (461ms)
+			ProcessInitializeOnLoadMethodAttributes (257ms)
+			AfterProcessingInitializeOnLoad (5ms)
+		AwakeInstancesAfterBackupRestoration (17ms)
+Starting new worker id: 0 with log in C:/Users/erics/CabaretClubMobile/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=2bdf0a0ab0321b347b3e7b502877dcda): Total: 9.738 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1980 ms
+		Asset DB Callback time: managed=223 ms, native=25 ms
+		Scripting: domain reloads=1, domain reload time=1757 ms, compile time=5516 ms, other=234 ms
+		Project Asset Count: scripts=1851, non-scripts=4813
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 21.192ms
+	ApplyChangesToAssetFolders: 0.722ms
+	Scan: 194.857ms
+	Collect global state as custom dependencies: 16.078ms
+	OnSourceAssetsModified: 0.589ms
+	CategorizeScriptCompilationAssets: 84.342ms
+	ProcessAssetsWithTransientArtifactChanges: 91.453ms
+	CategorizeAssets: 74.450ms
+	CompileScripts: 5515.672ms
+	ImportOutOfDateAssets: 1182.352ms (1169.272ms without children)
+		UnloadImportedAssets: 1.913ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.921ms
+		ImportSchedulerStart: 10.204ms
+	PostProcessAllAssets: 224.979ms
+		VCAutoAddAssetPostprocess 0.917ms
+		XRBuildSystem.XRAssetImported 0.795ms
+		MonoPostProcessAllAssets: 222.752ms
+			AssetPostprocessor.OnPostprocessAllAssets 146.965ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 21.148ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 15.789ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 5.311ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 2.302ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 2.162ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.011ms
+			AssetChangedListener.OnPostprocessAllAssets 1.999ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.569ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 1.292ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.971ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.875ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.674ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.550ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.533ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.509ms
+			PostProcessor.OnPostprocessAllAssets 0.474ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.394ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.332ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.330ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.321ms
+			SpriteShapeAssetPostProcessor.OnPostprocessAllAssets 0.318ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.277ms
+			AssetProcessor.OnPostprocessAllAssets 0.267ms
+			AssetEvents.OnPostprocessAllAssets 0.240ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.240ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.239ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.236ms
+			SpriteLibraryAssetPostprocessor.OnPostprocessAllAssets 0.213ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.173ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.155ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.152ms
+			PSDImportPostProcessor.OnPostprocessAllAssets 0.143ms
+			SyncVS.PostprocessSyncProject 0.134ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.119ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.118ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.116ms
+			PSDImporterAssetPostProcessor.OnPostprocessAllAssets 0.089ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.082ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.080ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.060ms
+	PostAssetChangesProfiler: 4.134ms
+	UnloadStreamsBegin: 3.466ms
+	PersistCurrentRevisions: 0.205ms
+	GenerateScriptTypeHashes: 1.758ms
+	GenerateScriptTypeSerializationHashes: 3.101ms
+	Untracked: 2286.496ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Scanning for USB devices : 1.562ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-CabaretClubMobile
+Unloading 27 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 8208 unused Assets / (5.8 MB). Loaded Objects now: 9247.
+Memory consumption went from 0.50 GB to 507.7 MB.
+Total: 10.939300 ms (FindLiveObjects: 0.774200 ms CreateObjectMapping: 0.303800 ms MarkObjects: 4.947900 ms  DeleteObjects: 4.532100 ms)
+
+Opening scene 'Assets/Scenes/Gameplay.unity'
+Unloading 44 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Gameplay.unity'
+	Deserialize:            237.467 ms
+	Integration:            826.254 ms
+	Integration of assets:  3.932 ms
+	Thread Wait Time:       -0.667 ms
+	Total Operation Time:   1066.985 ms
+Unloading 38 unused Assets / (62.3 MB). Loaded Objects now: 52886.
+Memory consumption went from 0.93 GB to 0.87 GB.
+Total: 15.242100 ms (FindLiveObjects: 4.588300 ms CreateObjectMapping: 1.469100 ms MarkObjects: 8.041400 ms  DeleteObjects: 0.233700 ms)
+
+[SceneDump] Booth3D_1: CornerLampR_Base(TravertineStone_AnimeEnv), CornerLampR_Cap(OiledMahogany_AnimeEnv), CornerLampR_Collar(BrushedAgedBrass_AnimeEnv), CornerLampR_Kick(BrushedAgedBrass_AnimeEnv), CornerLampR_Orb(Universal Render Pipeline/Lit_AnimeEnv), CornerLampR_Reveal(ShadowReveal_AnimeEnv), CornerLampR_Shadow(ContactShadowMat), CornerOttomanL_Base(OiledMahogany_AnimeEnv), CornerOttomanL_Cushion(OxbloodCushion_AnimeEnv), CornerOttomanL_Foot_0.18_0.18(OiledMahogany_AnimeEnv), CornerOttomanL_Foot_0.18_-0.18(OiledMahogany_AnimeEnv), CornerOttomanL_Foot_-0.18_0.18(OiledMahogany_AnimeEnv), CornerOttomanL_Foot_-0.18_-0.18(OiledMahogany_AnimeEnv), CornerOttomanL_Kick(BrushedAgedBrass_AnimeEnv), CornerOttomanL_Shadow(ContactShadowMat), CornerOttomanR_Base(OiledMahogany_AnimeEnv), CornerOttomanR_Cushion(OxbloodCushion_AnimeEnv), CornerOttomanR_Foot_0.18_0.18(OiledMahogany_AnimeEnv), CornerOttomanR_Foot_0.18_-0.18(OiledMahogany_AnimeEnv), CornerOttomanR_Foot_-0.18_0.18(OiledMahogany_AnimeEnv), CornerOttomanR_Foot_-0.18_-0.18(OiledMahogany_AnimeEnv), CornerOttomanR_Kick(BrushedAgedBrass_AnimeEnv), CornerOttomanR_Shadow(ContactShadowMat), CurveBack_0(OxbloodVelvet_AnimeEnv), CurveBack_1(OxbloodVelvet_AnimeEnv), CurveBack_2(OxbloodVelvet_AnimeEnv), CurveBack_3(OxbloodVelvet_AnimeEnv), CurveBack_4(OxbloodVelvet_AnimeEnv), CurveBack_5(OxbloodVelvet_AnimeEnv), CurveBack_6(OxbloodVelvet_AnimeEnv), CurveBack_7(OxbloodVelvet_AnimeEnv), CurveBack_8(OxbloodVelvet_AnimeEnv), CurveBaseShadow(ContactShadowMat), CurveBrass_0(BrushedAgedBrass_AnimeEnv), CurveBrass_1(BrushedAgedBrass_AnimeEnv), CurveBrass_2(BrushedAgedBrass_AnimeEnv), CurveBrass_3(BrushedAgedBrass_AnimeEnv), CurveBrass_4(BrushedAgedBrass_AnimeEnv), CurveBrass_5(BrushedAgedBrass_AnimeEnv), CurveBrass_6(BrushedAgedBrass_AnimeEnv), CurveBrass_7(BrushedAgedBrass_AnimeEnv), CurveBrass_8(BrushedAgedBrass_AnimeEnv), CurveBrassBead(BrushedAgedBrass_AnimeEnv), CurveBrassKick(BrushedAgedBrass_AnimeEnv), CurveCarpetPlinth(TierCarpetOxblood_AnimeEnv), CurveGlass_0(Universal Render Pipeline/Lit_AnimeEnv), CurveGlass_1(Universal Render Pipeline/Lit_AnimeEnv), CurveGlass_2(Universal Render Pipeline/Lit_AnimeEnv), CurveGlass_3(Universal Render Pipeline/Lit_AnimeEnv), CurveGlass_4(Universal Render Pipeline/Lit_AnimeEnv), CurveGlass_5(Universal Render Pipeline/Lit_AnimeEnv), CurveGlass_6(Universal Render Pipeline/Lit_AnimeEnv), CurveGlass_7(Universal Render Pipeline/Lit_AnimeEnv), CurveGlass_8(Universal Render Pipeline/Lit_AnimeEnv), CurvePlinthMolding(OiledMahogany_AnimeEnv), CurveReveal(ShadowReveal_AnimeEnv), CurveSeat_0(OxbloodCushion_AnimeEnv), CurveSeat_1(OxbloodCushion_AnimeEnv), CurveSeat_2(OxbloodCushion_AnimeEnv), CurveSeat_3(OxbloodCushion_AnimeEnv), CurveSeat_4(OxbloodCushion_AnimeEnv), CurveSeat_5(OxbloodCushion_AnimeEnv), CurveSeat_6(OxbloodCushion_AnimeEnv), CurveSeat_7(OxbloodCushion_AnimeEnv), CurveSeat_8(OxbloodCushion_AnimeEnv), CurveWood_0(OiledMahogany_AnimeEnv), CurveWood_1(OiledMahogany_AnimeEnv), CurveWood_2(OiledMahogany_AnimeEnv), CurveWood_3(OiledMahogany_AnimeEnv), CurveWood_4(OiledMahogany_AnimeEnv), CurveWood_5(OiledMahogany_AnimeEnv), CurveWood_6(OiledMahogany_AnimeEnv), CurveWood_7(OiledMahogany_AnimeEnv), CurveWood_8(OiledMahogany_AnimeEnv), BillTray(BrushedAgedBrass_AnimeEnv), BudVase(CutCrystal_AnimeEnv), CigPack(CrispWhiteLinen_AnimeEnv), LampBase(BrushedAgedBrass_AnimeEnv), LampFinial(BrushedAgedBrass_AnimeEnv), LampShade(WarmLED2700K_AnimeEnv), LampStem(BrushedAgedBrass_AnimeEnv), LampTopRim(BrushedAgedBrass_AnimeEnv), RoseBloom(CrimsonRose_AnimeEnv), RoseStem(ParlorPalmLeaf_AnimeEnv), TableBrassEdge(BrushedAgedBrass_AnimeEnv), TableCollar(BrushedAgedBrass_AnimeEnv), TableColumn(OiledMahogany_AnimeEnv), TableFoot(OiledMahogany_AnimeEnv), TableFootBell(BrushedAgedBrass_AnimeEnv), TableMidRing(BrushedAgedBrass_AnimeEnv), TableShadow(ContactShadowMat), TableTopStone(NeroMarquinaMarble_AnimeEnv), TableUnderApron(OiledMahogany_AnimeEnv), VIPAshtray_Body(CutCrystal_AnimeEnv), VIPAshtray_BrassRim(BrushedAgedBrass_AnimeEnv), VIPAshtray_CigFilter(CigaretteFilter_AnimeEnv), VIPAshtray_CigPaper(CrispWhiteLinen_AnimeEnv), VIPAshtray_Well(ShadowReveal_AnimeEnv), VIPDecanter_AmberFill(WhiskyAmber_AnimeEnv), VIPDecanter_Base(CutCrystal_AnimeEnv), VIPDecanter_Body(CutCrystal_AnimeEnv), VIPDecanter_BrassCollar(BrushedAgedBrass_AnimeEnv), VIPDecanter_Coaster_Outer(BrushedAgedBrass_AnimeEnv), VIPDecanter_Coaster_Pad(BurgundyLeather_AnimeEnv), VIPDecanter_Neck(CutCrystal_AnimeEnv), VIPDecanter_Stopper(CutCrystal_AnimeEnv), VIPFluteA_Bowl(CutCrystal_AnimeEnv), VIPFluteA_Champagne(ChampagneGold_AnimeEnv), VIPFluteA_Coaster_Outer(BrushedAgedBrass_AnimeEnv), VIPFluteA_Coaster_Pad(BurgundyLeather_AnimeEnv), VIPFluteA_Foot(CutCrystal_AnimeEnv), VIPFluteA_Stem(CutCrystal_AnimeEnv), VIPFluteB_Bowl(CutCrystal_AnimeEnv), VIPFluteB_Champagne(ChampagneGold_AnimeEnv), VIPFluteB_Coaster_Outer(BrushedAgedBrass_AnimeEnv), VIPFluteB_Coaster_Pad(BurgundyLeather_AnimeEnv), VIPFluteB_Foot(CutCrystal_AnimeEnv), VIPFluteB_Stem(CutCrystal_AnimeEnv), VIPFluteC_Bowl(CutCrystal_AnimeEnv), VIPFluteC_Champagne(ChampagneGold_AnimeEnv), VIPFluteC_Coaster_Outer(BrushedAgedBrass_AnimeEnv), VIPFluteC_Coaster_Pad(BurgundyLeather_AnimeEnv), VIPFluteC_Foot(CutCrystal_AnimeEnv), VIPFluteC_Stem(CutCrystal_AnimeEnv), VIPLighter_Body(BrushedAgedBrass_AnimeEnv), VIPLighter_Seam(HammeredSilver_AnimeEnv), VIPMenu_BrassCrest(BrushedAgedBrass_AnimeEnv), VIPMenu_BrassSpine(BrushedAgedBrass_AnimeEnv), VIPMenu_Pages(CrispWhiteLinen_AnimeEnv), VIPMenu_PanelA(BurgundyLeather_AnimeEnv), VIPMenu_PanelB(BurgundyLeather_AnimeEnv), VIPNapkinL_Bottom(CrispWhiteLinen_AnimeEnv), VIPNapkinL_Ring(BrushedAgedBrass_AnimeEnv), VIPNapkinL_TopFold(CrispWhiteLinen_AnimeEnv), VIPNapkinR_Bottom(CrispWhiteLinen_AnimeEnv), VIPNapkinR_Ring(BrushedAgedBrass_AnimeEnv), VIPNapkinR_TopFold(CrispWhiteLinen_AnimeEnv), VIPSnacks_BrassRim(BrushedAgedBrass_AnimeEnv), VIPSnacks_Dish(PorcelainDish_AnimeEnv), VIPSnacks_VIPBite_0(DarkChocolate_AnimeEnv), VIPSnacks_VIPBite_1(AgedCheese_AnimeEnv), VIPSnacks_VIPBite_2(LemonWedge_AnimeEnv), VIPSnacks_VIPBite_3(DarkChocolate_AnimeEnv), VIPSnacks_VIPBite_4(AgedCheese_AnimeEnv), VIPSnacks_VIPBite_5(LemonWedge_AnimeEnv), VIPSnacks_VIPBite_6(DarkChocolate_AnimeEnv), VIPTumblerC_Base(CutCrystal_AnimeEnv), VIPTumblerC_Coaster_Outer(BrushedAgedBrass_AnimeEnv), VIPTumblerC_Coaster_Pad(BurgundyLeather_AnimeEnv), VIPTumblerC_Glass(CutCrystal_AnimeEnv), VIPTumblerC_IceA(FrostedIceCube_AnimeEnv), VIPTumblerC_IceB(FrostedIceCube_AnimeEnv), VIPTumblerC_Whisky(WhiskyAmber_AnimeEnv), VIPTumblerL_Base(CutCrystal_AnimeEnv), VIPTumblerL_Coaster_Outer(BrushedAgedBrass_AnimeEnv), VIPTumblerL_Coaster_Pad(BurgundyLeather_AnimeEnv), VIPTumblerL_Glass(CutCrystal_AnimeEnv), VIPTumblerL_IceA(FrostedIceCube_AnimeEnv), VIPTumblerL_IceB(FrostedIceCube_AnimeEnv), VIPTumblerL_Whisky(WhiskyAmber_AnimeEnv), VIPTumblerR_Base(CutCrystal_AnimeEnv), VIPTumblerR_Coaster_Outer(BrushedAgedBrass_AnimeEnv), VIPTumblerR_Coaster_Pad(BurgundyLeather_AnimeEnv), VIPTumblerR_Glass(CutCrystal_AnimeEnv), VIPTumblerR_IceA(FrostedIceCube_AnimeEnv), VIPTumblerR_IceB(FrostedIceCube_AnimeEnv), VIPTumblerR_Whisky(WhiskyAmber_AnimeEnv), BoothContactShadow(Universal Render Pipeline/Unlit), MicroProp_OshiboriTray(Universal Render Pipeline/Lit_AnimeEnv), MicroProp_OshiboriTowel_1(Universal Render Pipeline/Lit_AnimeEnv), MicroProp_OshiboriTowel_2(Universal Render Pipeline/Lit_AnimeEnv), MicroProp_Votive(Universal Render Pipeline/Lit_AnimeEnv), ChampagneBody(ChampagneEmerald_AnimeEnv), ChampagneNeck(BrushedAgedBrass_AnimeEnv), FluteBase_0.3(CutCrystal_AnimeEnv), FluteBase_0.14(CutCrystal_AnimeEnv), FluteBowl_0.3(CutCrystal_AnimeEnv), FluteBowl_0.14(CutCrystal_AnimeEnv), FluteStem_0.3(CutCrystal_AnimeEnv), FluteStem_0.14(CutCrystal_AnimeEnv), IceBucket(HammeredSilver_AnimeEnv), IceBucketRim(BrushedAgedBrass_AnimeEnv), OshiboriTowel(CrispWhiteLinen_AnimeEnv), OshiboriTray(OiledMahogany_AnimeEnv), ServiceNapkin(CrispWhiteLinen_AnimeEnv), Face(M00_000_00_FaceBrow_00_FACE_AnimeToon), Face.baked_1(M00_000_00_FaceMouth_00_FACE_AnimeToon), Face.baked_2(M00_000_00_EyeIris_00_EYE_AnimeToon), Face.baked_3(M00_000_00_EyeHighlight_00_EYE_AnimeToon), Face.baked_4(M00_000_00_EyeWhite_00_EYE_AnimeToon), Face.baked_5(M00_000_00_Face_00_SKIN_AnimeToon), Face.baked_6(M00_000_00_FaceEyelash_00_FACE_AnimeToon), Face.baked_7(M00_000_00_FaceEyeline_00_FACE_AnimeToon), Face.baked_8(M00_000_00_Face_00_SKIN_AnimeToon), Face.baked_9(M00_000_00_EyeExtra_01_EYE_AnimeToon), Body(M00_008_01_Body_00_SKIN_AnimeToon), Hair001(F00_000_Hair_00_HAIR_AnimeToon), CH_Hostess01_Yuzuki_Body(MAT_Hostess01_Skin_AnimeToon), CH_Hostess01_Yuzuki_Hair(MAT_Hostess01_Hair_AnimeToon), CH_Hostess01_Yuzuki_Head_Face(F00_000_00_FaceMouth_00_FACE_AnimeToon), Face.baked_1(F00_000_00_EyeWhite_00_EYE_AnimeToon), Face.baked_2(F00_000_00_FaceEyeline_00_FACE_AnimeToon), Face.baked_3(F00_000_00_FaceEyelash_00_FACE_AnimeToon), Face.baked_4(F00_000_00_FaceBrow_00_FACE_AnimeToon), Face.baked_5(F00_000_00_EyeIris_00_EYE_AnimeToon), Face.baked_6(F00_000_00_EyeHighlight_00_EYE_AnimeToon), Face.baked_7(F00_000_00_Face_00_SKIN_AnimeToon), Face.baked_8(F00_000_00_EyeExtra_01_EYE_AnimeToon), CH_Hostess01_Yuzuki_Outfit_Bodice(MAT_Hostess01_Dress_Bodice_AnimeToon), CH_Hostess01_Yuzuki_Outfit_Skirt_Inner(MAT_Hostess01_Dress_Satin_AnimeToon), CH_Hostess01_Yuzuki_Outfit_Skirt_Tulle(MAT_Hostess01_Dress_Tulle_AnimeToon), CH_Hostess01_Yuzuki_Outfit_Waistband(MAT_Hostess01_Dress_Waistband_AnimeToon), CH_Hostess01_Yuzuki_Shoes(MAT_Hostess01_Shoes_AnimeToon), 
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:218)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 218)
+
+[SceneDump] Booth3D_5: BackBrassTrim(BrushedAgedBrass_AnimeEnv), BackRib_0(OxbloodVelvet_AnimeEnv), BackRib_1(OxbloodVelvet_AnimeEnv), BackRib_2(OxbloodVelvet_AnimeEnv), BackRib_3(OxbloodVelvet_AnimeEnv), BackRib_4(OxbloodVelvet_AnimeEnv), BackRib_5(OxbloodVelvet_AnimeEnv), BackRib_6(OxbloodVelvet_AnimeEnv), BackWoodRail(OiledMahogany_AnimeEnv), BoothBaseShadow(ContactShadowMat), BoothPlinth(OiledMahogany_AnimeEnv), BoothPlinthBrassBead(BrushedAgedBrass_AnimeEnv), BoothPlinthMolding(OiledMahogany_AnimeEnv), BoothShadowReveal(ShadowReveal_AnimeEnv), BrassKick(BrushedAgedBrass_AnimeEnv), LampPedestal_Base(Universal Render Pipeline/Lit_AnimeEnv), LampPedestal_Cap(Universal Render Pipeline/Lit_AnimeEnv), LampPedestal_Collar(Universal Render Pipeline/Lit_AnimeEnv), LampPedestal_Kick(Universal Render Pipeline/Lit_AnimeEnv), LampPedestal_Orb(Universal Render Pipeline/Lit_AnimeEnv), LampPedestal_Reveal(Universal Render Pipeline/Lit_AnimeEnv), LampPedestal_Shadow(Universal Render Pipeline/Lit_AnimeEnv), OttomanL_Base(OiledMahogany_AnimeEnv), OttomanL_Cushion(OxbloodCushion_AnimeEnv), OttomanL_Foot_0.18_0.18(OiledMahogany_AnimeEnv), OttomanL_Foot_0.18_-0.18(OiledMahogany_AnimeEnv), OttomanL_Foot_-0.18_0.18(OiledMahogany_AnimeEnv), OttomanL_Foot_-0.18_-0.18(OiledMahogany_AnimeEnv), OttomanL_Kick(BrushedAgedBrass_AnimeEnv), OttomanL_Shadow(ContactShadowMat), OttomanR_Base(OiledMahogany_AnimeEnv), OttomanR_Cushion(OxbloodCushion_AnimeEnv), OttomanR_Foot_0.18_0.18(OiledMahogany_AnimeEnv), OttomanR_Foot_0.18_-0.18(OiledMahogany_AnimeEnv), OttomanR_Foot_-0.18_0.18(OiledMahogany_AnimeEnv), OttomanR_Foot_-0.18_-0.18(OiledMahogany_AnimeEnv), OttomanR_Kick(BrushedAgedBrass_AnimeEnv), OttomanR_Shadow(ContactShadowMat), SeatBack_0(OxbloodCushion_AnimeEnv), SeatBack_1(OxbloodCushion_AnimeEnv), SeatBack_2(OxbloodCushion_AnimeEnv), SeatLeft(OxbloodCushion_AnimeEnv), SeatRight(OxbloodCushion_AnimeEnv), SideBack_L(OxbloodVelvet_AnimeEnv), SideBack_R(OxbloodVelvet_AnimeEnv), SideDividerBrass_L(BrushedAgedBrass_AnimeEnv), SideDividerBrass_R(BrushedAgedBrass_AnimeEnv), SideDividerWood_L(OiledMahogany_AnimeEnv), SideDividerWood_R(OiledMahogany_AnimeEnv), StainedBack_0(Universal Render Pipeline/Lit_AnimeEnv), StainedBack_1(Universal Render Pipeline/Lit_AnimeEnv), StainedBack_2(Universal Render Pipeline/Lit_AnimeEnv), StainedBack_3(Universal Render Pipeline/Lit_AnimeEnv), StainedBack_4(Universal Render Pipeline/Lit_AnimeEnv), StainedBack_5(Universal Render Pipeline/Lit_AnimeEnv), StainedBack_6(Universal Render Pipeline/Lit_AnimeEnv), StainedBack_7(Universal Render Pipeline/Lit_AnimeEnv), StainedBack_8(Universal Render Pipeline/Lit_AnimeEnv), StainedSide_L_0(Universal Render Pipeline/Lit_AnimeEnv), StainedSide_L_1(Universal Render Pipeline/Lit_AnimeEnv), StainedSide_L_2(Universal Render Pipeline/Lit_AnimeEnv), StainedSide_L_3(Universal Render Pipeline/Lit_AnimeEnv), StainedSide_L_4(Universal Render Pipeline/Lit_AnimeEnv), StainedSide_R_0(Universal Render Pipeline/Lit_AnimeEnv), StainedSide_R_1(Universal Render Pipeline/Lit_AnimeEnv), StainedSide_R_2(Universal Render Pipeline/Lit_AnimeEnv), StainedSide_R_3(Universal Render Pipeline/Lit_AnimeEnv), StainedSide_R_4(Universal Render Pipeline/Lit_AnimeEnv), WainscotInset_L(OiledMahogany_AnimeEnv), WainscotInset_R(OiledMahogany_AnimeEnv), WainscotTrim_L(BrushedAgedBrass_AnimeEnv), WainscotTrim_R(BrushedAgedBrass_AnimeEnv), BudVaseW(CutCrystal_AnimeEnv), KeyFob(ShadowReveal_AnimeEnv), LampBase(BrushedAgedBrass_AnimeEnv), LampFinial(BrushedAgedBrass_AnimeEnv), LampShade(WarmLED2700K_AnimeEnv), LampStem(BrushedAgedBrass_AnimeEnv), LampTopRim(BrushedAgedBrass_AnimeEnv), MidAshtray_Body(CutCrystal_AnimeEnv), MidAshtray_BrassRim(BrushedAgedBrass_AnimeEnv), MidAshtray_CigFilter(CigaretteFilter_AnimeEnv), MidAshtray_CigPaper(CrispWhiteLinen_AnimeEnv), MidAshtray_Well(ShadowReveal_AnimeEnv), MidDecanter_AmberFill(WhiskyAmber_AnimeEnv), MidDecanter_Base(CutCrystal_AnimeEnv), MidDecanter_Body(CutCrystal_AnimeEnv), MidDecanter_BrassCollar(BrushedAgedBrass_AnimeEnv), MidDecanter_Coaster_Outer(BrushedAgedBrass_AnimeEnv), MidDecanter_Coaster_Pad(BurgundyLeather_AnimeEnv), MidDecanter_Neck(CutCrystal_AnimeEnv), MidDecanter_Stopper(CutCrystal_AnimeEnv), MidFluteA_Bowl(CutCrystal_AnimeEnv), MidFluteA_Champagne(ChampagneGold_AnimeEnv), MidFluteA_Coaster_Outer(BrushedAgedBrass_AnimeEnv), MidFluteA_Coaster_Pad(BurgundyLeather_AnimeEnv), MidFluteA_Foot(CutCrystal_AnimeEnv), MidFluteA_Stem(CutCrystal_AnimeEnv), MidFluteB_Bowl(CutCrystal_AnimeEnv), MidFluteB_Champagne(ChampagneGold_AnimeEnv), MidFluteB_Coaster_Outer(BrushedAgedBrass_AnimeEnv), MidFluteB_Coaster_Pad(BurgundyLeather_AnimeEnv), MidFluteB_Foot(CutCrystal_AnimeEnv), MidFluteB_Stem(CutCrystal_AnimeEnv), MidLighter_Body(BrushedAgedBrass_AnimeEnv), MidLighter_Seam(HammeredSilver_AnimeEnv), MidMenu_BottomCover(BurgundyLeather_AnimeEnv), MidMenu_BrassCrest(BrushedAgedBrass_AnimeEnv), MidMenu_BrassSpine(BrushedAgedBrass_AnimeEnv), MidMenu_Pages(CrispWhiteLinen_AnimeEnv), MidMenu_TopCover(BurgundyLeather_AnimeEnv), MidNapkinL_Bottom(CrispWhiteLinen_AnimeEnv), MidNapkinL_TopFold(CrispWhiteLinen_AnimeEnv), MidNapkinR_Bottom(CrispWhiteLinen_AnimeEnv), MidNapkinR_TopFold(CrispWhiteLinen_AnimeEnv), MidSnacks_BrassRim(BrushedAgedBrass_AnimeEnv), MidSnacks_ChocCenter(DarkChocolate_AnimeEnv), MidSnacks_Dish(PorcelainDish_AnimeEnv), MidSnacks_Fruit_0(LemonWedge_AnimeEnv), MidSnacks_Fruit_1(AgedCheese_AnimeEnv), MidSnacks_Fruit_2(LemonWedge_AnimeEnv), MidSnacks_Fruit_3(AgedCheese_AnimeEnv), MidTumblerL_Base(CutCrystal_AnimeEnv), MidTumblerL_Coaster_Outer(BrushedAgedBrass_AnimeEnv), MidTumblerL_Coaster_Pad(BurgundyLeather_AnimeEnv), MidTumblerL_Glass(CutCrystal_AnimeEnv), MidTumblerL_IceA(FrostedIceCube_AnimeEnv), MidTumblerL_IceB(FrostedIceCube_AnimeEnv), MidTumblerL_Whisky(WhiskyAmber_AnimeEnv), MidTumblerR_Base(CutCrystal_AnimeEnv), MidTumblerR_Coaster_Outer(BrushedAgedBrass_AnimeEnv), MidTumblerR_Coaster_Pad(BurgundyLeather_AnimeEnv), MidTumblerR_Glass(CutCrystal_AnimeEnv), MidTumblerR_IceA(FrostedIceCube_AnimeEnv), MidTumblerR_IceB(FrostedIceCube_AnimeEnv), MidTumblerR_Whisky(WhiskyAmber_AnimeEnv), RoseStemW(ParlorPalmLeaf_AnimeEnv), TableBrassEdge(BrushedAgedBrass_AnimeEnv), TableCollar(BrushedAgedBrass_AnimeEnv), TableColumn(OiledMahogany_AnimeEnv), TableFoot(OiledMahogany_AnimeEnv), TableFootBell(BrushedAgedBrass_AnimeEnv), TableMidRing(BrushedAgedBrass_AnimeEnv), TableShadow(ContactShadowMat), TableTopStone(NeroMarquinaMarble_AnimeEnv), TableUnderApron(OiledMahogany_AnimeEnv), WhiteRoseBloom(WhiteRose_AnimeEnv), BoothContactShadow(Universal Render Pipeline/Unlit), OttomanContactShadow(Universal Render Pipeline/Unlit), OttomanContactShadow(Universal Render Pipeline/Unlit), MicroProp_OshiboriTray(Universal Render Pipeline/Lit_AnimeEnv), MicroProp_OshiboriTowel_1(Universal Render Pipeline/Lit_AnimeEnv), MicroProp_OshiboriTowel_2(Universal Render Pipeline/Lit_AnimeEnv), MicroProp_Votive(Universal Render Pipeline/Lit_AnimeEnv), ChampagneBody(ChampagneEmerald_AnimeEnv), ChampagneNeck(BrushedAgedBrass_AnimeEnv), FluteBase_0.3(CutCrystal_AnimeEnv), FluteBase_0.14(CutCrystal_AnimeEnv), FluteBowl_0.3(CutCrystal_AnimeEnv), FluteBowl_0.14(CutCrystal_AnimeEnv), FluteStem_0.3(CutCrystal_AnimeEnv), FluteStem_0.14(CutCrystal_AnimeEnv), IceBucket(HammeredSilver_AnimeEnv), IceBucketRim(BrushedAgedBrass_AnimeEnv), OshiboriTowel(CrispWhiteLinen_AnimeEnv), OshiboriTray(OiledMahogany_AnimeEnv), ServiceNapkin(CrispWhiteLinen_AnimeEnv), Face(M00_000_00_FaceBrow_00_FACE_AnimeToon), Face.baked_1(M00_000_00_FaceMouth_00_FACE_AnimeToon), Face.baked_2(M00_000_00_EyeIris_00_EYE_AnimeToon), Face.baked_3(M00_000_00_EyeHighlight_00_EYE_AnimeToon), Face.baked_4(M00_000_00_EyeWhite_00_EYE_AnimeToon), Face.baked_5(M00_000_00_Face_00_SKIN_AnimeToon), Face.baked_6(M00_000_00_FaceEyelash_00_FACE_AnimeToon), Face.baked_7(M00_000_00_FaceEyeline_00_FACE_AnimeToon), Face.baked_8(M00_000_00_Face_00_SKIN_AnimeToon), Face.baked_9(M00_000_00_EyeExtra_01_EYE_AnimeToon), Body(M00_008_01_Body_00_SKIN_AnimeToon), Hair001(F00_000_Hair_00_HAIR_AnimeToon), CH_Hostess01_Yuzuki_Body(MAT_Hostess01_Skin_AnimeToon), CH_Hostess01_Yuzuki_Hair(MAT_Hostess01_Hair_AnimeToon), CH_Hostess01_Yuzuki_Head_Face(F00_000_00_FaceMouth_00_FACE_AnimeToon), Face.baked_1(F00_000_00_EyeWhite_00_EYE_AnimeToon), Face.baked_2(F00_000_00_FaceEyeline_00_FACE_AnimeToon), Face.baked_3(F00_000_00_FaceEyelash_00_FACE_AnimeToon), Face.baked_4(F00_000_00_FaceBrow_00_FACE_AnimeToon), Face.baked_5(F00_000_00_EyeIris_00_EYE_AnimeToon), Face.baked_6(F00_000_00_EyeHighlight_00_EYE_AnimeToon), Face.baked_7(F00_000_00_Face_00_SKIN_AnimeToon), Face.baked_8(F00_000_00_EyeExtra_01_EYE_AnimeToon), CH_Hostess01_Yuzuki_Outfit_Bodice(MAT_Hostess01_Dress_Bodice_AnimeToon), CH_Hostess01_Yuzuki_Outfit_Skirt_Inner(MAT_Hostess01_Dress_Satin_AnimeToon), CH_Hostess01_Yuzuki_Outfit_Skirt_Tulle(MAT_Hostess01_Dress_Tulle_AnimeToon), CH_Hostess01_Yuzuki_Outfit_Waistband(MAT_Hostess01_Dress_Waistband_AnimeToon), CH_Hostess01_Yuzuki_Shoes(MAT_Hostess01_Shoes_AnimeToon), 
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:218)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 218)
+
+[SceneDump] BackBarCabinet: BacklightPanel_0(AmberBacklight_AnimeEnv), BacklightPanel_1(AmberBacklight_AnimeEnv), BacklightPanel_2(AmberBacklight_AnimeEnv), BayTopArch_0(PolishedBrass_AnimeEnv), BayTopArch_1(PolishedBrass_AnimeEnv), BayTopArch_2(PolishedBrass_AnimeEnv), Bottle_0_0_0(BottleGreen_AnimeEnv), Bottle_0_0_1(BottleAmber_AnimeEnv), Bottle_0_0_2(BottleRuby_AnimeEnv), Bottle_0_0_3(BottleGold_AnimeEnv), Bottle_0_0_4(BottleCrystal_AnimeEnv), Bottle_0_0_5(BottleGreen_AnimeEnv), Bottle_0_1_0(BottleAmber_AnimeEnv), Bottle_0_1_1(BottleRuby_AnimeEnv), Bottle_0_1_2(BottleGold_AnimeEnv), Bottle_0_1_3(BottleCrystal_AnimeEnv), Bottle_0_1_4(BottleGreen_AnimeEnv), Bottle_0_1_5(BottleAmber_AnimeEnv), Bottle_0_2_0(BottleRuby_AnimeEnv), Bottle_0_2_1(BottleGold_AnimeEnv), Bottle_0_2_2(BottleCrystal_AnimeEnv), Bottle_0_2_3(BottleGreen_AnimeEnv), Bottle_0_2_4(BottleAmber_AnimeEnv), Bottle_0_2_5(BottleRuby_AnimeEnv), Bottle_1_0_0(BottleRuby_AnimeEnv), Bottle_1_0_1(BottleGold_AnimeEnv), Bottle_1_0_2(BottleCrystal_AnimeEnv), Bottle_1_0_3(BottleGreen_AnimeEnv), Bottle_1_0_4(BottleAmber_AnimeEnv), Bottle_1_0_5(BottleRuby_AnimeEnv), Bottle_1_1_0(BottleGold_AnimeEnv), Bottle_1_1_1(BottleCrystal_AnimeEnv), Bottle_1_1_2(BottleGreen_AnimeEnv), Bottle_1_1_3(BottleAmber_AnimeEnv), Bottle_1_1_4(BottleRuby_AnimeEnv), Bottle_1_1_5(BottleGold_AnimeEnv), Bottle_1_2_0(BottleCrystal_AnimeEnv), Bottle_1_2_1(BottleGreen_AnimeEnv), Bottle_1_2_2(BottleAmber_AnimeEnv), Bottle_1_2_3(BottleRuby_AnimeEnv), Bottle_1_2_4(BottleGold_AnimeEnv), Bottle_1_2_5(BottleCrystal_AnimeEnv), Bottle_2_0_0(BottleCrystal_AnimeEnv), Bottle_2_0_1(BottleGreen_AnimeEnv), Bottle_2_0_2(BottleAmber_AnimeEnv), Bottle_2_0_3(BottleRuby_AnimeEnv), Bottle_2_0_4(BottleGold_AnimeEnv), Bottle_2_0_5(BottleCrystal_AnimeEnv), Bottle_2_1_0(BottleGreen_AnimeEnv), Bottle_2_1_1(BottleAmber_AnimeEnv), Bottle_2_1_2(BottleRuby_AnimeEnv), Bottle_2_1_3(BottleGold_AnimeEnv), Bottle_2_1_4(BottleCrystal_AnimeEnv), Bottle_2_1_5(BottleGreen_AnimeEnv), Bottle_2_2_0(BottleAmber_AnimeEnv), Bottle_2_2_1(BottleRuby_AnimeEnv), Bottle_2_2_2(BottleGold_AnimeEnv), Bottle_2_2_3(BottleCrystal_AnimeEnv), Bottle_2_2_4(BottleGreen_AnimeEnv), Bottle_2_2_5(BottleAmber_AnimeEnv), BottleLabel_0_0_0(BottleLabel_AnimeEnv), BottleLabel_0_0_1(BottleLabel_AnimeEnv), BottleLabel_0_0_2(BottleLabel_AnimeEnv), BottleLabel_0_0_3(BottleLabel_AnimeEnv), BottleLabel_0_0_4(BottleLabel_AnimeEnv), BottleLabel_0_0_5(BottleLabel_AnimeEnv), BottleLabel_0_1_0(BottleLabel_AnimeEnv), BottleLabel_0_1_1(BottleLabel_AnimeEnv), BottleLabel_0_1_2(BottleLabel_AnimeEnv), BottleLabel_0_1_3(BottleLabel_AnimeEnv), BottleLabel_0_1_4(BottleLabel_AnimeEnv), BottleLabel_0_1_5(BottleLabel_AnimeEnv), BottleLabel_0_2_0(BottleLabel_AnimeEnv), BottleLabel_0_2_1(BottleLabel_AnimeEnv), BottleLabel_0_2_2(BottleLabel_AnimeEnv), BottleLabel_0_2_3(BottleLabel_AnimeEnv), BottleLabel_0_2_4(BottleLabel_AnimeEnv), BottleLabel_0_2_5(BottleLabel_AnimeEnv), BottleLabel_1_0_0(BottleLabel_AnimeEnv), BottleLabel_1_0_1(BottleLabel_AnimeEnv), BottleLabel_1_0_2(BottleLabel_AnimeEnv), BottleLabel_1_0_3(BottleLabel_AnimeEnv), BottleLabel_1_0_4(BottleLabel_AnimeEnv), BottleLabel_1_0_5(BottleLabel_AnimeEnv), BottleLabel_1_1_0(BottleLabel_AnimeEnv), BottleLabel_1_1_1(BottleLabel_AnimeEnv), BottleLabel_1_1_2(BottleLabel_AnimeEnv), BottleLabel_1_1_3(BottleLabel_AnimeEnv), BottleLabel_1_1_4(BottleLabel_AnimeEnv), BottleLabel_1_1_5(BottleLabel_AnimeEnv), BottleLabel_1_2_0(BottleLabel_AnimeEnv), BottleLabel_1_2_1(BottleLabel_AnimeEnv), BottleLabel_1_2_2(BottleLabel_AnimeEnv), BottleLabel_1_2_3(BottleLabel_AnimeEnv), BottleLabel_1_2_4(BottleLabel_AnimeEnv), BottleLabel_1_2_5(BottleLabel_AnimeEnv), BottleLabel_2_0_0(BottleLabel_AnimeEnv), BottleLabel_2_0_1(BottleLabel_AnimeEnv), BottleLabel_2_0_2(BottleLabel_AnimeEnv), BottleLabel_2_0_3(BottleLabel_AnimeEnv), BottleLabel_2_0_4(BottleLabel_AnimeEnv), BottleLabel_2_0_5(BottleLabel_AnimeEnv), BottleLabel_2_1_0(BottleLabel_AnimeEnv), BottleLabel_2_1_1(BottleLabel_AnimeEnv), BottleLabel_2_1_2(BottleLabel_AnimeEnv), BottleLabel_2_1_3(BottleLabel_AnimeEnv), BottleLabel_2_1_4(BottleLabel_AnimeEnv), BottleLabel_2_1_5(BottleLabel_AnimeEnv), BottleLabel_2_2_0(BottleLabel_AnimeEnv), BottleLabel_2_2_1(BottleLabel_AnimeEnv), BottleLabel_2_2_2(BottleLabel_AnimeEnv), BottleLabel_2_2_3(BottleLabel_AnimeEnv), BottleLabel_2_2_4(BottleLabel_AnimeEnv), BottleLabel_2_2_5(BottleLabel_AnimeEnv), CanopyBrassTrim(PolishedBrass_AnimeEnv), CanopyCrown(DarkMahogany_AnimeEnv), CanopyMain(WalnutWood_AnimeEnv), CredenzaCounterTop(WalnutWood_AnimeEnv), LowerCredenza(DarkMahogany_AnimeEnv), PilasterBase_0(DarkMahogany_AnimeEnv), PilasterBase_1(DarkMahogany_AnimeEnv), PilasterBase_2(DarkMahogany_AnimeEnv), PilasterBase_3(DarkMahogany_AnimeEnv), PilasterCap_0(PolishedBrass_AnimeEnv), PilasterCap_1(PolishedBrass_AnimeEnv), PilasterCap_2(PolishedBrass_AnimeEnv), PilasterCap_3(PolishedBrass_AnimeEnv), PilasterShaft_0(WalnutWood_AnimeEnv), PilasterShaft_1(WalnutWood_AnimeEnv), PilasterShaft_2(WalnutWood_AnimeEnv), PilasterShaft_3(WalnutWood_AnimeEnv), Shelf_0_0(WalnutWood_AnimeEnv), Shelf_0_1(WalnutWood_AnimeEnv), Shelf_0_2(WalnutWood_AnimeEnv), Shelf_1_0(WalnutWood_AnimeEnv), Shelf_1_1(WalnutWood_AnimeEnv), Shelf_1_2(WalnutWood_AnimeEnv), Shelf_2_0(WalnutWood_AnimeEnv), Shelf_2_1(WalnutWood_AnimeEnv), Shelf_2_2(WalnutWood_AnimeEnv), ShelfBrassEdge_0_0(PolishedBrass_AnimeEnv), ShelfBrassEdge_0_1(PolishedBrass_AnimeEnv), ShelfBrassEdge_0_2(PolishedBrass_AnimeEnv), ShelfBrassEdge_1_0(PolishedBrass_AnimeEnv), ShelfBrassEdge_1_1(PolishedBrass_AnimeEnv), ShelfBrassEdge_1_2(PolishedBrass_AnimeEnv), ShelfBrassEdge_2_0(PolishedBrass_AnimeEnv), ShelfBrassEdge_2_1(PolishedBrass_AnimeEnv), ShelfBrassEdge_2_2(PolishedBrass_AnimeEnv), StemGlass_0_0(StemwareGlass_AnimeEnv), StemGlass_0_1(StemwareGlass_AnimeEnv), StemGlass_0_2(StemwareGlass_AnimeEnv), StemGlass_0_3(StemwareGlass_AnimeEnv), StemGlass_0_4(StemwareGlass_AnimeEnv), StemGlass_1_0(StemwareGlass_AnimeEnv), StemGlass_1_1(StemwareGlass_AnimeEnv), StemGlass_1_2(StemwareGlass_AnimeEnv), StemGlass_1_3(StemwareGlass_AnimeEnv), StemGlass_1_4(StemwareGlass_AnimeEnv), StemGlass_2_0(StemwareGlass_AnimeEnv), StemGlass_2_1(StemwareGlass_AnimeEnv), StemGlass_2_2(StemwareGlass_AnimeEnv), StemGlass_2_3(StemwareGlass_AnimeEnv), StemGlass_2_4(StemwareGlass_AnimeEnv), StemRack_0(PolishedBrass_AnimeEnv), StemRack_1(PolishedBrass_AnimeEnv), StemRack_2(PolishedBrass_AnimeEnv), 
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:218)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 218)
+
+[SceneDump] ClubInterior_StudioGLB: AlcoveBacklight_0(BacklitAmberCove_AnimeEnv), AlcoveBacklight_1(BacklitAmberCove_AnimeEnv), AlcoveBacklight_2(BacklitAmberCove_AnimeEnv), AlcoveBacklight_3(BacklitAmberCove_AnimeEnv), AlcoveBacklight_4(BacklitAmberCove_AnimeEnv), AlcoveBacklight_5(BacklitAmberCove_AnimeEnv), AlcoveBacklight_6(BacklitAmberCove_AnimeEnv), AlcoveBacklight_7(BacklitAmberCove_AnimeEnv), AlcoveBacklight_8(BacklitAmberCove_AnimeEnv), AlcoveBacklight_9(BacklitAmberCove_AnimeEnv), AlcoveBacklight_10(BacklitAmberCove_AnimeEnv), AlcoveDiamond_0_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_0_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_0_4.2(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_1_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_1_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_1_4.2(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_2_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_2_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_2_4.2(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_3_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_3_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_3_4.2(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_4_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_4_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_4_4.2(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_5_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_5_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_5_4.2(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_6_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_6_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_6_4.2(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_7_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_7_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_7_4.2(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_8_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_8_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_8_4.2(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_9_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_9_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_9_4.2(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_10_2.3(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_10_3.25(BrushedAgedBrass_AnimeEnv), AlcoveDiamond_10_4.2(BrushedAgedBrass_AnimeEnv), BackAmberCoveBrassLip(BrushedAgedBrass_AnimeEnv), BackAmberCoveGlow(BacklitAmberCove_AnimeEnv), BackAmberCoveValance(OiledMahogany_AnimeEnv), BackSconce_0_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_0_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_0_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_0_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_0_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_0_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_0_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_0_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_0_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_0_TopRing_R(BrushedAgedBrass_AnimeEnv), BackSconce_1_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_1_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_1_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_1_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_1_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_1_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_1_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_1_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_1_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_1_TopRing_R(BrushedAgedBrass_AnimeEnv), BackSconce_2_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_2_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_2_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_2_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_2_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_2_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_2_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_2_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_2_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_2_TopRing_R(BrushedAgedBrass_AnimeEnv), BackSconce_3_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_3_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_3_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_3_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_3_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_3_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_3_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_3_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_3_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_3_TopRing_R(BrushedAgedBrass_AnimeEnv), BackSconce_4_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_4_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_4_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_4_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_4_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_4_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_4_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_4_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_4_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_4_TopRing_R(BrushedAgedBrass_AnimeEnv), BackSconce_5_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_5_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_5_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_5_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_5_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_5_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_5_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_5_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_5_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_5_TopRing_R(BrushedAgedBrass_AnimeEnv), BackSconce_6_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_6_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_6_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_6_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_6_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_6_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_6_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_6_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_6_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_6_TopRing_R(BrushedAgedBrass_AnimeEnv), BackSconce_7_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_7_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_7_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_7_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_7_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_7_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_7_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_7_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_7_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_7_TopRing_R(BrushedAgedBrass_AnimeEnv), BackSconce_8_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_8_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_8_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_8_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_8_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_8_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_8_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_8_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_8_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_8_TopRing_R(BrushedAgedBrass_AnimeEnv), BackSconce_9_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_9_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_9_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_9_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_9_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_9_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_9_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_9_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_9_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_9_TopRing_R(BrushedAgedBrass_AnimeEnv), BackSconce_10_Arm_L(BrushedAgedBrass_AnimeEnv), BackSconce_10_Arm_R(BrushedAgedBrass_AnimeEnv), BackSconce_10_Backplate(BrushedAgedBrass_AnimeEnv), BackSconce_10_Cup_L(BrushedAgedBrass_AnimeEnv), BackSconce_10_Cup_R(BrushedAgedBrass_AnimeEnv), BackSconce_10_Hub(BrushedAgedBrass_AnimeEnv), BackSconce_10_Shade_L(WarmLED2700K_AnimeEnv), BackSconce_10_Shade_R(WarmLED2700K_AnimeEnv), BackSconce_10_TopRing_L(BrushedAgedBrass_AnimeEnv), BackSconce_10_TopRing_R(BrushedAgedBrass_AnimeEnv), BackTierPlatform(TierCarpetOxblood_AnimeEnv), BackWainscotBrass_0(BrushedAgedBrass_AnimeEnv), BackWainscotBrass_1(BrushedAgedBrass_AnimeEnv), BackWainscotBrass_2(BrushedAgedBrass_AnimeEnv), BackWainscotBrass_3(BrushedAgedBrass_AnimeEnv), BackWainscotBrass_4(BrushedAgedBrass_AnimeEnv), BackWainscotBrass_5(BrushedAgedBrass_AnimeEnv), BackWainscotBrass_6(BrushedAgedBrass_AnimeEnv), BackWainscotBrass_7(BrushedAgedBrass_AnimeEnv), BackWainscotBrass_8(BrushedAgedBrass_AnimeEnv), BackWainscotBrass_9(BrushedAgedBrass_AnimeEnv), BackWainscotBrass_10(BrushedAgedBrass_AnimeEnv), BackWainscotPanel_0(OiledMahogany_AnimeEnv), BackWainscotPanel_1(OiledMahogany_AnimeEnv), BackWainscotPanel_2(OiledMahogany_AnimeEnv), BackWainscotPanel_3(OiledMahogany_AnimeEnv), BackWainscotPanel_4(OiledMahogany_AnimeEnv), BackWainscotPanel_5(OiledMahogany_AnimeEnv), BackWainscotPanel_6(OiledMahogany_AnimeEnv), BackWainscotPanel_7(OiledMahogany_AnimeEnv), BackWainscotPanel_8(OiledMahogany_AnimeEnv), BackWainscotPanel_9(OiledMahogany_AnimeEnv), BackWainscotPanel_10(OiledMahogany_AnimeEnv), BackWallChairRail(OiledMahogany_AnimeEnv), BackWallDadoBrass(BrushedAgedBrass_AnimeEnv), BackWallLowerAmberCove(BacklitAmberCove_AnimeEnv), BackWallWainscot(OiledMahogany_AnimeEnv), ChampStandBase(OiledMahogany_AnimeEnv), ChampStandBottleA(ChampagneEmerald_AnimeEnv), ChampStandBottleB(BrushedAgedBrass_AnimeEnv), ChampStandBucket(HammeredSilver_AnimeEnv), ChampStandBucketRim(BrushedAgedBrass_AnimeEnv), ChampStandCol(OiledMahogany_AnimeEnv), ChampStandColRing(BrushedAgedBrass_AnimeEnv), ChampStandKick(BrushedAgedBrass_AnimeEnv), ChampStandRim(BrushedAgedBrass_AnimeEnv), ChampStandShadow(ContactShadowMat), ChampStandTop(NeroMarquinaMarble_AnimeEnv), ChampStandTowel(CrispWhiteLinen_AnimeEnv), CoatHook_0(BrushedAgedBrass_AnimeEnv), CoatHook_1(BrushedAgedBrass_AnimeEnv), CoatHook_2(BrushedAgedBrass_AnimeEnv), CoatHook_3(BrushedAgedBrass_AnimeEnv), CoatRackBase(BrushedAgedBrass_AnimeEnv), CoatRackPole(BrushedAgedBrass_AnimeEnv), CredenzaIceBucket(HammeredSilver_AnimeEnv), CredenzaNapkinStack(CrispWhiteLinen_AnimeEnv), CrownBedMoldBack(OiledMahogany_AnimeEnv), CrownMoldingBrass(BrushedAgedBrass_AnimeEnv), CrownMoldingWood(OiledMahogany_AnimeEnv), CrownTopBrassFillet(BrushedAgedBrass_AnimeEnv), DamaskFrame_0(BrushedAgedBrass_AnimeEnv), DamaskFrame_1(BrushedAgedBrass_AnimeEnv), DamaskFrame_2(BrushedAgedBrass_AnimeEnv), DamaskFrame_3(BrushedAgedBrass_AnimeEnv), DamaskFrame_4(BrushedAgedBrass_AnimeEnv), DamaskFrame_5(BrushedAgedBrass_AnimeEnv), DamaskFrame_6(BrushedAgedBrass_AnimeEnv), DamaskFrame_7(BrushedAgedBrass_AnimeEnv), DamaskFrame_8(BrushedAgedBrass_AnimeEnv), DamaskFrame_9(BrushedAgedBrass_AnimeEnv), DamaskFrame_10(BrushedAgedBrass_AnimeEnv), DamaskInset_0(DamaskRedGold_AnimeEnv), DamaskInset_1(DamaskRedGold_AnimeEnv), DamaskInset_2(DamaskRedGold_AnimeEnv), DamaskInset_3(DamaskRedGold_AnimeEnv), DamaskInset_4(DamaskRedGold_AnimeEnv), DamaskInset_5(DamaskRedGold_AnimeEnv), DamaskInset_6(DamaskRedGold_AnimeEnv), DamaskInset_7(DamaskRedGold_AnimeEnv), DamaskInset_8(DamaskRedGold_AnimeEnv), DamaskInset_9(DamaskRedGold_AnimeEnv), DamaskInset_10(DamaskRedGold_AnimeEnv), DoorBrassTrimL(BrushedAgedBrass_AnimeEnv), DoorBrassTrimR(BrushedAgedBrass_AnimeEnv), DoorHandleL(BrushedAgedBrass_AnimeEnv), DoorHandleR(BrushedAgedBrass_AnimeEnv), DoorKickL(BrushedAgedBrass_AnimeEnv), DoorKickR(BrushedAgedBrass_AnimeEnv), DrapeTie_N(BrushedAgedBrass_AnimeEnv), DrapeTie_S(BrushedAgedBrass_AnimeEnv), EntranceDoorL(OiledMahogany_AnimeEnv), EntranceDoorR(OiledMahogany_AnimeEnv), EntranceFrameL(OiledMahogany_AnimeEnv), EntranceFrameR(OiledMahogany_AnimeEnv), EntranceHeader(OiledMahogany_AnimeEnv), EntranceHeaderBrass(BrushedAgedBrass_AnimeEnv), EntranceTransom(WarmLED2700K_AnimeEnv), ForeChampStandR_Base(BrushedAgedBrass_AnimeEnv), ForeChampStandR_BaseStep(OiledMahogany_AnimeEnv), ForeChampStandR_Bottle(ChampagneEmerald_AnimeEnv), ForeChampStandR_BottleNeck(BrushedAgedBrass_AnimeEnv), ForeChampStandR_Bucket(HammeredSilver_AnimeEnv), ForeChampStandR_BucketRim(BrushedAgedBrass_AnimeEnv), ForeChampStandR_MidKnop(BrushedAgedBrass_AnimeEnv), ForeChampStandR_Ring(BrushedAgedBrass_AnimeEnv), ForeChampStandR_Sh(ContactShadowMat), ForeChampStandR_Stem(BrushedAgedBrass_AnimeEnv), ForeChampStandR_Towel(CrispWhiteLinen_AnimeEnv), ForegroundCarpetFloor(TierCarpetOxblood_AnimeEnv), ForeRunnerBorderN(RugBorderOxblood_AnimeEnv), ForeRunnerBorderS(RugBorderOxblood_AnimeEnv), ForeRunnerBrassInnerN(BrushedAgedBrass_AnimeEnv), ForeRunnerBrassInnerS(BrushedAgedBrass_AnimeEnv), ForeRunnerBrassOuterN(BrushedAgedBrass_AnimeEnv), ForeRunnerBrassOuterS(BrushedAgedBrass_AnimeEnv), ForeRunnerEnd_5.7(BrushedAgedBrass_AnimeEnv), ForeRunnerEnd_-5.7(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_0.0_CenterBoss(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_0.0_DiamondInset(RugBorderOxblood_AnimeEnv), ForeRunnerMed_0.0_DiamondOuter(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_0.0_OuterField(RugBorderOxblood_AnimeEnv), ForeRunnerMed_0.0_OuterRing(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_0.0_StarX(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_0.0_StarY(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_2.5_CenterBoss(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_2.5_DiamondInset(RugBorderOxblood_AnimeEnv), ForeRunnerMed_2.5_DiamondOuter(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_2.5_OuterField(RugBorderOxblood_AnimeEnv), ForeRunnerMed_2.5_OuterRing(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_2.5_StarX(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_2.5_StarY(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_5.0_CenterBoss(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_5.0_DiamondInset(RugBorderOxblood_AnimeEnv), ForeRunnerMed_5.0_DiamondOuter(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_5.0_OuterField(RugBorderOxblood_AnimeEnv), ForeRunnerMed_5.0_OuterRing(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_5.0_StarX(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_5.0_StarY(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_-2.5_CenterBoss(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_-2.5_DiamondInset(RugBorderOxblood_AnimeEnv), ForeRunnerMed_-2.5_DiamondOuter(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_-2.5_OuterField(RugBorderOxblood_AnimeEnv), ForeRunnerMed_-2.5_OuterRing(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_-2.5_StarX(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_-2.5_StarY(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_-5.0_CenterBoss(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_-5.0_DiamondInset(RugBorderOxblood_AnimeEnv), ForeRunnerMed_-5.0_DiamondOuter(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_-5.0_OuterField(RugBorderOxblood_AnimeEnv), ForeRunnerMed_-5.0_OuterRing(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_-5.0_StarX(BrushedAgedBrass_AnimeEnv), ForeRunnerMed_-5.0_StarY(BrushedAgedBrass_AnimeEnv), ForeRunnerMedallion_5.7_3.23(BrushedAgedBrass_AnimeEnv), ForeRunnerMedallion_5.7_4.27(BrushedAgedBrass_AnimeEnv), ForeRunnerMedallion_-5.7_3.23(BrushedAgedBrass_AnimeEnv), ForeRunnerMedallion_-5.7_4.27(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Ball_0(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Ball_1(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Base_0(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Base_1(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Bell_0(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Bell_1(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Collar_0(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Collar_1(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Post_0(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Post_1(BrushedAgedBrass_AnimeEnv), ForeStanchionL_Rope_0(VelvetRopeRed_AnimeEnv), ForeStanchionL_Rope_1(VelvetRopeRed_AnimeEnv), ForeStanchionL_Rope_2(VelvetRopeRed_AnimeEnv), ForeStanchionL_Rope_3(VelvetRopeRed_AnimeEnv), ForeStanchionL_Rope_4(VelvetRopeRed_AnimeEnv), ForeStanchionL_Sh_0(ContactShadowMat), ForeStanchionL_Sh_1(ContactShadowMat), ForeStanchionR_Ball_0(BrushedAgedBrass_AnimeEnv), ForeStanchionR_Ball_1(BrushedAgedBrass_AnimeEnv), ForeStanchionR_Base_0(BrushedAgedBrass_AnimeEnv), ForeStanchionR_Base_1(BrushedAgedBrass_AnimeEnv), ForeStanchionR_Bell_0(BrushedAgedBrass_AnimeEnv), ForeStanchionR_Bell_1(BrushedAgedBrass_AnimeEnv), ForeStanchionR_Collar_0(BrushedAgedBrass_AnimeEnv), ForeStanchionR_Collar_1(BrushedAgedBrass_AnimeEnv), ForeStanchionR_Post_0(BrushedAgedBrass_AnimeEnv), ForeStanchionR_Post_1(BrushedAgedBrass_AnimeEnv), ForeStanchionR_Rope_0(VelvetRopeRed_AnimeEnv), ForeStanchionR_Rope_1(VelvetRopeRed_AnimeEnv), ForeStanchionR_Rope_2(VelvetRopeRed_AnimeEnv), ForeStanchionR_Rope_3(VelvetRopeRed_AnimeEnv), ForeStanchionR_Rope_4(VelvetRopeRed_AnimeEnv), ForeStanchionR_Sh_0(ContactShadowMat), ForeStanchionR_Sh_1(ContactShadowMat), FoyerDrape_N_0(OxbloodVelvet_AnimeEnv), FoyerDrape_N_1(OxbloodVelvet_AnimeEnv), FoyerDrape_N_2(OxbloodVelvet_AnimeEnv), FoyerDrape_S_0(OxbloodVelvet_AnimeEnv), FoyerDrape_S_1(OxbloodVelvet_AnimeEnv), FoyerDrape_S_2(OxbloodVelvet_AnimeEnv), FoyerRugBorder(RugBorderOxblood_AnimeEnv), FoyerRugBrassOuter(BrushedAgedBrass_AnimeEnv), FoyerRugCenter(TierCarpetOxblood_AnimeEnv), HostLedger(BurgundyLeather_AnimeEnv), HostPodiumBody(OiledMahogany_AnimeEnv), HostPodiumKick(BrushedAgedBrass_AnimeEnv), HostPodiumShadow(ContactShadowMat), HostPodiumTrim(BrushedAgedBrass_AnimeEnv), JapaneseExitSignBox(JapaneseExitSign_AnimeEnv), LeftAmberCoveGlow(BacklitAmberCove_AnimeEnv), LeftAmberCoveValance(OiledMahogany_AnimeEnv), LeftArtCoveA(BacklitAmberCove_AnimeEnv), LeftArtCoveB(BacklitAmberCove_AnimeEnv), LeftCrownBedMold(OiledMahogany_AnimeEnv), LeftCrownBrass(BrushedAgedBrass_AnimeEnv), LeftCrownWood(OiledMahogany_AnimeEnv), LeftPilaster_0(OiledMahogany_AnimeEnv), LeftPilaster_1(OiledMahogany_AnimeEnv), LeftPilaster_2(OiledMahogany_AnimeEnv), LeftPilaster_3(OiledMahogany_AnimeEnv), LeftPilaster_4(OiledMahogany_AnimeEnv), LeftPilasterBase_0(OiledMahogany_AnimeEnv), LeftPilasterBase_1(OiledMahogany_AnimeEnv), LeftPilasterBase_2(OiledMahogany_AnimeEnv), LeftPilasterBase_3(OiledMahogany_AnimeEnv), LeftPilasterBase_4(OiledMahogany_AnimeEnv), LeftPilasterCap_0(BrushedAgedBrass_AnimeEnv), LeftPilasterCap_1(BrushedAgedBrass_AnimeEnv), LeftPilasterCap_2(BrushedAgedBrass_AnimeEnv), LeftPilasterCap_3(BrushedAgedBrass_AnimeEnv), LeftPilasterCap_4(BrushedAgedBrass_AnimeEnv), LeftPilasterRing_0(BrushedAgedBrass_AnimeEnv), LeftPilasterRing_1(BrushedAgedBrass_AnimeEnv), LeftPilasterRing_2(BrushedAgedBrass_AnimeEnv), LeftPilasterRing_3(BrushedAgedBrass_AnimeEnv), LeftPilasterRing_4(BrushedAgedBrass_AnimeEnv), LeftSconce_0_Arm_L(BrushedAgedBrass_AnimeEnv), LeftSconce_0_Arm_R(BrushedAgedBrass_AnimeEnv), LeftSconce_0_Backplate(BrushedAgedBrass_AnimeEnv), LeftSconce_0_Cup_L(BrushedAgedBrass_AnimeEnv), LeftSconce_0_Cup_R(BrushedAgedBrass_AnimeEnv), LeftSconce_0_Hub(BrushedAgedBrass_AnimeEnv), LeftSconce_0_Shade_L(WarmLED2700K_AnimeEnv), LeftSconce_0_Shade_R(WarmLED2700K_AnimeEnv), LeftSconce_0_TopRing_L(BrushedAgedBrass_AnimeEnv), LeftSconce_0_TopRing_R(BrushedAgedBrass_AnimeEnv), LeftSconce_1_Arm_L(BrushedAgedBrass_AnimeEnv), LeftSconce_1_Arm_R(BrushedAgedBrass_AnimeEnv), LeftSconce_1_Backplate(BrushedAgedBrass_AnimeEnv), LeftSconce_1_Cup_L(BrushedAgedBrass_AnimeEnv), LeftSconce_1_Cup_R(BrushedAgedBrass_AnimeEnv), LeftSconce_1_Hub(BrushedAgedBrass_AnimeEnv), LeftSconce_1_Shade_L(WarmLED2700K_AnimeEnv), LeftSconce_1_Shade_R(WarmLED2700K_AnimeEnv), LeftSconce_1_TopRing_L(BrushedAgedBrass_AnimeEnv), LeftSconce_1_TopRing_R(BrushedAgedBrass_AnimeEnv), LeftSconce_2_Arm_L(BrushedAgedBrass_AnimeEnv), LeftSconce_2_Arm_R(BrushedAgedBrass_AnimeEnv), LeftSconce_2_Backplate(BrushedAgedBrass_AnimeEnv), LeftSconce_2_Cup_L(BrushedAgedBrass_AnimeEnv), LeftSconce_2_Cup_R(BrushedAgedBrass_AnimeEnv), LeftSconce_2_Hub(BrushedAgedBrass_AnimeEnv), LeftSconce_2_Shade_L(WarmLED2700K_AnimeEnv), LeftSconce_2_Shade_R(WarmLED2700K_AnimeEnv), LeftSconce_2_TopRing_L(BrushedAgedBrass_AnimeEnv), LeftSconce_2_TopRing_R(BrushedAgedBrass_AnimeEnv), LeftSconce_3_Arm_L(BrushedAgedBrass_AnimeEnv), LeftSconce_3_Arm_R(BrushedAgedBrass_AnimeEnv), LeftSconce_3_Backplate(BrushedAgedBrass_AnimeEnv), LeftSconce_3_Cup_L(BrushedAgedBrass_AnimeEnv), LeftSconce_3_Cup_R(BrushedAgedBrass_AnimeEnv), LeftSconce_3_Hub(BrushedAgedBrass_AnimeEnv), LeftSconce_3_Shade_L(WarmLED2700K_AnimeEnv), LeftSconce_3_Shade_R(WarmLED2700K_AnimeEnv), LeftSconce_3_TopRing_L(BrushedAgedBrass_AnimeEnv), LeftSconce_3_TopRing_R(BrushedAgedBrass_AnimeEnv), LeftSconce_4_Arm_L(BrushedAgedBrass_AnimeEnv), LeftSconce_4_Arm_R(BrushedAgedBrass_AnimeEnv), LeftSconce_4_Backplate(BrushedAgedBrass_AnimeEnv), LeftSconce_4_Cup_L(BrushedAgedBrass_AnimeEnv), LeftSconce_4_Cup_R(BrushedAgedBrass_AnimeEnv), LeftSconce_4_Hub(BrushedAgedBrass_AnimeEnv), LeftSconce_4_Shade_L(WarmLED2700K_AnimeEnv), LeftSconce_4_Shade_R(WarmLED2700K_AnimeEnv), LeftSconce_4_TopRing_L(BrushedAgedBrass_AnimeEnv), LeftSconce_4_TopRing_R(BrushedAgedBrass_AnimeEnv), LeftWainscotBrass_1.7(BrushedAgedBrass_AnimeEnv), LeftWainscotBrass_3.8(BrushedAgedBrass_AnimeEnv), LeftWainscotBrass_-3.6(BrushedAgedBrass_AnimeEnv), LeftWainscotPanel_1.7(OiledMahogany_AnimeEnv), LeftWainscotPanel_3.8(OiledMahogany_AnimeEnv), LeftWainscotPanel_-3.6(OiledMahogany_AnimeEnv), LeftWallBaseBrass(BrushedAgedBrass_AnimeEnv), LeftWallChairRail(OiledMahogany_AnimeEnv), LeftWallDadoBrass(BrushedAgedBrass_AnimeEnv), LeftWallLowerAmberCove(BacklitAmberCove_AnimeEnv), LeftWallWainscot(OiledMahogany_AnimeEnv), Pilaster_0(OiledMahogany_AnimeEnv), Pilaster_1(OiledMahogany_AnimeEnv), Pilaster_2(OiledMahogany_AnimeEnv), Pilaster_3(OiledMahogany_AnimeEnv), Pilaster_4(OiledMahogany_AnimeEnv), Pilaster_5(OiledMahogany_AnimeEnv), Pilaster_6(OiledMahogany_AnimeEnv), Pilaster_7(OiledMahogany_AnimeEnv), Pilaster_8(OiledMahogany_AnimeEnv), Pilaster_9(OiledMahogany_AnimeEnv), Pilaster_10(OiledMahogany_AnimeEnv), PilasterBase_0(OiledMahogany_AnimeEnv), PilasterBase_1(OiledMahogany_AnimeEnv), PilasterBase_2(OiledMahogany_AnimeEnv), PilasterBase_3(OiledMahogany_AnimeEnv), PilasterBase_4(OiledMahogany_AnimeEnv), PilasterBase_5(OiledMahogany_AnimeEnv), PilasterBase_6(OiledMahogany_AnimeEnv), PilasterBase_7(OiledMahogany_AnimeEnv), PilasterBase_8(OiledMahogany_AnimeEnv), PilasterBase_9(OiledMahogany_AnimeEnv), PilasterBase_10(OiledMahogany_AnimeEnv), PilasterBaseBrass_0(BrushedAgedBrass_AnimeEnv), PilasterBaseBrass_1(BrushedAgedBrass_AnimeEnv), PilasterBaseBrass_2(BrushedAgedBrass_AnimeEnv), PilasterBaseBrass_3(BrushedAgedBrass_AnimeEnv), PilasterBaseBrass_4(BrushedAgedBrass_AnimeEnv), PilasterBaseBrass_5(BrushedAgedBrass_AnimeEnv), PilasterBaseBrass_6(BrushedAgedBrass_AnimeEnv), PilasterBaseBrass_7(BrushedAgedBrass_AnimeEnv), PilasterBaseBrass_8(BrushedAgedBrass_AnimeEnv), PilasterBaseBrass_9(BrushedAgedBrass_AnimeEnv), PilasterBaseBrass_10(BrushedAgedBrass_AnimeEnv), PilasterCap_0(BrushedAgedBrass_AnimeEnv), PilasterCap_1(BrushedAgedBrass_AnimeEnv), PilasterCap_2(BrushedAgedBrass_AnimeEnv), PilasterCap_3(BrushedAgedBrass_AnimeEnv), PilasterCap_4(BrushedAgedBrass_AnimeEnv), PilasterCap_5(BrushedAgedBrass_AnimeEnv), PilasterCap_6(BrushedAgedBrass_AnimeEnv), PilasterCap_7(BrushedAgedBrass_AnimeEnv), PilasterCap_8(BrushedAgedBrass_AnimeEnv), PilasterCap_9(BrushedAgedBrass_AnimeEnv), PilasterCap_10(BrushedAgedBrass_AnimeEnv), PilasterFlute_0_0.0(ShadowReveal_AnimeEnv), PilasterFlute_0_0.11(ShadowReveal_AnimeEnv), PilasterFlute_0_-0.11(ShadowReveal_AnimeEnv), PilasterFlute_1_0.0(ShadowReveal_AnimeEnv), PilasterFlute_1_0.11(ShadowReveal_AnimeEnv), PilasterFlute_1_-0.11(ShadowReveal_AnimeEnv), PilasterFlute_2_0.0(ShadowReveal_AnimeEnv), PilasterFlute_2_0.11(ShadowReveal_AnimeEnv), PilasterFlute_2_-0.11(ShadowReveal_AnimeEnv), PilasterFlute_3_0.0(ShadowReveal_AnimeEnv), PilasterFlute_3_0.11(ShadowReveal_AnimeEnv), PilasterFlute_3_-0.11(ShadowReveal_AnimeEnv), PilasterFlute_4_0.0(ShadowReveal_AnimeEnv), PilasterFlute_4_0.11(ShadowReveal_AnimeEnv), PilasterFlute_4_-0.11(ShadowReveal_AnimeEnv), PilasterFlute_5_0.0(ShadowReveal_AnimeEnv), PilasterFlute_5_0.11(ShadowReveal_AnimeEnv), PilasterFlute_5_-0.11(ShadowReveal_AnimeEnv), PilasterFlute_6_0.0(ShadowReveal_AnimeEnv), PilasterFlute_6_0.11(ShadowReveal_AnimeEnv), PilasterFlute_6_-0.11(ShadowReveal_AnimeEnv), PilasterFlute_7_0.0(ShadowReveal_AnimeEnv), PilasterFlute_7_0.11(ShadowReveal_AnimeEnv), PilasterFlute_7_-0.11(ShadowReveal_AnimeEnv), PilasterFlute_8_0.0(ShadowReveal_AnimeEnv), PilasterFlute_8_0.11(ShadowReveal_AnimeEnv), PilasterFlute_8_-0.11(ShadowReveal_AnimeEnv), PilasterFlute_9_0.0(ShadowReveal_AnimeEnv), PilasterFlute_9_0.11(ShadowReveal_AnimeEnv), PilasterFlute_9_-0.11(ShadowReveal_AnimeEnv), PilasterFlute_10_0.0(ShadowReveal_AnimeEnv), PilasterFlute_10_0.11(ShadowReveal_AnimeEnv), PilasterFlute_10_-0.11(ShadowReveal_AnimeEnv), PilasterMidRing_0(BrushedAgedBrass_AnimeEnv), PilasterMidRing_1(BrushedAgedBrass_AnimeEnv), PilasterMidRing_2(BrushedAgedBrass_AnimeEnv), PilasterMidRing_3(BrushedAgedBrass_AnimeEnv), PilasterMidRing_4(BrushedAgedBrass_AnimeEnv), PilasterMidRing_5(BrushedAgedBrass_AnimeEnv), PilasterMidRing_6(BrushedAgedBrass_AnimeEnv), PilasterMidRing_7(BrushedAgedBrass_AnimeEnv), PilasterMidRing_8(BrushedAgedBrass_AnimeEnv), PilasterMidRing_9(BrushedAgedBrass_AnimeEnv), PilasterMidRing_10(BrushedAgedBrass_AnimeEnv), PlanterEntN_Body(OiledMahogany_AnimeEnv), PlanterEntN_BrassBase(BrushedAgedBrass_AnimeEnv), PlanterEntN_BrassRim(BrushedAgedBrass_AnimeEnv), PlanterEntN_Frond_0(ParlorPalmLeaf_AnimeEnv), PlanterEntN_Frond_1(ParlorPalmLeaf_AnimeEnv), PlanterEntN_Frond_2(ParlorPalmLeaf_AnimeEnv), PlanterEntN_Frond_3(ParlorPalmLeaf_AnimeEnv), PlanterEntN_Frond_4(ParlorPalmLeaf_AnimeEnv), PlanterEntN_Frond_5(ParlorPalmLeaf_AnimeEnv), PlanterEntN_Frond_6(ParlorPalmLeaf_AnimeEnv), PlanterEntN_Reveal(ShadowReveal_AnimeEnv), PlanterEntN_Shadow(ContactShadowMat), PlanterEntN_TopFrond_0(ParlorPalmLeaf_AnimeEnv), PlanterEntN_TopFrond_1(ParlorPalmLeaf_AnimeEnv), PlanterEntN_TopFrond_2(ParlorPalmLeaf_AnimeEnv), PlanterEntN_TopFrond_3(ParlorPalmLeaf_AnimeEnv), PlanterForeL_Body(OiledMahogany_AnimeEnv), PlanterForeL_BrassBase(BrushedAgedBrass_AnimeEnv), PlanterForeL_BrassRim(BrushedAgedBrass_AnimeEnv), PlanterForeL_Frond_0(ParlorPalmLeaf_AnimeEnv), PlanterForeL_Frond_1(ParlorPalmLeaf_AnimeEnv), PlanterForeL_Frond_2(ParlorPalmLeaf_AnimeEnv), PlanterForeL_Frond_3(ParlorPalmLeaf_AnimeEnv), PlanterForeL_Frond_4(ParlorPalmLeaf_AnimeEnv), PlanterForeL_Frond_5(ParlorPalmLeaf_AnimeEnv), PlanterForeL_Frond_6(ParlorPalmLeaf_AnimeEnv), PlanterForeL_Reveal(ShadowReveal_AnimeEnv), PlanterForeL_Shadow(ContactShadowMat), PlanterForeL_TopFrond_0(ParlorPalmLeaf_AnimeEnv), PlanterForeL_TopFrond_1(ParlorPalmLeaf_AnimeEnv), PlanterForeL_TopFrond_2(ParlorPalmLeaf_AnimeEnv), PlanterForeL_TopFrond_3(ParlorPalmLeaf_AnimeEnv), PlanterForeR_Body(OiledMahogany_AnimeEnv), PlanterForeR_BrassBase(BrushedAgedBrass_AnimeEnv), PlanterForeR_BrassRim(BrushedAgedBrass_AnimeEnv), PlanterForeR_Frond_0(ParlorPalmLeaf_AnimeEnv), PlanterForeR_Frond_1(ParlorPalmLeaf_AnimeEnv), PlanterForeR_Frond_2(ParlorPalmLeaf_AnimeEnv), PlanterForeR_Frond_3(ParlorPalmLeaf_AnimeEnv), PlanterForeR_Frond_4(ParlorPalmLeaf_AnimeEnv), PlanterForeR_Frond_5(ParlorPalmLeaf_AnimeEnv), PlanterForeR_Frond_6(ParlorPalmLeaf_AnimeEnv), PlanterForeR_Reveal(ShadowReveal_AnimeEnv), PlanterForeR_Shadow(ContactShadowMat), PlanterForeR_TopFrond_0(ParlorPalmLeaf_AnimeEnv), PlanterForeR_TopFrond_1(ParlorPalmLeaf_AnimeEnv), PlanterForeR_TopFrond_2(ParlorPalmLeaf_AnimeEnv), PlanterForeR_TopFrond_3(ParlorPalmLeaf_AnimeEnv), PlanterMidL_Body(OiledMahogany_AnimeEnv), PlanterMidL_BrassBase(BrushedAgedBrass_AnimeEnv), PlanterMidL_BrassRim(BrushedAgedBrass_AnimeEnv), PlanterMidL_Frond_0(ParlorPalmLeaf_AnimeEnv), PlanterMidL_Frond_1(ParlorPalmLeaf_AnimeEnv), PlanterMidL_Frond_2(ParlorPalmLeaf_AnimeEnv), PlanterMidL_Frond_3(ParlorPalmLeaf_AnimeEnv), PlanterMidL_Frond_4(ParlorPalmLeaf_AnimeEnv), PlanterMidL_Frond_5(ParlorPalmLeaf_AnimeEnv), PlanterMidL_Frond_6(ParlorPalmLeaf_AnimeEnv), PlanterMidL_Reveal(ShadowReveal_AnimeEnv), PlanterMidL_Shadow(ContactShadowMat), PlanterMidL_TopFrond_0(ParlorPalmLeaf_AnimeEnv), PlanterMidL_TopFrond_1(ParlorPalmLeaf_AnimeEnv), PlanterMidL_TopFrond_2(ParlorPalmLeaf_AnimeEnv), PlanterMidL_TopFrond_3(ParlorPalmLeaf_AnimeEnv), PodiumBankerShade(WarmLED2700K_AnimeEnv), PodiumLampStem(BrushedAgedBrass_AnimeEnv), ServiceCredenza(OiledMahogany_AnimeEnv), ServiceCredenzaKick(BrushedAgedBrass_AnimeEnv), ServiceCredenzaShadow(ContactShadowMat), ServiceCredenzaTop(NeroMarquinaMarble_AnimeEnv), SideWalkBackBorderL_2.5(RugBorderOxblood_AnimeEnv), SideWalkBackBorderL_-2.5(RugBorderOxblood_AnimeEnv), SideWalkBackBorderR_2.5(RugBorderOxblood_AnimeEnv), SideWalkBackBorderR_-2.5(RugBorderOxblood_AnimeEnv), SideWalkBackBrassInL_2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackBrassInL_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackBrassInR_2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackBrassInR_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackBrassOutL_2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackBrassOutL_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackBrassOutR_2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackBrassOutR_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackCapN_2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackCapN_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackCapS_2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackCapS_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_2.5_-1.78_CenterBoss(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_2.5_-1.78_DiamondInset(RugBorderOxblood_AnimeEnv), SideWalkBackMed_2.5_-1.78_DiamondOuter(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_2.5_-1.78_OuterField(RugBorderOxblood_AnimeEnv), SideWalkBackMed_2.5_-1.78_OuterRing(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_2.5_-1.78_StarX(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_2.5_-1.78_StarY(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_2.5_-3.75_CenterBoss(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_2.5_-3.75_DiamondInset(RugBorderOxblood_AnimeEnv), SideWalkBackMed_2.5_-3.75_DiamondOuter(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_2.5_-3.75_OuterField(RugBorderOxblood_AnimeEnv), SideWalkBackMed_2.5_-3.75_OuterRing(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_2.5_-3.75_StarX(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_2.5_-3.75_StarY(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_-2.5_-1.78_CenterBoss(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_-2.5_-1.78_DiamondInset(RugBorderOxblood_AnimeEnv), SideWalkBackMed_-2.5_-1.78_DiamondOuter(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_-2.5_-1.78_OuterField(RugBorderOxblood_AnimeEnv), SideWalkBackMed_-2.5_-1.78_OuterRing(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_-2.5_-1.78_StarX(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_-2.5_-1.78_StarY(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_-2.5_-3.75_CenterBoss(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_-2.5_-3.75_DiamondInset(RugBorderOxblood_AnimeEnv), SideWalkBackMed_-2.5_-3.75_DiamondOuter(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_-2.5_-3.75_OuterField(RugBorderOxblood_AnimeEnv), SideWalkBackMed_-2.5_-3.75_OuterRing(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_-2.5_-3.75_StarX(BrushedAgedBrass_AnimeEnv), SideWalkBackMed_-2.5_-3.75_StarY(BrushedAgedBrass_AnimeEnv), SideWalkForeBorderL_2.5(RugBorderOxblood_AnimeEnv), SideWalkForeBorderL_-2.5(RugBorderOxblood_AnimeEnv), SideWalkForeBorderR_2.5(RugBorderOxblood_AnimeEnv), SideWalkForeBorderR_-2.5(RugBorderOxblood_AnimeEnv), SideWalkForeBrassInL_2.5(BrushedAgedBrass_AnimeEnv), SideWalkForeBrassInL_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkForeBrassInR_2.5(BrushedAgedBrass_AnimeEnv), SideWalkForeBrassInR_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkForeBrassOutL_2.5(BrushedAgedBrass_AnimeEnv), SideWalkForeBrassOutL_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkForeBrassOutR_2.5(BrushedAgedBrass_AnimeEnv), SideWalkForeBrassOutR_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkForeCapN_2.5(BrushedAgedBrass_AnimeEnv), SideWalkForeCapN_-2.5(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_2.5_0.92_CenterBoss(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_2.5_0.92_DiamondInset(RugBorderOxblood_AnimeEnv), SideWalkForeMed_2.5_0.92_DiamondOuter(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_2.5_0.92_OuterField(RugBorderOxblood_AnimeEnv), SideWalkForeMed_2.5_0.92_OuterRing(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_2.5_0.92_StarX(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_2.5_0.92_StarY(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_2.5_2.24_CenterBoss(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_2.5_2.24_DiamondInset(RugBorderOxblood_AnimeEnv), SideWalkForeMed_2.5_2.24_DiamondOuter(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_2.5_2.24_OuterField(RugBorderOxblood_AnimeEnv), SideWalkForeMed_2.5_2.24_OuterRing(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_2.5_2.24_StarX(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_2.5_2.24_StarY(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_-2.5_0.92_CenterBoss(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_-2.5_0.92_DiamondInset(RugBorderOxblood_AnimeEnv), SideWalkForeMed_-2.5_0.92_DiamondOuter(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_-2.5_0.92_OuterField(RugBorderOxblood_AnimeEnv), SideWalkForeMed_-2.5_0.92_OuterRing(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_-2.5_0.92_StarX(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_-2.5_0.92_StarY(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_-2.5_2.24_CenterBoss(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_-2.5_2.24_DiamondInset(RugBorderOxblood_AnimeEnv), SideWalkForeMed_-2.5_2.24_DiamondOuter(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_-2.5_2.24_OuterField(RugBorderOxblood_AnimeEnv), SideWalkForeMed_-2.5_2.24_OuterRing(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_-2.5_2.24_StarX(BrushedAgedBrass_AnimeEnv), SideWalkForeMed_-2.5_2.24_StarY(BrushedAgedBrass_AnimeEnv), StaffDoorFrame(OiledMahogany_AnimeEnv), StaffDoorLeaf(OiledMahogany_AnimeEnv), StaffDoorPorthole(BrushedAgedBrass_AnimeEnv), StaffDoorPushPlate(BrushedAgedBrass_AnimeEnv), StanchionBall_0.1499999999999999(BrushedAgedBrass_AnimeEnv), StanchionBall_-2.15(BrushedAgedBrass_AnimeEnv), StanchionBase_0.1499999999999999(BrushedAgedBrass_AnimeEnv), StanchionBase_-2.15(BrushedAgedBrass_AnimeEnv), StanchionPost_0.1499999999999999(BrushedAgedBrass_AnimeEnv), StanchionPost_-2.15(BrushedAgedBrass_AnimeEnv), StepLEDLow_0.0_0.0(WarmLED2700K_AnimeEnv), StepLEDLow_0.0_0.3(WarmLED2700K_AnimeEnv), StepLEDLow_0.0_-0.3(WarmLED2700K_AnimeEnv), StepLEDLow_2.5_0.0(WarmLED2700K_AnimeEnv), StepLEDLow_2.5_0.3(WarmLED2700K_AnimeEnv), StepLEDLow_2.5_-0.3(WarmLED2700K_AnimeEnv), StepLEDLow_5.0_0.0(WarmLED2700K_AnimeEnv), StepLEDLow_5.0_0.3(WarmLED2700K_AnimeEnv), StepLEDLow_5.0_-0.3(WarmLED2700K_AnimeEnv), StepLEDLow_12.58_0.0(WarmLED2700K_AnimeEnv), StepLEDLow_12.58_0.3(WarmLED2700K_AnimeEnv), StepLEDLow_12.58_-0.3(WarmLED2700K_AnimeEnv), StepLEDLow_16.42_0.0(WarmLED2700K_AnimeEnv), StepLEDLow_16.42_0.3(WarmLED2700K_AnimeEnv), StepLEDLow_16.42_-0.3(WarmLED2700K_AnimeEnv), StepLEDLow_-2.5_0.0(WarmLED2700K_AnimeEnv), StepLEDLow_-2.5_0.3(WarmLED2700K_AnimeEnv), StepLEDLow_-2.5_-0.3(WarmLED2700K_AnimeEnv), StepLEDLow_-5.0_0.0(WarmLED2700K_AnimeEnv), StepLEDLow_-5.0_0.3(WarmLED2700K_AnimeEnv), StepLEDLow_-5.0_-0.3(WarmLED2700K_AnimeEnv), StepLEDTop_0.0_0.0(WarmLED2700K_AnimeEnv), StepLEDTop_0.0_0.3(WarmLED2700K_AnimeEnv), StepLEDTop_0.0_-0.3(WarmLED2700K_AnimeEnv), StepLEDTop_2.5_0.0(WarmLED2700K_AnimeEnv), StepLEDTop_2.5_0.3(WarmLED2700K_AnimeEnv), StepLEDTop_2.5_-0.3(WarmLED2700K_AnimeEnv), StepLEDTop_5.0_0.0(WarmLED2700K_AnimeEnv), StepLEDTop_5.0_0.3(WarmLED2700K_AnimeEnv), StepLEDTop_5.0_-0.3(WarmLED2700K_AnimeEnv), StepLEDTop_12.58_0.0(WarmLED2700K_AnimeEnv), StepLEDTop_12.58_0.3(WarmLED2700K_AnimeEnv), StepLEDTop_12.58_-0.3(WarmLED2700K_AnimeEnv), StepLEDTop_16.42_0.0(WarmLED2700K_AnimeEnv), StepLEDTop_16.42_0.3(WarmLED2700K_AnimeEnv), StepLEDTop_16.42_-0.3(WarmLED2700K_AnimeEnv), StepLEDTop_-2.5_0.0(WarmLED2700K_AnimeEnv), StepLEDTop_-2.5_0.3(WarmLED2700K_AnimeEnv), StepLEDTop_-2.5_-0.3(WarmLED2700K_AnimeEnv), StepLEDTop_-5.0_0.0(WarmLED2700K_AnimeEnv), StepLEDTop_-5.0_0.3(WarmLED2700K_AnimeEnv), StepLEDTop_-5.0_-0.3(WarmLED2700K_AnimeEnv), TierStepLower(OiledMahogany_AnimeEnv), TierStepNosingLow(BrushedAgedBrass_AnimeEnv), TierStepNosingTop(BrushedAgedBrass_AnimeEnv), VelvetRope_0.1499999999999999(VelvetRopeRed_AnimeEnv), VelvetRope_-2.15(VelvetRopeRed_AnimeEnv), VintageArtForeA_BrassFrame(BrushedAgedBrass_AnimeEnv), VintageArtForeA_Canvas(VintageArtGold_AnimeEnv), VintageArtForeA_DecoMotif(BrushedAgedBrass_AnimeEnv), VintageArtForeA_OuterFrame(OiledMahogany_AnimeEnv), VintageArtForeA_PicLightArm(BrushedAgedBrass_AnimeEnv), VintageArtForeA_PicLightBar(BrushedAgedBrass_AnimeEnv), VintageArtForeA_PicLightGlow(WarmLED2700K_AnimeEnv), VintageArtForeB_BrassFrame(BrushedAgedBrass_AnimeEnv), VintageArtForeB_Canvas(DamaskRedGold_AnimeEnv), VintageArtForeB_DecoMotif(BrushedAgedBrass_AnimeEnv), VintageArtForeB_OuterFrame(OiledMahogany_AnimeEnv), VintageArtForeB_PicLightArm(BrushedAgedBrass_AnimeEnv), VintageArtForeB_PicLightBar(BrushedAgedBrass_AnimeEnv), VintageArtForeB_PicLightGlow(WarmLED2700K_AnimeEnv), 
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:218)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 218)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:252)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:252)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:252)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:252)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+Worker ready: AssetImportWorkerHW0 0
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_theme_classic.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:291)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:256)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 291)
+
+[ClubDecor] Floor CabaretDiamondFloor theme=theme_imperial tex=cabaret_carpet_imperial shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:324)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:204)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:250)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 324)
+
+[ClubDecor] Floor MiddleHallwayRunner theme=theme_imperial tex=UnityWhite shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:324)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:204)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:250)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 324)
+
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_theme_imperial.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:291)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:256)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 291)
+
+[ClubDecor] Floor CabaretDiamondFloor theme=theme_roppongi tex=cabaret_carpet_roppongi shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:324)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:204)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:250)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 324)
+
+[ClubDecor] Floor MiddleHallwayRunner theme=theme_roppongi tex=cabaret_carpet_roppongi shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:324)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:204)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:250)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 324)
+
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_theme_roppongi.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:291)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:256)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 291)
+
+[ClubDecor] Floor CabaretDiamondFloor theme=theme_sakura tex=cabaret_carpet_sakura shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:324)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:204)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:250)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 324)
+
+[ClubDecor] Floor MiddleHallwayRunner theme=theme_sakura tex=UnityWhite shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:324)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:204)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:250)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 324)
+
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_theme_sakura.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:291)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:256)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 291)
+
+Opening scene 'Assets/Scenes/Gameplay.unity'
+Unloading 79 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Gameplay.unity'
+	Deserialize:            83.541 ms
+	Integration:            141.761 ms
+	Integration of assets:  1.325 ms
+	Thread Wait Time:       -0.606 ms
+	Total Operation Time:   226.022 ms
+Unloading 2160 unused Assets / (67.4 MB). Loaded Objects now: 52957.
+Memory consumption went from 0.96 GB to 0.89 GB.
+Total: 18.764000 ms (FindLiveObjects: 5.812800 ms CreateObjectMapping: 1.568400 ms MarkObjects: 7.929100 ms  DeleteObjects: 2.372700 ms)
+
+[CabaretQA] Saved all 4 theme captures into QACaptures/
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:267)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 267)
+
+Batchmode quit successfully invoked - shutting down!
+Pipeline Server stopped
+Clearing [CabaretCleanSans_SDF] dynamic font asset data.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+TMPro.EditorEventCallbacks/<>c:<InitializeFontAssetResourceChangeCallBacks>b__0_0 () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs:36)
+UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
+
+Importing 'GUID: a6b32fbbb83054f4d8445ba812d6b065 - Path: Assets/Resources/UI/CabaretCleanSans_SDF.asset' with importer (NativeFormatImporter)
+Imported 'GUID: a6b32fbbb83054f4d8445ba812d6b065' -> (Import Result ID: 'ef5ae814d076b790c9fabcb68ebb77f3') in 0.024 seconds [static dependencies only]. Details - ImportResultOutputID=ff06bfb6c05776f34c4dbd3be5afe62a DependenciesID=4d3498302d9c2e07236b6220cdad848e StaticDependenciesID=064df6c7373c515aa022f44536792af8 
+Asset Pipeline Refresh (id=fd17404b97dd48e4aa0ae4a90d41da78): Total: 0.132 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-erics-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-erics channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

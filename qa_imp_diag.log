@@ -1,0 +1,1781 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 36700)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 11944)
+VBCSCompiler prewarm took 13.95 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.11f1 (34837772f4f8) revision 3441527'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-erics" at "2026-12-06T18:55:14.2673417Z"
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 32129 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-06T18:55:14Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 20472, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              319b76a83496462a94953afbb4119e96
+  Correlation Id:          f1f3d37d0dc4924f9f2fb9a695596af7
+  External correlation Id: 588312194722869856
+  Machine Id:              JsWpn4WI+h5yr4HMHeir06s7NB0=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-erics" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-erics-notifications" at "2026-12-06T18:55:14.3118993Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 2476098692563-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.05s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.11f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:\Users\erics\CabaretClubMobile
+-executeMethod
+CabaretClub.Editor.CabaretQACapture.Capture6BoothThemesQA
+-quit
+-logFile
+C:\Users\erics\CabaretClubMobile\qa_imp_diag.log
+Successfully changed project path to: C:\Users\erics\CabaretClubMobile
+C:/Users/erics/CabaretClubMobile
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [4088]  Target information:
+
+Player connection [4088]  * "[IP] 10.5.0.2 [Port] 55504 [Flags] 2 [Guid] 1515253376 [EditorId] 1515253376 [Version] 1048832 [Id] WindowsEditor(7,EricLaptop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [4088]  * "[IP] 192.168.86.123 [Port] 55504 [Flags] 2 [Guid] 1515253376 [EditorId] 1515253376 [Version] 1048832 [Id] WindowsEditor(7,EricLaptop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [4088] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [4088] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-37444" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/erics/CabaretClubMobileUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/erics/CabaretClubMobile/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        Intel(R) Graphics (ID=0x7d67)
+    Vendor:          Intel
+    VRAM:            18313 MB
+    App VRAM Budget: 17545 MB
+    Driver:          32.0.101.8826
+    Unified Memory Architecture
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56444
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.006991 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.836 seconds
+Domain Reload Profiling: 1785ms
+	BeginReloadAssembly (255ms)
+		CreateAndSetChildDomain (20ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (21ms)
+	initialDomainReloadingComplete (167ms)
+	LoadAllAssembliesAndSetupDomain (500ms)
+		LoadAssemblies (236ms)
+		TypeCache.Refresh (334ms)
+			TypeCache.ScanAssembly (312ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (837ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			BeforeProcessingInitializeOnLoad (97ms)
+			ProcessInitializeOnLoadAttributes (143ms)
+			ProcessInitializeOnLoadMethodAttributes (242ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 74 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.2d.animation@16.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.animation@899988b542b9)
+    com.unity.2d.aseprite@6.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.aseprite@ab909e3e9b5f)
+    com.unity.2d.psdimporter@15.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.psdimporter@e02a9153d8d9)
+    com.unity.2d.spriteshape@16.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.spriteshape@42798c9d35d3)
+    com.unity.2d.tilemap.extras@9.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.tilemap.extras@9446f3c60919)
+    com.unity.2d.tooling@4.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.tooling@4e93af4036ee)
+    com.unity.cloud.gltfast@6.8.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.cloud.gltfast@65cad5d4a7a7)
+    com.unity.collab-proxy@2.14.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96)
+    com.unity.ide.rider@3.1.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
+    com.unity.learn.iet-framework@6.0.7 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.learn.iet-framework@96330db47073)
+    com.unity.pipeline@1.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.pipeline@c0af79690db1)
+    com.unity.visualscripting@1.9.13 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.settings-manager@2.1.2 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.settings-manager@a15de55d281e)
+    com.unity.2d.common@15.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.common@b779c433ed47)
+    com.unity.searcher@4.9.5 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.sprite@752945c75a6f)
+    com.unity.2d.tilemap@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.tilemap@f4c7bd71ac8a)
+    com.unity.render-pipelines.universal@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.render-pipelines.universal@dd3d9560a6c5)
+    com.unity.test-framework@1.8.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.test-framework@01a8b42f9cf6)
+    com.unity.timeline@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.timeline@da5138fccaf6)
+    com.unity.ugui@2.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ugui@94a7352bff9c)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.render-pipelines.core@8e1845564a47)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.shadergraph@807b608040c3)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.editorcoroutines@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.burst@2.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.collections@c70d71c1212e)
+    com.unity.mathematics@1.4.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.test-framework.performance@816c370aad5b)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.02 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.11f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/erics/CabaretClubMobile
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 3s437ms
+[1056/1382  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1378/1382  1s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+Assets\Editor\CabaretPortraitStudioGenerator.cs(112,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Editor\CabaretPortraitStudioGenerator.cs(112,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\Editor\CabaretQACapture.cs(142,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Editor\CabaretQACapture.cs(142,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[1379/1382  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 148 defines and 412 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+[1380/1382  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[1381/1382  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (3.39 seconds), 5 items updated, 1382 evaluated
+Assets\Editor\CabaretPortraitStudioGenerator.cs(112,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Editor\CabaretPortraitStudioGenerator.cs(112,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\Editor\CabaretQACapture.cs(142,86): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Editor\CabaretQACapture.cs(142,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Total cache size 129707452
+Total cache size after purge 129707452, took 00:00:00.1342698
+AssetDatabase: script compilation time: 4.574272s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 2.60 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Start HTTP server: port:7800
+Pipeline: Descriptor written to C:\Users\erics\CabaretClubMobile\Library\Pipeline\.unity-pipeline-port
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.147 seconds
+Domain Reload Profiling: 2786ms
+	BeginReloadAssembly (355ms)
+		DisableScriptedObjects (23ms)
+		CreateAndSetChildDomain (61ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (249ms)
+	LoadAllAssembliesAndSetupDomain (1014ms)
+		LoadAssemblies (751ms)
+		TypeCache.Refresh (248ms)
+			TypeCache.ScanAssembly (229ms)
+		AnalyzeDomain (81ms)
+			BuildScriptInfoCaches (71ms)
+			ResolveRequiredComponents (8ms)
+	FinalizeReload (1148ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (94ms)
+			ProcessInitializeOnLoadAttributes (462ms)
+			ProcessInitializeOnLoadMethodAttributes (240ms)
+			AfterProcessingInitializeOnLoad (6ms)
+		AwakeInstancesAfterBackupRestoration (24ms)
+Starting new worker id: 0 with log in C:/Users/erics/CabaretClubMobile/Logs/AssetImportWorkerHW0.log
+Refreshing native plugins compatible for Editor in 2.68 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=5667bb06461574e4e82dc613783043e9): Total: 9.202 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1912 ms
+		Asset DB Callback time: managed=256 ms, native=26 ms
+		Scripting: domain reloads=1, domain reload time=2289 ms, compile time=4577 ms, other=139 ms
+		Project Asset Count: scripts=1851, non-scripts=4814
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 20.274ms
+	ApplyChangesToAssetFolders: 1.036ms
+	Scan: 183.135ms
+	Collect global state as custom dependencies: 19.043ms
+	OnSourceAssetsModified: 0.498ms
+	CategorizeScriptCompilationAssets: 84.564ms
+	ProcessAssetsWithTransientArtifactChanges: 96.239ms
+	CategorizeAssets: 89.995ms
+	CompileScripts: 4577.333ms
+	ImportOutOfDateAssets: 1170.286ms (1157.385ms without children)
+		UnloadImportedAssets: 2.429ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.073ms
+		ImportSchedulerStart: 9.356ms
+	PostProcessAllAssets: 258.128ms
+		VCAutoAddAssetPostprocess 0.933ms
+		XRBuildSystem.XRAssetImported 0.678ms
+		MonoPostProcessAllAssets: 255.917ms
+			AssetPostprocessor.OnPostprocessAllAssets 181.484ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 16.445ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 13.654ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 6.815ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 2.850ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 2.175ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.163ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.850ms
+			AssetChangedListener.OnPostprocessAllAssets 1.772ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.633ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.600ms
+			MaterialPostprocessor.OnPostprocessAllAssets 1.000ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.727ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.705ms
+			SpriteShapeAssetPostProcessor.OnPostprocessAllAssets 0.647ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.573ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.510ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.490ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.473ms
+			AssetProcessor.OnPostprocessAllAssets 0.433ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.382ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.366ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.351ms
+			PostProcessor.OnPostprocessAllAssets 0.315ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.312ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.312ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.289ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.256ms
+			SpriteLibraryAssetPostprocessor.OnPostprocessAllAssets 0.237ms
+			AssetEvents.OnPostprocessAllAssets 0.220ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.195ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.180ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.165ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.165ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.159ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.148ms
+			SyncVS.PostprocessSyncProject 0.147ms
+			PSDImportPostProcessor.OnPostprocessAllAssets 0.147ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.097ms
+			PSDImporterAssetPostProcessor.OnPostprocessAllAssets 0.097ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.066ms
+	PostAssetChangesProfiler: 6.134ms
+	UnloadStreamsBegin: 2.744ms
+	PersistCurrentRevisions: 0.199ms
+	GenerateScriptTypeHashes: 2.297ms
+	GenerateScriptTypeSerializationHashes: 4.138ms
+	Untracked: 2649.847ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Scanning for USB devices : 2.873ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-CabaretClubMobile
+Unloading 27 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 8208 unused Assets / (8.3 MB). Loaded Objects now: 9247.
+Memory consumption went from 0.51 GB to 509.8 MB.
+Total: 13.310700 ms (FindLiveObjects: 0.852100 ms CreateObjectMapping: 0.403600 ms MarkObjects: 5.686500 ms  DeleteObjects: 5.864900 ms)
+
+Opening scene 'Assets/Scenes/Gameplay.unity'
+Unloading 44 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Gameplay.unity'
+	Deserialize:            203.545 ms
+	Integration:            955.351 ms
+	Integration of assets:  2.899 ms
+	Thread Wait Time:       -0.450 ms
+	Total Operation Time:   1161.345 ms
+Unloading 38 unused Assets / (62.3 MB). Loaded Objects now: 52886.
+Memory consumption went from 0.93 GB to 0.87 GB.
+Total: 17.967100 ms (FindLiveObjects: 4.831600 ms CreateObjectMapping: 1.415400 ms MarkObjects: 10.492900 ms  DeleteObjects: 0.248700 ms)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:249)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:249)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:249)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:249)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+Worker ready: AssetImportWorkerHW0 0
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_theme_classic.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:288)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:253)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 288)
+
+[ClubDecor] Floor CabaretDiamondFloor theme=theme_imperial tex=cabaret_carpet_imperial shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:330)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 330)
+
+[ClubDecor] Floor MiddleHallwayRunner theme=theme_imperial tex=cabaret_carpet_imperial shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:330)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 330)
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:473)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 473]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:735)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 735]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:735)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 735]
+
+Material 'ContactShadowMat' with Shader 'Shader Graphs/glTF-pbrMetallicRoughness' doesn't have a color property '_BaseColor'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Material:GetColorImpl (int)
+UnityEngine.Material:GetColor (string)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+[Assets/Editor/CabaretQACapture.cs line 243]
+
+[DiagImp] Booth3D_1/CurveBaseShadow mat=ContactShadowMat hasPB=False matCol=RGBA(0.000, 0.000, 0.000, 0.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrass_0 mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrass_1 mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrass_2 mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrass_3 mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrass_4 mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrass_5 mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrass_6 mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrass_7 mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrass_8 mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrassBead mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveBrassKick mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveCarpetPlinth mat=TierCarpetOxblood_AnimeEnv (Instance) hasPB=False matCol=RGBA(0.580, 0.400, 0.120, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurvePlinthMolding mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveReveal mat=ShadowReveal_AnimeEnv hasPB=False matCol=RGBA(0.144, 0.093, 0.095, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveWood_0 mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveWood_1 mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveWood_2 mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveWood_3 mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveWood_4 mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveWood_5 mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveWood_6 mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveWood_7 mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/CurveWood_8 mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/TableBrassEdge mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/TableTopStone mat=NeroMarquinaMarble_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/TableUnderApron mat=OiledMahogany_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/VIPAshtray_BrassRim mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/VIPDecanter_BrassCollar mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/VIPMenu_BrassCrest mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/VIPMenu_BrassSpine mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/VIPSnacks_BrassRim mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/BoothContactShadow mat=Universal Render Pipeline/Unlit hasPB=False matCol=RGBA(0.020, 0.005, 0.010, 0.780) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_1/Body mat=M00_008_01_Body_00_SKIN_AnimeToon hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/BackBrassTrim mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/BackWoodRail mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+Material 'ContactShadowMat' with Shader 'Shader Graphs/glTF-pbrMetallicRoughness' doesn't have a color property '_BaseColor'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Material:GetColorImpl (int)
+UnityEngine.Material:GetColor (string)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+[Assets/Editor/CabaretQACapture.cs line 243]
+
+[DiagImp] Booth3D_3/BoothBaseShadow mat=ContactShadowMat hasPB=False matCol=RGBA(0.000, 0.000, 0.000, 0.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/BoothPlinth mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/BoothPlinthBrassBead mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/BoothPlinthMolding mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/BoothShadowReveal mat=ShadowReveal_AnimeEnv hasPB=False matCol=RGBA(0.144, 0.093, 0.095, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/BrassKick mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/SideDividerBrass_L mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/SideDividerBrass_R mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/SideDividerWood_L mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/SideDividerWood_R mat=OiledMahogany_AnimeEnv hasPB=True matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.420, 0.250, 0.120, 1.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/WainscotTrim_L mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/WainscotTrim_R mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/MidAshtray_BrassRim mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/MidDecanter_BrassCollar mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/MidMenu_BrassCrest mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/MidMenu_BrassSpine mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/MidSnacks_BrassRim mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/TableBrassEdge mat=BrushedAgedBrass_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/TableTopStone mat=NeroMarquinaMarble_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/TableUnderApron mat=OiledMahogany_AnimeEnv hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/BoothContactShadow mat=Universal Render Pipeline/Unlit hasPB=False matCol=RGBA(0.020, 0.005, 0.010, 0.780) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[DiagImp] Booth3D_3/Body mat=M00_008_01_Body_00_SKIN_AnimeToon hasPB=False matCol=RGBA(1.000, 1.000, 1.000, 1.000) pbCol=RGBA(0.000, 0.000, 0.000, 0.000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:243)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 243)
+
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_theme_imperial.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:288)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:253)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 288)
+
+[ClubDecor] Floor CabaretDiamondFloor theme=theme_roppongi tex=cabaret_carpet_roppongi shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:330)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 330)
+
+[ClubDecor] Floor MiddleHallwayRunner theme=theme_roppongi tex=cabaret_carpet_roppongi shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:330)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 330)
+
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_theme_roppongi.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:288)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:253)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 288)
+
+[ClubDecor] Floor CabaretDiamondFloor theme=theme_sakura tex=cabaret_carpet_sakura shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:330)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 330)
+
+[ClubDecor] Floor MiddleHallwayRunner theme=theme_sakura tex=UnityWhite shader=CabaretClub/URP/AnimeEnv
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:330)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+(Filename: Assets/Scripts/Floor/ClubDecorManager.cs Line: 330)
+
+SakuraWallDecal_0: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Object:Destroy (UnityEngine.Object,single)
+UnityEngine.Object:Destroy (UnityEngine.Object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:642)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 642]
+
+SakuraWallDecal_1: Destroy may not be called from edit mode! Use DestroyImmediate instead.
+Destroying an object in edit mode destroys it permanently
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Object:Destroy (UnityEngine.Object,single)
+UnityEngine.Object:Destroy (UnityEngine.Object)
+CabaretClub.Floor.ClubDecorManager:ApplyState (CabaretClub.Core.ClubProgressionManager,string,System.Collections.Generic.List`1<string>,string,string) (at Assets/Scripts/Floor/ClubDecorManager.cs:642)
+CabaretClub.Floor.ClubDecorManager:ApplyQAState (string,System.Collections.Generic.List`1<string>) (at Assets/Scripts/Floor/ClubDecorManager.cs:207)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:230)
+
+[Assets/Scripts/Floor/ClubDecorManager.cs line 642]
+
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_theme_sakura.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:288)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:253)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 288)
+
+Opening scene 'Assets/Scenes/Gameplay.unity'
+Unloading 80 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Gameplay.unity'
+	Deserialize:            85.701 ms
+	Integration:            135.832 ms
+	Integration of assets:  1.082 ms
+	Thread Wait Time:       -0.381 ms
+	Total Operation Time:   222.234 ms
+Unloading 2170 unused Assets / (67.5 MB). Loaded Objects now: 52958.
+Memory consumption went from 0.96 GB to 0.89 GB.
+Total: 17.672000 ms (FindLiveObjects: 5.184700 ms CreateObjectMapping: 1.461600 ms MarkObjects: 7.910800 ms  DeleteObjects: 2.190800 ms)
+
+[CabaretQA] Saved all 4 theme captures into QACaptures/
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothThemesQA () (at Assets/Editor/CabaretQACapture.cs:264)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 264)
+
+Batchmode quit successfully invoked - shutting down!
+Pipeline Server stopped
+Clearing [CabaretCleanSans_SDF] dynamic font asset data.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+TMPro.EditorEventCallbacks/<>c:<InitializeFontAssetResourceChangeCallBacks>b__0_0 () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs:36)
+UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
+
+Importing 'GUID: a6b32fbbb83054f4d8445ba812d6b065 - Path: Assets/Resources/UI/CabaretCleanSans_SDF.asset' with importer (NativeFormatImporter)
+Imported 'GUID: a6b32fbbb83054f4d8445ba812d6b065' -> (Import Result ID: 'ef5ae814d076b790c9fabcb68ebb77f3') in 0.034 seconds [static dependencies only]. Details - ImportResultOutputID=ff06bfb6c05776f34c4dbd3be5afe62a DependenciesID=4d3498302d9c2e07236b6220cdad848e StaticDependenciesID=064df6c7373c515aa022f44536792af8 
+Refreshing native plugins compatible for Editor in 2.90 ms, found 5 plugins.
+Asset Pipeline Refresh (id=66d32ed89e2c28741a55eabded1a55a5): Total: 0.184 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-erics-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-erics channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0
