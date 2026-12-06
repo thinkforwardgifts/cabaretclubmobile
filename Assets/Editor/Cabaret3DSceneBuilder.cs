@@ -177,8 +177,8 @@ namespace CabaretClub.Editor
                 EditorUtility.SetDirty(fm);
                 floorObj.GetComponent<Renderer>().sharedMaterial = fm;
             }
-            // Soft warm foreground aisle fill (kept subtle so center Booth 5 never gets white glare blowout)
-            CreatePointLight(room.transform, "ForegroundCarpetFill", new Vector3(0f, 3.6f, -5.2f), new Color(1.0f, 0.74f, 0.44f), 1.8f, 5.8f);
+            // Soft even foreground & aisle fill (smooth carpet contrast without dark bands or hotspots)
+            CreatePointLight(room.transform, "ForegroundCarpetFill", new Vector3(0f, 4.2f, -4.5f), new Color(1.0f, 0.76f, 0.48f), 1.15f, 8.5f);
             CreateTexturedBox(room.transform, "RedCarpetAisle", new Vector3(0f, -0.01f, -3.2f), new Vector3(2.8f, 0.04f, 10.5f), "carpet", new Vector2(1f, 3.5f), metallic: 0.02f, smoothness: 0.20f);
             CreateBox(room.transform, "CarpetGoldTrimL", new Vector3(-1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
             CreateBox(room.transform, "CarpetGoldTrimR", new Vector3(1.42f, 0.01f, -3.2f), new Vector3(0.06f, 0.045f, 10.5f), new Color(1f, 0.84f, 0.2f), metallic: 0.9f, smoothness: 0.78f);
@@ -309,12 +309,19 @@ namespace CabaretClub.Editor
             }
 
             // Low Mahogany & Gold Booth Row Dividers (between front & back booth rows)
-            foreach (float dx in new[] { -8.5f, 9.5f })
+            // Middle hallway runner using the exact same cabaret_carpet diamond texture as the foyer, tinted slightly deeper with thin gold trim extending all the way to the East doorway
+            var midRunner = CreateBox(room.transform, "MiddleHallwayRunner", new Vector3(0.9f, 0.008f, -0.05f), new Vector3(16.6f, 0.018f, 0.92f), new Color(0.68f, 0.58f, 0.62f), metallic: 0.02f, smoothness: 0.16f);
+            if (yCarpet != null)
             {
-                CreateTexturedBox(room.transform, "RowDividerWood", new Vector3(dx, 0.42f, -0.05f), new Vector3(11.5f, 0.84f, 0.22f), "wood", new Vector2(4f, 1f), smoothness: 0.55f);
-                CreateBox(room.transform, "RowDividerGold", new Vector3(dx, 0.88f, -0.05f), new Vector3(11.6f, 0.08f, 0.26f), new Color(0.62f, 0.48f, 0.18f), metallic: 0.85f, smoothness: 0.62f);
-                CreatePointLight(room.transform, "BoothWarmFill", new Vector3(dx, 3.1f, -0.05f), new Color(1f, 0.76f, 0.44f), 2.0f, 5.2f);
+                var mrMat = midRunner.GetComponent<Renderer>().sharedMaterial;
+                mrMat.SetTexture("_BaseMap", yCarpet);
+                mrMat.mainTexture = yCarpet;
+                mrMat.SetTextureScale("_BaseMap", new Vector2(9.8f, 0.55f));
             }
+            CreateBox(room.transform, "MiddleHallwayGoldTrimF", new Vector3(0.9f, 0.015f, -0.51f), new Vector3(16.6f, 0.022f, 0.045f), new Color(0.82f, 0.66f, 0.22f), metallic: 0.88f, smoothness: 0.72f);
+            CreateBox(room.transform, "MiddleHallwayGoldTrimB", new Vector3(0.9f, 0.015f, 0.41f), new Vector3(16.6f, 0.022f, 0.045f), new Color(0.82f, 0.66f, 0.22f), metallic: 0.88f, smoothness: 0.72f);
+            foreach (float dx in new[] { -4.5f, 0.5f, 5.5f })
+                CreatePointLight(room.transform, "BoothWarmFill", new Vector3(dx, 3.8f, -0.05f), new Color(1f, 0.76f, 0.46f), 0.95f, 8.5f);
 
             // In-World 3D Marquee Sign above Stage
             var marquee = new GameObject("TitleSign3D");
@@ -329,12 +336,34 @@ namespace CabaretClub.Editor
             CreateTexturedBox(room.transform, "RightWall", new Vector3(24.5f, 3.2f, 0f), new Vector3(0.5f, 7.2f, 20f), "wood", new Vector2(6f, 2f), metallic: 0.05f, smoothness: 0.40f);
             CreateBox(room.transform, "GoldCorniceTrim", new Vector3(6f, 5.5f, 5.9f), new Vector3(44f, 0.14f, 0.16f), new Color(0.95f, 0.78f, 0.22f), metallic: 0.9f, smoothness: 0.78f);
 
-            // Warm Wood Pilasters & Framed Cream/Gold Wall Panels framing the entire Cabaret Club walls (left to right)
-            foreach (float px in new[] { -10.0f, -6.0f, -2.0f, 2.0f, 6.0f, 10.5f, 14.5f, 18.5f })
+            // Warm Wood Pilasters & Framed Wall Panels framing the ENTIRE Cabaret Club walls (far-left corner all the way to right)
+            foreach (float px in new[] { -18.0f, -14.0f, -10.0f, -6.0f, -2.0f, 2.0f, 6.0f, 10.5f, 14.5f, 18.5f })
                 CreateTexturedBox(room.transform, "Pilaster", new Vector3(px, 3f, 5.85f), new Vector3(0.45f, 6.5f, 0.45f), "wood", new Vector2(1f, 3f), metallic: 0.1f, smoothness: 0.5f);
-            // Finish left wall bay (-8.0) and right entrance wall bay (8.2) with warm cream panels + gold trim
-            CreateBox(room.transform, "WallPanel_LeftExt", new Vector3(-8.0f, 3.25f, 5.93f), new Vector3(3.3f, 3.8f, 0.06f), new Color(0.52f, 0.38f, 0.26f), smoothness: 0.25f);
-            CreateBox(room.transform, "WallPanel_LeftExtFrame", new Vector3(-8.0f, 3.25f, 5.90f), new Vector3(3.45f, 3.95f, 0.04f), new Color(0.76f, 0.58f, 0.22f), metallic: 0.8f, smoothness: 0.6f);
+            // Finish far-left back-wall bays (-16, -12, -8) with framed panels + gold diamonds matching the back wall
+            foreach (float bx in new[] { -16.0f, -12.0f, -8.0f })
+            {
+                CreateBox(room.transform, $"WallPanel_LeftBack_{bx:0}", new Vector3(bx, 3.25f, 5.93f), new Vector3(3.3f, 3.8f, 0.06f), new Color(0.52f, 0.14f, 0.16f), smoothness: 0.25f);
+                CreateBox(room.transform, $"WallPanel_LeftBackFrame_{bx:0}", new Vector3(bx, 3.25f, 5.90f), new Vector3(3.45f, 3.95f, 0.04f), new Color(0.76f, 0.58f, 0.22f), metallic: 0.8f, smoothness: 0.6f);
+                foreach (float dy in new[] { 2.4f, 3.3f, 4.2f })
+                {
+                    var d = CreateBox(room.transform, $"WallDiamond_L_{bx:0}_{dy:0}", new Vector3(bx, dy, 5.87f), new Vector3(0.48f, 0.48f, 0.04f), new Color(0.76f, 0.58f, 0.22f), metallic: 0.75f, smoothness: 0.6f);
+                    d.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                }
+            }
+            // Finish LeftWall (x = -19.2) along Z with matching pilasters, gold-framed panels, diamonds & cornice trim when scrolling left
+            CreateBox(room.transform, "LeftWallGoldCornice", new Vector3(-19.15f, 5.5f, 0f), new Vector3(0.16f, 0.14f, 20f), new Color(0.95f, 0.78f, 0.22f), metallic: 0.9f, smoothness: 0.78f);
+            foreach (float pz in new[] { -6.0f, -2.0f, 2.0f, 5.6f })
+                CreateTexturedBox(room.transform, "LeftWallPilaster", new Vector3(-19.10f, 3f, pz), new Vector3(0.45f, 6.5f, 0.45f), "wood", new Vector2(1f, 3f), metallic: 0.1f, smoothness: 0.5f);
+            foreach (float bz in new[] { -4.0f, 0.0f, 3.8f })
+            {
+                CreateBox(room.transform, $"LeftWallPanel_{bz:0}", new Vector3(-19.18f, 3.25f, bz), new Vector3(0.06f, 3.8f, 3.3f), new Color(0.52f, 0.14f, 0.16f), smoothness: 0.25f);
+                CreateBox(room.transform, $"LeftWallPanelFrame_{bz:0}", new Vector3(-19.15f, 3.25f, bz), new Vector3(0.04f, 3.95f, 3.45f), new Color(0.76f, 0.58f, 0.22f), metallic: 0.8f, smoothness: 0.6f);
+                foreach (float dy in new[] { 2.4f, 3.3f, 4.2f })
+                {
+                    var d = CreateBox(room.transform, $"LeftWallDiamond_{bz:0}_{dy:0}", new Vector3(-19.12f, dy, bz), new Vector3(0.04f, 0.48f, 0.48f), new Color(0.76f, 0.58f, 0.22f), metallic: 0.75f, smoothness: 0.6f);
+                    d.transform.localRotation = Quaternion.Euler(45f, 0f, 0f);
+                }
+            }
             CreateBox(room.transform, "WallPanel_RightDoorFrame", new Vector3(8.2f, 2.8f, 5.88f), new Vector3(3.6f, 4.4f, 0.08f), new Color(0.18f, 0.08f, 0.06f), smoothness: 0.45f);
             CreatePointLight(room.transform, "RightEntranceSconce", new Vector3(8.2f, 3.6f, 4.8f), new Color(1f, 0.78f, 0.44f), 2.2f, 6.5f);
 
@@ -465,8 +494,17 @@ namespace CabaretClub.Editor
                     if (tr == null) continue;
                     string n = tr.name;
                     if (n.StartsWith("ServiceCredenza") || n.StartsWith("Credenza")
-                        || n.StartsWith("ForeChampStandR") || n.StartsWith("PlanterForeL") || n.StartsWith("ForeStanchionR"))
+                        || n.StartsWith("ForeChampStandR") || n.StartsWith("PlanterForeL") || n.StartsWith("ForeStanchionR")
+                        || n.Contains("Step") || n.Contains("Riser") || n.Contains("Tier")
+                        || n.Contains("Floor") || n.Contains("Carpet") || n.Contains("Rug")
+                        || n.Contains("Plant") || n.Contains("Leaf"))
                         tr.gameObject.SetActive(false);
+                    else if (tr.TryGetComponent<Renderer>(out var envR))
+                    {
+                        var b = envR.bounds;
+                        if (b.center.y < 0.35f && b.center.z > -0.4f && b.center.z < 1.2f && b.size.y < 0.45f && b.size.z < 2.2f)
+                            tr.gameObject.SetActive(false);
+                    }
                 }
             }
 
@@ -1117,6 +1155,7 @@ namespace CabaretClub.Editor
                 var btVrm = btInst.AddComponent<CabaretVrmPoseDriver>();
                 btVrm.isHostess = false;
                 btVrm.isStandingShowcase = true;
+                btInst.AddComponent<BartenderPatrol>();
                 PoseStandingIdleInEditMode(btInst);
             }
 
@@ -1160,7 +1199,7 @@ namespace CabaretClub.Editor
                 var wInst = (GameObject)PrefabUtility.InstantiatePrefab(waiterPrefab, room.transform);
                 wInst.name = "FoyerTuxedoHost3D";
                 ApplyAnimeToonShader(wInst);
-                wInst.transform.localPosition = new Vector3(6.55f, 0f, -0.55f);
+                wInst.transform.localPosition = new Vector3(6.15f, 0f, -1.25f);
                 wInst.transform.localRotation = Quaternion.Euler(0f, -110f, 0f);
                 wInst.transform.localScale = Vector3.one * 1.02f;
                 var wVrm = wInst.AddComponent<CabaretVrmPoseDriver>();
@@ -1168,20 +1207,7 @@ namespace CabaretClub.Editor
                 wVrm.isStandingShowcase = true;
                 PoseStandingIdleInEditMode(wInst);
             }
-            var bouncerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CabaretAnimatorSetup.BouncerFbxPath);
-            if (bouncerPrefab != null)
-            {
-                var bInst = (GameObject)PrefabUtility.InstantiatePrefab(bouncerPrefab, room.transform);
-                bInst.name = "EntranceBouncer3D";
-                ApplyAnimeToonShader(bInst);
-                bInst.transform.localPosition = new Vector3(7.45f, 0f, 1.05f);
-                bInst.transform.localRotation = Quaternion.Euler(0f, -125f, 0f);
-                bInst.transform.localScale = Vector3.one * 1.08f;
-                var bVrm = bInst.AddComponent<CabaretVrmPoseDriver>();
-                bVrm.isHostess = false;
-                bVrm.isStandingShowcase = true;
-                PoseStandingIdleInEditMode(bInst);
-            }
+            // EntranceBouncer3D removed per user direction — keeping only FoyerTuxedoHost3D standing by the reception table
 
             gm.tables = new List<TableController>();
             float[] mainColsX = { -6.75f, -2.25f, 2.25f, 6.75f };
@@ -1333,7 +1359,7 @@ namespace CabaretClub.Editor
                     csQuad.transform.SetParent(boothObj.transform, false);
                     csQuad.transform.localPosition = new Vector3(0f, 0.022f, 0.15f);
                     csQuad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-                    csQuad.transform.localScale = new Vector3(4.1f, 3.1f, 1f);
+                    csQuad.transform.localScale = new Vector3(3.45f, 2.45f, 1f);
                     Object.DestroyImmediate(csQuad.GetComponent<Collider>());
                     csQuad.GetComponent<Renderer>().sharedMaterial = csMat;
 

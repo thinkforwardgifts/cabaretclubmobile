@@ -262,6 +262,16 @@ namespace CabaretClub.UI
                     subTrackImg.color = new Color(0.10f, 0.05f, 0.12f, 0.96f);
                 if (feverSubBar.fillRect != null && feverSubBar.fillRect.TryGetComponent<Image>(out var subFillImg))
                     subFillImg.color = new Color(0.86f, 0.24f, 0.62f, 1f);
+                var frameSp = Resources.Load<Sprite>("UI/Studio_HairlineBox");
+                if (frameSp != null && feverSubBar.transform.Find("GoldFrame") == null)
+                {
+                    var gf = CreateUIObject(feverSubBar.transform, "GoldFrame", Vector2.zero, Vector2.one);
+                    var gfImg = gf.gameObject.AddComponent<Image>();
+                    gfImg.sprite = frameSp;
+                    gfImg.type = Image.Type.Sliced;
+                    gfImg.color = new Color(0.92f, 0.74f, 0.28f, 0.95f);
+                    gfImg.raycastTarget = false;
+                }
             }
             // Re-apply italic arcade slant after theme pass
             if (feverMainLbl != null) feverMainLbl.fontStyle = FontStyles.Bold | FontStyles.Italic;

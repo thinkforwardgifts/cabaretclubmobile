@@ -247,3 +247,9 @@ LAYER 6 — LOCKED LANDSCAPE HUD & PRESERVED SHOWTIME PULSE (ShiftHudUI.cs, Host
    - **Neon Roppongi Cyber (`350` ◆):** Midnight-indigo carpet, glowing cyan/magenta runner & wall neon strips, dark-charcoal sofas with electric-violet pillows, frosted acrylic LED table lamps, glowing cyan/magenta neon pillar orbs, matte-black oshibori trays & neon coasters.
    - **Kyoto Sakura Blossom (`450` ◆):** Deep plum & sakura-blush carpet, rose-gold/cream runner, hinoki-wood & cherry-blossom wall motifs with drifting petals, blush-sakura & plum throw pillows, rose-gold sakura pillar lamps, hinoki oshibori trays & rose-amber votives.
 
+### C. Signed-Off 6-Booth Baseline (`12/6 v3` — Verified in `qa_6booth_baseline_v5.png`)
+- **Middle Hallway Runner:** Gold-trimmed `MiddleHallwayRunner` using `cabaret_carpet.png` diamond texture tinted slightly deeper (`0.68f, 0.58f, 0.62f`) extending cleanly to the East doorway (`+9.2f`), with duplicate `ClubInterior_StudioGLB` floors/rugs/plants/steps disabled.
+- **Blender `BackBar_3Bay.glb` & `BartenderPatrol.cs`:** Sculpted 3-bay dark-walnut & brass back bar with 54 labeled bottles, hanging stemware racks, and animated left/right bartender patrol (`0.55f → 4.25f`).
+- **Booths & Walls:** Warm antique-gold `Stained*` & `CurveGlass_*` diamonds, warm ivory pillars, de-crowded tabletops, grounded ottoman contact shadows, far-left back-wall & `LeftWall` framed diamond panels, and single `FoyerTuxedoHost3D` by the reception table (`EntranceBouncer3D` removed).
+
+

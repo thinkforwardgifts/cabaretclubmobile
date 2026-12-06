@@ -146,6 +146,14 @@ namespace CabaretClub.Editor
             Snap("qa_6booth_hud_normal.png", false);
             Snap("qa_6booth_hud_boss.png", true);
 
+            // Also capture All-6-Add-Ons QA shot for visual verification
+            CabaretClub.Floor.ClubDecorManager.ApplyQAState("theme_classic", new System.Collections.Generic.List<string>
+            {
+                "cp_champagne", "cp_disco", "cp_koi", "cp_vip_statue", "cp_chandelier", "cp_orchid"
+            });
+            Snap("qa_6booth_all_addons.png", false);
+            CabaretClub.Floor.ClubDecorManager.ApplyQAState("theme_classic", new System.Collections.Generic.List<string>());
+
             if (canvas != null)
             {
                 canvas.renderMode = prevMode;
