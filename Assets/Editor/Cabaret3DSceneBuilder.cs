@@ -339,18 +339,13 @@ namespace CabaretClub.Editor
             // Warm Wood Pilasters & Framed Wall Panels framing the ENTIRE Cabaret Club walls (far-left corner all the way to right)
             foreach (float px in new[] { -18.0f, -14.0f, -10.0f, -6.0f, -2.0f, 2.0f, 6.0f, 10.5f, 14.5f, 18.5f })
                 CreateTexturedBox(room.transform, "Pilaster", new Vector3(px, 3f, 5.85f), new Vector3(0.45f, 6.5f, 0.45f), "wood", new Vector2(1f, 3f), metallic: 0.1f, smoothness: 0.5f);
-            // Finish far-left back-wall bays (-16, -12, -8) with framed panels + gold diamonds matching the back wall
+            // Finish far-left back-wall bays (-16, -12, -8) with framed panels matching the back wall (no wall diamonds)
             foreach (float bx in new[] { -16.0f, -12.0f, -8.0f })
             {
                 CreateBox(room.transform, $"WallPanel_LeftBack_{bx:0}", new Vector3(bx, 3.25f, 5.93f), new Vector3(3.3f, 3.8f, 0.06f), new Color(0.52f, 0.14f, 0.16f), smoothness: 0.25f);
                 CreateBox(room.transform, $"WallPanel_LeftBackFrame_{bx:0}", new Vector3(bx, 3.25f, 5.90f), new Vector3(3.45f, 3.95f, 0.04f), new Color(0.76f, 0.58f, 0.22f), metallic: 0.8f, smoothness: 0.6f);
-                foreach (float dy in new[] { 2.4f, 3.3f, 4.2f })
-                {
-                    var d = CreateBox(room.transform, $"WallDiamond_L_{bx:0}_{dy:0}", new Vector3(bx, dy, 5.87f), new Vector3(0.48f, 0.48f, 0.04f), new Color(0.76f, 0.58f, 0.22f), metallic: 0.75f, smoothness: 0.6f);
-                    d.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
-                }
             }
-            // Finish LeftWall (x = -19.2) along Z with matching pilasters, gold-framed panels, diamonds & cornice trim when scrolling left
+            // Finish LeftWall (x = -19.2) along Z with matching pilasters, gold-framed panels & cornice trim when scrolling left
             CreateBox(room.transform, "LeftWallGoldCornice", new Vector3(-19.15f, 5.5f, 0f), new Vector3(0.16f, 0.14f, 20f), new Color(0.95f, 0.78f, 0.22f), metallic: 0.9f, smoothness: 0.78f);
             foreach (float pz in new[] { -6.0f, -2.0f, 2.0f, 5.6f })
                 CreateTexturedBox(room.transform, "LeftWallPilaster", new Vector3(-19.10f, 3f, pz), new Vector3(0.45f, 6.5f, 0.45f), "wood", new Vector2(1f, 3f), metallic: 0.1f, smoothness: 0.5f);
@@ -358,11 +353,6 @@ namespace CabaretClub.Editor
             {
                 CreateBox(room.transform, $"LeftWallPanel_{bz:0}", new Vector3(-19.18f, 3.25f, bz), new Vector3(0.06f, 3.8f, 3.3f), new Color(0.52f, 0.14f, 0.16f), smoothness: 0.25f);
                 CreateBox(room.transform, $"LeftWallPanelFrame_{bz:0}", new Vector3(-19.15f, 3.25f, bz), new Vector3(0.04f, 3.95f, 3.45f), new Color(0.76f, 0.58f, 0.22f), metallic: 0.8f, smoothness: 0.6f);
-                foreach (float dy in new[] { 2.4f, 3.3f, 4.2f })
-                {
-                    var d = CreateBox(room.transform, $"LeftWallDiamond_{bz:0}_{dy:0}", new Vector3(-19.12f, dy, bz), new Vector3(0.04f, 0.48f, 0.48f), new Color(0.76f, 0.58f, 0.22f), metallic: 0.75f, smoothness: 0.6f);
-                    d.transform.localRotation = Quaternion.Euler(45f, 0f, 0f);
-                }
             }
             CreateBox(room.transform, "WallPanel_RightDoorFrame", new Vector3(8.2f, 2.8f, 5.88f), new Vector3(3.6f, 4.4f, 0.08f), new Color(0.18f, 0.08f, 0.06f), smoothness: 0.45f);
             CreatePointLight(room.transform, "RightEntranceSconce", new Vector3(8.2f, 3.6f, 4.8f), new Color(1f, 0.78f, 0.44f), 2.2f, 6.5f);

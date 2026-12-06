@@ -165,6 +165,88 @@ namespace CabaretClub.Editor
             Debug.Log("[CabaretQA] Saved qa_6booth_hud_normal.png & qa_6booth_hud_boss.png into QACaptures/");
         }
 
+        public static void Capture6BoothThemesQA()
+        {
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Gameplay.unity");
+            bool removedDiamonds = false;
+            foreach (var tf in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
+            {
+                if (tf != null && (tf.name.StartsWith("WallDiamond_L_") || tf.name.StartsWith("LeftWallDiamond_")))
+                {
+                    UnityEngine.Object.DestroyImmediate(tf.gameObject);
+                    removedDiamonds = true;
+                }
+            }
+            if (removedDiamonds)
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+                UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+            }
+            Directory.CreateDirectory(CaptureDir);
+
+            var cam = Camera.main ?? UnityEngine.Object.FindAnyObjectByType<Camera>();
+            var camCtrl = UnityEngine.Object.FindAnyObjectByType<CabaretClub.Floor.Club3DCameraController>();
+            var gm = UnityEngine.Object.FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
+            var office = UnityEngine.Object.FindAnyObjectByType<CabaretClub.UI.ClubOfficeScreen>(FindObjectsInactive.Include);
+            var hud = UnityEngine.Object.FindAnyObjectByType<CabaretClub.UI.ShiftHudUI>(FindObjectsInactive.Include);
+            var canvas = UnityEngine.Object.FindAnyObjectByType<Canvas>(FindObjectsInactive.Include);
+
+            if (office != null && office.officeRoot != null) office.officeRoot.SetActive(false);
+            if (office != null && office.titleDecorRoot != null) office.titleDecorRoot.SetActive(false);
+            if (office != null && office.gameplayHudObjects != null)
+                foreach (var g in office.gameplayHudObjects)
+                    if (g != null) g.SetActive(true);
+            if (gm != null) gm.ConfigureActiveTables();
+
+            if (cam != null && camCtrl != null)
+            {
+                Vector3 p = camCtrl.leftWingCamPos;
+                p.y = Mathf.Clamp(p.y, 2.8f, 5.15f);
+                p.z = Mathf.Clamp(p.z, -9.85f, -3.2f);
+                cam.transform.position = p;
+                cam.transform.rotation = camCtrl.gameplayRot;
+            }
+
+            RenderMode prevMode = RenderMode.ScreenSpaceOverlay;
+            Camera prevCam = null;
+            float prevPlaneDist = 100f;
+            if (canvas != null)
+            {
+                prevMode = canvas.renderMode;
+                prevCam = canvas.worldCamera;
+                prevPlaneDist = canvas.planeDistance;
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = cam;
+                canvas.planeDistance = 0.5f;
+            }
+            if (cam != null) cam.nearClipPlane = 0.1f;
+
+            var addons = new System.Collections.Generic.List<string>
+            {
+                "cp_champagne", "cp_disco", "cp_koi", "cp_vip_statue", "cp_chandelier", "cp_orchid"
+            };
+            foreach (var tid in new[] { "theme_classic", "theme_imperial", "theme_roppongi", "theme_sakura" })
+            {
+                CabaretClub.Floor.ClubDecorManager.ApplyQAState(tid, addons);
+                if (hud != null) hud.RefreshHudLayoutForQA(false);
+                Canvas.ForceUpdateCanvases();
+                foreach (var rp in UnityEngine.Object.FindObjectsByType<ReflectionProbe>())
+                    rp.RenderProbe();
+                if (cam != null) cam.Render();
+                RenderCameraToPng(cam, Path.Combine(CaptureDir, $"qa_{tid}.png"));
+            }
+
+            CabaretClub.Floor.ClubDecorManager.ApplyQAState("theme_classic", new System.Collections.Generic.List<string>());
+            if (canvas != null)
+            {
+                canvas.renderMode = prevMode;
+                canvas.worldCamera = prevCam;
+                canvas.planeDistance = prevPlaneDist;
+            }
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Gameplay.unity");
+            Debug.Log("[CabaretQA] Saved all 4 theme captures into QACaptures/");
+        }
+
         private static void RenderCameraToPng(Camera cam, string fullPath)
         {
             if (cam == null) return;
