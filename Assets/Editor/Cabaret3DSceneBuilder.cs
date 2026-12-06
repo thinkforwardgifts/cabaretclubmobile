@@ -189,8 +189,8 @@ namespace CabaretClub.Editor
             {
                 var discoBall = (GameObject)PrefabUtility.InstantiatePrefab(discoPrefab, room.transform);
                 discoBall.name = "MosaicDiscoBall";
-                discoBall.transform.localPosition = new Vector3(0f, 4.35f, 2.65f);
-                discoBall.transform.localScale = Vector3.one * 1.25f;
+                discoBall.transform.localPosition = new Vector3(0f, 3.95f, 2.40f);
+                discoBall.transform.localScale = Vector3.one * 1.20f;
                 discoBall.SetActive(false); // Enabled only when cp_disco add-on is equipped
             }
             else
@@ -198,8 +198,8 @@ namespace CabaretClub.Editor
                 var discoBall = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 discoBall.name = "MosaicDiscoBall";
                 discoBall.transform.SetParent(room.transform, false);
-                discoBall.transform.localPosition = new Vector3(0f, 4.35f, 2.65f);
-                discoBall.transform.localScale = Vector3.one * 1.55f;
+                discoBall.transform.localPosition = new Vector3(0f, 3.95f, 2.40f);
+                discoBall.transform.localScale = Vector3.one * 1.45f;
                 discoBall.GetComponent<Renderer>().sharedMaterial = MakeMat(Color.white, metallic: 0.55f, smoothness: 0.85f, emission: 0.55f);
                 discoBall.SetActive(false); // Enabled only when cp_disco add-on is equipped
             }
@@ -425,39 +425,34 @@ namespace CabaretClub.Editor
             ss.intensity = 3.5f;
             ss.color = new Color(1f, 0.88f, 0.72f);
 
-            // Sculpted Crystal Chandeliers framed clearly in the upper 18% of the management camera flanking the Disco Ball!
+            // Ceiling Fixtures: Simple brass & frosted-amber dome pendants in Baseline; Crystal Chandeliers (Chandelier.glb) when cp_chandelier add-on is equipped!
+            var basePendPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Props/Prop_BasePendant.glb");
             var chandPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Furniture/Chandelier.glb");
             foreach (float cx in new[] { -4.6f, -1.75f, 2.05f, 4.85f, 10.2f, 14.5f, 18.8f })
             {
                 var chand = new GameObject($"Chandelier_{cx:0.0}");
                 chand.transform.SetParent(room.transform);
+                if (basePendPrefab != null)
+                {
+                    var bpInst = (GameObject)PrefabUtility.InstantiatePrefab(basePendPrefab, chand.transform);
+                    bpInst.name = "BasePendant";
+                    bpInst.transform.localPosition = new Vector3(cx, 4.95f, 1.95f);
+                    bpInst.transform.localScale = Vector3.one;
+                }
                 if (chandPrefab != null)
                 {
                     var chInst = (GameObject)PrefabUtility.InstantiatePrefab(chandPrefab, chand.transform);
+                    chInst.name = "UpgradeChandelier";
                     chInst.transform.localPosition = new Vector3(cx, 4.78f, 1.95f);
                     chInst.transform.localScale = Vector3.one * 0.76f;
+                    chInst.SetActive(false); // Swaps in when cp_chandelier is equipped
                 }
                 else
                 {
-                    CreateCylinder(chand.transform, "ChandelierRing", new Vector3(cx, 4.78f, 1.95f), new Vector3(1.8f, 0.14f, 1.8f), new Color(0.75f, 0.58f, 0.20f), emission: 1.4f);
-                    CreateCylinder(chand.transform, "CrystalDrop", new Vector3(cx, 4.38f, 1.95f), new Vector3(1.1f, 0.42f, 1.1f), new Color(1f, 0.90f, 0.70f), emission: 1.5f);
+                    var fallback = CreateCylinder(chand.transform, "UpgradeChandelier", new Vector3(cx, 4.78f, 1.95f), new Vector3(1.8f, 0.14f, 1.8f), new Color(0.75f, 0.58f, 0.20f), emission: 1.4f);
+                    fallback.SetActive(false);
                 }
                 CreatePointLight(chand.transform, "WingLight", new Vector3(cx, 4.2f, 1.4f), new Color(1f, 0.82f, 0.52f), 5.2f, 7.2f);
-                // Soft warm amber volumetric halo orb around each crystal chandelier for Classic Cabaret late-night haze
-                var halo = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                halo.name = "ChandelierHazeHalo";
-                halo.transform.SetParent(chand.transform, false);
-                halo.transform.localPosition = new Vector3(cx, 4.62f, 1.95f);
-                halo.transform.localScale = Vector3.one * 1.45f;
-                Object.DestroyImmediate(halo.GetComponent<Collider>());
-                var hMat = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
-                hMat.SetColor("_BaseColor", new Color(1.0f, 0.78f, 0.42f, 0.045f));
-                hMat.SetFloat("_Surface", 1f);
-                hMat.SetFloat("_Blend", 2f);
-                hMat.SetFloat("_ZWrite", 0f);
-                hMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-                hMat.renderQueue = 3100;
-                halo.GetComponent<Renderer>().sharedMaterial = hMat;
             }
 
             var lightObj = new GameObject("ClubSpotlight", typeof(Light));

@@ -1,0 +1,879 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 26288)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 4896)
+VBCSCompiler prewarm took 25.11 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.11f1 (34837772f4f8) revision 3441527'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 32129 MB
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-erics" at "2026-12-06T17:50:02.3177635Z"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-06T17:50:02Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 20472, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              dbdb1b169b874a3fbf6f113b17661047
+  Correlation Id:          f1f3d37d0dc4924f9f2fb9a695596af7
+  External correlation Id: 1162313981069499365
+  Machine Id:              JsWpn4WI+h5yr4HMHeir06s7NB0=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-erics" (connect: 0.00s, validation: 0.00s, handshake: 0.07s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-erics-notifications" at "2026-12-06T17:50:02.3904451Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 2476098692563-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.08s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.11f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:\Users\erics\CabaretClubMobile
+-executeMethod
+CabaretClub.Editor.CabaretQACapture.Capture6BoothHudQA
+-quit
+-logFile
+C:\Users\erics\CabaretClubMobile\qa_capture.log
+Successfully changed project path to: C:\Users\erics\CabaretClubMobile
+C:/Users/erics/CabaretClubMobile
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [42868]  Target information:
+
+Player connection [42868]  * "[IP] 10.5.0.2 [Port] 55504 [Flags] 2 [Guid] 3876604791 [EditorId] 3876604791 [Version] 1048832 [Id] WindowsEditor(7,EricLaptop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [42868]  * "[IP] 192.168.86.123 [Port] 55504 [Flags] 2 [Guid] 3876604791 [EditorId] 3876604791 [Version] 1048832 [Id] WindowsEditor(7,EricLaptop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [42868] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [42868] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-36932" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/erics/CabaretClubMobileUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/erics/CabaretClubMobile/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        Intel(R) Graphics (ID=0x7d67)
+    Vendor:          Intel
+    VRAM:            18313 MB
+    App VRAM Budget: 17545 MB
+    Driver:          32.0.101.8826
+    Unified Memory Architecture
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56932
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.11f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.006989 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.794 seconds
+Domain Reload Profiling: 1750ms
+	BeginReloadAssembly (296ms)
+		CreateAndSetChildDomain (13ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (20ms)
+	initialDomainReloadingComplete (179ms)
+	LoadAllAssembliesAndSetupDomain (453ms)
+		LoadAssemblies (282ms)
+		TypeCache.Refresh (293ms)
+			TypeCache.ScanAssembly (270ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (795ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (98ms)
+			ProcessInitializeOnLoadAttributes (138ms)
+			ProcessInitializeOnLoadMethodAttributes (234ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 74 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.2d.animation@16.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.animation@899988b542b9)
+    com.unity.2d.aseprite@6.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.aseprite@ab909e3e9b5f)
+    com.unity.2d.psdimporter@15.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.psdimporter@e02a9153d8d9)
+    com.unity.2d.spriteshape@16.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.spriteshape@42798c9d35d3)
+    com.unity.2d.tilemap.extras@9.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.tilemap.extras@9446f3c60919)
+    com.unity.2d.tooling@4.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.tooling@4e93af4036ee)
+    com.unity.cloud.gltfast@6.8.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.cloud.gltfast@65cad5d4a7a7)
+    com.unity.collab-proxy@2.14.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.collab-proxy@ac5a9def1e96)
+    com.unity.ide.rider@3.1.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
+    com.unity.learn.iet-framework@6.0.7 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.learn.iet-framework@96330db47073)
+    com.unity.pipeline@1.0.1 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.pipeline@c0af79690db1)
+    com.unity.visualscripting@1.9.13 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.visualscripting@f7fc8a0b602c)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.settings-manager@2.1.2 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.settings-manager@a15de55d281e)
+    com.unity.2d.common@15.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.common@b779c433ed47)
+    com.unity.searcher@4.9.5 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.sprite@752945c75a6f)
+    com.unity.2d.tilemap@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.2d.tilemap@f4c7bd71ac8a)
+    com.unity.render-pipelines.universal@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.render-pipelines.universal@dd3d9560a6c5)
+    com.unity.test-framework@1.8.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.test-framework@01a8b42f9cf6)
+    com.unity.timeline@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.timeline@da5138fccaf6)
+    com.unity.ugui@2.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ugui@94a7352bff9c)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.render-pipelines.core@8e1845564a47)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.shadergraph@807b608040c3)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.editorcoroutines@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.burst@2.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.collections@c70d71c1212e)
+    com.unity.mathematics@1.4.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\erics\CabaretClubMobile\Library\PackageCache\com.unity.test-framework.performance@816c370aad5b)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.02 seconds
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.11f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/erics/CabaretClubMobile
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s401ms
+[1057/1382  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.37 seconds), 1 items updated, 1382 evaluated
+Total cache size 129707452
+Total cache size after purge 129707452, took 00:00:00.1190798
+AssetDatabase: script compilation time: 0.977103s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 2.27 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Start HTTP server: port:7800
+Refreshing native plugins compatible for Editor in 2.02 ms, found 5 plugins.
+Pipeline: Descriptor written to C:\Users\erics\CabaretClubMobile\Library\Pipeline\.unity-pipeline-port
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.184 seconds
+Domain Reload Profiling: 2793ms
+	BeginReloadAssembly (332ms)
+		DisableScriptedObjects (23ms)
+		CreateAndSetChildDomain (45ms)
+	RebuildCommonClasses (10ms)
+	RebuildNativeTypeToScriptingClass (14ms)
+	initialDomainReloadingComplete (270ms)
+	LoadAllAssembliesAndSetupDomain (983ms)
+		LoadAssemblies (721ms)
+		TypeCache.Refresh (249ms)
+			TypeCache.ScanAssembly (231ms)
+		AnalyzeDomain (85ms)
+			BuildScriptInfoCaches (74ms)
+			ResolveRequiredComponents (9ms)
+	FinalizeReload (1184ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (109ms)
+			ProcessInitializeOnLoadAttributes (465ms)
+			ProcessInitializeOnLoadMethodAttributes (238ms)
+			AfterProcessingInitializeOnLoad (6ms)
+		AwakeInstancesAfterBackupRestoration (23ms)
+Starting new worker id: 0 with log in C:/Users/erics/CabaretClubMobile/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: 2246792c472d2074ea1ea8034bc1209c - Path: Assets/Resources/Props3D/ClubDecor/cp_vip_statue.glb' with importer (ScriptedImporter : glTFast.Editor:GLTFast.Editor:GltfImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Imported 'GUID: 2246792c472d2074ea1ea8034bc1209c' -> (Import Result ID: '57b9945d21f91350c510c3844147b3ba') in 0.152 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5653a3d1ea595929e3ace27b102c58c5 DependenciesID=43aa425ced0d95d74143ffe1d0c190db StaticDependenciesID=c94bb4cf08933a15c28638001d4ea215 
+Importing 'GUID: 853ab4c4a5549ca458d53be5c5dbff60 - Path: Assets/Resources/Props3D/ClubDecor/cp_orchid.glb' with importer (ScriptedImporter : glTFast.Editor:GLTFast.Editor:GltfImporter)
+Imported 'GUID: 853ab4c4a5549ca458d53be5c5dbff60' -> (Import Result ID: '2aa0e9f2e151ee359393a3df0bcfe81b') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c8c6e1e485311cd8dd7189808e4a711d DependenciesID=9fddc6c328734274da0b448c5ad5cfa4 StaticDependenciesID=adc5211f2909e7b2b8b83e97d12a835b 
+Importing 'GUID: 589b4d931de950641b8a3f449e5e7597 - Path: Assets/Resources/Props3D/ClubDecor/cp_koi.glb' with importer (ScriptedImporter : glTFast.Editor:GLTFast.Editor:GltfImporter)
+Imported 'GUID: 589b4d931de950641b8a3f449e5e7597' -> (Import Result ID: '56956a2f73c432dac793b6dd53bf550b') in 0.007 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4456f0c4718d1ad71be364ab957c8a44 DependenciesID=4f8127d54fd11486e83b1a615d2c77a4 StaticDependenciesID=ca8f9b8723c55c993364d4bca8a00a00 
+Importing 'GUID: 4d4a687644e985f4cb5c2ecad2795ed7 - Path: Assets/Resources/Props3D/ClubDecor/cp_champagne.glb' with importer (ScriptedImporter : glTFast.Editor:GLTFast.Editor:GltfImporter)
+Imported 'GUID: 4d4a687644e985f4cb5c2ecad2795ed7' -> (Import Result ID: 'bb74d5ec4fbaccd93d90a610cd293291') in 0.006 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9a244d3c32ff00508f53a89238f163b3 DependenciesID=35ad7b8050ccaec0eb1975402f87f513 StaticDependenciesID=74827f1d1a1c16d488177346e5107bc3 
+Refreshing native plugins compatible for Editor in 2.85 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=4374b816e0fe83d4db12877902518689): Total: 5.365 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=4 (actual=4, local cache=0, cache server=0)
+		Asset DB Process Time: managed=3 ms, native=2076 ms
+		Asset DB Callback time: managed=232 ms, native=24 ms
+		Scripting: domain reloads=1, domain reload time=1895 ms, compile time=980 ms, other=150 ms
+		Project Asset Count: scripts=1850, non-scripts=4805
+		Asset File Changes: new=0, changed=4, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 20.137ms
+	ApplyChangesToAssetFolders: 0.779ms
+	Scan: 172.251ms
+	Collect global state as custom dependencies: 16.895ms
+	OnSourceAssetsModified: 0.643ms
+	CategorizeScriptCompilationAssets: 72.069ms
+	ProcessAssetsWithTransientArtifactChanges: 96.352ms
+	CategorizeAssets: 85.456ms
+	CompileScripts: 980.229ms
+	ImportOutOfDateAssets: 1392.821ms (1192.755ms without children)
+		ImportManagerImport: 182.476ms (1.557ms without children)
+			UpdateCategorizedAssets: 0.078ms
+		UnloadImportedAssets: 2.073ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.873ms
+		ImportSchedulerStart: 14.593ms
+	PostProcessAllAssets: 233.338ms
+		VCAutoAddAssetPostprocess 0.642ms
+		XRBuildSystem.XRAssetImported 0.576ms
+		SpriteAtlasDatabase.OnAssetPostprocessCallback 0.151ms
+		MonoPostProcessAllAssets: 231.414ms
+			AssetPostprocessor.OnPostprocessAllAssets 166.206ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 18.109ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 8.172ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 4.300ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.349ms
+			AssetChangedListener.OnPostprocessAllAssets 1.321ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.267ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 1.258ms
+			MaterialPostprocessor.OnPostprocessAllAssets 1.079ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.903ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.856ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.565ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.545ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.498ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.498ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 0.435ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.406ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.398ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.378ms
+			AssetEvents.OnPostprocessAllAssets 0.376ms
+			SpriteShapeAssetPostProcessor.OnPostprocessAllAssets 0.354ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.323ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.302ms
+			SpriteLibraryAssetPostprocessor.OnPostprocessAllAssets 0.261ms
+			PostProcessor.OnPostprocessAllAssets 0.260ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.253ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.222ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.222ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.219ms
+			SyncVS.PostprocessSyncProject 0.212ms
+			AssetProcessor.OnPostprocessAllAssets 0.178ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.168ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.163ms
+			PSDImportPostProcessor.OnPostprocessAllAssets 0.134ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.129ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.129ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.117ms
+			PSDImporterAssetPostProcessor.OnPostprocessAllAssets 0.095ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.093ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.087ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.056ms
+	PostAssetChangesProfiler: 5.729ms
+	UnloadStreamsBegin: 1.815ms
+	PersistCurrentRevisions: 0.252ms
+	GenerateScriptTypeHashes: 1.881ms
+	GenerateScriptTypeSerializationHashes: 3.299ms
+	Untracked: 2259.526ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 1.797ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-CabaretClubMobile
+Unloading 27 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 8208 unused Assets / (7.3 MB). Loaded Objects now: 9249.
+Memory consumption went from 0.54 GB to 0.53 GB.
+Total: 12.969500 ms (FindLiveObjects: 0.764500 ms CreateObjectMapping: 0.359800 ms MarkObjects: 6.297400 ms  DeleteObjects: 5.174100 ms)
+
+[CabaretPortraitStudio] Skipping 3D portrait generation — 2D Anime Portraits (.stamp or h1.png) already present.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretPortraitStudioGenerator:GenerateAll3DAnimePortraits () (at Assets/Editor/CabaretPortraitStudioGenerator.cs:80)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:31)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+(Filename: Assets/Editor/CabaretPortraitStudioGenerator.cs Line: 80)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 6 unused Assets / (33.8 KB). Loaded Objects now: 9249.
+Memory consumption went from 0.52 GB to 0.52 GB.
+Total: 7.024000 ms (FindLiveObjects: 0.658600 ms CreateObjectMapping: 0.139200 ms MarkObjects: 5.805500 ms  DeleteObjects: 0.039700 ms)
+
+Asset Pipeline Refresh (id=50a67589ab792f04c9531bd8f77d707a): Total: 0.090 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=e77cfce42f09f494d93a91920ac15a6e): Total: 0.004 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Refreshing native plugins compatible for Editor in 2.29 ms, found 5 plugins.
+Asset Pipeline Refresh (id=488ff25ae70b8b7429065724a474d930): Total: 0.053 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: addb9d5ccd7d5b34d85d87107de8a1bc - Path: Assets/Animations/CabaretCustomer3D.controller' with importer (NativeFormatImporter)
+Imported 'GUID: addb9d5ccd7d5b34d85d87107de8a1bc' -> (Import Result ID: '3a6d85829e88fa5951bdedfe72be3128') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=50d8ea7e60ec9a1a539fd6c67ae6874a DependenciesID=e015ced35cb4016d41de5efe52186673 StaticDependenciesID=8d3e83e5bedce14ed1e6efbe5e10fe36 
+Asset Pipeline Refresh (id=ec15133f84d00b747bbebe3bc54eb6a3): Total: 0.051 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: ba75cf3057f9e524189c7ff0742ab89f - Path: Assets/Textures/PBR/ClubCarpetFloor.mat' with importer (NativeFormatImporter)
+Imported 'GUID: ba75cf3057f9e524189c7ff0742ab89f' -> (Import Result ID: '88b095b606b6acd5acca6a23e5361d82') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=82de1d828b64b5815db001106da0728f DependenciesID=a0389abeb2e8d2b8d6ed291d6f61602e StaticDependenciesID=75d13c057473a41c37871f6a3f3ef2f6 
+Importing 'GUID: addb9d5ccd7d5b34d85d87107de8a1bc - Path: Assets/Animations/CabaretCustomer3D.controller' with importer (NativeFormatImporter)
+Imported 'GUID: addb9d5ccd7d5b34d85d87107de8a1bc' -> (Import Result ID: '70f4a879d7aad85124128f64e15afb49') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=50d8ea7e60ec9a1a539fd6c67ae6874a DependenciesID=b4550c4bb98a35e983d0755fd4856cb0 StaticDependenciesID=8fd503570306de95e172af5aff19a5ac 
+Importing 'GUID: a6b32fbbb83054f4d8445ba812d6b065 - Path: Assets/Resources/UI/CabaretCleanSans_SDF.asset' with importer (NativeFormatImporter)
+Imported 'GUID: a6b32fbbb83054f4d8445ba812d6b065' -> (Import Result ID: 'b62840b2a077867dbe1190cb44790790') in 0.013 seconds [static dependencies only]. Details - ImportResultOutputID=ff06bfb6c05776f34c4dbd3be5afe62a DependenciesID=f409ac4d5dd2f8b8a09b73245f70231e StaticDependenciesID=21215d3e646705690fe15911247e9cf8 
+Importing 'GUID: ce92b611261ab20498189e06cd4d571e - Path: Assets/Resources/UI/CabaretFlareStat_SDF.asset' with importer (NativeFormatImporter)
+Imported 'GUID: ce92b611261ab20498189e06cd4d571e' -> (Import Result ID: '62b9ef66c5053cf97fbf80a4cee9d691') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=a308c68e588ca03c21fa20375408c78a DependenciesID=33a0d44b21e2b612523eff532178a631 StaticDependenciesID=04ddd2aeeda093469eda7f1385ba56b1 
+Asset Pipeline Refresh (id=bc337a630a7e7984db93e3afe5665e97): Total: 0.092 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=28e957700ca68de4b825ede50e7f2145): Total: 0.008 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=3549750d75b06d3499eb27ec59e64805): Total: 0.038 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 30a5a990514472143bf2a58c33cf0781 - Path: Assets/Animations/CabaretHostess3D.controller' with importer (NativeFormatImporter)
+Imported 'GUID: 30a5a990514472143bf2a58c33cf0781' -> (Import Result ID: '8b7dcb1f44047da093ff0f2e83553960') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=04d50036be5d4c2e62d0cd42b52470ee DependenciesID=ede22dcbd2a2e89bc86dab1b8c5feda2 StaticDependenciesID=08c296d536c2497537c25281c27b4b04 
+Asset Pipeline Refresh (id=40b829967b0c60446bf5c1008a70d646): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 30a5a990514472143bf2a58c33cf0781 - Path: Assets/Animations/CabaretHostess3D.controller' with importer (NativeFormatImporter)
+Imported 'GUID: 30a5a990514472143bf2a58c33cf0781' -> (Import Result ID: '6a12fbf1e0055a941d43d4dcdf9c7d9c') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=04d50036be5d4c2e62d0cd42b52470ee DependenciesID=f3d29621aaae2fa175d50b354f715434 StaticDependenciesID=63e7cfebc4201c6d1f85ea8638ff2929 
+Refreshing native plugins compatible for Editor in 2.06 ms, found 5 plugins.
+Asset Pipeline Refresh (id=27f9cc673160c6548b85461407e2c55b): Total: 0.044 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=c723b380e5a442248a3b629587bcecc4): Total: 0.008 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=9235895241ecd1549a3de237fa6cc9c8): Total: 0.039 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 48b9c45ff3ea8fc40a4d1b2c461f3778 - Path: Assets/Animations/CabaretBartender3D.controller' with importer (NativeFormatImporter)
+Imported 'GUID: 48b9c45ff3ea8fc40a4d1b2c461f3778' -> (Import Result ID: 'c8c0164ae7c26ebdce56c33c282a1549') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=273bd8c1cd956b79ac6f99b1d0a93d74 DependenciesID=14fe30de38039ed8570db03f5ac5b0fc StaticDependenciesID=04e58f7d935c8fe02fc3598b6bdf4900 
+Refreshing native plugins compatible for Editor in 2.16 ms, found 5 plugins.
+Asset Pipeline Refresh (id=108a9c10c0c1be64a91b8320549f618e): Total: 0.057 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 48b9c45ff3ea8fc40a4d1b2c461f3778 - Path: Assets/Animations/CabaretBartender3D.controller' with importer (NativeFormatImporter)
+Imported 'GUID: 48b9c45ff3ea8fc40a4d1b2c461f3778' -> (Import Result ID: '5c220827aae352c54f6abb402eae0030') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=273bd8c1cd956b79ac6f99b1d0a93d74 DependenciesID=32dc52ad891fa174ae9bc4e555db6e9a StaticDependenciesID=cf76c848f3e022933b51d661ba1314f4 
+Refreshing native plugins compatible for Editor in 2.10 ms, found 5 plugins.
+Asset Pipeline Refresh (id=ffb2d7a673a61ad4cadc8bd622d151a7): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Worker ready: AssetImportWorkerHW0 0
+Material 'OiledMahogany' with Shader 'Shader Graphs/glTF-pbrMetallicRoughness-Clearcoat' doesn't have a texture property '_MainTex'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Material:GetTextureScaleAndOffsetImpl (int)
+UnityEngine.Material:GetTextureScale (int)
+UnityEngine.Material:get_mainTextureScale ()
+CabaretClub.Editor.Cabaret3DSceneBuilder:ApplyAnimeEnvironmentPass (UnityEngine.GameObject) (at Assets/Editor/Cabaret3DSceneBuilder.cs:2303)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1566)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:37)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+[Assets/Editor/Cabaret3DSceneBuilder.cs line 1566]
+
+Material 'OiledMahogany' with Shader 'Shader Graphs/glTF-pbrMetallicRoughness-Clearcoat' doesn't have a texture property '_MainTex'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Material:GetTextureScaleAndOffsetImpl (int)
+UnityEngine.Material:GetTextureOffset (int)
+UnityEngine.Material:get_mainTextureOffset ()
+CabaretClub.Editor.Cabaret3DSceneBuilder:ApplyAnimeEnvironmentPass (UnityEngine.GameObject) (at Assets/Editor/Cabaret3DSceneBuilder.cs:2304)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1566)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:37)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+[Assets/Editor/Cabaret3DSceneBuilder.cs line 1566]
+
+Material 'NeroMarble' with Shader 'Shader Graphs/glTF-pbrMetallicRoughness-Clearcoat' doesn't have a texture property '_MainTex'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Material:GetTextureScaleAndOffsetImpl (int)
+UnityEngine.Material:GetTextureScale (int)
+UnityEngine.Material:get_mainTextureScale ()
+CabaretClub.Editor.Cabaret3DSceneBuilder:ApplyAnimeEnvironmentPass (UnityEngine.GameObject) (at Assets/Editor/Cabaret3DSceneBuilder.cs:2303)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1566)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:37)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+[Assets/Editor/Cabaret3DSceneBuilder.cs line 1566]
+
+Material 'NeroMarble' with Shader 'Shader Graphs/glTF-pbrMetallicRoughness-Clearcoat' doesn't have a texture property '_MainTex'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Material:GetTextureScaleAndOffsetImpl (int)
+UnityEngine.Material:GetTextureOffset (int)
+UnityEngine.Material:get_mainTextureOffset ()
+CabaretClub.Editor.Cabaret3DSceneBuilder:ApplyAnimeEnvironmentPass (UnityEngine.GameObject) (at Assets/Editor/Cabaret3DSceneBuilder.cs:2304)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1566)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:37)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+[Assets/Editor/Cabaret3DSceneBuilder.cs line 1566]
+
+[Cabaret3DSceneBuilder] Anime Environment Pass complete: restyled 534 unique environment/prop materials to CabaretClub/URP/AnimeEnv.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.Cabaret3DSceneBuilder:ApplyAnimeEnvironmentPass (UnityEngine.GameObject) (at Assets/Editor/Cabaret3DSceneBuilder.cs:2401)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1566)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:37)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+(Filename: Assets/Editor/Cabaret3DSceneBuilder.cs Line: 2401)
+
+[CabaretClub] 3D Club Scene built! 12 3D Velvet Booths + 3D Camera + 2D HUD ready. Press Play!
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1569)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:37)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+(Filename: Assets/Editor/Cabaret3DSceneBuilder.cs Line: 1569)
+
+Importing 'GUID: 2ba03186aca54fa42b6e859a117d90b1 - Path: Assets/Scenes/Gameplay.unity' with importer (DefaultImporter)
+Imported 'GUID: 2ba03186aca54fa42b6e859a117d90b1' -> (Import Result ID: 'c234b11beadb46c5ab92a98ef5ab96b1') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=20d1bff52f15f3b895d1f28ef943048f DependenciesID=4dd24ec61b47fdbfe4688db5060ce69a StaticDependenciesID=66fe588d7be736ed3bde29ce321056b5 
+Asset Pipeline Refresh (id=3d17b49624333e742bd7de1e0e65c1af): Total: 0.051 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 24 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 12627 unused Assets / (371.5 MB). Loaded Objects now: 9300.
+Memory consumption went from 0.93 GB to 0.56 GB.
+Total: 24.095300 ms (FindLiveObjects: 2.040700 ms CreateObjectMapping: 0.628900 ms MarkObjects: 7.625100 ms  DeleteObjects: 12.739400 ms)
+
+Asset Pipeline Refresh (id=b3bea4e6b0c06474983d8a1bfe919288): Total: 0.020 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=ae86fd8c8b63f4b409da3660807c4f34): Total: 0.004 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=c081f77dceb3aa848a35fb5264ee51a0): Total: 0.051 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=5892fbd5c1b8cc24fb9688df1208d178): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: ba75cf3057f9e524189c7ff0742ab89f - Path: Assets/Textures/PBR/ClubCarpetFloor.mat' with importer (NativeFormatImporter)
+Imported 'GUID: ba75cf3057f9e524189c7ff0742ab89f' -> (Import Result ID: '88b095b606b6acd5acca6a23e5361d82') in 0.018 seconds [static dependencies only]. Details - ImportResultOutputID=82de1d828b64b5815db001106da0728f DependenciesID=a0389abeb2e8d2b8d6ed291d6f61602e StaticDependenciesID=75d13c057473a41c37871f6a3f3ef2f6 
+Importing 'GUID: addb9d5ccd7d5b34d85d87107de8a1bc - Path: Assets/Animations/CabaretCustomer3D.controller' with importer (NativeFormatImporter)
+Imported 'GUID: addb9d5ccd7d5b34d85d87107de8a1bc' -> (Import Result ID: '49e6cbad8d4ea2d84c5741e09221d178') in 0.014 seconds [static dependencies only]. Details - ImportResultOutputID=50d8ea7e60ec9a1a539fd6c67ae6874a DependenciesID=dc1e610e7d0789c1bb157e0d96c3dc7e StaticDependenciesID=5237c39496dea3611ca405c81c30c77a 
+Refreshing native plugins compatible for Editor in 2.29 ms, found 5 plugins.
+Asset Pipeline Refresh (id=c35348d9381cffd42880bcede952d456): Total: 0.077 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=6d811a864cdb33e499adbec7ac5d6495): Total: 0.009 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=cec97a095528bdb4790f05a6e41e2910): Total: 0.041 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=c6734c420e61a1e409dfa5de0d4b228a): Total: 0.056 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 30a5a990514472143bf2a58c33cf0781 - Path: Assets/Animations/CabaretHostess3D.controller' with importer (NativeFormatImporter)
+Imported 'GUID: 30a5a990514472143bf2a58c33cf0781' -> (Import Result ID: 'e4da3944d85ff9a5035917a6751a1aaf') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=04d50036be5d4c2e62d0cd42b52470ee DependenciesID=c8e3aaadf6276787124fc34652e5b495 StaticDependenciesID=4e3e991981563d46cd1dfdd02844200f 
+Asset Pipeline Refresh (id=d41e908825dd503458bc97af3dab668a): Total: 0.044 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=bb4f39d297a9fa14aa602a0cf26d2f05): Total: 0.008 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Refreshing native plugins compatible for Editor in 2.35 ms, found 5 plugins.
+Asset Pipeline Refresh (id=af6d7e10689d7f94594d10fb316bef1e): Total: 0.037 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=b4487a597e1822b4e931a2293352877d): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 48b9c45ff3ea8fc40a4d1b2c461f3778 - Path: Assets/Animations/CabaretBartender3D.controller' with importer (NativeFormatImporter)
+Imported 'GUID: 48b9c45ff3ea8fc40a4d1b2c461f3778' -> (Import Result ID: '02c03fd224d3e9f319669e4285b0138d') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=273bd8c1cd956b79ac6f99b1d0a93d74 DependenciesID=549db277deb0bbecc2e144b873963a96 StaticDependenciesID=04f49766ef479b87455cea0ca6ccbefa 
+Asset Pipeline Refresh (id=707c25ce0bb6a324eb0d07582718d217): Total: 0.040 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Material 'OiledMahogany' with Shader 'Shader Graphs/glTF-pbrMetallicRoughness-Clearcoat' doesn't have a texture property '_MainTex'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Material:GetTextureScaleAndOffsetImpl (int)
+UnityEngine.Material:GetTextureScale (int)
+UnityEngine.Material:get_mainTextureScale ()
+CabaretClub.Editor.Cabaret3DSceneBuilder:ApplyAnimeEnvironmentPass (UnityEngine.GameObject) (at Assets/Editor/Cabaret3DSceneBuilder.cs:2303)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1566)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:51)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+[Assets/Editor/Cabaret3DSceneBuilder.cs line 1566]
+
+Material 'OiledMahogany' with Shader 'Shader Graphs/glTF-pbrMetallicRoughness-Clearcoat' doesn't have a texture property '_MainTex'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Material:GetTextureScaleAndOffsetImpl (int)
+UnityEngine.Material:GetTextureOffset (int)
+UnityEngine.Material:get_mainTextureOffset ()
+CabaretClub.Editor.Cabaret3DSceneBuilder:ApplyAnimeEnvironmentPass (UnityEngine.GameObject) (at Assets/Editor/Cabaret3DSceneBuilder.cs:2304)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1566)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:51)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+[Assets/Editor/Cabaret3DSceneBuilder.cs line 1566]
+
+Material 'NeroMarble' with Shader 'Shader Graphs/glTF-pbrMetallicRoughness-Clearcoat' doesn't have a texture property '_MainTex'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Material:GetTextureScaleAndOffsetImpl (int)
+UnityEngine.Material:GetTextureScale (int)
+UnityEngine.Material:get_mainTextureScale ()
+CabaretClub.Editor.Cabaret3DSceneBuilder:ApplyAnimeEnvironmentPass (UnityEngine.GameObject) (at Assets/Editor/Cabaret3DSceneBuilder.cs:2303)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1566)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:51)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+[Assets/Editor/Cabaret3DSceneBuilder.cs line 1566]
+
+Material 'NeroMarble' with Shader 'Shader Graphs/glTF-pbrMetallicRoughness-Clearcoat' doesn't have a texture property '_MainTex'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Material:GetTextureScaleAndOffsetImpl (int)
+UnityEngine.Material:GetTextureOffset (int)
+UnityEngine.Material:get_mainTextureOffset ()
+CabaretClub.Editor.Cabaret3DSceneBuilder:ApplyAnimeEnvironmentPass (UnityEngine.GameObject) (at Assets/Editor/Cabaret3DSceneBuilder.cs:2304)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1566)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:51)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+[Assets/Editor/Cabaret3DSceneBuilder.cs line 1566]
+
+[Cabaret3DSceneBuilder] Anime Environment Pass complete: restyled 534 unique environment/prop materials to CabaretClub/URP/AnimeEnv.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.Cabaret3DSceneBuilder:ApplyAnimeEnvironmentPass (UnityEngine.GameObject) (at Assets/Editor/Cabaret3DSceneBuilder.cs:2401)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1566)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:51)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+(Filename: Assets/Editor/Cabaret3DSceneBuilder.cs Line: 2401)
+
+[CabaretClub] 3D Club Scene built! 12 3D Velvet Booths + 3D Camera + 2D HUD ready. Press Play!
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.Cabaret3DSceneBuilder:Build3DClubScene () (at Assets/Editor/Cabaret3DSceneBuilder.cs:1569)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:51)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+(Filename: Assets/Editor/Cabaret3DSceneBuilder.cs Line: 1569)
+
+Importing 'GUID: 374c43bd76837ed4a983b1d84b617357 - Path: Assets/Scenes/TitleScreen.unity' with importer (DefaultImporter)
+Imported 'GUID: 374c43bd76837ed4a983b1d84b617357' -> (Import Result ID: '593ae932f1c7d75f48fd5d4f4f799b24') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=03df4396ee593fe7855376dac86adbfa DependenciesID=877a4ca236b05a03a32cd7577407be28 StaticDependenciesID=6995d9fa590c7104afc221e420a1e7a0 
+Refreshing native plugins compatible for Editor in 3.00 ms, found 5 plugins.
+Asset Pipeline Refresh (id=38436a49ae33a1140a0e6307e148bfcc): Total: 0.062 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[CabaretClub] Built Separate Scenes: TitleScreen (0) -> Gameplay (1) and registered in Build Settings! Press Play!
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.Cabaret3DSceneBuilder:BuildSeparateScenes () (at Assets/Editor/Cabaret3DSceneBuilder.cs:71)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:89)
+
+(Filename: Assets/Editor/Cabaret3DSceneBuilder.cs Line: 71)
+
+Opening scene 'Assets/Scenes/Gameplay.unity'
+Unloading 22 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Gameplay.unity'
+	Deserialize:            114.175 ms
+	Integration:            105.492 ms
+	Integration of assets:  1.510 ms
+	Thread Wait Time:       -0.601 ms
+	Total Operation Time:   220.577 ms
+Unloading 421 unused Assets / (65.6 MB). Loaded Objects now: 53095.
+Memory consumption went from 0.96 GB to 0.90 GB.
+Total: 17.512300 ms (FindLiveObjects: 5.664000 ms CreateObjectMapping: 1.534900 ms MarkObjects: 8.752500 ms  DeleteObjects: 0.591400 ms)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Camera:Render ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:144)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Camera:Render ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:144)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Camera:Render ()
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:144)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+CabaretClub.Editor.CabaretQACapture:<Capture6BoothHudQA>g__Snap|6_0 (string,bool,CabaretClub.Editor.CabaretQACapture/<>c__DisplayClass6_0&) (at Assets/Editor/CabaretQACapture.cs:137)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:146)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_6booth_hud_normal.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:189)
+CabaretClub.Editor.CabaretQACapture:<Capture6BoothHudQA>g__Snap|6_0 (string,bool,CabaretClub.Editor.CabaretQACapture/<>c__DisplayClass6_0&) (at Assets/Editor/CabaretQACapture.cs:138)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:146)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 189)
+
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_6booth_hud_boss.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:189)
+CabaretClub.Editor.CabaretQACapture:<Capture6BoothHudQA>g__Snap|6_0 (string,bool,CabaretClub.Editor.CabaretQACapture/<>c__DisplayClass6_0&) (at Assets/Editor/CabaretQACapture.cs:138)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:147)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 189)
+
+[CabaretQA] Saved C:\Users\erics\CabaretClubMobile\QACaptures\qa_6booth_all_addons.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:RenderCameraToPng (UnityEngine.Camera,string) (at Assets/Editor/CabaretQACapture.cs:189)
+CabaretClub.Editor.CabaretQACapture:<Capture6BoothHudQA>g__Snap|6_0 (string,bool,CabaretClub.Editor.CabaretQACapture/<>c__DisplayClass6_0&) (at Assets/Editor/CabaretQACapture.cs:138)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:154)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 189)
+
+Opening scene 'Assets/Scenes/Gameplay.unity'
+Unloading 37 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Gameplay.unity'
+	Deserialize:            75.808 ms
+	Integration:            147.063 ms
+	Integration of assets:  1.597 ms
+	Thread Wait Time:       -0.830 ms
+	Total Operation Time:   223.638 ms
+Unloading 1968 unused Assets / (67.3 MB). Loaded Objects now: 53136.
+Memory consumption went from 1.00 GB to 0.94 GB.
+Total: 21.842600 ms (FindLiveObjects: 6.498800 ms CreateObjectMapping: 1.566100 ms MarkObjects: 10.690600 ms  DeleteObjects: 2.091300 ms)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+UnityEditor.DrivenRectTransformUndo:ForceUpdateCanvases ()
+UnityEditor.Undo:Internal_CallWillFlushUndoRecord ()
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string,UnityEditor.SceneManagement.OpenSceneMode)
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:164)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+The character used for Ellipsis is not available in font asset [CabaretCleanSans_SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:1784)
+TMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TMP_Text.cs:2157)
+TMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:2470)
+TMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs:226)
+UnityEngine.UI.CanvasUpdateRegistry:PerformUpdate () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/UGUI/UI/Core/CanvasUpdateRegistry.cs:226)
+UnityEngine.Canvas:SendWillRenderCanvases ()
+UnityEngine.Canvas:ForceUpdateCanvases ()
+UnityEditor.DrivenRectTransformUndo:ForceUpdateCanvases ()
+UnityEditor.Undo:Internal_CallWillFlushUndoRecord ()
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string,UnityEditor.SceneManagement.OpenSceneMode)
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:164)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Runtime/TMP/TextMeshProUGUI.cs Line: 1784)
+
+[CabaretQA] Saved qa_6booth_hud_normal.png & qa_6booth_hud_boss.png into QACaptures/
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CabaretClub.Editor.CabaretQACapture:Capture6BoothHudQA () (at Assets/Editor/CabaretQACapture.cs:165)
+
+(Filename: Assets/Editor/CabaretQACapture.cs Line: 165)
+
+Batchmode quit successfully invoked - shutting down!
+Pipeline Server stopped
+Clearing [CabaretCleanSans_SDF] dynamic font asset data.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+TMPro.EditorEventCallbacks/<>c:<InitializeFontAssetResourceChangeCallBacks>b__0_0 () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs:36)
+UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
+
+Clearing [CabaretFlareStat_SDF] dynamic font asset data.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+TMPro.EditorEventCallbacks/<>c:<InitializeFontAssetResourceChangeCallBacks>b__0_0 () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs:36)
+UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
+
+Importing 'GUID: a6b32fbbb83054f4d8445ba812d6b065 - Path: Assets/Resources/UI/CabaretCleanSans_SDF.asset' with importer (NativeFormatImporter)
+Imported 'GUID: a6b32fbbb83054f4d8445ba812d6b065' -> (Import Result ID: '6932a865b8045cea95d68139b7371622') in 0.016 seconds [static dependencies only]. Details - ImportResultOutputID=ff06bfb6c05776f34c4dbd3be5afe62a DependenciesID=97e0c12aaca1a22a682e6c54c00c2b35 StaticDependenciesID=58fe9e0a9df58ac2dc773fc4043c1ce7 
+Importing 'GUID: ce92b611261ab20498189e06cd4d571e - Path: Assets/Resources/UI/CabaretFlareStat_SDF.asset' with importer (NativeFormatImporter)
+Imported 'GUID: ce92b611261ab20498189e06cd4d571e' -> (Import Result ID: '28c247b27a67da78300a7ee4ef8e442e') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=a308c68e588ca03c21fa20375408c78a DependenciesID=12099f1a2a7c4b95b66e959f4bd7734c StaticDependenciesID=5e6b8b4456c3debe27247ffe9a4d8a6b 
+Refreshing native plugins compatible for Editor in 2.26 ms, found 5 plugins.
+Asset Pipeline Refresh (id=1335bb112cb006d4baf1c129dcf5bf38): Total: 0.085 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-erics-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-erics channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

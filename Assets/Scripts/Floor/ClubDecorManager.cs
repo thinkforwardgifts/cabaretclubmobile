@@ -83,7 +83,7 @@ namespace CabaretClub.Floor
                 name = "Grand Diamond Disco Orb",
                 yenCost = 320000,
                 perkLabel = "+3% Champagne Time Charge",
-                floorPos = new Vector3(0.0f, 4.35f, 2.65f),
+                floorPos = new Vector3(0.0f, 3.95f, 2.40f),
                 glowColor = new Color(0.75f, 0.92f, 1.00f)
             },
             new ClubCenterpieceDef
@@ -101,7 +101,7 @@ namespace CabaretClub.Floor
                 name = "Stage Grand Piano",
                 yenCost = 850000,
                 perkLabel = "+3% Guest Spend",
-                floorPos = new Vector3(-5.65f, 0.16f, 4.85f),
+                floorPos = new Vector3(-4.95f, 0.24f, 4.65f),
                 glowColor = new Color(1.00f, 0.82f, 0.42f)
             },
             new ClubCenterpieceDef
@@ -357,14 +357,18 @@ namespace CabaretClub.Floor
                         }
                         var ltObj = new GameObject("GlowLight");
                         ltObj.transform.SetParent(holder.transform, false);
-                        ltObj.transform.localPosition = new Vector3(0f, 1.2f, 0f);
+                        bool isPiano = key == "cp_vip_statue";
+                        bool isChamp = key == "cp_champagne";
+                        ltObj.transform.localPosition = isPiano
+                            ? new Vector3(0.8f, 2.3f, -1.1f)
+                            : (isChamp ? new Vector3(0.2f, 2.1f, -0.7f) : new Vector3(0f, 1.2f, 0f));
                         var lt = ltObj.AddComponent<Light>();
                         lt.type = LightType.Point;
-                        lt.renderMode = LightRenderMode.ForceVertex;
+                        lt.renderMode = (isPiano || isChamp) ? LightRenderMode.ForcePixel : LightRenderMode.ForceVertex;
                         lt.shadows = LightShadows.None;
                         lt.color = upGlow;
-                        lt.intensity = 1.8f;
-                        lt.range = 4.0f;
+                        lt.intensity = isPiano ? 6.0f : (isChamp ? 3.5f : 1.8f);
+                        lt.range = isPiano ? 6.5f : (isChamp ? 4.5f : 4.0f);
                         existing = holder.transform;
                     }
                     existing.gameObject.SetActive(true);
@@ -373,23 +377,16 @@ namespace CabaretClub.Floor
 
             bool hasDisco = (activeCenterpieces != null && activeCenterpieces.Contains("cp_disco")) || extraPreviewCenterpieceId == "cp_disco";
             bool hasPiano = (activeCenterpieces != null && activeCenterpieces.Contains("cp_vip_statue")) || extraPreviewCenterpieceId == "cp_vip_statue";
-            bool hasRoseChand = (activeCenterpieces != null && activeCenterpieces.Contains("cp_chandelier")) || extraPreviewCenterpieceId == "cp_chandelier";
+            bool hasChand = (activeCenterpieces != null && activeCenterpieces.Contains("cp_chandelier")) || extraPreviewCenterpieceId == "cp_chandelier";
 
-            var sceneDisco = GameObject.Find("MosaicDiscoBall");
-            if (sceneDisco != null) sceneDisco.SetActive(hasDisco);
-            var trophyCase = GameObject.Find("CabaretTrophyCase3D");
-            if (trophyCase != null) trophyCase.SetActive(!hasPiano);
-
-            // Tint existing ceiling chandeliers to Rose Crystal when cp_chandelier is equipped
-            Color chandTint = hasRoseChand ? new Color(1.00f, 0.68f, 0.82f) : Color.white;
-            foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            // Search including inactive objects so toggling works reliably even when starting disabled
+            foreach (var tf in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
-                if (r != null && r.transform.parent != null && r.transform.parent.name.StartsWith("Chandelier_"))
-                {
-                    r.GetPropertyBlock(_mpb);
-                    _mpb.SetColor(BaseColorProp, chandTint);
-                    r.SetPropertyBlock(_mpb);
-                }
+                if (tf == null) continue;
+                if (tf.name == "MosaicDiscoBall") tf.gameObject.SetActive(hasDisco);
+                else if (tf.name == "CabaretTrophyCase3D") tf.gameObject.SetActive(!hasPiano);
+                else if (tf.name == "BasePendant") tf.gameObject.SetActive(!hasChand);
+                else if (tf.name == "UpgradeChandelier") tf.gameObject.SetActive(hasChand);
             }
 
             foreach (var cp in ClubDecorCatalog.Centerpieces)
