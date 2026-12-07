@@ -74,6 +74,17 @@ namespace CabaretClub.Monetization
             }
         }
 
+        public void PurchaseDiamondPack(int diamondAmount, string productId)
+        {
+            // TODO: Trigger Unity IAP Purchase(productId) and credit on receipt
+            if (progression != null)
+            {
+                progression.diamonds += diamondAmount;
+                progression.SaveGame();
+                Debug.Log($"[AdAndIapManager] Purchased {productId}: +{diamondAmount:N0} Diamonds!");
+            }
+        }
+
         private void ShowInterstitialAd()
         {
             // TODO: Replace with Unity Ads / LevelPlay interstitial call

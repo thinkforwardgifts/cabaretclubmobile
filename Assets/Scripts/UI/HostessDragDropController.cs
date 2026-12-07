@@ -23,6 +23,7 @@ namespace CabaretClub.UI
         private Image dragGhostImage;
         private HostessData draggingHostess;
         private TableController dragSourceTable;
+        private bool dragStartedFromTable;
         private BoothWorldHUD[] cachedBoothHuds;
         private BoothWorldHUD hoveredBoothHud;
         private static readonly Vector2 FingerOffset = new Vector2(0f, 48f); // Keep portrait clearly visible above thumb
@@ -79,6 +80,7 @@ namespace CabaretClub.UI
 
             draggingHostess = hostess;
             dragSourceTable = benchUI != null ? benchUI.FindAssignedTable(hostess) : null;
+            dragStartedFromTable = false;
             if (benchUI != null) benchUI.selectedHostess = hostess;
 
             ShowGhost(hostess, rosterIndex, screenPos);
@@ -92,6 +94,7 @@ namespace CabaretClub.UI
 
             draggingHostess = sourceTable.assignedHostess;
             dragSourceTable = sourceTable;
+            dragStartedFromTable = true;
             int idx = (benchUI != null && benchUI.gameManager != null)
                 ? Mathf.Max(0, benchUI.gameManager.roster.IndexOf(draggingHostess))
                 : 0;
@@ -127,12 +130,14 @@ namespace CabaretClub.UI
 
             HostessData h = draggingHostess;
             TableController src = dragSourceTable;
+            bool fromTable = dragStartedFromTable;
             draggingHostess = null;
             dragSourceTable = null;
+            dragStartedFromTable = false;
             if (dragGhostRect != null) dragGhostRect.gameObject.SetActive(false);
 
-            // 1. Dropped onto the Standby Bench -> return hostess to Standby!
-            if (src != null && standbyDropZone != null &&
+            // 1. Dropped onto the Standby Bench (only when dragged from a 3D table) -> return hostess to Standby!
+            if (fromTable && src != null && standbyDropZone != null &&
                 RectTransformUtility.RectangleContainsScreenPoint(standbyDropZone, screenPos))
             {
                 src.RemoveHostessToStandby();
@@ -159,7 +164,7 @@ namespace CabaretClub.UI
             }
 
             // 3. If dragged out of an active booth and released away from that booth, return her to Standby
-            if (src != null && targetTable != src)
+            if (fromTable && src != null && targetTable != src)
                 src.RemoveHostessToStandby();
 
             if (benchUI != null) benchUI.selectedHostess = null;

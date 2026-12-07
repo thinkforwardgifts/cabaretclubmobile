@@ -40,28 +40,40 @@
             "promptText": "You still remember my exact tea order after five years.",
             "replyText": "Hehe... old Kyoto habits never fade.",
             "voiceFile": "D01_C1_A.mp3",
-            "jaText": "ふふ…昔からの京都のクセはなかなか抜けませんね。"
+            "jaText": "ふふ…昔からの京都のクセはなかなか抜けませんね。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Next time order yourself the spicy miso—you earned it.",
             "replyText": "M-Miso?! Maybe I'll try being bold tonight!",
             "voiceFile": "D01_C1_B.mp3",
-            "jaText": "み、味噌ですか！？今夜は少し大胆になってみようかしら！"
+            "jaText": "み、味噌ですか！？今夜は少し大胆になってみようかしら！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Watch how the chef times three bowls at once—great pacing.",
             "replyText": "Oh! Look at his wrist rhythm... I'll study that.",
             "voiceFile": "D01_C1_C.mp3",
-            "jaText": "まあ、手首の返しが綺麗…しっかり見て勉強します。"
+            "jaText": "まあ、手首の返しが綺麗…しっかり見て勉強します。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "D",
             "promptText": "Are you always this polite off the clock, Yuzuki?",
             "replyText": "Only to managers who tip in ramen!",
             "voiceFile": "D01_C1_D.mp3",
-            "jaText": "ラーメンをご馳走してくださるマネージャーさん限定ですよ！"
+            "jaText": "ラーメンをご馳走してくださるマネージャーさん限定ですよ！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -73,28 +85,40 @@
             "promptText": "She must be so proud of how hard you've fought for her.",
             "replyText": "I hope so... she still thinks I work at a quiet hotel lounge.",
             "voiceFile": "D01_C2_A.mp3",
-            "jaText": "そうだといいのですが…祖母は私が静かなホテルのラウンジで働いていると思っているので。"
+            "jaText": "そうだといいのですが…祖母は私が静かなホテルのラウンジで働いていると思っているので。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Did anyone in Tokyo help you shoulder that?",
             "replyText": "Only one stubborn manager in Ginza who stood in front of angry VIPs for me.",
             "voiceFile": "D01_C2_B.mp3",
-            "jaText": "怒ったVIPの前に立って守ってくれた、銀座の頑固なマネージャーさんだけです。"
+            "jaText": "怒ったVIPの前に立って守ってくれた、銀座の頑固なマネージャーさんだけです。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Let's make sure your shifts stay steady so you never miss a payment.",
             "replyText": "Thank you, Renji... that takes a weight off my chest.",
             "voiceFile": "D01_C2_C.mp3",
-            "jaText": "ありがとうございます、蓮二さん…少し肩の荷が下りました。"
+            "jaText": "ありがとうございます、蓮二さん…少し肩の荷が下りました。",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "D",
             "promptText": "When this club climbs, we'll get her the best care in Kyoto.",
             "replyText": "Right—I'll give Kita-Senju everything I've got!",
             "voiceFile": "D01_C2_D.mp3",
-            "jaText": "はい！北千住でも全力を出し切ります！"
+            "jaText": "はい！北千住でも全力を出し切ります！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -105,25 +129,37 @@
             "option": "A",
             "promptText": "That quiet care is rarer than any loud toast—never lose it.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Next rush, pass me the bottle and keep them smiling at your pace.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Control the table rhythm like our ramen chef, and loud guests will follow you.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "D",
             "promptText": "Kita-Senju has enough noise—it needs someone real.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       }
@@ -176,28 +212,40 @@
             "promptText": "How long have you been keeping nightlife a secret from her?",
             "replyText": "Since my very first Ginza shift...",
             "voiceFile": "D02_C1_A.mp3",
-            "jaText": "銀座で初めてシフトに入ったあの日からずっと…"
+            "jaText": "銀座で初めてシフトに入ったあの日からずっと…",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "At least the dawn air beats stale cigar smoke.",
             "replyText": "Haha, true—my lungs feel brand new!",
             "voiceFile": "D02_C1_B.mp3",
-            "jaText": "あはは、本当ですね！息がすごく楽になりました！"
+            "jaText": "あはは、本当ですね！息がすごく楽になりました！",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "C",
             "promptText": "Walk with me at this pace—you rushed too much last shift.",
             "replyText": "Good eye, Manager. I'll breathe between tables tonight.",
             "voiceFile": "D02_C1_C.mp3",
-            "jaText": "よく見ていらっしゃいますね、マネージャー。今夜は席の合間に深呼吸します。"
+            "jaText": "よく見ていらっしゃいますね、マネージャー。今夜は席の合間に深呼吸します。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Wait—didn't she wonder why your 'hotel lounge' pays at 5 AM?",
             "replyText": "Shh! I told her it's... international breakfast prep!",
             "voiceFile": "D02_C1_D.mp3",
-            "jaText": "シーッ！祖母には…海外向けの朝食準備だって言っておきました！"
+            "jaText": "シーッ！祖母には…海外向けの朝食準備だって言っておきました！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -209,28 +257,40 @@
             "promptText": "You were the only one who didn't look away when I lost everything.",
             "replyText": "Of course I wouldn't. You're the reason I still believe in people here.",
             "voiceFile": "D02_C2_A.mp3",
-            "jaText": "もちろんです。私が今でも東京で人を信じられるのは、あなたのおかげですから。"
+            "jaText": "もちろんです。私が今でも東京で人を信じられるのは、あなたのおかげですから。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "Good managers protect their floor—that's the bare minimum.",
             "replyText": "In this city, bare-minimum decency feels like a miracle.",
             "voiceFile": "D02_C2_B.mp3",
-            "jaText": "この街では、当たり前の優しささえ奇跡みたいに感じられます。"
+            "jaText": "この街では、当たり前の優しささえ奇跡みたいに感じられます。",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "C",
             "promptText": "Hey, I just couldn't afford to lose my best tea pourer!",
             "replyText": "Oh, is THAT all I was? Hehe—liar.",
             "voiceFile": "D02_C2_C.mp3",
-            "jaText": "まあ、それだけだったんですか？ふふ…嘘つきですね。"
+            "jaText": "まあ、それだけだったんですか？ふふ…嘘つきですね。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "And now we're taking the whole city back together.",
             "replyText": "All the way to Ginza—count me in!",
             "voiceFile": "D02_C2_D.mp3",
-            "jaText": "銀座までずっと…私もお供させてください！"
+            "jaText": "銀座までずっと…私もお供させてください！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -241,25 +301,37 @@
             "option": "A",
             "promptText": "You're my #1 confidante, Yuzuki—you belong at the very top.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "We'll drill VIP bottle etiquette tomorrow so nobody rattles you.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "C",
             "promptText": "Tell me one outrageous story from your Kyoto tea-house days to shake it off.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Race you to the bridge—winner picks tonight's champagne!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       }
@@ -312,28 +384,40 @@
             "promptText": "Put it in your hair tonight—it suits you.",
             "replyText": "R-Really? Then I won't take it off all shift!",
             "voiceFile": "D03_C1_A.mp3",
-            "jaText": "ほ、本当ですか？じゃあシフト中はずっと外しません！"
+            "jaText": "ほ、本当ですか？じゃあシフト中はずっと外しません！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "That calls for a real celebration after the boss battle!",
             "replyText": "Yes! Let's win big tonight!",
             "voiceFile": "D03_C1_B.mp3",
-            "jaText": "はい！今夜も大きく勝ちましょう！"
+            "jaText": "はい！今夜も大きく勝ちましょう！",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "C",
             "promptText": "Sounds like your family finally gets to breathe.",
             "replyText": "For the first time in three years, yes.",
             "voiceFile": "D03_C1_C.mp3",
-            "jaText": "この3年間で初めて…はい、そう思います。"
+            "jaText": "この3年間で初めて…はい、そう思います。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Wait—did she ask if you've met a nice Tokyo boy yet?",
             "replyText": "A-Ah! Maybe she mentioned... 'a dependable manager'!",
             "voiceFile": "D03_C1_D.mp3",
-            "jaText": "あ、あっ！もしかして…『頼りになるマネージャーさん』のことが書いてあったかも！"
+            "jaText": "あ、あっ！もしかして…『頼りになるマネージャーさん』のことが書いてあったかも！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -345,28 +429,40 @@
             "promptText": "You've grown stronger every single shift since Kita-Senju.",
             "replyText": "Only because you never stopped believing in me.",
             "voiceFile": "D03_C2_A.mp3",
-            "jaText": "あなたがずっと私を信じ続けてくれたからです。"
+            "jaText": "あなたがずっと私を信じ続けてくれたからです。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "Flash fades fast—warmth keeps regulars coming back.",
             "replyText": "True... nobody forgets feeling genuinely heard.",
             "voiceFile": "D03_C2_B.mp3",
-            "jaText": "本当ですね…ちゃんと話を聞いてもらえた温かさは忘れられません。"
+            "jaText": "本当ですね…ちゃんと話を聞いてもらえた温かさは忘れられません。",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "C",
             "promptText": "You've got sharper comebacks than half the floor now!",
             "replyText": "Hehe, maybe your bad influence rubbed off on me!",
             "voiceFile": "D03_C2_C.mp3",
-            "jaText": "ふふ、マネージャーの悪い影響が移ったのかもしれませんね！"
+            "jaText": "ふふ、マネージャーの悪い影響が移ったのかもしれませんね！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Then match their energy and take the spotlight!",
             "replyText": "Right—no more hiding in the corner booth!",
             "voiceFile": "D03_C2_D.mp3",
-            "jaText": "はい！もう隅の席に隠れたりしません！"
+            "jaText": "はい！もう隅の席に隠れたりしません！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -377,25 +473,37 @@
             "option": "A",
             "promptText": "You're not my backup anymore, Yuzuki—you're my #1.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "Let's practice quick toast callouts so VIP rushes never rattle you.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "C",
             "promptText": "Read the bartender's face—what would you pour him right now?",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Just talk to me like I'm a first-time guest tonight.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       }
@@ -448,28 +556,40 @@
             "promptText": "I figured you'd want a view without anyone trying to take your picture.",
             "replyText": "...Thoughtful. Don't expect me to melt over an espresso, though.",
             "voiceFile": "D04_C1_A.mp3",
-            "jaText": "…気が利くのね。エスプレッソ一杯で私がほだされるとは思わないでよ。"
+            "jaText": "…気が利くのね。エスプレッソ一杯で私がほだされるとは思わないでよ。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Your wit is sharper than any magazine editor's—save the sarcasm for the VIPs.",
             "replyText": "Hmph. At least you recognize quality.",
             "voiceFile": "D04_C1_B.mp3",
-            "jaText": "ふっ、少なくとも見る目はあるみたいね。"
+            "jaText": "ふっ、少なくとも見る目はあるみたいね。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Let's critique the posture of everyone walking down that street.",
             "replyText": "Easy—that guy in the trench coat wants a quiet booth, not a crowd.",
             "voiceFile": "D04_C1_C.mp3",
-            "jaText": "簡単よ。あのトレンチコートの客は騒がしい席より静かなブースを望んでる。"
+            "jaText": "簡単よ。あのトレンチコートの客は騒がしい席より静かなブースを望んでる。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "You look like you need a night off—karaoke after this?",
             "replyText": "Karaoke?! Fine... just don't record me.",
             "voiceFile": "D04_C1_D.mp3",
-            "jaText": "カラオケ！？わかったわ…録音だけはしないでよね。"
+            "jaText": "カラオケ！？わかったわ…録音だけはしないでよね。",
+            "lookStat": "playful",
+            "lookDelta": 6,
+            "xpReward": 40
           }
         ]
       },
@@ -481,28 +601,40 @@
             "promptText": "You carried your whole family's debt alone—that takes real grit.",
             "replyText": "...Nobody's ever called it grit before. Usually they just call me cold.",
             "voiceFile": "D04_C2_A.mp3",
-            "jaText": "…根性があるなんて言われたのは初めて。たいてい『冷たい女』で終わりよ。"
+            "jaText": "…根性があるなんて言われたのは初めて。たいてい『冷たい女』で終わりよ。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Kenji's contract is over. Nobody owns your name here.",
             "replyText": "Good. Because I'm done working on borrowed dignity.",
             "voiceFile": "D04_C2_B.mp3",
-            "jaText": "結構。借り物のプライドで働くのはもううんざりなの。"
+            "jaText": "結構。借り物のプライドで働くのはもううんざりなの。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "So you turned runway poise into club armor.",
             "replyText": "Sharp eyes, Kurosawa. Armor's cheaper than therapy.",
             "voiceFile": "D04_C2_C.mp3",
-            "jaText": "目が鋭いのね、黒沢さん。鎧のほうがセラピーより安上がりだもの。"
+            "jaText": "目が鋭いのね、黒沢さん。鎧のほうがセラピーより安上がりだもの。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Then let's out-earn Kenji ten times over and bury his ledger!",
             "replyText": "Now THAT sounds like a plan I can drink to.",
             "voiceFile": "D04_C2_D.mp3",
-            "jaText": "それなら乾杯する価値がある計画ね。"
+            "jaText": "それなら乾杯する価値がある計画ね。",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 40
           }
         ]
       },
@@ -513,25 +645,37 @@
             "option": "A",
             "promptText": "Use that razor wit on the floor—make them chase your approval.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "You don't have to keep your guard up with me, Sakura.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Pair that sharp eye with flawless bottle timing and you'll own the room.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "D",
             "promptText": "Drop the ice queen act for one toast tonight and shock everyone.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       }
@@ -584,28 +728,40 @@
             "promptText": "Notice how the tailor stitched the hem—that's the detail our VIPs pay for.",
             "replyText": "Clean drape, zero wasted thread. Respect.",
             "voiceFile": "D05_C1_A.mp3",
-            "jaText": "綺麗なドレープ、無駄のない縫い目。敬意を表するわ。"
+            "jaText": "綺麗なドレープ、無駄のない縫い目。敬意を表するわ。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "You talk like a designer, not just a model.",
             "replyText": "Maybe in another life, I'd have taken over his shop.",
             "voiceFile": "D05_C1_B.mp3",
-            "jaText": "別の人生なら、父の店を継いでいたかもしれませんね。"
+            "jaText": "別の人生なら、父の店を継いでいたかもしれませんね。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "So you're silently judging my suit's stitching right now, aren't you?",
             "replyText": "Your shoulders fit fine, Kurosawa—it's that tie knot I'm judging.",
             "voiceFile": "D05_C1_C.mp3",
-            "jaText": "肩幅は悪くないわ、黒沢さん。問題はそのネクタイの結び方よ。"
+            "jaText": "肩幅は悪くないわ、黒沢さん。問題はそのネクタイの結び方よ。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Try the boldest gown in the window—let's see it!",
             "replyText": "Oh, you want drama? Wait till you see the slit on this one.",
             "voiceFile": "D05_C1_D.mp3",
-            "jaText": "あら、ドラマチックなのがお好み？このスリットの深さを見たら驚くはずよ。"
+            "jaText": "あら、ドラマチックなのがお好み？このスリットの深さを見たら驚くはずよ。",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 60
           }
         ]
       },
@@ -617,28 +773,40 @@
             "promptText": "They didn't deserve you—let's make them regret every closed door.",
             "replyText": "Gladly. Let's make our table the hardest reservation in Tokyo.",
             "voiceFile": "D05_C2_A.mp3",
-            "jaText": "喜んで。東京で一番予約が取れない席にしてやりましょう。"
+            "jaText": "喜んで。東京で一番予約が取れない席にしてやりましょう。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "If you ever want to clear your name, I'll back you.",
             "replyText": "...Why do you care so much about a washed-up model's name?",
             "voiceFile": "D05_C2_B.mp3",
-            "jaText": "…落ち目のモデルの名前なんて、どうしてそこまで気にかけるの？"
+            "jaText": "…落ち目のモデルの名前なんて、どうしてそこまで気にかけるの？",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Your professionalism speaks louder than any tabloid.",
             "replyText": "Hmph. At least on your floor, results are all that matter.",
             "voiceFile": "D05_C2_C.mp3",
-            "jaText": "ふっ、少なくともあなたのフロアでは結果だけがすべてなのね。"
+            "jaText": "ふっ、少なくともあなたのフロアでは結果だけがすべてなのね。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Forget their magazines—light up tonight's shift and steal every eye!",
             "replyText": "Watch me turn every head at the bar.",
             "voiceFile": "D05_C2_D.mp3",
-            "jaText": "バーの全員の視線を釘付けにしてみせるわ。"
+            "jaText": "バーの全員の視線を釘付けにしてみせるわ。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 60
           }
         ]
       },
@@ -649,25 +817,37 @@
             "option": "A",
             "promptText": "Pitch me this midnight-navy gown like I'm a skeptical VIP.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "B",
             "promptText": "You look happier choosing clothes for yourself, not a runway.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Tell me what kind of guest deserves a table with you in that gown.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Grab the flashiest accessories in the shop—shock the room tonight!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       }
@@ -720,28 +900,40 @@
             "promptText": "You're officially free, Sakura—no more chains.",
             "replyText": "Yeah... which means I have no excuse left for standing in front of this mirror.",
             "voiceFile": "D06_C1_A.mp3",
-            "jaText": "ええ…もう鏡の前で言い訳する理由はなくなったわ。"
+            "jaText": "ええ…もう鏡の前で言い訳する理由はなくなったわ。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "B",
             "promptText": "That's huge! Tonight's champagne toast is for your dad!",
             "replyText": "Haha—don't make me ruin my eyeliner before opening!",
             "voiceFile": "D06_C1_B.mp3",
-            "jaText": "あはっ、開店前にアイラインが滲むようなこと言わないでよ！"
+            "jaText": "あはっ、開店前にアイラインが滲むようなこと言わないでよ！",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Clean books, clean slate—now you play purely for yourself.",
             "replyText": "Playing for myself... I almost forgot how that feels.",
             "voiceFile": "D06_C1_C.mp3",
-            "jaText": "自分のために魅せる…そんな感覚、すっかり忘れてたわ。"
+            "jaText": "自分のために魅せる…そんな感覚、すっかり忘れてたわ。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Will you still pass down your floor poise to the younger girls?",
             "replyText": "Of course—someone has to keep them from slouching.",
             "voiceFile": "D06_C1_D.mp3",
-            "jaText": "当然よ。誰かがみんなの姿勢を正さないとね。"
+            "jaText": "当然よ。誰かがみんなの姿勢を正さないとね。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -753,28 +945,40 @@
             "promptText": "Don't go back to people who dropped you once—stay where you're valued.",
             "replyText": "...You make staying sound dangerously tempting.",
             "voiceFile": "D06_C2_A.mp3",
-            "jaText": "…そんな言い方をされたら、残りたくなるじゃない。"
+            "jaText": "…そんな言い方をされたら、残りたくなるじゃない。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "Tell them your hourly rate just tripled!",
             "replyText": "Hah! Oh, the look on their director's face would be priceless.",
             "voiceFile": "D06_C2_B.mp3",
-            "jaText": "はっ！あのディレクターの悔しがる顔が目に浮かぶわね。"
+            "jaText": "はっ！あのディレクターの悔しがる顔が目に浮かぶわね。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Run both if you want—our Styling Suite will make you unstoppable.",
             "replyText": "True—nothing beats owning the room on my own terms.",
             "voiceFile": "D06_C2_C.mp3",
-            "jaText": "本当ね。自分のルールでフロアを支配する爽快感には敵わないわ。"
+            "jaText": "本当ね。自分のルールでフロアを支配する爽快感には敵わないわ。",
+            "lookStat": "playful",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "D",
             "promptText": "Bring that exact fire to our stage tonight!",
             "replyText": "Three glasses, one toast, zero sweat.",
             "voiceFile": "D06_C2_D.mp3",
-            "jaText": "グラス3杯、乾杯は1回、汗ひとつかかないわ。"
+            "jaText": "グラス3杯、乾杯は1回、汗ひとつかかないわ。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -785,25 +989,37 @@
             "option": "A",
             "promptText": "You don't need magazines anymore. Every eye in Tokyo will be on your table—own it.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "B",
             "promptText": "If any guest or editor ever talks down to you, I'll handle the check myself.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Let's rehearse handling a three-man party rush without losing your cool.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Walk me through a full VIP champagne presentation.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       }
@@ -856,28 +1072,40 @@
             "promptText": "Lead the crowd—turn this whole alley into your stage!",
             "replyText": "Heck yeah! Watch me get this whole block cheering!",
             "voiceFile": "D07_C1_A.mp3",
-            "jaText": "よっしゃ！この商店街ごと盛り上げてみせるよ！"
+            "jaText": "よっしゃ！この商店街ごと盛り上げてみせるよ！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Bet I can eat mine faster than you without flinching.",
             "replyText": "Oh, you asked for it, Suit Boy—don't cry when your tongue catches fire!",
             "voiceFile": "D07_C1_B.mp3",
-            "jaText": "言ったなスーツ男！舌が火を吹いても泣くなよ！"
+            "jaText": "言ったなスーツ男！舌が火を吹いても泣くなよ！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Careful—you're about to drip sauce on your own sleeve.",
             "replyText": "Ooh, good catch! Iron teppan wrists failed me for one second!",
             "voiceFile": "D07_C1_C.mp3",
-            "jaText": "おっ、ナイスキャッチ！鉄板で鍛えた手首が一瞬だけ油断した！"
+            "jaText": "おっ、ナイスキャッチ！鉄板で鍛えた手首が一瞬だけ油断した！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Here, let me grab a napkin for you.",
             "replyText": "W-Whoa, thanks! Don't look at me all gentle like that out of nowhere!",
             "voiceFile": "D07_C1_D.mp3",
-            "jaText": "うわっ、ありがとう！急にそんな優しい目で見ないでよ！"
+            "jaText": "うわっ、ありがとう！急にそんな優しい目で見ないでよ！",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 40
           }
         ]
       },
@@ -889,28 +1117,40 @@
             "promptText": "You're still looking out for all of them from Tokyo.",
             "replyText": "Every Friday! Half my tips go straight home for their school tuition.",
             "voiceFile": "D07_C2_A.mp3",
-            "jaText": "毎週金曜日ね！チップの半分は弟たちの学費に直行だよ！"
+            "jaText": "毎週金曜日ね！チップの半分は弟たちの学費に直行だよ！",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "And you brought that same comedy grit to auditions here.",
             "replyText": "Yup! Bomb an audition at noon, bounce right back on the floor by eight!",
             "voiceFile": "D07_C2_B.mp3",
-            "jaText": "そうそう！昼のオーディションでスベっても、夜8時にはフロアで笑顔復活！"
+            "jaText": "そうそう！昼のオーディションでスベっても、夜8時にはフロアで笑顔復活！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "No wonder you can read a noisy table in two seconds flat.",
             "replyText": "Haha, growing up behind a griddle trains your eyes fast!",
             "voiceFile": "D07_C2_C.mp3",
-            "jaText": "あはは、鉄板の前で育つと目が鍛えられるからね！"
+            "jaText": "あはは、鉄板の前で育つと目が鍛えられるからね！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Did your brothers ever roast your jokes back?",
             "replyText": "Constantly! Little brats are tougher critics than Tokyo VIPs!",
             "voiceFile": "D07_C2_D.mp3",
-            "jaText": "しょっちゅう！東京のVIPよりうちのチビたちのほうがよっぽど手厳しいよ！"
+            "jaText": "しょっちゅう！東京のVIPよりうちのチビたちのほうがよっぽど手厳しいよ！",
+            "lookStat": "playful",
+            "lookDelta": 6,
+            "xpReward": 40
           }
         ]
       },
@@ -921,25 +1161,37 @@
             "option": "A",
             "promptText": "Turn up the energy—make the whole table laugh before it gets awkward!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Hit me with your fastest Osaka comeback—no holding back.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Steady your wrist first, smile second—control the pour.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "D",
             "promptText": "You don't always have to be the punchline, Hinata.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       }
@@ -992,28 +1244,40 @@
             "promptText": "90 mph! Swing like it's Champagne Showtime!",
             "replyText": "BOOM! Outta the park!",
             "voiceFile": "D08_C1_A.mp3",
-            "jaText": "ドッカーン！場外ホームラン！"
+            "jaText": "ドッカーン！場外ホームラン！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "What did you sneak into the envelope this week?",
             "replyText": "Extra cash for my youngest brother's varsity baseball cleats!",
             "voiceFile": "D08_C1_B.mp3",
-            "jaText": "末っ子の野球部のスパイク代、これで追加ゲット！"
+            "jaText": "末っ子の野球部のスパイク代、これで追加ゲット！",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Square your shoulders before the pitch—balance first.",
             "replyText": "Timing first, power second—got it!",
             "voiceFile": "D08_C1_C.mp3",
-            "jaText": "タイミングが先、パワーは次！よし覚えた！"
+            "jaText": "タイミングが先、パワーは次！よし覚えた！",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "D",
             "promptText": "Call the pitches like a sports announcer!",
             "replyText": "Bottom of the ninth, and Manager Kurosawa is sweating buckets!",
             "voiceFile": "D08_C1_D.mp3",
-            "jaText": "9回裏、黒沢マネージャーが大ピンチで汗だくです！"
+            "jaText": "9回裏、黒沢マネージャーが大ピンチで汗だくです！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -1025,28 +1289,40 @@
             "promptText": "You don't have to fake a smile around me, Hinata.",
             "replyText": "...Careful, Manager. If I stop acting tough around you, I might actually cry.",
             "voiceFile": "D08_C2_A.mp3",
-            "jaText": "…気をつけてよマネージャー。あなたの前で強がるのをやめたら、本当に泣いちゃうかも。"
+            "jaText": "…気をつけてよマネージャー。あなたの前で強がるのをやめたら、本当に泣いちゃうかも。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "Let's turn that hustle into unstoppable floor stamina.",
             "replyText": "Yes! Nobody out-works an Osaka girl!",
             "voiceFile": "D08_C2_B.mp3",
-            "jaText": "うん！大阪の女の根性に勝てるやつなんていないよ！"
+            "jaText": "うん！大阪の女の根性に勝てるやつなんていないよ！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "That resilience is why guests love your table.",
             "replyText": "Really? Even when I feel like a mess inside?",
             "voiceFile": "D08_C2_C.mp3",
-            "jaText": "本当に？心の中がぐちゃぐちゃのときでも？"
+            "jaText": "本当に？心の中がぐちゃぐちゃのときでも？",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "D",
             "promptText": "Next time you bomb an audition, bring the terrible jokes to me first.",
             "replyText": "Haha, deal! You're my official test audience now!",
             "voiceFile": "D08_C2_D.mp3",
-            "jaText": "あはは、契約成立！今日からあなたが私の公式テスト客ね！"
+            "jaText": "あはは、契約成立！今日からあなたが私の公式テスト客ね！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -1057,25 +1333,37 @@
             "option": "A",
             "promptText": "Swing with everything you've got—we'll carry that weight together!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "B",
             "promptText": "Tell me your best crowd-work joke to shake off the pressure.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Pace your breath between shifts like between pitches.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Here, let me adjust your grip—lean on me once in a while.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       }
@@ -1128,28 +1416,40 @@
             "promptText": "You carried your whole family across the finish line!",
             "replyText": "We did it! Now I can finally chase my own stage!",
             "voiceFile": "D09_C1_A.mp3",
-            "jaText": "やったね！これでやっと、私自身の夢のステージを追いかけられる！"
+            "jaText": "やったね！これでやっと、私自身の夢のステージを追いかけられる！",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "B",
             "promptText": "High score on the rhythm cabinet to celebrate!",
             "replyText": "Oh, you're ON, Manager!",
             "voiceFile": "D09_C1_B.mp3",
-            "jaText": "おっ、受けて立つよマネージャー！"
+            "jaText": "おっ、受けて立つよマネージャー！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Tell your dad I expect an okonomiyaki discount someday.",
             "replyText": "Free extra pork belly for life, VIP style!",
             "voiceFile": "D09_C1_C.mp3",
-            "jaText": "一生分の豚バラ増量サービス、VIP特別待遇ね！"
+            "jaText": "一生分の豚バラ増量サービス、VIP特別待遇ね！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Smooth handoffs—even here your reaction time is sharp.",
             "replyText": "Arcade reflexes equal zero spilled drinks!",
             "voiceFile": "D09_C1_D.mp3",
-            "jaText": "ゲーセンで鍛えた反射神経があれば、グラスは一滴もこぼさないよ！"
+            "jaText": "ゲーセンで鍛えた反射神経があれば、グラスは一滴もこぼさないよ！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -1161,28 +1461,40 @@
             "promptText": "Rich VIPs get bored of polite whispers—they crave real warmth.",
             "replyText": "True... maybe a little Osaka sunshine wakes them up!",
             "voiceFile": "D09_C2_A.mp3",
-            "jaText": "確かに…ちょっとくらい大阪の太陽を浴びせたほうが目を覚ますかもね！"
+            "jaText": "確かに…ちょっとくらい大阪の太陽を浴びせたほうが目を覚ますかもね！",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "Use your fast tempo to break the ice faster than anyone.",
             "replyText": "Boom—thirty seconds and they're laughing!",
             "voiceFile": "D09_C2_B.mp3",
-            "jaText": "ドカンと30秒で全員笑わせてみせるよ！"
+            "jaText": "ドカンと30秒で全員笑わせてみせるよ！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Sharpen your wit so nobody talks down to you.",
             "replyText": "Try looking down on me and I'll roast their Rolex!",
             "voiceFile": "D09_C2_C.mp3",
-            "jaText": "私を見下そうとしたら、そのロレックスごとネタにして笑いに変えてやる！"
+            "jaText": "私を見下そうとしたら、そのロレックスごとネタにして笑いに変えてやる！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Back up that humor with spotless bottle service.",
             "replyText": "Funny AND classy—double threat!",
             "voiceFile": "D09_C2_D.mp3",
-            "jaText": "面白くて上品って最強の二刀流じゃん！"
+            "jaText": "面白くて上品って最強の二刀流じゃん！",
+            "lookStat": "playful",
+            "lookDelta": 6,
+            "xpReward": 85
           }
         ]
       },
@@ -1193,25 +1505,37 @@
             "option": "A",
             "promptText": "When the double-wave hits, you're the spark that keeps the whole floor alive!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "If a guest gets flirty, pivot smoothly with a warm smile instead of bolting.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Give me your tightest two-minute comedy set for a tough VIP.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Practice handing off empty glasses mid-laugh without missing a beat.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 6,
+            "xpReward": 85
           }
         ]
       }
@@ -1264,28 +1588,40 @@
             "promptText": "Teach me how to spot a fake vintage in ten seconds.",
             "replyText": "Foil seam, sediment angle, cork stamp—you learn fast.",
             "voiceFile": "D10_C1_A.mp3",
-            "jaText": "キャップシールの継ぎ目、澱の角度、コルクの刻印…覚えが早いわね。"
+            "jaText": "キャップシールの継ぎ目、澱の角度、コルクの刻印…覚えが早いわね。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Your father raised someone with real integrity.",
             "replyText": "...Thank you. I still wonder if he'd understand my life now.",
             "voiceFile": "D10_C1_B.mp3",
-            "jaText": "…ありがとう。今の私の生き方を父が理解してくれるか、今でも考えることがあるわ。"
+            "jaText": "…ありがとう。今の私の生き方を父が理解してくれるか、今でも考えることがあるわ。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Explain this Burgundy like you're teasing a rookie guest.",
             "replyText": "Put ice in this glass, darling, and I'm charging you double.",
             "voiceFile": "D10_C1_C.mp3",
-            "jaText": "このグラスに氷を入れたら、料金は倍いただくわよ、坊や。"
+            "jaText": "このグラスに氷を入れたら、料金は倍いただくわよ、坊や。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Even a master sommelier can enjoy a cheap highball once in a while.",
             "replyText": "Hah! One noisy highball—just don't tell my mentors.",
             "voiceFile": "D10_C1_D.mp3",
-            "jaText": "はっ！賑やかなハイボールを1杯…私の師匠たちには内緒にしてね。"
+            "jaText": "はっ！賑やかなハイボールを1杯…私の師匠たちには内緒にしてね。",
+            "lookStat": "playful",
+            "lookDelta": 6,
+            "xpReward": 40
           }
         ]
       },
@@ -1297,28 +1633,40 @@
             "promptText": "To never selling out—our cellar will always be clean.",
             "replyText": "A toast like that means something coming from a man who lost Ginza.",
             "voiceFile": "D10_C2_A.mp3",
-            "jaText": "銀座を失った男の乾杯には、それなりの重みがあるわね。"
+            "jaText": "銀座を失った男の乾杯には、それなりの重みがあるわね。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "How much do you still owe on your sommelier exam loans?",
             "replyText": "Less than six months now—thanks to steady shifts here.",
             "voiceFile": "D10_C2_B.mp3",
-            "jaText": "あと半年足らずよ。ここの安定したシフトのおかげね。"
+            "jaText": "あと半年足らずよ。ここの安定したシフトのおかげね。",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "C",
             "promptText": "Guess those politicians couldn't handle a woman with a backbone.",
             "replyText": "Cowards in bespoke suits never can.",
             "voiceFile": "D10_C2_C.mp3",
-            "jaText": "高級スーツを着た臆病者たちには決してできないことよ。"
+            "jaText": "高級スーツを着た臆病者たちには決してできないことよ。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Let's out-earn their Roppongi cellars and make them watch!",
             "replyText": "Now that is a vintage worth aging for.",
             "voiceFile": "D10_C2_D.mp3",
-            "jaText": "それは熟成させる価値のある極上のヴィンテージね。"
+            "jaText": "それは熟成させる価値のある極上のヴィンテージね。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -1329,25 +1677,37 @@
             "option": "A",
             "promptText": "Set the gold standard for our whole bar—no compromises.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "B",
             "promptText": "You don't have to pretend to be someone else on my floor.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Turn that dry wit on loudmouth guests—they'll respect you instantly.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Channel that passion into Showtime pours tonight!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       }
@@ -1400,28 +1760,40 @@
             "promptText": "Every movement at your table is effortless—how do you train that poise?",
             "replyText": "Balance the tray on your fingertips, never your palm.",
             "voiceFile": "D11_C1_A.mp3",
-            "jaText": "お盆は手のひらではなく、指先でバランスを取るのよ。"
+            "jaText": "お盆は手のひらではなく、指先でバランスを取るのよ。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "B",
             "promptText": "You carry a lot of pride in those opera gloves, Reiko.",
             "replyText": "Only because I finally have a floor worth wearing them on.",
             "voiceFile": "D11_C1_B.mp3",
-            "jaText": "ようやく、これを履く価値のあるフロアに出会えたからよ。"
+            "jaText": "ようやく、これを履く価値のあるフロアに出会えたからよ。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Would your father approve of our champagne tower?",
             "replyText": "He'd inspect the glassware alignment first, then nod.",
             "voiceFile": "D11_C1_C.mp3",
-            "jaText": "父ならまずグラスの並びを確かめてから、静かに頷くでしょうね。"
+            "jaText": "父ならまずグラスの並びを確かめてから、静かに頷くでしょうね。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Pick out a tray for the club—let's upgrade our VIP look!",
             "replyText": "Now you're speaking my language!",
             "voiceFile": "D11_C1_D.mp3",
-            "jaText": "話がわかってきたじゃない！"
+            "jaText": "話がわかってきたじゃない！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -1433,28 +1805,40 @@
             "promptText": "Tell him you're setting the standard for Tokyo's finest lounge.",
             "replyText": "...Maybe once we reclaim Ginza, I'll finally invite him to see it.",
             "voiceFile": "D11_C2_A.mp3",
-            "jaText": "…銀座を取り戻したあかつきには、父を招待してみようかしら。"
+            "jaText": "…銀座を取り戻したあかつきには、父を招待してみようかしら。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "Hospitality is an art form, just like lacquerware.",
             "replyText": "True... both demand patience and precision.",
             "voiceFile": "D11_C2_B.mp3",
-            "jaText": "そうね…どちらも忍耐と正確さが求められるわ。"
+            "jaText": "そうね…どちらも忍耐と正確さが求められるわ。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "C",
             "promptText": "Next time he asks, tell him your manager wears a very serious tie.",
             "replyText": "Hmph. He'd probably grill you over dinner for two hours.",
             "voiceFile": "D11_C2_C.mp3",
-            "jaText": "ふっ、きっと夕食の席で2時間質問攻めにされるわよ。"
+            "jaText": "ふっ、きっと夕食の席で2時間質問攻めにされるわよ。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Let's make Club Velvet famous enough that he hears about it with pride!",
             "replyText": "Yes—a name nobody in Tokyo can look down on.",
             "voiceFile": "D11_C2_D.mp3",
-            "jaText": "ええ、東京の誰も見下せないような名前にしましょう。"
+            "jaText": "ええ、東京の誰も見下せないような名前にしましょう。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -1465,25 +1849,37 @@
             "option": "A",
             "promptText": "Train the entire roster on your fingertip tray technique.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "Because I'll back your standards against any pushy VIP.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Give me your sharpest one-liner for a loudmouth flexing his wallet.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Pair vintage champagne with a loud celebration tonight!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 60
           }
         ]
       }
@@ -1536,28 +1932,40 @@
             "promptText": "No more debts hanging over your head.",
             "replyText": "Which leaves only one unfinished business between Roppongi and me.",
             "voiceFile": "D12_C1_A.mp3",
-            "jaText": "これで六本木との間に残る未練はあと一つだけね。"
+            "jaText": "これで六本木との間に残る未練はあと一つだけね。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "That calls for top-shelf champagne after tonight's shift!",
             "replyText": "Only if we earn it on the floor first.",
             "voiceFile": "D12_C1_B.mp3",
-            "jaText": "まずはフロアでその資格を勝ち取ってからね。"
+            "jaText": "まずはフロアでその資格を勝ち取ってからね。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "C",
             "promptText": "Your father's going to love those chisels.",
             "replyText": "He already texted me a photo of his workbench.",
             "voiceFile": "D12_C1_C.mp3",
-            "jaText": "父からもう作業台の写真を送ってきたわ。"
+            "jaText": "父からもう作業台の写真を送ってきたわ。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "So what happens now that you're free to walk away?",
             "replyText": "Walk away? And let you manage a wine list alone?",
             "voiceFile": "D12_C1_D.mp3",
-            "jaText": "去るわけないでしょう？あなた一人にワインリストを任せられると思って？"
+            "jaText": "去るわけないでしょう？あなた一人にワインリストを任せられると思って？",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -1569,28 +1977,40 @@
             "promptText": "Let them try—we're settling that score together.",
             "replyText": "Good. I'm done watching lesser clubs win.",
             "voiceFile": "D12_C2_A.mp3",
-            "jaText": "結構。格下の店が勝つのを見るのはもう飽き飽きなの。"
+            "jaText": "結構。格下の店が勝つのを見るのはもう飽き飽きなの。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "Out-pour them, out-class them, beat them on pure craft.",
             "replyText": "Precision beats dirty tricks every time.",
             "voiceFile": "D12_C2_B.mp3",
-            "jaText": "どんな汚い手にも、本物の精度は負けないわ。"
+            "jaText": "どんな汚い手にも、本物の精度は負けないわ。",
+            "lookStat": "playful",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "C",
             "promptText": "Walk me through winning over a stubborn elder VIP.",
             "replyText": "Listen for what he leaves unsaid—then pour before he asks.",
             "voiceFile": "D12_C2_C.mp3",
-            "jaText": "相手が口にしない本音を聴き取って…頼まれる前に注ぐのよ。"
+            "jaText": "相手が口にしない本音を聴き取って…頼まれる前に注ぐのよ。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "We hit back louder and brighter than they expect!",
             "replyText": "Then don't blink tonight!",
             "voiceFile": "D12_C2_D.mp3",
-            "jaText": "なら今夜は瞬き厳禁よ！"
+            "jaText": "なら今夜は瞬き厳禁よ！",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -1601,25 +2021,37 @@
             "option": "A",
             "promptText": "My cellar is yours, Reiko. Set the gold standard—nobody's folding.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "You don't have to carry that Roppongi grudge alone anymore.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Keep those elder VIPs wrapped around your finger with sharp wit.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "D",
             "promptText": "Tonight, let loose for one full song during Showtime.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       }
@@ -1672,28 +2104,40 @@
             "promptText": "If you're burning calories on my floor, eat whatever keeps you standing.",
             "replyText": "Hehe, thank you! One bite already tastes like home.",
             "voiceFile": "D13_C1_A.mp3",
-            "jaText": "えへへ、ありがとうございます！一口食べたら実家の味がしました。"
+            "jaText": "えへへ、ありがとうございます！一口食べたら実家の味がしました。",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "B",
             "promptText": "Show me the choreography hook for your new single—right here!",
             "replyText": "Ehh?! Right here?! Okay—one, two, sparkle!",
             "voiceFile": "D13_C1_B.mp3",
-            "jaText": "えっ！？今ここでですか！？はいっ、ワン・ツー・スパークル！"
+            "jaText": "えっ！？今ここでですか！？はいっ、ワン・ツー・スパークル！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Try pitching your idol group to a skeptical salaryman in 15 seconds.",
             "replyText": "Give me one chorus and I'll turn Monday into Friday night!",
             "voiceFile": "D13_C1_C.mp3",
-            "jaText": "1コーラス歌えば、月曜の夜も金曜の夜に変えてみせます！"
+            "jaText": "1コーラス歌えば、月曜の夜も金曜の夜に変えてみせます！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Rule one of pacing: hydrate between tables so you don't crash.",
             "replyText": "Water breaks count as pro strategy? Yes, sir!",
             "voiceFile": "D13_C1_D.mp3",
-            "jaText": "お水休憩もプロの戦略なんですか？はいっ、了解です！"
+            "jaText": "お水休憩もプロの戦略なんですか？はいっ、了解です！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -1705,28 +2149,40 @@
             "promptText": "You've been carrying your mom, your partner, and your dream all at once.",
             "replyText": "...I was so scared if I slowed down, everyone depending on me would fall behind.",
             "voiceFile": "D13_C2_A.mp3",
-            "jaText": "…私が立ち止まったら、支えてくれてるみんなまで倒れちゃう気がして怖かったんです。"
+            "jaText": "…私が立ち止まったら、支えてくれてるみんなまで倒れちゃう気がして怖かったんです。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "When Rio heals up, your duo's going to blow the doors off!",
             "replyText": "Yes! We promised we'd sell out a real venue together!",
             "voiceFile": "D13_C2_B.mp3",
-            "jaText": "はい！いつか本物のライブ会場を満員にしようって約束したんです！"
+            "jaText": "はい！いつか本物のライブ会場を満員にしようって約束したんです！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Your mom raised a fighter—just remember to let yourself rest.",
             "replyText": "Promise I won't skip meal breaks anymore!",
             "voiceFile": "D13_C2_C.mp3",
-            "jaText": "もう絶対にご飯休憩をサボらないって約束します！"
+            "jaText": "もう絶対にご飯休憩をサボらないって約束します！",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "D",
             "promptText": "Did Rio ever lecture you for working too many shifts?",
             "replyText": "Every single day! She threatens to hide my heels!",
             "voiceFile": "D13_C2_D.mp3",
-            "jaText": "毎日です！ヒールを隠すぞって脅してくるんですよ！"
+            "jaText": "毎日です！ヒールを隠すぞって脅してくるんですよ！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -1737,25 +2193,37 @@
             "option": "A",
             "promptText": "Show me that unstoppable idol spark—and tag out whenever you need!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "You don't have to perform for me, Koharu. Sit down and breathe.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Turn that quick idol banter on VIPs instead of burning yourself out.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Smart table pacing beats six-day marathons every time.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 6,
+            "xpReward": 40
           }
         ]
       }
@@ -1808,28 +2276,40 @@
             "promptText": "Your natural voice sounds clearer—don't fake it for anyone.",
             "replyText": "Really? You're the first person who said that.",
             "voiceFile": "D14_C1_A.mp3",
-            "jaText": "本当ですか？そんなふうに言ってくれたの、マネージャーが初めてです。"
+            "jaText": "本当ですか？そんなふうに言ってくれたの、マネージャーが初めてです。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "Sing it at full volume—bring that real idol power!",
             "replyText": "Watch me blow the glass out of this booth!",
             "voiceFile": "D14_C1_B.mp3",
-            "jaText": "このブースのガラスが震えるくらい歌い上げてみせます！"
+            "jaText": "このブースのガラスが震えるくらい歌い上げてみせます！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Banter with the mic like it's an MC segment between songs.",
             "replyText": "Alright Tokyo, who's ready to order the good champagne?!",
             "voiceFile": "D14_C1_C.mp3",
-            "jaText": "さあ東京のみなさん、最高級シャンパンのご注文はいかがですか〜！？"
+            "jaText": "さあ東京のみなさん、最高級シャンパンのご注文はいかがですか〜！？",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Control your breath support—same trick saves stamina on the floor.",
             "replyText": "Smart! Less running around, cleaner pours!",
             "voiceFile": "D14_C1_D.mp3",
-            "jaText": "賢いですね！無駄な動きが減って、サーブも綺麗になります！"
+            "jaText": "賢いですね！無駄な動きが減って、サーブも綺麗になります！",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 60
           }
         ]
       },
@@ -1841,28 +2321,40 @@
             "promptText": "Labels chase numbers—real fans remember how your music made them feel.",
             "replyText": "M-Maybe I wrote this chorus for someone who gave me a second chance...",
             "voiceFile": "D14_C2_A.mp3",
-            "jaText": "も、もしかしたら…もう一度チャンスをくれた人のために書いたサビかもしれません…"
+            "jaText": "も、もしかしたら…もう一度チャンスをくれた人のために書いたサビかもしれません…",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "B",
             "promptText": "We'll pack your live showcase with Club Velvet regulars!",
             "replyText": "No way—you'd really bring the whole club?!",
             "voiceFile": "D14_C2_B.mp3",
-            "jaText": "うそっ、本当にスタッフみんなを連れてきてくれるんですか！？"
+            "jaText": "うそっ、本当にスタッフみんなを連れてきてくれるんですか！？",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Turn that rejection into your sharpest stage banter!",
             "replyText": "Haha, 'Dropped by our label, picked up by Tokyo's best club!'",
             "voiceFile": "D14_C2_C.mp3",
-            "jaText": "あはは、『レーベルに切られて、東京一のお店に拾われました！』ですね！"
+            "jaText": "あはは、『レーベルに切られて、東京一のお店に拾われました！』ですね！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Let's tighten your floor rotation so you earn the mastering fee faster.",
             "replyText": "Cleaner shifts, faster album—deal!",
             "voiceFile": "D14_C2_D.mp3",
-            "jaText": "スマートなシフトでアルバム完成も早まる…決まりです！"
+            "jaText": "スマートなシフトでアルバム完成も早まる…決まりです！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -1873,25 +2365,37 @@
             "option": "A",
             "promptText": "Never quit! Bring that exact idol fire to our club and own both stages!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "Your lyrics are too honest to lock in a drawer—keep singing.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Make every guest at your table your newest fan with sharp charm.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Protect your voice and pacing—smart pros last longest.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 60
           }
         ]
       }
@@ -1944,28 +2448,40 @@
             "promptText": "You earned that night for both of them.",
             "replyText": "Only because you gave me a shift schedule that lets me sleep!",
             "voiceFile": "D15_C1_A.mp3",
-            "jaText": "ちゃんと眠れるシフトを組んでくれたマネージャーのおかげです！"
+            "jaText": "ちゃんと眠れるシフトを組んでくれたマネージャーのおかげです！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "Full power—let's make your comeback month legendary!",
             "replyText": "Yes!! Zero regrets, full sparkle!",
             "voiceFile": "D15_C1_B.mp3",
-            "jaText": "はいっ！！後悔ゼロ、キラキラ全開でいきます！"
+            "jaText": "はいっ！！後悔ゼロ、キラキラ全開でいきます！",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "C",
             "promptText": "Tell Rio she owes our club a guest appearance!",
             "replyText": "Haha, she's already asking what dress code you allow!",
             "voiceFile": "D15_C1_C.mp3",
-            "jaText": "あはは、ママったらもう店のドレスコードを聞いてきてます！"
+            "jaText": "あはは、ママったらもう店のドレスコードを聞いてきてます！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Keep your hydration and rest locked in right up to showtime.",
             "replyText": "Ice, water, warm-up—memorized!",
             "voiceFile": "D15_C1_D.mp3",
-            "jaText": "氷、お水、発声練習…完璧に覚えました！"
+            "jaText": "氷、お水、発声練習…完璧に覚えました！",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -1977,28 +2493,40 @@
             "promptText": "Whenever you're tired, tag out to Standby. A real manager protects his star.",
             "replyText": "Promise I'll tell you next time. Thank you for having my back.",
             "voiceFile": "D15_C2_A.mp3",
-            "jaText": "次は絶対すぐ相談します。背中を支えてくれてありがとうございます。"
+            "jaText": "次は絶対すぐ相談します。背中を支えてくれてありがとうございます。",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "B",
             "promptText": "Practice charming a quiet solo guest without raising your voice.",
             "replyText": "Good evening~ Care to tell me your favorite song?",
             "voiceFile": "D15_C2_B.mp3",
-            "jaText": "こんばんは〜！お好きな曲を教えていただけますか？"
+            "jaText": "こんばんは〜！お好きな曲を教えていただけますか？",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Drill VIP drink orders so you never second-guess a tray.",
             "replyText": "Ice, coaster, menu, warm towel—locked in!",
             "voiceFile": "D15_C2_C.mp3",
-            "jaText": "氷、コースター、メニュー、おしぼり…しっかり頭に入れました！"
+            "jaText": "氷、コースター、メニュー、おしぼり…しっかり頭に入れました！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Use that rooftop wind—aim straight for the biggest spotlight!",
             "replyText": "Right at the top!",
             "voiceFile": "D15_C2_D.mp3",
-            "jaText": "一番高い頂点まで行きます！"
+            "jaText": "一番高い頂点まで行きます！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -2009,25 +2537,37 @@
             "option": "A",
             "promptText": "You're going to own that studio—and tonight, the whole floor is your stage!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "B",
             "promptText": "Stand right beside me—you're never carrying this alone again.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Keep their egos spinning with bright, effortless banter.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Match that idol smile with flawless VIP service.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       }
@@ -2080,28 +2620,40 @@
             "promptText": "Debate me—why is a 10% tip margin better than a loyal regular?",
             "replyText": "Fascinating—you actually understand lifetime guest value.",
             "voiceFile": "D16_C1_A.mp3",
-            "jaText": "興味深いですね…顧客生涯価値を本当に理解していらっしゃる。"
+            "jaText": "興味深いですね…顧客生涯価値を本当に理解していらっしゃる。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "How do you spot what a VIP wants before he opens his mouth?",
             "replyText": "Watch the cufflinks and the way he holds a menu. Simple.",
             "voiceFile": "D16_C1_B.mp3",
-            "jaText": "カフスボタンとメニューの持ち方を見れば一目瞭然です。"
+            "jaText": "カフスボタンとメニューの持ち方を見れば一目瞭然です。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Put the tablet down for five minutes and just look at me.",
             "replyText": "...Unfair variable, Kurosawa. You're throwing off my focus.",
             "voiceFile": "D16_C1_C.mp3",
-            "jaText": "…計算外の変数ですね、黒沢さん。集中力が乱れます。"
+            "jaText": "…計算外の変数ですね、黒沢さん。集中力が乱れます。",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "D",
             "promptText": "Ditch the spreadsheets—let's crash a loud live-music bar!",
             "replyText": "Loud?! Fine—purely for field research into impulse spending.",
             "voiceFile": "D16_C1_D.mp3",
-            "jaText": "賑やかですか？…まあ、衝動買いの行動観察ということでお付き合いします。"
+            "jaText": "賑やかですか？…まあ、衝動買いの行動観察ということでお付き合いします。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -2113,28 +2665,40 @@
             "promptText": "You're carrying your father's care quietly while running half our floor.",
             "replyText": "...Someone had to balance his books when his memory stopped.",
             "voiceFile": "D16_C2_A.mp3",
-            "jaText": "…父の記憶が止まったあと、誰かが帳簿を合わせなければなりませんでしたから。"
+            "jaText": "…父の記憶が止まったあと、誰かが帳簿を合わせなければなりませんでしたから。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "B",
             "promptText": "No wonder you treat every table like an equation.",
             "replyText": "Equations don't break promises, Manager.",
             "voiceFile": "D16_C2_B.mp3",
-            "jaText": "数式は約束を裏切りません、マネージャー。"
+            "jaText": "数式は約束を裏切りません、マネージャー。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Your precision is the backbone of our VIP rotation.",
             "replyText": "Good. Then pay me what that precision is worth.",
             "voiceFile": "D16_C2_C.mp3",
-            "jaText": "結構です。ではその精度に見合う報酬をお支払いください。"
+            "jaText": "結構です。ではその精度に見合う報酬をお支払いください。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "When we take Shinjuku, you won't have to worry about a single bill.",
             "replyText": "Big talk—now let's see the numbers match it.",
             "voiceFile": "D16_C2_D.mp3",
-            "jaText": "大きな口を叩きますね。数字で証明してもらいましょう。"
+            "jaText": "大きな口を叩きますね。数字で証明してもらいましょう。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -2145,25 +2709,37 @@
             "option": "A",
             "promptText": "Keep that razor-sharp mind locked on our VIPs—out-think every rival!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "B",
             "promptText": "Your concierge instincts are unmatched—run our floor playbook.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "You don't have to protect yourself from me, Chika.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Trade the tablet for one real smile when Showtime hits tonight.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       }
@@ -2216,28 +2792,40 @@
             "promptText": "You read executives like an open book—teach me your sharpest conversational trap.",
             "replyText": "Ask them what they're proudest of—then listen to them sell themselves.",
             "voiceFile": "D17_C1_A.mp3",
-            "jaText": "一番誇りに思っていることを尋ねて、あとは聞き役に徹するだけです。"
+            "jaText": "一番誇りに思っていることを尋ねて、あとは聞き役に徹するだけです。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "Map out our 8-girl rotation like a hotel floor plan.",
             "replyText": "Four openers, two closers, two floaters—zero bottlenecks.",
             "voiceFile": "D17_C1_B.mp3",
-            "jaText": "オープニング4名、クロージング2名、フリー2名…これで渋滞はゼロです。"
+            "jaText": "オープニング4名、クロージング2名、フリー2名…これで渋滞はゼロです。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Then why did you walk away from a five-star career?",
             "replyText": "...Because someone I trusted turned my work into a weapon.",
             "voiceFile": "D17_C1_C.mp3",
-            "jaText": "…信じていた人間に、私の仕事を凶器に変えられたからです。"
+            "jaText": "…信じていた人間に、私の仕事を凶器に変えられたからです。",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "D",
             "promptText": "What's the most chaotic impulsive thing you've ever done?",
             "replyText": "Quitting Club Mirage mid-shift just to join yours.",
             "voiceFile": "D17_C1_D.mp3",
-            "jaText": "シフトの途中でミラージュを辞めて、あなたの店に移ったことでしょうか。"
+            "jaText": "シフトの途中でミラージュを辞めて、あなたの店に移ったことでしょうか。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -2249,28 +2837,40 @@
             "promptText": "That wasn't your fault, Chika—you trusted the wrong boss.",
             "replyText": "...Maybe. Still, I swore I'd never hand anyone my trust again.",
             "voiceFile": "D17_C2_A.mp3",
-            "jaText": "…そうかもしれません。それでも、二度と誰にも預けないと誓ったんです。"
+            "jaText": "…そうかもしれません。それでも、二度と誰にも預けないと誓ったんです。",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "B",
             "promptText": "I'll never ask you to cover for dirty tricks on my floor.",
             "replyText": "Good. One clean ledger is all I ask for.",
             "voiceFile": "D17_C2_B.mp3",
-            "jaText": "結構です。潔白な帳簿が一つあれば十分ですから。"
+            "jaText": "結構です。潔白な帳簿が一つあれば十分ですから。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Hope that director's hotel tanked after you left.",
             "replyText": "Lost two Michelin stars the next spring. Karma has decent margins.",
             "voiceFile": "D17_C2_C.mp3",
-            "jaText": "翌年の春、ミシュランの星を2つ落としました。因果応報の利回りは優秀ですね。"
+            "jaText": "翌年の春、ミシュランの星を2つ落としました。因果応報の利回りは優秀ですね。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Let's build a club where rookies never get thrown under the bus!",
             "replyText": "Now that's a business model I can get behind.",
             "voiceFile": "D17_C2_D.mp3",
-            "jaText": "それなら私も乗れるビジネスモデルです。"
+            "jaText": "それなら私も乗れるビジネスモデルです。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -2281,25 +2881,37 @@
             "option": "A",
             "promptText": "Because we out-talk and out-plan rivals together—test me.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "Even a strategist is allowed to trust someone again, Chika.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Keep your notes in your own hands—I only need your sharp eyes.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Come watch our team back each other up tonight!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 60
           }
         ]
       }
@@ -2352,28 +2964,40 @@
             "promptText": "What did you tell him?",
             "replyText": "I told him the jury's still out... though the numbers look promising.",
             "voiceFile": "D18_C1_A.mp3",
-            "jaText": "まだ審査中だと答えました…もっとも、数字は有望だと付け加えましたが。"
+            "jaText": "まだ審査中だと答えました…もっとも、数字は有望だと付け加えましたが。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "Next time bring him a bottle from Club Velvet!",
             "replyText": "Careful—he'll audit your wine margins first.",
             "voiceFile": "D18_C1_B.mp3",
-            "jaText": "お気をつけください。父はまずワインの利益率を監査しますよ。"
+            "jaText": "お気をつけください。父はまずワインの利益率を監査しますよ。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "He raised one sharp daughter.",
             "replyText": "Naturally. Flattery won't lower my commission, though.",
             "voiceFile": "D18_C1_C.mp3",
-            "jaText": "当然です。お世辞を言われても私の歩合は下げませんよ。"
+            "jaText": "当然です。お世辞を言われても私の歩合は下げませんよ。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Let's make sure his care home never lacks a single yen.",
             "replyText": "Agreed. Clean revenue, zero shortcuts.",
             "voiceFile": "D18_C1_D.mp3",
-            "jaText": "同感です。クリーンな売上、近道は一切なし。"
+            "jaText": "同感です。クリーンな売上、近道は一切なし。",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 85
           }
         ]
       },
@@ -2385,28 +3009,40 @@
             "promptText": "Nobody out-talks you when you're locked in—turn their egos into our revenue.",
             "replyText": "Copy that, Manager. Watch me work.",
             "voiceFile": "D18_C2_A.mp3",
-            "jaText": "了解しました、マネージャー。お手並みをご覧ください。"
+            "jaText": "了解しました、マネージャー。お手並みをご覧ください。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "I won't ever use your ledger against you—we're true partners.",
             "replyText": "Partners. Funny... I actually like how that sounds.",
             "voiceFile": "D18_C2_B.mp3",
-            "jaText": "パートナー…不思議ですね、その響きは嫌いじゃありません。"
+            "jaText": "パートナー…不思議ですね、その響きは嫌いじゃありません。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Fine-tune your champagne upsell sequence for high rollers.",
             "replyText": "Timing the second bottle at peak mood—locked in.",
             "voiceFile": "D18_C2_C.mp3",
-            "jaText": "一番盛り上がる瞬間に2本目を提案する…計算通りです。"
+            "jaText": "一番盛り上がる瞬間に2本目を提案する…計算通りです。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "D",
             "promptText": "Sounds like your kind of puzzle—let's wreck their projections!",
             "replyText": "Only if you keep up with my pace.",
             "voiceFile": "D18_C2_D.mp3",
-            "jaText": "私のペースについてこられるなら、ですが。"
+            "jaText": "私のペースについてこられるなら、ですが。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -2417,25 +3053,37 @@
             "option": "A",
             "promptText": "You running the VIP tables with surgical wit—nobody beats you.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "B",
             "promptText": "Trust between a manager and his ace—money can't buy that.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Flawless bottle pacing and zero wasted rotations.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "When Showtime hits, trade that poker face for a real smile.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       }
@@ -2488,28 +3136,40 @@
             "promptText": "Play a soft phrase for me someday—just for yourself and your dad.",
             "replyText": "You actually listen with your heart, Manager...",
             "voiceFile": "D19_C1_A.mp3",
-            "jaText": "マネージャーは本当に心で聴いてくださるんですね…"
+            "jaText": "マネージャーは本当に心で聴いてくださるんですね…",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "B",
             "promptText": "Tell me the wildest backstage gossip from your conservatory days.",
             "replyText": "Oh my—once our conductor forgot which symphony we were playing!",
             "voiceFile": "D19_C1_B.mp3",
-            "jaText": "まあ、昔コンダクターが演奏する交響曲を間違えたこともありましたわ！"
+            "jaText": "まあ、昔コンダクターが演奏する交響曲を間違えたこともありましたわ！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Notice how a great violinist paces a room—it's identical to VIP table flow.",
             "replyText": "Tempo, crescendo, pause... I never thought of hospitality as music.",
             "voiceFile": "D19_C1_C.mp3",
-            "jaText": "テンポにクレッシェンド、そして休符…接客を音楽だなんて考えたこともありませんでした。"
+            "jaText": "テンポにクレッシェンド、そして休符…接客を音楽だなんて考えたこともありませんでした。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Ever tried playing a fast jazz riff at full tempo?",
             "replyText": "Fast jazz?! My fingers are tingling just thinking about it!",
             "voiceFile": "D19_C1_D.mp3",
-            "jaText": "テンポの速いジャズですか！？想像しただけで指先がうずきます！"
+            "jaText": "テンポの速いジャズですか！？想像しただけで指先がうずきます！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -2521,28 +3181,40 @@
             "promptText": "Giving up Vienna for your sister takes immense love.",
             "replyText": "I'd choose Aya's future a hundred times over—even if it hurt.",
             "voiceFile": "D19_C2_A.mp3",
-            "jaText": "何度やり直しても、私は彩の未来を選びます。たとえ傷ついても。"
+            "jaText": "何度やり直しても、私は彩の未来を選びます。たとえ傷ついても。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Aya must look up to you more than anyone.",
             "replyText": "She still calls me every Sunday to play her new etudes over the phone.",
             "voiceFile": "D19_C2_B.mp3",
-            "jaText": "今でも毎週日曜に電話をくれて、新しい練習曲を聴かせてくれるんです。"
+            "jaText": "今でも毎週日曜に電話をくれて、新しい練習曲を聴かせてくれるんです。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Did she ever tease you about your fancy emerald gowns?",
             "replyText": "She asked if I look like a concert soloist—I let her think I do.",
             "voiceFile": "D19_C2_C.mp3",
-            "jaText": "コンサートソリストみたい？って聞かれて…否定できませんでした。"
+            "jaText": "コンサートソリストみたい？って聞かれて…否定できませんでした。",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "D",
             "promptText": "Someday we'll get you back on a real concert stage too!",
             "replyText": "Haha—don't tease my heart like that, Renji.",
             "voiceFile": "D19_C2_D.mp3",
-            "jaText": "ふふ…そんなふうに心を揺さぶらないでください、蓮二さん。"
+            "jaText": "ふふ…そんなふうに心を揺さぶらないでください、蓮二さん。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -2553,25 +3225,37 @@
             "option": "A",
             "promptText": "You heal lonely people with warmth—that's music in its own way.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Channel that conservatory discipline into flawless VIP pacing.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "C",
             "promptText": "Surprise stiff VIPs with that sharp backstage wit of yours.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Let loose tonight and play the floor at allegro tempo!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       }
@@ -2624,28 +3308,40 @@
             "promptText": "Your family's workshop is going to survive because of you.",
             "replyText": "And best of all... Aya starts music university next month.",
             "voiceFile": "D20_C1_A.mp3",
-            "jaText": "そして何より…来月から彩が音楽大学に進学するんです。"
+            "jaText": "そして何より…来月から彩が音楽大学に進学するんです。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "Look at the varnish work—you've got a craftsman's eye too.",
             "replyText": "Smooth and unhurried—just like a clean bow change.",
             "voiceFile": "D20_C1_B.mp3",
-            "jaText": "滑らかで急がず…綺麗なボーイングの返しのようにですね。"
+            "jaText": "滑らかで急がず…綺麗なボーイングの返しのようにですね。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "C",
             "promptText": "Ever try charming an arrogant music producer in three sentences?",
             "replyText": "Compliment his taste gently—then steer the whole table my way.",
             "voiceFile": "D20_C1_C.mp3",
-            "jaText": "お相手のお好みをそっと褒めて、席全体の空気をこちらに引き寄せます。"
+            "jaText": "お相手のお好みをそっと褒めて、席全体の空気をこちらに引き寄せます。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Bring that exact passion when the party tables cheer tonight!",
             "replyText": "Allegro con fuoco! I'll keep up!",
             "voiceFile": "D20_C1_D.mp3",
-            "jaText": "アレグロ・コン・フオーコ！しっかりついていきます！"
+            "jaText": "アレグロ・コン・フオーコ！しっかりついていきます！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -2657,28 +3353,40 @@
             "promptText": "You're not a museum piece on display—you're family at Club Velvet.",
             "replyText": "You gave me a place where I don't have to hide either half of myself.",
             "voiceFile": "D20_C2_A.mp3",
-            "jaText": "音楽の私も、フロアの私も、どちらも隠さなくていい場所をくださいました。"
+            "jaText": "音楽の私も、フロアの私も、どちらも隠さなくていい場所をくださいました。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "Practice polite, poised refills so no rude VIP interrupts your flow.",
             "replyText": "Graceful and unhurried—thank you, Renji.",
             "voiceFile": "D20_C2_B.mp3",
-            "jaText": "優雅に、そして急がず…ありがとうございます、蓮二さん。"
+            "jaText": "優雅に、そして急がず…ありがとうございます、蓮二さん。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Next time someone mocks classical poise, roast them politely.",
             "replyText": "Oh, I've learned a few barbed compliments under your roof!",
             "voiceFile": "D20_C2_C.mp3",
-            "jaText": "あら、あなたのお店で少しだけ気の利いた皮肉も覚えましたよ！"
+            "jaText": "あら、あなたのお店で少しだけ気の利いた皮肉も覚えましたよ！",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "D",
             "promptText": "Tonight, turn the tempo up during Showtime!",
             "replyText": "Yes—let's make the whole room sing!",
             "voiceFile": "D20_C2_D.mp3",
-            "jaText": "はい！フロア全体を美しい音色で満たしましょう！"
+            "jaText": "はい！フロア全体を美しい音色で満たしましょう！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -2689,25 +3397,37 @@
             "option": "A",
             "promptText": "You bring warmth to people who forgot what it feels like to be heard.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "B",
             "promptText": "Refine our VIP lounge service into an art form.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Out-charm Tokyo's sharpest critics with effortless poise.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Play your heart out on our floor—no holding back!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       }
@@ -2760,28 +3480,40 @@
             "promptText": "Bring your own violin out more often—stop hiding that gift.",
             "replyText": "Maybe... if I stop feeling ashamed of where I earned her tuition.",
             "voiceFile": "D21_C1_A.mp3",
-            "jaText": "ええ…学費を稼いだ場所を恥じるのをやめられたら、きっと。"
+            "jaText": "ええ…学費を稼いだ場所を恥じるのをやめられたら、きっと。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "I'd love to hear you play an encore after Ginza!",
             "replyText": "Careful—I might hold you to that promise!",
             "voiceFile": "D21_C1_B.mp3",
-            "jaText": "お気をつけください、そのお約束を本気にしてしまいますよ！"
+            "jaText": "お気をつけください、そのお約束を本気にしてしまいますよ！",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "C",
             "promptText": "Aya's going to make the whole family proud.",
             "replyText": "Both of us are finally standing tall.",
             "voiceFile": "D21_C1_C.mp3",
-            "jaText": "私たち二人とも、ようやく胸を張って立てますね。"
+            "jaText": "私たち二人とも、ようやく胸を張って立てますね。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Wait—did she ask if you're bringing a date to the front row?",
             "replyText": "M-Manager! You're teasing me on purpose!",
             "voiceFile": "D21_C1_D.mp3",
-            "jaText": "ま、マネージャー！わざとからかっていますね！"
+            "jaText": "ま、マネージャー！わざとからかっていますね！",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -2793,28 +3525,40 @@
             "promptText": "Pedigree means nothing compared to genuine grace.",
             "replyText": "Then I'll hold my head high beside you.",
             "voiceFile": "D21_C2_A.mp3",
-            "jaText": "なら、あなたの隣で堂々と顔を上げて立ちます。"
+            "jaText": "なら、あなたの隣で堂々と顔を上げて立ちます。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "B",
             "promptText": "Drill high-speed glass handoffs so nobody catches us slipping.",
             "replyText": "Graceful even at double tempo!",
             "voiceFile": "D21_C2_B.mp3",
-            "jaText": "倍のテンポでも優雅さを忘れません！"
+            "jaText": "倍のテンポでも優雅さを忘れません！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Keep a witty reply ready for snooty regulars.",
             "replyText": "Oh, I have a few sharp ones saved up now.",
             "voiceFile": "D21_C2_C.mp3",
-            "jaText": "あら、切れ味の良い切り返しもいくつか用意してありますわ。"
+            "jaText": "あら、切れ味の良い切り返しもいくつか用意してありますわ。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Give me one fearless Showtime cheer tonight!",
             "replyText": "Count on me—I won't hold back a single note!",
             "voiceFile": "D21_C2_D.mp3",
-            "jaText": "お任せください。一音たりとも妥協しません！"
+            "jaText": "お任せください。一音たりとも妥協しません！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -2825,25 +3569,37 @@
             "option": "A",
             "promptText": "Nightlife doesn't erase your music, Kanae—it's another stage where you heal people.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "Your poise sets the bar for every VIP booth in Ginza.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Out-class those snobs with quiet, cutting elegance.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "D",
             "promptText": "Light up that stage like a sold-out encore!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       }
@@ -2896,28 +3652,40 @@
             "promptText": "Walk in like you own the block—light up the room in real life!",
             "replyText": "Hah! Okay, now you're speaking my language—no filter needed!",
             "voiceFile": "D22_C1_A.mp3",
-            "jaText": "ははっ！いいね、ストレートで分かりやすい！フィルター要らずじゃん！"
+            "jaText": "ははっ！いいね、ストレートで分かりやすい！フィルター要らずじゃん！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Style an outfit for a shy mega-rich founder who hates standing out.",
             "replyText": "Matte navy silk, clean watch, zero logos. Instant confidence.",
             "voiceFile": "D22_C1_B.mp3",
-            "jaText": "マットなネイビーシルクにシンプルな時計、ロゴなし。秒でキマるよ。"
+            "jaText": "マットなネイビーシルクにシンプルな時計、ロゴなし。秒でキマるよ。",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "C",
             "promptText": "Drop the influencer script and tell me what you hate about Roppongi.",
             "replyText": "Oof, direct hit! Pull up a chair—I've got a whole list.",
             "voiceFile": "D22_C1_C.mp3",
-            "jaText": "うわ、核心突くじゃん！椅子持ってきて、語りたいこと山ほどあるんだ。"
+            "jaText": "うわ、核心突くじゃん！椅子持ってきて、語りたいこと山ほどあるんだ。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "You don't have to trend every night to matter here, Mirai.",
             "replyText": "...Whoa. Nobody in Roppongi's ever said that to me.",
             "voiceFile": "D22_C1_D.mp3",
-            "jaText": "…マジ？六本木でそんなこと言ってくれたの、あんたが初めてだよ。"
+            "jaText": "…マジ？六本木でそんなこと言ってくれたの、あんたが初めてだよ。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -2929,28 +3697,40 @@
             "promptText": "So you're saving every yen from the floor for your own real-world shop.",
             "replyText": "Real walls, real keys—something nobody can shadowban.",
             "voiceFile": "D22_C2_A.mp3",
-            "jaText": "本物の壁に、本物の鍵…誰にもシャドウバンされない居場所か。"
+            "jaText": "本物の壁に、本物の鍵…誰にもシャドウバンされない居場所か。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "B",
             "promptText": "Nobody's letting you become invisible on my watch.",
             "replyText": "Tch... stop talking like that, you're gonna ruin my eyeliner.",
             "voiceFile": "D22_C2_B.mp3",
-            "jaText": "ちっ…そんなこと言わないでよ、アイライン崩れるじゃん。"
+            "jaText": "ちっ…そんなこと言わないでよ、アイライン崩れるじゃん。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Let's turn those deadbeat brand execs into cautionary tales at the bar.",
             "replyText": "Oh, I name-drop their cheapness every chance I get!",
             "voiceFile": "D22_C2_C.mp3",
-            "jaText": "もちろん！あのケチっぷりはチャンスがあれば毎回バラしてるよ！"
+            "jaText": "もちろん！あのケチっぷりはチャンスがあれば毎回バラしてるよ！",
+            "lookStat": "playful",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "D",
             "promptText": "That hustle is going to carry you straight to your own label!",
             "replyText": "Count on it, Manager!",
             "voiceFile": "D22_C2_D.mp3",
-            "jaText": "任せてよ、マネージャー！"
+            "jaText": "任せてよ、マネージャー！",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       },
@@ -2961,25 +3741,37 @@
             "option": "A",
             "promptText": "Live crowds remember how you made them feel—set the floor on fire!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 40
           },
           {
             "option": "B",
             "promptText": "Clean pay, steady VIP tables, and zero fake promises.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "C",
             "promptText": "Wait till you roast our stiffest regulars—you'll love it here.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 30
           },
           {
             "option": "D",
             "promptText": "Because when you log off, you've got a real crew waiting.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 30
           }
         ]
       }
@@ -3032,28 +3824,40 @@
             "promptText": "Let's design a Champagne Showtime entrance that steals every eye in the room!",
             "replyText": "Gold sparklers, fur drop, spotlight—let's break the room!",
             "voiceFile": "D23_C1_A.mp3",
-            "jaText": "ゴールド花火にファーショール、スポットライト全開！フロアぶち上げよう！"
+            "jaText": "ゴールド花火にファーショール、スポットライト全開！フロアぶち上げよう！",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "B",
             "promptText": "Walk me through your high-roller bottle upsell.",
             "replyText": "Read the ego first, pitch the rare bottle second. Clockwork.",
             "voiceFile": "D23_C1_B.mp3",
-            "jaText": "まず相手のプライドを読んで、次にレアボトルを差し込む。完璧な時計仕掛けね。"
+            "jaText": "まず相手のプライドを読んで、次にレアボトルを差し込む。完璧な時計仕掛けね。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Roast my charcoal suit—what would you change?",
             "replyText": "Keep the crimson tie, ditch the stiffness—actually, it kinda works.",
             "voiceFile": "D23_C1_C.mp3",
-            "jaText": "赤いネクタイはそのままで、肩の力だけ抜いて…うん、結構イケてるじゃん。"
+            "jaText": "赤いネクタイはそのままで、肩の力だけ抜いて…うん、結構イケてるじゃん。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "You're going to build something nobody can ever take away from you.",
             "replyText": "Hope so, Renji... hope so.",
             "voiceFile": "D23_C1_D.mp3",
-            "jaText": "だといいね、蓮二…ほんと、そう願うよ。"
+            "jaText": "だといいね、蓮二…ほんと、そう願うよ。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -3065,28 +3869,40 @@
             "promptText": "If the followers vanished tomorrow, you'd still have a home—and a real friend—at our club.",
             "replyText": "Tch... stop making me tear up in waterproof eyeliner!",
             "voiceFile": "D23_C2_A.mp3",
-            "jaText": "ちっ…ウォータープルーフのアイライン試すみたいなこと言わないでよ！"
+            "jaText": "ちっ…ウォータープルーフのアイライン試すみたいなこと言わないでよ！",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "B",
             "promptText": "Next birthday, we're shutting down the VIP lounge for you!",
             "replyText": "Don't joke—I'm holding you to an open bar!",
             "voiceFile": "D23_C2_B.mp3",
-            "jaText": "冗談でも言質取ったからね、飲み放題よろしく！"
+            "jaText": "冗談でも言質取ったからね、飲み放題よろしく！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Four thousand strangers can't pour you a drink after a rough shift.",
             "replyText": "Facts. Real presence beats pixels.",
             "voiceFile": "D23_C2_C.mp3",
-            "jaText": "ほんとそれ。画面の数字よりリアルな存在感だよね。"
+            "jaText": "ほんとそれ。画面の数字よりリアルな存在感だよね。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "D",
             "promptText": "Wait—didn't you even tell the girls so they'd roast you with cake?",
             "replyText": "Didn't want to look needy—guess I blew that excuse now.",
             "voiceFile": "D23_C2_D.mp3",
-            "jaText": "必死に見られたくなかっただけなのに…言い訳バレちゃったね。"
+            "jaText": "必死に見られたくなかっただけなのに…言い訳バレちゃったね。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       },
@@ -3097,25 +3913,37 @@
             "option": "A",
             "promptText": "Show up tired, loud, or messy—we want the real Mirai on our floor!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "B",
             "promptText": "You don't have to perform for us—just be yourself.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 50
           },
           {
             "option": "C",
             "promptText": "Keep that razor-sharp Roppongi instinct working for your own future.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 60
           },
           {
             "option": "D",
             "promptText": "Trade the ring light for real banter with guests who actually listen.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 50
           }
         ]
       }
@@ -3168,28 +3996,40 @@
             "promptText": "You built that out of thin air—proud of you, Mirai!",
             "replyText": "Couldn't have done it without a manager who backed me.",
             "voiceFile": "D24_C1_A.mp3",
-            "jaText": "背中を押してくれたマネージャーがいなきゃ無理だったよ。"
+            "jaText": "背中を押してくれたマネージャーがいなきゃ無理だったよ。",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "First launch party is at Club Velvet—open champagne!",
             "replyText": "Done! Wait till you see the custom jackets!",
             "voiceFile": "D24_C1_B.mp3",
-            "jaText": "決まり！特注ジャケット楽しみにしててよ！"
+            "jaText": "決まり！特注ジャケット楽しみにしててよ！",
+            "lookStat": "elegant",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "C",
             "promptText": "Wait—are you designing a custom suit for me or what?",
             "replyText": "Tailored charcoal with crimson lining—maybe if you survive Ginza!",
             "voiceFile": "D24_C1_C.mp3",
-            "jaText": "チャコールのテーラードに裏地はクリムゾン…銀座を生き残れたら作ってあげる！"
+            "jaText": "チャコールのテーラードに裏地はクリムゾン…銀座を生き残れたら作ってあげる！",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Lock in your VIP bottle sequence so tonight hits every bonus.",
             "replyText": "Every pour on beat, zero wasted seconds!",
             "voiceFile": "D24_C1_D.mp3",
-            "jaText": "ビートに合わせて一滴も無駄にせず注ぎ切るよ！"
+            "jaText": "ビートに合わせて一滴も無駄にせず注ぎ切るよ！",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -3201,28 +4041,40 @@
             "promptText": "Algorithms fade—live crowds remember how you made them feel!",
             "replyText": "Watch me turn Ginza's stiffest VIPs into my loudest fans!",
             "voiceFile": "D24_C2_A.mp3",
-            "jaText": "銀座で一番お堅いVIPたちを、私の一番のファンに変えてみせるから見てて！"
+            "jaText": "銀座で一番お堅いVIPたちを、私の一番のファンに変えてみせるから見てて！",
+            "lookStat": "sweet",
+            "lookDelta": 6,
+            "xpReward": 85
           },
           {
             "option": "B",
             "promptText": "Save one quiet toast at the end of the night just for us.",
             "replyText": "Deal. Top shelf, no cameras, just us.",
             "voiceFile": "D24_C2_B.mp3",
-            "jaText": "乗った！最上段のボトル、カメラなし、私たちだけでね。"
+            "jaText": "乗った！最上段のボトル、カメラなし、私たちだけでね。",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Trade sharp comebacks with those tech founders until they fold.",
             "replyText": "Oh, they're not ready for me tonight.",
             "voiceFile": "D24_C2_C.mp3",
-            "jaText": "あはっ、今夜の私を受け止める準備なんて向こうにはできてないよ。"
+            "jaText": "あはっ、今夜の私を受け止める準備なんて向こうにはできてないよ。",
+            "lookStat": "bold",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Your Styling Suite eye is sharper than any Ginza boutique.",
             "replyText": "True—I dress half their wives' favorite influencers anyway.",
             "voiceFile": "D24_C2_D.mp3",
-            "jaText": "実際、向こうの奥さんたちが推してるインフルエンサーの半分は私が衣装組んでるしね。"
+            "jaText": "実際、向こうの奥さんたちが推してるインフルエンサーの半分は私が衣装組んでるしね。",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           }
         ]
       },
@@ -3233,25 +4085,37 @@
             "option": "A",
             "promptText": "Set the whole floor on fire tonight—make Ginza chase YOUR trend!",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "elegant",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "B",
             "promptText": "You belong at the top—right beside me.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "sweet",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "C",
             "promptText": "Make them laugh, spend big, and beg for your table.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "playful",
+            "lookDelta": 5,
+            "xpReward": 75
           },
           {
             "option": "D",
             "promptText": "Pair that bold style with flawless VIP pacing.",
             "replyText": "",
-            "voiceFile": ""
+            "voiceFile": "",
+            "lookStat": "bold",
+            "lookDelta": 6,
+            "xpReward": 85
           }
         ]
       }

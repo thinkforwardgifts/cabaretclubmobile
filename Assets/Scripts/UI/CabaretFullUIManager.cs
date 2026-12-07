@@ -348,31 +348,400 @@ namespace CabaretClub.UI
             }
         }
 
+        [System.Serializable]
+        private class DateOptionEntry
+        {
+            public string option;
+            public string promptText;
+            public string replyText;
+            public string voiceFile;
+            public string lookStat;
+            public int lookDelta;
+            public int xpReward;
+        }
+
+        [System.Serializable]
+        private class DateChoiceEntry
+        {
+            public int choice;
+            public List<DateOptionEntry> options;
+        }
+
+        [System.Serializable]
+        private class DateBeatEntry
+        {
+            public int beat;
+            public string speaker;
+            public string text;
+            public string voiceFile;
+        }
+
+        [System.Serializable]
+        private class HeadlinerDateEntry
+        {
+            public string dateId;
+            public string headliner;
+            public string title;
+            public List<string> clips;
+            public List<DateBeatEntry> beats;
+            public List<DateChoiceEntry> choices;
+        }
+
+        [System.Serializable]
+        private class DateListWrapper
+        {
+            public List<HeadlinerDateEntry> dates;
+        }
+
+        private static List<HeadlinerDateEntry> cachedDates;
+        private GameObject trainingOptionsRoot;
+        private GameObject dateVideoRoot;
+        private UnityEngine.Video.VideoPlayer dateVideoPlayer;
+        private RenderTexture dateVideoRT;
+        private AudioSource dateVoiceSource;
+        private string activeDateClipName;
+        private Vector2? origBodyAnchorMax;
+        private int trainingChoiceIdx = 0;
+        private string trainingLastReply = null;
+        private string trainingActiveHostessId = null;
+
+        private void PlayDateClip(string clipFile)
+        {
+            if (manageModalRoot == null || string.IsNullOrEmpty(clipFile)) return;
+            string fullPath = System.IO.Path.Combine(Application.dataPath, "Videos/Dates", clipFile);
+            if (!System.IO.File.Exists(fullPath))
+                fullPath = System.IO.Path.Combine(Application.streamingAssetsPath, "Videos/Dates", clipFile);
+            if (!System.IO.File.Exists(fullPath)) return;
+
+            if (dateVideoRoot == null)
+            {
+                dateVideoRoot = new GameObject("DateVideoFrame", typeof(RectTransform));
+                dateVideoRoot.transform.SetParent(manageModalRoot.transform, false);
+                var vrt = dateVideoRoot.GetComponent<RectTransform>();
+                vrt.anchorMin = new Vector2(0.58f, 0.54f);
+                vrt.anchorMax = new Vector2(0.95f, 0.86f);
+                vrt.offsetMin = Vector2.zero; vrt.offsetMax = Vector2.zero;
+
+                var frameImg = dateVideoRoot.AddComponent<Image>();
+                frameImg.color = new Color(0.05f, 0.03f, 0.08f, 0.96f);
+
+                var rawObj = new GameObject("VideoRaw", typeof(RectTransform));
+                rawObj.transform.SetParent(dateVideoRoot.transform, false);
+                var rrt = rawObj.GetComponent<RectTransform>();
+                rrt.anchorMin = Vector2.zero; rrt.anchorMax = Vector2.one;
+                rrt.offsetMin = new Vector2(4f, 4f); rrt.offsetMax = new Vector2(-4f, -4f);
+                var rawImg = rawObj.AddComponent<RawImage>();
+
+                dateVideoRT = new RenderTexture(640, 360, 0);
+                rawImg.texture = dateVideoRT;
+
+                dateVideoPlayer = rawObj.AddComponent<UnityEngine.Video.VideoPlayer>();
+                dateVideoPlayer.playOnAwake = false;
+                dateVideoPlayer.isLooping = true;
+                dateVideoPlayer.renderMode = UnityEngine.Video.VideoRenderMode.RenderTexture;
+                dateVideoPlayer.targetTexture = dateVideoRT;
+                dateVideoPlayer.audioOutputMode = UnityEngine.Video.VideoAudioOutputMode.None;
+
+                // Bottom-right Skip Clip button on Date Video Frame
+                var skObj = new GameObject("SkipDateClipBtn", typeof(RectTransform));
+                skObj.transform.SetParent(dateVideoRoot.transform, false);
+                var skrt = skObj.GetComponent<RectTransform>();
+                skrt.anchorMin = new Vector2(0.70f, 0.04f); skrt.anchorMax = new Vector2(0.98f, 0.22f);
+                skrt.offsetMin = Vector2.zero; skrt.offsetMax = Vector2.zero;
+                var skBg = skObj.AddComponent<Image>();
+                skBg.color = new Color(0.22f, 0.08f, 0.20f, 0.90f);
+                var skBtn = skObj.AddComponent<Button>();
+                skBtn.targetGraphic = skBg;
+                skBtn.onClick.AddListener(() =>
+                {
+                    if (dateVideoPlayer != null) dateVideoPlayer.Stop();
+                    if (dateVoiceSource != null) dateVoiceSource.Stop();
+                    if (dateVideoRoot != null) dateVideoRoot.SetActive(false);
+                });
+                var skLbl = new GameObject("Label", typeof(RectTransform));
+                skLbl.transform.SetParent(skObj.transform, false);
+                var slrt = skLbl.GetComponent<RectTransform>();
+                slrt.anchorMin = Vector2.zero; slrt.anchorMax = Vector2.one;
+                slrt.offsetMin = Vector2.zero; slrt.offsetMax = Vector2.zero;
+                var skTmp = skLbl.AddComponent<TextMeshProUGUI>();
+                skTmp.text = "SKIP >>";
+                skTmp.fontSize = 13;
+                skTmp.fontStyle = FontStyles.Bold;
+                skTmp.color = new Color(1f, 0.90f, 0.50f);
+                skTmp.alignment = TextAlignmentOptions.Center;
+                skTmp.raycastTarget = false;
+            }
+            dateVideoRoot.SetActive(true);
+            if (activeDateClipName != clipFile)
+            {
+                activeDateClipName = clipFile;
+                dateVideoPlayer.url = "file://" + fullPath.Replace("\\", "/");
+                dateVideoPlayer.Play();
+            }
+        }
+
+        private void PlayDateVoice(string voiceFile)
+        {
+            if (string.IsNullOrEmpty(voiceFile)) return;
+            if (dateVoiceSource == null)
+            {
+                dateVoiceSource = gameObject.GetComponent<AudioSource>();
+                if (dateVoiceSource == null) dateVoiceSource = gameObject.AddComponent<AudioSource>();
+            }
+            string noExt = System.IO.Path.GetFileNameWithoutExtension(voiceFile);
+            AudioClip clip = Resources.Load<AudioClip>($"Audio/Voices/Dates/{noExt}");
+#if UNITY_EDITOR
+            if (clip == null)
+                clip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/Audio/Voices/Dates/{voiceFile}");
+#endif
+            if (clip != null)
+            {
+                dateVoiceSource.Stop();
+                dateVoiceSource.PlayOneShot(clip);
+            }
+        }
+
+        private static List<HeadlinerDateEntry> GetDatesCatalog()
+        {
+            if (cachedDates != null) return cachedDates;
+            var ta = Resources.Load<TextAsset>("Data/headliner_dates_dialogue");
+            if (ta == null || string.IsNullOrEmpty(ta.text))
+            {
+                cachedDates = new List<HeadlinerDateEntry>();
+                return cachedDates;
+            }
+            var wrapped = JsonUtility.FromJson<DateListWrapper>("{\"dates\":" + ta.text + "}");
+            cachedDates = wrapped != null && wrapped.dates != null ? wrapped.dates : new List<HeadlinerDateEntry>();
+            return cachedDates;
+        }
+
+        private static string FormatLookStatLabel(string lookStat) => lookStat switch
+        {
+            "bold"    => "Bold",
+            "elegant" => "Elegant",
+            "sweet"   => "Sweet",
+            "playful" => "Playful",
+            _         => "Charm"
+        };
+
+        public static int GetRequiredLevelForDateSlot(int slotIndex) =>
+            slotIndex <= 0 ? 1 : slotIndex == 1 ? 10 : 15;
+
+        public static int GetDateCost(HostessData h, int slotIndex, int regionLevel = 1)
+        {
+            int baseCost = slotIndex <= 0 ? 5000 : slotIndex == 1 ? 35000 : 90000;
+            float regionMult = 1f + Mathf.Clamp(regionLevel - 1, 0, 9) * 0.30f;
+            return Mathf.RoundToInt(baseCost * regionMult / 1000f) * 1000;
+        }
+
+        public static int GetDatesCompleted(string hostessId) =>
+            string.IsNullOrEmpty(hostessId) ? 0 : Mathf.Clamp(PlayerPrefs.GetInt($"KOC_DatesDone_{hostessId}", 0), 0, 3);
+
+        public static bool IsDateAvailableFor(HostessData h)
+        {
+            if (h == null || !h.IsHeadliner) return false;
+            int done = GetDatesCompleted(h.id);
+            return done < 3 && h.level >= GetRequiredLevelForDateSlot(done);
+        }
+
         public void OpenTrainingDate()
         {
+            HostessData ace = null;
+            if (gameManager != null && gameManager.roster != null)
+            {
+                ace = gameManager.roster.Find(h => IsDateAvailableFor(h))
+                   ?? gameManager.roster.Find(h => h != null && h.IsHeadliner);
+            }
+            OpenTrainingDateFor(ace);
+        }
+
+        private int trainingReplayIdx = -1;
+
+        public void OpenTrainingDateFor(HostessData target, int? replayDateIndex = null)
+        {
+            ClearSubNav();
             if (manageModalRoot == null) return;
             manageModalRoot.SetActive(true);
             if (trainingCamera != null) trainingCamera.EnterDateView();
-            if (manageTitleText != null) manageTitleText.text = "Special Training (3D Date View)";
-            var ace = gameManager != null && gameManager.roster.Count > 0 ? gameManager.roster[0] : null;
-            if (manageBodyText != null && ace != null)
+
+            var ace = (target != null && target.IsHeadliner) ? target
+                    : (gameManager != null && gameManager.roster != null ? gameManager.roster.Find(h => h != null && h.IsHeadliner) : null);
+            int targetReplay = replayDateIndex.HasValue ? replayDateIndex.Value : -1;
+            if (ace != null && (trainingActiveHostessId != ace.id || trainingReplayIdx != targetReplay))
             {
-                manageBodyText.text =
-                    $"<b>☕ Cozy Jazz Cafe — {ace.displayName}</b>\n" +
-                    $"Service Stats: Banter {ace.stats.talk} · Energy {ace.stats.party} · Romance {ace.stats.love} · Service {ace.stats.skill}\n\n" +
-                    $"\"{ace.displayName}: Manager, how should I win over tough VIP guests tonight?\"";
+                trainingActiveHostessId = ace.id;
+                trainingReplayIdx = targetReplay;
+                trainingChoiceIdx = 0;
+                trainingLastReply = null;
             }
-            BindPrimaryAction("Coach: \"Anticipate their favorite drink!\" (+12 Service)", ace != null, () =>
+
+            var allDates = GetDatesCatalog();
+            List<HeadlinerDateEntry> girlDates = ace != null
+                ? allDates.FindAll(d => string.Equals(d.headliner, ace.displayName, System.StringComparison.OrdinalIgnoreCase))
+                : new List<HeadlinerDateEntry>();
+
+            bool isReplay = targetReplay >= 0 && girlDates.Count > 0;
+            int doneCount = ace != null ? GetDatesCompleted(ace.id) : 0;
+            int reqLv = GetRequiredLevelForDateSlot(doneCount);
+            bool lockedByAllDone = !isReplay && ace != null && doneCount >= Mathf.Min(3, girlDates.Count);
+            bool lockedByLevel = !isReplay && ace != null && !lockedByAllDone && ace.level < reqLv;
+            int dateIdx = girlDates.Count > 0 ? Mathf.Clamp(isReplay ? targetReplay : doneCount, 0, girlDates.Count - 1) : 0;
+            var dateEntry = girlDates.Count > 0 ? girlDates[dateIdx] : null;
+
+            if (manageTitleText != null)
             {
-                if (ace != null)
+                manageTitleText.text = dateEntry != null && ace != null
+                    ? $"Special Training — {ace.displayName} ({dateEntry.dateId}: {dateEntry.title})"
+                    : "Special Training (3D Date View)";
+            }
+
+            if (ace == null || dateEntry == null || dateEntry.choices == null || dateEntry.choices.Count == 0 || lockedByAllDone || lockedByLevel)
+            {
+                if (manageBodyText != null)
                 {
-                    ace.stats.skill = Mathf.Min(200, ace.stats.skill + 12);
-                    ace.stats.love = Mathf.Min(200, ace.stats.love + 8);
-                    ace.SaveProgressToPrefs();
-                    progression?.SaveGame();
+                    if (ace == null)
+                        manageBodyText.text = "Unlock a Headliner hostess first to unlock Special Training dates.";
+                    else if (lockedByAllDone)
+                        manageBodyText.text = $"<b>{ace.displayName}</b> has completed all 3 Special Training dates!\n\nLook Stats: Bold {ace.stats.sexy} · Elegant {ace.stats.beauty} · Sweet {ace.stats.cute} · Playful {ace.stats.funny}";
+                    else if (lockedByLevel)
+                        manageBodyText.text = $"<b>{ace.displayName}</b> (Lv.{ace.level}) — Date {doneCount + 1} unlocks at <b>Lv.{reqLv}</b>!\n\nWork shifts with her to reach Lv.{reqLv}.";
+                    else
+                        manageBodyText.text = $"Look Stats: Bold {ace.stats.sexy} · Elegant {ace.stats.beauty} · Sweet {ace.stats.cute} · Playful {ace.stats.funny}";
                 }
-                CloseManage();
-            });
+                BindPrimaryAction("Close", true, CloseManage);
+                return;
+            }
+
+            int totalChoices = dateEntry.choices.Count;
+            bool dateFinished = trainingChoiceIdx >= totalChoices;
+            int clampedBeatIdx = Mathf.Clamp(trainingChoiceIdx, 0, Mathf.Max(0, (dateEntry.beats?.Count ?? 1) - 1));
+            string beatText = dateEntry.beats != null && clampedBeatIdx < dateEntry.beats.Count
+                ? dateEntry.beats[clampedBeatIdx].text
+                : $"\"{ace.displayName}: Manager, what kind of charm should I focus on tonight?\"";
+
+            if (manageBodyText != null)
+            {
+                if (!origBodyAnchorMax.HasValue)
+                    origBodyAnchorMax = manageBodyText.rectTransform.anchorMax;
+                manageBodyText.rectTransform.anchorMax = new Vector2(0.55f, origBodyAnchorMax.Value.y);
+                string replyBlock = !string.IsNullOrEmpty(trainingLastReply)
+                    ? $"<color=#FFE878>{trainingLastReply}</color>\n\n"
+                    : "";
+                string promptBlock = dateFinished
+                    ? $"<b>Date Complete!</b> {ace.displayName}'s charm & experience grew!"
+                    : $"<b>Topic {trainingChoiceIdx + 1}/{totalChoices}:</b> \"{beatText}\"";
+                manageBodyText.text =
+                    $"<b>{ace.displayName} Lv.{ace.level}</b> (XP {ace.xp}/{ace.GetXpRequiredForNextLevel()})  |  " +
+                    $"<b>Bold</b> {ace.stats.sexy} · <b>Elegant</b> {ace.stats.beauty} · <b>Sweet</b> {ace.stats.cute} · <b>Playful</b> {ace.stats.funny}\n\n" +
+                    replyBlock + promptBlock;
+            }
+
+            if (dateEntry.clips != null && dateEntry.clips.Count > 0)
+                PlayDateClip(dateEntry.clips[Mathf.Clamp(trainingChoiceIdx, 0, dateEntry.clips.Count - 1)]);
+
+            if (!dateFinished && string.IsNullOrEmpty(trainingLastReply) && dateEntry.beats != null && clampedBeatIdx < dateEntry.beats.Count)
+                PlayDateVoice(dateEntry.beats[clampedBeatIdx].voiceFile);
+
+            if (!dateFinished)
+            {
+                var choice = dateEntry.choices[trainingChoiceIdx];
+                trainingOptionsRoot = new GameObject("TrainingOptionsRoot", typeof(RectTransform));
+                trainingOptionsRoot.transform.SetParent(manageModalRoot.transform, false);
+                var trt = trainingOptionsRoot.GetComponent<RectTransform>();
+                trt.anchorMin = new Vector2(0.05f, 0.16f);
+                trt.anchorMax = new Vector2(0.95f, 0.52f);
+                trt.offsetMin = Vector2.zero;
+                trt.offsetMax = Vector2.zero;
+
+                var vlg = trainingOptionsRoot.AddComponent<VerticalLayoutGroup>();
+                vlg.spacing = 6f;
+                vlg.childForceExpandWidth = true;
+                vlg.childForceExpandHeight = true;
+
+                if (choice.options != null)
+                {
+                    string pickKey = $"KOC_DatePick_{ace.id}_{dateEntry.dateId}_C{trainingChoiceIdx}";
+                    string prevPick = PlayerPrefs.GetString(pickKey, "");
+                    foreach (var opt in choice.options)
+                    {
+                        var captured = opt;
+                        bool wasPrevPick = isReplay && !string.IsNullOrEmpty(prevPick) && captured.option == prevPick;
+                        var btnObj = new GameObject($"Opt_{captured.option}", typeof(RectTransform));
+                        btnObj.transform.SetParent(trainingOptionsRoot.transform, false);
+                        var bg = btnObj.AddComponent<Image>();
+                        bg.color = wasPrevPick ? new Color(0.20f, 0.16f, 0.34f, 0.96f) : new Color(0.16f, 0.10f, 0.24f, 0.95f);
+                        var btn = btnObj.AddComponent<Button>();
+                        btn.targetGraphic = bg;
+                        btn.onClick.AddListener(() =>
+                        {
+                            PlayerPrefs.SetString(pickKey, captured.option);
+                            int cap = ace.IsHeadliner ? 100 : Mathf.Clamp(ace.maxStatCap, 1, 100);
+                            int delta = Mathf.Max(1, captured.lookDelta);
+                            switch (captured.lookStat)
+                            {
+                                case "bold":    ace.stats.sexy   = Mathf.Min(cap, ace.stats.sexy   + delta); break;
+                                case "elegant": ace.stats.beauty = Mathf.Min(cap, ace.stats.beauty + delta); break;
+                                case "sweet":   ace.stats.cute   = Mathf.Min(cap, ace.stats.cute   + delta); break;
+                                case "playful": ace.stats.funny  = Mathf.Min(cap, ace.stats.funny  + delta); break;
+                            }
+                            int prevLv = ace.level;
+                            ace.xp += Mathf.Max(0, captured.xpReward);
+                            int lvUps = ace.ApplyXpAndCheckLevelUps();
+                            ace.SaveProgressToPrefs();
+                            progression?.SaveGame();
+
+                            string statName = FormatLookStatLabel(captured.lookStat);
+                            string lvMsg = lvUps > 0 ? $"  <b>LEVEL UP! Lv.{prevLv} → Lv.{ace.level}</b>" : "";
+                            string replyLine = !string.IsNullOrEmpty(captured.replyText)
+                                ? $"{ace.displayName}: \"{captured.replyText}\"\n"
+                                : "";
+                            trainingLastReply = $"{replyLine}[+{delta} {statName} | +{captured.xpReward} XP{lvMsg}]";
+                            PlayDateVoice(captured.voiceFile);
+                            trainingChoiceIdx++;
+                            if (trainingChoiceIdx >= totalChoices && !isReplay)
+                            {
+                                PlayerPrefs.SetInt($"KOC_DatesDone_{ace.id}", Mathf.Min(3, doneCount + 1));
+                                PlayerPrefs.Save();
+                                if (progression != null)
+                                {
+                                    progression.diamonds += 5;
+                                    progression.SaveGame();
+                                }
+                            }
+                            OpenTrainingDateFor(ace, isReplay ? targetReplay : (int?)null);
+                        });
+
+                        var lblObj = new GameObject("Label", typeof(RectTransform));
+                        lblObj.transform.SetParent(btnObj.transform, false);
+                        var lrt = lblObj.GetComponent<RectTransform>();
+                        lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one;
+                        lrt.offsetMin = new Vector2(10f, 2f); lrt.offsetMax = new Vector2(-10f, -2f);
+                        var tmp = lblObj.AddComponent<TextMeshProUGUI>();
+                        tmp.fontSize = 15;
+                        tmp.alignment = TextAlignmentOptions.MidlineLeft;
+                        tmp.color = Color.white;
+                        if (isReplay)
+                        {
+                            string prevTag = wasPrevPick ? " <color=#88CCFF>[CHOSEN BEFORE]</color>" : "";
+                            tmp.text = $"<b>{captured.option}.</b> {captured.promptText}  <color=#FFE878>[+{captured.lookDelta} {FormatLookStatLabel(captured.lookStat)} · +{captured.xpReward} XP]</color>{prevTag}";
+                        }
+                        else
+                        {
+                            tmp.text = $"<b>{captured.option}.</b> {captured.promptText}";
+                        }
+                    }
+                }
+                BindPrimaryAction("End Date Early", true, CloseManage);
+            }
+            else
+            {
+                BindPrimaryAction("Finish Date", true, () =>
+                {
+                    trainingChoiceIdx = 0;
+                    trainingLastReply = null;
+                    CloseManage();
+                });
+            }
         }
 
         public void OpenLineup()
@@ -419,9 +788,19 @@ namespace CabaretClub.UI
         private void ClearSubNav()
         {
             if (subNavRow != null) { Destroy(subNavRow); subNavRow = null; }
+            if (trainingOptionsRoot != null) { Destroy(trainingOptionsRoot); trainingOptionsRoot = null; }
+            if (dateVideoPlayer != null) dateVideoPlayer.Stop();
+            if (dateVideoRoot != null) dateVideoRoot.SetActive(false);
+            activeDateClipName = null;
+            if (dateVoiceSource != null) dateVoiceSource.Stop();
             if (visualPreviewRoot != null) visualPreviewRoot.SetActive(false);
             if (recruitGridRoot != null) recruitGridRoot.SetActive(false);
-            if (manageBodyText != null) manageBodyText.gameObject.SetActive(true);
+            if (manageBodyText != null)
+            {
+                manageBodyText.gameObject.SetActive(true);
+                if (origBodyAnchorMax.HasValue)
+                    manageBodyText.rectTransform.anchorMax = origBodyAnchorMax.Value;
+            }
         }
 
         private void ShowVisualPreview(string portraitId, Color frameAccent, Color swatchColor)
@@ -763,31 +1142,38 @@ namespace CabaretClub.UI
 
         public void OpenVipStore()
         {
+            ClearSubNav();
             if (manageModalRoot == null || adAndIap == null) return;
             manageModalRoot.SetActive(true);
             bool owned = adAndIap.IsAdFree;
-            if (manageTitleText != null) manageTitleText.text = $"KING OF CABARET — STORE (Cash: ¥{progression?.clubCash ?? 0:N0})";
+            int dia = progression != null ? progression.diamonds : 0;
+            int cash = progression != null ? progression.clubCash : 0;
+            if (manageTitleText != null) manageTitleText.text = $"DIAMOND & VIP STORE  (Diamonds: {dia:N0}  ·  Cash: ¥{cash:N0})";
             if (manageBodyText != null)
             {
                 manageBodyText.text =
-                    "<b>1. VIP Expansion ($3.99 One-Time):</b>\n" +
-                    "• Remove All Ads + Unlock 12 Tables + Instant 2x & Spa Perks\n\n" +
-                    "<b>2. Club Cash Packs (In-App Purchase):</b>\n" +
-                    "• Starter Roll: +¥50,000 ($0.99)\n" +
-                    "• High-Roller Stack: +¥200,000 ($2.99)\n" +
-                    "• Syndicate Vault: +¥1,000,000 ($9.99)";
+                    "<b>Diamond Packs (Real-Money In-App Purchase):</b>\n" +
+                    "• Starter Pouch: +100 Diamonds ($0.99)\n" +
+                    "• High-Roller Box: +300 Diamonds ($2.99)\n" +
+                    "• Velvet Vault: +650 Diamonds ($4.99)\n" +
+                    "• Ginza Crown Chest: +1,500 Diamonds ($9.99)\n\n" +
+                    "<b>VIP Expansion ($3.99 One-Time):</b>\n" +
+                    "• Remove All Ads + Instant 2x & Spa Perks";
             }
-            BindPrimaryAction(owned ? "Buy +¥200,000 Cash Pack ($2.99)" : "Unlock VIP ($3.99) & +¥50,000", true, () =>
+            BuildSubNav(new (string, System.Action)[]
+            {
+                ("+100 ($0.99)", () => { adAndIap.PurchaseDiamondPack(100, "diamond_pack_small"); OpenVipStore(); }),
+                ("+300 ($2.99)", () => { adAndIap.PurchaseDiamondPack(300, "diamond_pack_medium"); OpenVipStore(); }),
+                ("+650 ($4.99)", () => { adAndIap.PurchaseDiamondPack(650, "diamond_pack_large"); OpenVipStore(); }),
+                ("+1500 ($9.99)", () => { adAndIap.PurchaseDiamondPack(1500, "diamond_pack_mega"); OpenVipStore(); })
+            });
+            BindPrimaryAction(owned ? "VIP Expansion Owned" : "Unlock VIP ($3.99) + 100 Diamonds", !owned, () =>
             {
                 if (!owned)
                 {
                     adAndIap.PurchaseNoAdsAnd12Tables();
-                    adAndIap.PurchaseCashPack(50000, "vip_starter_bonus");
+                    adAndIap.PurchaseDiamondPack(100, "vip_diamond_bonus");
                     gameManager?.ConfigureActiveTables();
-                }
-                else
-                {
-                    adAndIap.PurchaseCashPack(200000, "cash_pack_medium");
                 }
                 OpenVipStore();
             });

@@ -16,10 +16,10 @@
         "beauty": 52,
         "cute": 68,
         "funny": 46,
-        "talk": 56,
-        "party": 48,
-        "love": 78,
-        "skill": 26
+        "talk": 31,
+        "party": 26,
+        "love": 43,
+        "skill": 16
       }
     },
     {
@@ -38,10 +38,10 @@
         "beauty": 70,
         "cute": 42,
         "funny": 24,
-        "talk": 80,
-        "party": 24,
-        "love": 50,
-        "skill": 58
+        "talk": 44,
+        "party": 16,
+        "love": 28,
+        "skill": 32
       }
     },
     {
@@ -60,10 +60,10 @@
         "beauty": 44,
         "cute": 56,
         "funny": 70,
-        "talk": 56,
-        "party": 80,
-        "love": 24,
-        "skill": 48
+        "talk": 31,
+        "party": 44,
+        "love": 16,
+        "skill": 26
       }
     },
     {
@@ -82,10 +82,10 @@
         "beauty": 56,
         "cute": 24,
         "funny": 42,
-        "talk": 52,
-        "party": 26,
-        "love": 56,
-        "skill": 80
+        "talk": 29,
+        "party": 16,
+        "love": 31,
+        "skill": 44
       }
     },
     {
@@ -104,10 +104,10 @@
         "beauty": 48,
         "cute": 70,
         "funny": 56,
-        "talk": 46,
-        "party": 76,
-        "love": 60,
-        "skill": 26
+        "talk": 25,
+        "party": 42,
+        "love": 33,
+        "skill": 16
       }
     },
     {
@@ -126,10 +126,10 @@
         "beauty": 68,
         "cute": 34,
         "funny": 44,
-        "talk": 78,
-        "party": 26,
-        "love": 48,
-        "skill": 64
+        "talk": 43,
+        "party": 16,
+        "love": 26,
+        "skill": 35
       }
     },
     {
@@ -148,10 +148,10 @@
         "beauty": 68,
         "cute": 56,
         "funny": 26,
-        "talk": 58,
-        "party": 28,
-        "love": 76,
-        "skill": 52
+        "talk": 32,
+        "party": 16,
+        "love": 42,
+        "skill": 29
       }
     },
     {
@@ -170,10 +170,10 @@
         "beauty": 56,
         "cute": 46,
         "funny": 58,
-        "talk": 48,
-        "party": 74,
-        "love": 32,
-        "skill": 66
+        "talk": 26,
+        "party": 41,
+        "love": 18,
+        "skill": 36
       }
     }
   ]

@@ -19,6 +19,7 @@ namespace CabaretClub.Floor
         public string id;
         public string name;
         public int yenCost;
+        public int diamondCost;
         public string perkLabel;
         public Vector3 floorPos;
         public Color glowColor;
@@ -109,6 +110,7 @@ namespace CabaretClub.Floor
                 id = "cp_chandelier",
                 name = "Rose Crystal Chandelier",
                 yenCost = 1400000,
+                diamondCost = 0,
                 perkLabel = "+4% Slower Mood Decay",
                 floorPos = new Vector3(0.0f, 4.78f, 1.95f),
                 glowColor = new Color(1.00f, 0.58f, 0.80f)
@@ -118,6 +120,7 @@ namespace CabaretClub.Floor
                 id = "cp_orchid",
                 name = "Imperial Orchid Display",
                 yenCost = 2400000,
+                diamondCost = 0,
                 perkLabel = "+4% Guest Spend",
                 floorPos = new Vector3(6.45f, 0.0f, 2.35f),
                 glowColor = new Color(0.95f, 0.48f, 0.90f)
@@ -259,6 +262,169 @@ namespace CabaretClub.Floor
             ("spa",      new[] { new Vector3(4.6f, 0.02f, 3.6f) }, new Color(0.45f, 0.95f, 0.72f)),
         };
 
+        private static string _activeBlenderRoomPath;
+        private static GameObject _activeBlenderRoomGo;
+
+        public static void EnsureBlenderRoomForTier(ClubProgressionManager prog, string overrideThemeId = null)
+        {
+            int tier = (prog != null && prog.IsDistrictUnlocked(7)) ? 8
+                     : (prog != null && prog.IsDistrictUnlocked(1)) ? 6
+                     : 4;
+            string tid = !string.IsNullOrEmpty(overrideThemeId) ? overrideThemeId : (prog != null ? prog.activeThemeId : "theme_classic");
+            string themeKey = tid switch
+            {
+                "theme_imperial" => "imperial",
+                "theme_roppongi" => "roppongi",
+                "theme_sakura"   => "sakura",
+                _                => "classic"
+            };
+            bool hasDecor = themeKey != "classic";
+            string path = tier switch
+            {
+                8 => hasDecor ? $"ClubRooms/Blender/club_8booth_grand_velvet_{(themeKey == "classic" ? "v2" : themeKey)}" : "ClubRooms/Blender/club_8booth_grand_velvet_base",
+                6 => hasDecor ? $"ClubRooms/Blender/club_6booth_upgraded_{themeKey}" : "ClubRooms/Blender/club_6booth_starter",
+                _ => hasDecor ? $"ClubRooms/Blender/club_4booth_upgraded_{themeKey}" : "ClubRooms/Blender/club_4booth_starter"
+            };
+            if (_activeBlenderRoomGo != null && _activeBlenderRoomPath == path)
+                return;
+
+            var old = GameObject.Find("ClubRoom_BlenderV2");
+            if (old != null) Object.Destroy(old);
+            _activeBlenderRoomGo = null;
+            _activeBlenderRoomPath = null;
+
+            var prefab = Resources.Load<GameObject>(path);
+            if (prefab == null) return;
+            _activeBlenderRoomGo = Object.Instantiate(prefab, Vector3.zero, Quaternion.Euler(0f, 180f, 0f));
+            _activeBlenderRoomGo.name = "ClubRoom_BlenderV2";
+            _activeBlenderRoomPath = path;
+
+            if (tier == 4)
+                SnapWallSconcesToWalls(_activeBlenderRoomGo);
+
+            foreach (var r in _activeBlenderRoomGo.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r == null) continue;
+                string gn = r.gameObject.name;
+                bool hideCeiling = gn.StartsWith("Ceiling", System.StringComparison.OrdinalIgnoreCase);
+                bool hideTier4Fixture = tier == 4 && (
+                    gn.StartsWith("Chandelier", System.StringComparison.OrdinalIgnoreCase)
+                    || (gn.StartsWith("Pendant", System.StringComparison.OrdinalIgnoreCase)
+                        && _activeBlenderRoomGo.transform.InverseTransformPoint(r.transform.position).z >= 0f));
+                if (hideCeiling || hideTier4Fixture)
+                    r.enabled = false;
+            }
+
+            if (_activeBlenderRoomGo.transform.Find("ClubRoom_WarmFillLight") == null)
+            {
+                var fillGo = new GameObject("ClubRoom_WarmFillLight");
+                fillGo.transform.SetParent(_activeBlenderRoomGo.transform, false);
+                fillGo.transform.localPosition = new Vector3(0f, 4.2f, 0f);
+                var l = fillGo.AddComponent<Light>();
+                l.type = LightType.Point;
+                l.color = new Color(1.0f, 0.88f, 0.74f);
+                l.range = 32f;
+                l.intensity = 4.5f;
+                l.shadows = LightShadows.None;
+            }
+            if (_activeBlenderRoomGo.transform.Find("ClubRoom_WarmDirFill") == null)
+            {
+                var dirGo = new GameObject("ClubRoom_WarmDirFill");
+                dirGo.transform.SetParent(_activeBlenderRoomGo.transform, false);
+                dirGo.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+                var dl = dirGo.AddComponent<Light>();
+                dl.type = LightType.Directional;
+                dl.color = new Color(1.0f, 0.90f, 0.78f);
+                dl.intensity = 1.25f;
+                dl.shadows = LightShadows.None;
+            }
+            // Re-tint scene ReflectionProbes to warm amber (instead of Unity's default blue
+            // ClearFlags background) so PBR wood/leather keeps rich specular brightness with zero blue tint.
+            foreach (var probe in Object.FindObjectsByType<ReflectionProbe>(FindObjectsSortMode.None))
+            {
+                if (probe == null) continue;
+                probe.enabled = true;
+                probe.mode = UnityEngine.Rendering.ReflectionProbeMode.Realtime;
+                probe.refreshMode = UnityEngine.Rendering.ReflectionProbeRefreshMode.OnAwake;
+                probe.clearFlags = UnityEngine.Rendering.ReflectionProbeClearFlags.SolidColor;
+                probe.backgroundColor = new Color(0.36f, 0.24f, 0.15f, 1f);
+                probe.intensity = 0.95f;
+                probe.RenderProbe();
+            }
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(0.48f, 0.36f, 0.28f);
+            RenderSettings.ambientSkyColor = new Color(0.48f, 0.36f, 0.28f);
+            RenderSettings.ambientEquatorColor = new Color(0.40f, 0.30f, 0.23f);
+            RenderSettings.ambientGroundColor = new Color(0.28f, 0.20f, 0.15f);
+            RenderSettings.skybox = null;
+            RenderSettings.reflectionIntensity = 0.85f;
+
+            var studioEnv = GameObject.Find("ClubInterior_StudioGLB");
+            if (studioEnv != null) studioEnv.SetActive(false);
+
+            var legacyRoom = GameObject.Find("Club3DRoom");
+            if (legacyRoom != null)
+            {
+                foreach (var r in legacyRoom.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (r == null) continue;
+                    bool keep = false;
+                    for (Transform p = r.transform; p != null && p != legacyRoom.transform; p = p.parent)
+                    {
+                        if (p.name.StartsWith("Booth3D_") || p.name.StartsWith("Customer3D_") || p.name.StartsWith("Hostess3D_") || p.name == "ClubRoom_BlenderV2")
+                        {
+                            keep = true;
+                            break;
+                        }
+                    }
+                    if (!keep)
+                        r.enabled = false;
+                }
+            }
+        }
+
+        private static void SnapWallSconcesToWalls(GameObject roomRoot)
+        {
+            if (roomRoot == null) return;
+            Transform rootTf = roomRoot.transform;
+            Transform leftWall = null, rightWall = null, backWall = null;
+            var allTfs = roomRoot.GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < allTfs.Length; i++)
+            {
+                string n = allTfs[i].name;
+                if (n == "Wall_Left_Damask") leftWall = allTfs[i];
+                else if (n == "Wall_Right_Damask") rightWall = allTfs[i];
+                else if (n == "Wall_Back_Damask") backWall = allTfs[i];
+            }
+
+            Vector3 leftLocal = leftWall != null ? rootTf.InverseTransformPoint(leftWall.position) : new Vector3(-6.20f, 0f, 0f);
+            Vector3 rightLocal = rightWall != null ? rootTf.InverseTransformPoint(rightWall.position) : new Vector3(6.20f, 0f, 0f);
+            Vector3 backLocal = backWall != null ? rootTf.InverseTransformPoint(backWall.position) : new Vector3(0f, 0f, -4.95f);
+
+            for (int i = 0; i < allTfs.Length; i++)
+            {
+                Transform plate = allTfs[i];
+                if (!plate.name.StartsWith("Sconce_") || !plate.name.EndsWith("_Plate")) continue;
+                string prefix = plate.name.Substring(0, plate.name.Length - "Plate".Length);
+                Vector3 pLocal = rootTf.InverseTransformPoint(plate.position);
+                Vector3 deltaLocal = Vector3.zero;
+                if (pLocal.x < -3.5f)
+                    deltaLocal.x = (leftLocal.x + 0.08f) - pLocal.x;
+                else if (pLocal.x > 3.5f)
+                    deltaLocal.x = (rightLocal.x - 0.08f) - pLocal.x;
+                else if (pLocal.z < -3.5f)
+                    deltaLocal.z = (backLocal.z + 0.08f) - pLocal.z;
+
+                if (deltaLocal.sqrMagnitude < 0.0001f) continue;
+                Vector3 deltaWorld = rootTf.TransformVector(deltaLocal);
+                for (int j = 0; j < allTfs.Length; j++)
+                {
+                    if (allTfs[j].name.StartsWith(prefix))
+                        allTfs[j].position += deltaWorld;
+                }
+            }
+        }
+
         public static void ApplyDecor(ClubProgressionManager prog)
         {
             if (prog == null) return;
@@ -311,6 +477,7 @@ namespace CabaretClub.Floor
 
         private static void ApplyState(ClubProgressionManager prog, string themeId, List<string> activeCenterpieces, string extraPreviewCenterpieceId, string previewUpgradeId)
         {
+            EnsureBlenderRoomForTier(prog, themeId);
             var theme = ClubDecorCatalog.FindTheme(themeId);
             int decorLvl    = EffectiveUpgradeLevel(prog, "decor",    previewUpgradeId);
             int ambianceLvl = EffectiveUpgradeLevel(prog, "ambiance", previewUpgradeId);
@@ -538,7 +705,7 @@ namespace CabaretClub.Floor
 
             // Also tint ClubInterior_StudioGLB wall panels/curtains when a custom theme is active (or clear on classic!)
             var studioEnv = GameObject.Find("ClubInterior_StudioGLB");
-            if (studioEnv != null)
+            if (studioEnv != null && _activeBlenderRoomGo == null)
             {
                 int panelIdx = 0;
                 foreach (var r in studioEnv.GetComponentsInChildren<Renderer>(true))
@@ -1123,6 +1290,7 @@ namespace CabaretClub.Floor
                     }
                     else if (rn.Contains("orb"))
                     {
+                        if (_activeBlenderRoomGo != null) { r.enabled = false; continue; }
                         string wantedLamp = !isCustomTheme ? null
                                           : theme.id == "theme_imperial" ? "lamp_imperial"
                                           : theme.id == "theme_sakura"   ? "lamp_sakura"
@@ -1360,10 +1528,51 @@ namespace CabaretClub.Floor
                 else if (tf.name == "UpgradeChandelier") tf.gameObject.SetActive(hasChand);
             }
 
+            // Hide starter upright piano when Stage Grand Piano (cp_vip_statue) is active
+            if (_activeBlenderRoomGo != null && _activeBlenderRoomPath != null
+                && (_activeBlenderRoomPath.Contains("_4booth_starter") || _activeBlenderRoomPath.Contains("_8booth_grand_velvet_base")))
+            {
+                bool showUprightPiano = !hasPiano;
+                foreach (var r in _activeBlenderRoomGo.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (r == null) continue;
+                    string gn = r.gameObject.name;
+                    if (gn.StartsWith("UpPiano", System.StringComparison.OrdinalIgnoreCase)
+                        || gn.StartsWith("Piano_", System.StringComparison.OrdinalIgnoreCase))
+                        r.enabled = showUprightPiano;
+                }
+            }
+
+            int activeTier = (prog != null && prog.IsDistrictUnlocked(7)) ? 8
+                           : (prog != null && prog.IsDistrictUnlocked(1)) ? 6
+                           : 4;
+
             foreach (var cp in ClubDecorCatalog.Centerpieces)
             {
                 bool active = (activeCenterpieces != null && activeCenterpieces.Contains(cp.id))
                            || cp.id == extraPreviewCenterpieceId;
+                // Avoid spawning a duplicate procedural centerpiece if the active Blender theme GLB already includes it
+                if (active && _activeBlenderRoomGo != null)
+                {
+                    string bakedPrefix = cp.id == "cp_champagne" ? "Champagne"
+                                       : cp.id == "cp_vip_statue" ? "GrandPiano"
+                                       : cp.id == "cp_orchid" ? "Orchid"
+                                       : cp.id == "cp_koi" ? "Koi"
+                                       : cp.id == "cp_disco" ? "DiscoBall"
+                                       : cp.id == "cp_chandelier" ? "Chandelier"
+                                       : null;
+                    if (bakedPrefix != null)
+                    {
+                        foreach (var r in _activeBlenderRoomGo.GetComponentsInChildren<Renderer>(true))
+                        {
+                            if (r != null && r.enabled && r.gameObject.name.StartsWith(bakedPrefix, System.StringComparison.OrdinalIgnoreCase))
+                            {
+                                active = false;
+                                break;
+                            }
+                        }
+                    }
+                }
                 var existing = root.transform.Find(cp.id);
                 if (!active)
                 {
@@ -1371,28 +1580,38 @@ namespace CabaretClub.Floor
                     continue;
                 }
 
+                var (targetPos, targetScale) = GetCenterpiecePlacement(cp, activeTier);
+
                 if (existing == null)
                 {
                     var holder = new GameObject(cp.id);
                     holder.transform.SetParent(root.transform, false);
-                    holder.transform.position = cp.floorPos;
+                    holder.transform.position = targetPos;
+                    holder.transform.localScale = Vector3.one * targetScale;
+                    existing = holder.transform;
+                }
+                else
+                {
+                    existing.position = targetPos;
+                    existing.localScale = Vector3.one * targetScale;
+                }
 
+                if (existing.Find("Model3D") == null)
+                {
                     var glbPrefab = Resources.Load<GameObject>($"Props3D/ClubDecor/{cp.id}");
-                    if (glbPrefab != null && cp.id != "cp_disco" && cp.id != "cp_chandelier")
+                    if (glbPrefab != null && (_activeBlenderRoomGo != null || (cp.id != "cp_disco" && cp.id != "cp_chandelier")))
                     {
-                        var model = Object.Instantiate(glbPrefab, holder.transform, false);
+                        var model = Object.Instantiate(glbPrefab, existing, false);
                         model.name = "Model3D";
                         model.transform.localPosition = Vector3.zero;
                         model.transform.localRotation = Quaternion.identity;
                         model.transform.localScale = Vector3.one;
                     }
-                    else if (cp.id == "cp_chandelier")
-                    {
-                        // Also spawn sculpted rose crystal chandelier accent if needed; main chandeliers tinted above
-                    }
-
+                }
+                if (existing.Find("GlowLight") == null)
+                {
                     var ltObj = new GameObject("GlowLight");
-                    ltObj.transform.SetParent(holder.transform, false);
+                    ltObj.transform.SetParent(existing, false);
                     ltObj.transform.localPosition = new Vector3(0f, 1.35f, 0f);
                     var lt = ltObj.AddComponent<Light>();
                     lt.type = LightType.Point;
@@ -1401,7 +1620,6 @@ namespace CabaretClub.Floor
                     lt.color = cp.glowColor;
                     lt.intensity = 2.2f;
                     lt.range = 4.0f;
-                    existing = holder.transform;
                 }
                 existing.gameObject.SetActive(true);
                 var gl2 = existing.Find("GlowLight")?.GetComponent<Light>();
@@ -1415,17 +1633,58 @@ namespace CabaretClub.Floor
             }
 
             // 5. Golden highlight ring showing exact placement of currently previewed item
-            UpdatePreviewHighlightRing(root.transform, extraPreviewCenterpieceId, previewUpgradeId);
+            UpdatePreviewHighlightRing(root.transform, extraPreviewCenterpieceId, previewUpgradeId, activeTier);
         }
 
-        private static void UpdatePreviewHighlightRing(Transform root, string previewCpId, string previewUpId)
+        private static (Vector3 pos, float scale) GetCenterpiecePlacement(ClubCenterpieceDef cp, int tier)
+        {
+            if (tier == 4)
+            {
+                switch (cp.id)
+                {
+                    case "cp_champagne":  return (new Vector3(-3.60f, 0.00f,  3.65f), 1.00f);
+                    case "cp_disco":      return (new Vector3( 0.00f, 3.45f, -0.25f), 1.00f);
+                    case "cp_koi":        return (new Vector3(-1.15f, 0.55f,  3.45f), 0.62f);
+                    case "cp_vip_statue": return (new Vector3( 4.55f, 0.34f,  3.35f), 0.65f);
+                    case "cp_chandelier": return (new Vector3( 0.00f, 3.55f,  1.35f), 1.00f);
+                    case "cp_orchid":     return (new Vector3(-5.25f, 0.41f,  1.85f), 1.00f);
+                }
+            }
+            else if (tier == 6)
+            {
+                switch (cp.id)
+                {
+                    case "cp_champagne":  return (new Vector3(-3.60f, 0.00f,  3.65f), 1.00f);
+                    case "cp_disco":      return (new Vector3( 0.20f, 3.65f,  0.15f), 1.00f);
+                    case "cp_koi":        return (new Vector3(-0.85f, 0.55f,  3.45f), 0.62f);
+                    case "cp_vip_statue": return (new Vector3( 3.85f, 0.34f,  3.45f), 0.70f);
+                    case "cp_chandelier": return (new Vector3( 0.20f, 3.75f,  1.55f), 1.00f);
+                    case "cp_orchid":     return (new Vector3(-6.45f, 0.41f,  2.15f), 1.00f);
+                }
+            }
+            else if (tier == 8)
+            {
+                switch (cp.id)
+                {
+                    case "cp_champagne":  return (new Vector3(-5.60f, 0.00f,  3.85f), 1.00f);
+                    case "cp_disco":      return (new Vector3(-1.75f, 4.10f, -0.45f), 1.00f);
+                    case "cp_koi":        return (new Vector3(-2.00f, 0.55f,  3.75f), 0.68f);
+                    case "cp_vip_statue": return (new Vector3( 3.60f, 0.34f,  3.65f), 0.75f);
+                    case "cp_chandelier": return (new Vector3(-1.75f, 4.20f,  1.45f), 1.00f);
+                    case "cp_orchid":     return (new Vector3(-8.45f, 0.41f,  2.35f), 1.00f);
+                }
+            }
+            return (cp.floorPos, 1.0f);
+        }
+
+        private static void UpdatePreviewHighlightRing(Transform root, string previewCpId, string previewUpId, int tier)
         {
             var ring = root.Find("DecorPreviewRing");
             Vector3? targetPos = null;
             if (!string.IsNullOrEmpty(previewCpId))
             {
                 foreach (var cp in ClubDecorCatalog.Centerpieces)
-                    if (cp.id == previewCpId) { targetPos = new Vector3(cp.floorPos.x, 0.04f, cp.floorPos.z); break; }
+                    if (cp.id == previewCpId) { var p = GetCenterpiecePlacement(cp, tier).pos; targetPos = new Vector3(p.x, 0.04f, p.z); break; }
             }
             else if (!string.IsNullOrEmpty(previewUpId))
             {
@@ -1463,8 +1722,11 @@ namespace CabaretClub.Floor
         {
             if (!string.IsNullOrEmpty(previewCpId))
             {
+                int tier = _activeBlenderRoomPath != null && _activeBlenderRoomPath.Contains("_8booth_") ? 8
+                         : _activeBlenderRoomPath != null && _activeBlenderRoomPath.Contains("_6booth_") ? 6
+                         : 4;
                 foreach (var cp in ClubDecorCatalog.Centerpieces)
-                    if (cp.id == previewCpId) return cp.floorPos;
+                    if (cp.id == previewCpId) return GetCenterpiecePlacement(cp, tier).pos;
             }
             if (!string.IsNullOrEmpty(previewUpId))
             {

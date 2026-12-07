@@ -187,10 +187,14 @@ namespace CabaretClub.Core
 
         public int GetActiveTableCountForRegion()
         {
-            // Once Lv.7 is unlocked, your club permanently expands to 8 booths (including when replaying Lv.1–Lv.6).
-            if (progression != null && progression.IsDistrictUnlocked(6))
-                return 8;
-            return tierConfig != null ? Mathf.Min(8, tierConfig.ActiveMaxTables) : 6;
+            // Lv.1 = 4 booths, Lv.2-Lv.7 = 6 booths, Lv.8-Lv.10 = 8 booths.
+            if (progression != null)
+            {
+                if (progression.IsDistrictUnlocked(7)) return 8;
+                if (progression.IsDistrictUnlocked(1)) return 6;
+                return 4;
+            }
+            return 4;
         }
 
         public void ConfigureActiveTables()
@@ -211,11 +215,52 @@ namespace CabaretClub.Core
             if (leftWall != null && leftWall.transform.position.x > -12f)
                 leftWall.transform.position = new Vector3(-19.5f, leftWall.transform.position.y, leftWall.transform.position.z);
             int maxTables = GetActiveTableCountForRegion();
+            ClubDecorManager.EnsureBlenderRoomForTier(progression);
+            var blenderRoom = GameObject.Find("ClubRoom_BlenderV2");
+            bool hasBlenderRoom = blenderRoom != null;
+            string[] targetNames = maxTables == 4
+                ? new[] { "Booth_1_TableTop", "Booth_2_TableTop", "Booth_3_TableTop", "Booth_4_TableTop" }
+                : maxTables == 6
+                ? new[] { "CurvedBooth_1_TableTop", "Booth_1_TableTop", "Booth_2_TableTop", "CurvedBooth_2_TableTop", "Booth_3_TableTop", "Booth_4_TableTop" }
+                : new[] { "CurvedBooth_1_TableTop", "BoothRow_Front_TableTop_0", "BoothRow_Front_TableTop_1", "BoothRow_Front_TableTop_2", "CurvedBooth_2_TableTop", "BoothRow_Back_TableTop_0", "BoothRow_Back_TableTop_1", "BoothRow_Back_TableTop_2" };
+            var tableTopRenderers = new Dictionary<string, Renderer>();
+            if (hasBlenderRoom)
+            {
+                foreach (var br in blenderRoom.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (br != null && br.gameObject.name.Contains("TableTop") && !tableTopRenderers.ContainsKey(br.gameObject.name))
+                        tableTopRenderers[br.gameObject.name] = br;
+                }
+            }
             for (int i = 0; i < tables.Count; i++)
             {
                 if (tables[i] == null) continue;
                 bool shouldEnable = i < maxTables;
                 tables[i].gameObject.SetActive(shouldEnable);
+                if (shouldEnable && hasBlenderRoom)
+                {
+                    if (i < targetNames.Length && tableTopRenderers.TryGetValue(targetNames[i], out var ttRend))
+                    {
+                        var b = ttRend.bounds;
+                        tables[i].transform.position = new Vector3(b.center.x, Mathf.Max(0f, b.min.y - 0.65f), b.center.z);
+                    }
+                    foreach (var r in tables[i].GetComponentsInChildren<Renderer>(true))
+                    {
+                        if (r == null) continue;
+                        string rn = r.transform.root != tables[i].transform ? r.gameObject.name : r.gameObject.name;
+                        bool isCharacter = false;
+                        for (Transform p = r.transform; p != null && p != tables[i].transform; p = p.parent)
+                        {
+                            if (p.name.StartsWith("Customer3D_") || p.name.StartsWith("Hostess3D_"))
+                            {
+                                isCharacter = true;
+                                break;
+                            }
+                        }
+                        if (!isCharacter)
+                            r.enabled = false;
+                    }
+                }
                 tables[i].OnTablePayout -= HandleTablePayout;
                 tables[i].OnHandSignalCorrect -= HandleHandSignalCorrect;
                 tables[i].OnHandSignalMissed -= HandleHandSignalMissed;
@@ -295,6 +340,7 @@ namespace CabaretClub.Core
 
             foreach (var table in tables)
                 if (table != null) table.ClearTable();
+            CabaretClub.UI.InteractiveTutorialDirector.TryStartShiftWalkthrough(this);
 
             // Staggered opening arrival: first guest enters right as the doors open, second guest follows ~4.8-6.0s later
             // (never dumping multiple guests through the doorway on the same frame!)
@@ -1007,10 +1053,21 @@ namespace CabaretClub.Core
                 int skillBefore = h.GetEffectiveServiceStat(ServiceStat.Skill);
                 float hpBefore = h.maxStamina;
 
-                // Time-based XP: 1 XP per second actively working at tables
+                // Shift XP: time worked + revenue earned
                 hostessWorkSeconds.TryGetValue(h.id, out float workedSecs);
-                if (workedSecs > 0f) h.AddTimeWorkedExperience(workedSecs);
+                if (workedSecs > 0f || sales > 0) h.AddTimeWorkedExperience(workedSecs, sales);
                 h.ApplyXpAndCheckLevelUps();
+                if (progression != null && h.IsHeadliner)
+                {
+                    if (prevLv < 10 && h.level >= 10)
+                        progression.AddNews($"st_{h.id}_lv10", "SPECIAL TRAINING",
+                            $"{h.displayName} Date 2 Unlocked!",
+                            $"{h.displayName} reached Lv.10! Open SPECIAL TRAINING in the Hub Menu.");
+                    if (prevLv < 15 && h.level >= 15)
+                        progression.AddNews($"st_{h.id}_lv15", "SPECIAL TRAINING",
+                            $"{h.displayName} Date 3 Unlocked!",
+                            $"{h.displayName} reached Lv.15! Open SPECIAL TRAINING in the Hub Menu.");
+                }
                 if (progression != null) progression.SaveHostessState(h);
                 else h.SaveProgressToPrefs();
 
@@ -1050,7 +1107,7 @@ namespace CabaretClub.Core
                 var h = roster[i];
                 if (h == null) continue;
                 float hpRatio = h.maxStamina > 0f ? Mathf.Clamp01(h.currentStamina / h.maxStamina) : 1f;
-                int nextFatigue = hpRatio < 0.50f ? 2 : hpRatio < 0.80f ? 1 : 0;
+                int nextFatigue = hpRatio < 0.25f ? 2 : hpRatio < 0.65f ? 1 : 0;
                 if (progression != null) progression.SaveHostessState(h, nextFatigue);
                 else PlayerPrefs.SetInt($"KOC_Fatigue_{h.id}", nextFatigue);
             }
@@ -1095,6 +1152,9 @@ namespace CabaretClub.Core
                     progression.totalFans += 80;
                     progression.AdvanceAfterBossVictory(activeRival);
                     SyncRecruitedHostessesFromProgression();
+                    int regIdx = progression.leagues != null ? Mathf.Max(0, progression.leagues.IndexOf(activeRival)) : 0;
+                    int postChapter = Mathf.Clamp(regIdx * 2 + 3, 3, 21);
+                    CabaretClub.UI.StorylineCutscenePlayer.PlayChapterIfUnseen(postChapter);
                 }
                 lastShiftFansAfter = progression.totalFans;
                 activeRival = null;

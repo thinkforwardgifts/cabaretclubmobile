@@ -18,7 +18,7 @@ namespace CabaretClub.UI
     /// </summary>
     public class CabaretMenuController : MonoBehaviour
     {
-        public enum ScreenState { Hidden, Hub, TokyoRegions, RegionMap, HostessRecruit, BarStock, ClubDecor, LineupInspect, LineupSwap }
+        public enum ScreenState { Hidden, Hub, TokyoRegions, RegionMap, HostessRecruit, BarStock, ClubDecor, SpecialTraining, LineupInspect, LineupSwap }
 
         public ClubOfficeScreen officeScreen;
         public ClubGameManager gameManager;
@@ -35,11 +35,12 @@ namespace CabaretClub.UI
         private int regionCursor = 0;
         private int mapBizCursor = 0;
         private int decorCursor = 0; // 0..3 Themes or 0..5 Centerpieces
-        private int upgradeCursor = 0; // 0..3 Yen Club Upgrades
         private int barCursor = 0;     // 0..7 Bar & Cigar Stock
-        private int shopTabIdx = 0;    // 0=Upgrades(Diamonds), 1=Centerpieces(¥), 2=Themes(Diamonds)
+        private int shopTabIdx = 0;    // 0=Centerpieces, 1=Themes
         private string comingSoonNotice = null;
         private readonly string[] slotIds = new string[ClubGameManager.MaxStandbyLineup];
+        private int _lastLineupTapSlot = -1;
+        private float _lastLineupTapTime = -10f;
 
         private void Start()
         {
@@ -145,6 +146,16 @@ namespace CabaretClub.UI
             Redraw();
         }
 
+        public void RefreshIfOpen()
+        {
+            ResolveRefs();
+            if (progression != null && progression.clubCash == 0 && progression.diamonds == 0)
+                progression.LoadGame();
+            gameManager?.SyncRecruitedHostessesFromProgression();
+            SyncSlotsFromGameManager();
+            if (IsOpen) Redraw();
+        }
+
         public void HideAll()
         {
             state = ScreenState.Hidden;
@@ -179,6 +190,7 @@ namespace CabaretClub.UI
                 case ScreenState.HostessRecruit: DrawHostessRecruit(); break;
                 case ScreenState.BarStock:       DrawBarStock(); break;
                 case ScreenState.ClubDecor:      DrawClubDecor(); break;
+                case ScreenState.SpecialTraining: DrawSpecialTraining(); break;
                 case ScreenState.LineupInspect:  DrawLineupInspect(); break;
                 case ScreenState.LineupSwap:     DrawLineupSwap(); break;
             }
@@ -188,20 +200,52 @@ namespace CabaretClub.UI
         // =====================================================================
         // SCREEN 1: PREPARE TO OPEN HUB (24% | 45% | 31%)
         // =====================================================================
+        private int trainingCursor = 0;
+
+        private void CheckSpecialTrainingNews()
+        {
+            if (progression == null || gameManager == null || gameManager.roster == null) return;
+            foreach (var h in gameManager.roster)
+            {
+                if (h == null || !h.IsHeadliner) continue;
+                int done = CabaretFullUIManager.GetDatesCompleted(h.id);
+                if (done < 1)
+                    progression.AddNews($"st_{h.id}_lv1", "SPECIAL TRAINING",
+                        $"{h.displayName} Date 1 Ready!",
+                        $"{h.displayName} joined your club! Open SPECIAL TRAINING in the Hub Menu.");
+                if (h.level >= 10 && done < 2)
+                    progression.AddNews($"st_{h.id}_lv10", "SPECIAL TRAINING",
+                        $"{h.displayName} Date 2 Unlocked!",
+                        $"{h.displayName} reached Lv.10! Open SPECIAL TRAINING in the Hub Menu.");
+                if (h.level >= 15 && done < 3)
+                    progression.AddNews($"st_{h.id}_lv15", "SPECIAL TRAINING",
+                        $"{h.displayName} Date 3 Unlocked!",
+                        $"{h.displayName} reached Lv.15! Open SPECIAL TRAINING in the Hub Menu.");
+            }
+        }
+
         private void DrawHub()
         {
             progression?.CheckLowStockNews();
+            CheckSpecialTrainingNews();
+            StorylineCutscenePlayer.PlayChapterIfUnseen(1, () =>
+            {
+                if (rootCanvasPanel != null && rootCanvasPanel.activeInHierarchy)
+                    InteractiveTutorialDirector.TryStartHubWalkthrough(rootCanvasPanel.transform);
+            });
+            if (!StorylineCutscenePlayer.IsPlaying && rootCanvasPanel != null)
+                InteractiveTutorialDirector.TryStartHubWalkthrough(rootCanvasPanel.transform);
             var left   = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Prepare", 0.035f, 0.270f, "PRE-SHIFT");
             var center = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Cast",    0.278f, 0.720f, "FLOOR LINEUP");
             var right  = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_Status",  0.728f, 0.965f, "CLUB LINEUP STATUS");
 
             var activeReg = progression != null ? progression.GetSelectedDistrictLeague() : null;
-            string[] items = { "TOKYO REGIONS", "SCOUT & HIRE", "BAR & CIGARS", "CLUB UPGRADES", "LEAGUE CHAMPIONSHIP BATTLE", "MAIN MENU", "SETTINGS" };
+            string[] items = { "TOKYO REGIONS", "SCOUT & HIRE", "BAR & CIGARS", "CLUB UPGRADES", "SPECIAL TRAINING", "LEAGUE CHAMPIONSHIP BATTLE", "MAIN MENU", "SETTINGS" };
             for (int i = 0; i < items.Length; i++)
             {
                 int idx = i;
-                float yTop = 0.885f - i * 0.072f;
-                CreateMenuRow(left, items[i], idx == hubCursor, yTop - 0.063f, yTop, () =>
+                float yTop = 0.895f - i * 0.064f;
+                CreateMenuRow(left, items[i], idx == hubCursor, yTop - 0.056f, yTop, () =>
                 {
                     hubCursor = idx;
                     comingSoonNotice = null;
@@ -233,6 +277,12 @@ namespace CabaretClub.UI
                     }
                     else if (idx == 4)
                     {
+                        trainingCursor = 0;
+                        state = ScreenState.SpecialTraining;
+                        Redraw();
+                    }
+                    else if (idx == 5)
+                    {
                         if (activeReg == null)
                         {
                             comingSoonNotice = "No active Tokyo region found.";
@@ -254,7 +304,7 @@ namespace CabaretClub.UI
                             LaunchShift(activeReg);
                         }
                     }
-                    else if (idx == 5)
+                    else if (idx == 6)
                     {
                         progression?.SaveGame();
                         HideAll();
@@ -266,7 +316,7 @@ namespace CabaretClub.UI
                         else
                             UnityEngine.SceneManagement.SceneManager.LoadScene("TitleScreen");
                     }
-                    else if (idx == 6)
+                    else if (idx == 7)
                     {
                         SettingsMenuUI.Open(rootCanvasPanel != null ? rootCanvasPanel.transform.root : transform.root);
                     }
@@ -304,8 +354,8 @@ namespace CabaretClub.UI
             int diaVal = progression != null ? progression.diamonds : 0;
             CabaretMenuChrome.MakeTMP(curBox.transform, "<color=#CFC6D4>YEN</color>", 14, Color.white, new Vector2(0.08f, 0.52f), new Vector2(0.45f, 0.92f), TextAlignmentOptions.MidlineLeft);
             CabaretMenuChrome.MakeTMP(curBox.transform, $"<color=#FFD766><b>¥{yenVal:N0}</b></color>", 16, Color.white, new Vector2(0.42f, 0.52f), new Vector2(0.92f, 0.92f), TextAlignmentOptions.MidlineRight);
-            CabaretMenuChrome.MakeTMP(curBox.transform, "<color=#CFC6D4>DIAMONDS</color>", 14, Color.white, new Vector2(0.08f, 0.08f), new Vector2(0.48f, 0.48f), TextAlignmentOptions.MidlineLeft);
-            CabaretMenuChrome.MakeTMP(curBox.transform, $"<color=#66DDFF><b>◆ {diaVal:N0}</b></color>", 16, Color.white, new Vector2(0.48f, 0.08f), new Vector2(0.92f, 0.48f), TextAlignmentOptions.MidlineRight);
+            CabaretMenuChrome.AttachDiamondIcon(curBox.transform, new Vector2(0.08f, 0.10f), new Vector2(0.22f, 0.46f));
+            CabaretMenuChrome.MakeTMP(curBox.transform, $"<color=#66DDFF><b>{diaVal:N0}</b></color>", 16, Color.white, new Vector2(0.24f, 0.08f), new Vector2(0.92f, 0.48f), TextAlignmentOptions.MidlineRight);
 
             var lineupSlots = GetSlotHostessList();
             DrawClubNewsBox(center);
@@ -371,7 +421,16 @@ namespace CabaretClub.UI
             if (gameManager != null) gameManager.activeRival = rival;
             PushSlotsToGameManager();
             HideAll();
-            officeScreen?.EnterShift();
+            if (rival != null && progression != null)
+            {
+                int regIdx = Mathf.Max(0, progression.leagues.IndexOf(rival));
+                int preChapter = Mathf.Clamp(regIdx * 2 + 2, 2, 21);
+                StorylineCutscenePlayer.PlayChapterIfUnseen(preChapter, () => officeScreen?.EnterShift());
+            }
+            else
+            {
+                officeScreen?.EnterShift();
+            }
         }
 
         private void DrawClubNewsBox(RectTransform parent)
@@ -1106,13 +1165,13 @@ namespace CabaretClub.UI
                     ? "<color=#FFD766>Guide: Stock Tequila, Champagne, or Cubans for MegaRich & VIPs!</color>"
                     : "<color=#66FF99>Stock Ready: Wealthy, MegaRich & VIPs can spawn!</color>";
 
+            CabaretMenuChrome.BuildWalletHeader(right, cash, Diamonds);
             string detailSummary =
-                $"<b>CLUB CASH:</b> <color=#FFD766>¥{cash:N0}</color>\n<b>DIAMONDS:</b> <color=#66DDFF>{Diamonds:N0} Diamonds</color>\n\n" +
                 $"<b>{selIt.itemName}</b> ({selIt.category})\nStock: <b>{selIt.stock}/99</b>\n" +
                 $"<color=#66DDFF>Attracts: {vipReq}</color>\nConsumes 1 per session while in stock (stops spawning those tiers at 0).\n\n{stockWarn}";
 
             var sumTmp = CabaretMenuChrome.MakeTMP(right, detailSummary, 16, Color.white,
-                new Vector2(0.06f, 0.35f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.TopLeft);
+                new Vector2(0.06f, 0.35f), new Vector2(0.94f, 0.785f), TextAlignmentOptions.TopLeft);
             sumTmp.enableAutoSizing = true; sumTmp.fontSizeMin = 13f; sumTmp.fontSizeMax = 17f;
 
             if (!string.IsNullOrEmpty(comingSoonNotice))
@@ -1146,8 +1205,132 @@ namespace CabaretClub.UI
             CreateMenuRow(right, "Back", false, 0.03f, 0.12f, () => { comingSoonNotice = null; state = ScreenState.Hub; Redraw(); }, centerLabel: true);
         }
 
+        private void DrawSpecialTraining()
+        {
+            var left  = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_TrainingList", 0.035f, 0.620f, "SPECIAL TRAINING (HEADLINER DATES)");
+            var right = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_TrainingInfo", 0.630f, 0.965f, "DATE DETAILS");
+            var boxSp = Resources.Load<Sprite>("UI/Studio_SelectedRow");
+
+            var headliners = gameManager != null && gameManager.roster != null
+                ? gameManager.roster.FindAll(h => h != null && h.IsHeadliner)
+                : new List<HostessData>();
+
+            if (headliners.Count == 0)
+            {
+                CabaretMenuChrome.MakeTMP(left, "No Headliners unlocked yet.", 18, Color.white,
+                    new Vector2(0.06f, 0.4f), new Vector2(0.94f, 0.6f), TextAlignmentOptions.Center);
+                CreateMenuRow(right, "Back", false, 0.03f, 0.12f, () => { state = ScreenState.Hub; Redraw(); }, centerLabel: true);
+                return;
+            }
+
+            trainingCursor = Mathf.Clamp(trainingCursor, 0, headliners.Count - 1);
+            for (int i = 0; i < headliners.Count; i++)
+            {
+                int idx = i;
+                var h = headliners[i];
+                int done = CabaretFullUIManager.GetDatesCompleted(h.id);
+                int reqLv = CabaretFullUIManager.GetRequiredLevelForDateSlot(done);
+                bool ready = done < 3 && h.level >= reqLv;
+                string tag = done >= 3 ? "<color=#88CCFF>[ALL 3 DONE]</color>"
+                           : ready     ? $"<color=#66FF99>[DATE {done + 1} READY]</color>"
+                           :             $"<color=#FFD766>[DATE {done + 1} · LV.{reqLv}]</color>";
+                float y1 = 0.885f - i * 0.105f;
+                MakeDecorCard(left, boxSp, idx == trainingCursor, ready, y1 - 0.092f, y1,
+                    $"<b>{h.displayName}</b>  Lv.{h.level}  {tag}  ·  Dates: {done}/3",
+                    () => { trainingCursor = idx; Redraw(); });
+            }
+
+            var sel = headliners[trainingCursor];
+            int selDone = CabaretFullUIManager.GetDatesCompleted(sel.id);
+            int selReqLv = CabaretFullUIManager.GetRequiredLevelForDateSlot(selDone);
+            bool selReady = selDone < 3 && sel.level >= selReqLv;
+            var activeReg = progression != null ? progression.GetSelectedDistrictLeague() : null;
+            int regLevel = (progression != null && progression.leagues != null && activeReg != null)
+                ? Mathf.Max(1, progression.leagues.IndexOf(activeReg) + 1)
+                : 1;
+            int selCost = selDone < 3 ? CabaretFullUIManager.GetDateCost(sel, selDone, regLevel) : 0;
+            int cash = progression != null ? progression.clubCash : 0;
+            bool canAfford = cash >= selCost;
+            string statusLine = selDone >= 3
+                ? "<color=#88CCFF>All 3 Special Training dates completed!</color>"
+                : selReady
+                    ? (canAfford
+                        ? $"<color=#66FF99>Date {selDone + 1} Ready!</color> Costs <color=#FFD766>¥{selCost:N0}</color> up front to start (covers all 3 choices)."
+                        : $"<color=#FFD766>You need ¥{selCost:N0} to start Date {selDone + 1}</color> <color=#FF7788>(Need ¥{(selCost - cash):N0} more)</color>.")
+                    : $"<color=#FFD766>Reach Lv.{selReqLv} with {sel.displayName} to unlock Date {selDone + 1}</color> (Cost: ¥{selCost:N0}).";
+
+            string detail =
+                $"<b>{sel.displayName}</b> (Lv.{sel.level})   |   <b>Club Cash:</b> <color=#FFD766>¥{cash:N0}</color>\n" +
+                $"Dates Completed: {selDone}/3\n\n" +
+                $"<b>Look Stats (Trained on Dates):</b>\n" +
+                $"• Bold: {sel.stats.sexy}\n• Elegant: {sel.stats.beauty}\n• Sweet: {sel.stats.cute}\n• Playful: {sel.stats.funny}\n\n" +
+                $"<b>Unlock Schedule:</b> Date 1 (Lv.1) · Date 2 (Lv.10) · Date 3 (Lv.15)\n\n" +
+                statusLine;
+
+            var sumTmp = CabaretMenuChrome.MakeTMP(right, detail, 15, Color.white,
+                new Vector2(0.06f, 0.25f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.TopLeft);
+            sumTmp.enableAutoSizing = true; sumTmp.fontSizeMin = 13f; sumTmp.fontSizeMax = 16f;
+
+            if (!string.IsNullOrEmpty(comingSoonNotice))
+            {
+                var popGo = new GameObject("TrainingNoticePopup", typeof(RectTransform));
+                popGo.transform.SetParent(right, false);
+                var prt = popGo.GetComponent<RectTransform>();
+                prt.anchorMin = new Vector2(0.06f, 0.23f); prt.anchorMax = new Vector2(0.94f, 0.32f);
+                prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
+                var pImg = popGo.AddComponent<Image>();
+                if (boxSp != null) { pImg.sprite = boxSp; pImg.type = Image.Type.Sliced; pImg.pixelsPerUnitMultiplier = 1f; pImg.color = new Color(0.92f, 0.22f, 0.36f, 0.96f); }
+                else pImg.color = new Color(0.45f, 0.08f, 0.16f, 0.95f);
+                CabaretMenuChrome.MakeTMP(popGo.transform, $"<b>{comingSoonNotice}</b>", 14, new Color(1f, 0.90f, 0.86f),
+                    new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.96f), TextAlignmentOptions.Center);
+            }
+
+            if (selReady)
+            {
+                CreateMenuRow(right, $"Start Date {selDone + 1} (¥{selCost:N0})", true, 0.135f, 0.225f, () =>
+                {
+                    if (progression != null && progression.clubCash < selCost)
+                    {
+                        comingSoonNotice = $"You need ¥{selCost:N0} to start Date {selDone + 1}! (Need ¥{(selCost - progression.clubCash):N0} more)";
+                        Redraw();
+                        return;
+                    }
+                    if (progression != null && selCost > 0)
+                    {
+                        progression.clubCash -= selCost;
+                        progression.SaveGame();
+                    }
+                    comingSoonNotice = null;
+                    var ui = fullUI != null ? fullUI : FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                    HideAll();
+                    ui?.OpenTrainingDateFor(sel);
+                }, centerLabel: true);
+            }
+            else if (selDone >= 1)
+            {
+                const int replayDiaCost = 15;
+                CreateMenuRow(right, $"Replay Date {selDone} ({replayDiaCost} ◆)", false, 0.135f, 0.225f, () =>
+                {
+                    if (progression == null || progression.diamonds < replayDiaCost)
+                    {
+                        var uiStore = fullUI != null ? fullUI : FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                        HideAll();
+                        uiStore?.OpenVipStore();
+                        return;
+                    }
+                    progression.diamonds -= replayDiaCost;
+                    progression.SaveGame();
+                    comingSoonNotice = null;
+                    var ui = fullUI != null ? fullUI : FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                    HideAll();
+                    ui?.OpenTrainingDateFor(sel, selDone - 1);
+                }, centerLabel: true);
+            }
+            CreateMenuRow(right, "Back", false, 0.03f, 0.12f, () => { state = ScreenState.Hub; Redraw(); }, centerLabel: true);
+        }
+
         // =====================================================================
-        // SCREEN 2C: CLUB UPGRADES (Diamonds), CENTERPIECES (¥) & THEMES (Diamonds)
+        // SCREEN 2C: CENTERPIECES & THEMES
         // =====================================================================
         private void DrawClubDecor()
         {
@@ -1155,21 +1338,17 @@ namespace CabaretClub.UI
             int Diamonds = progression != null ? progression.diamonds : 0;
             int cash = progression != null ? progression.clubCash : 0;
 
-            string hdr = shopTabIdx switch
-            {
-                0 => "CLUB UPGRADES (DIAMONDS)",
-                1 => "FLOOR CENTERPIECES (¥)",
-                _ => "CLUB THEMES (DIAMONDS)"
-            };
+            shopTabIdx = Mathf.Clamp(shopTabIdx, 0, 1);
+            string hdr = shopTabIdx == 0 ? "FLOOR CENTERPIECES" : "CLUB THEMES";
             var left  = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_ShopList",   0.035f, 0.435f, hdr);
             var right = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_ShopDetail", 0.691f, 0.965f, "WALLET & DETAILS");
 
-            string[] tabs = { "UPGRADES (Diamonds)", "CENTERPIECES (¥)", "THEMES (Diamonds)" };
+            string[] tabs = { "CENTERPIECES", "THEMES" };
             for (int t = 0; t < tabs.Length; t++)
             {
                 int tid = t;
-                float x0 = 0.03f + t * 0.32f;
-                float x1 = x0 + 0.30f;
+                float x0 = 0.03f + t * 0.48f;
+                float x1 = x0 + 0.46f;
                 var trt = CreateMenuRow(left, tabs[t], shopTabIdx == tid, 0.81f, 0.885f, () =>
                 {
                     shopTabIdx = tid;
@@ -1181,52 +1360,11 @@ namespace CabaretClub.UI
 
             string actionLabel = "Back";
             Action onAction = null;
-            string detailSummary = $"<b>CLUB CASH:</b> <color=#FFD766>¥{cash:N0}</color>\n<b>DIAMONDS:</b> <color=#66DDFF>{Diamonds:N0} Diamonds</color>\n\n";
+            bool actionUsesDiamond = false;
+            CabaretMenuChrome.BuildWalletHeader(right, cash, Diamonds);
+            string detailSummary = "";
 
-            if (shopTabIdx == 0) // CLUB UPGRADES (¥)
-            {
-                var ups = progression != null ? progression.clubUpgrades : null;
-                if (ups != null && ups.Count > 0)
-                {
-                    upgradeCursor = Mathf.Clamp(upgradeCursor, 0, ups.Count - 1);
-                    for (int i = 0; i < ups.Count; i++)
-                    {
-                        int idx = i;
-                        var u = ups[i];
-                        bool isMax = u.level >= u.maxLevel;
-                        int nextCost = progression.GetUpgradeCost(u);
-                        string costTag = isMax ? "<color=#66FF99>[MAX]</color>" : $"<color=#66DDFF>[Lv.{u.level}/{u.maxLevel} · {nextCost} Diamonds]</color>";
-                        float y1 = 0.77f - i * 0.18f;
-                        MakeDecorCard(left, boxSp, idx == upgradeCursor, isMax, y1 - 0.155f, y1,
-                            $"<b>{u.upgradeName}</b>  {costTag}\n<color=#D8C8D4>{u.description}</color>",
-                            () => { upgradeCursor = idx; comingSoonNotice = null; Redraw(); });
-                    }
-                    var selU = ups[upgradeCursor];
-                    ClubDecorManager.ApplyPreview(progression, null, null, selU.id);
-                    FindAnyObjectByType<Club3DCameraController>()?.SetMenuPreviewFocus(ClubDecorManager.GetPreviewFocusWorldPos(null, selU.id));
-                    bool selMax = selU.level >= selU.maxLevel;
-                    int selCost = progression.GetUpgradeCost(selU);
-                    string visualDesc = selU.id switch
-                    {
-                        "decor"    => "Deepens velvet booth upholstery & warms every table lamp",
-                        "ambiance" => "Polishes marble floor reflection & adds VIP entrance medallion",
-                        "sound"    => "Brightens chandeliers & adds twin Art Deco acoustic towers",
-                        _          => "Illuminates Hero Bar & installs VIP Backstage Champagne Bar"
-                    };
-                    detailSummary += $"<b>{selU.upgradeName}</b>\nLevel: {selU.level} -> {(selMax ? selU.level : selU.level + 1)} / {selU.maxLevel}\nBonus: <color=#66FF99>{selU.description}</color>\n<color=#00E5FF>{visualDesc}</color>\n"
-                        + (selMax ? "<color=#66FF99><b>MAXED!</b></color>" : $"Cost: <color=#66DDFF>{selCost} Diamonds</color>");
-                    actionLabel = selMax ? "Maxed Out" : $"Upgrade ({selCost} Diamonds)";
-                    onAction = () =>
-                    {
-                        if (selMax || progression == null) return;
-                        if (Diamonds < selCost) { comingSoonNotice = $"Not enough Diamonds! Need {selCost - Diamonds} more Diamonds"; Redraw(); return; }
-                        progression.UpgradeClubWithDiamonds(selU.id);
-                        comingSoonNotice = null;
-                        Redraw();
-                    };
-                }
-            }
-            else if (shopTabIdx == 1) // FLOOR CENTERPIECES (¥)
+            if (shopTabIdx == 0) // FLOOR CENTERPIECES
             {
                 var cps = ClubDecorCatalog.Centerpieces;
                 decorCursor = Mathf.Clamp(decorCursor, 0, cps.Length - 1);
@@ -1236,24 +1374,46 @@ namespace CabaretClub.UI
                     var cp = cps[i];
                     bool owned = progression != null && progression.ownedCenterpieceIds.Contains(cp.id);
                     bool active = progression != null && progression.activeCenterpieceIds.Contains(cp.id);
-                    string tag = active ? "<color=#66FF99>[ACTIVE]</color>" : owned ? "<color=#FFD766>[OFF]</color>" : $"<color=#FFD766>[¥{cp.yenCost:N0}]</color>";
+                    bool usesDia = cp.diamondCost > 0;
+                    string tag = active ? "<color=#66FF99>[ACTIVE]</color>"
+                               : owned  ? "<color=#FFD766>[OFF]</color>"
+                               : usesDia ? $"<color=#66DDFF>[{cp.diamondCost}]</color>"
+                               : $"<color=#FFD766>[¥{cp.yenCost:N0}]</color>";
                     float y1 = 0.775f - i * 0.123f;
-                    MakeDecorCard(left, boxSp, idx == decorCursor, active, y1 - 0.110f, y1,
+                    var cardRt = MakeDecorCard(left, boxSp, idx == decorCursor, active, y1 - 0.110f, y1,
                         $"<b>{cp.name}</b>  {tag}  ·  <color=#D8C8D4>{cp.perkLabel}</color>",
                         () => { decorCursor = idx; comingSoonNotice = null; Redraw(); });
+                    if (usesDia && !owned && cardRt != null)
+                        CabaretMenuChrome.AttachDiamondIcon(cardRt, new Vector2(0.88f, 0.25f), new Vector2(0.96f, 0.75f));
                 }
                 var selCp = cps[decorCursor];
                 ClubDecorManager.ApplyPreview(progression, null, selCp.id);
                 FindAnyObjectByType<Club3DCameraController>()?.SetMenuPreviewFocus(ClubDecorManager.GetPreviewFocusWorldPos(selCp.id, null));
                 bool cpOwned = progression != null && progression.ownedCenterpieceIds.Contains(selCp.id);
                 bool cpActive = progression != null && progression.activeCenterpieceIds.Contains(selCp.id);
-                detailSummary += $"<b>{selCp.name}</b>\nBonus: <color=#66FF99>{selCp.perkLabel}</color>\nCost: <color=#FFD766>¥{selCp.yenCost:N0}</color>\n<color=#00E5FF>Previewing live on club floor!</color>";
-                actionLabel = cpActive ? "Turn Off" : cpOwned ? "Place on Floor" : $"Buy (¥{selCp.yenCost / 1000}k)";
+                bool selUsesDia = selCp.diamondCost > 0;
+                string costStr = selUsesDia ? $"<color=#66DDFF>{selCp.diamondCost}</color>" : $"<color=#FFD766>¥{selCp.yenCost:N0}</color>";
+                detailSummary += $"<b>{selCp.name}</b>\nBonus: <color=#66FF99>{selCp.perkLabel}</color>\nCost: {costStr}\n<color=#00E5FF>Previewing live on club floor!</color>";
+                actionLabel = cpActive ? "Turn Off" : cpOwned ? "Place on Floor" : (selUsesDia ? $"Unlock ({selCp.diamondCost})" : $"Buy (¥{selCp.yenCost / 1000}k)");
+                actionUsesDiamond = !cpOwned && selUsesDia;
                 onAction = () =>
                 {
                     if (progression == null) return;
-                    if (!cpOwned && cash < selCp.yenCost) { comingSoonNotice = $"Not enough ¥! Need ¥{(selCp.yenCost - cash):N0} more"; Redraw(); return; }
-                    progression.BuyOrToggleCenterpiece(selCp.id, selCp.yenCost);
+                    if (!cpOwned && selUsesDia)
+                    {
+                        if (Diamonds < selCp.diamondCost)
+                        {
+                            comingSoonNotice = $"Not enough! Need {selCp.diamondCost - Diamonds} more";
+                            Redraw();
+                            return;
+                        }
+                        progression.BuyOrToggleCenterpieceWithDiamonds(selCp.id, selCp.diamondCost);
+                    }
+                    else
+                    {
+                        if (!cpOwned && cash < selCp.yenCost) { comingSoonNotice = $"Not enough ¥! Need ¥{(selCp.yenCost - cash):N0} more"; Redraw(); return; }
+                        progression.BuyOrToggleCenterpiece(selCp.id, selCp.yenCost);
+                    }
                     ClubDecorManager.ApplyDecor(progression);
                     comingSoonNotice = null;
                     Redraw();
@@ -1269,23 +1429,26 @@ namespace CabaretClub.UI
                     var th = themes[i];
                     bool owned = progression != null && progression.ownedThemeIds.Contains(th.id);
                     bool equipped = progression != null && progression.activeThemeId == th.id;
-                    string tag = equipped ? "<color=#66FF99>[EQUIPPED]</color>" : owned ? "<color=#FFD766>[OWNED]</color>" : $"<color=#66DDFF>[{th.diamondCost} Diamonds]</color>";
+                    string tag = equipped ? "<color=#66FF99>[EQUIPPED]</color>" : owned ? "<color=#FFD766>[OWNED]</color>" : $"<color=#66DDFF>[{th.diamondCost}]</color>";
                     float y1 = 0.77f - i * 0.18f;
-                    MakeDecorCard(left, boxSp, idx == decorCursor, equipped, y1 - 0.155f, y1,
+                    var cardRt = MakeDecorCard(left, boxSp, idx == decorCursor, equipped, y1 - 0.155f, y1,
                         $"<b>{th.name}</b>  {tag}\n<color=#D8C8D4>{th.perkLabel}</color>",
                         () => { decorCursor = idx; comingSoonNotice = null; Redraw(); });
+                    if (!equipped && !owned && cardRt != null)
+                        CabaretMenuChrome.AttachDiamondIcon(cardRt, new Vector2(0.86f, 0.56f), new Vector2(0.95f, 0.88f));
                 }
                 var selTh = themes[decorCursor];
                 ClubDecorManager.ApplyPreview(progression, selTh.id, null);
                 FindAnyObjectByType<Club3DCameraController>()?.SetMenuPreviewFocus(null);
                 bool thOwned = progression != null && progression.ownedThemeIds.Contains(selTh.id);
                 bool thEq = progression != null && progression.activeThemeId == selTh.id;
-                detailSummary += $"<b>{selTh.name}</b>\nBonus: <color=#66FF99>{selTh.perkLabel}</color>\nCost: <color=#66DDFF>{selTh.diamondCost} Diamonds</color>\n<color=#00E5FF>Previewing live on club floor!</color>";
-                actionLabel = thEq ? "Equipped" : thOwned ? "Equip Theme" : $"Unlock ({selTh.diamondCost} Diamonds)";
+                detailSummary += $"<b>{selTh.name}</b>\nBonus: <color=#66FF99>{selTh.perkLabel}</color>\nCost: <color=#66DDFF>{selTh.diamondCost}</color>\n<color=#00E5FF>Previewing live on club floor!</color>";
+                actionLabel = thEq ? "Equipped" : thOwned ? "Equip Theme" : $"Unlock ({selTh.diamondCost})";
+                actionUsesDiamond = !thEq && !thOwned;
                 onAction = () =>
                 {
                     if (progression == null) return;
-                    if (!thOwned && Diamonds < selTh.diamondCost) { comingSoonNotice = $"Not enough Diamonds! Need {selTh.diamondCost - Diamonds} more Diamonds"; Redraw(); return; }
+                    if (!thOwned && Diamonds < selTh.diamondCost) { comingSoonNotice = $"Not enough! Need {selTh.diamondCost - Diamonds} more"; Redraw(); return; }
                     progression.BuyOrEquipTheme(selTh.id, selTh.diamondCost);
                     ClubDecorManager.ApplyDecor(progression);
                     comingSoonNotice = null;
@@ -1294,7 +1457,7 @@ namespace CabaretClub.UI
             }
 
             var sumTmp = CabaretMenuChrome.MakeTMP(right, detailSummary, 16, Color.white,
-                new Vector2(0.06f, 0.35f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.TopLeft);
+                new Vector2(0.06f, 0.35f), new Vector2(0.94f, 0.785f), TextAlignmentOptions.TopLeft);
             sumTmp.enableAutoSizing = true; sumTmp.fontSizeMin = 13f; sumTmp.fontSizeMax = 17f;
 
             if (!string.IsNullOrEmpty(comingSoonNotice))
@@ -1312,12 +1475,149 @@ namespace CabaretClub.UI
             }
 
             if (onAction != null)
-                CreateMenuRow(right, actionLabel, true, 0.135f, 0.225f, onAction, centerLabel: true);
+            {
+                var actRt = CreateMenuRow(right, actionLabel, true, 0.135f, 0.225f, onAction, centerLabel: true);
+                if (actionUsesDiamond && actRt != null)
+                    CabaretMenuChrome.AttachDiamondIcon(actRt, new Vector2(0.76f, 0.20f), new Vector2(0.88f, 0.80f));
+            }
+            if (shopTabIdx == 1 || actionUsesDiamond)
+            {
+                CreateMenuRow(right, "Buy Diamonds (Store)", false, 0.235f, 0.315f, () =>
+                {
+                    var ui = fullUI != null ? fullUI : FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                    HideAll();
+                    ui?.OpenVipStore();
+                }, centerLabel: true);
+            }
 
             CreateMenuRow(right, "Back", false, 0.03f, 0.12f, () => { comingSoonNotice = null; state = ScreenState.Hub; Redraw(); }, centerLabel: true);
         }
 
-        private static void MakeDecorCard(RectTransform parent, Sprite boxSp, bool selected, bool active, float yMin, float yMax, string label, Action onClick)
+        private void DrawSpecialTraining()
+        {
+            var left  = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_TrainingList", 0.035f, 0.620f, "SPECIAL TRAINING (HEADLINER DATES)");
+            var right = CabaretMenuChrome.CreatePanelFrame(rootCanvasPanel.transform, "Panel_TrainingInfo", 0.630f, 0.965f, "DATE DETAILS");
+            var boxSp = Resources.Load<Sprite>("UI/Studio_SelectedRow");
+
+            var headliners = gameManager != null && gameManager.roster != null
+                ? gameManager.roster.FindAll(h => h != null && h.IsHeadliner)
+                : new List<HostessData>();
+
+            if (headliners.Count == 0)
+            {
+                CabaretMenuChrome.MakeTMP(left, "No Headliners unlocked yet.", 18, Color.white,
+                    new Vector2(0.06f, 0.4f), new Vector2(0.94f, 0.6f), TextAlignmentOptions.Center);
+                CreateMenuRow(right, "Back", false, 0.03f, 0.12f, () => { state = ScreenState.Hub; Redraw(); }, centerLabel: true);
+                return;
+            }
+
+            trainingCursor = Mathf.Clamp(trainingCursor, 0, headliners.Count - 1);
+            for (int i = 0; i < headliners.Count; i++)
+            {
+                int idx = i;
+                var h = headliners[i];
+                int done = CabaretFullUIManager.GetDatesCompleted(h.id);
+                int reqLv = CabaretFullUIManager.GetRequiredLevelForDateSlot(done);
+                bool ready = done < 3 && h.level >= reqLv;
+                string tag = done >= 3 ? "<color=#88CCFF>[ALL 3 DONE]</color>"
+                           : ready     ? $"<color=#66FF99>[DATE {done + 1} READY]</color>"
+                           :             $"<color=#FFD766>[DATE {done + 1} · LV.{reqLv}]</color>";
+                float y1 = 0.885f - i * 0.105f;
+                MakeDecorCard(left, boxSp, idx == trainingCursor, ready, y1 - 0.092f, y1,
+                    $"<b>{h.displayName}</b>  Lv.{h.level}  {tag}  ·  Dates: {done}/3",
+                    () => { trainingCursor = idx; Redraw(); });
+            }
+
+            var sel = headliners[trainingCursor];
+            int selDone = CabaretFullUIManager.GetDatesCompleted(sel.id);
+            int selReqLv = CabaretFullUIManager.GetRequiredLevelForDateSlot(selDone);
+            bool selReady = selDone < 3 && sel.level >= selReqLv;
+            var activeReg = progression != null ? progression.GetSelectedDistrictLeague() : null;
+            int regLevel = (progression != null && progression.leagues != null && activeReg != null)
+                ? Mathf.Max(1, progression.leagues.IndexOf(activeReg) + 1)
+                : 1;
+            int selCost = selDone < 3 ? CabaretFullUIManager.GetDateCost(sel, selDone, regLevel) : 0;
+            int cash = progression != null ? progression.clubCash : 0;
+            bool canAfford = cash >= selCost;
+            string statusLine = selDone >= 3
+                ? "<color=#88CCFF>All 3 Special Training dates completed!</color>"
+                : selReady
+                    ? (canAfford
+                        ? $"<color=#66FF99>Date {selDone + 1} Ready!</color> Costs <color=#FFD766>¥{selCost:N0}</color> up front to start (covers all 3 choices)."
+                        : $"<color=#FFD766>You need ¥{selCost:N0} to start Date {selDone + 1}</color> <color=#FF7788>(Need ¥{(selCost - cash):N0} more)</color>.")
+                    : $"<color=#FFD766>Reach Lv.{selReqLv} with {sel.displayName} to unlock Date {selDone + 1}</color> (Cost: ¥{selCost:N0}).";
+
+            string detail =
+                $"<b>{sel.displayName}</b> (Lv.{sel.level})   |   <b>Club Cash:</b> <color=#FFD766>¥{cash:N0}</color>\n" +
+                $"Dates Completed: {selDone}/3\n\n" +
+                $"<b>Look Stats (Trained on Dates):</b>\n" +
+                $"• Bold: {sel.stats.sexy}\n• Elegant: {sel.stats.beauty}\n• Sweet: {sel.stats.cute}\n• Playful: {sel.stats.funny}\n\n" +
+                $"<b>Unlock Schedule:</b> Date 1 (Lv.1) · Date 2 (Lv.10) · Date 3 (Lv.15)\n\n" +
+                statusLine;
+
+            var sumTmp = CabaretMenuChrome.MakeTMP(right, detail, 15, Color.white,
+                new Vector2(0.06f, 0.25f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.TopLeft);
+            sumTmp.enableAutoSizing = true; sumTmp.fontSizeMin = 13f; sumTmp.fontSizeMax = 16f;
+
+            if (!string.IsNullOrEmpty(comingSoonNotice))
+            {
+                var popGo = new GameObject("TrainingNoticePopup", typeof(RectTransform));
+                popGo.transform.SetParent(right, false);
+                var prt = popGo.GetComponent<RectTransform>();
+                prt.anchorMin = new Vector2(0.06f, 0.23f); prt.anchorMax = new Vector2(0.94f, 0.32f);
+                prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
+                var pImg = popGo.AddComponent<Image>();
+                if (boxSp != null) { pImg.sprite = boxSp; pImg.type = Image.Type.Sliced; pImg.pixelsPerUnitMultiplier = 1f; pImg.color = new Color(0.92f, 0.22f, 0.36f, 0.96f); }
+                else pImg.color = new Color(0.45f, 0.08f, 0.16f, 0.95f);
+                CabaretMenuChrome.MakeTMP(popGo.transform, $"<b>{comingSoonNotice}</b>", 14, new Color(1f, 0.90f, 0.86f),
+                    new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.96f), TextAlignmentOptions.Center);
+            }
+
+            if (selReady)
+            {
+                CreateMenuRow(right, $"Start Date {selDone + 1} (¥{selCost:N0})", true, 0.135f, 0.225f, () =>
+                {
+                    if (progression != null && progression.clubCash < selCost)
+                    {
+                        comingSoonNotice = $"You need ¥{selCost:N0} to start Date {selDone + 1}! (Need ¥{(selCost - progression.clubCash):N0} more)";
+                        Redraw();
+                        return;
+                    }
+                    if (progression != null && selCost > 0)
+                    {
+                        progression.clubCash -= selCost;
+                        progression.SaveGame();
+                    }
+                    comingSoonNotice = null;
+                    var ui = fullUI != null ? fullUI : FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                    HideAll();
+                    ui?.OpenTrainingDateFor(sel);
+                }, centerLabel: true);
+            }
+            else if (selDone >= 1)
+            {
+                const int replayDiaCost = 15;
+                CreateMenuRow(right, $"Replay Date {selDone} ({replayDiaCost} ◆)", false, 0.135f, 0.225f, () =>
+                {
+                    if (progression == null || progression.diamonds < replayDiaCost)
+                    {
+                        var uiStore = fullUI != null ? fullUI : FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                        HideAll();
+                        uiStore?.OpenVipStore();
+                        return;
+                    }
+                    progression.diamonds -= replayDiaCost;
+                    progression.SaveGame();
+                    comingSoonNotice = null;
+                    var ui = fullUI != null ? fullUI : FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                    HideAll();
+                    ui?.OpenTrainingDateFor(sel, selDone - 1);
+                }, centerLabel: true);
+            }
+            CreateMenuRow(right, "Back", false, 0.03f, 0.12f, () => { state = ScreenState.Hub; Redraw(); }, centerLabel: true);
+        }
+
+        private static RectTransform MakeDecorCard(RectTransform parent, Sprite boxSp, bool selected, bool active, float yMin, float yMax, string label, Action onClick)
         {
             var go = new GameObject("DecorCard", typeof(RectTransform));
             go.transform.SetParent(parent, false);
@@ -1349,6 +1649,7 @@ namespace CabaretClub.UI
                 new Vector2(0.04f, 0.06f), new Vector2(0.96f, 0.94f), TextAlignmentOptions.MidlineLeft);
             tmp.enableAutoSizing = true; tmp.fontSizeMin = 13.5f; tmp.fontSizeMax = 16.5f;
             tmp.raycastTarget = false;
+            return rt;
         }
 
         // =====================================================================
@@ -1364,7 +1665,38 @@ namespace CabaretClub.UI
             var lineup = GetSlotHostessList();
             Draw2x4CastGrid(left, lineup, selectedSlotIdx, slotIdx =>
             {
+                float now = Time.unscaledTime;
+                if (slotIdx == _lastLineupTapSlot && (now - _lastLineupTapTime) <= 0.40f)
+                {
+                    _lastLineupTapSlot = -1;
+                    selectedSlotIdx = slotIdx;
+                    state = ScreenState.LineupSwap;
+                    Redraw();
+                    return;
+                }
+                _lastLineupTapSlot = slotIdx;
+                _lastLineupTapTime = now;
                 selectedSlotIdx = slotIdx;
+                Redraw();
+            }, onSlotReorder: (fromIdx, toIdx) =>
+            {
+                if (fromIdx == toIdx || fromIdx < 0 || fromIdx >= slotIds.Length || toIdx < 0 || toIdx >= slotIds.Length) return;
+                if (string.IsNullOrEmpty(slotIds[fromIdx])) return;
+                var packed = new List<string>(slotIds.Length);
+                for (int i = 0; i < slotIds.Length; i++)
+                    if (!string.IsNullOrEmpty(slotIds[i]) && !packed.Contains(slotIds[i]))
+                        packed.Add(slotIds[i]);
+                string moved = slotIds[fromIdx];
+                int curPos = packed.IndexOf(moved);
+                if (curPos < 0) return;
+                packed.RemoveAt(curPos);
+                int targetPos = Mathf.Clamp(toIdx, 0, packed.Count);
+                packed.Insert(targetPos, moved);
+                for (int i = 0; i < slotIds.Length; i++)
+                    slotIds[i] = i < packed.Count ? packed[i] : "";
+                selectedSlotIdx = targetPos;
+                _lastLineupTapSlot = -1;
+                PushSlotsToGameManager();
                 Redraw();
             });
 
@@ -1372,11 +1704,62 @@ namespace CabaretClub.UI
             CabaretMenuChrome.BuildProfileCardContent(middle, sel);
             CabaretMenuChrome.BuildOverallStatusContent(right, lineup, progression != null ? progression.diamonds : 0);
 
-            var prompts = new List<(string, Action)>
-            {
-                (sel != null ? "Swap" : "Assign", () => { state = ScreenState.LineupSwap; Redraw(); })
-            };
+            var prompts = new List<(string, Action)>();
             if (sel != null)
+            {
+                if (sel.IsHeadliner && sel.level < sel.MaxLevel)
+                {
+                    int lvDiaCost = 5 + sel.level;
+                    prompts.Add(($"Lv+1 ({lvDiaCost} ◆)", () =>
+                    {
+                        if (progression != null && progression.diamonds >= lvDiaCost)
+                        {
+                            progression.diamonds -= lvDiaCost;
+                            sel.level++;
+                            sel.xp = 0;
+                            sel.maxStamina = Mathf.Min(220f, sel.maxStamina + 4f);
+                            sel.currentStamina = Mathf.Min(sel.maxStamina, sel.currentStamina + 4f);
+                            if (sel.level == 10)
+                                progression.AddNews($"st_{sel.id}_lv10", "SPECIAL TRAINING",
+                                    $"{sel.displayName} Date 2 Unlocked!",
+                                    $"{sel.displayName} reached Lv.10! Open SPECIAL TRAINING in the Hub Menu.");
+                            else if (sel.level == 15)
+                                progression.AddNews($"st_{sel.id}_lv15", "SPECIAL TRAINING",
+                                    $"{sel.displayName} Date 3 Unlocked!",
+                                    $"{sel.displayName} reached Lv.15! Open SPECIAL TRAINING in the Hub Menu.");
+                            progression.SaveHostessState(sel);
+                            sel.SaveProgressToPrefs();
+                            progression.SaveGame();
+                            Redraw();
+                        }
+                        else
+                        {
+                            var uiStore = fullUI != null ? fullUI : FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                            HideAll();
+                            uiStore?.OpenVipStore();
+                        }
+                    }));
+                }
+                if (sel.currentStamina < sel.maxStamina * 0.99f)
+                {
+                    prompts.Add(("Spa (5 ◆)", () =>
+                    {
+                        if (progression != null && progression.diamonds >= 5)
+                        {
+                            progression.diamonds -= 5;
+                            sel.currentStamina = sel.maxStamina;
+                            progression.SaveHostessState(sel, 0);
+                            progression.SaveGame();
+                            Redraw();
+                        }
+                        else
+                        {
+                            var uiStore = fullUI != null ? fullUI : FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                            HideAll();
+                            uiStore?.OpenVipStore();
+                        }
+                    }));
+                }
                 prompts.Add(("Remove", () =>
                 {
                     slotIds[selectedSlotIdx] = "";
@@ -1384,6 +1767,7 @@ namespace CabaretClub.UI
                     PushSlotsToGameManager();
                     Redraw();
                 }));
+            }
             prompts.Add(("Back", () => { state = ScreenState.Hub; Redraw(); }));
             DrawPromptBar(right, prompts.ToArray());
         }
@@ -1489,6 +1873,7 @@ namespace CabaretClub.UI
                         if (oldSlot >= 0 && oldSlot != selectedSlotIdx)
                             slotIds[oldSlot] = slotIds[selectedSlotIdx];
                         slotIds[selectedSlotIdx] = inH.id;
+                        CompactSlotsLeft();
                         PushSlotsToGameManager();
                     }
                     state = ScreenState.LineupInspect;
@@ -1512,6 +1897,7 @@ namespace CabaretClub.UI
                         if (oldSlot >= 0 && oldSlot != selectedSlotIdx)
                             slotIds[oldSlot] = slotIds[selectedSlotIdx];
                         slotIds[selectedSlotIdx] = inH.id;
+                        CompactSlotsLeft();
                         PushSlotsToGameManager();
                     }
                     state = ScreenState.LineupInspect;
@@ -1525,7 +1911,7 @@ namespace CabaretClub.UI
         // =====================================================================
         // SHARED WIDGETS (2x4 Grid, Menu Row, Prompt Bar)
         // =====================================================================
-        private static void Draw2x4CastGrid(RectTransform parent, List<HostessData> slots8, int selectedIdx, Action<int> onSlotClick, float yMin = 0.05f, float gridWidth = 780f, bool showStylingBadges = false, Action<int> onSlotHover = null, Action onSlotHoverExit = null)
+        private static void Draw2x4CastGrid(RectTransform parent, List<HostessData> slots8, int selectedIdx, Action<int> onSlotClick, float yMin = 0.05f, float gridWidth = 780f, bool showStylingBadges = false, Action<int> onSlotHover = null, Action onSlotHoverExit = null, Action<int, int> onSlotReorder = null)
         {
             var grid = new GameObject("CastGrid2x4", typeof(RectTransform));
             grid.transform.SetParent(parent, false);
@@ -1595,6 +1981,12 @@ namespace CabaretClub.UI
 
                 var btn = card.AddComponent<Button>();
                 btn.onClick.AddListener(() => onSlotClick?.Invoke(slotIdx));
+
+                if (onSlotReorder != null)
+                {
+                    var drag = card.AddComponent<LineupSlotDragHandler>();
+                    drag.Init(slotIdx, hd != null, hd != null ? PortraitCache.Get(hd.id, i) : null, btn, onSlotReorder);
+                }
 
                 if (onSlotHover != null || onSlotHoverExit != null)
                 {
@@ -1692,6 +2084,92 @@ namespace CabaretClub.UI
                 btn.targetGraphic = bImg;
                 btn.onClick.AddListener(() => act?.Invoke());
                 btnObj.AddComponent<StudioButtonPolish>();
+            }
+        }
+
+        private sealed class LineupSlotDragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
+        {
+            private int _slotIdx;
+            private bool _hasHostess;
+            private Sprite _portrait;
+            private Button _button;
+            private Action<int, int> _onReorder;
+            private GameObject _ghost;
+            private RectTransform _ghostRt;
+            private Canvas _rootCanvas;
+
+            public void Init(int slotIdx, bool hasHostess, Sprite portrait, Button button, Action<int, int> onReorder)
+            {
+                _slotIdx = slotIdx;
+                _hasHostess = hasHostess;
+                _portrait = portrait;
+                _button = button;
+                _onReorder = onReorder;
+            }
+
+            public void OnBeginDrag(PointerEventData eventData)
+            {
+                if (!_hasHostess) return;
+                if (_button != null) _button.interactable = false;
+                _rootCanvas = GetComponentInParent<Canvas>()?.rootCanvas;
+                if (_rootCanvas == null) return;
+
+                _ghost = new GameObject("LineupDragGhost", typeof(RectTransform));
+                _ghost.transform.SetParent(_rootCanvas.transform, false);
+                _ghost.transform.SetAsLastSibling();
+                _ghostRt = _ghost.GetComponent<RectTransform>();
+                var srcRt = transform as RectTransform;
+                _ghostRt.sizeDelta = srcRt != null ? srcRt.rect.size : new Vector2(160f, 220f);
+                var bg = _ghost.AddComponent<Image>();
+                bg.color = new Color(0.92f, 0.22f, 0.56f, 0.55f);
+                bg.raycastTarget = false;
+
+                if (_portrait != null)
+                {
+                    var imgGo = new GameObject("Portrait", typeof(RectTransform));
+                    imgGo.transform.SetParent(_ghost.transform, false);
+                    var irt = imgGo.GetComponent<RectTransform>();
+                    irt.anchorMin = new Vector2(0.08f, 0.14f);
+                    irt.anchorMax = new Vector2(0.92f, 0.88f);
+                    irt.offsetMin = Vector2.zero; irt.offsetMax = Vector2.zero;
+                    var img = imgGo.AddComponent<Image>();
+                    img.sprite = _portrait;
+                    img.preserveAspect = true;
+                    img.color = new Color(1f, 1f, 1f, 0.88f);
+                    img.raycastTarget = false;
+                }
+                UpdateGhostPosition(eventData);
+            }
+
+            public void OnDrag(PointerEventData eventData)
+            {
+                if (_ghostRt != null) UpdateGhostPosition(eventData);
+            }
+
+            public void OnDrop(PointerEventData eventData)
+            {
+                if (eventData.pointerDrag == null) return;
+                var src = eventData.pointerDrag.GetComponent<LineupSlotDragHandler>();
+                if (src != null && src._hasHostess && src._slotIdx != _slotIdx)
+                    _onReorder?.Invoke(src._slotIdx, _slotIdx);
+            }
+
+            public void OnEndDrag(PointerEventData eventData)
+            {
+                if (_ghost != null) Destroy(_ghost);
+                _ghost = null;
+                _ghostRt = null;
+                if (_button != null) _button.interactable = true;
+            }
+
+            private void UpdateGhostPosition(PointerEventData eventData)
+            {
+                if (_ghostRt == null || _rootCanvas == null) return;
+                if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
+                    _rootCanvas.transform as RectTransform, eventData.position, eventData.pressEventCamera, out var worldPos))
+                {
+                    _ghostRt.position = worldPos;
+                }
             }
         }
     }

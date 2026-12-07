@@ -81,6 +81,7 @@ namespace CabaretClub.UI
                     if (prog == null) return;
                     prog.DebugJumpToRegion(targetLv);
                     gm?.SyncRecruitedHostessesFromProgression();
+                    gm?.ConfigureActiveTables();
                     RefreshHubIfVisible();
                     SetStatus($"Jumped to Lv.{targetLv}. Earlier regions defeated & Boss Battle unlocked!");
                 });
@@ -128,7 +129,7 @@ namespace CabaretClub.UI
                 prog.diamonds += 50;
                 prog.SaveGame();
                 RefreshHubIfVisible();
-                SetStatus($"Added 50 Diamonds. Total: {prog.diamonds} Diamonds");
+                SetStatus($"Added 50. Total: {prog.diamonds}");
             });
 
             MakeBtn(frame, "Restore All Stamina", new Vector2(0.04f, 0.305f), new Vector2(0.48f, 0.39f), () =>
@@ -210,8 +211,8 @@ namespace CabaretClub.UI
         {
             FindAnyObjectByType<ClubOfficeScreen>(FindObjectsInactive.Include)?.RefreshOfficeUI();
             var menu = FindAnyObjectByType<CabaretMenuController>(FindObjectsInactive.Include);
-            if (menu != null && menu.gameObject.activeInHierarchy && menu.IsOpen)
-                menu.OpenHub();
+            if (menu != null && menu.IsOpen)
+                menu.RefreshIfOpen();
         }
 
         private static void MakeBtn(Transform parent, string label, Vector2 min, Vector2 max, Action onClick)

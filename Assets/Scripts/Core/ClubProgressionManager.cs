@@ -16,7 +16,7 @@ namespace CabaretClub.Core
         [Header("Economy & Fans")]
         public int clubCash = 0;
         public int diamonds = 0;
-        public int totalFans = 100;
+        public int totalFans = 0;
         public int shiftsCompleted = 0;
         public int endlessWins = 0;
         public int bestShiftRecord = 0;
@@ -104,43 +104,43 @@ namespace CabaretClub.Core
             {
                 leagues.AddRange(new[]
                 {
-                    new RivalLeagueData { id="r1",  leagueTitle="Lv.1 · Kabukicho Backstreet",   tier="Bronze",   clubName="Club Ember",     bossName="Taro",    specialty=AppealTrait.Funny,  skillRequirement=55, targetRevenue=42000,   winBonus=25000,  bossUnlockFans=460,
+                    new RivalLeagueData { id="r1",  leagueTitle="Lv.1 · Kabukicho Backstreet",   tier="Bronze",   clubName="Club Ember",     bossName="Taro",    specialty=AppealTrait.Funny,  skillRequirement=55, targetRevenue=42000,   winBonus=25000,  bossUnlockFans=580,
                         ladderClubs=new[]{ "Club Ash", "Club Spark", "Club Alleycat", "Club Lantern" },
                         storyIntro="Your rookie club's first stand in Shinjuku's neon alleys. Taro's rowdy regulars think your cast can't keep up with backstreet energy.",
                         storyVictory="Taro tips his hat in defeat—Kabukicho's backstreets now answer to your club, opening the road to Ikebukuro." },
-                    new RivalLeagueData { id="r2",  leagueTitle="Lv.2 · Ikebukuro Arcade",       tier="Bronze",   clubName="Club Neon",      bossName="Kenji",   specialty=AppealTrait.Cute,   skillRequirement=62, targetRevenue=75000,   winBonus=45000,  bossUnlockFans=750,
+                    new RivalLeagueData { id="r2",  leagueTitle="Lv.2 · Ikebukuro Arcade",       tier="Bronze",   clubName="Club Neon",      bossName="Kenji",   specialty=AppealTrait.Cute,   skillRequirement=62, targetRevenue=75000,   winBonus=45000,  bossUnlockFans=950,
                         ladderClubs=new[]{ "Club Pixel", "Club Fizz", "Club Comet", "Club Prism" },
                         storyIntro="Arcade crowds and young tech workers pack Ikebukuro. Kenji boasts his idol-style lineup owns every booth in town.",
                         storyVictory="Kenji's regulars flood your VIP booths instead. Ikebukuro is yours—next stop, Shibuya Center-Gai!" },
-                    new RivalLeagueData { id="r3",  leagueTitle="Lv.3 · Shibuya Center-Gai",     tier="Silver",   clubName="Club Crimson",   bossName="Kuroki",  specialty=AppealTrait.Sexy,   skillRequirement=68, targetRevenue=115000,  winBonus=70000,  bossUnlockFans=1060,
+                    new RivalLeagueData { id="r3",  leagueTitle="Lv.3 · Shibuya Center-Gai",     tier="Silver",   clubName="Club Crimson",   bossName="Kuroki",  specialty=AppealTrait.Sexy,   skillRequirement=68, targetRevenue=115000,  winBonus=70000,  bossUnlockFans=1350,
                         ladderClubs=new[]{ "Club Pulse", "Club Vogue", "Club Scarlet", "Club Spotlight" },
                         storyIntro="Shibuya's fashion-forward nightlife demands bold presence and sharp banter. Kuroki mocks your girls as small-time.",
                         storyVictory="Kuroki's VIPs leave Club Crimson behind. With Shibuya conquered, Shinbashi's executive district awaits." },
-                    new RivalLeagueData { id="r4",  leagueTitle="Lv.4 · Shinbashi Express Row",  tier="Silver",   clubName="Club Sapphire",  bossName="Haruto",  specialty=AppealTrait.Beauty, skillRequirement=74, targetRevenue=165000,  winBonus=100000, bossUnlockFans=1400,
+                    new RivalLeagueData { id="r4",  leagueTitle="Lv.4 · Shinbashi Express Row",  tier="Silver",   clubName="Club Sapphire",  bossName="Haruto",  specialty=AppealTrait.Beauty, skillRequirement=74, targetRevenue=165000,  winBonus=100000, bossUnlockFans=1780,
                         ladderClubs=new[]{ "Club Rail", "Club Amber", "Club Cobalt", "Club Breeze" },
                         storyIntro="Exhausted executives gather beneath Shinbashi's tracks seeking refined grace and attentive service. Haruto guards his turf fiercely.",
                         storyVictory="Shinbashi's top directors now book your tables exclusively. You've earned passage into Ueno's night market." },
-                    new RivalLeagueData { id="r5",  leagueTitle="Lv.5 · Ueno Night Market",      tier="Gold",     clubName="Club Sovereign", bossName="Kanzaki", specialty=AppealTrait.Funny,  skillRequirement=80, targetRevenue=220000,  winBonus=135000, bossUnlockFans=1750,
+                    new RivalLeagueData { id="r5",  leagueTitle="Lv.5 · Ueno Night Market",      tier="Gold",     clubName="Club Sovereign", bossName="Kanzaki", specialty=AppealTrait.Funny,  skillRequirement=80, targetRevenue=220000,  winBonus=135000, bossUnlockFans=2200,
                         ladderClubs=new[]{ "Club Sakura", "Club Torch", "Club Banquet", "Club Thunder" },
                         storyIntro="Boisterous merchants and high-volume party groups test your stamina in Ueno. Kanzaki bets your cast will burn out mid-shift.",
                         storyVictory="Your cast outlasts Kanzaki's toughest rush! Half of Tokyo is yours, and Roppongi's velvet lounges beckon." },
-                    new RivalLeagueData { id="r6",  leagueTitle="Lv.6 · Roppongi Night Lounge",  tier="Gold",     clubName="Club Mirage",    bossName="Ren",     specialty=AppealTrait.Sexy,   skillRequirement=85, targetRevenue=285000,  winBonus=175000, bossUnlockFans=2150,
+                    new RivalLeagueData { id="r6",  leagueTitle="Lv.6 · Roppongi Night Lounge",  tier="Gold",     clubName="Club Mirage",    bossName="Ren",     specialty=AppealTrait.Sexy,   skillRequirement=85, targetRevenue=285000,  winBonus=175000, bossUnlockFans=2700,
                         ladderClubs=new[]{ "Club Haze", "Club Champagne", "Club Rouge", "Club Silhouette" },
                         storyIntro="Models, producers, and late-night high-rollers fill Roppongi. Ren's Club Mirage sets a dazzling, high-energy pace.",
                         storyVictory="Roppongi's elite toast your victory. Ren concedes the district, clearing the way to Akasaka." },
-                    new RivalLeagueData { id="r7",  leagueTitle="Lv.7 · Akasaka Executive Row",  tier="Platinum", clubName="Club Imperial",  bossName="Saeki",   specialty=AppealTrait.Beauty, skillRequirement=90, targetRevenue=350000,  winBonus=220000, bossUnlockFans=2550,
+                    new RivalLeagueData { id="r7",  leagueTitle="Lv.7 · Akasaka Executive Row",  tier="Platinum", clubName="Club Imperial",  bossName="Saeki",   specialty=AppealTrait.Beauty, skillRequirement=90, targetRevenue=350000,  winBonus=220000, bossUnlockFans=3200,
                         ladderClubs=new[]{ "Club Rosewood", "Club Onyx", "Club Regency", "Club Diplomatic" },
                         storyIntro="Politicians and corporate titans in Akasaka demand razor-sharp banter and impeccable table service. Saeki accepts no amateurs.",
                         storyVictory="Saeki bows to your professionalism. Akasaka falls in line as Aoyama's luxury quarter opens." },
-                    new RivalLeagueData { id="r8",  leagueTitle="Lv.8 · Aoyama Designer Quarter",tier="Platinum", clubName="Club Eclipse",   bossName="Ryota",   specialty=AppealTrait.Cute,   skillRequirement=93, targetRevenue=420000,  winBonus=275000, bossUnlockFans=3000,
+                    new RivalLeagueData { id="r8",  leagueTitle="Lv.8 · Aoyama Designer Quarter",tier="Platinum", clubName="Club Eclipse",   bossName="Ryota",   specialty=AppealTrait.Cute,   skillRequirement=93, targetRevenue=420000,  winBonus=275000, bossUnlockFans=3750,
                         ladderClubs=new[]{ "Club Ivory", "Club Opal", "Club Atelier", "Club Serenade" },
                         storyIntro="Boutique tastemakers and art patrons in Aoyama crave effortless warmth and polished charm from Ryota's Club Eclipse.",
                         storyVictory="Ryota applauds your hostesses' poise. Only the legendary Ginza districts stand between you and the Crown." },
-                    new RivalLeagueData { id="r9",  leagueTitle="Lv.9 · Ginza Chuo-Dori",        tier="Diamond",  clubName="Club Orion",     bossName="Daigo",   specialty=AppealTrait.Sexy,   skillRequirement=96, targetRevenue=490000,  winBonus=330000, bossUnlockFans=3450,
+                    new RivalLeagueData { id="r9",  leagueTitle="Lv.9 · Ginza Chuo-Dori",        tier="Diamond",  clubName="Club Orion",     bossName="Daigo",   specialty=AppealTrait.Sexy,   skillRequirement=96, targetRevenue=490000,  winBonus=330000, bossUnlockFans=4350,
                         ladderClubs=new[]{ "Club Aurelia", "Club Diamond", "Club Chateau", "Club Monarch" },
                         storyIntro="The storied heart of Tokyo luxury. Daigo's Club Orion guards the Grand Prix semi-finals with ruthless VIP standards.",
                         storyVictory="Daigo's empire crumbles under your record-breaking night! One final showdown remains at Ginza Sovereign Penthouse." },
-                    new RivalLeagueData { id="r10", leagueTitle="Lv.10 · Ginza Penthouse Final", tier="Legend",   clubName="Club Crescent",  bossName="Mizuno",  specialty=AppealTrait.Beauty, skillRequirement=99, targetRevenue=580000,  winBonus=420000, bossUnlockFans=3950,
+                    new RivalLeagueData { id="r10", leagueTitle="Lv.10 · Ginza Penthouse Final", tier="Legend",   clubName="Club Crescent",  bossName="Mizuno",  specialty=AppealTrait.Beauty, skillRequirement=99, targetRevenue=580000,  winBonus=420000, bossUnlockFans=5000,
                         ladderClubs=new[]{ "Club Zenith", "Club Majesty", "Club Crown", "Club Valhalla" },
                         storyIntro="The Grand Prix Final atop Ginza's skyline. Undefeated Mizuno and Club Crescent stand as the ultimate test of your cast.",
                         storyVictory="CHAMPION OF TOKYO! Mizuno crowns your club the undisputed King of Cabaret. Replay any Tokyo region anytime!" }
@@ -367,7 +367,7 @@ namespace CabaretClub.Core
         public void AdvanceAfterBossVictory(RivalLeagueData defeatedLeague)
         {
             if (leagues == null || defeatedLeague == null) return;
-            diamonds += 20;
+            diamonds += 25;
             if (clubNews != null)
                 clubNews.RemoveAll(n => n != null && n.id == $"boss_ready_{defeatedLeague.id}");
             int idx = leagues.FindIndex(l => l != null && l.id == defeatedLeague.id);
@@ -382,11 +382,17 @@ namespace CabaretClub.Core
                 AddNews($"mkt_unlock_{nextReg.id}", "MARKETING",
                     $"New Marketing Opportunities in {nextReg.leagueTitle}!",
                     $"Promote in {nextReg.leagueTitle} (TOKYO REGIONS) to boost fans toward {nextReg.clubName}.");
-                if (nextLevel == 7)
+                if (nextLevel == 2)
                 {
-                    AddNews("expand_8_booths", "CLUB",
-                        "Club Expanded to 8 Booths!",
-                        "Your floor now runs 8 active booths from Lv.7 onward!");
+                    AddNews("expand_6_booths", "CLUB UPGRADE",
+                        "Upgraded to a New Club Location!",
+                        "You have upgraded to a new 6-booth club location!");
+                }
+                else if (nextLevel == 8)
+                {
+                    AddNews("expand_8_booths", "CLUB UPGRADE",
+                        "Upgraded to a New Club Location!",
+                        "You have upgraded to a new 8-booth club location!");
                 }
 
                 string[] headlinerNames = { "Sakura", "Hinata", "Reiko", "Koharu", "Chika", "Kanae", "Mirai" };
@@ -753,7 +759,7 @@ namespace CabaretClub.Core
             if (paid != 0) PlayerPrefs.SetInt("Cabaret_PaidUnlocked", paid);
             PlayerPrefs.Save();
 
-            clubCash = 0; diamonds = 0; totalFans = 100; shiftsCompleted = 0; endlessWins = 0; bestShiftRecord = 0;
+            clubCash = 0; diamonds = 0; totalFans = 0; shiftsCompleted = 0; endlessWins = 0; bestShiftRecord = 0;
             selectedDistrictId = "r1";
             activeThemeId = "theme_classic";
             ownedThemeIds = new List<string> { "theme_classic" };
@@ -886,6 +892,26 @@ namespace CabaretClub.Core
             {
                 if (clubCash < yenCost) return false;
                 clubCash -= yenCost;
+                ownedCenterpieceIds.Add(cpId);
+                if (!activeCenterpieceIds.Contains(cpId))
+                    activeCenterpieceIds.Add(cpId);
+            }
+            else
+            {
+                if (activeCenterpieceIds.Contains(cpId)) activeCenterpieceIds.Remove(cpId);
+                else activeCenterpieceIds.Add(cpId);
+            }
+            SaveGame();
+            return true;
+        }
+
+        public bool BuyOrToggleCenterpieceWithDiamonds(string cpId, int diamondCost)
+        {
+            if (string.IsNullOrEmpty(cpId)) return false;
+            if (!ownedCenterpieceIds.Contains(cpId))
+            {
+                if (diamonds < diamondCost) return false;
+                diamonds -= diamondCost;
                 ownedCenterpieceIds.Add(cpId);
                 if (!activeCenterpieceIds.Contains(cpId))
                     activeCenterpieceIds.Add(cpId);
@@ -1105,11 +1131,17 @@ namespace CabaretClub.Core
             AddNews($"qa_jump_lv{targetIdx + 1}", "LEVEL",
                 $"[QA] Jumped to Lv.{targetIdx + 1}: {leagues[targetIdx].leagueTitle}",
                 $"Regions 1–{targetIdx} marked defeated; Rank #2 reached for Boss Battle testing.");
-            if (targetIdx >= 6)
+            if (targetIdx >= 7)
             {
-                AddNews("expand_8_booths", "CLUB",
-                    "Club Expanded to 8 Booths!",
-                    "Your floor now permanently runs 8 active booths across all levels!");
+                AddNews("expand_8_booths", "CLUB UPGRADE",
+                    "Upgraded to a New Club Location!",
+                    "You have upgraded to a new 8-booth club location!");
+            }
+            else if (targetIdx >= 1)
+            {
+                AddNews("expand_6_booths", "CLUB UPGRADE",
+                    "Upgraded to a New Club Location!",
+                    "You have upgraded to a new 6-booth club location!");
             }
             SaveGame();
         }

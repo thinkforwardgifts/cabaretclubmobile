@@ -23,25 +23,28 @@ namespace CabaretClub.UI
 
         private readonly (string title, string body)[] pages =
         {
-            ("Cabaret Club: Management Hub",
-             "<b>1. PRE-SHIFT:</b> Inspect your hostesses' <b>HP</b>, <b>Banter / Energy / Romance / Service</b> bars, and <b>Looks</b> ratings, and rest tired girls.\n\n" +
-             "<b>2. TARGET AREA & OPEN:</b> Pick a target district to grow your Fanbase, then click <b>OPEN FOR BUSINESS</b> to launch a 3-minute shift.\n\n" +
-             "<b>3. STYLING SUITE & RIVAL BATTLES:</b> Customize Headliner hostesses in 3D Dress-Up and challenge all 10 Rival Leagues!"),
+            ("1. Hub Menu & Club Prep",
+             "<b>• FLOOR LINEUP:</b> Assign up to 8 hostesses, drag to reorder, inspect stats, or spend Diamonds for <b>Spa Refresh (5 ◆)</b> & Headliner <b>Lv+1</b>.\n" +
+             "<b>• TOKYO REGIONS:</b> Invest in <b>Partner Businesses</b> to grow Fans and unlock the region's Boss Battle at Rank #2.\n" +
+             "<b>• BAR & UPGRADES:</b> Stock Liquor & Cigars for high-spending guests, and buy <b>Centerpieces (¥)</b> or <b>Themes (◆)</b>."),
 
-            ("Cabaret Club: Matching, Drag & Zoom",
-             "<b>DRAG OR TAP TO SEAT:</b> Drag any hostess from the left <b>Standby</b> column directly onto a booth (or tap her, then tap a booth). Drag a seated hostess back to Standby anytime to let her rest!\n\n" +
-             "<b>MATCH PREVIEW & CAMERA:</b> Preview match rings (<b>Gold Double Ring / Emerald Ring / Amber Dashed Ring / Coral Broken Ring</b>) before dropping. Pinch or scroll to zoom, drag empty floor to pan, and double-tap to reset!"),
+            ("2. Floor Matching & Camera",
+             "<b>• SEAT HOSTESSES:</b> Drag a hostess from the left <b>Standby</b> list onto any booth (or tap her, then tap a booth). Dragging back to Standby cancels or rests her.\n" +
+             "<b>• LOOK & SERVICE MATCH:</b> Check each guest's preferred Look (<b>Bold / Elegant / Sweet / Playful</b>) and Service trait (<b>Banter / Energy / Romance / Service</b>) — match rings preview compatibility before you drop!\n" +
+             "<b>• CAMERA:</b> Pinch or scroll to zoom, drag empty floor to pan, and double-tap to reset."),
 
-            ("Cabaret Club: Hand Signals & Help",
-             "<b>HELP PLEASE!:</b> When a booth flashes <b>Help please!</b> with a countdown, tap the booth immediately to answer her hand signal:\n\n" +
-             "• <b>Guest Glass / Lady's Glass / Ice / Ashtray / Menu / Towel</b>\n" +
-             "• Correct service boosts guest mood, extends spending, and recovers the hostess's HP!\n" +
-             "• Serve Champagne & Cigars from your Bar to maximize Mega-Rich tips."),
+            ("3. Hand Signals & Showtime",
+             "<b>• HAND SIGNALS:</b> When a booth flashes <b>Help please!</b>, tap it before the timer expires and pick the right item (<b>Guest Glass / Lady's Glass / Ice / Ashtray / Menu / Towel</b>) to boost mood and Showtime charge.\n" +
+             "<b>• SHOWTIME (TOP-RIGHT):</b> Once the gauge hits <b>Lv.1 (33%)</b> or higher, tap <b>SHOWTIME!</b> to boost table spending, pause stamina drain, heal tables (Lv.2+), and shield booths from Boss attacks!"),
 
-            ("Cabaret Club: Champagne Time & Rivals",
-             "<b>CHAMPAGNE GAUGE (Lv.1 / Lv.2 / Lv.3):</b> Happy guests fill your gold Champagne Time Gauge at the bottom-right.\n\n" +
-             "<b>CHAMPAGNE TIME:</b> Tap <b>CHAMPAGNE!</b> to uncork VIP bottles, boost spending, restore hostess HP, and shield tables from Boss kick-out attacks! Higher levels affect more tables.\n\n" +
-             "<b>RIVAL BATTLES:</b> Out-earn rival clubs before time runs out to conquer their district and unlock new Headliner hostesses!")
+            ("4. Fatigue, Leveling & Dates",
+             "<b>• 2-SHIFT FATIGUE:</b> Working drains stamina at a steady rate—every girl can work <b>2 full 3-minute shifts</b> before needing a shift off on the bench (or a quick <b>Spa Refresh</b>).\n" +
+             "<b>• LEVELING (LV. 1–30):</b> Working shifts & earning sales grants XP to raise Max HP and <b>Service Stats</b>.\n" +
+             "<b>• SPECIAL TRAINING DATES:</b> Headliners unlock Dates at <b>Lv.1, Lv.10, and Lv.15</b>. Your 4 dialogue choices train their <b>Look Stats</b> + XP (and can be replayed with ◆)!"),
+
+            ("5. Boss Battles & Diamonds",
+             "<b>• BOSS BATTLES:</b> Reach Rank #2 in a Tokyo Region to challenge its Rival Club! Out-earn them before time runs out to win Yen bonuses, <b>+25 ◆</b>, Storyline Cutscenes, and expand your club (4 → 6 → 8 booths).\n" +
+             "<b>• DIAMONDS (◆):</b> Earn Diamonds from Boss Victories & Dates—or grab packs in the Store—for <b>Club Themes</b>, <b>Spa Refresh</b>, <b>Date Replay</b>, and progressive Headliner <b>Lv+1</b> boosts.")
         };
 
         private void Awake()

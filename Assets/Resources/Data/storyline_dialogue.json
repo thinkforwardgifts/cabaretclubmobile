@@ -167,7 +167,7 @@
           "jaText": "過去の人にしては偉そうなことを言うね！1回のシフトで勝負だ。俺のフロア対お前のフロア。負けた方が消えるぞ！"
         }
       ],
-      "videoFile": "Cutscene_014.mp4"
+      "videoFile": "Cutscene_015.mp4"
     },
     {
       "shot": 7,
@@ -179,7 +179,7 @@
           "jaText": "いいね。今夜はどっちのブースが満席になるか見てみよう。"
         }
       ],
-      "videoFile": "Cutscene_015.mp4"
+      "videoFile": "Cutscene_016.mp4"
     },
     {
       "shot": 8,
@@ -244,7 +244,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_021.mp4"
+      "videoFile": "Cutscene_020.mp4"
     }
   ],
   "4": [
@@ -258,12 +258,12 @@
           "jaText": "葛飾—騒がしく、派手で、クラブネオンが支配する街。"
         }
       ],
-      "videoFile": "Cutscene_022.mp4"
+      "videoFile": "Cutscene_021.mp4"
     },
     {
       "shot": 2,
       "lines": [],
-      "videoFile": "Cutscene_023.mp4"
+      "videoFile": "Cutscene_022.mp4"
     },
     {
       "shot": 3,
@@ -275,7 +275,7 @@
           "jaText": "クロサワさん、これはあなたの手に負えないことです！葛飾が求めているのはエネルギーであって、眠そうな銀座の作法ではありません。"
         }
       ],
-      "videoFile": "Cutscene_024.mp4"
+      "videoFile": "Cutscene_023.mp4"
     },
     {
       "shot": 4,
@@ -287,7 +287,7 @@
           "jaText": "私のトップモデルでさえ、あなたの小さなラウンジを救うことはできません。"
         }
       ],
-      "videoFile": "Cutscene_025.mp4"
+      "videoFile": "Cutscene_024.mp4"
     },
     {
       "shot": 5,
@@ -299,7 +299,7 @@
           "jaText": "あなたはサクラの才能を安っぽい見世物に使っています。今夜、彼女の契約を賭けなさい。"
         }
       ],
-      "videoFile": "Cutscene_026.mp4"
+      "videoFile": "Cutscene_025.mp4"
     },
     {
       "shot": 6,
@@ -311,7 +311,7 @@
           "jaText": "ハハハ、度胸があるね！今夜、俺のフロアの売り上げを上回れば、彼女は解放される！"
         }
       ],
-      "videoFile": "Cutscene_027.mp4"
+      "videoFile": "Cutscene_026.mp4"
     },
     {
       "shot": 7,
@@ -322,7 +322,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_028.mp4"
+      "videoFile": "Cutscene_026.mp4"
     }
   ],
   "5": [
@@ -336,12 +336,12 @@
           "jaText": "まさか…私の常連客が私の店を素通りして、あなたの店に入ったの？！"
         }
       ],
-      "videoFile": "Cutscene_029.mp4"
+      "videoFile": "Cutscene_027.mp4"
     },
     {
       "shot": 2,
       "lines": [],
-      "videoFile": "Cutscene_030.mp4"
+      "videoFile": "Cutscene_028.mp4"
     },
     {
       "shot": 3,
@@ -353,7 +353,7 @@
           "jaText": "黒沢蓮司が戻ってきたという噂を聞きました。銀座のネオンを離れたことを後悔させないでください。あなたのフロアに配属してください。"
         }
       ],
-      "videoFile": "Cutscene_031.mp4"
+      "videoFile": "Cutscene_029.mp4"
     },
     {
       "shot": 4,
@@ -365,7 +365,7 @@
           "jaText": "サクラ、ラインナップへようこそ。"
         }
       ],
-      "videoFile": "Cutscene_032.mp4"
+      "videoFile": "Cutscene_030.mp4"
     },
     {
       "shot": 5,
@@ -376,7 +376,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_033.mp4"
+      "videoFile": "Cutscene_030.mp4"
     }
   ],
   "6": [
@@ -390,7 +390,7 @@
           "jaText": "上野。絶え間なく賑わう市場と、朝夕のラッシュが続く街。"
         }
       ],
-      "videoFile": "Cutscene_034.mp4"
+      "videoFile": "Cutscene_031.mp4"
     },
     {
       "shot": 2,
@@ -402,7 +402,7 @@
           "jaText": "もっと速く！ドアにもう2つのグループがいる！"
         }
       ],
-      "videoFile": "Cutscene_035.mp4"
+      "videoFile": "Cutscene_032.mp4"
     },
     {
       "shot": 3,
@@ -414,7 +414,7 @@
           "jaText": "おいおい、マネージャー！クロキさんがピーク時にダブルウェーブのラッシュを送ってきてるぞ！"
         }
       ],
-      "videoFile": "Cutscene_036.mp4"
+      "videoFile": "Cutscene_033.mp4"
     },
     {
       "shot": 4,
@@ -426,7 +426,7 @@
           "jaText": "上野はのんびりしたクラブを食い尽くすんだ、黒澤！市場の男20人が一度に襲いかかれば、君のきれいなメンバーは崩壊するぞ！"
         }
       ],
-      "videoFile": "Cutscene_037.mp4"
+      "videoFile": "Cutscene_034.mp4"
     },
     {
       "shot": 5,
@@ -438,7 +438,7 @@
           "jaText": "次に、訓練を受けたフロアが混雑時にどのように対応するかをご覧ください。"
         }
       ],
-      "videoFile": "Cutscene_038.mp4"
+      "videoFile": "Cutscene_035.mp4"
     },
     {
       "shot": 6,
@@ -450,7 +450,7 @@
           "jaText": "いいでしょう！アメ横の混雑を、テーブルを失わずに乗り切ってください。できるならですが！"
         }
       ],
-      "videoFile": "Cutscene_039.mp4"
+      "videoFile": "Cutscene_036.mp4"
     },
     {
       "shot": 7,
@@ -461,7 +461,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_040.mp4"
+      "videoFile": "Cutscene_036.mp4"
     }
   ],
   "7": [
@@ -474,7 +474,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_041.mp4"
+      "videoFile": "Cutscene_037.mp4"
     },
     {
       "shot": 2,
@@ -486,7 +486,7 @@
           "jaText": "なんてこった...空のグラスも、怒って帰る人も一人もいない。本当に厳しく管理しているんですね。"
         }
       ],
-      "videoFile": "Cutscene_042.mp4"
+      "videoFile": "Cutscene_038.mp4"
     },
     {
       "shot": 3,
@@ -498,7 +498,7 @@
           "jaText": "ねえ、マネージャー！あのローテーションはめちゃくちゃスムーズだったよ！パーティーのテーブルに、本物の大阪の盛り上がりをお届けしましょうか？"
         }
       ],
-      "videoFile": "Cutscene_043.mp4"
+      "videoFile": "Cutscene_039.mp4"
     },
     {
       "shot": 4,
@@ -510,7 +510,7 @@
           "jaText": "ようこそ、ヒナタ。盛り上げてね。"
         }
       ],
-      "videoFile": "Cutscene_044.mp4"
+      "videoFile": "Cutscene_040.mp4"
     },
     {
       "shot": 5,
@@ -521,7 +521,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_045.mp4"
+      "videoFile": "Cutscene_040.mp4"
     }
   ],
   "8": [
@@ -535,12 +535,12 @@
           "jaText": "浅草—昔ながらの伝統が注がれる一杯一杯を吟味する街。"
         }
       ],
-      "videoFile": "Cutscene_046.mp4"
+      "videoFile": "Cutscene_041.mp4"
     },
     {
       "shot": 2,
       "lines": [],
-      "videoFile": "Cutscene_047.mp4"
+      "videoFile": "Cutscene_042.mp4"
     },
     {
       "shot": 3,
@@ -552,7 +552,7 @@
           "jaText": "浅草は遊び場じゃないんだよ、黒澤さん。私たちのお客さまは、30年前のマナーを覚えています。"
         }
       ],
-      "videoFile": "Cutscene_048.mp4"
+      "videoFile": "Cutscene_043.mp4"
     },
     {
       "shot": 4,
@@ -564,7 +564,7 @@
           "jaText": "マネージャー、あなたのフロアに真の規律があることを示してください。そうすれば、私の時間を割く価値のある人のために注ぐかもしれません。"
         }
       ],
-      "videoFile": "Cutscene_049.mp4"
+      "videoFile": "Cutscene_044.mp4"
     },
     {
       "shot": 5,
@@ -576,7 +576,7 @@
           "jaText": "おもてなしはコスチュームじゃないのよ、ハルト。私のキャストがゲスト一人ひとりをどのように接客しているか、見に来てください。"
         }
       ],
-      "videoFile": "Cutscene_050.mp4"
+      "videoFile": "Cutscene_045.mp4"
     },
     {
       "shot": 6,
@@ -588,7 +588,7 @@
           "jaText": "わかりました。浅草の長老たちに決めてもらいましょう。"
         }
       ],
-      "videoFile": "Cutscene_051.mp4"
+      "videoFile": "Cutscene_045.mp4"
     },
     {
       "shot": 7,
@@ -599,7 +599,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_052.mp4"
+      "videoFile": "Cutscene_045.mp4"
     }
   ],
   "9": [
@@ -613,7 +613,7 @@
           "jaText": "ふぅ…完璧なペース配分だ。年配の方々でさえ、ラストコールを過ぎても残っていた。"
         }
       ],
-      "videoFile": "Cutscene_053.mp4"
+      "videoFile": "Cutscene_046.mp4"
     },
     {
       "shot": 2,
@@ -625,7 +625,7 @@
           "jaText": "感心したわ。あなたは実際にバックオフィスに隠れるのではなく、キャストを守るのね。"
         }
       ],
-      "videoFile": "Cutscene_054.mp4"
+      "videoFile": "Cutscene_047.mp4"
     },
     {
       "shot": 3,
@@ -637,7 +637,7 @@
           "jaText": "マネージャー、私のヴィンテージワインのために棚を空けておいてください。私も一緒に行きます。"
         }
       ],
-      "videoFile": "Cutscene_055.mp4"
+      "videoFile": "Cutscene_048.mp4"
     },
     {
       "shot": 4,
@@ -649,7 +649,7 @@
           "jaText": "一番上の棚はレイコさんのものよ。"
         }
       ],
-      "videoFile": "Cutscene_056.mp4"
+      "videoFile": "Cutscene_049.mp4"
     },
     {
       "shot": 5,
@@ -660,7 +660,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_057.mp4"
+      "videoFile": "Cutscene_050.mp4"
     }
   ],
   "10": [
@@ -674,7 +674,7 @@
           "jaText": "池袋—人の入れ替わりが激しく、明るい光が照らし、休む暇がない街。"
         }
       ],
-      "videoFile": "Cutscene_058.mp4"
+      "videoFile": "Cutscene_051.mp4"
     },
     {
       "shot": 2,
@@ -686,7 +686,7 @@
           "jaText": "コハルさん、フロアに戻ってください。お客様がお待ちです。"
         }
       ],
-      "videoFile": "Cutscene_059.mp4"
+      "videoFile": "Cutscene_052.mp4"
     },
     {
       "shot": 3,
@@ -698,12 +698,12 @@
           "jaText": "池袋は量勝負なんだよ、おっさん！シフトをこなして、お金を受け取り、脱落した人を交代させるんだ！"
         }
       ],
-      "videoFile": "Cutscene_060.mp4"
+      "videoFile": "Cutscene_053.mp4"
     },
     {
       "shot": 4,
       "lines": [],
-      "videoFile": "Cutscene_061.mp4"
+      "videoFile": "Cutscene_054.mp4"
     },
     {
       "shot": 5,
@@ -715,7 +715,7 @@
           "jaText": "スター選手を燃え尽きさせてしまえば、何も残らない。本物のチームがあなたよりも多く稼ぐ様子をご覧ください。"
         }
       ],
-      "videoFile": "Cutscene_062.mp4"
+      "videoFile": "Cutscene_055.mp4"
     },
     {
       "shot": 6,
@@ -727,7 +727,7 @@
           "jaText": "池袋の波にさらされても、あなたのスタミナが持つか見てみましょう！"
         }
       ],
-      "videoFile": "Cutscene_063.mp4"
+      "videoFile": "Cutscene_056.mp4"
     },
     {
       "shot": 7,
@@ -738,7 +738,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_064.mp4"
+      "videoFile": "Cutscene_056.mp4"
     }
   ],
   "11": [
@@ -752,12 +752,12 @@
           "jaText": "ありえない！シフトの半分で私の記録を破ったのか？！"
         }
       ],
-      "videoFile": "Cutscene_065.mp4"
+      "videoFile": "Cutscene_057.mp4"
     },
     {
       "shot": 2,
       "lines": [],
-      "videoFile": "Cutscene_066.mp4"
+      "videoFile": "Cutscene_058.mp4"
     },
     {
       "shot": 3,
@@ -769,7 +769,7 @@
           "jaText": "マネージャー！あなたはメンバーに休憩を与えながらも、勝利を収めました！ぜひ参加させてください。あなたのステージで誰よりも輝きます！"
         }
       ],
-      "videoFile": "Cutscene_067.mp4"
+      "videoFile": "Cutscene_059.mp4"
     },
     {
       "shot": 4,
@@ -781,7 +781,7 @@
           "jaText": "まずは一息ついてください、スター。ステージはあなたのものです。"
         }
       ],
-      "videoFile": "Cutscene_068.mp4"
+      "videoFile": "Cutscene_060.mp4"
     },
     {
       "shot": 5,
@@ -792,7 +792,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_069.mp4"
+      "videoFile": "Cutscene_060.mp4"
     }
   ],
   "12": [
@@ -806,12 +806,12 @@
           "jaText": "渋谷。一瞬の隙にトレンドセッターは姿を消します。"
         }
       ],
-      "videoFile": "Cutscene_070.mp4"
+      "videoFile": "Cutscene_061.mp4"
     },
     {
       "shot": 2,
       "lines": [],
-      "videoFile": "Cutscene_071.mp4"
+      "videoFile": "Cutscene_062.mp4"
     },
     {
       "shot": 3,
@@ -823,7 +823,7 @@
           "jaText": "クロサワさん、渋谷の観客は飽きると10秒で立ち去りますよ。君のカムバックはここで終わりだ。"
         }
       ],
-      "videoFile": "Cutscene_072.mp4"
+      "videoFile": "Cutscene_063.mp4"
     },
     {
       "shot": 4,
@@ -835,7 +835,7 @@
           "jaText": "マネージャー、今夜あなたの数字を見せてください。データは嘘をつきません。"
         }
       ],
-      "videoFile": "Cutscene_073.mp4"
+      "videoFile": "Cutscene_064.mp4"
     },
     {
       "shot": 5,
@@ -847,7 +847,7 @@
           "jaText": "それなら今夜は帳簿を開いておいてね、チカ。記録するものがたくさんあるわよ。"
         }
       ],
-      "videoFile": "Cutscene_074.mp4"
+      "videoFile": "Cutscene_064.mp4"
     },
     {
       "shot": 6,
@@ -859,7 +859,7 @@
           "jaText": "かわいいね。どれだけ早く沈むか見てみよう。"
         }
       ],
-      "videoFile": "Cutscene_075.mp4"
+      "videoFile": "Cutscene_064.mp4"
     },
     {
       "shot": 7,
@@ -870,7 +870,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_076.mp4"
+      "videoFile": "Cutscene_064.mp4"
     }
   ],
   "13": [
@@ -884,7 +884,7 @@
           "jaText": "待って、チカ、どこへ行くの？！"
         }
       ],
-      "videoFile": "Cutscene_077.mp4"
+      "videoFile": "Cutscene_065.mp4"
     },
     {
       "shot": 2,
@@ -896,7 +896,7 @@
           "jaText": "クラブ・ミラージュの利益率は急落し、あなたにはバックアッププランがありません。"
         }
       ],
-      "videoFile": "Cutscene_078.mp4"
+      "videoFile": "Cutscene_066.mp4"
     },
     {
       "shot": 3,
@@ -908,7 +908,7 @@
           "jaText": "私のVIP連絡先帳簿。あなたは東京で唯一、場の空気を正しく読むことができるマネージャーです。次は新宿を狙いましょう。"
         }
       ],
-      "videoFile": "Cutscene_079.mp4"
+      "videoFile": "Cutscene_067.mp4"
     },
     {
       "shot": 4,
@@ -920,7 +920,7 @@
           "jaText": "6つの結界を突破した。次はミズノの裏庭に入る。"
         }
       ],
-      "videoFile": "Cutscene_080.mp4"
+      "videoFile": "Cutscene_068.mp4"
     },
     {
       "shot": 5,
@@ -931,7 +931,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_081.mp4"
+      "videoFile": "Cutscene_069.mp4"
     }
   ],
   "14": [
@@ -945,7 +945,7 @@
           "jaText": "新宿。歌舞伎町に入ると、また水野さんの監視対象になります。"
         }
       ],
-      "videoFile": "Cutscene_082.mp4"
+      "videoFile": "Cutscene_072.mp4"
     },
     {
       "shot": 2,
@@ -957,12 +957,12 @@
           "jaText": "わかりました、水野会長。彼は歌舞伎町をそのままにしておくつもりはないでしょう。"
         }
       ],
-      "videoFile": "Cutscene_083.mp4"
+      "videoFile": "Cutscene_073.mp4"
     },
     {
       "shot": 3,
       "lines": [],
-      "videoFile": "Cutscene_084.mp4"
+      "videoFile": "Cutscene_074.mp4"
     },
     {
       "shot": 4,
@@ -974,7 +974,7 @@
           "jaText": "銀座から水野さんが伝言を送ってきた。その放浪者を歌舞伎町に入らせるなと。クロサワ、こんなに高いところまで登ってくるべきじゃなかったんだ。"
         }
       ],
-      "videoFile": "Cutscene_085.mp4"
+      "videoFile": "Cutscene_075.mp4"
     },
     {
       "shot": 5,
@@ -986,7 +986,7 @@
           "jaText": "ミズノさんに、もう走らないと伝えてください。"
         }
       ],
-      "videoFile": "Cutscene_086.mp4"
+      "videoFile": "Cutscene_076.mp4"
     },
     {
       "shot": 6,
@@ -998,7 +998,7 @@
           "jaText": "その後、新宿の深夜のピークを乗り切ってください。"
         }
       ],
-      "videoFile": "Cutscene_087.mp4"
+      "videoFile": "Cutscene_077.mp4"
     },
     {
       "shot": 7,
@@ -1009,7 +1009,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_088.mp4"
+      "videoFile": "Cutscene_077.mp4"
     }
   ],
   "15": [
@@ -1023,7 +1023,7 @@
           "jaText": "彼は銀座に向かっています...ミズノさんはもうこれを無視しません。"
         }
       ],
-      "videoFile": "Cutscene_089.mp4"
+      "videoFile": "Cutscene_078.mp4"
     },
     {
       "shot": 2,
@@ -1035,7 +1035,7 @@
           "jaText": "ありがとうございます、マネージャー。サエキは数か月間、私の家族の借金を盾に私を脅していました。"
         }
       ],
-      "videoFile": "Cutscene_090.mp4"
+      "videoFile": "Cutscene_079.mp4"
     },
     {
       "shot": 3,
@@ -1047,7 +1047,7 @@
           "jaText": "あなたのラウンジに、少しの優雅さと私のバイオリンをお届けします。"
         }
       ],
-      "videoFile": "Cutscene_091.mp4"
+      "videoFile": "Cutscene_080.mp4"
     },
     {
       "shot": 4,
@@ -1059,7 +1059,7 @@
           "jaText": "光栄です、カナエさん。"
         }
       ],
-      "videoFile": "Cutscene_092.mp4"
+      "videoFile": "Cutscene_081.mp4"
     },
     {
       "shot": 5,
@@ -1070,7 +1070,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_093.mp4"
+      "videoFile": "Cutscene_081.mp4"
     }
   ],
   "16": [
@@ -1084,12 +1084,12 @@
           "jaText": "六本木—テック業界の大金がシャンパンタワー1つで消えてしまう場所。"
         }
       ],
-      "videoFile": "Cutscene_094.mp4"
+      "videoFile": "Cutscene_082.mp4"
     },
     {
       "shot": 2,
       "lines": [],
-      "videoFile": "Cutscene_095.mp4"
+      "videoFile": "Cutscene_083.mp4"
     },
     {
       "shot": 3,
@@ -1101,12 +1101,12 @@
           "jaText": "六本木は派手さが命だよ、黒沢くん！北千住の男が、うちのかき氷を買えるのか？！"
         }
       ],
-      "videoFile": "Cutscene_096.mp4"
+      "videoFile": "Cutscene_084.mp4"
     },
     {
       "shot": 4,
       "lines": [],
-      "videoFile": "Cutscene_097.mp4"
+      "videoFile": "Cutscene_085.mp4"
     },
     {
       "shot": 5,
@@ -1118,7 +1118,7 @@
           "jaText": "何本か栓を抜いて、確かめてみようじゃないか、亮太。"
         }
       ],
-      "videoFile": "Cutscene_098.mp4"
+      "videoFile": "Cutscene_086.mp4"
     },
     {
       "shot": 6,
@@ -1130,7 +1130,7 @@
           "jaText": "さあ、始めましょう！今夜はハイローラーのルールです！"
         }
       ],
-      "videoFile": "Cutscene_099.mp4"
+      "videoFile": "Cutscene_087.mp4"
     },
     {
       "shot": 7,
@@ -1141,7 +1141,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_100.mp4"
+      "videoFile": "Cutscene_087.mp4"
     }
   ],
   "17": [
@@ -1155,7 +1155,7 @@
           "jaText": "彼らは彼のクラブのセラー全体を買い取ったんですか？！"
         }
       ],
-      "videoFile": "Cutscene_101.mp4"
+      "videoFile": "Cutscene_088.mp4"
     },
     {
       "shot": 2,
@@ -1167,7 +1167,7 @@
           "jaText": "さて、あのショータイムは伝説的でした。亮太は2019年に取り残されています。"
         }
       ],
-      "videoFile": "Cutscene_102.mp4"
+      "videoFile": "Cutscene_089.mp4"
     },
     {
       "shot": 3,
@@ -1179,7 +1179,7 @@
           "jaText": "あなたは実際に斬新なものを作り上げています。マネージャー、六本木をトレンドにする準備はできましたか？"
         }
       ],
-      "videoFile": "Cutscene_103.mp4"
+      "videoFile": "Cutscene_090.mp4"
     },
     {
       "shot": 4,
@@ -1191,7 +1191,7 @@
           "jaText": "残るは2つの区だけよ、ミライ。赤坂を勝ち取りましょう。"
         }
       ],
-      "videoFile": "Cutscene_104.mp4"
+      "videoFile": "Cutscene_091.mp4"
     },
     {
       "shot": 5,
@@ -1202,7 +1202,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_105.mp4"
+      "videoFile": "Cutscene_091.mp4"
     }
   ],
   "18": [
@@ -1216,12 +1216,12 @@
           "jaText": "銀座の入り口であり、5年前にあなたを囲んでいた場所である赤坂。"
         }
       ],
-      "videoFile": "Cutscene_106.mp4"
+      "videoFile": "Cutscene_092.mp4"
     },
     {
       "shot": 2,
       "lines": [],
-      "videoFile": "Cutscene_107.mp4"
+      "videoFile": "Cutscene_093.mp4"
     },
     {
       "shot": 3,
@@ -1233,7 +1233,7 @@
           "jaText": "ミズノが5年前にその帳簿を偽造するのを見たんだ、クロサワ。"
         }
       ],
-      "videoFile": "Cutscene_108.mp4"
+      "videoFile": "Cutscene_094.mp4"
     },
     {
       "shot": 4,
@@ -1245,7 +1245,7 @@
           "jaText": "これらがまさに、名簿に名前が載っていた男性たちです。今夜、赤坂のエリートを満足させれば、銀座への扉が開きます。"
         }
       ],
-      "videoFile": "Cutscene_109.mp4"
+      "videoFile": "Cutscene_095.mp4"
     },
     {
       "shot": 5,
@@ -1257,7 +1257,7 @@
           "jaText": "5年前、私は彼らを裏切らなかったし、今夜も彼らを失望させません。"
         }
       ],
-      "videoFile": "Cutscene_110.mp4"
+      "videoFile": "Cutscene_096.mp4"
     },
     {
       "shot": 6,
@@ -1269,7 +1269,7 @@
           "jaText": "では、見せてあげてください。"
         }
       ],
-      "videoFile": "Cutscene_111.mp4"
+      "videoFile": "Cutscene_097.mp4"
     },
     {
       "shot": 7,
@@ -1280,7 +1280,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_112.mp4"
+      "videoFile": "Cutscene_097.mp4"
     }
   ],
   "19": [
@@ -1294,7 +1294,7 @@
           "jaText": "VIPの皆さんが全員、あなたの名前を挙げていました。"
         }
       ],
-      "videoFile": "Cutscene_113.mp4"
+      "videoFile": "Cutscene_098.mp4"
     },
     {
       "shot": 2,
@@ -1306,7 +1306,7 @@
           "jaText": "ミズノの嘘はもう終わりだ、レンジ。銀座を取り戻しに行け。"
         }
       ],
-      "videoFile": "Cutscene_114.mp4"
+      "videoFile": "Cutscene_099.mp4"
     },
     {
       "shot": 3,
@@ -1318,7 +1318,7 @@
           "jaText": "待っててね、ミズノ。帰るよ。"
         }
       ],
-      "videoFile": "Cutscene_115.mp4"
+      "videoFile": "Cutscene_102.mp4"
     },
     {
       "shot": 4,
@@ -1329,7 +1329,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_116.mp4"
+      "videoFile": "Cutscene_102.mp4"
     }
   ],
   "20": [
@@ -1343,12 +1343,12 @@
           "jaText": "銀座。崩壊から5年後—最後の夜が始まる。"
         }
       ],
-      "videoFile": "Cutscene_117.mp4"
+      "videoFile": "Cutscene_100.mp4"
     },
     {
       "shot": 2,
       "lines": [],
-      "videoFile": "Cutscene_118.mp4"
+      "videoFile": "Cutscene_103.mp4"
     },
     {
       "shot": 3,
@@ -1360,7 +1360,7 @@
           "jaText": "足立からここまで這って戻ってきたのに、また俺のシャンデリアの下で負けるのか、廉士？"
         }
       ],
-      "videoFile": "Cutscene_119.mp4"
+      "videoFile": "Cutscene_101.mp4"
     },
     {
       "shot": 4,
@@ -1372,7 +1372,7 @@
           "jaText": "マネージャーは家がなければ何者でもない。"
         }
       ],
-      "videoFile": "Cutscene_120.mp4"
+      "videoFile": "Cutscene_104.mp4"
     },
     {
       "shot": 5,
@@ -1384,7 +1384,7 @@
           "jaText": "お前はビジネスを理解していなかったんだ、ミズノ。"
         }
       ],
-      "videoFile": "Cutscene_121.mp4"
+      "videoFile": "Cutscene_105.mp4"
     },
     {
       "shot": 6,
@@ -1396,7 +1396,7 @@
           "jaText": "家とはシャンデリアのことではなく、私のそばにいるキャストのことです。"
         }
       ],
-      "videoFile": "Cutscene_122.mp4"
+      "videoFile": "Cutscene_105.mp4"
     },
     {
       "shot": 7,
@@ -1408,7 +1408,7 @@
           "jaText": "決着をつけよう。"
         }
       ],
-      "videoFile": "Cutscene_123.mp4"
+      "videoFile": "Cutscene_106.mp4"
     },
     {
       "shot": 8,
@@ -1419,7 +1419,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_124.mp4"
+      "videoFile": "Cutscene_107.mp4"
     }
   ],
   "21": [
@@ -1432,7 +1432,7 @@
           "voiceFile": ""
         }
       ],
-      "videoFile": "Cutscene_125.mp4"
+      "videoFile": "Cutscene_108.mp4"
     },
     {
       "shot": 2,
@@ -1444,7 +1444,7 @@
           "jaText": "ありえない…私の銀座の常連客さえもあなたに頭を下げた…"
         }
       ],
-      "videoFile": "Cutscene_126.mp4"
+      "videoFile": "Cutscene_109.mp4"
     },
     {
       "shot": 3,
@@ -1456,7 +1456,7 @@
           "jaText": "やったね、店長。北千住のボロボロのブース3台から、銀座のトップまで。"
         }
       ],
-      "videoFile": "Cutscene_127.mp4"
+      "videoFile": "Cutscene_110.mp4"
     },
     {
       "shot": 4,
@@ -1468,7 +1468,7 @@
           "jaText": "いいえ、まだ始まったばかりです。みなさん、乾杯しましょう。"
         }
       ],
-      "videoFile": "Cutscene_128.mp4"
+      "videoFile": "Cutscene_111.mp4"
     },
     {
       "shot": 5,
@@ -1480,7 +1480,7 @@
           "jaText": "今夜は私たちの夜！"
         }
       ],
-      "videoFile": "Cutscene_129.mp4"
+      "videoFile": "Cutscene_112.mp4"
     },
     {
       "shot": 6,
@@ -1492,7 +1492,7 @@
           "jaText": "キャバレーの王 — 東京を征服！"
         }
       ],
-      "videoFile": "Cutscene_130.mp4"
+      "videoFile": "Cutscene_113.mp4"
     }
   ]
 }

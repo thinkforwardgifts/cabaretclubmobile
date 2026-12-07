@@ -88,8 +88,9 @@ namespace CabaretClub.Floor
             int laneSlot = Mathf.Abs(boothTransform.GetSiblingIndex()) % 3;
             float bannisterZ = 0.74f + (laneSlot - 1) * 0.08f; // Directly behind RowDividerWood (z=0.40, top=0.92m -> hides feet!)
             bool isRightWingBooth = boothTransform.position.x > 8.0f;
-            float startX = isRightWingBooth ? (boothTransform.position.x + 2.95f) : (7.85f + laneSlot * 0.40f);
-            float stopX  = isRightWingBooth ? (boothTransform.position.x + 0.85f) : (5.55f + laneSlot * 0.22f);
+            bool hasBlenderRoom = GameObject.Find("ClubRoom_BlenderV2") != null;
+            float startX = isRightWingBooth ? (boothTransform.position.x + 2.95f) : (hasBlenderRoom ? (5.65f + laneSlot * 0.15f) : (7.85f + laneSlot * 0.40f));
+            float stopX  = isRightWingBooth ? (boothTransform.position.x + 0.85f) : (hasBlenderRoom ? (4.65f + laneSlot * 0.15f) : (5.55f + laneSlot * 0.22f));
 
             walkSpeed = 2.45f + (laneSlot * 0.15f);
             transform.position = new Vector3(startX, 0f, bannisterZ);

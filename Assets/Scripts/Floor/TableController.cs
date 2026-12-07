@@ -216,11 +216,9 @@ namespace CabaretClub.Floor
             isPopupOpen = false;
             isRowdyEvent = false;
             troubleMeter = 0f;
-            if (choiceIndex == 0) // Scold girl (calms guest, drains hostess HP)
+            if (choiceIndex == 0) // Scold girl (calms guest)
             {
                 customerMood = Mathf.Min(100f, customerMood + 22f);
-                if (assignedHostess != null)
-                    assignedHostess.currentStamina = Mathf.Max(5f, assignedHostess.currentStamina - 14f);
                 currentState = TableState.ActiveService;
             }
             else if (choiceIndex == 1) // Give apology gift (calms guest strongly, protects hostess HP)
@@ -352,11 +350,9 @@ namespace CabaretClub.Floor
             }
             else
             {
-                // Wrong hand signal hurts hostess stamina (-10 HP), builds Trouble scaled by occupation risk, and triggers Red X feedback!
+                // Wrong hand signal builds Trouble scaled by occupation risk and triggers Red X feedback!
                 float risk = currentCustomer != null ? currentCustomer.troubleMultiplier : 1.0f;
                 troubleMeter = Mathf.Min(100f, troubleMeter + 18f * risk);
-                if (assignedHostess != null)
-                    assignedHostess.currentStamina = Mathf.Max(0f, assignedHostess.currentStamina - 10f);
                 OnHandSignalWrong?.Invoke(this);
             }
             isPopupOpen = false;
@@ -412,10 +408,9 @@ namespace CabaretClub.Floor
                     }
                     else
                     {
-                        float matchDrain = currentMatchScore >= 82f ? 0.55f : currentMatchScore >= 62f ? 0.85f : currentMatchScore >= 40f ? 1.25f : 1.85f;
-                        float tierDrain = currentCustomer != null && currentCustomer.tier == CustomerTier.VIP ? 1.35f
-                            : (currentCustomer != null && currentCustomer.tier == CustomerTier.MegaRich) ? 1.25f : 1.0f;
-                        assignedHostess.currentStamina = Mathf.Max(0f, assignedHostess.currentStamina - deltaTime * matchDrain * tierDrain * stamMult);
+                        // Flat working drain (~0.18 HP/s) regardless of match or customer tier:
+                        // 1 full 3-min shift -> Fresh (~68%+), 2 full shifts -> Regular Tired (~35–46%), 3+ -> Exhausted (<25%).
+                        assignedHostess.currentStamina = Mathf.Max(0f, assignedHostess.currentStamina - deltaTime * 0.18f * stamMult);
                     }
                 }
 
@@ -516,8 +511,6 @@ namespace CabaretClub.Floor
                                 activeSignal = null;
                                 customerMood = Mathf.Max(0f, customerMood - 15f);
                                 troubleMeter += 34f * risk;
-                                if (assignedHostess != null)
-                                    assignedHostess.currentStamina = Mathf.Max(0f, assignedHostess.currentStamina - 8f);
 
                                 OnHandSignalMissed?.Invoke(this);
 

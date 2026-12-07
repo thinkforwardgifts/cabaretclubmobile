@@ -100,8 +100,8 @@ namespace CabaretClub.Core
                 // ============================================================
                 // BRONZE TIER (10) — Region 1-2 Rookies (Max Cap 56..65)
                 // ============================================================
-                R("r01", "Toshiko",     RecruitTier.Bronze, 1, 56,  14000, "Burgundy wrap dress, silver curls & pearl strand",      "Sharp-tongued Osaka auntie with decades of barroom wit.",new Color(0.56f, 0.10f, 0.18f), new Color(0.75f, 0.75f, 0.78f), 20, 24, 46, 55, 54, 48, 30, 38, "arch_h01"),
-                R("r02", "Mama D",     RecruitTier.Bronze, 1, 57,  16000, "Plum wrap dress, silver side braid & gold beads",      "Boisterous karaoke auntie who never stops talking.",     new Color(0.52f, 0.16f, 0.44f), new Color(0.62f, 0.60f, 0.64f), 22, 26, 44, 56, 52, 54, 34, 36, "arch_h02"),
+                R("r01", "Toshiko",     RecruitTier.Bronze, 1, 56,   5000, "Burgundy wrap dress, silver curls & pearl strand",      "Sharp-tongued Osaka auntie with decades of barroom wit.",new Color(0.56f, 0.10f, 0.18f), new Color(0.75f, 0.75f, 0.78f), 20, 24, 46, 55, 54, 48, 30, 38, "arch_h01"),
+                R("r02", "Mama D",     RecruitTier.Bronze, 1, 57,   5000, "Plum wrap dress, silver side braid & gold beads",      "Boisterous karaoke auntie who never stops talking.",     new Color(0.52f, 0.16f, 0.44f), new Color(0.62f, 0.60f, 0.64f), 22, 26, 44, 56, 52, 54, 34, 36, "arch_h02"),
                 R("r03", "Mireille",     RecruitTier.Bronze, 1, 58,  18000, "Slate-grey wrap dress, platinum curls & reading specs","Fussy retired baker who critiques every drink.",         new Color(0.32f, 0.34f, 0.38f), new Color(0.84f, 0.82f, 0.78f), 22, 32, 48, 52, 56, 46, 36, 42, "arch_h03"),
                 R("r04", "Soon-Ja",     RecruitTier.Bronze, 1, 59,  20000, "Teal wrap dress, dark curls & jade drop earrings",     "Sharp-tongued seafood market veteran.",                  new Color(0.10f, 0.46f, 0.48f), new Color(0.14f, 0.14f, 0.16f), 24, 28, 44, 56, 54, 52, 34, 40, "arch_h04"),
                 R("r06", "Fumiko",   RecruitTier.Bronze, 1, 61,  15000, "Charcoal sheath, black ponytail & spectacles",         "Strict former accountant who runs tables by the clock.", new Color(0.24f, 0.25f, 0.29f), new Color(0.08f, 0.08f, 0.10f), 28, 54, 24, 26, 50, 32, 34, 58, "arch_h21"),
@@ -153,7 +153,11 @@ namespace CabaretClub.Core
                 id = id, displayName = name, tier = tier, startLevel = lv, maxStatCap = maxCap, hireCost = scaledCost,
                 outfitSummary = outfit, bio = bio, fixedDressColor = dress, fixedHairColor = hair, fixedSkinColor = Color.white,
                 sexy = sx, beauty = bt, cute = ct, funny = fn,
-                talk = tk, party = pt, love = lvStat, skill = sk, portraitKey = pKey
+                talk = Mathf.Max(14, Mathf.RoundToInt(tk * 0.52f)),
+                party = Mathf.Max(14, Mathf.RoundToInt(pt * 0.52f)),
+                love = Mathf.Max(14, Mathf.RoundToInt(lvStat * 0.52f)),
+                skill = Mathf.Max(14, Mathf.RoundToInt(sk * 0.52f)),
+                portraitKey = pKey
             };
         }
 

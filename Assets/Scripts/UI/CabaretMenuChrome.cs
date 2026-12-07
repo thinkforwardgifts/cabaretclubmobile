@@ -110,6 +110,35 @@ namespace CabaretClub.UI
         public static readonly Color RibbonBg      = new Color(0.16f, 0.03f, 0.08f, 0.95f);
         public static readonly Color MagentaSel    = new Color(0.78f, 0.20f, 0.48f, 0.95f);
         public static readonly Color DividerRose   = new Color(0.65f, 0.32f, 0.45f, 0.70f);
+        private static Sprite _diamondSprite;
+
+        public static Sprite GetDiamondSprite()
+            => _diamondSprite != null ? _diamondSprite : (_diamondSprite = Resources.Load<Sprite>("UI/Icons/Icon_Diamond"));
+
+        public static void AttachDiamondIcon(Transform parent, Vector2 anchorMin, Vector2 anchorMax)
+        {
+            var sp = GetDiamondSprite();
+            if (sp == null || parent == null) return;
+            var go = new GameObject("DiamondIcon", typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = anchorMin; rt.anchorMax = anchorMax;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            var img = go.AddComponent<Image>();
+            img.sprite = sp;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+        }
+
+        public static void BuildWalletHeader(Transform parent, int cash, int diamonds, float yMin = 0.80f, float yMax = 0.89f)
+        {
+            float mid = (yMin + yMax) * 0.5f;
+            MakeTMP(parent, $"<b>CLUB CASH:</b> <color=#FFD766>¥{cash:N0}</color>", 15, Color.white,
+                new Vector2(0.06f, mid), new Vector2(0.94f, yMax), TextAlignmentOptions.MidlineLeft);
+            AttachDiamondIcon(parent, new Vector2(0.06f, yMin + 0.004f), new Vector2(0.15f, mid - 0.004f));
+            MakeTMP(parent, $"<color=#66DDFF><b>{diamonds:N0}</b></color>", 15, Color.white,
+                new Vector2(0.17f, yMin), new Vector2(0.94f, mid), TextAlignmentOptions.MidlineLeft);
+        }
 
         public static bool IsHeadliner(string id)
         {
@@ -529,13 +558,13 @@ namespace CabaretClub.UI
             }
         }
 
-        public static void BuildProfileCardContent(RectTransform parent, HostessData h, string roleTag = null, Color? roleColor = null, HostessOutfitPlaceholder previewOutfit = null)
+        public static void BuildProfileCardContent(RectTransform parent, HostessData h, string roleTag = null, Color? roleColor = null)
         {
             if (h == null)
             {
                 if (!string.IsNullOrEmpty(roleTag))
                     MakeSubHeader(parent, roleTag, 0.855f);
-                MakeTMP(parent, "[ EMPTY SLOT ]\nSelect a hostess to assign", 15, new Color(0.75f, 0.65f, 0.72f), new Vector2(0.08f, 0.30f), new Vector2(0.92f, 0.70f), TextAlignmentOptions.Center);
+                MakeTMP(parent, "[ EMPTY SLOT ]\nDouble-tap a slot to add", 15, new Color(0.75f, 0.65f, 0.72f), new Vector2(0.08f, 0.30f), new Vector2(0.92f, 0.70f), TextAlignmentOptions.Center);
                 return;
             }
 

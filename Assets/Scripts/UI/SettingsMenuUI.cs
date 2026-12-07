@@ -98,25 +98,31 @@ namespace CabaretClub.UI
             });
 
             // Restore Purchases (StoreKit / Google Play Billing hook)
-            MakeActionBtn(frame, "Restore Paid Add-Ons (Store Account)", new Color(0.14f, 0.28f, 0.42f, 0.96f), 0.39f, () =>
+            MakeActionBtn(frame, "Restore Paid Add-Ons (Store Account)", new Color(0.14f, 0.28f, 0.42f, 0.96f), 0.40f, () =>
             {
                 if (statusNotice != null)
                     statusNotice.text = "<color=#66FF99>Store IAP hook ready: queries Apple/Google account receipts for DLC add-ons.</color>";
             });
 
-            // Reset Tutorial
-            MakeActionBtn(frame, "Replay Onboarding Tutorial", new Color(0.22f, 0.14f, 0.24f, 0.96f), 0.28f, () =>
+            bool tutsOn = InteractiveTutorialDirector.AreTutorialsEnabled();
+            MakeActionBtn(frame, $"Interactive Tutorials: {(tutsOn ? "ON" : "OFF")}",
+                tutsOn ? new Color(0.14f, 0.36f, 0.26f, 0.96f) : new Color(0.30f, 0.16f, 0.22f, 0.96f), 0.31f, () =>
             {
-                PlayerPrefs.DeleteKey("Cabaret_GameplayTutSeen_v1");
-                PlayerPrefs.DeleteKey("CabaretClub_TutorialDone");
-                PlayerPrefs.Save();
+                InteractiveTutorialDirector.SetTutorialsEnabled(!InteractiveTutorialDirector.AreTutorialsEnabled());
+                Show(parent);
+            });
+
+            // Reset Tutorial
+            MakeActionBtn(frame, "Replay Onboarding Tutorial", new Color(0.22f, 0.14f, 0.24f, 0.96f), 0.22f, () =>
+            {
+                InteractiveTutorialDirector.ResetAllTutorials();
                 if (statusNotice != null)
-                    statusNotice.text = "<color=#FFD766>Tutorial reset — it will show on your next shift.</color>";
+                    statusNotice.text = "<color=#FFD766>Tutorials reset — they will highlight & explain on your next Hub, Shift & Boss Battle.</color>";
             });
 
             // 2-step New Game / Wipe Save
             MakeActionBtn(frame, confirmResetArmed ? "CONFIRM WIPE ALL PROGRESS?" : "New Game / Reset Save Data",
-                confirmResetArmed ? new Color(0.86f, 0.14f, 0.22f, 1f) : new Color(0.45f, 0.08f, 0.14f, 0.96f), 0.17f, () =>
+                confirmResetArmed ? new Color(0.86f, 0.14f, 0.22f, 1f) : new Color(0.45f, 0.08f, 0.14f, 0.96f), 0.13f, () =>
             {
                 if (!confirmResetArmed)
                 {
