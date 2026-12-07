@@ -268,7 +268,8 @@ namespace CabaretClub.Floor
             var recruit = CabaretClub.Core.RecruitRosterCatalog.FindById(hostess.id);
             if (recruit != null)
             {
-                mover.ApplyHostessLook(recruit.fixedDressColor, recruit.fixedHairColor, recruit.fixedSkinColor);
+                if (!mover.usesBespokeModel)
+                    mover.ApplyHostessLook(recruit.fixedDressColor, recruit.fixedHairColor, recruit.fixedSkinColor);
             }
             else
             {
@@ -288,8 +289,8 @@ namespace CabaretClub.Floor
             {
                 if (int.TryParse(recruit.portraitKey.Substring(6), out int hNum))
                 {
-                    int archNum = Mathf.Clamp(((hNum - 1) / 5) + 1, 1, 8);
-                    return $"HostessModels/Hostess_Arch_{archNum:00}";
+                    int clamped = Mathf.Clamp(hNum, 1, 40);
+                    return $"HostessModels_v2/arch_h{clamped:00}_v2";
                 }
             }
             if (!string.IsNullOrEmpty(hostess.id))
@@ -300,7 +301,7 @@ namespace CabaretClub.Floor
                     if (char.IsDigit(hostess.id[i])) digits += hostess.id[i];
                 }
                 if (int.TryParse(digits, out int platNum) && platNum >= 1 && platNum <= 8)
-                    return $"HostessModels/Hostess_Plat_{platNum:00}";
+                    return $"HostessModels_v2/Hostess_Plat_{platNum:00}_v2";
             }
             return null;
         }

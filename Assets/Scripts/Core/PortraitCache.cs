@@ -46,15 +46,20 @@ namespace CabaretClub.Core
         {
             if (string.IsNullOrEmpty(id))
                 return null;
-            // Non-Platinum Recruit lookup (r01..r40 -> assigned portraitKey)
+            // Non-Platinum Recruit lookup (r01..r40 -> V2 3D sprite Hostesses_v2/arch_h01_v2..h40_v2)
             var recruit = RecruitRosterCatalog.FindById(id);
             if (recruit != null && !string.IsNullOrEmpty(recruit.portraitKey))
-                return recruit.portraitKey;
+                return $"Hostesses_v2/{recruit.portraitKey}_v2";
+            if (id.StartsWith("hos_") && int.TryParse(id.Substring(4), out int n) && n >= 1 && n <= 8)
+                return $"Hostesses_v2/plat_{n:D2}_v2";
             if (id.StartsWith("h") && !id.StartsWith("hos_"))
-                return id;
-            if (id.StartsWith("hos_") && int.TryParse(id.Substring(4), out int n))
             {
-                if (n >= 1 && n <= 8) return $"plat_{n:D2}";
+                string rest = id.Substring(1);
+                int underscore = rest.IndexOf('_');
+                string numPart = underscore >= 0 ? rest.Substring(0, underscore) : rest;
+                if (int.TryParse(numPart, out int hn) && hn >= 1 && hn <= 8)
+                    return $"Hostesses_v2/plat_{hn:D2}_v2";
+                return id;
             }
             return id;
         }
