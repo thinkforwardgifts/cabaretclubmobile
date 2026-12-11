@@ -27,8 +27,8 @@ namespace CabaretClub.Floor
         public float scrollZoomSpeed = 2.4f;
         public float pinchZoomSpeed = 0.012f;
         public float panOffsetX = 0f;
-        public float minPanX = -2.2f;
-        public float maxPanX = 2.0f;
+        public float minPanX = -1.8f;
+        public float maxPanX = 1.5f;
 
         private Camera cachedCam;
         private float baseFov = 46f;
@@ -207,19 +207,15 @@ namespace CabaretClub.Floor
                                 lastEmptyTapTime = Time.unscaledTime;
                             }
                         }
-                        else if (tierConfig != null && tierConfig.CanScrollSecondWing)
-                        {
-                            if (dx < -140f) { PanRight(); panOffsetX = 0f; }
-                            else if (dx > 140f) { PanLeft(); panOffsetX = 0f; }
-                        }
                     }
                 }
             }
 
-            Vector3 baseTarget = (viewingRightWing ? rightWingCamPos : leftWingCamPos) + new Vector3(panOffsetX, 0f, 0f);
+            Vector3 baseTarget = leftWingCamPos + new Vector3(panOffsetX, 0f, 0f);
             Vector3 forwardDir = gameplayRot * Vector3.forward;
             Vector3 target = baseTarget - forwardDir * zoomOffset;
-            // Hard interior safety clamp: never clip above the coffered ceiling (y=5.65) or behind the South wall (z=-10.2)
+            // Hard interior safety clamp: never clip outside the club walls/door, coffered ceiling (y=5.65), or South wall (z=-10.2)
+            target.x = Mathf.Clamp(target.x, -2.0f, 1.5f);
             target.y = Mathf.Clamp(target.y, 2.8f, 5.25f);
             target.z = Mathf.Clamp(target.z, -9.85f, -3.2f);
             float panSmooth = 1f - Mathf.Exp(-panSpeed * Mathf.Min(Time.deltaTime, 0.05f));

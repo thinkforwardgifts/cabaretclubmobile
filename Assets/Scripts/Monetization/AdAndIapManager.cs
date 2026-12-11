@@ -8,7 +8,8 @@ namespace CabaretClub.Monetization
     {
         DoubleShiftCash,
         InstantSpaRecovery,
-        FreeBarRestock
+        FreeBarRestock,
+        WatchForDiamonds
     }
 
     /// <summary>
@@ -22,14 +23,14 @@ namespace CabaretClub.Monetization
         public ClubProgressionManager progression;
 
         [Header("Ad Pacing (Free Tier Only)")]
-        public int shiftsBetweenInterstitials = 3;
+        public int shiftsBetweenInterstitials = 1;
         private int shiftsCompletedSinceAd = 0;
 
         public bool IsAdFree => tierConfig != null && tierConfig.isPaidExpansionUnlocked;
 
-        public void OnShiftCompleted()
+        public void OnShiftCompleted(bool wasBossBattle = false)
         {
-            if (IsAdFree) return;
+            if (IsAdFree || wasBossBattle) return;
 
             shiftsCompletedSinceAd++;
             if (shiftsCompletedSinceAd >= shiftsBetweenInterstitials)
@@ -55,11 +56,11 @@ namespace CabaretClub.Monetization
 
         public void PurchaseNoAdsAnd12Tables()
         {
-            // TODO: Trigger Unity IAP Purchase("vip_12_tables_noads") and call UnlockPaid on receipt
+            // TODO: Trigger Unity IAP Purchase("remove_ads_399") and call UnlockPaid on receipt
             if (tierConfig != null)
             {
                 tierConfig.UnlockPaidExpansion();
-                Debug.Log("[AdAndIapManager] Paid VIP Expansion (No Ads + 12 Tables) unlocked!");
+                Debug.Log("[AdAndIapManager] Remove Ads ($3.99) unlocked!");
             }
         }
 

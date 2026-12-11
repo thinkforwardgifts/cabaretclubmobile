@@ -1,5 +1,6 @@
-# *King of Cabaret* — Female Hostess Archetypes & 40-Roster Baseline
+# *King of Cabaret* — Female Hostess Archetypes & 40-Roster Baseline (`v12.10`)
 
+> **Version:** `v12.10` (Finalized `2026-12-10` — all 40 hostess GLBs archived in `Archive/HostessModels_v12.10/` and active in `Assets/Resources/HostessModels_v2/`, `UNITY_EXIT=0`)  
 > **Visual Target:** All 3D Blender/Unity models for the 8 Fixed Female Archetype Bases must match the proportions, silhouettes, facial character, hairstyles, and fixed outfits established in the two baseline lineup sheets below.
 
 ---

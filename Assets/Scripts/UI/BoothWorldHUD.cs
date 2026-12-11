@@ -68,9 +68,21 @@ namespace CabaretClub.UI
 
         private void Start()
         {
+            if (countdownBadgeRoot != null && countdownBadgeRoot.GetComponent<Canvas>() == null)
+            {
+                var c = countdownBadgeRoot.AddComponent<Canvas>();
+                c.overrideSorting = false;
+                c.pixelPerfect = false;
+            }
+            if (radialPieTimer != null && radialPieTimer.gameObject.GetComponent<Canvas>() == null)
+            {
+                var c = radialPieTimer.gameObject.AddComponent<Canvas>();
+                c.overrideSorting = false;
+                c.pixelPerfect = false;
+            }
             mainCam = Camera.main;
             if (mainCam != null) camCtrl = mainCam.GetComponent<Club3DCameraController>();
-            cachedGm = FindAnyObjectByType<ClubGameManager>();
+            cachedGm = ClubSceneServices.Get<ClubGameManager>();
             selfRect = GetComponent<RectTransform>();
             if (transform.parent != null) parentCanvasRect = transform.parent.GetComponent<RectTransform>();
             if (worldAnchor == null && table != null) worldAnchor = table.transform;
@@ -319,10 +331,11 @@ namespace CabaretClub.UI
                     return;
                 }
 
+                bool shiftActive  = cachedGm == null || cachedGm.isShiftRunning;
                 bool showcase     = camCtrl != null && camCtrl.cinematicShowcase;
                 bool zoomed       = camCtrl != null && camCtrl.IsZoomedIntoBooth;
                 bool zoomedTarget = zoomed && camCtrl.ZoomTargetBooth == table.transform;
-                bool active       = !showcase && (!zoomed || zoomedTarget) && table.gameObject.activeInHierarchy;
+                bool active       = shiftActive && !showcase && (!zoomed || zoomedTarget) && table.gameObject.activeInHierarchy;
 
                 if (active && useScreenSpaceOverlay && mainCam != null && worldAnchor != null && selfRect != null && parentCanvasRect != null)
                 {
@@ -651,12 +664,12 @@ namespace CabaretClub.UI
             if (table == null) return;
             if (table.currentState == TableState.ReadyToCheckout)
             {
-                var checkout = FindAnyObjectByType<CheckoutPopupUI>(FindObjectsInactive.Include);
+                var checkout = ClubSceneServices.Get<CheckoutPopupUI>(true);
                 if (checkout != null) { checkout.OpenForTable(table); return; }
             }
             if (table.currentState == TableState.NeedsAttention)
             {
-                var sig = FindAnyObjectByType<HandSignalPopupUI>(FindObjectsInactive.Include);
+                var sig = ClubSceneServices.Get<HandSignalPopupUI>(true);
                 if (sig != null) { sig.OpenForTable(table); return; }
             }
             if (benchUI != null)

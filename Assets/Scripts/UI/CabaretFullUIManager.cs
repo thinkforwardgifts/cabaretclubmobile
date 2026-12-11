@@ -71,6 +71,34 @@ namespace CabaretClub.UI
 
             if (doubleCashAdBtn != null)
                 doubleCashAdBtn.onClick.AddListener(OnDoubleCashClicked);
+
+            if (GetComponent<TutorialShiftDirector>() == null)
+                gameObject.AddComponent<TutorialShiftDirector>();
+
+            EnsureManageCloseButtonWired();
+        }
+
+        private void EnsureManageCloseButtonWired()
+        {
+            if (manageModalRoot == null) return;
+            if (manageTitleText != null) manageTitleText.raycastTarget = false;
+            if (manageBodyText != null) manageBodyText.raycastTarget = false;
+
+            foreach (var btn in manageModalRoot.GetComponentsInChildren<Button>(true))
+            {
+                if (btn == null || btn == actionPrimaryBtn) continue;
+                string n = btn.name.ToLowerInvariant();
+                var lbl = btn.GetComponentInChildren<TMP_Text>(true);
+                string t = lbl != null ? lbl.text.Trim().ToUpperInvariant() : "";
+                if (n.Contains("close") || t == "X" || t == "×" || t == "CLOSE")
+                {
+                    btn.onClick.RemoveAllListeners();
+                    btn.onClick.AddListener(CloseManage);
+                    btn.interactable = true;
+                    btn.transform.SetAsLastSibling();
+                    if (lbl != null) lbl.raycastTarget = false;
+                }
+            }
         }
 
         private void OnDestroy()
@@ -81,6 +109,9 @@ namespace CabaretClub.UI
 
         private void Update()
         {
+            if (manageModalRoot != null && manageModalRoot.activeSelf && Input.GetKeyDown(KeyCode.Escape))
+                CloseManage();
+
             if (saveToastTimer > 0f && saveToastRoot != null)
             {
                 saveToastTimer -= Time.unscaledDeltaTime;
@@ -98,7 +129,7 @@ namespace CabaretClub.UI
         private ClubOfficeScreen ResolveOffice()
         {
             if (clubOffice == null)
-                clubOffice = FindAnyObjectByType<ClubOfficeScreen>(FindObjectsInactive.Include);
+                clubOffice = ClubSceneServices.Get<ClubOfficeScreen>(true);
             return clubOffice;
         }
 
@@ -177,7 +208,7 @@ namespace CabaretClub.UI
         private void HandleShiftEnded(float revenue)
         {
             lastShiftRevenue = Mathf.RoundToInt(revenue);
-            if (adAndIap != null) adAndIap.OnShiftCompleted();
+            if (adAndIap != null) adAndIap.OnShiftCompleted(gameManager != null && (gameManager.lastShiftHadRival || gameManager.lastShiftWasTutorial));
 
             if (summaryModalRoot != null)
             {
@@ -562,8 +593,6 @@ namespace CabaretClub.UI
         {
             ClearSubNav();
             if (manageModalRoot == null) return;
-            manageModalRoot.SetActive(true);
-            if (trainingCamera != null) trainingCamera.EnterDateView();
 
             var ace = (target != null && target.IsHeadliner) ? target
                     : (gameManager != null && gameManager.roster != null ? gameManager.roster.Find(h => h != null && h.IsHeadliner) : null);
@@ -588,6 +617,20 @@ namespace CabaretClub.UI
             bool lockedByLevel = !isReplay && ace != null && !lockedByAllDone && ace.level < reqLv;
             int dateIdx = girlDates.Count > 0 ? Mathf.Clamp(isReplay ? targetReplay : doneCount, 0, girlDates.Count - 1) : 0;
             var dateEntry = girlDates.Count > 0 ? girlDates[dateIdx] : null;
+
+            // Launch full-screen cinema player BEFORE activating manageModalRoot or 3D date camera so nothing flashes/pops
+            if (ace != null && !lockedByAllDone && !lockedByLevel)
+            {
+                if (SpecialTrainingCinemaPlayer.PlayEpisode(ace, dateIdx, isReplay, doneCount, progression, CloseManage))
+                {
+                    manageModalRoot.SetActive(false);
+                    if (trainingCamera != null) trainingCamera.ExitDateView();
+                    return;
+                }
+            }
+
+            manageModalRoot.SetActive(true);
+            if (trainingCamera != null) trainingCamera.EnterDateView();
 
             if (manageTitleText != null)
             {
@@ -680,10 +723,10 @@ namespace CabaretClub.UI
                             int delta = Mathf.Max(1, captured.lookDelta);
                             switch (captured.lookStat)
                             {
-                                case "bold":    ace.stats.sexy   = Mathf.Min(cap, ace.stats.sexy   + delta); break;
-                                case "elegant": ace.stats.beauty = Mathf.Min(cap, ace.stats.beauty + delta); break;
-                                case "sweet":   ace.stats.cute   = Mathf.Min(cap, ace.stats.cute   + delta); break;
-                                case "playful": ace.stats.funny  = Mathf.Min(cap, ace.stats.funny  + delta); break;
+                                case "bold":    ace.stats.party = Mathf.Min(cap, ace.stats.party + delta); break;
+                                case "elegant": ace.stats.talk  = Mathf.Min(cap, ace.stats.talk  + delta); break;
+                                case "sweet":   ace.stats.love  = Mathf.Min(cap, ace.stats.love  + delta); break;
+                                case "playful": ace.stats.skill = Mathf.Min(cap, ace.stats.skill + delta); break;
                             }
                             int prevLv = ace.level;
                             ace.xp += Mathf.Max(0, captured.xpReward);
@@ -703,11 +746,6 @@ namespace CabaretClub.UI
                             {
                                 PlayerPrefs.SetInt($"KOC_DatesDone_{ace.id}", Mathf.Min(3, doneCount + 1));
                                 PlayerPrefs.Save();
-                                if (progression != null)
-                                {
-                                    progression.diamonds += 5;
-                                    progression.SaveGame();
-                                }
                             }
                             OpenTrainingDateFor(ace, isReplay ? targetReplay : (int?)null);
                         });
@@ -1149,33 +1187,29 @@ namespace CabaretClub.UI
             bool owned = adAndIap.IsAdFree;
             int dia = progression != null ? progression.diamonds : 0;
             int cash = progression != null ? progression.clubCash : 0;
-            if (manageTitleText != null) manageTitleText.text = $"DIAMOND & VIP STORE  (Diamonds: {dia:N0}  ·  Cash: ¥{cash:N0})";
+            if (manageTitleText != null) manageTitleText.text = $"GINZA STORE  (◆ {dia:N0}  ·  ¥{cash:N0})";
             if (manageBodyText != null)
             {
                 manageBodyText.text =
                     "<b>Diamond Packs (Real-Money In-App Purchase):</b>\n" +
-                    "• Starter Pouch: +100 Diamonds ($0.99)\n" +
-                    "• High-Roller Box: +300 Diamonds ($2.99)\n" +
-                    "• Velvet Vault: +650 Diamonds ($4.99)\n" +
-                    "• Ginza Crown Chest: +1,500 Diamonds ($9.99)\n\n" +
-                    "<b>VIP Expansion ($3.99 One-Time):</b>\n" +
-                    "• Remove All Ads + Instant 2x & Spa Perks";
+                    "• +100 ◆ ($0.99)   ·   +300 ◆ ($2.99)   ·   +650 ◆ ($4.99)   ·   +1,500 ◆ ($9.99)\n\n" +
+                    "<b>Yen Packs (Real-Money In-App Purchase):</b>\n" +
+                    "• ¥50,000 ($0.99)   ·   ¥200,000 ($2.99)\n\n" +
+                    "<b>Remove Shift Ads ($3.99 One-Time):</b>\n" +
+                    "• Removes forced between-shift interstitial ads.";
             }
             BuildSubNav(new (string, System.Action)[]
             {
-                ("+100 ($0.99)", () => { adAndIap.PurchaseDiamondPack(100, "diamond_pack_small"); OpenVipStore(); }),
-                ("+300 ($2.99)", () => { adAndIap.PurchaseDiamondPack(300, "diamond_pack_medium"); OpenVipStore(); }),
-                ("+650 ($4.99)", () => { adAndIap.PurchaseDiamondPack(650, "diamond_pack_large"); OpenVipStore(); }),
-                ("+1500 ($9.99)", () => { adAndIap.PurchaseDiamondPack(1500, "diamond_pack_mega"); OpenVipStore(); })
+                ("+100 ◆ ($0.99)", () => { adAndIap.PurchaseDiamondPack(100, "dia_100"); OpenVipStore(); }),
+                ("+300 ◆ ($2.99)", () => { adAndIap.PurchaseDiamondPack(300, "dia_300"); OpenVipStore(); }),
+                ("+¥50k ($0.99)", () => { adAndIap.PurchaseCashPack(50000, "cash_50k"); OpenVipStore(); }),
+                ("+¥200k ($2.99)", () => { adAndIap.PurchaseCashPack(200000, "cash_200k"); OpenVipStore(); }),
+                ("▶ Ad (+5 ◆)", () => { adAndIap.ShowRewardedAd(RewardedAdType.WatchForDiamonds, () => { if (progression != null) { progression.diamonds += 5; progression.SaveGame(); } OpenVipStore(); }); })
             });
-            BindPrimaryAction(owned ? "VIP Expansion Owned" : "Unlock VIP ($3.99) + 100 Diamonds", !owned, () =>
+            BindPrimaryAction(owned ? "No Shift Ads Active" : "Remove Shift Ads ($3.99)", !owned, () =>
             {
                 if (!owned)
-                {
                     adAndIap.PurchaseNoAdsAnd12Tables();
-                    adAndIap.PurchaseDiamondPack(100, "vip_diamond_bonus");
-                    gameManager?.ConfigureActiveTables();
-                }
                 OpenVipStore();
             });
         }
@@ -1184,6 +1218,7 @@ namespace CabaretClub.UI
         {
             if (actionPrimaryLabel != null) actionPrimaryLabel.text = label;
             if (manageModalRoot != null) CabaretUITheme.ApplyToHierarchy(manageModalRoot.transform);
+            EnsureManageCloseButtonWired();
             if (actionPrimaryBtn == null) return;
             actionPrimaryBtn.onClick.RemoveAllListeners();
             actionPrimaryBtn.interactable = interactable;

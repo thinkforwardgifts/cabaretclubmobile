@@ -18,7 +18,7 @@ namespace CabaretClub.Audio
         [HideInInspector] public string externalFilePath;
     }
 
-    public enum MusicMood { Title, ClubMain, ShiftFloor, FeverParty }
+    public enum MusicMood { Title, ClubMain, Makeover, ShiftFloor, FeverParty, BossBattle }
 
     /// <summary>
     /// Adaptive, crossfading BGM manager powered by our 100% original copyright-free Music Suite:
@@ -43,7 +43,7 @@ namespace CabaretClub.Audio
 
         private AudioSource audioSource;
         private AudioSource crossfadeSource;
-        private AudioClip clipTitle, clipClubMain, clipShiftFloor, clipFever, clipResultsSting;
+        private AudioClip clipTitle, clipClubMain, clipMakeover, clipShiftFloor, clipFever, clipBossBattle, clipResultsSting;
         private MusicMood currentMood = (MusicMood)(-1);
         private int currentTrackIndex = 0;
         private ClubGameManager cachedGm;
@@ -66,8 +66,10 @@ namespace CabaretClub.Audio
 
             clipTitle        = Resources.Load<AudioClip>("Audio/Music/BGM_Title_Atmosphere");
             clipClubMain     = Resources.Load<AudioClip>("Audio/Music/BGM_Club_Main");
+            clipMakeover     = Resources.Load<AudioClip>("Audio/Music/BGM_Makeover_Runway");
             clipShiftFloor   = Resources.Load<AudioClip>("Audio/Music/BGM_Shift_FloorLoop");
             clipFever        = Resources.Load<AudioClip>("Audio/Music/BGM_Fever_PartyTime");
+            clipBossBattle   = Resources.Load<AudioClip>("Audio/Music/BGM_Boss_RivalBattle");
             clipResultsSting = Resources.Load<AudioClip>("Audio/Music/STING_Shift_Results");
 
             if (playlist.Count == 0)
@@ -84,7 +86,7 @@ namespace CabaretClub.Audio
 
         private void Start()
         {
-            cachedGm = FindAnyObjectByType<ClubGameManager>();
+            cachedGm = ClubSceneServices.Get<ClubGameManager>();
             if (cachedGm != null)
                 cachedGm.OnShiftEnded += _ => PlayResultsSting();
 
@@ -97,12 +99,22 @@ namespace CabaretClub.Audio
 
         private void Update()
         {
+            bool cutsceneActive = CabaretClub.UI.StorylineCutscenePlayer.IsPlaying
+                               || CabaretClub.UI.SpecialTrainingCinemaPlayer.IsPlaying;
+            if (audioSource != null && audioSource.mute != cutsceneActive) audioSource.mute = cutsceneActive;
+            if (crossfadeSource != null && crossfadeSource.mute != cutsceneActive) crossfadeSource.mute = cutsceneActive;
+
             if (cachedGm == null) return;
             if (cachedGm.isShiftRunning)
             {
-                SetMood(cachedGm.isFeverActive ? MusicMood.FeverParty : MusicMood.ShiftFloor);
+                if (cachedGm.isFeverActive)
+                    SetMood(MusicMood.FeverParty);
+                else if (cachedGm.activeRival != null)
+                    SetMood(MusicMood.BossBattle);
+                else
+                    SetMood(MusicMood.ShiftFloor);
             }
-            else if (currentMood == MusicMood.ShiftFloor || currentMood == MusicMood.FeverParty)
+            else if (currentMood == MusicMood.ShiftFloor || currentMood == MusicMood.FeverParty || currentMood == MusicMood.BossBattle)
             {
                 SetMood(MusicMood.ClubMain);
             }
@@ -115,8 +127,10 @@ namespace CabaretClub.Audio
             AudioClip target = mood switch
             {
                 MusicMood.Title      => clipTitle != null ? clipTitle : clipClubMain,
+                MusicMood.Makeover   => clipMakeover != null ? clipMakeover : clipClubMain,
                 MusicMood.ShiftFloor => clipShiftFloor != null ? clipShiftFloor : clipClubMain,
                 MusicMood.FeverParty => clipFever != null ? clipFever : clipShiftFloor,
+                MusicMood.BossBattle => clipBossBattle != null ? clipBossBattle : clipShiftFloor,
                 _                    => clipClubMain != null ? clipClubMain : clipTitle
             };
             if (target == null) return;

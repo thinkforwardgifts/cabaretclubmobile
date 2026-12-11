@@ -34,7 +34,7 @@ namespace CabaretClub.Floor
                 id = "theme_classic",
                 name = "Velvet Crimson",
                 diamondCost = 0,
-                perkLabel = "Classic Cabaret Standard",
+                perkLabel = "Classic Cabaret Standard (No Bonus)",
                 carpetTint = Color.white,
                 accentLight = new Color(1.00f, 0.76f, 0.44f)
             },
@@ -43,7 +43,7 @@ namespace CabaretClub.Floor
                 id = "theme_imperial",
                 name = "Imperial Gold Lounge",
                 diamondCost = 250,
-                perkLabel = "+15% Guest Spend",
+                perkLabel = "+15% Guest Spend & +10% VIP/Wealthy Tips",
                 carpetTint = new Color(1.18f, 1.06f, 0.84f),
                 accentLight = new Color(1.00f, 0.86f, 0.44f)
             },
@@ -61,7 +61,7 @@ namespace CabaretClub.Floor
                 id = "theme_sakura",
                 name = "Kyoto Sakura Blossom",
                 diamondCost = 450,
-                perkLabel = "+15% Region Fans & +15% Slower Mood",
+                perkLabel = "+15% Fans, -15% Mood & -15% Stamina Drain",
                 carpetTint = new Color(1.06f, 0.94f, 1.00f),
                 accentLight = new Color(1.00f, 0.68f, 0.84f)
             }
@@ -145,6 +145,9 @@ namespace CabaretClub.Floor
             return m;
         }
 
+        public static float GetVipTipMult(ClubProgressionManager p) =>
+            (p != null && p.activeThemeId == "theme_imperial") ? 1.10f : 1f;
+
         public static float GetShowtimeChargeMult(ClubProgressionManager p)
         {
             if (p == null) return 1f;
@@ -162,8 +165,13 @@ namespace CabaretClub.Floor
             return m;
         }
 
-        public static float GetStaminaDrainMult(ClubProgressionManager p) =>
-            (p != null && p.activeCenterpieceIds != null && p.activeCenterpieceIds.Contains("cp_koi")) ? 0.97f : 1f;
+        public static float GetStaminaDrainMult(ClubProgressionManager p)
+        {
+            if (p == null) return 1f;
+            float m = p.activeThemeId == "theme_sakura" ? 0.85f : 1f;
+            if (p.activeCenterpieceIds != null && p.activeCenterpieceIds.Contains("cp_koi")) m *= 0.97f;
+            return m;
+        }
 
         public static float GetRegionFanMult(ClubProgressionManager p) =>
             (p != null && p.activeThemeId == "theme_sakura") ? 1.15f : 1f;
@@ -267,9 +275,10 @@ namespace CabaretClub.Floor
 
         public static void EnsureBlenderRoomForTier(ClubProgressionManager prog, string overrideThemeId = null)
         {
-            int tier = (prog != null && prog.IsDistrictUnlocked(7)) ? 8
-                     : (prog != null && prog.IsDistrictUnlocked(1)) ? 6
-                     : 4;
+            var gm = ClubSceneServices.Get<CabaretClub.Core.ClubGameManager>();
+            bool use8Booths = (prog != null && (prog.IsDistrictUnlocked(6) || (prog.activeLineupIds != null && prog.activeLineupIds.Count >= 7)))
+                || (gm != null && gm.activeLineupIds.Count >= 7);
+            int tier = use8Booths ? 8 : 6;
             string tid = !string.IsNullOrEmpty(overrideThemeId) ? overrideThemeId : (prog != null ? prog.activeThemeId : "theme_classic");
             string themeKey = tid switch
             {
@@ -340,7 +349,7 @@ namespace CabaretClub.Floor
             }
             // Re-tint scene ReflectionProbes to warm amber (instead of Unity's default blue
             // ClearFlags background) so PBR wood/leather keeps rich specular brightness with zero blue tint.
-            foreach (var probe in Object.FindObjectsByType<ReflectionProbe>(FindObjectsSortMode.None))
+            foreach (var probe in ClubSceneServices.GetAll<ReflectionProbe>(true))
             {
                 if (probe == null) continue;
                 probe.enabled = true;
@@ -371,14 +380,109 @@ namespace CabaretClub.Floor
                     bool keep = false;
                     for (Transform p = r.transform; p != null && p != legacyRoom.transform; p = p.parent)
                     {
-                        if (p.name.StartsWith("Booth3D_") || p.name.StartsWith("Customer3D_") || p.name.StartsWith("Hostess3D_") || p.name == "ClubRoom_BlenderV2")
+                        if (p.name.StartsWith("Booth3D_") || p.name.StartsWith("Customer3D_") || p.name.StartsWith("Hostess3D_")
+                            || p.name == "ClubRoom_BlenderV2" || p.name == "FoyerTuxedoHost3D" || p.name == "HeroBartender3D")
                         {
                             keep = true;
                             break;
                         }
                     }
-                    if (!keep)
-                        r.enabled = false;
+                    r.enabled = keep;
+                }
+            }
+            PositionStaffInBlenderRoom(_activeBlenderRoomGo);
+        }
+
+        private static void PositionStaffInBlenderRoom(GameObject roomRoot)
+        {
+            if (roomRoot == null) return;
+            Transform podium = null;
+            Transform backBar = null;
+            foreach (var tf in roomRoot.GetComponentsInChildren<Transform>(true))
+            {
+                if (tf.name == "HostessPodium_Base") podium = tf;
+                else if (tf.name == "BackBar_Base") backBar = tf;
+            }
+
+            var hostGo = GameObject.Find("FoyerTuxedoHost3D");
+            if (hostGo != null && podium != null)
+            {
+                Vector3 hostPos = podium.position + roomRoot.transform.TransformVector(new Vector3(0.55f, 0f, -0.25f));
+                hostPos.y = 0f;
+                hostGo.transform.position = hostPos;
+                Vector3 lookTarget = new Vector3(0f, 0f, hostPos.z);
+                if ((lookTarget - hostPos).sqrMagnitude > 0.01f)
+                    hostGo.transform.rotation = Quaternion.LookRotation((lookTarget - hostPos).normalized, Vector3.up);
+            }
+
+            var bartenderGo = GameObject.Find("HeroBartender3D");
+            if (bartenderGo != null && backBar != null)
+            {
+                Vector3 barPos = backBar.position + roomRoot.transform.TransformVector(new Vector3(0f, 0f, 0.72f));
+                barPos.y = 0f;
+                bartenderGo.transform.position = barPos;
+                var patrol = bartenderGo.GetComponent<BartenderPatrol>();
+                if (patrol != null)
+                {
+                    float lx = bartenderGo.transform.localPosition.x;
+                    patrol.minX = lx - 1.5f;
+                    patrol.maxX = lx + 1.5f;
+                }
+            }
+
+            if (backBar != null)
+                SyncBackBarInventoryShelf(backBar, roomRoot.transform);
+        }
+
+        public static void SyncBackBarInventoryShelf(Transform backBar, Transform roomRoot)
+        {
+            if (backBar == null) return;
+            var existing = backBar.Find("BackBar_DynamicStock");
+            if (existing != null) Object.Destroy(existing.gameObject);
+
+            var shelfRoot = new GameObject("BackBar_DynamicStock");
+            shelfRoot.transform.SetParent(backBar, false);
+
+            var prog = ClubSceneServices.Get<CabaretClub.Core.ClubProgressionManager>();
+            var inv = prog != null ? prog.inventory : null;
+
+            string[] ids = { "sake", "wine", "tequila", "champagne", "clove", "cuban" };
+            string[] resPaths = {
+                "Props/Prop_Bar_JunmaiSake",
+                "Props/Prop_Bar_VintageWine",
+                "Props/Prop_Bar_GoldTequila",
+                "Props/Prop_Bar_DomChampagne",
+                "Props/Prop_Bar_CloveCigars",
+                "Props/Prop_CubanCigar"
+            };
+
+            for (int i = 0; i < ids.Length; i++)
+            {
+                int stock = 1; // Default showcase when progression hasn't loaded yet
+                bool unlocked = true;
+                if (inv != null)
+                {
+                    var item = inv.Find(x => x != null && x.id == ids[i]);
+                    if (item != null)
+                    {
+                        unlocked = item.unlocked;
+                        stock = item.stock;
+                    }
+                }
+                if (!unlocked && stock <= 0) continue;
+
+                var prefab = Resources.Load<GameObject>(resPaths[i]);
+                if (prefab == null) continue;
+
+                int copies = inv == null ? 1 : Mathf.Clamp(Mathf.CeilToInt(stock / 3f), 1, 3);
+                float slotX = -1.10f + i * 0.44f;
+                for (int c = 0; c < copies; c++)
+                {
+                    var go = Object.Instantiate(prefab, shelfRoot.transform, false);
+                    go.name = $"BackBar_{ids[i]}_{c}";
+                    go.transform.localPosition = new Vector3(slotX + (c - 1) * 0.08f, 1.02f, -0.10f);
+                    go.transform.localRotation = Quaternion.Euler(0f, (c * 14f) - 10f, 0f);
+                    go.transform.localScale = Vector3.one * (ids[i] == "cuban" ? 1.15f : 0.95f);
                 }
             }
         }
@@ -478,6 +582,8 @@ namespace CabaretClub.Floor
         private static void ApplyState(ClubProgressionManager prog, string themeId, List<string> activeCenterpieces, string extraPreviewCenterpieceId, string previewUpgradeId)
         {
             EnsureBlenderRoomForTier(prog, themeId);
+            var lighting = ClubSceneServices.Get<ClubLightingController>();
+            if (lighting != null) lighting.ApplyThemeLighting(themeId);
             var theme = ClubDecorCatalog.FindTheme(themeId);
             int decorLvl    = EffectiveUpgradeLevel(prog, "decor",    previewUpgradeId);
             int ambianceLvl = EffectiveUpgradeLevel(prog, "ambiance", previewUpgradeId);
@@ -580,7 +686,7 @@ namespace CabaretClub.Floor
                                  : new Color(0.76f, 0.58f, 0.22f);
             Color roppongiMagenta = new Color(1.00f, 0.24f, 0.88f);
 
-            foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var r in ClubSceneServices.GetAll<Renderer>(true))
             {
                 if (r == null) continue;
                 string rn = r.name;
@@ -929,7 +1035,7 @@ namespace CabaretClub.Floor
                              : theme.id == "theme_roppongi" ? new Color(0.10f, 0.11f, 0.15f)
                              : theme.id == "theme_sakura"   ? new Color(0.76f, 0.58f, 0.42f)
                              : new Color(0.12f, 0.06f, 0.06f);
-            foreach (var booth in Object.FindObjectsByType<Booth3DVisuals>(FindObjectsSortMode.None))
+            foreach (var booth in ClubSceneServices.GetAll<Booth3DVisuals>(true))
             {
                 if (booth == null) continue;
                 bool isStraightBooth = booth.transform.position.x > -3.0f;
@@ -1141,7 +1247,7 @@ namespace CabaretClub.Floor
                               : decorLvl >= 1 ? new Color(0.55f, 0.04f, 0.10f)
                               : Color.white;
             int boothIdx = 0;
-            foreach (var booth in Object.FindObjectsByType<Booth3DVisuals>(FindObjectsSortMode.None))
+            foreach (var booth in ClubSceneServices.GetAll<Booth3DVisuals>(true))
             {
                 if (booth == null) continue;
                 boothIdx++;
@@ -1408,7 +1514,7 @@ namespace CabaretClub.Floor
 
             // 3. Theme-shift room lights (including Directional / MainFillLight for true Roppongi cyber mood!) & chandeliers
             int chandIdx = 0;
-            foreach (var tf in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var tf in ClubSceneServices.GetAll<Transform>(true))
             {
                 if (tf == null || tf.name != "UpgradeChandelier") continue;
                 chandIdx++;
@@ -1431,7 +1537,7 @@ namespace CabaretClub.Floor
                 }
             }
 
-            foreach (var lt in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
+            foreach (var lt in ClubSceneServices.GetAll<Light>(true))
             {
                 if (lt == null) continue;
                 string ln = lt.name.ToLower();
@@ -1519,7 +1625,7 @@ namespace CabaretClub.Floor
             bool hasChand = (activeCenterpieces != null && activeCenterpieces.Contains("cp_chandelier")) || extraPreviewCenterpieceId == "cp_chandelier";
 
             // Search including inactive objects so toggling works reliably even when starting disabled
-            foreach (var tf in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var tf in ClubSceneServices.GetAll<Transform>(true))
             {
                 if (tf == null) continue;
                 if (tf.name == "MosaicDiscoBall") tf.gameObject.SetActive(hasDisco);
@@ -1543,9 +1649,7 @@ namespace CabaretClub.Floor
                 }
             }
 
-            int activeTier = (prog != null && prog.IsDistrictUnlocked(7)) ? 8
-                           : (prog != null && prog.IsDistrictUnlocked(1)) ? 6
-                           : 4;
+            int activeTier = (prog != null && prog.IsDistrictUnlocked(6)) ? 8 : 6;
 
             foreach (var cp in ClubDecorCatalog.Centerpieces)
             {
@@ -1634,6 +1738,70 @@ namespace CabaretClub.Floor
 
             // 5. Golden highlight ring showing exact placement of currently previewed item
             UpdatePreviewHighlightRing(root.transform, extraPreviewCenterpieceId, previewUpgradeId, activeTier);
+
+            if (root.GetComponent<DiscoBallFeverController>() == null)
+                root.AddComponent<DiscoBallFeverController>();
+        }
+
+        private static ClubGameManager _cachedGm;
+        private static ClubGameManager GetCachedGm() => _cachedGm != null ? _cachedGm : (_cachedGm = ClubSceneServices.Get<ClubGameManager>());
+
+        internal static bool HasDiscoUpgradeActive()
+        {
+            var gm = GetCachedGm();
+            var p = gm != null ? gm.progression : null;
+            return p?.activeCenterpieceIds != null && p.activeCenterpieceIds.Contains("cp_disco");
+        }
+
+        internal static GameObject EnsureRuntimeFeverDiscoBall(Transform root)
+        {
+            var existing = root.Find("cp_disco");
+            if (existing != null) return existing.gameObject;
+
+            int tier = _activeBlenderRoomPath != null && _activeBlenderRoomPath.Contains("_8booth_") ? 8
+                     : _activeBlenderRoomPath != null && _activeBlenderRoomPath.Contains("_6booth_") ? 6
+                     : 4;
+            ClubCenterpieceDef discoDef = null;
+            foreach (var cp in ClubDecorCatalog.Centerpieces)
+                if (cp.id == "cp_disco") { discoDef = cp; break; }
+            if (discoDef == null) return null;
+
+            var (targetPos, targetScale) = GetCenterpiecePlacement(discoDef, tier);
+            var holder = new GameObject("cp_disco");
+            holder.transform.SetParent(root, false);
+            holder.transform.position = targetPos;
+            holder.transform.localScale = Vector3.one * targetScale;
+
+            var glbPrefab = Resources.Load<GameObject>("Props3D/ClubDecor/cp_disco");
+            if (glbPrefab != null)
+            {
+                var model = Object.Instantiate(glbPrefab, holder.transform, false);
+                model.name = "Model3D";
+            }
+            else
+            {
+                // Fallback faceted chrome sphere if GLB is unavailable
+                var orb = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                orb.name = "Model3D";
+                orb.transform.SetParent(holder.transform, false);
+                orb.transform.localScale = Vector3.one * 0.72f;
+                var col = orb.GetComponent<Collider>();
+                if (col != null) Object.Destroy(col);
+            }
+            if (holder.transform.Find("GlowLight") == null)
+            {
+                var ltObj = new GameObject("GlowLight");
+                ltObj.transform.SetParent(holder.transform, false);
+                ltObj.transform.localPosition = new Vector3(0f, -0.35f, 0f);
+                var lt = ltObj.AddComponent<Light>();
+                lt.type = LightType.Point;
+                lt.renderMode = LightRenderMode.ForceVertex;
+                lt.shadows = LightShadows.None;
+                lt.color = discoDef.glowColor;
+                lt.intensity = 2.4f;
+                lt.range = 5.5f;
+            }
+            return holder;
         }
 
         private static (Vector3 pos, float scale) GetCenterpiecePlacement(ClubCenterpieceDef cp, int tier)
@@ -1735,6 +1903,65 @@ namespace CabaretClub.Floor
                 if (previewUpId == "decor") return new Vector3(-2.4f, 0.9f, 0.8f);
             }
             return null;
+        }
+    }
+
+    /// <summary>
+    /// Spins the club's disco ball during Fever Time (and keeps it visible/spinning permanently
+    /// if the player owns and activated the Grand Diamond Disco Orb upgrade "cp_disco").
+    /// </summary>
+    public class DiscoBallFeverController : MonoBehaviour
+    {
+        private bool prevShow = false;
+        private readonly List<Transform> cachedBalls = new List<Transform>();
+        private float rescanTimer = 0f;
+        private ClubGameManager cachedGm;
+
+        private void Update()
+        {
+            if (cachedGm == null) cachedGm = ClubSceneServices.Get<ClubGameManager>();
+            var gm = cachedGm;
+            bool fever = gm != null && gm.isFeverActive;
+            bool hasUpgrade = gm?.progression?.activeCenterpieceIds != null
+                           && gm.progression.activeCenterpieceIds.Contains("cp_disco");
+            bool shouldShow = fever || hasUpgrade;
+
+            rescanTimer -= Time.unscaledDeltaTime;
+            if (shouldShow != prevShow || (shouldShow && (cachedBalls.Count == 0 || rescanTimer <= 0f)))
+            {
+                rescanTimer = 1.0f;
+                cachedBalls.Clear();
+                foreach (var tf in ClubSceneServices.GetAll<Transform>(true))
+                {
+                    if (tf == null) continue;
+                    if (tf.name == "MosaicDiscoBall" || tf.name == "cp_disco" || tf.name.StartsWith("DiscoBall", System.StringComparison.OrdinalIgnoreCase))
+                        cachedBalls.Add(tf);
+                }
+
+                if (shouldShow && cachedBalls.Count == 0)
+                {
+                    var created = ClubDecorManager.EnsureRuntimeFeverDiscoBall(transform);
+                    if (created != null) cachedBalls.Add(created.transform);
+                }
+
+                for (int i = 0; i < cachedBalls.Count; i++)
+                {
+                    if (cachedBalls[i] != null)
+                        cachedBalls[i].gameObject.SetActive(shouldShow);
+                }
+                prevShow = shouldShow;
+            }
+
+            if (shouldShow)
+            {
+                float degPerSec = fever ? 95f : 42f;
+                float dy = degPerSec * Time.unscaledDeltaTime;
+                for (int i = 0; i < cachedBalls.Count; i++)
+                {
+                    if (cachedBalls[i] != null && cachedBalls[i].gameObject.activeInHierarchy)
+                        cachedBalls[i].Rotate(0f, dy, 0f, Space.World);
+                }
+            }
         }
     }
 }

@@ -35,7 +35,34 @@ namespace CabaretClub.Floor
         React_Negative,
         Customer_Wave_Attention,
         Fever_Cheer,
-        Customer_Toast
+        Customer_Toast,
+        Customer_Booth_Dance_Disco,
+        Hostess_Fever_Dance_BlowKiss,
+        Customer_HeartyLaugh,
+        Conversation_WhisperFlirt,
+        Conversation_AnimatedStory,
+        Customer_CheckPhone,
+        Customer_SwirlGlass,
+        Customer_Drunk_Sway,
+        Customer_LoosenTie_Relax,
+        Hostess_LighterSpark,
+        Customer_Sheepish_Apology,
+        Walk_Stagger_EscortOut,
+        Customer_Booth_Dance_Hype,
+        Hostess_Champagne_Pop,
+        Bartender_ShakeCocktail,
+        Bartender_PolishGlass,
+        FrontDesk_ClipboardGreet,
+        VIP_CriticalAppraisal,
+        Customer_SmokeCigar
+    }
+
+    public enum StaffAnimRole
+    {
+        None,
+        Bartender,
+        FrontDesk,
+        VIPCritic
     }
 
     public enum HeldPropType
@@ -43,7 +70,8 @@ namespace CabaretClub.Floor
         None,
         WhiskyGlass,
         ChampagneBottle,
-        ChampagneFlute
+        ChampagneFlute,
+        CubanCigar
     }
 
     /// <summary>
@@ -74,6 +102,8 @@ namespace CabaretClub.Floor
         [Header("Role & Booth Context")]
         public bool isHostess = false;
         public bool isStandingShowcase = false;
+        public StaffAnimRole staffRole = StaffAnimRole.None;
+        public bool isStaggerExit = false;
         public float seatedHipDrop = 0f; // <= 0 uses role default (-0.38 hostess / -0.48 customer)
         public float vrmFacingOffsetYaw = 180f;
 
@@ -89,6 +119,7 @@ namespace CabaretClub.Floor
         public int activeHandSignalIdx = -1;
         public float overrideWalkSpeed = -1f; // >= 0 overrides Animator Speed (for hostess walk-in/walk-out)
         public int tableSeed = 0;
+        public bool prefersCubanCigar = false;
 
         [Header("Debug / Active State")]
         public CabaretAnimStateName activeState = CabaretAnimStateName.Idle_Seated;
@@ -101,6 +132,7 @@ namespace CabaretClub.Floor
         public GameObject wristWatchTemplate;
 
         private Animator _anim;
+        private ClubNPCMover _mover;
         private bool _initialized;
         private bool _hasSnappedInitialPose;
 
@@ -156,6 +188,8 @@ namespace CabaretClub.Floor
         private GameObject _handGlassProp;
         private GameObject _handBottleProp;
         private GameObject _handFluteProp;
+        private GameObject _handCigarProp;
+        private ParticleSystem _cigarSmokePs;
         private GameObject _wristWatchProp;
 
         // One-shot reaction overlay (ReactPos / ReactNeg / Wave)
@@ -254,12 +288,14 @@ namespace CabaretClub.Floor
             if (_handGlassProp != null) _handGlassProp.SetActive(false);
             if (_handBottleProp != null) _handBottleProp.SetActive(false);
             if (_handFluteProp != null) _handFluteProp.SetActive(false);
+            if (_handCigarProp != null) _handCigarProp.SetActive(false);
         }
 
         private void CacheBones()
         {
             if (_initialized) return;
-            _anim = GetComponent<Animator>();
+            _anim = GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
+            _mover = GetComponent<ClubNPCMover>();
             if (_anim != null)
             {
                 _anim.applyRootMotion = false;
@@ -458,8 +494,8 @@ namespace CabaretClub.Floor
             float fastLerp = _hasSnappedInitialPose ? (1f - Mathf.Exp(-14f * dt)) : 1f;
             _hasSnappedInitialPose = true;
 
-            float speed    = overrideWalkSpeed >= 0f ? overrideWalkSpeed : GetSpeed();
-            bool isSitting = !isStandingShowcase && !isBowingStepBack && (isHostess || GetIsSitting());
+            float speed    = (_mover != null && _mover.IsSeated) ? 0f : (overrideWalkSpeed >= 0f ? overrideWalkSpeed : GetSpeed());
+            bool isSitting = !isStandingShowcase && !isBowingStepBack && (isHostess || (_mover != null && _mover.IsSeated) || GetIsSitting());
             bool isTalking = GetIsTalking();
             bool isFever   = GetIsFever();
             bool isRowdy   = GetIsRowdy();
@@ -484,9 +520,15 @@ namespace CabaretClub.Floor
                 activeState = CabaretAnimStateName.Hostess_Bow_StepBack;
                 ApplyHospitalityBow(t, fastLerp);
             }
+            else if (staffRole == StaffAnimRole.Bartender || staffRole == StaffAnimRole.FrontDesk)
+            {
+                ApplyStaffAmbient(t, lerp, fastLerp);
+            }
             else if (speed > 0.1f)
             {
-                activeState = isHostess ? CabaretAnimStateName.Walk_Hostess : CabaretAnimStateName.Walk_Approach;
+                activeState = isStaggerExit
+                    ? CabaretAnimStateName.Walk_Stagger_EscortOut
+                    : (isHostess ? CabaretAnimStateName.Walk_Hostess : CabaretAnimStateName.Walk_Approach);
                 ApplyWalking(dt, speed, lerp);
             }
             else if (isSitting)
@@ -522,14 +564,14 @@ namespace CabaretClub.Floor
             Transform hand     = isLeft ? _lHand : _rHand;
             Quaternion hRest   = isLeft ? _lHandRest : _rHandRest;
 
-            // Clavicle lifts & rolls forward subtly whenever upper arm raises
+            // Clavicle lifts & rolls forward subtly whenever upper arm raises; wrist trails for 2026 overlap
             float liftAmt = Mathf.Clamp((upperEuler.x - 20f) * 0.18f, -3f, 10f);
             float zRoll = isLeft ? liftAmt : -liftAmt;
-            BlendBone(shoulder, shRest, new Vector3(0f, isLeft ? liftAmt * 0.4f : -liftAmt * 0.4f, zRoll), lerp);
+            BlendBone(shoulder, shRest, new Vector3(0f, isLeft ? liftAmt * 0.4f : -liftAmt * 0.4f, zRoll), lerp * 0.90f);
             BlendBone(upper, uRest, upperEuler, lerp);
-            BlendBone(lower, lRest, lowerEuler, lerp);
-            BlendBone(hand,  hRest, handEuler,  lerp);
-            ApplyFingerPose(isLeft, fingerPose, lerp);
+            BlendBone(lower, lRest, lowerEuler, lerp * 0.88f);
+            BlendBone(hand,  hRest, handEuler,  lerp * 0.74f);
+            ApplyFingerPose(isLeft, fingerPose, lerp * 0.85f);
         }
 
         private void ApplyFingerPose(bool isLeft, FingerPose pose, float lerp)
@@ -614,9 +656,9 @@ namespace CabaretClub.Floor
             float dbl = Mathf.Sin(p * 2f - 0.6f);
 
             // Feminine hostess walk: narrower stance, gentler hip sway, poised elbows; Male customer: wider weighted stride
-            float hipShiftX = isHostess ? 0.030f : 0.024f;
-            float hipYaw    = isHostess ? 7.5f : 6.5f;
-            float hipRoll   = isHostess ? -4.2f : -3.0f;
+            float hipShiftX = isStaggerExit ? 0.065f : (isHostess ? 0.030f : 0.024f);
+            float hipYaw    = isStaggerExit ? 13.0f : (isHostess ? 7.5f : 6.5f);
+            float hipRoll   = isStaggerExit ? -8.5f : (isHostess ? -4.2f : -3.0f);
             float thighAmp  = isHostess ? 20f : 24f;
             float legSpread = isHostess ? 0.5f : 1.8f;
 
@@ -625,10 +667,12 @@ namespace CabaretClub.Floor
             BlendBone(_hips,  _hipsRestRot, new Vector3(-2f * amp, s * hipYaw * amp, hipRoll * s * amp), lerp);
 
             // VRM +Y spine points UP, Front is -Z -> -X leans torso slightly FORWARD while walking!
-            BlendBone(_spine, _spineRest,   new Vector3(-3.0f * amp, -s * 4.5f * amp,  s * 2.0f * amp), lerp);
+            float walkLean = isStaggerExit ? (-6f + s * 6f) : (-3.0f * amp);
+            BlendBone(_spine, _spineRest, new Vector3(walkLean, -s * 4.5f * amp, (isStaggerExit ? 5f : 2.0f) * s * amp), lerp);
             BlendBone(_chest, _chestRest,   new Vector3(-1.5f * amp, -s * 4.0f * amp,  s * 1.2f * amp), lerp);
-            BlendBone(_neck,  _neckRest,    new Vector3( 1.5f * amp,  s * 1.5f * amp, 0f), lerp);
-            BlendBone(_head,  _headRest,    new Vector3( 2.0f * amp,  s * 2.5f * amp, -s * 1.2f * amp), lerp);
+            float walkScan = isStaggerExit ? Mathf.Sin(p * 0.45f) * 12f : Mathf.Sin(p * 0.25f) * 5.5f * amp;
+            BlendBone(_neck,  _neckRest,    new Vector3( 1.5f * amp,  s * 1.5f * amp + walkScan * 0.45f, 0f), lerp);
+            BlendBone(_head,  _headRest,    new Vector3( 2.0f * amp,  s * 2.5f * amp + walkScan * 0.55f, -s * 1.2f * amp), lerp);
 
             float lThigh = Mathf.Sin(p) * thighAmp * amp;
             float rThigh = Mathf.Sin(p + Mathf.PI) * thighAmp * amp;
@@ -644,15 +688,17 @@ namespace CabaretClub.Floor
             BlendBone(_lFoot,     _lFootRest,     new Vector3(lFoot, 0f, 0f), lerp);
             BlendBone(_rFoot,     _rFootRest,     new Vector3(rFoot, 0f, 0f), lerp);
 
-            float armAmp = isHostess ? 14f : 19f;
+            float armAmp = isHostess ? 13f : 19f;
             float lArmSwing = -Mathf.Sin(p - 0.15f) * armAmp * amp;
             float rArmSwing =  Mathf.Sin(p - 0.15f) * armAmp * amp;
-            float baseElbow = isHostess ? 22f : 14f;
+            float baseElbow = isHostess ? 26f : 14f;
             float lElbow    = (baseElbow + Mathf.Max(0f, -Mathf.Sin(p - 0.55f)) * 18f) * amp + 6f;
             float rElbow    = (baseElbow + Mathf.Max(0f,  Mathf.Sin(p - 0.55f)) * 18f) * amp + 6f;
+            Vector3 walkWristL = isHostess ? new Vector3(-s * 6f, 0f, 8f) : Vector3.zero;
+            Vector3 walkWristR = isHostess ? new Vector3( s * 6f, 0f, -8f) : Vector3.zero;
 
-            ApplyArm(true,  new Vector3(lArmSwing,  4f, -76f), new Vector3(0f,  lElbow, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
-            ApplyArm(false, new Vector3(rArmSwing, -4f,  76f), new Vector3(0f, -rElbow, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
+            ApplyArm(true,  new Vector3(lArmSwing,  4f, -76f), new Vector3(0f,  lElbow, 0f), walkWristL, isHostess ? FingerPose.OpenFlat : FingerPose.Relaxed, lerp);
+            ApplyArm(false, new Vector3(rArmSwing, -4f,  76f), new Vector3(0f, -rElbow, 0f), walkWristR, FingerPose.Relaxed, lerp);
         }
 
         private void ApplySeatedWithSocialFacing(float t, float dt, float lerp, float fastLerp, bool inConversation, bool isFever, bool isRowdy, int sigIdx)
@@ -661,19 +707,22 @@ namespace CabaretClub.Floor
             float s2 = Mathf.Sin(t * 4.0f);
             float slow = Mathf.Sin(t * 0.75f);
 
-            // 1. Grounded seated lower body (honors Inspector seatedHipDrop if set, otherwise exact skeleton thigh-length drop!)
+            // 1. Grounded seated lower body + crossed-leg shift, impatient foot tap & relaxed knee spread
             float hipDrop = -(seatedHipDrop > 0.05f ? seatedHipDrop : _autoSeatedHipDrop);
-            Vector3 hipTarget = _hipsRestPos + new Vector3(0f, hipDrop, 0f);
+            float legShift = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((Mathf.Sin(t * 0.28f + tableSeed) + 0.25f) * 2.0f));
+            Vector3 hipTarget = _hipsRestPos + new Vector3(legShift * 0.015f, hipDrop, 0f);
             _hips.localPosition = Vector3.Lerp(_hips.localPosition, hipTarget, lerp);
-            BlendBone(_hips, _hipsRestRot, Vector3.zero, lerp);
+            BlendBone(_hips, _hipsRestRot, new Vector3(0f, legShift * 3.5f, 0f), lerp);
 
-            float spread = isHostess ? 3.5f : 8f;
-            BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3( 82f, 0f, -spread), lerp);
-            BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3( 82f, 0f,  spread), lerp);
-            BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(-82f, 0f, 0f), lerp);
-            BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-82f, 0f, 0f), lerp);
-            BlendBone(_lFoot,     _lFootRest,     Vector3.zero, lerp);
-            BlendBone(_rFoot,     _rFootRest,     Vector3.zero, lerp);
+            float spread = isHostess ? 3.2f : (_postureArchetype == 1 ? 10.5f : 7.5f);
+            float crossX = (isHostess && legShift > 0.35f) ? 10f * legShift : 0f;
+            float footTap = (!isHostess && isWaitingImpatient) ? Mathf.Max(0f, Mathf.Sin(t * 11f)) * 11f : 0f;
+            BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3( 82f + crossX, legShift * 4.5f, -spread), lerp);
+            BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3( 82f - footTap * 0.18f, 0f,  spread), lerp);
+            BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(-82f - crossX * 1.15f, 0f, 0f), lerp);
+            BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-82f + footTap * 0.12f, 0f, 0f), lerp);
+            BlendBone(_lFoot,     _lFootRest,     new Vector3(crossX * 0.4f, 0f, 0f), lerp);
+            BlendBone(_rFoot,     _rFootRest,     new Vector3(footTap, 0f, 0f), lerp);
 
             // 2. Social Orientation Sign: Hostess (Right) turns +Y; Customer (Left) turns -Y
             float partnerYawSign = isHostess ? 1f : -1f;
@@ -682,10 +731,76 @@ namespace CabaretClub.Floor
             int turnBlock = Mathf.FloorToInt(boothClock / 4.5f);
             bool hostessTurnToSpeak = (turnBlock % 2) == 0;
             bool isMyTurnToSpeak = inConversation && (isHostess == hostessTurnToSpeak);
-            int talkVariation = turnBlock % 3;
+            int talkVariation = turnBlock % 4;
 
-            // 3. Fever Mode NEVER overrides character body/arm animations (no forced hands-up pose);
-            //    tables in Fever celebrate with swirling airborne currency VFX while keeping natural service animations!
+            // 3. 2026 Fever Time Showtime Choreography (124 BPM beat-locked Booth Dance & Hostess Blow-Kiss!)
+            if (isFever && !isRowdy && !isPartnerRowdy)
+            {
+                float bpmPhase = t * (124f / 60f) * Mathf.PI * 2f;
+                float beatBounce = Mathf.Abs(Mathf.Sin(bpmPhase * 0.5f));
+                float sway124 = Mathf.Sin(bpmPhase * 0.25f);
+                if (!isHostess)
+                {
+                    bool hypeVariant = (tableSeed % 2) == 1 || Mathf.Repeat(t * 0.18f, 1f) > 0.65f;
+                    activeState = hypeVariant ? CabaretAnimStateName.Customer_Booth_Dance_Hype : CabaretAnimStateName.Customer_Booth_Dance_Disco;
+                    Vector3 danceHip = _hipsRestPos + new Vector3(sway124 * 0.05f, beatBounce * 0.08f, 0.04f);
+                    _hips.localPosition = Vector3.Lerp(_hips.localPosition, danceHip, fastLerp);
+                    BlendBone(_hips, _hipsRestRot, new Vector3(-4f, sway124 * 12f, sway124 * 5f), fastLerp);
+                    BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3(12f * beatBounce, 0f, -6f), fastLerp);
+                    BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3(12f * beatBounce, 0f,  6f), fastLerp);
+                    BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(-18f * beatBounce, 0f, 0f), fastLerp);
+                    BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-18f * beatBounce, 0f, 0f), fastLerp);
+
+                    ApplyTorsoAndHead(fastLerp, leanFwd: -6f + beatBounce * 6f, yawTotal: sway124 * 22f, headPitch: -6f + beatBounce * 8f, headTilt: sway124 * 7f);
+                    if (hypeVariant)
+                    {
+                        float clap = Mathf.Abs(Mathf.Sin(bpmPhase)) * 18f;
+                        ApplyArm(true,  new Vector3(84f,  26f - clap, -34f), new Vector3(0f,  86f, 0f), new Vector3(0f,  16f, 0f), FingerPose.OpenFlat, fastLerp);
+                        ApplyArm(false, new Vector3(84f, -26f + clap,  34f), new Vector3(0f, -86f, 0f), new Vector3(0f, -16f, 0f), FingerPose.OpenFlat, fastLerp);
+                    }
+                    else if (Mathf.Repeat(t * 0.25f, 1f) < 0.55f)
+                    {
+                        float thrust = Mathf.Sin(bpmPhase * 0.5f) * 16f;
+                        ApplyArm(false, new Vector3(115f + thrust, -14f, 18f), new Vector3(0f, -18f, 0f), new Vector3(0f, 0f, -10f), FingerPose.TwoFingerTap, fastLerp);
+                        ApplyArm(true,  new Vector3(18f, 16f, -68f), new Vector3(0f, 68f, 0f), Vector3.zero, FingerPose.Fist, fastLerp);
+                    }
+                    else
+                    {
+                        float pump = Mathf.Sin(bpmPhase) * 20f;
+                        ApplyArm(true,  new Vector3(62f + pump,  18f, -38f), new Vector3(0f,  74f - pump * 0.4f, 0f), Vector3.zero, FingerPose.Fist, fastLerp);
+                        ApplyArm(false, new Vector3(62f - pump, -18f,  38f), new Vector3(0f, -74f + pump * 0.4f, 0f), Vector3.zero, FingerPose.Fist, fastLerp);
+                    }
+                }
+                else
+                {
+                    bool popBeat = Mathf.Repeat(t * 0.22f, 1f) > 0.72f;
+                    if (popBeat)
+                    {
+                        activeState = CabaretAnimStateName.Hostess_Champagne_Pop;
+                        activeHeldProp = HeldPropType.ChampagneBottle;
+                        float popK = ComputeBurstEnvelope(t, 4.5f, 0.55f, 0.30f);
+                        ApplyTorsoAndHead(fastLerp, leanFwd: 8f - popK * 10f, yawTotal: partnerYawSign * 40f, headPitch: -8f * popK, headTilt: partnerYawSign * 6f);
+                        ApplyArm(false, new Vector3(36f + popK * 38f, -20f, 52f - popK * 24f), new Vector3(0f, -72f, 0f), new Vector3(0f, 0f, -12f), FingerPose.CupGrip, fastLerp);
+                        ApplyArm(true,  new Vector3(34f + popK * 24f,  22f, -54f + popK * 18f), new Vector3(0f,  76f, 0f), Vector3.zero, FingerPose.Fist, fastLerp);
+                    }
+                    else
+                    {
+                        activeState = CabaretAnimStateName.Hostess_Fever_Dance_BlowKiss;
+                        activeHeldProp = HeldPropType.ChampagneFlute;
+                        Vector3 fHip = _hipsRestPos + new Vector3(sway124 * 0.03f, hipDrop * 0.85f + beatBounce * 0.025f, 0f);
+                        _hips.localPosition = Vector3.Lerp(_hips.localPosition, fHip, fastLerp);
+                        float kissCycle = ComputeBurstEnvelope(t + 0.5f, 3.87f, 0.40f, 0.25f);
+                        ApplyTorsoAndHead(fastLerp, leanFwd: 6f + kissCycle * 5f, yawTotal: partnerYawSign * 44f + sway124 * 10f, headPitch: -3f + beatBounce * 4f, headTilt: partnerYawSign * (5f + sway124 * 4f));
+                        ApplyArm(false, new Vector3(54f + beatBounce * 16f, -18f, 44f - beatBounce * 12f), new Vector3(0f, -64f, 0f), new Vector3(0f, -10f, -12f), FingerPose.FluteDelicate, fastLerp);
+                        ApplyArm(true,
+                            Vector3.Lerp(new Vector3(24f, 14f, -64f), new Vector3(48f, 22f, -36f), kissCycle),
+                            Vector3.Lerp(new Vector3(0f, 54f, 0f), new Vector3(0f, 96f, 0f), kissCycle),
+                            Vector3.Lerp(Vector3.zero, new Vector3(-22f, 12f, 10f), kissCycle),
+                            kissCycle > 0.3f ? FingerPose.OpenFlat : FingerPose.Relaxed, fastLerp);
+                    }
+                }
+                return;
+            }
 
             // 4. Priority 2a: Hostess Reaction on Troublemaker / Rowdy Events
             //    Odd booths: Sofa Recoil synced to Table Slam; Even booths: Standing Defensive Confrontation (Classic Cabaret frame_050!)
@@ -789,19 +904,21 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // 5. Priority 3: Customer Troublemaker / Rowdy States (ONLY when table.isRowdyEvent is true!)
+            // 5. Priority 3: Customer Troublemaker / Rowdy States (3-stage Yakuza/2026 drama escalation!)
             if (!isHostess && isRowdy)
             {
-                bool tableSlamVariant = (tableSeed % 2) == 1;
-                if (tableSlamVariant)
+                int troubleMode = tableSeed % 3;
+                if (troubleMode == 1)
                 {
                     activeState = CabaretAnimStateName.Customer_Troublemaker_TableSlam;
                     float slamCycle = Mathf.Repeat(t * 1.15f, 1f);
-                    float slamRaise = slamCycle < 0.45f
-                        ? Mathf.SmoothStep(0f, 1f, slamCycle / 0.45f)
-                        : (slamCycle < 0.62f ? Mathf.SmoothStep(1f, 0f, (slamCycle - 0.45f) / 0.17f) : 0f);
+                    float slamRaise = slamCycle < 0.44f
+                        ? Mathf.SmoothStep(0f, 1f, slamCycle / 0.44f)
+                        : (slamCycle < 0.56f ? Mathf.SmoothStep(1f, 0f, (slamCycle - 0.44f) / 0.12f) : 0f);
+                    float slamRecoil = (slamCycle >= 0.56f && slamCycle < 0.78f)
+                        ? Mathf.Sin(((slamCycle - 0.56f) / 0.22f) * Mathf.PI) * 5.5f
+                        : 0f;
 
-                    // _hips.localPosition is in parent (transform) space (BEFORE 180 Y flip): +Z = FORWARD over the marble table!
                     Vector3 rowdyHip = _hipsRestPos + new Vector3(0f, hipDrop * 0.48f + slamRaise * 0.06f, 0.10f);
                     _hips.localPosition = Vector3.Lerp(_hips.localPosition, rowdyHip, fastLerp);
                     BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3( 46f, 0f, -10f), fastLerp);
@@ -810,12 +927,24 @@ namespace CabaretClub.Floor
                     BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-46f, 0f, 0f), fastLerp);
 
                     float headShake = Mathf.Sin(t * 7.5f) * 14f;
-                    ApplyTorsoAndHead(fastLerp, leanFwd: 24f - slamRaise * 8f, yawTotal: partnerYawSign * 18f + headShake, headPitch: -6f + slamRaise * 6f, headTilt: s2 * 5f);
+                    ApplyTorsoAndHead(fastLerp, leanFwd: 24f - slamRaise * 8f + slamRecoil, yawTotal: partnerYawSign * 18f + headShake, headPitch: -6f + slamRaise * 6f + slamRecoil * 0.6f, headTilt: s2 * 5f);
 
                     float armLift = 26f + slamRaise * 44f;
                     float armSpread = 56f - slamRaise * 22f;
                     ApplyArm(true,  new Vector3(armLift,  12f, -armSpread), new Vector3(0f,  54f + slamRaise * 24f, 0f), new Vector3(0f, 0f, -10f), FingerPose.Fist, fastLerp);
                     ApplyArm(false, new Vector3(armLift, -12f,  armSpread), new Vector3(0f, -54f - slamRaise * 24f, 0f), new Vector3(0f, 0f,  10f), FingerPose.Fist, fastLerp);
+                }
+                else if (troubleMode == 2)
+                {
+                    // Drunken off-balance sway + slack head bob + slurred arm wave
+                    activeState = CabaretAnimStateName.Customer_Drunk_Sway;
+                    float swayRoll = Mathf.Sin(t * 1.45f) * 11f;
+                    float slurredWave = Mathf.Sin(t * 2.6f) * 18f;
+                    Vector3 drunkHip = _hipsRestPos + new Vector3(Mathf.Sin(t * 1.45f) * 0.04f, hipDrop * 0.92f, 0.02f);
+                    _hips.localPosition = Vector3.Lerp(_hips.localPosition, drunkHip, lerp);
+                    ApplyTorsoAndHead(lerp, leanFwd: -6f + s1 * 4f, yawTotal: partnerYawSign * 22f + swayRoll, headPitch: 10f + s2 * 5f, headTilt: swayRoll * 1.15f);
+                    ApplyArm(false, new Vector3(34f, -16f, 44f + slurredWave * 0.5f), new Vector3(0f, -58f - slurredWave, 0f), new Vector3(0f, 0f, slurredWave * 0.6f), FingerPose.OpenFlat, lerp);
+                    ApplyArm(true,  new Vector3(14f,  10f, -72f), new Vector3(0f, 36f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
                 }
                 else
                 {
@@ -871,6 +1000,16 @@ namespace CabaretClub.Floor
                     }
                     return;
                 }
+                if (_activeReaction == "Apology" && !isHostess)
+                {
+                    // Sheepish head-scratch after trouble is calmed
+                    activeState = CabaretAnimStateName.Customer_Sheepish_Apology;
+                    float scratch = Mathf.Sin(_reactionTimer * 8f) * 6f;
+                    ApplyTorsoAndHead(fastLerp, leanFwd: 6f, yawTotal: -10f, headPitch: 10f, headTilt: -6f);
+                    ApplyArm(false, new Vector3(52f, -24f, 38f), new Vector3(0f, -108f + scratch, 0f), new Vector3(-14f, 0f, -12f), FingerPose.OpenFlat, fastLerp);
+                    ApplyArm(true,  new Vector3(12f,   8f, -74f), new Vector3(0f, 36f, 0f), Vector3.zero, FingerPose.Relaxed, fastLerp);
+                    return;
+                }
                 if (_activeReaction == "ReactNeg" && !isHostess)
                 {
                     activeState = CabaretAnimStateName.React_Negative;
@@ -882,12 +1021,13 @@ namespace CabaretClub.Floor
                 }
             }
 
-            // 7. Priority 5: Customer Unhappy / Displeased (True Arms-Crossed Slouch turned AWAY!)
+            // 7. Priority 5: Customer Unhappy / Displeased (True Arms-Crossed Slouch + Impatient Head-Shake turned AWAY!)
             if (!isHostess && inConversation && currentMood < 40f)
             {
                 activeState = CabaretAnimStateName.Customer_Unhappy_TurnAway;
-                float awayYaw = -partnerYawSign * 30f + Mathf.Sin(t * 2.8f) * 7f;
-                ApplyTorsoAndHead(lerp, leanFwd: -8f, yawTotal: awayYaw, headPitch: 6f, headTilt: -4f);
+                float shakeBurst = ComputeBurstEnvelope(t, 4.2f, 0.35f, 0.25f);
+                float awayYaw = -partnerYawSign * 34f + Mathf.Sin(t * 5.2f) * 8.5f * shakeBurst;
+                ApplyTorsoAndHead(lerp, leanFwd: -9f, yawTotal: awayYaw, headPitch: 7f, headTilt: -5f);
                 // Unmistakable arms-crossed-across-chest slouch
                 ApplyArm(true,  new Vector3(22f,  34f, -64f), new Vector3(0f,  98f, 0f), Vector3.zero, FingerPose.Fist, lerp);
                 ApplyArm(false, new Vector3(24f, -34f,  64f), new Vector3(0f, -98f, 0f), Vector3.zero, FingerPose.Fist, lerp);
@@ -904,13 +1044,36 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // 7c. Hostess Checkout Polite Clasped-Hands Pose (Classic Cabaret frame_012!)
+            // 7c. Hostess Checkout Polite Clasped-Hands Pose + Two-Hand Goodbye Wave
             if (isHostess && isReadyToCheckout)
             {
                 activeState = CabaretAnimStateName.Hostess_Checkout_Polite;
-                ApplyTorsoAndHead(lerp, leanFwd: 6f, yawTotal: partnerYawSign * 48f, headPitch: 2f + s1 * 2f, headTilt: partnerYawSign * 4f);
-                ApplyArm(true,  new Vector3(38f,  26f, -54f), new Vector3(0f,  92f, 0f), new Vector3(0f,  14f,  8f), FingerPose.OpenFlat, lerp);
-                ApplyArm(false, new Vector3(38f, -26f,  54f), new Vector3(0f, -92f, 0f), new Vector3(0f, -14f, -8f), FingerPose.OpenFlat, lerp);
+                float waveK = ComputeBurstEnvelope(t, 3.2f, 0.55f, 0.25f);
+                float byeWave = Mathf.Sin(t * 8.5f) * 14f * waveK;
+                ApplyTorsoAndHead(lerp, leanFwd: 6f - waveK * 3f, yawTotal: partnerYawSign * 44f, headPitch: 2f + s1 * 2f, headTilt: partnerYawSign * 4f);
+                ApplyArm(true,  new Vector3(38f + waveK * 14f,  26f, -54f + waveK * 12f), new Vector3(0f,  92f, 0f), new Vector3(0f,  14f,  8f + byeWave), FingerPose.OpenFlat, lerp);
+                ApplyArm(false, new Vector3(38f + waveK * 14f, -26f,  54f - waveK * 12f), new Vector3(0f, -92f, 0f), new Vector3(0f, -14f, -8f - byeWave), FingerPose.OpenFlat, lerp);
+                return;
+            }
+
+            // 7d. VIP Golden Critic Critical Appraisal (Arms crossed + chin stroke -> slow clap or head shake)
+            if (!isHostess && staffRole == StaffAnimRole.VIPCritic && inConversation)
+            {
+                activeState = CabaretAnimStateName.VIP_CriticalAppraisal;
+                float evalWave = Mathf.Sin(t * 2.2f);
+                if (currentMood >= 70f)
+                {
+                    float clap = Mathf.Abs(Mathf.Sin(t * 4.2f)) * 12f;
+                    ApplyTorsoAndHead(lerp, leanFwd: -3f, yawTotal: partnerYawSign * 42f, headPitch: Mathf.Max(0f, evalWave) * 5f, headTilt: 3f);
+                    ApplyArm(true,  new Vector3(32f,  24f - clap * 0.4f, -52f), new Vector3(0f,  78f, 0f), new Vector3(0f,  18f, 0f), FingerPose.OpenFlat, lerp);
+                    ApplyArm(false, new Vector3(32f, -24f + clap * 0.4f,  52f), new Vector3(0f, -78f, 0f), new Vector3(0f, -18f, 0f), FingerPose.OpenFlat, lerp);
+                }
+                else
+                {
+                    ApplyTorsoAndHead(lerp, leanFwd: -6f, yawTotal: partnerYawSign * 36f + (currentMood < 45f ? evalWave * 8f : 0f), headPitch: 4f, headTilt: -4f);
+                    ApplyArm(true,  new Vector3(22f,  32f, -64f), new Vector3(0f,  96f, 0f), Vector3.zero, FingerPose.Fist, lerp);
+                    ApplyArm(false, new Vector3(44f, -22f,  46f), new Vector3(0f, -104f, 0f), new Vector3(-16f, 0f, -10f), FingerPose.PinchC, lerp);
+                }
                 return;
             }
 
@@ -930,19 +1093,25 @@ namespace CabaretClub.Floor
                 else
                 {
                     _drinkTimer += dt;
-                    float sipK;
-                    if (_drinkTimer < 0.75f)      sipK = Mathf.SmoothStep(0f, 1f, _drinkTimer / 0.75f);
-                    else if (_drinkTimer < 1.95f) sipK = 1f;
-                    else if (_drinkTimer < 2.85f) sipK = Mathf.SmoothStep(1f, 0f, (_drinkTimer - 1.95f) / 0.90f);
-                    else { sipK = 0f; _drinkTimer = -1f; }
+                    // 4-phase: Coaster reach (0..0.45) -> Lift & sip (0.45..1.85) -> Swallow tilt (1.85..2.30) -> Exhale & coaster return (2.30..3.15)
+                    float reachK = _drinkTimer < 0.45f ? Mathf.SmoothStep(0f, 1f, _drinkTimer / 0.45f) : 1f;
+                    float sipK = _drinkTimer < 0.45f ? 0f
+                               : _drinkTimer < 1.00f ? Mathf.SmoothStep(0f, 1f, (_drinkTimer - 0.45f) / 0.55f)
+                               : _drinkTimer < 2.25f ? 1f
+                               : _drinkTimer < 3.15f ? Mathf.SmoothStep(1f, 0f, (_drinkTimer - 2.25f) / 0.90f)
+                               : 0f;
+                    float swallowK = (_drinkTimer >= 1.85f && _drinkTimer < 2.30f)
+                        ? Mathf.Sin(((_drinkTimer - 1.85f) / 0.45f) * Mathf.PI)
+                        : 0f;
+                    if (_drinkTimer >= 3.15f) { sipK = 0f; reachK = 0f; _drinkTimer = -1f; }
 
-                    if (sipK > 0.01f)
+                    if (reachK > 0.01f && _drinkTimer >= 0f)
                     {
                         activeState = CabaretAnimStateName.Customer_Drink;
-                        if (sipK > 0.10f) activeHeldProp = HeldPropType.WhiskyGlass;
+                        if (_drinkTimer >= 0.35f) activeHeldProp = HeldPropType.WhiskyGlass;
                         float drinkYaw = partnerYawSign * (_drinkVariant == 0 ? 34f : 26f);
-                        ApplyTorsoAndHead(lerp, leanFwd: 3f, yawTotal: drinkYaw, headPitch: -sipK * 11f, headTilt: 0f);
-                        ApplyArm(false, new Vector3(16f + sipK * 38f, -10f - sipK * 12f, 74f - sipK * 28f), new Vector3(0f, -48f - sipK * 46f, 0f), new Vector3(sipK * 25f, 0f, -sipK * 18f), FingerPose.CupGrip, lerp);
+                        ApplyTorsoAndHead(lerp, leanFwd: 3f + (1f - sipK) * 4f * reachK - swallowK * 2f, yawTotal: drinkYaw, headPitch: -sipK * 11f - swallowK * 7f, headTilt: 0f);
+                        ApplyArm(false, new Vector3(16f + sipK * 38f + (1f - sipK) * 14f * reachK, -10f - sipK * 12f, 74f - sipK * 28f), new Vector3(0f, -48f - sipK * 46f, 0f), new Vector3(sipK * 25f, 0f, -sipK * 18f), FingerPose.CupGrip, lerp);
                         ApplyArm(true,  new Vector3(10f, 6f, -76f), new Vector3(0f, 24f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
                         return;
                     }
@@ -958,37 +1127,48 @@ namespace CabaretClub.Floor
                     float attNorm = (blockLocal - 0.35f) / 2.60f;
                     float attK = SmoothTrapezoid(attNorm, 0.28f, 0.28f);
                     bool isToastBeat = currentMood >= 72f;
+                    float clinkImpulse = Mathf.Exp(-Mathf.Pow((attNorm - 0.50f) / 0.08f, 2f));
 
                     if (isHostess)
                     {
-                        if (isToastBeat)
+                        if (prefersCubanCigar && !isToastBeat && (turnBlock % 5 == 4))
                         {
-                            // Celebratory Kanpai Toast: hostess lifts her champagne flute off the table & raises it smoothly!
+                            // Classic Ginza Hostess_LighterSpark: leans forward cupping left wind-shield & sparking lighter twice
+                            activeState = CabaretAnimStateName.Hostess_LighterSpark;
+                            float sparkFlick = Mathf.Abs(Mathf.Sin(t * 10f)) * attK * 10f;
+                            ApplyTorsoAndHead(lerp, leanFwd: 14f * attK, yawTotal: partnerYawSign * 44f, headPitch: 5f * attK, headTilt: partnerYawSign * 4f);
+                            ApplyArm(true,  new Vector3(36f * attK + 12f,  20f, -52f), new Vector3(0f,  86f, 0f), new Vector3(0f, 16f, 14f), FingerPose.OpenFlat, lerp);
+                            ApplyArm(false, new Vector3(38f * attK + 12f, -20f,  52f), new Vector3(0f, -88f - sparkFlick, 0f), new Vector3(-8f, -12f, -16f), FingerPose.TwoFingerTap, lerp);
+                        }
+                        else if (isToastBeat)
+                        {
+                            // Celebratory Kanpai Toast: hostess lifts her champagne flute + synchronized center glass-clink impulse!
                             activeState = CabaretAnimStateName.Hostess_Attend_Toast;
                             if (attK > 0.12f) activeHeldProp = HeldPropType.ChampagneFlute;
-                            ApplyTorsoAndHead(lerp, leanFwd: 7f * attK, yawTotal: partnerYawSign * 42f, headPitch: -4f * attK, headTilt: partnerYawSign * 4f * attK);
-                            ApplyArm(false, new Vector3(22f + attK * 30f, -14f, 66f - attK * 26f), new Vector3(0f, -52f - attK * 30f, 0f), new Vector3(0f, -10f, -14f * attK), FingerPose.FluteDelicate, lerp);
+                            ApplyTorsoAndHead(lerp, leanFwd: 7f * attK + clinkImpulse * 3.5f, yawTotal: partnerYawSign * 42f, headPitch: -4f * attK + clinkImpulse * 4f, headTilt: partnerYawSign * 4f * attK);
+                            ApplyArm(false, new Vector3(22f + attK * 30f + clinkImpulse * 8f, -14f, 66f - attK * 26f), new Vector3(0f, -52f - attK * 30f, 0f), new Vector3(clinkImpulse * 10f, -10f, -14f * attK), FingerPose.FluteDelicate, lerp);
                             ApplyArm(true,  new Vector3(12f, 8f, -74f), new Vector3(0f, 34f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
                         }
                         else
                         {
-                            // Graceful two-hand bottle pour: champagne bottle lifts from cooler, tilts smoothly toward guest's glass, then returns!
+                            // Graceful two-hand bottle pour + left-hand bottle-neck steady cradle + post-pour polite nod
                             activeState = CabaretAnimStateName.Hostess_Attend_Pour;
                             if (attK > 0.10f) activeHeldProp = HeldPropType.ChampagneBottle;
                             _pourTiltWeight = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((attK - 0.35f) / 0.55f));
-                            ApplyTorsoAndHead(lerp, leanFwd: 10f * attK, yawTotal: partnerYawSign * 38f, headPitch: 5f * attK, headTilt: partnerYawSign * 3f * attK);
+                            float postPourNod = (attNorm > 0.78f) ? Mathf.Sin((attNorm - 0.78f) / 0.22f * Mathf.PI) * 9f : 0f;
+                            ApplyTorsoAndHead(lerp, leanFwd: 10f * attK, yawTotal: partnerYawSign * 38f, headPitch: 5f * attK + postPourNod, headTilt: partnerYawSign * 3f * attK);
                             ApplyArm(false, new Vector3(26f + attK * 22f, -18f, 58f - attK * 14f), new Vector3(0f, -60f - attK * 20f, 0f), new Vector3(attK * 24f, 0f, -attK * 20f), FingerPose.CupGrip, lerp);
-                            ApplyArm(true,  new Vector3(24f + attK * 16f,  20f, -62f + attK * 12f), new Vector3(0f,  62f + attK * 14f, 0f), new Vector3(0f, 14f, 10f), FingerPose.OpenFlat, lerp);
+                            ApplyArm(true,  new Vector3(26f + attK * 18f,  20f, -60f + attK * 12f), new Vector3(0f,  68f + attK * 14f, 0f), new Vector3(0f, 14f, 12f), FingerPose.PinchC, lerp);
                         }
                         return;
                     }
                     else if (isToastBeat && _drinkTimer < 0f)
                     {
-                        // Synchronized Customer Kanpai Toast: lifts his whisky glass together with hostess's flute!
+                        // Synchronized Customer Kanpai Toast: lifts his whisky glass + center glass-clink peak impulse!
                         activeState = CabaretAnimStateName.Customer_Toast;
                         if (attK > 0.12f) activeHeldProp = HeldPropType.WhiskyGlass;
-                        ApplyTorsoAndHead(lerp, leanFwd: 5f * attK, yawTotal: partnerYawSign * 44f, headPitch: -3f * attK, headTilt: partnerYawSign * 3f * attK);
-                        ApplyArm(false, new Vector3(18f + attK * 32f, -12f - attK * 8f, 70f - attK * 24f), new Vector3(0f, -46f - attK * 32f, 0f), new Vector3(attK * 14f, 0f, -attK * 12f), FingerPose.CupGrip, lerp);
+                        ApplyTorsoAndHead(lerp, leanFwd: 5f * attK + clinkImpulse * 3.5f, yawTotal: partnerYawSign * 44f, headPitch: -3f * attK + clinkImpulse * 4f, headTilt: partnerYawSign * 3f * attK);
+                        ApplyArm(false, new Vector3(18f + attK * 32f + clinkImpulse * 8f, -12f - attK * 8f, 70f - attK * 24f), new Vector3(0f, -46f - attK * 32f, 0f), new Vector3(attK * 14f + clinkImpulse * 8f, 0f, -attK * 12f), FingerPose.CupGrip, lerp);
                         ApplyArm(true,  new Vector3(10f, 6f, -76f), new Vector3(0f, 24f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
                         return;
                     }
@@ -1015,7 +1195,7 @@ namespace CabaretClub.Floor
                     float gWave = Mathf.Sin(t * 2.6f) * 5.5f * talkBurst;
                     if (isHostess && talkVariation == 0)
                     {
-                        // Eased Hostess Giggle / Hand-Near-Mouth Laugh (rises smoothly during laugh burst, then returns cleanly to lap!)
+                        // Eased Hostess Giggle / Hand-Near-Mouth Laugh
                         float laughEnv = ComputeBurstEnvelope(boothClock + 0.3f, 4.1f, 0.44f, 0.28f);
                         float giggle = Mathf.Sin(t * 7.2f) * 3.0f * laughEnv;
                         ApplyTorsoAndHead(lerp, leanFwd: 5.5f + laughEnv * 1.5f, yawTotal: socialYaw, headPitch: laughEnv * 3f + giggle, headTilt: partnerYawSign * (4.5f + laughEnv * 3.5f));
@@ -1026,15 +1206,44 @@ namespace CabaretClub.Floor
                             laughEnv > 0.35f ? FingerPose.OpenFlat : FingerPose.Relaxed, lerp);
                         ApplyArm(true, new Vector3(10f, 8f, -76f), new Vector3(0f, 26f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
                     }
+                    else if (!isHostess && talkVariation == 0 && isHappy)
+                    {
+                        // Customer Hearty Laugh (leans back with shoulder bounce)
+                        activeState = CabaretAnimStateName.Customer_HeartyLaugh;
+                        float laughEnv = ComputeBurstEnvelope(boothClock + 0.2f, 4.0f, 0.46f, 0.25f);
+                        float chuckle = Mathf.Sin(t * 8.2f) * 4.0f * laughEnv;
+                        ApplyTorsoAndHead(lerp, leanFwd: -8f * laughEnv, yawTotal: socialYaw, headPitch: -7f * laughEnv + chuckle, headTilt: partnerYawSign * 4f);
+                        ApplyArm(false, new Vector3(16f + laughEnv * 16f, -12f, 70f), new Vector3(0f, -48f - laughEnv * 22f, 0f), Vector3.zero, FingerPose.OpenFlat, lerp);
+                        ApplyArm(true,  new Vector3(10f, 8f, -76f), new Vector3(0f, 26f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
+                    }
                     else if (talkVariation == 1)
                     {
-                        // Eased single-hand conversational phrase from relaxed lap posture
-                        ApplyArm(false,
-                            Vector3.Lerp(new Vector3(10f, -8f, 76f), new Vector3(24f + gWave * 0.4f, -14f, 66f), talkBurst),
-                            Vector3.Lerp(new Vector3(0f, -24f, 0f), new Vector3(0f, -52f - gWave, 0f), talkBurst),
-                            Vector3.Lerp(Vector3.zero, new Vector3(-10f, 0f, -gWave * 0.4f), talkBurst),
-                            talkBurst > 0.35f ? FingerPose.OpenFlat : FingerPose.Relaxed, lerp);
-                        ApplyArm(true, new Vector3(10f, 6f, -76f), new Vector3(0f, 24f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
+                        // Wide Two-Hand Animated Storytelling
+                        activeState = CabaretAnimStateName.Conversation_AnimatedStory;
+                        ApplyTorsoAndHead(lerp, leanFwd: talkLean + 2f, yawTotal: socialYaw, headPitch: microNod, headTilt: partnerYawSign * 3.2f);
+                        ApplyArm(false, Vector3.Lerp(new Vector3(10f, -8f, 76f), new Vector3(30f + gWave * 0.5f, -18f, 60f), talkBurst),
+                            Vector3.Lerp(new Vector3(0f, -24f, 0f), new Vector3(0f, -64f - gWave, 0f), talkBurst), Vector3.zero, FingerPose.OpenFlat, lerp);
+                        ApplyArm(true, Vector3.Lerp(new Vector3(10f, 8f, -76f), new Vector3(26f - gWave * 0.4f, 16f, -62f), talkBurst),
+                            Vector3.Lerp(new Vector3(0f, 24f, 0f), new Vector3(0f, 56f + gWave, 0f), talkBurst), Vector3.zero, FingerPose.OpenFlat, lerp);
+                    }
+                    else if (talkVariation == 2)
+                    {
+                        // Whisper Flirt (leans across table; hostess tucks hair behind ear)
+                        activeState = CabaretAnimStateName.Conversation_WhisperFlirt;
+                        float flirtK = ComputeBurstEnvelope(boothClock + 0.4f, 4.4f, 0.52f, 0.28f);
+                        ApplyTorsoAndHead(lerp, leanFwd: 8f + flirtK * 5f, yawTotal: socialYaw, headPitch: 2f, headTilt: partnerYawSign * (5f + flirtK * 4f));
+                        if (isHostess)
+                        {
+                            ApplyArm(false, Vector3.Lerp(new Vector3(10f, -8f, 76f), new Vector3(48f, -20f, 38f), flirtK),
+                                Vector3.Lerp(new Vector3(0f, -24f, 0f), new Vector3(0f, -108f, 0f), flirtK),
+                                Vector3.Lerp(Vector3.zero, new Vector3(-12f, 0f, -18f), flirtK), FingerPose.OpenFlat, lerp);
+                            ApplyArm(true, new Vector3(10f, 8f, -76f), new Vector3(0f, 26f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
+                        }
+                        else
+                        {
+                            ApplyArm(false, new Vector3(14f, -10f, 72f), new Vector3(0f, -38f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
+                            ApplyArm(true,  new Vector3(14f,  10f, -72f), new Vector3(0f,  38f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
+                        }
                     }
                     else
                     {
@@ -1049,16 +1258,18 @@ namespace CabaretClub.Floor
                 }
                 else
                 {
-                    // Calm Attentive Listening: punctuated double-nods + safe posture archetype variety
+                    // Calm Attentive Listening: varied 1-nod / 2-nod cadence + micro eye-saccade head turns
                     activeState = isHappy ? CabaretAnimStateName.Customer_Happy_Turn : CabaretAnimStateName.Conversation_Listen;
                     float nodBurst = ComputeBurstEnvelope(t + 1.1f, 4.8f, 0.34f, 0.28f);
-                    float nodCycle = Mathf.Max(0f, Mathf.Sin(t * 4.2f)) * (isHappy ? 7.0f : 4.8f) * nodBurst;
+                    float nodFreq = (turnBlock % 2 == 0) ? 4.2f : 2.3f;
+                    float nodCycle = Mathf.Max(0f, Mathf.Sin(t * nodFreq)) * (isHappy ? 7.5f : 5.0f) * nodBurst;
+                    float saccade = Mathf.Sin(t * 2.1f + tableSeed) * 2.4f;
                     float laughBackBurst = isHappy && _postureArchetype == 2
                         ? ComputeBurstEnvelope(t + 0.4f, 6.4f, 0.28f, 0.30f)
                         : 0f;
                     float baseListenLean = isHostess ? 5.2f : (isHappy ? 4.2f : (_postureArchetype == 1 ? 1.8f : 2.8f));
                     float listenLean = baseListenLean + breath * 0.8f - laughBackBurst * 6.5f;
-                    ApplyTorsoAndHead(lerp, leanFwd: listenLean, yawTotal: socialYaw, headPitch: nodCycle - laughBackBurst * 5.0f, headTilt: partnerYawSign * (isHostess ? 4.2f : 2.0f));
+                    ApplyTorsoAndHead(lerp, leanFwd: listenLean, yawTotal: socialYaw + saccade, headPitch: nodCycle - laughBackBurst * 5.0f, headTilt: partnerYawSign * (isHostess ? 4.2f : 2.0f));
 
                     if (!isHostess && (_postureArchetype == 0 || (tableSeed % 3) == 1) && !isHappy)
                     {
@@ -1075,8 +1286,9 @@ namespace CabaretClub.Floor
                 return;
             }
 
-            // 10. Ambient Seated Idle (Waiting alone — smooth eased watch check when impatient, calm glances when patient)
-            if (!isHostess && isWaitingImpatient)
+            // 10. Ambient Solo Seated Idle (Readable wide-view life: Watch check, Smartphone scroll, Whisky swirl, Cigar puff, Club scan)
+            int soloBehavior = (Mathf.FloorToInt(t / 7.5f) + tableSeed) % 5;
+            if (!isHostess && (isWaitingImpatient || soloBehavior == 0))
             {
                 activeState = CabaretAnimStateName.Customer_Wait_Impatient;
                 float watchK = ComputeBurstEnvelope(t, 4.8f, 0.38f, 0.25f);
@@ -1088,8 +1300,61 @@ namespace CabaretClub.Floor
                 ApplyArm(false, new Vector3(14f, -8f, 74f), new Vector3(0f, -32f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
                 return;
             }
-
-            activeState = CabaretAnimStateName.Idle_Seated;
+            if (!isHostess && soloBehavior == 1)
+            {
+                activeState = CabaretAnimStateName.Customer_CheckPhone;
+                float thumbTap = Mathf.Sin(t * 5.5f) * 3f;
+                ApplyTorsoAndHead(lerp, leanFwd: 8f, yawTotal: -4f + slow * 4f, headPitch: 18f, headTilt: 2f);
+                ApplyArm(false, new Vector3(30f, -18f, 58f), new Vector3(0f, -86f, 0f), new Vector3(-10f + thumbTap, 12f, -12f), FingerPose.CupGrip, lerp);
+                ApplyArm(true,  new Vector3(14f,   8f, -74f), new Vector3(0f, 32f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
+                return;
+            }
+            if (!isHostess && soloBehavior == 2)
+            {
+                activeState = CabaretAnimStateName.Customer_SwirlGlass;
+                activeHeldProp = HeldPropType.WhiskyGlass;
+                float swirl = Mathf.Sin(t * 4.0f) * 9f;
+                ApplyTorsoAndHead(lerp, leanFwd: -2f, yawTotal: partnerYawSign * 16f + slow * 5f, headPitch: 2f, headTilt: -2f);
+                ApplyArm(false, new Vector3(24f, -14f, 64f), new Vector3(0f, -68f, 0f), new Vector3(swirl * 0.4f, 0f, swirl), FingerPose.CupGrip, lerp);
+                ApplyArm(true,  new Vector3(-6f, -18f, -42f), new Vector3(0f, 26f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
+                return;
+            }
+            if (!isHostess && soloBehavior == 3 && prefersCubanCigar)
+            {
+                activeState = CabaretAnimStateName.Customer_SmokeCigar;
+                activeHeldProp = HeldPropType.CubanCigar;
+                // Smooth puff cycle: raise cigar to mouth (0..0.38), draw (0.38..0.55), lower & tilt head back to exhale (0.55..1.0)
+                float cyc = Mathf.Repeat(t, 6.0f) / 6.0f;
+                float raiseK = cyc < 0.25f ? Mathf.SmoothStep(0f, 1f, cyc / 0.25f)
+                             : cyc < 0.50f ? 1f
+                             : cyc < 0.72f ? Mathf.SmoothStep(1f, 0f, (cyc - 0.50f) / 0.22f)
+                             : 0f;
+                float exhaleK = (cyc >= 0.55f && cyc < 0.92f)
+                    ? SmoothTrapezoid((cyc - 0.55f) / 0.37f, 0.30f, 0.40f)
+                    : 0f;
+                ApplyTorsoAndHead(lerp,
+                    leanFwd: -3f - exhaleK * 4f,
+                    yawTotal: partnerYawSign * 14f + slow * 4f,
+                    headPitch: -4f * raiseK - 14f * exhaleK,
+                    headTilt: slow * 2f);
+                ApplyArm(false,
+                    Vector3.Lerp(new Vector3(18f, -12f, 66f), new Vector3(54f, -22f, 38f), raiseK),
+                    Vector3.Lerp(new Vector3(0f, -54f, 0f), new Vector3(0f, -108f, 0f), raiseK),
+                    new Vector3(14f * raiseK, 0f, -22f * raiseK),
+                    FingerPose.TwoFingerTap, lerp);
+                ApplyArm(true, new Vector3(-6f, -18f, -42f), new Vector3(0f, 26f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
+                return;
+            }
+            if (!isHostess && soloBehavior == 4)
+            {
+                activeState = CabaretAnimStateName.Customer_LoosenTie_Relax;
+                float tug = ComputeBurstEnvelope(t, 5.4f, 0.45f, 0.25f);
+                ApplyTorsoAndHead(lerp, leanFwd: -4f, yawTotal: partnerYawSign * 8f + slow * 6f, headPitch: -4f * tug, headTilt: slow * 2f);
+                ApplyArm(false, Vector3.Lerp(new Vector3(12f, -8f, 74f), new Vector3(42f, -22f, 44f), tug),
+                    Vector3.Lerp(new Vector3(0f, -28f, 0f), new Vector3(0f, -96f, 0f), tug), Vector3.zero, FingerPose.PinchC, lerp);
+                ApplyArm(true,  new Vector3(-6f, -18f, -42f), new Vector3(0f, 26f, 0f), Vector3.zero, FingerPose.Relaxed, lerp);
+                return;
+            }
             float glanceEnv = ComputeBurstEnvelope(t, 6.2f, 0.36f, 0.28f);
             float scanYaw = partnerYawSign * 12f + Mathf.Sin(t * 0.45f) * 14f * glanceEnv;
             ApplyTorsoAndHead(lerp, leanFwd: 2.0f + Mathf.Sin(t * 1.4f) * 1.0f, yawTotal: scanYaw, headPitch: glanceEnv * 2.0f, headTilt: slow * 1.4f);
@@ -1114,11 +1379,11 @@ namespace CabaretClub.Floor
 
         private void ApplyTorsoAndHead(float lerp, float leanFwd, float yawTotal, float headPitch, float headTilt)
         {
-            // VRM 0.0 local space: Spine/Chest/Neck/Head point +Y, Front is -Z -> -X leans/nods FORWARD, +X leans/tilts BACK!
+            // VRM 0.0 local space: Spine leads, Chest follows, Neck & Head trail with 2026 organic overlap lag
             BlendBone(_spine, _spineRest, new Vector3(-leanFwd * 0.55f, yawTotal * 0.28f, 0f), lerp);
-            BlendBone(_chest, _chestRest, new Vector3(-leanFwd * 0.45f, yawTotal * 0.24f, 0f), lerp);
-            BlendBone(_neck,  _neckRest,  new Vector3(-headPitch * 0.30f, yawTotal * 0.16f, 0f), lerp);
-            BlendBone(_head,  _headRest,  new Vector3(-headPitch * 0.70f, yawTotal * 0.32f, headTilt), lerp);
+            BlendBone(_chest, _chestRest, new Vector3(-leanFwd * 0.45f, yawTotal * 0.24f, 0f), lerp * 0.88f);
+            BlendBone(_neck,  _neckRest,  new Vector3(-headPitch * 0.30f, yawTotal * 0.16f, 0f), lerp * 0.72f);
+            BlendBone(_head,  _headRest,  new Vector3(-headPitch * 0.70f, yawTotal * 0.32f, headTilt), lerp * 0.62f);
         }
 
         /// <summary>
@@ -1132,10 +1397,11 @@ namespace CabaretClub.Floor
 
             switch (sigIdx)
             {
-                case 0: // Guest Glass: Right arm raised HIGH above shoulder (U=1.40m) holding wide tumbler (CupGrip), 2 clear upward lifts; Left hand down
+                case 0: // Guest Glass: Right arm raised HIGH above shoulder holding wide tumbler (CupGrip), 2 upward lifts + crisp wrist-flick
                     activeState = CabaretAnimStateName.Hostess_Signal_GuestGlass;
                     float lift = Mathf.Abs(s2) * 10f;
-                    ApplyArm(false, new Vector3(52f + lift, -12f, -14f), new Vector3(0f, -68f - lift, 0f), new Vector3(0f, -18f, -20f), FingerPose.CupGrip, lerp);
+                    float flick = Mathf.Sin(Time.time * 9.0f) * 10f;
+                    ApplyArm(false, new Vector3(52f + lift, -12f, -14f), new Vector3(0f, -68f - lift, 0f), new Vector3(flick, -18f, -20f + flick * 0.5f), FingerPose.CupGrip, lerp);
                     ApplyArm(true,  new Vector3(16f,  12f, -74f),        new Vector3(0f,  48f, 0f),        Vector3.zero,                 FingerPose.Relaxed, lerp);
                     break;
 
@@ -1180,16 +1446,60 @@ namespace CabaretClub.Floor
         {
             _hips.localPosition = Vector3.Lerp(_hips.localPosition, _hipsRestPos, lerp);
             BlendBone(_hips,  _hipsRestRot, Vector3.zero, lerp);
-            ApplyTorsoAndHead(lerp, leanFwd: 20f, yawTotal: 0f, headPitch: 8f, headTilt: 0f);
-            // Hands folded gracefully in front of waist during Japanese hospitality bow
-            ApplyArm(true,  new Vector3(20f,  18f, -66f), new Vector3(0f,  66f, 0f), new Vector3(0f,  12f,  8f), FingerPose.OpenFlat, lerp);
-            ApplyArm(false, new Vector3(20f, -18f,  66f), new Vector3(0f, -66f, 0f), new Vector3(0f, -12f, -8f), FingerPose.OpenFlat, lerp);
+            // Smooth animated 45-deg Japanese ojigi bow (anticipation -> deep bow hold -> smooth rise)
+            float bowPhase = Mathf.Repeat(t * 0.42f, 1f);
+            float bowCurve = bowPhase < 0.20f
+                ? Mathf.SmoothStep(0f, 1f, bowPhase / 0.20f)
+                : (bowPhase < 0.65f ? 1f : Mathf.SmoothStep(1f, 0f, (bowPhase - 0.65f) / 0.35f));
+            ApplyTorsoAndHead(lerp, leanFwd: 4f + bowCurve * 34f, yawTotal: 0f, headPitch: 2f + bowCurve * 12f, headTilt: 0f);
+            ApplyArm(true,  new Vector3(20f + bowCurve * 6f,  18f, -66f), new Vector3(0f,  66f, 0f), new Vector3(0f,  12f,  8f), FingerPose.OpenFlat, lerp);
+            ApplyArm(false, new Vector3(20f + bowCurve * 6f, -18f,  66f), new Vector3(0f, -66f, 0f), new Vector3(0f, -12f, -8f), FingerPose.OpenFlat, lerp);
             BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3(0f, 0f, -1.5f), lerp);
             BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3(0f, 0f,  1.5f), lerp);
             BlendBone(_lLowerLeg, _lLowerLegRest, Vector3.zero, lerp);
             BlendBone(_rLowerLeg, _rLowerLegRest, Vector3.zero, lerp);
             BlendBone(_lFoot,     _lFootRest,     Vector3.zero, lerp);
             BlendBone(_rFoot,     _rFootRest,     Vector3.zero, lerp);
+        }
+
+        private void ApplyStaffAmbient(float t, float lerp, float fastLerp)
+        {
+            _hips.localPosition = Vector3.Lerp(_hips.localPosition, _hipsRestPos, lerp);
+            BlendBone(_hips, _hipsRestRot, Vector3.zero, lerp);
+            BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3(0f, 0f, -2f), lerp);
+            BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3(0f, 0f,  2f), lerp);
+            BlendBone(_lLowerLeg, _lLowerLegRest, Vector3.zero, lerp);
+            BlendBone(_rLowerLeg, _rLowerLegRest, Vector3.zero, lerp);
+
+            if (staffRole == StaffAnimRole.Bartender)
+            {
+                bool shakeCycle = Mathf.Repeat(t * 0.14f, 1f) < 0.55f;
+                if (shakeCycle)
+                {
+                    activeState = CabaretAnimStateName.Bartender_ShakeCocktail;
+                    float shake = Mathf.Sin(t * 15f) * 14f;
+                    ApplyTorsoAndHead(fastLerp, leanFwd: 4f, yawTotal: Mathf.Sin(t * 2f) * 8f, headPitch: -4f, headTilt: Mathf.Sin(t * 2.5f) * 4f);
+                    ApplyArm(true,  new Vector3(68f + shake,  24f, -40f), new Vector3(0f,  86f, 0f), Vector3.zero, FingerPose.CupGrip, fastLerp);
+                    ApplyArm(false, new Vector3(68f + shake, -24f,  40f), new Vector3(0f, -86f, 0f), Vector3.zero, FingerPose.CupGrip, fastLerp);
+                }
+                else
+                {
+                    activeState = CabaretAnimStateName.Bartender_PolishGlass;
+                    float polish = Mathf.Sin(t * 7f) * 10f;
+                    ApplyTorsoAndHead(lerp, leanFwd: 5f, yawTotal: 6f, headPitch: 10f, headTilt: 3f);
+                    ApplyArm(true,  new Vector3(42f,  22f, -52f), new Vector3(0f,  86f, 0f), Vector3.zero, FingerPose.FluteDelicate, lerp);
+                    ApplyArm(false, new Vector3(44f, -22f + polish * 0.5f, 48f), new Vector3(0f, -92f + polish, 0f), Vector3.zero, FingerPose.OpenFlat, lerp);
+                }
+            }
+            else
+            {
+                activeState = CabaretAnimStateName.FrontDesk_ClipboardGreet;
+                float greetEnv = ComputeBurstEnvelope(t, 6.5f, 0.42f, 0.25f);
+                ApplyTorsoAndHead(lerp, leanFwd: 3f + greetEnv * 24f, yawTotal: Mathf.Sin(t * 0.6f) * 10f, headPitch: 6f + greetEnv * 10f, headTilt: 0f);
+                ApplyArm(true,  new Vector3(36f,  22f, -54f), new Vector3(0f,  82f, 0f), new Vector3(20f, 0f, 0f), FingerPose.OpenFlat, lerp);
+                ApplyArm(false, Vector3.Lerp(new Vector3(14f, -8f, 74f), new Vector3(38f, -18f, 46f), greetEnv),
+                    Vector3.Lerp(new Vector3(0f, -28f, 0f), new Vector3(0f, -64f, 0f), greetEnv), Vector3.zero, FingerPose.OpenFlat, lerp);
+            }
         }
 
         private void SyncHeldProps()
@@ -1199,6 +1509,7 @@ namespace CabaretClub.Floor
             bool showGlass  = (activeHeldProp == HeldPropType.WhiskyGlass);
             bool showBottle = (activeHeldProp == HeldPropType.ChampagneBottle);
             bool showFlute  = (activeHeldProp == HeldPropType.ChampagneFlute);
+            bool showCigar  = (activeHeldProp == HeldPropType.CubanCigar);
 
             if (showGlass && _handGlassProp == null)
             {
@@ -1211,6 +1522,40 @@ namespace CabaretClub.Floor
                 _handBottleProp = BuildGripPropFromTemplate(handBottleTemplate, "HostessHandChampagneBottle", new Vector3(-0.048f, -0.025f, -0.022f), Vector3.zero, 1.0f);
             if (showFlute && _handFluteProp == null && handFluteTemplate != null)
                 _handFluteProp = BuildGripPropFromTemplate(handFluteTemplate, "HostessHandChampagneFlute", new Vector3(-0.048f, -0.022f, -0.020f), Vector3.zero, 1.0f);
+            if (showCigar && _handCigarProp == null)
+            {
+                var cigarPrefab = Resources.Load<GameObject>("Props/Prop_CubanCigar");
+                if (cigarPrefab != null)
+                {
+                    _handCigarProp = BuildGripPropFromTemplate(cigarPrefab, "CustomerHandCubanCigar", new Vector3(-0.048f, -0.018f, -0.016f), Vector3.zero, 1.0f);
+                    // Attach subtle glowing ember + curling smoke wisp particle system at cigar tip
+                    var tipGo = new GameObject("CigarSmokeWisp");
+                    tipGo.transform.SetParent(_handCigarProp.transform, false);
+                    tipGo.transform.localPosition = new Vector3(0f, 0.065f, 0f);
+                    _cigarSmokePs = tipGo.AddComponent<ParticleSystem>();
+                    var main = _cigarSmokePs.main;
+                    main.loop = false;
+                    main.playOnAwake = false;
+                    main.startLifetime = new ParticleSystem.MinMaxCurve(1.4f, 2.2f);
+                    main.startSpeed = new ParticleSystem.MinMaxCurve(0.08f, 0.16f);
+                    main.startSize = new ParticleSystem.MinMaxCurve(0.025f, 0.065f);
+                    main.startColor = new Color(0.86f, 0.88f, 0.94f, 0.28f);
+                    main.gravityModifier = -0.04f;
+                    main.maxParticles = 24;
+                    var em = _cigarSmokePs.emission;
+                    em.rateOverTime = 5f;
+                    var shape = _cigarSmokePs.shape;
+                    shape.shapeType = ParticleSystemShapeType.Cone;
+                    shape.angle = 14f;
+                    shape.radius = 0.008f;
+                }
+            }
+            if (_cigarSmokePs != null)
+            {
+                bool shouldSmoke = showCigar && activeState == CabaretAnimStateName.Customer_SmokeCigar;
+                if (shouldSmoke && !_cigarSmokePs.isPlaying) _cigarSmokePs.Play();
+                else if (!shouldSmoke && _cigarSmokePs.isPlaying) _cigarSmokePs.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            }
 
             if (_handGlassProp != null && _handGlassProp.activeSelf != showGlass)
                 _handGlassProp.SetActive(showGlass);
@@ -1223,6 +1568,8 @@ namespace CabaretClub.Floor
             }
             if (_handFluteProp != null && _handFluteProp.activeSelf != showFlute)
                 _handFluteProp.SetActive(showFlute);
+            if (_handCigarProp != null && _handCigarProp.activeSelf != showCigar)
+                _handCigarProp.SetActive(showCigar);
 
             if (!isHostess && wristWatchTemplate != null && _wristWatchProp == null && _lHand != null)
             {
@@ -1316,8 +1663,40 @@ namespace CabaretClub.Floor
             switch (activeState)
             {
                 case CabaretAnimStateName.Fever_Cheer:
-                    targetJoy = 85f; targetA = 25f + Mathf.Abs(Mathf.Sin(t * 6f)) * 20f;
+                case CabaretAnimStateName.Customer_Booth_Dance_Disco:
+                case CabaretAnimStateName.Customer_Booth_Dance_Hype:
+                case CabaretAnimStateName.Hostess_Champagne_Pop:
+                case CabaretAnimStateName.Customer_HeartyLaugh:
+                    targetJoy = 90f; targetA = 25f + Mathf.Abs(Mathf.Sin(t * 6f)) * 24f;
                     break;
+                case CabaretAnimStateName.Hostess_Fever_Dance_BlowKiss:
+                    targetJoy = 85f; targetFun = 40f;
+                    targetO = Mathf.Repeat(t, 3.2f) > 2.2f ? 32f : 8f;
+                    break;
+                case CabaretAnimStateName.Hostess_LighterSpark:
+                    targetFun = 55f; targetJoy = 30f;
+                    break;
+                case CabaretAnimStateName.Customer_Drink:
+                    targetFun = 28f;
+                    targetO = (_drinkTimer >= 2.25f) ? 16f : 0f;
+                    break;
+                case CabaretAnimStateName.Customer_Sheepish_Apology:
+                    targetSorrow = 45f; targetFun = 20f;
+                    break;
+                case CabaretAnimStateName.VIP_CriticalAppraisal:
+                    targetFun = currentMood >= 70f ? 50f : 0f; targetAngry = currentMood < 45f ? 55f : 0f;
+                    break;
+                case CabaretAnimStateName.Conversation_WhisperFlirt:
+                    targetFun = 65f; targetJoy = 35f;
+                    break;
+                case CabaretAnimStateName.Customer_Drunk_Sway:
+                    targetAngry = 55f; targetSorrow = 30f; targetO = 22f;
+                    break;
+                case CabaretAnimStateName.Customer_SmokeCigar:
+                    targetFun = 35f;
+                    targetO = (Mathf.Repeat(t, 6.0f) >= 2.2f && Mathf.Repeat(t, 6.0f) <= 5.0f) ? 38f : 12f;
+                    break;
+                case CabaretAnimStateName.Conversation_AnimatedStory:
                 case CabaretAnimStateName.Hostess_Recoil_Rowdy:
                 case CabaretAnimStateName.Hostess_Trouble_DefensiveStand:
                     targetSurprised = 75f; targetSorrow = 45f; targetO = 25f;

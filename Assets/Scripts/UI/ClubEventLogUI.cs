@@ -19,6 +19,8 @@ namespace CabaretClub.UI
         private readonly Dictionary<int, TableState> lastStates = new Dictionary<int, TableState>();
         private CanvasGroup logCanvasGroup;
         private Club3DCameraController cachedCamCtrl;
+        private float fadeTimer = 0f;
+        private const float FadeHoldSeconds = 3.5f;
 
         private void Start()
         {
@@ -26,7 +28,7 @@ namespace CabaretClub.UI
                 gameManager.OnClubLogMessage += PushLine;
             logCanvasGroup = GetComponent<CanvasGroup>();
             if (logCanvasGroup == null) logCanvasGroup = gameObject.AddComponent<CanvasGroup>();
-            cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
+            cachedCamCtrl = ClubSceneServices.Get<Club3DCameraController>();
             if (TryGetComponent<RectTransform>(out var rt))
             {
                 rt.anchorMin = new Vector2(0.380f, 0.02f);
@@ -60,15 +62,18 @@ namespace CabaretClub.UI
             while (lines.Count > 3) lines.Dequeue();
             if (logText != null)
                 logText.text = string.Join("\n", lines);
+            fadeTimer = FadeHoldSeconds;
         }
 
         private void Update()
         {
-            if (cachedCamCtrl == null) cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
+            if (cachedCamCtrl == null) cachedCamCtrl = ClubSceneServices.Get<Club3DCameraController>();
+            if (fadeTimer > 0f) fadeTimer -= Time.unscaledDeltaTime;
             if (logCanvasGroup != null)
             {
-                bool showLog = cachedCamCtrl == null || !cachedCamCtrl.IsZoomedIntoBooth;
-                logCanvasGroup.alpha = showLog ? 1f : 0f;
+                bool showLog = (cachedCamCtrl == null || !cachedCamCtrl.IsZoomedIntoBooth) && lines.Count > 0;
+                float targetAlpha = !showLog ? 0f : (fadeTimer > 0.8f ? 1f : Mathf.Clamp01(fadeTimer / 0.8f));
+                logCanvasGroup.alpha = Mathf.Lerp(logCanvasGroup.alpha, targetAlpha, Time.unscaledDeltaTime * 10f);
                 logCanvasGroup.blocksRaycasts = false;
                 logCanvasGroup.interactable = false;
             }

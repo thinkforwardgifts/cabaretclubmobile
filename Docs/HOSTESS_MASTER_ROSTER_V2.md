@@ -1,5 +1,6 @@
-# Hostess Master Roster & V2 Upgrade Notes (`12/6 v4`)
+# Hostess Master Roster & V2 Upgrade Notes (`v12.10` — Finalized `2026-12-10`)
 
+**Version:** `v12.10` (Frozen archive: `Archive/HostessModels_v12.10/`, live Unity path: `Assets/Resources/HostessModels_v2/`, verified `UNITY_EXIT=0`)  
 **Status:** Active in-game (`PortraitCache.cs` + `Booth3DVisuals.cs` + `RecruitRosterCatalog.cs`)  
 **Total Active Hostesses:** **40** (**8 Headliners** + **32 Non-Headliner Recruits**, 4 per archetype across 8 silhouettes)  
 **Customers:** Unchanged (`Assets/Resources/CustomerModels/` & `Assets/Resources/Portraits/Customers/` untouched; MakeHuman V2 test files archived to `Archive/MakeHuman_Customers_v2/`).

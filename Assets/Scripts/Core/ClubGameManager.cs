@@ -52,6 +52,9 @@ namespace CabaretClub.Core
         public int totalShiftRevenue = 0;
         public float feverGauge = 0f; // 0..300 (Lv.1 / Lv.2 / Lv.3)
         public bool isFeverActive = false;
+        [HideInInspector] public bool isFeverCutInActive = false;
+        private float feverCutInTimer = 0f;
+        private const float FeverCutInDuration = 1.25f;
         public float feverTimeRemaining = 0f;
         public float activeFeverMult = 1.5f;
         public int activeFeverLevel = 0;
@@ -69,6 +72,10 @@ namespace CabaretClub.Core
         [NonSerialized] public int lastShiftFansBefore = 0;
         [NonSerialized] public int lastShiftFansAfter = 0;
         [NonSerialized] public bool lastShiftHadRival = false;
+        [NonSerialized] public bool lastShiftWasTutorial = false;
+        [NonSerialized] public bool isTutorialShift = false;
+        [NonSerialized] public bool isTutorialPaused = false;
+        [NonSerialized] public bool tutorialSuppressAutoEvents = false;
         [NonSerialized] public bool lastShiftRivalWon = false;
         [NonSerialized] public string lastShiftRivalClubName = "";
         [NonSerialized] public int lastShiftRivalTargetRevenue = 0;
@@ -138,6 +145,60 @@ namespace CabaretClub.Core
         private int clubLastMilestone = 0;
 
         public event Action<string> OnClubLogMessage;
+        public event Action<HostessData, string> OnHostessOneLiner;
+
+        // Active mid-game hook state for the running shift
+        [NonSerialized] public RivalBossGimmickDef activeRivalGimmick;
+        [NonSerialized] public int activeRivalPhaseIndex = 0;
+        [NonSerialized] public bool goldenCriticSpawnedThisShift = false;
+        [NonSerialized] public bool goldenCriticPlannedThisShift = false;
+        [NonSerialized] public string lastShiftGoldenCriticHeadline = "";
+        private float lastOneLinerTime = -20f;
+        private AudioSource hookVoiceSource;
+
+        [NonSerialized] public int handSignalStreak = 0;
+
+        public int GetActiveRegionIndex()
+        {
+            var reg = IsValidRival(activeRival) ? activeRival : progression?.GetSelectedDistrictLeague();
+            return (progression != null && reg != null && progression.leagues != null)
+                ? Mathf.Max(0, progression.leagues.IndexOf(reg))
+                : 0;
+        }
+
+        public void ResetHandSignalStreak()
+        {
+            if (handSignalStreak >= 3)
+                OnClubLogMessage?.Invoke("<color=#FF8899>Service Streak broken!</color>");
+            handSignalStreak = 0;
+        }
+
+        public void TriggerHostessOneLiner(HostessData h, string line, bool playVoice = true)
+        {
+            if (h == null || string.IsNullOrEmpty(line)) return;
+            if (Time.unscaledTime - lastOneLinerTime < 6.5f) return;
+            lastOneLinerTime = Time.unscaledTime;
+            OnHostessOneLiner?.Invoke(h, line);
+            if (playVoice)
+            {
+                var vm = ClubSceneServices.Get<CabaretClub.Audio.HostessVoiceManager>(true);
+                vm?.PlayGreeting(h.id);
+            }
+        }
+
+        public void PlayHookVoiceClip(string resourcePath)
+        {
+            if (string.IsNullOrEmpty(resourcePath)) return;
+            var clip = Resources.Load<AudioClip>(resourcePath);
+            if (clip == null) return;
+            if (hookVoiceSource == null)
+            {
+                hookVoiceSource = gameObject.AddComponent<AudioSource>();
+                hookVoiceSource.playOnAwake = false;
+                hookVoiceSource.spatialBlend = 0f;
+            }
+            hookVoiceSource.PlayOneShot(clip, 0.95f);
+        }
 
         public void LogClubEvent(string msg)
         {
@@ -156,6 +217,7 @@ namespace CabaretClub.Core
 
         private void Awake()
         {
+            ClubSceneServices.Register(this);
             Time.timeScale = 1f;
             // Enforce landscape orientation on mobile devices
             Screen.orientation = ScreenOrientation.AutoRotation;
@@ -173,12 +235,17 @@ namespace CabaretClub.Core
             LoadRosterFromJson();
         }
 
+        private void OnDestroy()
+        {
+            ClubSceneServices.Unregister(this);
+        }
+
         private Club3DCameraController cachedCamCtrl;
 
         private void Start()
         {
             SyncRecruitedHostessesFromProgression();
-            cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
+            cachedCamCtrl = ClubSceneServices.Get<Club3DCameraController>();
             ConfigureActiveTables();
 
             if (floorScrollController != null)
@@ -187,14 +254,12 @@ namespace CabaretClub.Core
 
         public int GetActiveTableCountForRegion()
         {
-            // Lv.1 = 4 booths, Lv.2-Lv.7 = 6 booths, Lv.8-Lv.10 = 8 booths.
-            if (progression != null)
-            {
-                if (progression.IsDistrictUnlocked(7)) return 8;
-                if (progression.IsDistrictUnlocked(1)) return 6;
-                return 4;
-            }
-            return 4;
+            if (activeLineupIds.Count == 0 && roster.Count > 0)
+                LoadActiveLineupFromPrefs();
+            int lineupCount = activeLineupIds.Count > 0 ? activeLineupIds.Count : roster.Count;
+            if (lineupCount >= 7 || (progression != null && progression.IsDistrictUnlocked(6)))
+                return 8;
+            return 6;
         }
 
         public void ConfigureActiveTables()
@@ -289,6 +354,11 @@ namespace CabaretClub.Core
             ConfigureActiveTables();
             CabaretClub.Floor.ClubDecorManager.ApplyDecor(progression);
             promptedRestockIdsThisShift.Clear();
+            isTutorialShift = !PlayerPrefs.HasKey("CabaretClub_TutorialDone")
+                              && (progression == null || progression.shiftsCompleted == 0)
+                              && activeRival == null;
+            isTutorialPaused = false;
+            tutorialSuppressAutoEvents = isTutorialShift;
             isShiftRunning = true;
             isLastOrderMode = false;
             isClosingShift = false;
@@ -306,6 +376,7 @@ namespace CabaretClub.Core
             rivalAttackBannerText = "";
             rivalAttackBannerTimer = 0f;
             shiftTroubleCount = 0;
+            handSignalStreak = 0;
             var troubleReg = activeRival ?? progression?.GetSelectedDistrictLeague();
             int troubleRegIdx = (progression != null && troubleReg != null) ? progression.leagues.IndexOf(troubleReg) : 0;
             // Rowdy customers do not appear in Level 1 or Level 2 (regIdx < 2) on regular shifts
@@ -340,19 +411,66 @@ namespace CabaretClub.Core
 
             foreach (var table in tables)
                 if (table != null) table.ClearTable();
-            CabaretClub.UI.InteractiveTutorialDirector.TryStartShiftWalkthrough(this);
 
             // Staggered opening arrival: first guest enters right as the doors open, second guest follows ~4.8-6.0s later
             // (never dumping multiple guests through the doorway on the same frame!)
-            TrySpawnCustomer();
-            spawnTimer = UnityEngine.Random.Range(4.8f, 6.2f);
+            if (!isTutorialShift)
+            {
+                TrySpawnCustomer();
+                spawnTimer = UnityEngine.Random.Range(4.8f, 6.2f);
+            }
+            else
+            {
+                spawnTimer = 999f;
+            }
 
             var shiftLeague = activeRival ?? progression?.GetSelectedDistrictLeague();
             ClubProgressionManager.GetLeagueVibePriorities(shiftLeague, out var lTrait1, out var lTrait2, out var lSvc1, out var lSvc2);
             string leagueLabel = shiftLeague != null ? shiftLeague.leagueTitle : "Standard District";
             OnClubLogMessage?.Invoke($"<color=#F2CE6B>Tonight's Trend ({leagueLabel}): {lTrait1.GetDisplayName()} & {lTrait2.GetDisplayName()} vibes / {lSvc1.GetDisplayName()} & {lSvc2.GetDisplayName()} service in demand!</color>");
 
+            // Phase 2: Rival Boss Gimmick + Voiced Pre-Shift Taunt
+            activeRivalGimmick = IsValidRival(activeRival) ? MidGameHooksCatalog.GetRivalGimmick(activeRival.id) : null;
+            activeRivalPhaseIndex = 0;
+            if (activeRivalGimmick != null)
+            {
+                rivalAttackBannerText = $"★ BOSS GIMMICK: {activeRivalGimmick.gimmickName} — {activeRivalGimmick.shortDesc}";
+                rivalAttackBannerTimer = 6.5f;
+                OnClubLogMessage?.Invoke($"<color=#FF7799><b>{activeRival.bossName} ({activeRival.clubName}):</b> \"{activeRivalGimmick.tauntLine}\"</color>");
+                OnClubLogMessage?.Invoke($"<color=#FFD766><b>BOSS GIMMICK — {activeRivalGimmick.gimmickName}:</b> {activeRivalGimmick.shortDesc}</color>");
+                PlayHookVoiceClip(activeRivalGimmick.voiceResourcePath);
+                CabaretClub.UI.MidGameHooksOverlayUI.Instance?.ShowRivalShowdownSplash(activeRival, activeRivalGimmick);
+            }
+
+            // Phase 3B: Announce active Office Rumor Event bonus for this shift
+            if (!string.IsNullOrEmpty(MidGameHooksCatalog.ActiveOfficeEventLabel))
+                OnClubLogMessage?.Invoke($"<color=#7CEEFF><b>OFFICE EVENT ACTIVE:</b> {MidGameHooksCatalog.ActiveOfficeEventLabel}</color>");
+
+            // Phase 3A: Plan Shift 15+ Gold-Jacket Mystery VIP ("The Golden Critic")
+            goldenCriticSpawnedThisShift = false;
+            lastShiftGoldenCriticHeadline = "";
+            int shiftsDone = progression != null ? progression.shiftsCompleted : 0;
+            bool eligibleCritic = !IsValidRival(activeRival) && (MidGameHooksCatalog.ForceGoldenCriticNextShift || (shiftsDone >= 15 && !MidGameHooksCatalog.GoldenCriticAppearedLastShift && UnityEngine.Random.value < 0.35f));
+            goldenCriticPlannedThisShift = eligibleCritic;
+            if (MidGameHooksCatalog.ForceGoldenCriticNextShift)
+                MidGameHooksCatalog.ForceGoldenCriticNextShift = false;
+
             OnRevenueChanged?.Invoke(totalShiftRevenue);
+
+            // Reset any residual Fever/cut-in flags on shift start & pre-warm lineup hostess GLBs
+            isFeverCutInActive = false;
+            feverCutInTimer = 0f;
+            isFeverActive = false;
+            var lineup = GetActiveStandbyRoster();
+            for (int ti = 0; ti < tables.Count; ti++)
+            {
+                var tbl = tables[ti];
+                if (tbl != null && tbl.gameObject.activeInHierarchy)
+                {
+                    var vis = tbl.GetComponent<CabaretClub.Floor.Booth3DVisuals>();
+                    if (vis != null) { vis.PrewarmShiftModels(lineup); break; }
+                }
+            }
         }
 
         /// <summary>
@@ -374,8 +492,13 @@ namespace CabaretClub.Core
             float regProgress = (reg != null && reg.bossUnlockFans > 0)
                 ? Mathf.Clamp01(reg.regionFans / (float)reg.bossUnlockFans)
                 : 0f;
-            float baseTarget = Mathf.Lerp(regMax, regMin, regProgress);
+            float fanOverflowBonus = (reg != null && reg.bossUnlockFans > 0 && reg.regionFans > reg.bossUnlockFans)
+                ? Mathf.Clamp01((reg.regionFans - reg.bossUnlockFans) / (float)reg.bossUnlockFans) * 0.15f
+                : 0f;
+            float baseTarget = Mathf.Lerp(regMax, regMin, regProgress) * (1f - fanOverflowBonus);
             float jittered = baseTarget * UnityEngine.Random.Range(0.92f, 1.08f);
+            if (activeRivalGimmick != null)
+                jittered *= activeRivalGimmick.spawnIntervalMult;
             return Mathf.Clamp(jittered, 1.8f, regMax);
         }
 
@@ -384,7 +507,7 @@ namespace CabaretClub.Core
             if (!isShiftRunning)
                 return;
 
-            if (cachedCamCtrl == null) cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
+            if (cachedCamCtrl == null) cachedCamCtrl = ClubSceneServices.Get<Club3DCameraController>();
 
             // Hard closing beat after timer hits 0:00 — Fever & spend are frozen while everyone bows and leaves
             if (isClosingShift)
@@ -406,8 +529,20 @@ namespace CabaretClub.Core
             // Authentic Classic Cabaret Booth-Zoom Clock Rule:
             // Keep Time.timeScale = 1f so 3D VRoid animations, VRM facial expressions, VFX & tabletop physics run live,
             // while freezing the 3-minute shift clock & background table timers whenever zoomed into a booth popup!
-            if (cachedCamCtrl != null && cachedCamCtrl.IsZoomedIntoBooth)
+            if ((cachedCamCtrl != null && cachedCamCtrl.IsZoomedIntoBooth) || isTutorialPaused)
                 return;
+
+            // Brief Fever Time cut-in pose pauses shift clock, fever timer & table drain so it never costs in-game time
+            if (isFeverCutInActive)
+            {
+                feverCutInTimer -= Time.unscaledDeltaTime;
+                if (feverCutInTimer <= 0f)
+                {
+                    isFeverCutInActive = false;
+                    feverCutInTimer = 0f;
+                }
+                return;
+            }
 
             float dt = Time.deltaTime;
             shiftTimeRemaining -= dt;
@@ -428,8 +563,8 @@ namespace CabaretClub.Core
             if (activeRival != null)
                 TickBossBattleAI(dt);
 
-            // Last Order arrival cutoff: halt new guest arrivals with <= 25s remaining
-            if (!isLastOrderMode && shiftTimeRemaining > 25f)
+            // Customers keep arriving right up until the shift clock hits 0:00 (suppressed during scripted tutorial steps)
+            if (!isLastOrderMode && !tutorialSuppressAutoEvents && shiftTimeRemaining > 0f)
             {
                 spawnTimer -= dt;
                 if (spawnTimer <= 0f)
@@ -462,15 +597,36 @@ namespace CabaretClub.Core
                     }
                 }
                 if (!seated)
-                    h.currentStamina = Mathf.Min(h.maxStamina, h.currentStamina + dt * 0.75f);
+                    h.currentStamina = Mathf.Min(h.maxStamina, h.currentStamina + dt * 0.42f);
+            }
+
+            // Phase 2: Rotating 30s phases for Final Boss (r10 Mizuno)
+            if (activeRivalGimmick != null && activeRivalGimmick.isRotatingPhases)
+            {
+                float elapsed = shiftDurationSeconds - shiftTimeRemaining;
+                int phaseIdx = Mathf.FloorToInt(elapsed / 30f) % 3;
+                if (phaseIdx != activeRivalPhaseIndex)
+                {
+                    activeRivalPhaseIndex = phaseIdx;
+                    string pName = phaseIdx == 0 ? "HIGH-ROLLER SURGE" : phaseIdx == 1 ? "EXECUTIVE SERVICE RUSH" : "SOVEREIGN FEVER TEST";
+                    rivalAttackBannerText = $"★ FINAL PHASE {phaseIdx + 1}: {pName} ★";
+                    rivalAttackBannerTimer = 4.5f;
+                    OnClubLogMessage?.Invoke($"<color=#FFD766><b>MIZUNO PHASE SHIFT:</b> {pName}!</color>");
+                }
             }
 
             float decorMult = (progression != null ? 1f + progression.GetUpgradeLevel("decor") * 0.15f : 1f)
-                            * CabaretClub.Floor.ClubDecorCatalog.GetGuestSpendMult(progression);
+                            * CabaretClub.Floor.ClubDecorCatalog.GetGuestSpendMult(progression)
+                            * MidGameHooksCatalog.NextShiftSpendMult;
+            float phaseDecayMult = (activeRivalGimmick != null && activeRivalGimmick.isRotatingPhases && activeRivalPhaseIndex == 1) ? 1.22f : 1f;
             float decayMult = (progression != null ? Mathf.Max(0.25f, 1f - progression.GetUpgradeLevel("ambiance") * 0.15f) : 1f)
-                            * CabaretClub.Floor.ClubDecorCatalog.GetMoodDecayMult(progression);
+                            * CabaretClub.Floor.ClubDecorCatalog.GetMoodDecayMult(progression)
+                            * (activeRivalGimmick != null ? activeRivalGimmick.moodDecayMult : 1f)
+                            * phaseDecayMult;
             float stamMult  = (progression != null ? Mathf.Max(0.25f, 1f - progression.GetUpgradeLevel("spa") * 0.15f) : 1f)
-                            * CabaretClub.Floor.ClubDecorCatalog.GetStaminaDrainMult(progression);
+                            * CabaretClub.Floor.ClubDecorCatalog.GetStaminaDrainMult(progression)
+                            * MidGameHooksCatalog.NextShiftStaminaMult
+                            * ((activeRivalGimmick != null && !isFeverActive) ? activeRivalGimmick.staminaDrainOutsideFeverMult : 1f);
 
             if (rowdyFloorCooldown > 0f)
                 rowdyFloorCooldown = Mathf.Max(0f, rowdyFloorCooldown - dt);
@@ -497,7 +653,7 @@ namespace CabaretClub.Core
                 {
                     if (table.assignedHostess != null)
                         hostessesWorkedThisShift.Add(table.assignedHostess.id);
-                    bool canFloorAllowRowdy = rowdyFloorCooldown <= 0f && shiftTroubleCount < maxTroublesPerShift && !HasActiveRowdyTable();
+                    bool canFloorAllowRowdy = !tutorialSuppressAutoEvents && rowdyFloorCooldown <= 0f && shiftTroubleCount < maxTroublesPerShift && !HasActiveRowdyTable();
                     table.Tick(dt, isFeverActive, activeFeverMult, decorMult, decayMult, stamMult, activeFeverLevel, canFloorAllowRowdy);
                 }
             }
@@ -509,6 +665,8 @@ namespace CabaretClub.Core
         private void EndFeverImmediately()
         {
             isFeverActive = false;
+            isFeverCutInActive = false;
+            feverCutInTimer = 0f;
             feverTimeRemaining = 0f;
             activeFeverLevel = 0;
             for (int ti = 0; ti < tables.Count; ti++)
@@ -526,8 +684,8 @@ namespace CabaretClub.Core
             EndFeverImmediately();
             feverGauge = 0f;
 
-            FindAnyObjectByType<CabaretClub.UI.HandSignalPopupUI>()?.Close();
-            FindAnyObjectByType<CabaretClub.UI.CheckoutPopupUI>()?.Close();
+            ClubSceneServices.Get<CabaretClub.UI.HandSignalPopupUI>()?.Close();
+            ClubSceneServices.Get<CabaretClub.UI.CheckoutPopupUI>()?.Close();
             if (cachedCamCtrl != null)
             {
                 cachedCamCtrl.ClearBoothZoom();
@@ -621,7 +779,7 @@ namespace CabaretClub.Core
 
         public void ActivateFever()
         {
-            if (!isShiftRunning || isClosingShift || shiftTimeRemaining <= 0f || feverGauge < 100f || isFeverActive)
+            if (!isShiftRunning || isClosingShift || shiftTimeRemaining <= 0f || feverGauge < 100f || isFeverActive || isFeverCutInActive)
                 return;
 
             int lv = feverGauge >= 300f ? 3 : feverGauge >= 200f ? 2 : 1;
@@ -629,6 +787,8 @@ namespace CabaretClub.Core
             activeFeverMult = lv == 3 ? 2.2f : lv == 2 ? 1.8f : 1.5f;
             feverGauge = 0f;
             isFeverActive = true;
+            isFeverCutInActive = true;
+            feverCutInTimer = FeverCutInDuration;
             int soundLvl = progression != null ? progression.GetUpgradeLevel("sound") : 0;
             feverTimeRemaining = 15f + soundLvl * 3f;
 
@@ -650,6 +810,16 @@ namespace CabaretClub.Core
                 }
             }
             OnClubLogMessage?.Invoke($"<color=#F5D033>CHAMPAGNE TIME Lv.{lv}! Spend multiplier active!</color>");
+            // Phase 4A: Non-blocking Fever 1-liner from an active seated Headliner
+            for (int ti = 0; ti < tables.Count; ti++)
+            {
+                var t = tables[ti];
+                if (t != null && t.isInFever && t.assignedHostess != null)
+                {
+                    TriggerHostessOneLiner(t.assignedHostess, MidGameHooksCatalog.GetFeverLine(t.assignedHostess.id), true);
+                    break;
+                }
+            }
         }
 
         private bool IsEntranceDoorwayCrowded()
@@ -668,18 +838,64 @@ namespace CabaretClub.Core
         public int GetMaxSimultaneousOccupiedTables()
         {
             int activeMax = GetActiveTableCountForRegion();
-            if (progression != null && progression.IsDistrictUnlocked(6)) return activeMax; // Lv.7+ = 8
-            var reg = activeRival ?? progression?.GetSelectedDistrictLeague();
-            int regIdx = (progression != null && reg != null) ? progression.leagues.IndexOf(reg) : 0;
-            if (regIdx <= 0)
-            {
-                int fans = reg != null ? reg.regionFans : 0;
-                if (fans < 150) return Mathf.Min(activeMax, 3);
-                if (fans < 300) return Mathf.Min(activeMax, 4);
-                return Mathf.Min(activeMax, 5);
-            }
-            return activeMax;
+            int lineupCount = activeLineupIds.Count > 0 ? activeLineupIds.Count : roster.Count;
+            return Mathf.Min(activeMax, Mathf.Max(1, lineupCount));
         }
+
+        public CustomerData CreateTutorialCustomer(AppealTrait preferredTrait)
+        {
+            int occIdx = System.Array.FindIndex(CustomerData.AllOccupations, o => o.archetype == CustomerArchetype.Businessman);
+            var occ = CustomerData.AllOccupations[occIdx >= 0 ? occIdx : 0];
+            return new CustomerData
+            {
+                customerName = occ.displayName,
+                archetype = occ.archetype,
+                portraitKey = $"cust_{occ.portraitIndex:00}",
+                tier = occ.tier,
+                preferredTrait = preferredTrait,
+                preferredService = ServiceStat.Talk,
+                isLongSession = false,
+                patienceSeconds = occ.patienceSeconds,
+                baseSpendPerMinute = occ.baseSpendPerMinute,
+                troubleMultiplier = occ.troubleMultiplier,
+                outfitStyle = occ.outfitStyle,
+                hairStyle = occ.hairStyle,
+                headProp = occ.headProp,
+                eyeProp = occ.eyeProp,
+                chestProp = occ.chestProp,
+                heightScaleOverride = occ.heightScale,
+                customSuitColor = occ.suitColor,
+                customHairColor = occ.hairColor
+            };
+        }
+
+        public TableController SpawnPresetTutorialCustomer(CustomerData presetCustomer, int tableIndex = 0)
+        {
+            if (presetCustomer == null || tables == null || tables.Count == 0) return null;
+            TableController chosen = (tableIndex >= 0 && tableIndex < tables.Count && tables[tableIndex] != null && tables[tableIndex].gameObject.activeInHierarchy)
+                ? tables[tableIndex]
+                : tables.Find(t => t != null && t.gameObject.activeInHierarchy && t.currentState == TableState.Empty);
+            if (chosen == null) return null;
+            chosen.SeatCustomer(presetCustomer);
+            return chosen;
+        }
+
+        public void CompleteOrSkipTutorial()
+        {
+            PlayerPrefs.SetInt("CabaretClub_TutorialDone", 1);
+            PlayerPrefs.Save();
+            tutorialSuppressAutoEvents = false;
+            isTutorialPaused = false;
+            isFeverCutInActive = false;
+            feverCutInTimer = 0f;
+            if (isFeverActive) EndFeverImmediately();
+            feverGauge = 0f;
+            shiftTimeRemaining = shiftDurationSeconds;
+            spawnTimer = 1.5f;
+        }
+
+        private readonly List<TableController> _emptyTablesBuf = new List<TableController>(12);
+        private readonly List<TableController> _restedTablesBuf = new List<TableController>(12);
 
         private void TrySpawnCustomer()
         {
@@ -693,8 +909,10 @@ namespace CabaretClub.Core
             if (occupied >= GetMaxSimultaneousOccupiedTables()) return;
 
             // Vary seating across all open tables (front and back) instead of always filling 1..3 first
-            var emptyTables = new List<TableController>();
-            var restedEmptyTables = new List<TableController>();
+            _emptyTablesBuf.Clear();
+            _restedTablesBuf.Clear();
+            var emptyTables = _emptyTablesBuf;
+            var restedEmptyTables = _restedTablesBuf;
             float now = Time.time;
             for (int i = 0; i < tables.Count; i++)
             {
@@ -738,7 +956,51 @@ namespace CabaretClub.Core
             // 2. Roll Customer Wealth Tier by Tokyo Region (Poor -> Average -> Wealthy -> MegaRich -> VIP)
             int awarePct = (progression != null && districtLeague != null) ? progression.GetRegionAwarenessPct(districtLeague.id) : 0;
             int barBoostPct = progression != null ? Mathf.Min(3, progression.CountDistinctHighTierStock()) : 0;
-            CustomerTier tier = forcedTier ?? ClubProgressionManager.RollRegionCustomerTier(districtLeague, Mathf.Min(100, awarePct + barBoostPct));
+            // Phase 3A: Spawn the Shift 15+ Gold-Jacket Mystery VIP once around 35%-65% through the shift
+            float shiftElapsedRatio = shiftDurationSeconds > 0f ? (shiftDurationSeconds - shiftTimeRemaining) / shiftDurationSeconds : 0f;
+            if (!forcedTier.HasValue && goldenCriticPlannedThisShift && !goldenCriticSpawnedThisShift && shiftElapsedRatio >= 0.25f)
+            {
+                goldenCriticSpawnedThisShift = true;
+                MidGameHooksCatalog.GoldenCriticAppearedLastShift = true;
+                OnClubLogMessage?.Invoke($"<color=#FFD766><b>★ MYSTERY VIP ARRIVED:</b> The Golden Critic enters seeking <b>{trait.GetDisplayName()}</b>!</color>");
+                PlayHookVoiceClip("Audio/Voices/VIP_GoldenCritic_Enter");
+                CabaretClub.UI.MidGameHooksOverlayUI.Instance?.ShowGoldenCriticBanner(
+                    $"★ MYSTERY VIP · THE GOLDEN CRITIC — WANTS {trait.GetDisplayName().ToUpperInvariant()} ★",
+                    $"Show me if this lounge deserves Ginza's crown... bring me someone truly {trait.GetDisplayName()}.",
+                    4.6f);
+                return new CustomerData
+                {
+                    customerName = "★ The Golden Critic",
+                    archetype = CustomerArchetype.CorporateCEO,
+                    portraitKey = "vip_golden_critic",
+                    tier = CustomerTier.VIP,
+                    preferredTrait = trait,
+                    preferredService = prefSvc,
+                    isLongSession = false,
+                    patienceSeconds = 52f,
+                    baseSpendPerMinute = 220000,
+                    troubleMultiplier = 0.25f,
+                    outfitStyle = CustomerOutfitStyle.DesignerBlazer,
+                    hairStyle = CustomerHairStyle.Pompadour,
+                    eyeProp = CustomerEyeProp.DarkShades,
+                    heightScaleOverride = 1.05f,
+                    customSuitColor = new Color(0.92f, 0.76f, 0.24f),
+                    customHairColor = new Color(0.14f, 0.12f, 0.10f),
+                    isGoldenCritic = true
+                };
+            }
+
+            float fanProgress = (districtLeague != null && districtLeague.bossUnlockFans > 0)
+                ? Mathf.Clamp01(districtLeague.regionFans / (float)districtLeague.bossUnlockFans)
+                : 0f;
+            int fanTierBoostPct = Mathf.RoundToInt(fanProgress * 12f);
+            float extraVipRoll = (activeRivalGimmick != null ? activeRivalGimmick.vipWeightBonus : 0f)
+                + ((activeRivalGimmick != null && activeRivalGimmick.isRotatingPhases && activeRivalPhaseIndex == 0) ? 0.20f : 0f)
+                + MidGameHooksCatalog.NextShiftVipBonus
+                + fanProgress * 0.08f;
+            CustomerTier tier = forcedTier ?? ClubProgressionManager.RollRegionCustomerTier(districtLeague, Mathf.Min(100, awarePct + barBoostPct + fanTierBoostPct));
+            if (!forcedTier.HasValue && extraVipRoll > 0f && tier != CustomerTier.VIP && tier != CustomerTier.MegaRich && UnityEngine.Random.value < extraVipRoll)
+                tier = UnityEngine.Random.value < 0.45f ? CustomerTier.MegaRich : CustomerTier.Wealthy;
             if (!forcedTier.HasValue && progression != null)
             {
                 if ((tier == CustomerTier.VIP || tier == CustomerTier.MegaRich) && !progression.HasTopShelfBarStock())
@@ -847,15 +1109,40 @@ namespace CabaretClub.Core
 
         private void HandleHandSignalCorrect(TableController table)
         {
+            handSignalStreak++;
+            float streakFeverMult = 1f;
+            if (GetActiveRegionIndex() >= 2 && handSignalStreak >= 3)
+            {
+                streakFeverMult = 1f + Mathf.Min(0.40f, (handSignalStreak - 2) * 0.10f);
+                int streakTip = Mathf.Min(15000, handSignalStreak * 2000);
+                totalShiftRevenue += streakTip;
+                if (progression != null) progression.clubCash += streakTip;
+                OnRevenueChanged?.Invoke(totalShiftRevenue);
+                int pct = Mathf.RoundToInt((streakFeverMult - 1f) * 100f);
+                OnClubLogMessage?.Invoke($"<color=#FFD766><b>✦ SERVICE STREAK x{handSignalStreak}!</b> (+{pct}% Fever & +¥{streakTip:N0} tip!)</color>");
+            }
+
             if (!isFeverActive)
             {
-                float showtimeMult = CabaretClub.Floor.ClubDecorCatalog.GetShowtimeChargeMult(progression);
+                float showtimeMult = CabaretClub.Floor.ClubDecorCatalog.GetShowtimeChargeMult(progression)
+                    * MidGameHooksCatalog.NextShiftFeverMult
+                    * streakFeverMult
+                    * (activeRivalGimmick != null ? activeRivalGimmick.feverChargeMult : 1f)
+                    * (table != null ? MidGameHooksCatalog.GetHostessBondFeverMult(table.assignedHostess) : 1f);
                 feverGauge = Mathf.Min(300f, feverGauge + 18f * showtimeMult); // +6% Showtime per correct hand signal
+                if (activeRivalGimmick != null && activeRivalGimmick.signalBonusTipMult > 1f && table != null && table.currentCustomer != null)
+                {
+                    int sigTip = Mathf.RoundToInt(4500 * (activeRivalGimmick.signalBonusTipMult - 1f));
+                    totalShiftRevenue += sigTip;
+                    if (progression != null) progression.clubCash += sigTip;
+                    OnRevenueChanged?.Invoke(totalShiftRevenue);
+                }
             }
         }
 
         private void HandleHandSignalMissed(TableController table)
         {
+            ResetHandSignalStreak();
             if (table != null)
                 OnClubLogMessage?.Invoke($"<color=#FF4455>Missed help request at table No. {table.tableNumber}!</color>");
         }
@@ -870,6 +1157,8 @@ namespace CabaretClub.Core
         {
             if (progression != null)
                 progression.totalFans = Mathf.Max(0, progression.totalFans - 12);
+            if (activeRivalGimmick != null && activeRivalGimmick.feverDrainOnWalkout > 0f && !isFeverActive)
+                feverGauge = Mathf.Max(0f, feverGauge - activeRivalGimmick.feverDrainOnWalkout);
             OnClubLogMessage?.Invoke($"<color=#FF4455>Guest at Table No. {table.tableNumber} left unhappy! (-12 Fans)</color>");
         }
 
@@ -962,7 +1251,10 @@ namespace CabaretClub.Core
             if (amount > 0 && !isFeverActive)
             {
                 int soundLvl = progression != null ? progression.GetUpgradeLevel("sound") : 0;
-                float showtimeMult = CabaretClub.Floor.ClubDecorCatalog.GetShowtimeChargeMult(progression);
+                float showtimeMult = CabaretClub.Floor.ClubDecorCatalog.GetShowtimeChargeMult(progression)
+                    * MidGameHooksCatalog.NextShiftFeverMult
+                    * (activeRivalGimmick != null ? activeRivalGimmick.feverChargeMult : 1f)
+                    * (table != null ? MidGameHooksCatalog.GetHostessBondFeverMult(table.assignedHostess) : 1f);
                 feverGauge = Mathf.Min(300f, feverGauge + 14f * (1f + soundLvl * 0.15f) * showtimeMult);
             }
 
@@ -1004,17 +1296,21 @@ namespace CabaretClub.Core
         {
             isShiftRunning = false;
 
-            // Calculate Classic Cabaret itemized overhead: Staff Costs (hostess pay), Club Rent, Food & Beverage Cost
+            // Calculate Classic Cabaret itemized overhead: Staff Costs (scaled by region tier so r1-r2 stay healthy), Club Rent, Food & Beverage Cost
+            int endRegIdx = GetActiveRegionIndex();
+            float wageMult = endRegIdx <= 1 ? 1.60f : endRegIdx <= 3 ? 1.90f : 2.20f;
+            int rentPerTable = endRegIdx <= 1 ? 600 : endRegIdx <= 4 ? 900 : 1200;
+
             int totalWages = 0;
             for (int i = 0; i < roster.Count; i++)
             {
                 var h = roster[i];
                 if (h != null && hostessesWorkedThisShift.Contains(h.id))
-                    totalWages += Mathf.Max(1200, Mathf.RoundToInt(h.hourlyWage * 2.2f));
+                    totalWages += Mathf.Max(900, Mathf.RoundToInt(h.hourlyWage * wageMult));
             }
 
             int activeTableCount = GetActiveTableCountForRegion();
-            int rentCost = activeTableCount * 1200;
+            int rentCost = activeTableCount * rentPerTable;
             int foodBevCost = shiftFoodBevCost;
             int endOverhead = totalWages + rentCost + foodBevCost;
 
@@ -1115,6 +1411,10 @@ namespace CabaretClub.Core
 
             bool hadRival = IsValidRival(activeRival);
             lastShiftHadRival = hadRival;
+            lastShiftWasTutorial = isTutorialShift;
+            isTutorialShift = false;
+            isTutorialPaused = false;
+            tutorialSuppressAutoEvents = false;
             lastShiftRivalWon = false;
             lastShiftRivalClubName = hadRival ? activeRival.clubName : "";
             lastShiftRivalTargetRevenue = hadRival ? activeRival.targetRevenue : 0;
@@ -1158,6 +1458,10 @@ namespace CabaretClub.Core
                 }
                 lastShiftFansAfter = progression.totalFans;
                 activeRival = null;
+                activeRivalGimmick = null;
+                if (!goldenCriticSpawnedThisShift)
+                    MidGameHooksCatalog.GoldenCriticAppearedLastShift = false;
+                MidGameHooksCatalog.ClearNextShiftOfficeModifiers();
                 progression.ConsumeSessionBarStock();
                 progression.CheckAndPostLowStockNews();
                 progression.SaveGame();

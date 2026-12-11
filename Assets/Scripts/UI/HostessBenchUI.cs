@@ -47,6 +47,7 @@ namespace CabaretClub.UI
         private string lastWaitingGuestText;
         private string lastWaitingPortraitKey;
         private bool hudGeometryApplied = false;
+        private TMP_Text detailConditionText;
 
         [Header("Selected Hostess Detail Panel (5 Color-Coded Bars + Looks)")]
         public GameObject selectedDetailRoot;
@@ -70,6 +71,17 @@ namespace CabaretClub.UI
         private readonly Image[] detailLookSymbolIcons = new Image[4];
         private readonly TMP_Text[] detailStatValueTexts = new TMP_Text[5];
         private bool fiveCellGridBuilt = false;
+        private static Material cachedStaminaShimmerMat;
+
+        private static Material GetStaminaShimmerMat()
+        {
+            if (cachedStaminaShimmerMat != null) return cachedStaminaShimmerMat;
+            var sh = Shader.Find("CabaretClub/UI/GaugeShimmer");
+            if (sh == null) return null;
+            cachedStaminaShimmerMat = new Material(sh);
+            cachedStaminaShimmerMat.name = "UI_StaminaShimmer_Runtime";
+            return cachedStaminaShimmerMat;
+        }
 
         private void Start()
         {
@@ -120,6 +132,13 @@ namespace CabaretClub.UI
                     drt.anchorMin = new Vector2(0.110f, 0.02f);
                     drt.anchorMax = new Vector2(0.370f, 0.270f);
                     drt.offsetMin = Vector2.zero; drt.offsetMax = Vector2.zero;
+                    if (selectedDetailRoot.TryGetComponent<Image>(out var dBgImg))
+                    {
+                        var velvetSp = CabaretMenuChrome.LoadMakeoverSprite("Makeover_VelvetArgyle");
+                        if (velvetSp != null) { dBgImg.sprite = velvetSp; dBgImg.type = Image.Type.Simple; dBgImg.color = new Color(1f, 1f, 1f, 0.96f); }
+                    }
+                    if (selectedDetailRoot.transform.Find("GoldFiligreeFrame") == null)
+                        CabaretMenuChrome.AddMakeoverGoldFrameOverlay(drt);
                 }
                 if (detailNameText != null)
                 {
@@ -345,7 +364,6 @@ namespace CabaretClub.UI
             var existingGrid = selectedDetailRoot.transform.Find("cabaretLooksGrid5");
             if (existingGrid != null) Destroy(existingGrid.gameObject);
 
-            var thinCell = Resources.Load<Sprite>("UI/Studio_ThinCell") ?? Resources.Load<Sprite>("UI/Studio_HairlineBox");
             var gridRoot = new GameObject("cabaretLooksGrid5", typeof(RectTransform));
             gridRoot.transform.SetParent(selectedDetailRoot.transform, false);
             var grt = gridRoot.GetComponent<RectTransform>();
@@ -353,53 +371,79 @@ namespace CabaretClub.UI
             grt.anchorMax = new Vector2(0.98f, 0.25f);
             grt.offsetMin = Vector2.zero; grt.offsetMax = Vector2.zero;
 
-            // Cell 0: Hostess Condition Face Icon (exact Classic Cabaret bottom-left corner cell!)
-            var condCell = CreateThinCell(gridRoot.transform, "CondCell", new Vector2(0.00f, 0f), new Vector2(0.16f, 1f), thinCell);
-            var condIconObj = new GameObject("CondIcon", typeof(RectTransform));
-            condIconObj.transform.SetParent(condCell.transform, false);
-            var crt = condIconObj.GetComponent<RectTransform>();
-            crt.anchorMin = new Vector2(0.16f, 0.14f); crt.anchorMax = new Vector2(0.84f, 0.86f);
+            // Left: RESTED / TIRED / FATIGUED status label (no smiley icon)
+            var condObj = new GameObject("CondText", typeof(RectTransform));
+            condObj.transform.SetParent(gridRoot.transform, false);
+            var crt = condObj.GetComponent<RectTransform>();
+            crt.anchorMin = new Vector2(0.00f, 0.05f); crt.anchorMax = new Vector2(0.18f, 0.95f);
             crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
-            detailConditionIcon = condIconObj.AddComponent<Image>();
-            detailConditionIcon.preserveAspect = true;
-            detailConditionIcon.raycastTarget = false;
-            if (spMoodPurple != null) detailConditionIcon.sprite = spMoodPurple;
+            detailConditionText = condObj.AddComponent<TextMeshProUGUI>();
+            detailConditionText.text = "RESTED";
+            detailConditionText.fontSize = 15f;
+            detailConditionText.enableAutoSizing = true;
+            detailConditionText.fontSizeMin = 10f;
+            detailConditionText.fontSizeMax = 16f;
+            detailConditionText.fontStyle = FontStyles.Bold;
+            detailConditionText.color = new Color(0.30f, 0.92f, 0.36f);
+            detailConditionText.alignment = TextAlignmentOptions.Center;
+            detailConditionText.raycastTarget = false;
+            if (CabaretUITheme.CleanSansFont != null) detailConditionText.font = CabaretUITheme.CleanSansFont;
+            detailConditionIcon = null;
 
-            // Cells 1..4: Sexy | Beauty | Cute | Funny with crisp 1px thin vertical separators + vector ◎/○/△/✕ icons!
+            // Right: Borderless 4-Column Looks Table (Bold | Elegant | Sweet | Playful)
+            AddRuleLine(gridRoot.transform, "LooksTopRule", new Vector2(0.19f, 0.95f), new Vector2(1.00f, 1.00f), new Color(1f, 0.92f, 0.96f, 0.85f));
+            AddRuleLine(gridRoot.transform, "LooksMidRule", new Vector2(0.19f, 0.51f), new Vector2(1.00f, 0.55f), new Color(1f, 0.78f, 0.88f, 0.55f));
+            AddRuleLine(gridRoot.transform, "LooksBotRule", new Vector2(0.19f, 0.00f), new Vector2(1.00f, 0.05f), new Color(1f, 0.92f, 0.96f, 0.85f));
+
             string[] lookNames = { "Bold", "Elegant", "Sweet", "Playful" };
+            float colW = 0.81f / 4f;
             for (int li = 0; li < 4; li++)
             {
-                float x0 = 0.16f + li * 0.21f;
-                float x1 = x0 + 0.21f;
-                var cell = CreateThinCell(gridRoot.transform, $"LookCell_{lookNames[li]}", new Vector2(x0, 0f), new Vector2(x1, 1f), thinCell);
+                float x0 = 0.19f + li * colW;
+                float x1 = x0 + colW;
+                if (li > 0)
+                    AddRuleLine(gridRoot.transform, $"LooksDiv_{li}", new Vector2(x0 - 0.002f, 0.05f), new Vector2(x0 + 0.002f, 0.95f), new Color(1f, 0.78f, 0.88f, 0.45f));
 
-                var lblObj = new GameObject("Lbl", typeof(RectTransform));
-                lblObj.transform.SetParent(cell.transform, false);
+                var lblObj = new GameObject($"Lbl_{lookNames[li]}", typeof(RectTransform));
+                lblObj.transform.SetParent(gridRoot.transform, false);
                 var lrt = lblObj.GetComponent<RectTransform>();
-                lrt.anchorMin = new Vector2(0.02f, 0.50f); lrt.anchorMax = new Vector2(0.98f, 0.98f);
+                lrt.anchorMin = new Vector2(x0 + 0.005f, 0.55f); lrt.anchorMax = new Vector2(x1 - 0.005f, 0.96f);
                 lrt.offsetMin = Vector2.zero; lrt.offsetMax = Vector2.zero;
                 var tmp = lblObj.AddComponent<TextMeshProUGUI>();
                 tmp.text = lookNames[li];
-                tmp.fontSize = 19f;
+                tmp.fontSize = 16f;
                 tmp.enableAutoSizing = true;
-                tmp.fontSizeMin = 14f;
-                tmp.fontSizeMax = 20f;
+                tmp.fontSizeMin = 11f;
+                tmp.fontSizeMax = 17f;
                 tmp.margin = Vector4.zero;
                 tmp.color = new Color(0.98f, 0.96f, 0.92f, 1f);
                 tmp.alignment = TextAlignmentOptions.Center;
                 tmp.raycastTarget = false;
                 if (CabaretUITheme.CleanSansFont != null) tmp.font = CabaretUITheme.CleanSansFont;
 
-                var symObj = new GameObject("SymIcon", typeof(RectTransform));
-                symObj.transform.SetParent(cell.transform, false);
+                var symObj = new GameObject($"Sym_{lookNames[li]}", typeof(RectTransform));
+                symObj.transform.SetParent(gridRoot.transform, false);
                 var srt = symObj.GetComponent<RectTransform>();
-                srt.anchorMin = new Vector2(0.26f, 0.05f); srt.anchorMax = new Vector2(0.74f, 0.52f);
+                srt.anchorMin = new Vector2(x0 + 0.04f, 0.08f); srt.anchorMax = new Vector2(x1 - 0.04f, 0.50f);
                 srt.offsetMin = Vector2.zero; srt.offsetMax = Vector2.zero;
                 var symImg = symObj.AddComponent<Image>();
                 symImg.preserveAspect = true;
                 symImg.raycastTarget = false;
                 detailLookSymbolIcons[li] = symImg;
             }
+        }
+
+        private static void AddRuleLine(Transform parent, string name, Vector2 min, Vector2 max, Color col)
+        {
+            var existing = parent.Find(name);
+            var go = existing != null ? existing.gameObject : new GameObject(name, typeof(RectTransform), typeof(Image));
+            if (existing == null) go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = min; rt.anchorMax = max;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            var img = go.GetComponent<Image>();
+            img.color = col;
+            img.raycastTarget = false;
         }
 
         private static GameObject CreateThinCell(Transform parent, string name, Vector2 min, Vector2 max, Sprite cellSprite)
@@ -421,6 +465,17 @@ namespace CabaretClub.UI
             if (selectedDetailRoot == null) return;
             Slider[] bars = { detailHpBar, detailTalkBar, detailPartyBar, detailLoveBar, detailSkillBar };
             string[] keys = { "ValHP", "ValTalk", "ValParty", "ValLove", "ValSkill" };
+            string[] lblNames = { "LblHP", "LblTalk", "LblParty", "LblLove", "LblSkill" };
+            Color[] statCols = {
+                new Color(1.00f, 0.58f, 0.14f),
+                new Color(0.18f, 0.86f, 1.00f),
+                new Color(1.00f, 0.92f, 0.20f),
+                new Color(0.84f, 0.34f, 1.00f),
+                new Color(0.26f, 0.94f, 0.42f)
+            };
+            var glowSp = CabaretMenuChrome.LoadMakeoverSprite("Makeover_NeonBarGlow");
+            var lineCol = new Color(1f, 0.78f, 0.88f, 0.65f);
+
             for (int i = 0; i < bars.Length; i++)
             {
                 if (bars[i] == null) continue;
@@ -429,11 +484,33 @@ namespace CabaretClub.UI
                 var brt = bars[i].GetComponent<RectTransform>();
                 if (brt != null)
                 {
-                    brt.anchorMin = new Vector2(0.47f, yBot + 0.020f);
-                    brt.anchorMax = new Vector2(0.845f, yTop - 0.020f);
+                    // Borderless neon bar starting all the way on the left directly under the stat label
+                    brt.anchorMin = new Vector2(0.305f, yBot + 0.008f);
+                    brt.anchorMax = new Vector2(0.855f, yBot + 0.036f);
                     brt.offsetMin = Vector2.zero;
                     brt.offsetMax = Vector2.zero;
                 }
+                var bgTr = bars[i].transform.Find("Background");
+                if (bgTr != null && bgTr.TryGetComponent<Image>(out var bgImg))
+                    bgImg.color = Color.clear;
+                if (bars[i].fillRect != null && bars[i].fillRect.TryGetComponent<Image>(out var fImg))
+                {
+                    if (glowSp != null) fImg.sprite = glowSp;
+                    fImg.color = statCols[i];
+                }
+                var lblTr = selectedDetailRoot.transform.Find(lblNames[i]);
+                if (lblTr != null)
+                {
+                    lblTr.SetAsLastSibling();
+                    if (lblTr.TryGetComponent<TMP_Text>(out var lblTmp))
+                    {
+                        lblTmp.color = Color.Lerp(statCols[i], Color.white, 0.28f);
+                        lblTmp.font = CabaretUITheme.FlareStatFont;
+                    }
+                }
+                AddRuleLine(selectedDetailRoot.transform, $"StatRule_{i}", new Vector2(0.305f, yBot + 0.002f), new Vector2(0.975f, yBot + 0.006f), lineCol);
+                AddRuleLine(selectedDetailRoot.transform, $"StatTick_{i}", new Vector2(0.971f, yBot + 0.004f), new Vector2(0.975f, yBot + 0.028f), lineCol);
+
                 if (detailStatValueTexts[i] == null)
                 {
                     var existing = selectedDetailRoot.transform.Find(keys[i]);
@@ -544,9 +621,9 @@ namespace CabaretClub.UI
 
                 if (slot.rankBadgeText != null)
                 {
-                    string rank = i < 5 ? "PLAT" : i < 10 ? "GOLD" : i < 16 ? "SILV" : "BRNZ";
-                    slot.rankBadgeText.text = rank;
-                    slot.rankBadgeText.color = i < 5 ? new Color(0.85f, 0.96f, 1f) : i < 10 ? new Color(1f, 0.84f, 0f) : new Color(0.82f, 0.82f, 0.88f);
+                    string rCode = CabaretMenuChrome.GetRarityCode(hostess);
+                    slot.rankBadgeText.text = rCode == "H" ? "HEAD" : rCode == "G" ? "GOLD" : rCode == "S" ? "SILV" : "BRNZ";
+                    slot.rankBadgeText.color = CabaretMenuChrome.GetRarityColor(rCode);
                 }
 
                 if (slot.miniStatsText != null && hostess.stats != null)
@@ -559,7 +636,16 @@ namespace CabaretClub.UI
                 }
 
                 if (slot.staminaBar != null && hostess.maxStamina > 0f)
+                {
                     slot.staminaBar.value = hostess.currentStamina / hostess.maxStamina;
+                    if (slot.staminaBar.fillRect != null)
+                    {
+                        var stImg = slot.staminaBar.fillRect.GetComponent<Image>();
+                        var shimmerMat = GetStaminaShimmerMat();
+                        if (stImg != null && shimmerMat != null && stImg.material != shimmerMat)
+                            stImg.material = shimmerMat;
+                    }
+                }
 
                 TableController focusTable = GetActivePreviewTable();
                 bool waitingTableFocused = focusTable != null &&
@@ -630,19 +716,19 @@ namespace CabaretClub.UI
                         }
                         if (detailRankText != null)
                         {
-                            detailRankText.text = rosterIdx < 5 ? "P" : rosterIdx < 10 ? "G" : rosterIdx < 16 ? "S" : "B";
-                            detailRankText.color = rosterIdx < 5 ? new Color(0.88f, 0.96f, 1f) : rosterIdx < 10 ? new Color(1f, 0.84f, 0f) : Color.white;
+                            string rCode = CabaretMenuChrome.GetRarityCode(displayHostess);
+                            detailRankText.text = rCode;
+                            detailRankText.color = CabaretMenuChrome.GetRarityColor(rCode);
                         }
                         if (detailNameText != null)
                         {
                             detailNameText.text = $"{displayHostess.displayName}  <size=19><color=#E8DFC8>Lv.{displayHostess.level}</color></size>";
                         }
-                        int fat = gameManager != null && gameManager.progression != null
-                            ? gameManager.progression.GetHostessFatigue(displayHostess.id)
-                            : PlayerPrefs.GetInt($"KOC_Fatigue_{displayHostess.id}", 0);
-                        if (detailConditionIcon != null)
+                        if (detailConditionText != null)
                         {
-                            detailConditionIcon.sprite = fat >= 2 ? spMoodOrange : fat == 1 ? spMoodGreen : spMoodPurple;
+                            var (condCol, condSym) = CabaretMenuChrome.GetSmiley(displayHostess);
+                            detailConditionText.text = condSym;
+                            detailConditionText.color = condCol;
                         }
                         int[] effLooks = {
                             displayHostess.GetEffectiveLookAppeal(AppealTrait.Sexy),
@@ -742,6 +828,16 @@ namespace CabaretClub.UI
         public void SelectHostess(HostessData hostess)
         {
             if (hostess == null) return;
+            if (HostessDragDropController.Instance != null &&
+                Time.unscaledTime - HostessDragDropController.Instance.LastDragEndUnscaledTime < 0.25f)
+                return;
+            // Don't leave an already-seated hostess selected when clicking her dimmed Standby slot
+            if (gameManager != null && gameManager.tables != null &&
+                gameManager.tables.Exists(t => t != null && t.currentState != CabaretClub.Floor.TableState.Empty && t.assignedHostess == hostess))
+            {
+                if (selectedHostess == hostess) selectedHostess = null;
+                return;
+            }
             // Table-First Flow: if a seated waiting table is already locked in focus, assign immediately!
             if (selectedWaitingTable != null && AssignOrSwapHostess(hostess, selectedWaitingTable))
             {
@@ -763,12 +859,12 @@ namespace CabaretClub.UI
             // One-tap direct entry into Checkout / Help / Trouble options (zero double-clicking!)
             if (table.currentState == TableState.ReadyToCheckout)
             {
-                var checkout = FindAnyObjectByType<CheckoutPopupUI>(FindObjectsInactive.Include);
+                var checkout = ClubSceneServices.Get<CheckoutPopupUI>(true);
                 if (checkout != null) { checkout.OpenForTable(table); return; }
             }
             else if (table.currentState == TableState.NeedsAttention)
             {
-                var sig = FindAnyObjectByType<HandSignalPopupUI>(FindObjectsInactive.Include);
+                var sig = ClubSceneServices.Get<HandSignalPopupUI>(true);
                 if (sig != null) { sig.OpenForTable(table); return; }
             }
 

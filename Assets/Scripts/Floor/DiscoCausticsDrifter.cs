@@ -1,4 +1,5 @@
 using UnityEngine;
+using CabaretClub.Core;
 
 namespace CabaretClub.Floor
 {
@@ -21,16 +22,22 @@ namespace CabaretClub.Floor
         {
             rend = GetComponent<Renderer>();
             mpb = new MaterialPropertyBlock();
-            cachedGm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
+            cachedGm = ClubSceneServices.Get<CabaretClub.Core.ClubGameManager>();
         }
 
         private void Update()
         {
             if (rend == null) rend = GetComponent<Renderer>();
             if (rend == null) return;
+            bool fever = cachedGm != null && cachedGm.isFeverActive;
+            bool showDisco = fever || ClubDecorManager.HasDiscoUpgradeActive();
+            if (rend.enabled != showDisco)
+                rend.enabled = showDisco;
+            if (!showDisco) return;
+
             if (mpb == null) mpb = new MaterialPropertyBlock();
-            float speedMult = (cachedGm != null && cachedGm.isFeverActive) ? 2.4f : 1.0f;
-            accumTime += Time.deltaTime * speedMult;
+            float speedMult = fever ? 2.4f : 1.0f;
+            accumTime += Time.unscaledDeltaTime * speedMult;
             float ox = (accumTime * driftSpeed.x) % 1f;
             float oy = (accumTime * driftSpeed.y) % 1f;
             rend.GetPropertyBlock(mpb);

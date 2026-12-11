@@ -60,8 +60,31 @@ namespace CabaretClub.UI
         private TMP_Text feverSlashTierTxt;
         private RectTransform feverSlashLBurstRt;
         private RectTransform feverSlashRBurstRt;
+        private RectTransform feverCutInPoseRt;
         private Image feverEdgeTopImg;
         private Image feverEdgeBotImg;
+
+        // Phase 4: Flying Reward Arcs & Combo Streak Badge
+        private RectTransform comboBadgeRt;
+        private TMP_Text comboBadgeTxt;
+        private int lastShownComboStreak = 0;
+        private float comboPopTimer = 0f;
+        private float feverGaugePopTimer = 0f;
+        private readonly System.Collections.Generic.List<FlyingRewardOrb> flyingOrbs = new System.Collections.Generic.List<FlyingRewardOrb>();
+        private readonly System.Collections.Generic.Queue<RectTransform> orbPool = new System.Collections.Generic.Queue<RectTransform>(24);
+        private Transform flyingFxRoot;
+        private static Sprite s_softOrbSprite;
+
+        private struct FlyingRewardOrb
+        {
+            public RectTransform rt;
+            public Vector2 startPos;
+            public Vector2 ctrlPos;
+            public Vector2 endPos;
+            public float elapsed;
+            public float duration;
+            public bool isCoin;
+        }
 
         private static Sprite s_starburstSprite;
         private static Sprite s_glintSprite;
@@ -221,6 +244,8 @@ namespace CabaretClub.UI
                     gameManager.rivalAttackGauge = 42f;
                     gameManager.activeRival = new RivalLeagueData { id = "r10", clubName = "Club Crescent", targetRevenue = 500000 };
                     UpdateBossBattleHud();
+            UpdateFlyingRewardOrbs();
+            UpdateComboStreakBadge();
                     gameManager.activeRival = prevRival;
                     gameManager.isShiftRunning = prevRun;
                     gameManager.totalShiftRevenue = prevRev;
@@ -240,10 +265,13 @@ namespace CabaretClub.UI
         private void Start()
         {
             if (feverButton != null && gameManager != null)
+            {
+                feverButton.onClick.RemoveListener(gameManager.ActivateFever);
                 feverButton.onClick.AddListener(gameManager.ActivateFever);
+            }
             var ruleTr = transform.Find("StandbyRule");
             if (ruleTr != null) standbyRuleObj = ruleTr.gameObject;
-            cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
+            cachedCamCtrl = ClubSceneServices.Get<Club3DCameraController>();
             EnsurecabaretDualFeverSubBar();
             BuildFeverButtonEmblem();
             EnhanceFeverSlashBanner();
@@ -255,6 +283,7 @@ namespace CabaretClub.UI
 #endif
             if (transform.root != null)
                 CabaretUITheme.ApplyToHierarchy(transform.root);
+            SetupComboBadgeAndFlyingFx();
             // Re-apply polished FeverMagentaSubBar colors & gold border after CabaretUITheme pass
             if (feverSubBar != null)
             {
@@ -379,8 +408,10 @@ namespace CabaretClub.UI
             ConfigureHudText(shiftTimerText, 25f, 18f);
             EnsureTimerPillBackdrop();
             PositionTimerAndBossSingleRow(false);
+            IsolateDynamicSubCanvas(shiftTimerText != null ? shiftTimerText.gameObject : null);
 
             ConfigureHudText(moneyText, 28f, 20f);
+            IsolateDynamicSubCanvas(moneyText != null ? moneyText.gameObject : null);
             ConfigureHudText(feverLevelText, 20f, 14f);
 
             var chargesLbl = transform.Find("ChargesLbl");
@@ -488,7 +519,11 @@ namespace CabaretClub.UI
                 fbRt.offsetMin = Vector2.zero; fbRt.offsetMax = Vector2.zero;
             }
             if (feverBar.fillRect != null)
+            {
                 feverBarFillImg = feverBar.fillRect.GetComponent<Image>();
+                if (feverBarFillImg != null && GetGaugeShimmerMat() != null)
+                    feverBarFillImg.material = GetGaugeShimmerMat();
+            }
 
             if (feverBar.transform.Find("TierTick1") == null)
             {
@@ -576,6 +611,7 @@ namespace CabaretClub.UI
                     if (fillSp != null) { fImg.sprite = fillSp; fImg.type = Image.Type.Sliced; fImg.pixelsPerUnitMultiplier = 1f; }
                     fImg.color = new Color(0.86f, 0.24f, 0.62f, 1f);
                     fImg.raycastTarget = false;
+                    if (GetGaugeShimmerMat() != null) fImg.material = GetGaugeShimmerMat();
 
                     foreach (float tx in new[] { 0.333f, 0.666f })
                     {
@@ -624,7 +660,11 @@ namespace CabaretClub.UI
 
             feverBtnBgImg = feverButton.GetComponent<Image>();
             if (feverBtnBgImg != null)
+            {
+                feverBtnBgImg.raycastTarget = true;
+                feverButton.targetGraphic = feverBtnBgImg;
                 ApplyRoundedPill(feverBtnBgImg, new Color(0.20f, 0.13f, 0.26f, 0.96f), new Color(0.98f, 0.80f, 0.32f, 0.90f));
+            }
 
             if (feverButton.GetComponent<RectMask2D>() == null)
                 feverButton.gameObject.AddComponent<RectMask2D>();
@@ -749,6 +789,30 @@ namespace CabaretClub.UI
                     rcImg.sprite = crownSp; rcImg.preserveAspect = true; rcImg.color = new Color(1f, 0.90f, 0.32f, 1f); rcImg.raycastTarget = false;
                 }
 
+                // Renji dramatic cut-in pose card on the left side of the Showtime banner
+                var renjiSp = Resources.Load<Sprite>("Portraits/Protagonist/renji");
+                if (renjiSp != null)
+                {
+                    feverCutInPoseRt = CreateUIObject(feverSlashBanner.transform, "CutInPoseWrap",
+                        new Vector2(-0.08f, -0.32f), new Vector2(0.19f, 1.38f));
+                    var frameBg = feverCutInPoseRt.gameObject.AddComponent<Image>();
+                    frameBg.color = new Color(0.98f, 0.78f, 0.22f, 0.98f);
+                    frameBg.raycastTarget = false;
+
+                    var inner = CreateUIObject(feverCutInPoseRt, "CutInInner",
+                        new Vector2(0.05f, 0.04f), new Vector2(0.95f, 0.96f));
+                    var innerBg = inner.gameObject.AddComponent<Image>();
+                    innerBg.color = new Color(0.24f, 0.04f, 0.18f, 1f);
+                    innerBg.raycastTarget = false;
+
+                    var portRt = CreateUIObject(inner, "RenjiPose",
+                        new Vector2(0.02f, 0.0f), new Vector2(0.98f, 0.98f));
+                    var portImg = portRt.gameObject.AddComponent<Image>();
+                    portImg.sprite = renjiSp;
+                    portImg.preserveAspect = true;
+                    portImg.raycastTarget = false;
+                }
+
                 var ruleSp = Resources.Load<Sprite>("UI/Studio_GoldRule");
                 foreach (var tuple in new[] { ("TopRule", 0.90f, 0.96f), ("BotRule", 0.04f, 0.10f) })
                 {
@@ -763,24 +827,15 @@ namespace CabaretClub.UI
                 {
                     mainTxt.text = "CHAMPAGNE TIME!!";
                     var mRt = mainTxt.rectTransform;
-                    mRt.anchorMin = new Vector2(0.13f, 0.24f);
-                    mRt.anchorMax = new Vector2(0.87f, 0.78f);
+                    mRt.anchorMin = new Vector2(0.16f, 0.30f);
+                    mRt.anchorMax = new Vector2(0.88f, 0.84f);
                     mRt.offsetMin = Vector2.zero; mRt.offsetMax = Vector2.zero;
                     mainTxt.fontStyle = FontStyles.Bold | FontStyles.Italic;
                     mainTxt.characterSpacing = 3.5f;
                     ConfigureHudText(mainTxt, 56f, 34f);
                 }
 
-                var kickerRt = CreateUIObject(feverSlashBanner.transform, "FeverKickerTxt", new Vector2(0.18f, 0.74f), new Vector2(0.82f, 0.92f));
-                var kicker = kickerRt.gameObject.AddComponent<TextMeshProUGUI>();
-                kicker.text = "VIP SHOWTIME";
-                kicker.fontSize = 18f;
-                kicker.characterSpacing = 6f;
-                kicker.alignment = TextAlignmentOptions.Center;
-                kicker.color = new Color(0.46f, 0.94f, 1f, 1f);
-                kicker.raycastTarget = false;
-
-                var tierRt = CreateUIObject(feverSlashBanner.transform, "FeverTierSubTxt", new Vector2(0.18f, 0.09f), new Vector2(0.82f, 0.28f));
+                var tierRt = CreateUIObject(feverSlashBanner.transform, "FeverTierSubTxt", new Vector2(0.18f, 0.10f), new Vector2(0.84f, 0.30f));
                 feverSlashTierTxt = tierRt.gameObject.AddComponent<TextMeshProUGUI>();
                 feverSlashTierTxt.text = "CHAMPAGNE TIME!";
                 feverSlashTierTxt.fontSize = 20f;
@@ -830,6 +885,8 @@ namespace CabaretClub.UI
                 return;
 
             UpdateBossBattleHud();
+            UpdateFlyingRewardOrbs();
+            UpdateComboStreakBadge();
 
             if (gameManager.totalShiftRevenue > lastTargetRevenue)
                 moneyPopTimer = 0.24f;
@@ -885,7 +942,7 @@ namespace CabaretClub.UI
                 }
             }
 
-            if (cachedCamCtrl == null) cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
+            if (cachedCamCtrl == null) cachedCamCtrl = ClubSceneServices.Get<Club3DCameraController>();
             bool isZoomed = cachedCamCtrl != null && cachedCamCtrl.IsZoomedIntoBooth;
 
             if (standbyCountText != null)
@@ -918,12 +975,18 @@ namespace CabaretClub.UI
             if (active && !wasFeverActive)
                 feverMaxDuration = Mathf.Max(15f, gameManager.feverTimeRemaining);
 
-            float feverFill = active
+            float timeRatio = active
                 ? Mathf.Clamp01(gameManager.feverTimeRemaining / Mathf.Max(1f, feverMaxDuration))
+                : 0f;
+            float feverFill = active
+                ? timeRatio
                 : Mathf.Clamp01(gameManager.feverGauge / 300f);
+            float subFill = active
+                ? (Mathf.Clamp(gameManager.activeFeverLevel, 1, 3) / 3f) * timeRatio
+                : feverFill;
 
             if (feverBar != null) feverBar.value = feverFill;
-            if (feverSubBar != null) feverSubBar.value = feverFill;
+            if (feverSubBar != null) feverSubBar.value = subFill;
 
             int lv = active ? 99 : (gameManager.feverGauge >= 300f ? 3 : gameManager.feverGauge >= 200f ? 2 : gameManager.feverGauge >= 100f ? 1 : 0);
 
@@ -1089,7 +1152,7 @@ namespace CabaretClub.UI
             if (gameManager.isFeverActive && !wasFeverActive && feverSlashBanner != null)
             {
                 feverSlashBanner.SetActive(true);
-                slashTimer = 1.8f;
+                slashTimer = 1.25f;
                 if (feverSlashTierTxt != null)
                 {
                     int lv = Mathf.Clamp(gameManager.activeFeverLevel, 1, 3);
@@ -1108,30 +1171,39 @@ namespace CabaretClub.UI
 
             if (slashTimer > 0f && feverSlashBanner != null)
             {
-                slashTimer -= Time.deltaTime;
-                float elapsed = 1.8f - Mathf.Max(0f, slashTimer);
+                float udt = Time.unscaledDeltaTime;
+                slashTimer -= udt;
+                float elapsed = 1.25f - Mathf.Max(0f, slashTimer);
                 Vector3 sc;
-                if (elapsed < 0.18f)
+                if (elapsed < 0.16f)
                 {
-                    float t = elapsed / 0.18f;
+                    float t = elapsed / 0.16f;
                     float s = Mathf.Lerp(1.52f, 0.98f, t * t);
                     sc = new Vector3(s, s, 1f);
                 }
-                else if (elapsed < 1.48f)
+                else if (elapsed < 1.00f)
                 {
-                    float t = (elapsed - 0.18f) / 1.30f;
+                    float t = (elapsed - 0.16f) / 0.84f;
                     float s = 1f + 0.03f * Mathf.Sin(t * Mathf.PI);
                     sc = new Vector3(s, s, 1f);
                 }
                 else
                 {
-                    float t = Mathf.Clamp01((elapsed - 1.48f) / 0.32f);
+                    float t = Mathf.Clamp01((elapsed - 1.00f) / 0.25f);
                     sc = new Vector3(Mathf.Lerp(1.0f, 1.28f, t), Mathf.Lerp(1.0f, 0.02f, t), 1f);
                 }
                 feverSlashBanner.transform.localScale = sc;
 
-                if (feverSlashLBurstRt != null) feverSlashLBurstRt.Rotate(0f, 0f, 110f * Time.deltaTime);
-                if (feverSlashRBurstRt != null) feverSlashRBurstRt.Rotate(0f, 0f, -110f * Time.deltaTime);
+                if (feverCutInPoseRt != null)
+                {
+                    float slideT = Mathf.Clamp01(elapsed / 0.18f);
+                    float ease = 1f - (1f - slideT) * (1f - slideT);
+                    feverCutInPoseRt.anchoredPosition = new Vector2(Mathf.Lerp(-160f, 0f, ease), Mathf.Sin(elapsed * 5f) * 4f);
+                    feverCutInPoseRt.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-8f, 3.5f, ease));
+                }
+
+                if (feverSlashLBurstRt != null) feverSlashLBurstRt.Rotate(0f, 0f, 110f * udt);
+                if (feverSlashRBurstRt != null) feverSlashRBurstRt.Rotate(0f, 0f, -110f * udt);
 
                 if (slashTimer <= 0f)
                 {
@@ -1160,6 +1232,28 @@ namespace CabaretClub.UI
             return Resources.Load<Sprite>($"Portraits/Bosses/boss_{lvl:00}")
                 ?? Resources.Load<Sprite>("Portraits/Bosses/boss_01")
                 ?? Resources.Load<Sprite>("Portraits/Customers/cust_08");
+        }
+
+        private static void IsolateDynamicSubCanvas(GameObject go)
+        {
+            if (go == null) return;
+            if (go.GetComponent<Canvas>() == null)
+            {
+                var c = go.AddComponent<Canvas>();
+                c.overrideSorting = false;
+                c.pixelPerfect = false;
+            }
+        }
+
+        private static Material cachedGaugeShimmerMat;
+        private static Material GetGaugeShimmerMat()
+        {
+            if (cachedGaugeShimmerMat != null) return cachedGaugeShimmerMat;
+            var sh = Shader.Find("CabaretClub/UI/GaugeShimmer");
+            if (sh == null) return null;
+            cachedGaugeShimmerMat = new Material(sh);
+            cachedGaugeShimmerMat.name = "UI_GaugeShimmer_Runtime";
+            return cachedGaugeShimmerMat;
         }
 
         private void UpdateBossBattleHud()
@@ -1252,6 +1346,12 @@ namespace CabaretClub.UI
                 aTrack.GetComponent<Image>().color = new Color(0.10f, 0.05f, 0.12f, 0.98f);
 
                 bossAttackFill = MakeBarFill(aTrack.transform, "AttackFill", new Color(1.00f, 0.78f, 0.24f, 0.98f));
+                if (GetGaugeShimmerMat() != null)
+                {
+                    if (bossYourFill != null) bossYourFill.material = GetGaugeShimmerMat();
+                    if (bossRivalFill != null) bossRivalFill.material = GetGaugeShimmerMat();
+                    if (bossAttackFill != null) bossAttackFill.material = GetGaugeShimmerMat();
+                }
 
                 bossAlertGo = new GameObject("BossAttackAlert", typeof(RectTransform), typeof(Image));
                 bossAlertGo.transform.SetParent(transform, false);
@@ -1350,5 +1450,262 @@ namespace CabaretClub.UI
             qTxt.raycastTarget = false;
         }
 #endif
+
+        // ── Phase 4: Flying Coin/Heart Arcs & Combo Streak Badge ─────────────────────────────
+
+        private void SetupComboBadgeAndFlyingFx()
+        {
+            var canvas = GetComponentInParent<Canvas>();
+            if (canvas != null && flyingFxRoot == null)
+            {
+                var fxGo = new GameObject("FlyingRewardFxLayer", typeof(RectTransform));
+                fxGo.transform.SetParent(canvas.transform, false);
+                var fxRt = fxGo.GetComponent<RectTransform>();
+                fxRt.anchorMin = Vector2.zero; fxRt.anchorMax = Vector2.one;
+                fxRt.offsetMin = Vector2.zero; fxRt.offsetMax = Vector2.zero;
+                flyingFxRoot = fxGo.transform;
+            }
+
+            if (comboBadgeRt == null && feverBar != null)
+            {
+                var bGo = new GameObject("ComboStreakBadge", typeof(RectTransform));
+                bGo.transform.SetParent(feverBar.transform.parent, false);
+                comboBadgeRt = bGo.GetComponent<RectTransform>();
+                comboBadgeRt.anchorMin = new Vector2(0.02f, -0.46f);
+                comboBadgeRt.anchorMax = new Vector2(0.46f, -0.04f);
+                comboBadgeRt.offsetMin = Vector2.zero; comboBadgeRt.offsetMax = Vector2.zero;
+                var bg = bGo.AddComponent<Image>();
+                ApplyRoundedPill(bg, new Color(0.58f, 0.08f, 0.42f, 0.95f), new Color(1f, 0.84f, 0.28f, 0.96f));
+                bg.raycastTarget = false;
+                comboBadgeTxt = CabaretMenuChrome.MakeTMP(bGo.transform, "STREAK x2!", 16, new Color(1f, 0.94f, 0.56f, 1f), Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
+                comboBadgeTxt.fontStyle = FontStyles.Bold | FontStyles.Italic;
+                comboBadgeTxt.raycastTarget = false;
+                bGo.SetActive(false);
+            }
+
+            if (gameManager != null && gameManager.tables != null)
+            {
+                foreach (var t in gameManager.tables)
+                {
+                    if (t == null) continue;
+                    t.OnTablePayout -= HandleTablePayoutJuice;
+                    t.OnTablePayout += HandleTablePayoutJuice;
+                    t.OnHandSignalCorrect -= HandleHandSignalJuice;
+                    t.OnHandSignalCorrect += HandleHandSignalJuice;
+                }
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (gameManager != null && gameManager.tables != null)
+            {
+                foreach (var t in gameManager.tables)
+                {
+                    if (t == null) continue;
+                    t.OnTablePayout -= HandleTablePayoutJuice;
+                    t.OnHandSignalCorrect -= HandleHandSignalJuice;
+                }
+            }
+        }
+
+        private void HandleTablePayoutJuice(TableController tbl, int amount)
+        {
+            if (tbl == null || amount <= 0) return;
+            int count = Mathf.Clamp(2 + amount / 4500, 3, 7);
+            SpawnFlyingOrbs(tbl.transform.position + Vector3.up * 1.15f, moneyText != null ? moneyText.rectTransform : null, count, true);
+        }
+
+        private void HandleHandSignalJuice(TableController tbl)
+        {
+            if (tbl == null) return;
+            var target = feverBar != null ? feverBar.GetComponent<RectTransform>() : null;
+            SpawnFlyingOrbs(tbl.transform.position + Vector3.up * 1.25f, target, 4, false);
+        }
+
+        private void SpawnFlyingOrbs(Vector3 worldPos, RectTransform targetRt, int count, bool isCoin)
+        {
+            if (flyingFxRoot == null || targetRt == null || Camera.main == null) return;
+            Vector3 sp = Camera.main.WorldToScreenPoint(worldPos);
+            if (sp.z <= 0.1f) return;
+
+            var fxRt = flyingFxRoot as RectTransform;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(fxRt, sp, null, out Vector2 startLocal))
+                return;
+            Vector3 targetWorldCenter = targetRt.TransformPoint(targetRt.rect.center);
+            Vector2 targetScreen = RectTransformUtility.WorldToScreenPoint(null, targetWorldCenter);
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(fxRt, targetScreen, null, out Vector2 endLocal))
+                return;
+
+            var orbSp = GetSoftOrbSprite();
+            PrewarmOrbPool(orbSp, 24);
+            for (int i = 0; i < count; i++)
+            {
+                RectTransform rt = null;
+                Image img = null;
+                if (orbPool.Count > 0)
+                {
+                    rt = orbPool.Dequeue();
+                    if (rt != null)
+                    {
+                        rt.gameObject.name = isCoin ? "FlyCoin" : "FlyHeart";
+                        rt.gameObject.SetActive(true);
+                        img = rt.GetComponent<Image>();
+                    }
+                }
+                if (rt == null)
+                {
+                    var go = new GameObject(isCoin ? "FlyCoin" : "FlyHeart", typeof(RectTransform));
+                    go.transform.SetParent(flyingFxRoot, false);
+                    rt = go.GetComponent<RectTransform>();
+                    img = go.AddComponent<Image>();
+                    img.raycastTarget = false;
+                }
+                float sz = isCoin ? Random.Range(20f, 28f) : Random.Range(18f, 25f);
+                rt.sizeDelta = new Vector2(sz, sz);
+                rt.anchoredPosition = startLocal;
+                rt.localScale = Vector3.one;
+                if (img != null)
+                {
+                    img.sprite = orbSp;
+                    img.color = isCoin ? new Color(1.0f, 0.86f, 0.24f, 0.96f) : new Color(1.0f, 0.36f, 0.82f, 0.96f);
+                }
+
+                Vector2 mid = (startLocal + endLocal) * 0.5f + new Vector2(Random.Range(-110f, 110f), Random.Range(60f, 175f));
+                flyingOrbs.Add(new FlyingRewardOrb
+                {
+                    rt = rt,
+                    startPos = startLocal + Random.insideUnitCircle * 18f,
+                    ctrlPos = mid,
+                    endPos = endLocal,
+                    elapsed = -i * 0.045f,
+                    duration = Random.Range(0.46f, 0.62f),
+                    isCoin = isCoin
+                });
+            }
+        }
+
+        private void PrewarmOrbPool(Sprite orbSp, int targetCount)
+        {
+            if (flyingFxRoot == null) return;
+            while (orbPool.Count + flyingOrbs.Count < targetCount)
+            {
+                var go = new GameObject("PooledOrb", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(flyingFxRoot, false);
+                var img = go.GetComponent<Image>();
+                img.sprite = orbSp;
+                img.raycastTarget = false;
+                go.SetActive(false);
+                orbPool.Enqueue(go.GetComponent<RectTransform>());
+            }
+        }
+
+        private void UpdateFlyingRewardOrbs()
+        {
+            float udt = Time.unscaledDeltaTime;
+            for (int i = flyingOrbs.Count - 1; i >= 0; i--)
+            {
+                var o = flyingOrbs[i];
+                o.elapsed += udt;
+                if (o.elapsed < 0f)
+                {
+                    flyingOrbs[i] = o;
+                    continue;
+                }
+                float t = Mathf.Clamp01(o.elapsed / o.duration);
+                float ease = 1f - (1f - t) * (1f - t);
+                float omt = 1f - ease;
+                Vector2 pos = omt * omt * o.startPos + 2f * omt * ease * o.ctrlPos + ease * ease * o.endPos;
+                if (o.rt != null)
+                {
+                    o.rt.anchoredPosition = pos;
+                    o.rt.localScale = Vector3.one * Mathf.Lerp(1.15f, 0.65f, t);
+                }
+                if (t >= 1f)
+                {
+                    if (o.isCoin) moneyPopTimer = Mathf.Max(moneyPopTimer, 0.16f);
+                    else feverGaugePopTimer = 0.16f;
+                    if (o.rt != null)
+                    {
+                        o.rt.gameObject.SetActive(false);
+                        orbPool.Enqueue(o.rt);
+                    }
+                    flyingOrbs.RemoveAt(i);
+                }
+                else
+                {
+                    flyingOrbs[i] = o;
+                }
+            }
+
+            if (feverGaugePopTimer > 0f && feverBar != null)
+            {
+                feverGaugePopTimer -= udt;
+                float k = Mathf.Clamp01(feverGaugePopTimer / 0.16f);
+                feverBar.transform.localScale = Vector3.one * (1f + 0.06f * k);
+            }
+            else if (feverBar != null && feverBar.transform.localScale != Vector3.one)
+            {
+                feverBar.transform.localScale = Vector3.one;
+            }
+        }
+
+        private void UpdateComboStreakBadge()
+        {
+            if (comboBadgeRt == null || gameManager == null) return;
+            int streak = gameManager.handSignalStreak;
+            bool show = gameManager.isShiftRunning && streak >= 2;
+            if (comboBadgeRt.gameObject.activeSelf != show)
+                comboBadgeRt.gameObject.SetActive(show);
+            if (!show)
+            {
+                lastShownComboStreak = 0;
+                return;
+            }
+
+            if (streak != lastShownComboStreak)
+            {
+                lastShownComboStreak = streak;
+                comboPopTimer = 0.28f;
+                if (comboBadgeTxt != null)
+                    comboBadgeTxt.text = streak >= 5 ? $"FEVER STREAK x{streak}!!" : $"STREAK x{streak}!";
+            }
+
+            if (comboPopTimer > 0f)
+            {
+                comboPopTimer -= Time.unscaledDeltaTime;
+                float k = Mathf.Clamp01(comboPopTimer / 0.28f);
+                comboBadgeRt.localScale = Vector3.one * (1f + 0.24f * Mathf.Sin(k * Mathf.PI));
+            }
+            else if (comboBadgeRt.localScale != Vector3.one)
+            {
+                comboBadgeRt.localScale = Vector3.one;
+            }
+        }
+
+        private static Sprite GetSoftOrbSprite()
+        {
+            if (s_softOrbSprite != null) return s_softOrbSprite;
+            const int sz = 48;
+            var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
+            float half = (sz - 1) * 0.5f;
+            for (int y = 0; y < sz; y++)
+            {
+                for (int x = 0; x < sz; x++)
+                {
+                    float dx = Mathf.Abs(x - half) / half;
+                    float dy = Mathf.Abs(y - half) / half;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    // Crisp 4-point anime sparkle + bright inner core
+                    float star = Mathf.Pow(Mathf.Clamp01(1f - (dx * dy * 4.5f + d * 0.42f)), 1.7f);
+                    float core = Mathf.Clamp01(1f - d * 2.1f);
+                    float a = Mathf.Clamp01(star * 0.85f + core * 0.95f);
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+                }
+            }
+            tex.Apply();
+            s_softOrbSprite = Sprite.Create(tex, new Rect(0, 0, sz, sz), new Vector2(0.5f, 0.5f));
+            return s_softOrbSprite;
+        }
     }
 }

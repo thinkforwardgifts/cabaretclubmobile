@@ -27,6 +27,22 @@ namespace CabaretClub.Core
             if (Cache.TryGetValue(key, out var cached))
                 return cached;
 
+            if (key == "vip_golden_critic")
+            {
+                Sprite vipSp = Resources.Load<Sprite>("SpecialGuests/Portrait_VIP_GoldJacket_Critic");
+                if (vipSp == null)
+                {
+                    var tex = Resources.Load<Texture2D>("SpecialGuests/Portrait_VIP_GoldJacket_Critic");
+                    if (tex != null)
+                        vipSp = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
+                }
+                if (vipSp != null)
+                {
+                    Cache[key] = vipSp;
+                    return vipSp;
+                }
+            }
+
             Sprite sp = Resources.Load<Sprite>($"Portraits/{key}");
             if (sp == null)
             {

@@ -65,9 +65,9 @@
       "lines": [
         {
           "speaker": "RENJI (V.O.)",
-          "text": "...on three cracked booths in Kita-Senju.",
+          "text": "...on six cracked booths in Kita-Senju.",
           "voiceFile": "C01_S06_L1.mp3",
-          "jaText": "...北千住にあるボロボロの個室3つで。"
+          "jaText": "...北千住にあるボロボロの個室6つで。"
         }
       ],
       "videoFile": "Cutscene_006.mp4"
@@ -95,9 +95,9 @@
         },
         {
           "speaker": "YUZUKI",
-          "text": "Four tables is plenty. Let's open tonight.",
+          "text": "Six tables is plenty. Let's open tonight.",
           "voiceFile": "C01_S08_L2.mp3",
-          "jaText": "4つのテーブルで十分です。今夜オープンしましょう。"
+          "jaText": "6つのテーブルで十分です。今夜オープンしましょう。"
         }
       ],
       "videoFile": "Cutscene_008.mp4"
@@ -1451,9 +1451,9 @@
       "lines": [
         {
           "speaker": "YUZUKI",
-          "text": "We did it, Manager. From three cracked booths in Kita-Senju to the top of Ginza.",
+          "text": "We did it, Manager. From six cracked booths in Kita-Senju to the top of Ginza.",
           "voiceFile": "C21_S03_L1.mp3",
-          "jaText": "やったね、店長。北千住のボロボロのブース3台から、銀座のトップまで。"
+          "jaText": "やったね、店長。北千住のボロボロのブース6台から、銀座のトップまで。"
         }
       ],
       "videoFile": "Cutscene_110.mp4"
@@ -1493,6 +1493,464 @@
         }
       ],
       "videoFile": "Cutscene_113.mp4"
+    }
+  ],
+  "101": [
+    {
+      "shot": 1,
+      "videoFile": "Cutscene_114.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Phew... we actually survived opening night, Manager! Six booths felt like a battlefield, didn't it?",
+          "voiceFile": "C101_S01_L1.wav",
+          "jaText": "ふう…なんとか初日の営業を乗り切れたね、店長！六卓でも戦場みたいだったね。"
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "videoFile": "Cutscene_115.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Now the real climb begins. Every ward in Tokyo is ruled by a Cabaret League—build Fans each shift, partner with local shops in Tokyo Regions, and climb from Rank #6 to Rank #2.",
+          "voiceFile": "C101_S02_L1.wav",
+          "jaText": "ここからが本番よ。東京の各エリアはリーグ制で、ファンを増やして地元のお店と提携すれば、6位から2位まで駆け上がれるの。"
+        },
+        {
+          "speaker": "YUZUKI",
+          "text": "Kabukicho Backstreet is run by Taro of Club Ember—a loud, hot-blooded street boss who keeps his floor packed with cheap drinks and rowdy regulars.",
+          "voiceFile": "C101_S02_L2.wav",
+          "jaText": "歌舞伎町裏通りを仕切るのは「クラブ・エンバー」のタロウ。安い酒と騒がしい常連でフロアを回す、血の気の多いストリートボスよ。"
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "videoFile": "Cutscene_116.mp4",
+      "lines": [
+        {
+          "speaker": "TARO",
+          "text": "Haha—THIS cramped six-booth closet is the big comeback? A washed-up Ginza manager and one hostess are never going to make it on my street. Pack it up before Friday.",
+          "voiceFile": "C101_S03_L1.wav",
+          "jaText": "ははっ、この狭い六卓の店が再起の舞台か？落ちぶれた銀座の店長とホステス一人じゃ、俺の街じゃ絶対通用しねえよ。金曜までに畳みな。"
+        }
+      ]
+    },
+    {
+      "shot": 4,
+      "videoFile": "Cutscene_117.mp4",
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Let him talk. We'll earn every regular's trust, build our fans, and challenge his dominance head-on.",
+          "voiceFile": "C101_S04_L1.wav",
+          "jaText": "言わせておけ。俺たちは客の信頼を勝ち取り、ファンを増やして、正面から奴の支配に挑むぞ。"
+        },
+        {
+          "speaker": "YUZUKI",
+          "text": "Right! 580 Fans puts us at Rank #2—then we take Club Ember down!",
+          "voiceFile": "C101_S04_L2.wav",
+          "jaText": "はいっ！ファン580人で2位になって、クラブ・エンバーを叩き潰しましょう！"
+        }
+      ]
+    }
+  ],
+  "102": [
+    {
+      "shot": 1,
+      "videoFile": "Cutscene_118.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Whoa—watch out, Manager! That neon promo van almost clipped the curb!",
+          "voiceFile": "C102_S01_L1.wav",
+          "jaText": "うわっ、危ない店長！派手な宣伝カーがいきなり歩道の前に割り込んできたわ！"
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "videoFile": "Cutscene_119.mp4",
+      "lines": [
+        {
+          "speaker": "KENJI",
+          "text": "Relax, rookie—just wanted to say hi in person. I heard about what you did to Taro back in Kabukicho. Cute upset, but you won't get me like that.",
+          "voiceFile": "C102_S02_L1.wav",
+          "jaText": "落ち着けよルーキー、直接挨拶しに来ただけだ。歌舞伎町でタロウを倒したらしいな。見事な番狂わせだが、俺には通用しねえぞ。"
+        },
+        {
+          "speaker": "KENJI",
+          "text": "Ikebukuro belongs to Club Neon. My idol-pop girls keep young spenders cheering nonstop—and if a guest waits five seconds, they walk straight back to my door. Hit 950 Fans if you dare.",
+          "voiceFile": "C102_S02_L2.wav",
+          "jaText": "池袋は「クラブ・ネオン」の庭だ。アイドル路線のキャストが若者たちを熱狂させてる。五秒待たせたら客は即うちの店に帰るぞ。やれるなら950ファンまで上がってこい。"
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "videoFile": "Cutscene_120.mp4",
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Loud speakers get people through the door. Real hospitality keeps them in the booth. Let's go earn Ikebukuro's fans.",
+          "voiceFile": "C102_S03_L1.wav",
+          "jaText": "派手な音響で客は呼べても、席に留めるのは本物のおもてなしだ。池袋のファンを奪いに行こう。"
+        }
+      ]
+    }
+  ],
+  "103": [
+    {
+      "shot": 1,
+      "videoFile": "Cutscene_121.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Manager... those guys in black suits just boxed us in right in the middle of Shibuya Scramble!",
+          "voiceFile": "C103_S01_L1.wav",
+          "jaText": "店長…黒服の連中にスクランブル交差点のど真ん中で囲まれちゃった！"
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "videoFile": "Cutscene_122.mp4",
+      "lines": [
+        {
+          "speaker": "KUROKI",
+          "text": "Stay right there, Kurosawa. I heard you knocked off Taro and Kenji—don't flatter yourself, those two were soft.",
+          "voiceFile": "C103_S02_L1.wav",
+          "jaText": "動くなよ、黒沢。タロウとケンジを潰したそうだが、調子に乗るな。あいつらが甘かっただけだ。"
+        },
+        {
+          "speaker": "KUROKI",
+          "text": "Shibuya Center-Gai moves at double speed. Club Crimson crushes slow floors with back-to-back peak-hour rushes and sky-high glamour standards. Reach 1,350 Fans and see if your floor survives.",
+          "voiceFile": "C103_S02_L2.wav",
+          "jaText": "渋谷センター街は倍速で回る街だ。「クラブ・クリムゾン」は容赦ない連続ラッシュと最高の華やかさで遅い店を踏み潰す。1350ファンまで生き残れるかな？"
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "videoFile": "Cutscene_123.mp4",
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Keep our lineup rested and our signals sharp—Shibuya's rush won't break us.",
+          "voiceFile": "C103_S03_L1.wav",
+          "jaText": "キャストの体調とサインのキレを保て。渋谷のラッシュなんかにうちのフロアは負けない。"
+        }
+      ]
+    }
+  ],
+  "104": [
+    {
+      "shot": 1,
+      "videoFile": "Cutscene_124.mp4",
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Careful, Yuzuki—someone's waiting at the end of the alley under the tracks.",
+          "voiceFile": "C104_S01_L1.wav",
+          "jaText": "気をつけろ優月、ガード下の路地の出口に誰か待ってるぞ。"
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "videoFile": "Cutscene_125.mp4",
+      "lines": [
+        {
+          "speaker": "HARUTO",
+          "text": "Good evening, Kurosawa. I heard you outlasted Kuroki's rush in Shibuya—impressive for a street brawl, but you won't beat Club Sapphire like that.",
+          "voiceFile": "C104_S02_L1.wav",
+          "jaText": "こんばんは、黒沢さん。渋谷で黒木のラッシュを凌いだそうですね。路上喧嘩としては見事ですが、「クラブ・サファイア」には通用しませんよ。"
+        },
+        {
+          "speaker": "HARUTO",
+          "text": "Shinbashi's executives drink late and demand relentless poise. My cast drains rival floors dry—when your girls run out of stamina at 1,780 Fans, I'll be waiting.",
+          "voiceFile": "C104_S02_L2.wav",
+          "jaText": "新橋の重役たちは夜遅くまで飲み、完璧な気品を要求します。1780ファンであなたのキャストが力尽きるのを、ここで待っていますよ。"
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "videoFile": "Cutscene_126.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Then we'll rotate our bench smartly and beat him at his own endurance game.",
+          "voiceFile": "C104_S03_L1.wav",
+          "jaText": "ならベンチと交代を上手く回して、持久戦でもあの人に勝ってみせます！"
+        }
+      ]
+    }
+  ],
+  "105": [
+    {
+      "shot": 1,
+      "videoFile": "Cutscene_127.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Manager!! Let him go—!",
+          "voiceFile": "C105_S01_L1.wav",
+          "jaText": "店長っ！！離してよっ—！"
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "videoFile": "Cutscene_128.mp4",
+      "lines": [
+        {
+          "speaker": "KANZAKI",
+          "text": "Relax, Kurosawa—just wanted a private word with the guy who humbled Haruto. You won't get Club Sovereign like that.",
+          "voiceFile": "C105_S02_L1.wav",
+          "jaText": "落ち着けよ黒沢。ハルトを黙らせた男と、ちょっと車内で話したかっただけだ。「クラブ・ソブリン」はそう簡単には落ちねえぞ。"
+        },
+        {
+          "speaker": "KANZAKI",
+          "text": "Ueno is the Gold-tier gate. My floor moves twenty tables of big-spending merchants without blinking. Climb to 2,200 Fans—if your wallet doesn't bleed out first.",
+          "voiceFile": "C105_S02_L2.wav",
+          "jaText": "上野はゴールド帯の関門だ。うちのフロアは羽振りのいい商人二十卓を瞬きひとつせず捌く。破産する前に2200ファンまで上がってこい。"
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "videoFile": "Cutscene_129.mp4",
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Save the intimidation for amateurs, Kanzaki. We'll see you at Rank #2.",
+          "voiceFile": "C105_S03_L1.wav",
+          "jaText": "脅しは素人に使え、神崎。2位でまた会おう。"
+        }
+      ]
+    }
+  ],
+  "106": [
+    {
+      "shot": 1,
+      "videoFile": "Cutscene_130.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "A wax-sealed VIP invite and a private sky-elevator... Roppongi plays in a whole different league.",
+          "voiceFile": "C106_S01_L1.wav",
+          "jaText": "封蝋付きのVIP招待状に専用の展望エレベーター…六本木は格が違いますね。"
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "videoFile": "Cutscene_131.mp4",
+      "lines": [
+        {
+          "speaker": "REN",
+          "text": "I heard Kanzaki tried to scare you in a backseat—how provincial. Welcome to Roppongi, Kurosawa. You won't get Club Mirage with backstreet tricks.",
+          "voiceFile": "C106_S02_L1.wav",
+          "jaText": "神崎が車の後部座席で脅したそうだが、田舎臭いな。六本木へようこそ、黒沢。「クラブ・ミラージュ」に裏通りの小細工は通用しないよ。"
+        },
+        {
+          "speaker": "REN",
+          "text": "Roppongi's VIPs only pour for true stars and top-shelf cellars. Reach 2,700 Fans—if your cast can even stand in this spotlight.",
+          "voiceFile": "C106_S02_L2.wav",
+          "jaText": "六本木のVIPは本物のスターと最高級ボトルにしか金を出さない。このスポットライトに立てるなら、2700ファンまで来てみな。"
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "videoFile": "Cutscene_132.mp4",
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Our Headliners were built for this spotlight.",
+          "voiceFile": "C106_S03_L1.wav",
+          "jaText": "うちのヘッドライナーたちは、この舞台のために磨かれてきたんだ。"
+        }
+      ]
+    }
+  ],
+  "107": [
+    {
+      "shot": 1,
+      "videoFile": "Cutscene_133.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Wait—the floor buttons just locked out! We're heading straight to the top suite!",
+          "voiceFile": "C107_S01_L1.wav",
+          "jaText": "えっ、階数ボタンがロックされた！？最上階の特別室に直行してる！"
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "videoFile": "Cutscene_134.mp4",
+      "lines": [
+        {
+          "speaker": "SAEKI",
+          "text": "Excuse the override. I heard you beat Ren at his own game in Roppongi—do not mistake flash for authority. You won't touch Club Imperial like that.",
+          "voiceFile": "C107_S02_L1.wav",
+          "jaText": "直通操作を許したまえ。六本木でレンを破ったそうだが、華やかさと格を取り違えるな。「クラブ・インペリアル」には指一本触れさせん。"
+        },
+        {
+          "speaker": "SAEKI",
+          "text": "Akasaka's politicians and CEOs tolerate zero mistakes. Build 3,200 Fans and prove you belong in Platinum.",
+          "voiceFile": "C107_S02_L2.wav",
+          "jaText": "赤坂の政財界の重鎮たちは一切のミスを許さん。3200ファンを集め、プラチナに相応しい格を示してみせろ。"
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "videoFile": "Cutscene_135.mp4",
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Eight booths, zero compromises. We'll see you at the top.",
+          "voiceFile": "C107_S03_L1.wav",
+          "jaText": "八卓すべて妥協なしだ。頂上で決着をつけよう。"
+        }
+      ]
+    }
+  ],
+  "108": [
+    {
+      "shot": 1,
+      "videoFile": "Cutscene_136.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Huh?! The security shutters just closed—and the lights went out!",
+          "voiceFile": "C108_S01_L1.wav",
+          "jaText": "えっ！？店のシャッターが急に閉まって、照明まで落ちた！"
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "videoFile": "Cutscene_137.mp4",
+      "lines": [
+        {
+          "speaker": "RYOTA",
+          "text": "Forgive the dramatics—I bought out the boutique for ten minutes. Even Saeki fell? Interesting, but brute hustle won't get you past Club Eclipse.",
+          "voiceFile": "C108_S02_L1.wav",
+          "jaText": "驚かせてすまないね、十分間だけこのブティックを貸し切ったのさ。佐伯まで倒したか…だが泥臭い根性だけでは「クラブ・エクリプス」は超えられないよ。"
+        },
+        {
+          "speaker": "RYOTA",
+          "text": "Aoyama craves effortless grace and styling perfection. Bring 3,750 Fans—and let's see if your girls actually have taste.",
+          "voiceFile": "C108_S02_L2.wav",
+          "jaText": "青山が求めるのは洗練された美とスタイリングの極み。3750ファンを連れて、君の娘たちのセンスを見せてもらおうか。"
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "videoFile": "Cutscene_138.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "One district left before Ginza. Let's show him real class!",
+          "voiceFile": "C108_S03_L1.wav",
+          "jaText": "銀座まであと一エリア。本物の品格を見せてやりましょう！"
+        }
+      ]
+    }
+  ],
+  "109": [
+    {
+      "shot": 1,
+      "videoFile": "Cutscene_139.mp4",
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "They blocked the entire avenue...!",
+          "voiceFile": "C109_S01_L1.wav",
+          "jaText": "大通りを完全に封鎖した…っ！"
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "videoFile": "Cutscene_140.mp4",
+      "lines": [
+        {
+          "speaker": "DAIGO",
+          "text": "I heard about every ward you tore through to get back to Ginza. End of the line—you won't break Club Orion like that.",
+          "voiceFile": "C109_S02_L1.wav",
+          "jaText": "銀座に戻るために各エリアを薙ぎ倒してきたそうだな。だがここまでだ、「クラブ・オリオン」はその程度じゃ崩せん。"
+        },
+        {
+          "speaker": "DAIGO",
+          "text": "I'm the gatekeeper to the Penthouse. Hit 4,350 Fans if you think your floor can handle real Ginza Diamond pressure.",
+          "voiceFile": "C109_S02_L2.wav",
+          "jaText": "俺はペントハウスへの門番だ。本物の銀座ダイヤの重圧に耐えられると思うなら、4350ファンで挑んでこい。"
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "videoFile": "Cutscene_141.mp4",
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Five years I waited for this street, Daigo. Step aside.",
+          "voiceFile": "C109_S03_L1.wav",
+          "jaText": "この通りに戻る日を五年間待ち続けたんだ、ダイゴ。そこをどけ。"
+        }
+      ]
+    }
+  ],
+  "110": [
+    {
+      "shot": 1,
+      "videoFile": "Cutscene_142.mp4",
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Five years ago, you threw my name out of this building, Mizuno.",
+          "voiceFile": "C110_S01_L1.wav",
+          "jaText": "五年前、あんたはこのビルから俺の名を抹消したな、水野。"
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "videoFile": "Cutscene_143.mp4",
+      "lines": [
+        {
+          "speaker": "MIZUNO",
+          "text": "Welcome up, Renji. I heard you dismantled Daigo and every ward beneath him. I'll admit—you lasted longer than five years ago.",
+          "voiceFile": "C110_S02_L1.wav",
+          "jaText": "ようこそ、蓮司。ダイゴと配下のエリアをすべて崩したそうだな。五年前よりはずっと長く生き残ったことは認めよう。"
+        },
+        {
+          "speaker": "MIZUNO",
+          "text": "But Club Crescent is untouchable. Gather 5,000 Fans and step up to the Penthouse Final—if you want your name back.",
+          "voiceFile": "C110_S02_L2.wav",
+          "jaText": "だが「クラブ・クレセント」は不可侵の領域だ。名を取り戻したければ、5000ファンを集めて最終決戦の場へ上がってこい。"
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "videoFile": "Cutscene_144.mp4",
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "No shortcuts, no rigged tabs. Tonight, Ginza's Crown comes home.",
+          "voiceFile": "C110_S03_L1.wav",
+          "jaText": "裏工作も近道もなしだ。今夜、銀座の王冠を俺たちの手に取り戻す。"
+        }
+      ]
     }
   ]
 }

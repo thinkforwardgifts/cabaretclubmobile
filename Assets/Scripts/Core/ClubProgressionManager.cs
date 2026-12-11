@@ -55,6 +55,15 @@ namespace CabaretClub.Core
             public string id;
             public int level, xp, fatigue, talk, party, love, skill;
             public float currentStamina;
+            public string equippedGlassesId, equippedNecklaceId, equippedTiaraId, equippedHairpinId, equippedEarringsId;
+            public string equippedDressId, equippedMakeupId, equippedHairId;
+        }
+
+        [Serializable]
+        public class AccessoryStockEntry
+        {
+            public string id;
+            public int count;
         }
 
         public List<string> recruitedHostessIds = new List<string>();
@@ -62,6 +71,7 @@ namespace CabaretClub.Core
         public List<string> activeLineupIds = new List<string>();
         public bool hasCustomLineup = false;
         public List<HostessSaveState> hostessStates = new List<HostessSaveState>();
+        public List<AccessoryStockEntry> ownedAccessories = new List<AccessoryStockEntry>();
 
         public event Action OnGameSaved;
 
@@ -367,7 +377,6 @@ namespace CabaretClub.Core
         public void AdvanceAfterBossVictory(RivalLeagueData defeatedLeague)
         {
             if (leagues == null || defeatedLeague == null) return;
-            diamonds += 25;
             if (clubNews != null)
                 clubNews.RemoveAll(n => n != null && n.id == $"boss_ready_{defeatedLeague.id}");
             int idx = leagues.FindIndex(l => l != null && l.id == defeatedLeague.id);
@@ -385,10 +394,10 @@ namespace CabaretClub.Core
                 if (nextLevel == 2)
                 {
                     AddNews("expand_6_booths", "CLUB UPGRADE",
-                        "Upgraded to a New Club Location!",
-                        "You have upgraded to a new 6-booth club location!");
+                        "Full 6-Booth Capacity Unlocked!",
+                        "All 6 booths can now seat guests simultaneously!");
                 }
-                else if (nextLevel == 8)
+                else if (nextLevel == 7)
                 {
                     AddNews("expand_8_booths", "CLUB UPGRADE",
                         "Upgraded to a New Club Location!",
@@ -622,6 +631,7 @@ namespace CabaretClub.Core
             public List<string> activeLineupIds;
             public bool hasCustomLineup;
             public List<HostessSaveState> hostessStates;
+            public List<AccessoryStockEntry> ownedAccessories;
         }
 
         private static string SaveFilePath => System.IO.Path.Combine(Application.persistentDataPath, "cabaret_save.json");
@@ -679,7 +689,8 @@ namespace CabaretClub.Core
                 activeCenterpieceIds = activeCenterpieceIds,
                 activeLineupIds = activeLineupIds,
                 hasCustomLineup = hasCustomLineup,
-                hostessStates = hostessStates
+                hostessStates = hostessStates,
+                ownedAccessories = ownedAccessories
             };
             string json = JsonUtility.ToJson(blob, prettyPrint: false);
             try
@@ -736,6 +747,7 @@ namespace CabaretClub.Core
             activeLineupIds = blob.activeLineupIds ?? new List<string>();
             hasCustomLineup = blob.hasCustomLineup;
             hostessStates = blob.hostessStates ?? new List<HostessSaveState>();
+            ownedAccessories = blob.ownedAccessories ?? new List<AccessoryStockEntry>();
         }
 
         public void ResetAllProgress()
@@ -774,7 +786,7 @@ namespace CabaretClub.Core
             CheckLowStockNews();
             SaveGame();
 
-            var gm = FindAnyObjectByType<ClubGameManager>(FindObjectsInactive.Include);
+            var gm = ClubSceneServices.Get<ClubGameManager>(true);
             if (gm != null)
             {
                 gm.roster.Clear();
@@ -813,6 +825,14 @@ namespace CabaretClub.Core
                 st.love = h.stats.love;
                 st.skill = h.stats.skill;
             }
+            st.equippedGlassesId  = h.equippedGlassesId ?? "";
+            st.equippedNecklaceId = h.equippedNecklaceId ?? "";
+            st.equippedTiaraId    = h.equippedTiaraId ?? "";
+            st.equippedHairpinId  = h.equippedHairpinId ?? "";
+            st.equippedEarringsId = h.equippedEarringsId ?? "";
+            st.equippedDressId    = h.equippedDressId ?? "";
+            st.equippedMakeupId   = h.equippedMakeupId ?? "";
+            st.equippedHairId     = h.equippedHairId ?? "";
         }
 
         public void LoadHostessState(HostessData h)
@@ -824,7 +844,7 @@ namespace CabaretClub.Core
                 h.LoadProgressFromPrefs();
                 return;
             }
-            h.level = Mathf.Clamp(st.level, 1, 30);
+            h.level = Mathf.Clamp(st.level, 1, h.MaxLevel);
             h.maxStamina = Mathf.Max(h.maxStamina, 100f + (h.level - 1) * 4f);
             h.xp = Mathf.Max(0, st.xp);
             h.currentStamina = Mathf.Clamp(st.currentStamina, 0f, h.maxStamina);
@@ -835,6 +855,63 @@ namespace CabaretClub.Core
                 h.stats.love = st.love;
                 h.stats.skill = st.skill;
             }
+            h.equippedGlassesId  = st.equippedGlassesId ?? "";
+            h.equippedNecklaceId = st.equippedNecklaceId ?? "";
+            h.equippedTiaraId    = st.equippedTiaraId ?? "";
+            h.equippedHairpinId  = st.equippedHairpinId ?? "";
+            h.equippedEarringsId = st.equippedEarringsId ?? "";
+            h.equippedDressId    = st.equippedDressId ?? "";
+            h.equippedMakeupId   = st.equippedMakeupId ?? "";
+            h.equippedHairId     = st.equippedHairId ?? "";
+        }
+
+        public int GetAccessoryOwnedCount(string accessoryId)
+        {
+            if (string.IsNullOrEmpty(accessoryId) || ownedAccessories == null) return 0;
+            for (int i = 0; i < ownedAccessories.Count; i++)
+            {
+                if (ownedAccessories[i] != null && ownedAccessories[i].id == accessoryId)
+                    return Mathf.Max(0, ownedAccessories[i].count);
+            }
+            return 0;
+        }
+
+        public bool BuyAccessory(string accessoryId, int yenCost)
+        {
+            if (string.IsNullOrEmpty(accessoryId) || yenCost < 0 || clubCash < yenCost) return false;
+            clubCash -= yenCost;
+            if (ownedAccessories == null) ownedAccessories = new List<AccessoryStockEntry>();
+            AccessoryStockEntry entry = null;
+            for (int i = 0; i < ownedAccessories.Count; i++)
+            {
+                if (ownedAccessories[i] != null && ownedAccessories[i].id == accessoryId) { entry = ownedAccessories[i]; break; }
+            }
+            if (entry == null)
+            {
+                entry = new AccessoryStockEntry { id = accessoryId, count = 0 };
+                ownedAccessories.Add(entry);
+            }
+            entry.count++;
+            SaveGame();
+            return true;
+        }
+
+        public int GetAccessoryInUseCount(string accessoryId, AccessorySlot slot, IEnumerable<HostessData> roster, out string firstHolderName)
+        {
+            firstHolderName = null;
+            if (string.IsNullOrEmpty(accessoryId) || roster == null) return 0;
+            int count = 0;
+            foreach (var h in roster)
+            {
+                if (h == null || !h.IsHeadliner) continue;
+                if (h.GetEquippedAccessoryId(slot) == accessoryId)
+                {
+                    count++;
+                    if (firstHolderName == null)
+                        firstHolderName = h.displayName;
+                }
+            }
+            return count;
         }
 
         public int GetHostessFatigue(string id)
@@ -1131,7 +1208,7 @@ namespace CabaretClub.Core
             AddNews($"qa_jump_lv{targetIdx + 1}", "LEVEL",
                 $"[QA] Jumped to Lv.{targetIdx + 1}: {leagues[targetIdx].leagueTitle}",
                 $"Regions 1–{targetIdx} marked defeated; Rank #2 reached for Boss Battle testing.");
-            if (targetIdx >= 7)
+            if (targetIdx >= 6)
             {
                 AddNews("expand_8_booths", "CLUB UPGRADE",
                     "Upgraded to a New Club Location!",
@@ -1140,8 +1217,8 @@ namespace CabaretClub.Core
             else if (targetIdx >= 1)
             {
                 AddNews("expand_6_booths", "CLUB UPGRADE",
-                    "Upgraded to a New Club Location!",
-                    "You have upgraded to a new 6-booth club location!");
+                    "Full 6-Booth Capacity Unlocked!",
+                    "All 6 booths can now seat guests simultaneously!");
             }
             SaveGame();
         }

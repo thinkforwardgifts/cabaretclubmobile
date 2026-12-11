@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using CabaretClub.Core;
 using UnityEngine.UI;
 using TMPro;
 using CabaretClub.Floor;
@@ -41,20 +42,21 @@ namespace CabaretClub.UI
         private void Awake()
         {
             if (cameraController == null)
-                cameraController = FindAnyObjectByType<Club3DCameraController>();
+                cameraController = ClubSceneServices.Get<Club3DCameraController>();
             camT = cameraController != null ? cameraController.transform : (Camera.main != null ? Camera.main.transform : null);
         }
 
         public void PlayIntro()
         {
             if (cameraController == null)
-                cameraController = FindAnyObjectByType<Club3DCameraController>();
+                cameraController = ClubSceneServices.Get<Club3DCameraController>();
             if (camT == null)
                 camT = cameraController != null ? cameraController.transform : (Camera.main != null ? Camera.main.transform : null);
             skipped = false;
             finished = false;
             StopAllCoroutines();
-            StartCoroutine(RunSequence());
+            // Skip the blank cold-open intro sequence and go straight to the Title Screen
+            SkipToTitle();
         }
 
         private void Update()
@@ -75,7 +77,7 @@ namespace CabaretClub.UI
             if (logoGroup != null) { logoGroup.alpha = 1f; logoGroup.blocksRaycasts = false; }
             if (logoTransform != null) logoTransform.localScale = Vector3.one;
             if (menuGroup != null) { menuGroup.alpha = 1f; menuGroup.interactable = true; menuGroup.blocksRaycasts = true; }
-            if (studioGroup != null) { studioGroup.alpha = 0.85f; studioGroup.blocksRaycasts = false; }
+            if (studioGroup != null) { studioGroup.alpha = 0f; studioGroup.blocksRaycasts = false; }
             if (skipHintText != null) { skipHintText.raycastTarget = false; skipHintText.gameObject.SetActive(false); }
             if (cameraController != null)
             {

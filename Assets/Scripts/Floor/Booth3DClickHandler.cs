@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using CabaretClub.Core;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using CabaretClub.UI;
@@ -198,17 +199,18 @@ namespace CabaretClub.Floor
         public void HandleBoothClicked()
         {
             if (table == null) return;
-            var gm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
+            var gm = ClubSceneServices.Get<CabaretClub.Core.ClubGameManager>();
             if (gm != null && (!gm.isShiftRunning || gm.isClosingShift)) return;
+            if (!CabaretClub.UI.TutorialShiftDirector.AllowsTableTap(table)) return;
 
             if (table.currentState == TableState.ReadyToCheckout)
             {
-                var chk = checkoutPopup != null ? checkoutPopup : FindAnyObjectByType<CheckoutPopupUI>(FindObjectsInactive.Include);
+                var chk = checkoutPopup != null ? checkoutPopup : ClubSceneServices.Get<CheckoutPopupUI>(true);
                 if (chk != null) chk.OpenForTable(table);
             }
             else if (table.currentState == TableState.NeedsAttention)
             {
-                var sig = signalPopup != null ? signalPopup : FindAnyObjectByType<HandSignalPopupUI>(FindObjectsInactive.Include);
+                var sig = signalPopup != null ? signalPopup : ClubSceneServices.Get<HandSignalPopupUI>(true);
                 if (sig != null) sig.OpenForTable(table);
             }
             else if (benchUI != null)

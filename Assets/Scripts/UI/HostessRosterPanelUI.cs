@@ -37,7 +37,7 @@ namespace CabaretClub.UI
                 }
             }
             if (fullUI == null)
-                fullUI = FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                fullUI = ClubSceneServices.Get<CabaretFullUIManager>(true);
             fullUI?.SetOfficeVisible(false);
 
             if (gameManager != null)
@@ -55,7 +55,7 @@ namespace CabaretClub.UI
         {
             if (panelRoot != null) panelRoot.SetActive(false);
             if (fullUI == null)
-                fullUI = FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                fullUI = ClubSceneServices.Get<CabaretFullUIManager>(true);
             fullUI?.SetOfficeVisible(true);
         }
 
@@ -65,7 +65,7 @@ namespace CabaretClub.UI
             {
                 gameManager.activeLineupIds = new List<string>(initialLineupBackup);
                 gameManager.SaveActiveLineupToPrefs();
-                var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);
+                var bench = ClubSceneServices.Get<HostessBenchUI>(true);
                 bench?.RefreshBenchBindings();
             }
             CloseRoster();
@@ -82,7 +82,7 @@ namespace CabaretClub.UI
                             gameManager.activeLineupIds.Add(gameManager.roster[i].id);
                 }
                 gameManager.SaveActiveLineupToPrefs();
-                var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);
+                var bench = ClubSceneServices.Get<HostessBenchUI>(true);
                 bench?.RefreshBenchBindings();
             }
             CloseRoster();
@@ -277,20 +277,16 @@ namespace CabaretClub.UI
                 MakeText(card.transform, $"{h.displayName}  <size=14><color=#FFF5E4>Lv.{h.level} · Max {h.maxStatCap}</color></size>", 20, new Color(1f, 0.92f, 0.65f), new Vector2(0.18f, 0.72f), new Vector2(0.56f, 0.96f), TextAlignmentOptions.Left, crispMat);
                 MakeText(card.transform, rank, 15, rankCol, new Vector2(0.57f, 0.74f), new Vector2(0.76f, 0.94f), TextAlignmentOptions.Center, crispMat);
 
-                // 5 Horizontal Color-Coded Razor-Thin Stat Bars (Using Effective Service Stats!)
-                MakeStatBar(card.transform, "HP",    h.maxStamina > 0 ? h.currentStamina / h.maxStamina : 1f, new Color(1.00f, 0.52f, 0.14f), new Vector2(0.18f, 0.52f), new Vector2(0.46f, 0.68f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk)  / 100f, new Color(0.22f, 0.78f, 1.00f), new Vector2(0.48f, 0.52f), new Vector2(0.76f, 0.68f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party) / 100f, new Color(1.00f, 0.86f, 0.22f), new Vector2(0.18f, 0.32f), new Vector2(0.46f, 0.48f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love)  / 100f, new Color(1.00f, 0.24f, 0.62f), new Vector2(0.48f, 0.32f), new Vector2(0.76f, 0.48f), trackSprite, fillSprite, crispMat);
-                MakeStatBar(card.transform, "SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill) / 100f, new Color(0.24f, 0.90f, 0.42f), new Vector2(0.18f, 0.12f), new Vector2(0.46f, 0.28f), trackSprite, fillSprite, crispMat);
+                // 5 Unified Neon Ability Bars (actual numbers only + ledger underlines)
+                var cardRt = card.GetComponent<RectTransform>();
+                CabaretMenuChrome.DrawAbilityRowBounds(cardRt, "HP",      Mathf.RoundToInt(CabaretMenuChrome.GetEffectivePreShiftStamina(h)), 220f, new Color(1.00f, 0.58f, 0.14f), 0.18f, 0.46f, 0.52f, 0.68f, 12f);
+                CabaretMenuChrome.DrawAbilityRowBounds(cardRt, "BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk),  100f, new Color(0.18f, 0.86f, 1.00f), 0.48f, 0.76f, 0.52f, 0.68f, 12f);
+                CabaretMenuChrome.DrawAbilityRowBounds(cardRt, "ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party), 100f, new Color(1.00f, 0.92f, 0.20f), 0.18f, 0.46f, 0.32f, 0.48f, 12f);
+                CabaretMenuChrome.DrawAbilityRowBounds(cardRt, "ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love),  100f, new Color(0.84f, 0.34f, 1.00f), 0.48f, 0.76f, 0.32f, 0.48f, 12f);
+                CabaretMenuChrome.DrawAbilityRowBounds(cardRt, "SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill), 100f, new Color(0.26f, 0.94f, 0.42f), 0.18f, 0.46f, 0.12f, 0.28f, 12f);
 
-                // 4 Looks Ratings (Authentic Classic Cabaret ◎ / ○ / △ / ✕ symbols!)
-                string sSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Sexy));
-                string bSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Beauty));
-                string cSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Cute));
-                string fSym = HostessData.GetLookRankSymbol(h.GetEffectiveLookAppeal(AppealTrait.Funny));
-                string looks = $"Bold {sSym}   Elegant {bSym}   Sweet {cSym}   Playful {fSym}";
-                MakeText(card.transform, looks, 14, new Color(0.96f, 0.94f, 0.90f), new Vector2(0.48f, 0.08f), new Vector2(0.78f, 0.28f), TextAlignmentOptions.Left, crispMat);
+                // Compact Borderless 4-Column Looks Table
+                CabaretMenuChrome.BuildLooksTable(card.transform, h, new Vector2(0.48f, 0.08f), new Vector2(0.76f, 0.29f), fontSize: 11f);
 
                 // Lineup Standby Toggle (Pick up to 8 for the Standby Bench)
                 bool inLineup = gameManager.IsInActiveLineup(h.id);
@@ -311,7 +307,7 @@ namespace CabaretClub.UI
                 {
                     if (gameManager.ToggleActiveLineup(capturedLineup.id))
                     {
-                        var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);
+                        var bench = ClubSceneServices.Get<HostessBenchUI>(true);
                         bench?.RefreshBenchBindings();
                         RebuildCards();
                     }

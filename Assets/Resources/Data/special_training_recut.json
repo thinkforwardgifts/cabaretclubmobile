@@ -1,0 +1,4570 @@
+[
+  {
+    "episodeId": "ST01",
+    "hostessId": "hos_01",
+    "headliner": "Yuzuki",
+    "slotIndex": 0,
+    "title": "Rainy Night at the Kita-Senju Tea Counter",
+    "fallbackClip": "D01_Clip1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot1.mp4",
+            "voiceFile": "ST01_A1_L1.wav",
+            "text": "Two bowls of shoyu ramen, and extra hojicha tea for the Manager... Ah—sorry, I ordered out of habit again.",
+            "jaText": "醤油ラーメンを二つと、店長にほうじ茶のおかわり…あ、すみません、また昔のクセで頼んでしまいました。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST01_Shot1.mp4",
+            "voiceFile": "ST01_A1_L2.wav",
+            "text": "Five years later and you still remember my exact tea order. You didn't have to follow me out of Ginza, Yuzuki.",
+            "jaText": "五年経っても俺のお茶の好みまで覚えてるんだな。わざわざ銀座を離れてまで、俺についてくる必要はなかったのに。"
+          },
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot2.mp4",
+            "voiceFile": "ST01_A1_L3.wav",
+            "text": "In Kyoto, my grandmother Fumiko raised me in her tiny tea house after my parents left. When her clinic bills doubled last winter, I came to Tokyo and sent seventy percent of every paycheck home.",
+            "jaText": "京都で両親がいなくなったあと、祖母のフミコが小さなお茶屋で私を育ててくれました。去年の冬、病院代が倍になって…東京に出てお給料の七割を仕送りしています。"
+          },
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot2.mp4",
+            "voiceFile": "ST01_A1_L4.wav",
+            "text": "When Mizuno tried to pin that rigged VIP tab on me, you stepped in and took the fall. Now I'm worried... when our booths get loud and rowdy, am I too quiet to carry this club?",
+            "jaText": "水野さんが仕組んだVIPの会計トラブルを私に押し付けようとした時、店長が庇ってくれましたよね。でも今…賑やかな席が増えるたび、私みたいな静かな接客で力になれるのか不安になるんです。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Calm warmth is rare in Tokyo. Guests come here to exhale.",
+            "replyText": "To exhale... You really see my quietness as a strength, not a weakness?",
+            "jaText": "ほっと息をつける場所…私の静けさを、弱みじゃなく強みだと言ってくれるんですね。",
+            "voiceFile": "ST01_C1_A.wav",
+            "videoClip": "ST01_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Watch the ramen chef—quiet focus can still command a loud room.",
+            "replyText": "Look at his rhythm... He never raises his voice, yet everyone watches his hands!",
+            "jaText": "本当ですね…大将は声を荒げないのに、お客さんみんなが手元に見入っています！",
+            "voiceFile": "ST01_C1_B.wav",
+            "videoClip": "ST01_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Then let's practice turning your gentle timing into sharp banter.",
+            "replyText": "Sharp banter from me? Hehe... if you're coaching me, I'll try it!",
+            "jaText": "私に気の利いた切り返しですか？ふふ…店長の指導なら、挑戦してみます！",
+            "voiceFile": "ST01_C1_C.wav",
+            "videoClip": "ST01_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot4.mp4",
+            "voiceFile": "ST01_A2_L1.wav",
+            "text": "Actually... Grandmother called this afternoon. She asked if I was forcing myself to smile for strangers just to pay for her medicine.",
+            "jaText": "実は…今日の午後、祖母から電話があったんです。薬代のために無理をして笑っているんじゃないかって、心配していて。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST01_Shot4.mp4",
+            "voiceFile": "ST01_A2_L2.wav",
+            "text": "And what did you tell her?",
+            "jaText": "それで、なんて答えたんだ？"
+          },
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot5.mp4",
+            "voiceFile": "ST01_A2_L3.wav",
+            "text": "I froze. Because sometimes when a wealthy guest talks down to me, I feel small all over again—like I'm just surviving, not truly proud of my craft.",
+            "jaText": "言葉に詰まってしまいました。時々、偉そうなお客様に接すると、私なんてただ必死なだけで…誇りを持てていない気がして。"
+          },
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot5.mp4",
+            "voiceFile": "ST01_A2_L4.wav",
+            "text": "Manager... how do I hold my ground with Ginza's toughest VIPs without losing who I am?",
+            "jaText": "店長…私らしさを失わずに、銀座の一流のVIPと堂々と渡り合うには、どうしたらいいんでしょう？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Treat every VIP booth like your grandmother's tea room—you set the pace.",
+            "replyText": "My tea room... Yes! The host sets the warmth, not the guest's wallet. That changes everything.",
+            "jaText": "私のお茶室…そうですよね！場の空気を作るのはホストの私。その言葉で吹っ切れました。",
+            "voiceFile": "ST01_C2_A.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Let your sincerity hit first—then surprise them with bold champagne energy.",
+            "replyText": "Sincerity first, then a spark they never expect! Watch me own the next VIP wave!",
+            "jaText": "誠実さで心を掴んで、そこからの意外な華やかさ…次のVIP席、見ていてくださいね！",
+            "voiceFile": "ST01_C2_B.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Never apologize for caring. Authentic hospitality beats fake flattery every night.",
+            "replyText": "I won't hide my heart anymore. Tonight I'll call Grandmother back and tell her I'm proud.",
+            "jaText": "もう自分の気持ちを隠しません。今夜、祖母に誇りを持って働いていると伝えます。",
+            "voiceFile": "ST01_C2_C.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot5.mp4",
+            "voiceFile": "ST01_A3_L1.wav",
+            "text": "Look—the rain stopped. The neon reflections on the street almost look like Kyoto lanterns.",
+            "jaText": "見てください、雨が上がりました。濡れた通りに映るネオンが、京都の提灯みたいですね。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST01_Shot5.mp4",
+            "voiceFile": "ST01_A3_L2.wav",
+            "text": "You've got the sharpest instincts on my floor, Yuzuki. Ready to show Tokyo what real hospitality looks like?",
+            "jaText": "お前はうちのフロアで一番の逸材だ、優月。本物のおもてなしってやつを、東京中に見せてやろうぜ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Lead the toast at opening bell tomorrow—let the whole room hear your voice.",
+            "replyText": "Me, leading the opening toast?! Okay... for you and Grandmother, I'll raise my glass high!",
+            "jaText": "私が開店の乾杯の音頭を！？はい…店長と祖母のためにも、胸を張って声を上げます！",
+            "voiceFile": "ST01_C3_A.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Save that quiet warmth for our VIPs who need someone they can trust.",
+            "replyText": "A quiet sanctuary in the middle of Tokyo... I'll be that safe harbor for every guest.",
+            "jaText": "東京の真ん中にある、ほっとできる場所…どんなお客様にも、そんな温もりを届けます。",
+            "voiceFile": "ST01_C3_B.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Remember every regular's favorite pour—details are how legends are built.",
+            "replyText": "Every glass, every name, every preference—I'll keep them all right here in my heart!",
+            "jaText": "お好みのお酒も、お名前も、ひとつ残らず覚えておきます！それが私のおもてなしです！",
+            "voiceFile": "ST01_C3_C.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot5.mp4",
+            "voiceFile": "ST01_A3_L3.wav",
+            "text": "Always, Manager. Tomorrow night, I'll make every single table unforgettable.",
+            "jaText": "はい、店長。明日の夜、どのテーブルのお客様も必ず笑顔にしてみせます。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST02",
+    "hostessId": "hos_02",
+    "headliner": "Sakura",
+    "slotIndex": 0,
+    "title": "Moonlit Terrace Above the Sakura Canal",
+    "fallbackClip": "D04_Clip1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot1.mp4",
+            "voiceFile": "ST02_A1_L1.wav",
+            "text": "The night breeze along the canal is lovely... Thank you for inviting me away from the chandeliers for an hour, Manager.",
+            "jaText": "川沿いの夜風が気持ちいいですね…シャンデリアの下から少し離れて、お誘いいただきありがとうございます、店長。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST02_Shot1.mp4",
+            "voiceFile": "ST02_A1_L2.wav",
+            "text": "You carried three back-to-back VIP booths without breaking a sweat. Most hostesses would've folded.",
+            "jaText": "三組連続のVIP席を顔色ひとつ変えずに捌ききったな。普通のキャストならとっくにバテてる。"
+          },
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot2.mp4",
+            "voiceFile": "ST02_A1_L3.wav",
+            "text": "My family has run a traditional kimono house in Kanazawa for four generations. When I refused an arranged merger marriage and moved to Tokyo, my father erased my name from the ledger.",
+            "jaText": "私の実家は金沢で四代続く老舗の呉服屋なんです。政略結婚を断って東京へ出た日、父は家系図から私の名前を消しました。"
+          },
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot2.mp4",
+            "voiceFile": "ST02_A1_L4.wav",
+            "text": "I learned every etiquette rule by heart—how to pour, how to bow, how to hide every emotion. Sometimes I wonder if guests feel like they're talking to a porcelain doll instead of a real person.",
+            "jaText": "作法もお酌も、感情を隠すことも完璧に仕込まれました。でも時々…お客様から見たら、私はただの陶器の人形みたいなんじゃないかって思うんです。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Drop the formal mask once per table—one honest laugh melts any executive.",
+            "replyText": "One honest laugh... Hehe, my father would faint, but I think I'd enjoy that.",
+            "jaText": "心からの笑い声をひとつ…ふふ、父が聞いたら卒倒しそうですけど、素敵ですね。",
+            "voiceFile": "ST02_C1_A.wav",
+            "videoClip": "ST02_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Your poise is lethal—use it to steer conversations right where you want.",
+            "replyText": "Turning traditional etiquette into conversational mastery... Now that sounds intriguing.",
+            "jaText": "伝統の所作を会話の主導権に変える…なんだか胸が高鳴ってきました。",
+            "voiceFile": "ST02_C1_B.wav",
+            "videoClip": "ST02_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Your precision with glassware is unmatched—own the champagne service.",
+            "replyText": "Every pour like a tea ceremony, with a flash of Ginza sparkle. I'll perfect it.",
+            "jaText": "茶道のように美しく、銀座の華を添えたサーブ…必ず極めてみせます。",
+            "voiceFile": "ST02_C1_C.wav",
+            "videoClip": "ST02_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot4.mp4",
+            "voiceFile": "ST02_A2_L1.wav",
+            "text": "Last week, one of my father's Tokyo textile clients sat at my booth. He recognized me instantly—and smirked that I'd traded heritage for neon.",
+            "jaText": "先週、父の取引先の社長さんが私の席にいらしたんです。すぐに私だと気づいて、伝統を捨ててネオンに落ちたなと笑われました。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST02_Shot4.mp4",
+            "voiceFile": "ST02_A2_L2.wav",
+            "text": "That's why your hands were shaking at the bar after checkout. Why didn't you call me over?",
+            "jaText": "それで会計のあと、バー裏で手が震えてたのか。なんで俺を呼ばなかったんだ。"
+          },
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot5.mp4",
+            "voiceFile": "ST02_A2_L3.wav",
+            "text": "Because I wanted to prove I didn't need rescuing. I stayed polite, poured his sake, and smiled—yet I walked away feeling like he won.",
+            "jaText": "誰かに守られるだけの娘じゃないと証明したくて。礼儀正しくお酌をして微笑み続けました…でも、負けた気がして悔しかったんです。"
+          },
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot5.mp4",
+            "voiceFile": "ST02_A2_L4.wav",
+            "text": "Next time someone tries to look down on this club—or on me—what's the true Ginza answer?",
+            "jaText": "次に誰かがこのお店や私を見下してきたら…本当の銀座の返し方は、どうあるべきでしょうか？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Out-class him so completely he begs for a reservation next Friday.",
+            "replyText": "Victory through effortless grace... Yes. By Friday, he'll be calling me by my stage name with respect.",
+            "jaText": "圧倒的な品格で黙らせる…はい。次の金曜には、敬意を込めて私を指名させてみせます。",
+            "voiceFile": "ST02_C2_A.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Turn the whole table's energy around—make his own colleagues toast you.",
+            "replyText": "Win the entire room and leave him speechless! Oh, I like that strategy.",
+            "jaText": "周りの同席者ごと味方につけて乾杯させる…ふふ、痛快な作戦ですね。",
+            "voiceFile": "ST02_C2_B.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Remember: you didn't abandon heritage—you brought it to Tokyo on your own terms.",
+            "replyText": "On my own terms... Thank you, Manager. For the first time, I don't feel guilty at all.",
+            "jaText": "私自身のやり方で…ありがとうございます、店長。初めて迷いが晴れました。",
+            "voiceFile": "ST02_C2_C.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot5.mp4",
+            "voiceFile": "ST02_A3_L1.wav",
+            "text": "A single petal landed right beside my teacup... It feels like a blessing for our club.",
+            "jaText": "カップの隣に桜の花びらがひとひら…私たちのお店を祝福してくれているみたいですね。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST02_Shot5.mp4",
+            "voiceFile": "ST02_A3_L2.wav",
+            "text": "When we take the Ginza crown, even Kanazawa's finest will know your name.",
+            "jaText": "俺たちが銀座の頂点を獲ったら、金沢の老舗も黙ってはいられなくなるさ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Pair your Kanazawa grace with effortless banter—keep them hanging on every word.",
+            "replyText": "Grace with a playful twist... Watch how fast the toughest executives lean in tomorrow!",
+            "jaText": "気品の中に少しの遊び心…明日、頑固な重役の方々が身を乗り出す姿をお見せしますわ！",
+            "voiceFile": "ST02_C3_A.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Pour every vintage like a ceremony—make the bottle service unforgettable.",
+            "replyText": "Every pour a small work of art. I'll make our champagne service famous across Tokyo.",
+            "jaText": "一滴一滴を芸術のように…うちのシャンパンサービスを東京中の噂にしてみせます。",
+            "voiceFile": "ST02_C3_B.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let them see your genuine smile—that's the bloom no rival can copy.",
+            "replyText": "A smile straight from the heart... Thank you, Manager. Tonight feels like spring already.",
+            "jaText": "心からの笑顔…ありがとうございます、店長。今夜はもう春が来たみたいです。",
+            "voiceFile": "ST02_C3_C.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot5.mp4",
+            "voiceFile": "ST02_A3_L3.wav",
+            "text": "Then let's make tonight bloom brighter than any spring in Tokyo.",
+            "jaText": "ええ。東京のどの春よりも華やかに、今夜を咲かせましょう。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST03",
+    "hostessId": "hos_03",
+    "headliner": "Hinata",
+    "slotIndex": 0,
+    "title": "Midnight Batting Cages in Ikebukuro",
+    "fallbackClip": "D07_Clip1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot1.mp4",
+            "voiceFile": "ST03_A1_L1.wav",
+            "text": "CRACK! Did you see that line drive, Manager?! Hundred-twenty kilometers an hour—boom!",
+            "jaText": "カキーン！見ました今のライナー、店長！？時速百二十キロ、ど真ん中ですよっ！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST03_Shot1.mp4",
+            "voiceFile": "ST03_A1_L2.wav",
+            "text": "You're hitting baseballs in heels at midnight. What's got you wound up after shift?",
+            "jaText": "真夜中にヒールでバッティングとはな。シフトのあと、何か溜まってたのか？"
+          },
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot2.mp4",
+            "voiceFile": "ST03_A1_L3.wav",
+            "text": "Back in Osaka, I was captain of our university track team—one race away from nationals. Then a torn ligament ended my scholarship overnight.",
+            "jaText": "大阪にいた頃、大学の陸上部でキャプテンだったんです。全国大会まであと一歩って時に、靭帯を切って奨学金も全部なくなっちゃって。"
+          },
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot2.mp4",
+            "voiceFile": "ST03_A1_L4.wav",
+            "text": "Everyone thinks I'm just the loud, cheerful party girl. Truth is, if I stop moving or joking for five seconds, I start thinking I'm second-string all over again.",
+            "jaText": "みんな私のこと、ただ明るくて元気なムードメーカーだと思ってますよね。でも本当は、五秒でも黙ったらまた挫折した頃に戻りそうで怖いんです。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Your energy lifts the whole club—channel it into pacing the room, not burning out.",
+            "replyText": "Pacing like a 400-meter sprint instead of a 100-meter dash! Okay, that actually makes total sense!",
+            "jaText": "百メートル全力疾走じゃなくて、四百メートルのペース配分かぁ！それならめっちゃ分かりやすいです！",
+            "voiceFile": "ST03_C1_A.wav",
+            "videoClip": "ST03_Shot3.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Great captains know when to listen. Let the guest swing sometimes too.",
+            "replyText": "Whoa... I've been hogging the mic at my booths, haven't I? Good call, Coach!",
+            "jaText": "うわっ…私、席でずっと一人で喋りすぎてたかも！ナイスアドバイスです、監督！",
+            "voiceFile": "ST03_C1_B.wav",
+            "videoClip": "ST03_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Watch the guest's glass like a pitcher's windup—your reflexes are your superpower.",
+            "replyText": "Reading the table like a batting box! Nobody's gonna beat my service speed now!",
+            "jaText": "バッターボックスみたいにテーブルを読むんですね！接客スピードなら誰にも負けませんよ！",
+            "voiceFile": "ST03_C1_C.wav",
+            "videoClip": "ST03_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot4.mp4",
+            "voiceFile": "ST03_A2_L1.wav",
+            "text": "Today a big corporate group kept testing me—asking why an Osaka girl was working in an upscale Tokyo lounge.",
+            "jaText": "今日、大手の重役グループに試されたんです。大阪のノリで東京の高級クラブが務まるのかって。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST03_Shot4.mp4",
+            "voiceFile": "ST03_A2_L2.wav",
+            "text": "They were fishing to see if you'd lose your cool. How did you handle it?",
+            "jaText": "お前がムキになるか試してたんだろうな。それでどう返した？"
+          },
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot5.mp4",
+            "voiceFile": "ST03_A2_L3.wav",
+            "text": "I laughed it off and poured their drinks twice as fast—but afterward I wondered if I should be stiffer and cooler like the Ginza pros.",
+            "jaText": "笑い飛ばして倍のスピードでお酒を作りました！でも後になって、銀座のプロみたいにもっとクールに振る舞うべきだったかなって。"
+          },
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot5.mp4",
+            "voiceFile": "ST03_A2_L4.wav",
+            "text": "Be honest with me, Manager: can a girl like me really headline the biggest booths in Tokyo?",
+            "jaText": "正直に言ってください、店長。私みたいなタイプでも、本当に東京一のVIP席を張れますか？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Stiff clubs are a dime a dozen. Your spark is what turns strangers into regulars.",
+            "replyText": "YES!! That's all I needed to hear! I'm bringing Osaka lightning straight to Ginza!",
+            "jaText": "よっしゃあ！！その言葉が聞きたかったです！大阪の稲妻、銀座のど真ん中に落としてやりますよ！",
+            "voiceFile": "ST03_C2_A.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Pair your bright laugh with genuine warmth—they'll drop their guard in ten seconds.",
+            "replyText": "Bright laugh plus real heart... Hehe, I can already picture those stiff suits grinning!",
+            "jaText": "明るい笑顔に本気の気遣い…えへへ、あの堅物なスーツさんたちがデレデレになる顔が浮かびます！",
+            "voiceFile": "ST03_C2_B.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "You're already a captain—lead the floor's tempo when Champagne Time hits.",
+            "replyText": "Captain of the floor! Alright, next shift I'm setting a brand-new club record!",
+            "jaText": "フロアのキャプテンですね！よーし、次のシフトで店の最高記録を塗り替えちゃいます！",
+            "voiceFile": "ST03_C2_C.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot5.mp4",
+            "voiceFile": "ST03_A3_L1.wav",
+            "text": "Phew—best practice session I've had in years! Look at that skyline, Manager!",
+            "jaText": "ふぅーっ、ここ数年で一番スッキリした特訓でした！見てくださいよ、あの東京の夜景！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST03_Shot5.mp4",
+            "voiceFile": "ST03_A3_L2.wav",
+            "text": "Save a little of that swing for tomorrow night's VIP rush.",
+            "jaText": "そのフルスイング、明日のVIPラッシュまで取っておけよ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Call the huddle before doors open—your hype sets the whole cast's rhythm!",
+            "replyText": "YEAH! Pre-shift huddle captain! Watch our whole lineup come out swinging!",
+            "jaText": "よっしゃあ！開店前の円陣キャプテンですね！全員でフルスイングでいきますよっ！",
+            "voiceFile": "ST03_C3_A.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Catch every hand signal from across the room—nobody beats your court vision.",
+            "replyText": "Eyes on every booth! Not a single glass goes empty on my watch!",
+            "jaText": "フロア全体バッチリ見えてます！私の担当中はグラス一つ空にさせませんからね！",
+            "voiceFile": "ST03_C3_B.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep that infectious laugh loud and proud—it's our club's secret weapon.",
+            "replyText": "Haha, secret weapon Hinata reporting for duty! Let's crush the scoreboard!",
+            "jaText": "あはは、秘密兵器ヒナタ出動します！スコアボードごと塗り替えちゃいましょう！",
+            "voiceFile": "ST03_C3_C.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot5.mp4",
+            "voiceFile": "ST03_A3_L3.wav",
+            "text": "Count on it! Home runs only from here on out!",
+            "jaText": "任せてください！ここからはホームラン連発でいきますからねっ！"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST04",
+    "hostessId": "hos_04",
+    "headliner": "Reiko",
+    "slotIndex": 0,
+    "title": "Private Cellar Tasting in Akasaka",
+    "fallbackClip": "D10_Clip1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot1.mp4",
+            "voiceFile": "ST04_A1_L1.wav",
+            "text": "A 2012 Blanc de Blancs... Crisp acidity, zero pretense. You still have taste, Manager.",
+            "jaText": "二〇一二年のブラン・ド・ブラン…凛とした酸味で、嫌味がないわ。店長、相変わらずセンスがいいのね。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST04_Shot1.mp4",
+            "voiceFile": "ST04_A1_L2.wav",
+            "text": "You're the only hostess in Tokyo who can name a vintage blindfolded. Why leave five-star hotel cellars for a cabaret floor?",
+            "jaText": "目隠しでヴィンテージを当てられるキャストなんて東京中探してもお前だけだ。なぜ五つ星ホテルのセラーを離れた？"
+          },
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot2.mp4",
+            "voiceFile": "ST04_A1_L3.wav",
+            "text": "I trained six years to be chief sommelier. Then the head director stole my cellar pairing notes for a minister's gala—and blacklisted me when I spoke up.",
+            "jaText": "チーフソムリエを目指して六年修行したわ。なのに支配人が私のペアリング構成を盗んで手柄にして…抗議したら業界から干されたの。"
+          },
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot2.mp4",
+            "voiceFile": "ST04_A1_L4.wav",
+            "text": "I came to your club to earn enough to open my own bar someday. Yet when arrogant executives wave money at my table, my tongue gets sharper than a sabre.",
+            "jaText": "いつか自分のバーを持つ資金を稼ぐためにここへ来たわ。でも傲慢な重役が札束をちらつかせるたび、つい言葉が鋭くなりすぎてしまうの。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Channel that razor wit into velvet authority—make them earn your approval.",
+            "replyText": "Make them earn my approval... Hmph. Now that is a game I was born to win.",
+            "jaText": "私に認めさせたくなるように仕向ける…ふふ、それなら私の独壇場ね。",
+            "voiceFile": "ST04_C1_A.wav",
+            "videoClip": "ST04_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Teach them the story behind the bottle—knowledge turns egos into loyal spenders.",
+            "replyText": "Turn arrogance into curiosity with one vintage story... Brilliant.",
+            "jaText": "一本に込められた物語で、傲慢さを好奇心に変えるのね…見事だわ。",
+            "voiceFile": "ST04_C1_B.wav",
+            "videoClip": "ST04_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Save the frost for rivals—give our regulars one glimpse of the passion underneath.",
+            "replyText": "You see right through my armor, don't you? Very well... I'll thaw a degree or two.",
+            "jaText": "私の鎧、すっかりお見通しね。わかったわ…ほんの少しだけ、氷を溶かしてあげる。",
+            "voiceFile": "ST04_C1_C.wav",
+            "videoClip": "ST04_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot4.mp4",
+            "voiceFile": "ST04_A2_L1.wav",
+            "text": "Here's the irony: the same hotel director who blacklisted me is now a VIP regular at Club Crescent—Mizuno's turf.",
+            "jaText": "皮肉なものよ。私を干したあの支配人が、今は水野の店…クラブ・クレセントの常連VIPなの。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST04_Shot4.mp4",
+            "voiceFile": "ST04_A2_L2.wav",
+            "text": "Small world. Sounds like we both have unfinished business at the top of Ginza.",
+            "jaText": "狭い世界だな。銀座の頂上で片付けなきゃならない借りがあるのは、お互い様らしい。"
+          },
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot5.mp4",
+            "voiceFile": "ST04_A2_L3.wav",
+            "text": "If we reach the penthouse showdown and he sits across from me... I don't want anger to ruin my composure.",
+            "jaText": "もし頂上決戦で彼が私の前に座ったら…怒りで冷静さを失いたくはないの。"
+          },
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot5.mp4",
+            "voiceFile": "ST04_A2_L4.wav",
+            "text": "Tell me, Manager—what's the sweetest way to settle a score in Ginza?",
+            "jaText": "教えて、店長。銀座で一番美しい借りの返し方は、何かしら？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Serve him the finest night of his life—and watch him pay triple at our register.",
+            "replyText": "Empty his wallet with sheer perfection. Oh, I'll pour that champagne with a smile.",
+            "jaText": "完璧なもてなしで財布を空にさせる…ええ、最高の笑顔で注いで差し上げるわ。",
+            "voiceFile": "ST04_C2_A.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Make the entire room celebrate your name until he realizes he never held you back.",
+            "replyText": "Drown out his petty politics with a standing ovation. I'm ready for that night.",
+            "jaText": "くだらない権力なんて、フロア中の歓声で吹き飛ばす…その夜が待ち遠しいわ。",
+            "voiceFile": "ST04_C2_B.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Stay unshakeable. Real royalty doesn't flinch for small men.",
+            "replyText": "Real royalty... To think a cabaret manager would remind me of my own dignity. Cheers, Renji.",
+            "jaText": "本物の気品…まさかあなたに誇りを思い出させてもらうとはね。乾杯、蓮司。",
+            "voiceFile": "ST04_C2_C.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot5.mp4",
+            "voiceFile": "ST04_A3_L1.wav",
+            "text": "This bottle tastes even better now. You have a dangerous talent for reading people.",
+            "jaText": "今の一杯、さっきよりずっと美味しいわ。人の心を読むのが本当に上手いのね。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST04_Shot5.mp4",
+            "voiceFile": "ST04_A3_L2.wav",
+            "text": "Only when they're worth reading. Tomorrow night, the top-shelf booths are yours.",
+            "jaText": "読む価値のある相手だけさ。明日の特等席は、お前に任せた。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Curate our top-shelf pairings—when you recommend a bottle, VIPs never say no.",
+            "replyText": "Leave the cellar list to me. Tomorrow night, we'll double our vintage pours.",
+            "jaText": "セラーのラインナップは私に任せて。明日の夜、ヴィンテージの注文を倍にしてみせるわ。",
+            "voiceFile": "ST04_C3_A.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Tease their egos with sharp wit—make them chase your praise all evening.",
+            "replyText": "A little velvet teasing? Oh, they'll be ordering another magnum just to earn a smile.",
+            "jaText": "少しだけ小悪魔な駆け引きね？ふふ、微笑みひとつ引き出すためにマグナムを開けさせるわ。",
+            "voiceFile": "ST04_C3_B.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Save your truest warmth for the guests who actually respect the craft.",
+            "replyText": "To the ones who truly appreciate the night... That's a toast worth pouring.",
+            "jaText": "本当の夜を愉しめるお客様だけに贈る温もり…乾杯に相応しい言葉ね。",
+            "voiceFile": "ST04_C3_C.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot5.mp4",
+            "voiceFile": "ST04_A3_L3.wav",
+            "text": "Chill the vintage bottles. I'll show Ginza what a real Queen looks like.",
+            "jaText": "ヴィンテージをしっかり冷やしておいて。本物の女王の接客を見せてあげるわ。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST05",
+    "hostessId": "hos_05",
+    "headliner": "Koharu",
+    "slotIndex": 0,
+    "title": "Empty Live-House Stage in Akihabara",
+    "fallbackClip": "D13_Clip1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot1.mp4",
+            "voiceFile": "ST05_A1_L1.wav",
+            "text": "Ta-da! Welcome to my secret practice spot, Manager! The owner lets me borrow the stage after closing!",
+            "jaText": "じゃじゃーん！私の秘密の練習場所へようこそ、店長さん！閉店後にステージを貸してもらってるんですっ！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST05_Shot1.mp4",
+            "voiceFile": "ST05_A1_L2.wav",
+            "text": "You're still rehearsing choreography after a full shift? No wonder your energy never drops.",
+            "jaText": "シフトのあとにまだ振り付けの練習か。フロアでずっと元気なわけだな。"
+          },
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot2.mp4",
+            "voiceFile": "ST05_A1_L3.wav",
+            "text": "Two years ago, my idol agency collapsed overnight—and left all five of us stuck with the studio contract debt. Everyone else quit Tokyo.",
+            "jaText": "二年前、所属していたアイドル事務所が突然潰れて…スタジオの契約負債だけ私たちに押し付けられたんです。他のメンバーはみんな東京を離れちゃって。"
+          },
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot2.mp4",
+            "voiceFile": "ST05_A1_L4.wav",
+            "text": "I joined your club to pay off the rest honestly... but sometimes I catch myself doing my scripted idol smile, and I worry guests can tell I'm terrified of failing again.",
+            "jaText": "残りをちゃんと返すためにこのお店に入りました…でも時々、作られたアイドル笑顔になっちゃって、また失敗するのが怖いってバレてるんじゃないかって不安になるんです。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Forget the scripted routine—talk to one guest at a time like an old friend.",
+            "replyText": "One heart at a time instead of a whole crowd... That feels way warmer already!",
+            "jaText": "大勢じゃなくて、目の前のたった一人に向けて…その方がずっと温かいですねっ！",
+            "voiceFile": "ST05_C1_A.wav",
+            "videoClip": "ST05_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Your stage timing is gold—use it to light up Champagne Time for the whole room!",
+            "replyText": "A live encore right in the lounge?! Ooh, I've got the perfect toast ready!",
+            "jaText": "フロアでアンコールを巻き起こすんですね！？わぁ、最高の乾杯コール考えちゃいました！",
+            "voiceFile": "ST05_C1_B.wav",
+            "videoClip": "ST05_Shot3.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Ask curious questions—your natural charm shines brightest when you're unscripted.",
+            "replyText": "Unscripted Koharu! Hehe, okay—no more cue cards in my head!",
+            "jaText": "台本なしの小春ですね！えへへ、もう頭の中のカンペは捨てちゃいます！",
+            "voiceFile": "ST05_C1_C.wav",
+            "videoClip": "ST05_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot4.mp4",
+            "voiceFile": "ST05_A2_L1.wav",
+            "text": "Yesterday, one of my old fans from the live-house recognized me at Table 2. I almost ran backstage from embarrassment.",
+            "jaText": "昨日、ライブハウス時代からのファンの方が二番テーブルにいらしたんです。恥ずかしくて裏へ逃げそうになっちゃって。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST05_Shot4.mp4",
+            "voiceFile": "ST05_A2_L2.wav",
+            "text": "You didn't run though. What did he say?",
+            "jaText": "でも逃げなかったんだろ。そのお客さん、なんて言ってた？"
+          },
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot5.mp4",
+            "voiceFile": "ST05_A2_L3.wav",
+            "text": "He said my smile saved him after a brutal week—just like it used to on stage. I almost cried right next to the ice bucket.",
+            "jaText": "キツい一週間の終わりに、昔と同じ笑顔に救われたって…アイスペールの横で泣きそうになっちゃいました。"
+          },
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot5.mp4",
+            "voiceFile": "ST05_A2_L4.wav",
+            "text": "Manager... is it silly to treat our cabaret floor like my new main stage?",
+            "jaText": "店長さん…このお店のフロアを、私の新しいメインステージだと思ってもいいですか？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "This lounge IS a bigger stage than any basement club—own every spotlight.",
+            "replyText": "My new main stage! Thank you, Manager—I'm gonna shine brighter than ever!",
+            "jaText": "私の新しいメインステージ！ありがとうございます、店長さん！今までで一番輝いてみせますっ！",
+            "voiceFile": "ST05_C2_A.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Real stars lift people up wherever they stand. Keep giving them that warmth.",
+            "replyText": "I will! Every guest who sits with me is leaving with a lighter heart!",
+            "jaText": "はいっ！私の席に座ってくれたお客様は、みんな笑顔で帰ってもらいます！",
+            "voiceFile": "ST05_C2_B.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Pair that heart with pro table pacing—you'll be unstoppable in Ginza.",
+            "replyText": "Heart plus pro pacing! Watch me nail every hand signal without missing a beat!",
+            "jaText": "真心とプロのペース配分ですね！ハンドサインも全部バッチリ決めてみせます！",
+            "voiceFile": "ST05_C2_C.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot5.mp4",
+            "voiceFile": "ST05_A3_L1.wav",
+            "text": "Hehe, the stage lights feel warmer tonight! I'm really glad I showed you this place.",
+            "jaText": "えへへ、今夜はステージのライトがいつもより暖かいです！店長さんに見てもらえてよかった！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST05_Shot5.mp4",
+            "voiceFile": "ST05_A3_L2.wav",
+            "text": "We'll clear that old debt together—and put your name at the top of Tokyo's rankings.",
+            "jaText": "昔の借金も一緒に片付けて、東京のランキングの頂点に名前を刻もうぜ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Give every booth an encore they'll brag about all week!",
+            "replyText": "Koharu's VIP encore! Get ready for non-stop cheers tomorrow night!",
+            "jaText": "小春のVIPアンコールですねっ！明日の夜、フロア中を歓声でいっぱいにします！",
+            "voiceFile": "ST05_C3_A.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Look every guest right in the eye—make them feel like the only star in the room.",
+            "replyText": "Just like singing to the front row... I'll make every guest feel special!",
+            "jaText": "最前列のたった一人に向けて歌うみたいに…お客様みんなを主役にしますっ！",
+            "voiceFile": "ST05_C3_B.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep the conversation bouncy and curious—your charm does the rest.",
+            "replyText": "Bouncy, natural, and straight from the heart! Watch me set a new fan record!",
+            "jaText": "自然体で弾むようなお喋りですね！ファンの数、過去最高を更新しちゃいます！",
+            "voiceFile": "ST05_C3_C.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot5.mp4",
+            "voiceFile": "ST05_A3_L3.wav",
+            "text": "It's a promise! Next shift, Koharu's encore begins!",
+            "jaText": "約束ですよっ！次のシフトから、小春のアンコール開幕です！"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST06",
+    "hostessId": "hos_06",
+    "headliner": "Chika",
+    "slotIndex": 0,
+    "title": "Late-Night Sky Deck in Marunouchi",
+    "fallbackClip": "D16_Clip1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot1.mp4",
+            "voiceFile": "ST06_A1_L1.wav",
+            "text": "From forty floors up, Tokyo's financial district looks like a circuit board. Peaceful, isn't it?",
+            "jaText": "四十階から見下ろすと、丸の内も電子回路みたいですね。不思議と落ち着きます。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST06_Shot1.mp4",
+            "voiceFile": "ST06_A1_L2.wav",
+            "text": "You track every booth's spend-per-minute in your head. You used to work in one of those towers, didn't you?",
+            "jaText": "テーブルごとの分単価まで頭の中で計算してるよな。前はこのビルのどれかで働いてたのか？"
+          },
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot2.mp4",
+            "voiceFile": "ST06_A1_L3.wav",
+            "text": "Three years as a junior equities analyst—hundred-hour weeks until I collapsed in the elevator. When my younger brother got into medical school, I needed high income without destroying my health.",
+            "jaText": "証券アナリストを三年…週百時間働いてエレベーターで倒れました。弟の医学部進学が決まった時、体を壊さずに学費を稼げる道を探したんです。"
+          },
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot2.mp4",
+            "voiceFile": "ST06_A1_L4.wav",
+            "text": "I treat every booth like a negotiation—read the client, optimize the conversation, close the bottle. Yet some guests say I feel a little too... calculated.",
+            "jaText": "席では常に商談のように相手を分析して、最適な話題でボトルに繋げています。でも時々、少し計算高すぎると言われてしまうんです。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Executives love sharp minds—just let them feel heard, not audited.",
+            "replyText": "Heard, not audited... That's a clean distinction. I'll adjust my tone immediately.",
+            "jaText": "査定するのではなく、傾聴する…明確な違いですね。今夜から話し方を修正します。",
+            "voiceFile": "ST06_C1_A.wav",
+            "videoClip": "ST06_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Leave room for one unplanned laugh—imperfection builds trust faster than logic.",
+            "replyText": "Scheduled spontaneity? Hehe... alright, that actually did make me smile.",
+            "jaText": "計算外の笑い声…ふふ、確かに今、少し肩の力が抜けました。",
+            "voiceFile": "ST06_C1_B.wav",
+            "videoClip": "ST06_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Your floor awareness is elite—use it to anticipate every refill before they signal.",
+            "replyText": "Predictive hospitality. Zero friction, maximum satisfaction. I like that metric.",
+            "jaText": "先読みのおもてなしですね。ストレスゼロで満足度最大…素晴らしい指標です。",
+            "voiceFile": "ST06_C1_C.wav",
+            "videoClip": "ST06_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot4.mp4",
+            "voiceFile": "ST06_A2_L1.wav",
+            "text": "Can I admit something irrational? My old managing director walked past our entrance last night and stared right at me.",
+            "jaText": "ひとつ非合理な弱音を吐いてもいいですか？昨夜、前の職場の部長がお店の入り口で私と目が合ったんです。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST06_Shot4.mp4",
+            "voiceFile": "ST06_A2_L2.wav",
+            "text": "The guy who worked you into an ambulance? Tell me he didn't try to lecture you.",
+            "jaText": "お前を救急車送りになるまで働かせた張本人か。まさか説教でもされたのか？"
+          },
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot5.mp4",
+            "voiceFile": "ST06_A2_L3.wav",
+            "text": "Worse—he offered me my old desk back at half bonus, assuming I was desperate. For a second, I wondered if I was wasting my degree.",
+            "jaText": "もっと厄介です。生活に困っているだろうと、減給条件で復職を勧めてきたんです。一瞬だけ、学歴を無駄にしているのかと揺れました。"
+          },
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot5.mp4",
+            "voiceFile": "ST06_A2_L4.wav",
+            "text": "Manager... you walked away from Ginza's biggest syndicate and started from zero. How do you stay so certain you made the right call?",
+            "jaText": "店長…あなたは銀座の巨大組織を離れてゼロからやり直しましたよね。なぜ迷わず自分の選択を信じられるんですか？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Because here, your talent builds YOUR future—not some executive's bonus.",
+            "replyText": "Ownership over my own career. You're right—my numbers here already beat his desk.",
+            "jaText": "自分の人生の主導権を握る…その通りです。今の私の成果は、もうあのデスクを超えています。",
+            "voiceFile": "ST06_C2_A.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Because nobody here collapses in an elevator. We win as a team.",
+            "replyText": "A team that actually has my back... Honestly, that's worth more than any corporate title.",
+            "jaText": "背中を預けられるチーム…どんな肩書きより、今の環境の方がずっと価値がありますね。",
+            "voiceFile": "ST06_C2_B.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Because when you run the whole floor's energy, there's no ceiling on what you earn.",
+            "replyText": "Uncapped upside—and I'm just getting warmed up. Let's dominate Akasaka and Ginza.",
+            "jaText": "青天井のポテンシャルですね。まだウォーミングアップ中です。赤坂も銀座も制圧しましょう。",
+            "voiceFile": "ST06_C2_C.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot5.mp4",
+            "voiceFile": "ST06_A3_L1.wav",
+            "text": "Decision finalized: I'm deleting his email. My brother's tuition is covered, and my future is right here.",
+            "jaText": "結論が出ました。彼のメールは削除します。弟の学費も問題なし、私の未来はこのお店にあります。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST06_Shot5.mp4",
+            "voiceFile": "ST06_A3_L2.wav",
+            "text": "Glad to hear it. Our sharpest strategist stays on the floor.",
+            "jaText": "それでこそだ。うち一番の参謀には、まだまだ頼らせてもらうぜ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Run our high-roller tables—executives respect someone who speaks their language.",
+            "replyText": "Fluent in market moves and vintage pours. Consider the executive booths secured.",
+            "jaText": "市場の話もお酒の提案もお任せください。重役席は完全に掌握してみせます。",
+            "voiceFile": "ST06_C3_A.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep optimizing the floor's rhythm—your anticipation saves entire rushes.",
+            "replyText": "Zero wasted motion, zero missed signals. Efficiency looks good on this club.",
+            "jaText": "無駄な動きゼロ、サインの見逃しもゼロ。このお店の効率、私がさらに引き上げます。",
+            "voiceFile": "ST06_C3_B.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Don't forget to enjoy the night yourself—when you relax, guests open up fast.",
+            "replyText": "Enjoying the shift as a priority... Noted, Manager. I'll smile twice as much.",
+            "jaText": "シフト自体を楽しむことも重要事項…了解です、店長。笑顔を増やしてみますね。",
+            "voiceFile": "ST06_C3_C.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot5.mp4",
+            "voiceFile": "ST06_A3_L3.wav",
+            "text": "Watch tomorrow's ledger, Manager—I'm projecting a personal record.",
+            "jaText": "明日の売上帳を楽しみにしていてください。自己最高記録を叩き出します。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST07",
+    "hostessId": "hos_07",
+    "headliner": "Kanae",
+    "slotIndex": 0,
+    "title": "After-Hours Jazz Conservatory Salon",
+    "fallbackClip": "D19_Clip1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot1.mp4",
+            "voiceFile": "ST07_A1_L1.wav",
+            "text": "The acoustics in this little salon are magical after midnight... Just listening to the piano keys makes my shoulders drop.",
+            "jaText": "深夜のこのサロン、響きがとても綺麗なんです…ピアノの音色を聴いているだけで、肩の力が抜けていきますわ。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST07_Shot1.mp4",
+            "voiceFile": "ST07_A1_L2.wav",
+            "text": "You hummed Debussy while pouring champagne tonight—and the whole table went dead silent listening to you.",
+            "jaText": "今夜、シャンパンを注ぎながらドビュッシーを口ずさんだろ。あの席、全員聞き惚れて静まり返ってたぜ。"
+          },
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot2.mp4",
+            "voiceFile": "ST07_A1_L3.wav",
+            "text": "I studied violin at the Tokyo Conservatory until my father's workshop burned down last year. I had to pawn my grandfather's violin just to keep my family afloat.",
+            "jaText": "去年、父の工房が火事に遭うまで音楽大学でバイオリンを学んでいました。家族を支えるために、祖父の形見のバイオリンも質に入れてしまって。"
+          },
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot2.mp4",
+            "voiceFile": "ST07_A1_L4.wav",
+            "text": "Every shift gets me closer to buying it back before the pawnshop auctions it. Still, when the club gets hectic, I lose my rhythm and fumble the pace.",
+            "jaText": "オークションにかけられる前に買い戻すため、毎晩頑張っています。でもフロアが慌ただしくなると、ついリズムを見失って焦ってしまうんです。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Hear the floor like an orchestra—slow your breathing and conduct the table.",
+            "replyText": "Conduct the table instead of chasing the tempo... Oh, what a beautiful way to see it!",
+            "jaText": "テンポに追われるのではなく、私が指揮者になる…なんて美しい考え方でしょう！",
+            "voiceFile": "ST07_C1_A.wav",
+            "videoClip": "ST07_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Your voice calms even the loudest VIP—lean into that soothing cadence.",
+            "replyText": "My voice really does soothe them? Then I'll speak from the heart every single shift.",
+            "jaText": "私の声で癒やされているんですね…なら、もっと心を込めてお話ししますわ。",
+            "voiceFile": "ST07_C1_B.wav",
+            "videoClip": "ST07_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Talk music and art with our high-rollers—they crave culture, not small talk.",
+            "replyText": "Real cultural conversation instead of cliches... I can talk all night about that!",
+            "jaText": "ありきたりな世間話ではなく、本物の芸術の話題…それなら一晩中でも語れますわ！",
+            "voiceFile": "ST07_C1_C.wav",
+            "videoClip": "ST07_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot4.mp4",
+            "voiceFile": "ST07_A2_L1.wav",
+            "text": "The pawnshop called yesterday. Someone offered to buy my grandfather's violin early—unless I match the price by next month.",
+            "jaText": "昨日、質屋から連絡がありました。来月までに買い戻さなければ、別の方に譲ることになると。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST07_Shot4.mp4",
+            "voiceFile": "ST07_A2_L2.wav",
+            "text": "That's why you've been volunteering for double shifts. We're not letting anyone touch that violin.",
+            "jaText": "それで連勤を志願してたのか。誰にも渡させるもんか。"
+          },
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot5.mp4",
+            "voiceFile": "ST07_A2_L3.wav",
+            "text": "Thank you, Manager... Honestly, I'm scared that even if I buy it back, my hands will have forgotten how to play with joy.",
+            "jaText": "ありがとうございます、店長…でも正直、買い戻せたとしても、また喜びを持って弾けるか少し怖いんです。"
+          },
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot5.mp4",
+            "voiceFile": "ST07_A2_L4.wav",
+            "text": "Do you think someone can carry both worlds—the spotlight of Ginza and the quiet grace of music?",
+            "jaText": "銀座の華やかなスポットライトと、音楽の静かな気品…その両方を抱えて生きていけるでしょうか？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "They're the same art—moving people's hearts in a single unforgettable evening.",
+            "replyText": "Moving hearts in one unforgettable evening... You just gave my music back its meaning.",
+            "jaText": "たった一晩で人の心を震わせる芸術…店長、私の音楽に再び意味をくださいましたわ。",
+            "voiceFile": "ST07_C2_A.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Bring that crescendo into Champagne Time—turn the lounge into Carnegie Hall.",
+            "replyText": "A champagne crescendo! Hehe, I can already hear the applause!",
+            "jaText": "シャンパンのクレッシェンドですね！ふふ、拍手喝采が聴こえてくるようですわ！",
+            "voiceFile": "ST07_C2_B.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Master the room's flow first—when you buy that violin back, you'll play your first encore here.",
+            "replyText": "My comeback encore right in our lounge! That's a dream worth fighting for!",
+            "jaText": "復帰のアンコールをこのお店で！絶対に叶えたい夢ができましたわ！",
+            "voiceFile": "ST07_C2_C.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot5.mp4",
+            "voiceFile": "ST07_A3_L1.wav",
+            "text": "My hands aren't shaking anymore. I feel like I can hear the melody of the whole city tonight.",
+            "jaText": "もう指先が震えていません。今夜は街全体のメロディが聴こえる気がしますわ。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST07_Shot5.mp4",
+            "voiceFile": "ST07_A3_L2.wav",
+            "text": "Let's earn every yen we need—and bring that violin home where it belongs.",
+            "jaText": "必要な資金は全部稼ぎ出そう。あのバイオリンを、必ずお前の手元に取り戻すぜ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Share your passion for music—cultured VIPs will sponsor that comeback themselves.",
+            "replyText": "To connect through real art... Thank you, Manager. My heart feels lighter already.",
+            "jaText": "本物の芸術で心を通わせる…ありがとうございます、店長。胸の奥が温かくなりました。",
+            "voiceFile": "ST07_C3_A.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Conduct the table's mood smoothly—never rush, always stay one beat ahead.",
+            "replyText": "One beat ahead, like reading the next measure of a score. I've got the rhythm now!",
+            "jaText": "楽譜の次の小節を読むように一歩先へ…もうリズムを掴みましたわ！",
+            "voiceFile": "ST07_C3_B.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Lift the room during Champagne Time—let your joy echo across every booth.",
+            "replyText": "A celebratory crescendo across the whole lounge! Let's make tomorrow night sing!",
+            "jaText": "フロア全体を包む祝福のクレッシェンドですね！明日の夜、歌うように盛り上げましょう！",
+            "voiceFile": "ST07_C3_C.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot5.mp4",
+            "voiceFile": "ST07_A3_L3.wav",
+            "text": "I'll play my finest nocturne for you when we do, Manager. Until then—let's enchant Ginza.",
+            "jaText": "取り戻した夜、店長のために一番美しい夜想曲を奏でますね。それまで、銀座中を魅了しましょう。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST08",
+    "hostessId": "hos_08",
+    "headliner": "Mirai",
+    "slotIndex": 0,
+    "title": "Neon Rooftop Studio in Shibuya",
+    "fallbackClip": "D22_Clip1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot1.mp4",
+            "voiceFile": "ST08_A1_L1.wav",
+            "text": "Check out that Shibuya billboard, Manager! Ten thousand people walking past every hour—and half of them are dressed like last season.",
+            "jaText": "見てよあの渋谷のビジョン、店長！一時間に何万人も通るのに、半分は去年のトレンド着てるんだよ？"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST08_Shot1.mp4",
+            "voiceFile": "ST08_A1_L2.wav",
+            "text": "You've got the sharpest fashion eye in Roppongi. What made you trade the runway world for our booths?",
+            "jaText": "六本木でも一番のファッション眼を持ってるお前が、なんでアパレルの世界からうちに来たんだ？"
+          },
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot2.mp4",
+            "voiceFile": "ST08_A1_L3.wav",
+            "text": "I built an indie evening-wear line from scratch in a six-tatami room. Then a big Shibuya fashion house copied my entire lookbook, slapped their logo on it, and buried me in legal fees.",
+            "jaText": "六畳一間でゼロからドレスブランドを立ち上げたの。なのに大手の渋谷ブランドにデザインを丸パクリされて、裁判費用で潰されかけたんだよ。"
+          },
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot2.mp4",
+            "voiceFile": "ST08_A1_L4.wav",
+            "text": "I'm rebuilding my war chest here so nobody can ever own my name again. Only problem? When a rich client reminds me of those fake execs, I get way too edgy.",
+            "jaText": "二度と誰にも名前を奪われない資金を作るためにここにいるの。でもさ、あの連中みたいな成金が席に来ると、ついトゲが出ちゃうんだよね。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Playful teasing beats hostility—make them laugh at themselves and tip double.",
+            "replyText": "Roast 'em with a wink so they love me for it?! Haha, oh I am SO trying that!",
+            "jaText": "ウインクしながら軽くイジって逆に惚れさせるわけ！？あはは、それ超やってみたい！",
+            "voiceFile": "ST08_C1_A.wav",
+            "videoClip": "ST08_Shot3.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Give them genuine style advice—you're the tastemaker, they're the audience.",
+            "replyText": "Flip the power dynamic by styling the VIP! Yeah, they'll be hanging on my every word.",
+            "jaText": "VIPをスタイリングして主導権を握るのか！確かに、みんな私の話に食いつくね！",
+            "voiceFile": "ST08_C1_B.wav",
+            "videoClip": "ST08_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep your cool and let your craftsmanship do the talking—effortless service wins.",
+            "replyText": "No sweat, all polish. Cleanest execution on the whole floor—got it!",
+            "jaText": "余裕たっぷりで完璧なサーブだね。フロアで一番スマートに決めてみせるよ！",
+            "voiceFile": "ST08_C1_C.wav",
+            "videoClip": "ST08_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot4.mp4",
+            "voiceFile": "ST08_A2_L1.wav",
+            "text": "Actually, here's the crazy part: a magazine buyer saw me hosting in my own dress design last night and asked for my card.",
+            "jaText": "実はさ、すごいことがあって。昨夜、自作のドレスで接客してたら、雑誌のバイヤーに名刺を頼まれたんだよ。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST08_Shot4.mp4",
+            "voiceFile": "ST08_A2_L2.wav",
+            "text": "That's huge, Mirai. Sounds like your comeback is already starting.",
+            "jaText": "すごいじゃないか、未来。もう逆転劇が始まってるな。"
+          },
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot5.mp4",
+            "voiceFile": "ST08_A2_L3.wav",
+            "text": "It scared me a little, honestly. Last time I trusted someone in Tokyo's nightlife with my dream, they stole it.",
+            "jaText": "正直、ちょっとビビっちゃってさ。前に東京の業界で夢を話した時は、全部奪われたから。"
+          },
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot5.mp4",
+            "voiceFile": "ST08_A2_L4.wav",
+            "text": "Tell me straight, Manager—if I go all-in on this club AND my brand, do you really have my back?",
+            "jaText": "はっきり言って、店長。私がこのお店と自分のブランド、どっちも本気で追いかけても、ちゃんと味方でいてくれる？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "100%. Every time you shine, this club shines brighter too.",
+            "replyText": "Whoa... zero hesitation! Okay, you officially earned my loyalty for life, Manager.",
+            "jaText": "うわっ、即答じゃん！よし、店長には一生ついていくって決めたよ！",
+            "voiceFile": "ST08_C2_A.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Turn our VIP floor into your live runway—every trendsetter in Tokyo will talk about us.",
+            "replyText": "A live runway in the hottest lounge in Tokyo! Now THAT is viral energy!",
+            "jaText": "東京一イケてるクラブが私のランウェイ！それマジでバズるやつじゃん！",
+            "voiceFile": "ST08_C2_B.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "We read the contract together first—nobody's ripping off one of my Headliners again.",
+            "replyText": "Haha, a manager who checks the fine print too? Best boss in Ginza, hands down!",
+            "jaText": "あはは、契約書まで一緒に見てくれるの？銀座で一番頼れるボスだね！",
+            "voiceFile": "ST08_C2_C.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot5.mp4",
+            "voiceFile": "ST08_A3_L1.wav",
+            "text": "Look at that neon reflection—next year, MY brand's going up on that Shibuya tower.",
+            "jaText": "見てよあのネオン。来年にはあの渋谷のビルに、私のブランドを掲げてみせるから。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST08_Shot5.mp4",
+            "voiceFile": "ST08_A3_L2.wav",
+            "text": "And we'll celebrate it with a champagne tower at the top of Ginza.",
+            "jaText": "その時は銀座の頂上で、シャンパンタワーでお祝いだな。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Turn every VIP table into a trendsetter showcase—make them feel ahead of Tokyo.",
+            "replyText": "Curated VIP vibes straight from Shibuya! Watch them brag about our lounge all week!",
+            "jaText": "渋谷発のトレンドVIP空間だね！みんな一週間ずっとうちのお店の自慢しちゃうよ！",
+            "voiceFile": "ST08_C3_A.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Win them over with sharp wit and real confidence—nobody out-talks you.",
+            "replyText": "Haha, sharp wit and zero chill when it's time to close a bottle! I'm ready!",
+            "jaText": "あはは、キレのあるトークでボトルを決めまくるわけね！準備万端だよ！",
+            "voiceFile": "ST08_C3_B.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep your service razor-clean—real designers respect flawless execution.",
+            "replyText": "Zero sloppy moves, pure runway polish on every pour. You got it, Boss!",
+            "jaText": "雑な動きゼロ、ランウェイ並みの完璧なサーブだね。任せて、ボス！",
+            "voiceFile": "ST08_C3_C.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot5.mp4",
+            "voiceFile": "ST08_A3_L3.wav",
+            "text": "Deal! Tomorrow night, watch me turn every booth into front-row VIP!",
+            "jaText": "決まりっ！明日の夜、全テーブルを最前列のVIPにしちゃうからね！"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST09",
+    "hostessId": "hos_01",
+    "headliner": "Yuzuki",
+    "slotIndex": 1,
+    "title": "Dawn Walk Along the Sumida River",
+    "fallbackClip": "ST01_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot1.mp4",
+            "voiceFile": "ST09_A1_L1.wav",
+            "text": "Grandmother Fumiko's clinic called—her surgery succeeded! For the first time in months, I slept without checking my phone.",
+            "jaText": "祖母のフミコの手術が成功したんです！何ヶ月ぶりかに、携帯を気にせずぐっすり眠れました。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST01_Shot1.mp4",
+            "voiceFile": "ST09_A1_L2.wav",
+            "text": "That's the best news all week, Yuzuki. You've been carrying that weight alone for too long.",
+            "jaText": "今週で一番いいニュースだな、優月。ずっと一人で抱え込んでたんだから。"
+          },
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot2.mp4",
+            "voiceFile": "ST09_A1_L3.wav",
+            "text": "Now that she's recovering, I want to stop just surviving shifts—I want to become an Ace who can carry our toughest rooms.",
+            "jaText": "祖母が回復に向かっている今、ただ稼ぐだけじゃなくて…一番厳しい席を任せられるエースになりたいんです。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Lead with calm confidence when a guest tests your limits.",
+            "replyText": "Calm confidence... Yes, I won't shrink back anymore.",
+            "jaText": "落ち着いた自信…はい、もう萎縮しません。",
+            "voiceFile": "ST09_C1_A.wav",
+            "videoClip": "ST01_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep that gentle warmth—it disarms even the coldest VIP.",
+            "replyText": "I'll let them feel at home from the very first pour.",
+            "jaText": "最初の一杯から、心から寛いでもらいます。",
+            "voiceFile": "ST09_C1_B.wav",
+            "videoClip": "ST01_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Watch the whole table's tempo and stay two steps ahead.",
+            "replyText": "Two steps ahead—just like Grandmother taught me in the tea house!",
+            "jaText": "二歩先を読む…お茶屋で祖母に教わった通りですね！",
+            "voiceFile": "ST09_C1_C.wav",
+            "videoClip": "ST01_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot4.mp4",
+            "voiceFile": "ST09_A2_L1.wav",
+            "text": "Still, some of our new regulars compare me to the flashy Ginza hostesses—and ask when I'll change my style.",
+            "jaText": "でも最近、新しい常連さんから『銀座の派手な子みたいにならないのか』って聞かれることがあって。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST01_Shot4.mp4",
+            "voiceFile": "ST09_A2_L2.wav",
+            "text": "You don't need neon feathers to own a room. Your style is why they keep coming back.",
+            "jaText": "派手な羽飾りなんてお前には要らない。お前らしさに惚れてみんな戻ってくるんだ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Surprise them with a playful toast when Champagne Time hits!",
+            "replyText": "A surprise toast from quiet Yuzuki? Hehe, I'll practice!",
+            "jaText": "静かな優月からのサプライズ乾杯…ふふ、練習しておきます！",
+            "voiceFile": "ST09_C2_A.wav",
+            "videoClip": "ST01_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Share a thoughtful story—make them remember the conversation, not the noise.",
+            "replyText": "One unforgettable conversation beats a hundred loud jokes.",
+            "jaText": "百の騒がしい冗談より、心に残る一つの会話ですね。",
+            "voiceFile": "ST09_C2_B.wav",
+            "videoClip": "ST01_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Stay poised—real class never begs for attention.",
+            "replyText": "Real class... Thank you, Manager. I needed that reminder.",
+            "jaText": "本物の品格…ありがとうございます、店長。目が覚めました。",
+            "voiceFile": "ST09_C2_C.wav",
+            "videoClip": "ST01_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot5.mp4",
+            "voiceFile": "ST09_A3_L1.wav",
+            "text": "Look at the Sumida River turning gold in the sunrise... It feels like a brand-new chapter.",
+            "jaText": "見てください、隅田川が朝日に染まって金色に輝いています…新しい章の始まりみたいですね。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Let's make the next district's VIPs remember your name.",
+            "replyText": "Yuzuki of Club Cabaret King—I'll make it unforgettable!",
+            "jaText": "お店の優月として、必ず名前を刻んでみせます！",
+            "voiceFile": "ST09_C3_A.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Promise me you'll take a breath for yourself too, not just for the club.",
+            "replyText": "I promise. With you watching my back, I finally can.",
+            "jaText": "約束します。店長が支えてくれるから、もう大丈夫です。",
+            "voiceFile": "ST09_C3_B.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Ready to light up the floor tonight?",
+            "replyText": "Always, Manager! Let's take the top rank!",
+            "jaText": "はい、店長！トップの座、獲りにいきましょう！",
+            "voiceFile": "ST09_C3_C.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot5.mp4",
+            "voiceFile": "ST09_A4_L1.wav",
+            "text": "Walk beside me a little longer before we head back, Manager.",
+            "jaText": "店長、戻るまでもう少しだけ、隣を歩いてもいいですか？"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST10",
+    "hostessId": "hos_02",
+    "headliner": "Sakura",
+    "slotIndex": 1,
+    "title": "Vintage Boutique Window-Shopping",
+    "fallbackClip": "ST02_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot1.mp4",
+            "voiceFile": "ST10_A1_L1.wav",
+            "text": "Look at that hand-dyed silk sash in the window... My mother used to weave patterns just like that in Kanazawa.",
+            "jaText": "見てください、あの手染めの帯…金沢で母が織っていた柄にそっくりです。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST02_Shot1.mp4",
+            "voiceFile": "ST10_A1_L2.wav",
+            "text": "You still have an eye for craftsmanship. Missing home a little?",
+            "jaText": "相変わらず良い目をしてるな。少し実家が恋しくなったか？"
+          },
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot2.mp4",
+            "voiceFile": "ST10_A1_L3.wav",
+            "text": "Maybe a little. Yesterday I saw my cousin in Ginza, and she acted like she didn't even know my face.",
+            "jaText": "少しだけ。昨日、銀座で従姉妹とすれ違ったのに、他人のふりをされてしまって。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Show them your success speaks louder than family gossip.",
+            "replyText": "You're right. My numbers and regulars are my proof.",
+            "jaText": "その通りです。今の実績とお客様が、私の証明ですね。",
+            "voiceFile": "ST10_C1_A.wav",
+            "videoClip": "ST02_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Don't let old pride dim the warmth you've built here.",
+            "replyText": "I won't. You and the cast are my real family in Tokyo.",
+            "jaText": "はい。店長とみんなが、東京での私の本当の家族です。",
+            "voiceFile": "ST10_C1_B.wav",
+            "videoClip": "ST02_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Channel that Kanazawa discipline into flawless bottle service.",
+            "replyText": "Grace in every pour—nobody in Ginza will match it.",
+            "jaText": "一滴の所作まで完璧に…銀座の誰にも負けません。",
+            "voiceFile": "ST10_C1_C.wav",
+            "videoClip": "ST02_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot4.mp4",
+            "voiceFile": "ST10_A2_L1.wav",
+            "text": "Wait—what if my father himself walks into our lounge once we hit the upper districts?",
+            "jaText": "もし私たちが上の地区へ進出した時、父本人がお店に来たらどうしましょう？"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST02_Shot4.mp4",
+            "voiceFile": "ST10_A2_L2.wav",
+            "text": "Then we seat him at our finest VIP booth and show him you built an empire.",
+            "jaText": "その時は最高級のVIP席に通して、お前が築いた城を見せてやるだけさ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Greet him with calm, razor-sharp poise—no apologies.",
+            "replyText": "No apologies. Just pure Ginza mastery.",
+            "jaText": "謝罪なんてしません。純粋な銀座の格でお迎えします。",
+            "voiceFile": "ST10_C2_A.wav",
+            "videoClip": "ST02_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Throw a Champagne Time toast so loud even he has to smile!",
+            "replyText": "Haha, watching my strict father toast to champagne—priceless!",
+            "jaText": "ふふ、厳格な父がシャンパンで乾杯する姿…見てみたいですね！",
+            "voiceFile": "ST10_C2_B.wav",
+            "videoClip": "ST02_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Serve him his favorite tea first—remind him you never forgot your roots.",
+            "replyText": "Warm tea before the champagne... Yes, that's truly me.",
+            "jaText": "シャンパンの前に温かいお茶を…それが私らしいですね。",
+            "voiceFile": "ST10_C2_C.wav",
+            "videoClip": "ST02_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot5.mp4",
+            "voiceFile": "ST10_A3_L1.wav",
+            "text": "Window-shopping with you cleared my head completely, Manager.",
+            "jaText": "店長と一緒に歩けて、すっかり心が晴れました。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Keep that effortless charm sharp for tonight's VIPs.",
+            "replyText": "Tonight, every high-roller falls for Kyoto elegance.",
+            "jaText": "今夜、すべてのVIPをこの気品で魅了してみせます。",
+            "voiceFile": "ST10_C3_A.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Stay relaxed—you're untouchable when you enjoy the shift.",
+            "replyText": "Then I'll enjoy every single toast tonight.",
+            "jaText": "なら今夜は、一杯一杯を心から楽しみますわ。",
+            "voiceFile": "ST10_C3_B.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let's grab an espresso before doors open—big rush incoming.",
+            "replyText": "I'm right behind you, Manager. Let's shine!",
+            "jaText": "すぐお供します、店長。華やかに決めましょう！",
+            "voiceFile": "ST10_C3_C.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot5.mp4",
+            "voiceFile": "ST10_A4_L1.wav",
+            "text": "Thank you for seeing the person behind the kimono, Renji.",
+            "jaText": "着物の中の私自身を見てくれて、ありがとうございます、蓮司。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST11",
+    "hostessId": "hos_03",
+    "headliner": "Hinata",
+    "slotIndex": 1,
+    "title": "Ameyoko Street-Food Crawl",
+    "fallbackClip": "ST03_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot1.mp4",
+            "voiceFile": "ST11_A1_L1.wav",
+            "text": "Takoyaki, yakitori, melonpan—Ameyoko smells SO good! Grab a skewer before the crowd eats them all!",
+            "jaText": "たこ焼きに焼き鳥にメロンパン！アメ横って最高！売り切れる前に早く食べましょ、店長！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST03_Shot1.mp4",
+            "voiceFile": "ST11_A1_L2.wav",
+            "text": "Slow down, you're gonna drop sauce on your evening dress before shift.",
+            "jaText": "落ち着けよ、シフト前にドレスにソース飛ばすぞ。"
+          },
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot2.mp4",
+            "voiceFile": "ST11_A1_L3.wav",
+            "text": "Haha, busted! Honestly, walking through a loud market like this feels just like Osaka back home.",
+            "jaText": "あはは、バレました？でもこういう賑やかな商店街って、地元大阪みたいでめっちゃ落ち着くんです。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Use that street-smart warmth to break the ice with shy guests!",
+            "replyText": "Icebreaker queen Hinata! Nobody stays quiet at my booth!",
+            "jaText": "アイスブレイクの女王ヒナタにお任せあれ！",
+            "voiceFile": "ST11_C1_A.wav",
+            "videoClip": "ST03_Shot3.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Balance the hype—listen closely when a tired guest just wants comfort.",
+            "replyText": "Gotcha! High energy when they want a party, soft heart when they're beat.",
+            "jaText": "了解！盛り上げたい時は全力で、疲れてる時は優しく寄り添います！",
+            "voiceFile": "ST11_C1_B.wav",
+            "videoClip": "ST03_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep your eyes sharp like you do scanning food stalls—catch every glass!",
+            "replyText": "Eagle eyes on every table! Zero missed signals!",
+            "jaText": "鷹の目で全テーブル監視します！サイン見逃しゼロでいきますよ！",
+            "voiceFile": "ST11_C1_C.wav",
+            "videoClip": "ST03_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot4.mp4",
+            "voiceFile": "ST11_A2_L1.wav",
+            "text": "Hey, between us... my old track coach texted me yesterday asking if I regret leaving sports.",
+            "jaText": "ねえ店長、ここだけの話…昨日、昔の陸上の監督から連絡が来て、競技を離れたこと後悔してるかって。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST03_Shot4.mp4",
+            "voiceFile": "ST11_A2_L2.wav",
+            "text": "And? Do you?",
+            "jaText": "それで？お前はどうなんだ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Tell him you found a bigger arena—and you're winning every night!",
+            "replyText": "HECK YEAH! Tokyo nightlife is my new stadium!",
+            "jaText": "もちろんです！東京の夜が私の新しいスタジアムですよっ！",
+            "voiceFile": "ST11_C2_A.wav",
+            "videoClip": "ST03_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Tell him you learned how to lift a whole team up, not just sprint solo.",
+            "replyText": "A team captain on the floor! That actually made me tear up a little.",
+            "jaText": "フロアのチームキャプテンですね！ちょっとグッときました！",
+            "voiceFile": "ST11_C2_B.wav",
+            "videoClip": "ST03_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Show him with results—let's break our club sales record this week.",
+            "replyText": "Record-breaking week incoming! Watch me sprint past everyone!",
+            "jaText": "週間記録更新いきますよ！全員ぶっちぎりで抜いてみせます！",
+            "voiceFile": "ST11_C2_C.wav",
+            "videoClip": "ST03_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot5.mp4",
+            "voiceFile": "ST11_A3_L1.wav",
+            "text": "Man, that food hit the spot! Ready to sprint back to the club?",
+            "jaText": "あー美味しかった！店長、お店に戻る準備バッチリですよ！"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Keep your banter snappy tonight—our regulars love your quick comebacks.",
+            "replyText": "Quick comebacks locked and loaded!",
+            "jaText": "キレのあるツッコミ、バッチリ準備完了です！",
+            "voiceFile": "ST11_C3_A.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Lead the Champagne Time rush when the floor heats up!",
+            "replyText": "Pop the corks—Hinata's bringing the thunder!",
+            "jaText": "シャンパン抜いてください！ヒナタが雷鳴らしますよっ！",
+            "voiceFile": "ST11_C3_B.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Stay hydrated and pace your stamina—no burning out before closing.",
+            "replyText": "Yes sir, Coach! Full 90-second sprint without dropping a beat!",
+            "jaText": "了解です監督！最後までバテずに走り切ります！",
+            "voiceFile": "ST11_C3_C.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot5.mp4",
+            "voiceFile": "ST11_A4_L1.wav",
+            "text": "Last one back to the lounge buys coffee—just kidding, let's crush tonight!",
+            "jaText": "お店まで競争ですよー！なんてね、今夜も暴れましょう！"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST12",
+    "hostessId": "hos_04",
+    "headliner": "Reiko",
+    "slotIndex": 1,
+    "title": "Traditional Lacquerware Shop",
+    "fallbackClip": "ST04_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot1.mp4",
+            "voiceFile": "ST12_A1_L1.wav",
+            "text": "Look at the gold-leaf maki-e on this lacquer cup... Real artisans spend months on a single brushstroke.",
+            "jaText": "見て、この漆器の蒔絵…本物の職人はたった一筆に何ヶ月もかけるのよ。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST04_Shot1.mp4",
+            "voiceFile": "ST12_A1_L2.wav",
+            "text": "No wonder you appreciate it. You treat every table pour with the same precision.",
+            "jaText": "お前が気に入るわけだ。テーブルでの一注ぎも同じくらい丁寧だからな。"
+          },
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot2.mp4",
+            "voiceFile": "ST12_A1_L3.wav",
+            "text": "Years ago, I bought a cup like this to celebrate passing my sommelier exam. Then I lost my nerve and locked it in a drawer.",
+            "jaText": "昔、ソムリエ試験に受かった記念にこういう盃を買ったわ。でも業界を追われてから、引き出しの奥にしまい込んだまま。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Take it out tonight—you've earned the right to celebrate your craft again.",
+            "replyText": "Perhaps I will... With you at the helm, I'm proud of my work again.",
+            "jaText": "そうね…あなたが店長なら、もう一度誇りを持って取り出せる気がするわ。",
+            "voiceFile": "ST12_C1_A.wav",
+            "videoClip": "ST04_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Your standards are why high-rollers trust your recommendations instantly.",
+            "replyText": "Trust is the most expensive currency in Ginza.",
+            "jaText": "信頼こそ、銀座で一番高価な通貨だものね。",
+            "voiceFile": "ST12_C1_B.wav",
+            "videoClip": "ST04_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Turn that sharp eye into lethal table control—read every guest in ten seconds.",
+            "replyText": "Ten seconds is all I need to know what bottle they'll order.",
+            "jaText": "十秒あれば、その人が頼むボトルまで見抜いてみせるわ。",
+            "voiceFile": "ST12_C1_C.wav",
+            "videoClip": "ST04_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot4.mp4",
+            "voiceFile": "ST12_A2_L1.wav",
+            "text": "Still, some of the younger girls think I'm too strict backstage. Am I pushing them too hard?",
+            "jaText": "でも、バックヤードの若い子たちは私が厳しすぎると思ってるのかしら。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST04_Shot4.mp4",
+            "voiceFile": "ST12_A2_L2.wav",
+            "text": "They respect you—they just want to know you're in their corner too.",
+            "jaText": "みんなお前を尊敬してるさ。ただ、味方だってことも知りたいだけだ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Give them one genuine compliment before shift—watch how fast they rally.",
+            "replyText": "A compliment from me? Fine... I'll try softening the frost backstage.",
+            "jaText": "私から褒めるの？…いいわ、今夜少しだけ試してみる。",
+            "voiceFile": "ST12_C2_A.wav",
+            "videoClip": "ST04_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Show them how to command a VIP room with sheer poise and wit.",
+            "replyText": "Lead by example—let them watch a Queen work the floor.",
+            "jaText": "背中で見せるのが一番ね。女王の仕事をしっかり目に焼き付けさせるわ。",
+            "voiceFile": "ST12_C2_B.wav",
+            "videoClip": "ST04_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Share a celebratory toast with the cast when we hit Fever tonight.",
+            "replyText": "A toast for the whole cast! Even I can get behind that.",
+            "jaText": "キャスト全員で乾杯ね！それなら私も乗るわ。",
+            "voiceFile": "ST12_C2_C.wav",
+            "videoClip": "ST04_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot5.mp4",
+            "voiceFile": "ST12_A3_L1.wav",
+            "text": "The craftsman said gold leaf only shines brightest against deep black lacquer.",
+            "jaText": "職人さんが言っていたわ。金箔は深い黒漆の上でこそ一番輝くって。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Just like you in our midnight lounge. Ready for the big leagues?",
+            "replyText": "Born ready, Manager. Let's dominate Akasaka.",
+            "jaText": "いつでも準備はできているわ。赤坂を制圧しましょう。",
+            "voiceFile": "ST12_C3_A.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep that razor-sharp service locked in—zero wasted moves.",
+            "replyText": "Flawless service from opening chime to last order.",
+            "jaText": "開店の鐘からラストオーダーまで、完璧を貫くわ。",
+            "voiceFile": "ST12_C3_B.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let's pick up a bottle for the VIP shelf on our way back.",
+            "replyText": "Only the finest vintage for Cabaret King.",
+            "jaText": "最高の一本を選んで戻るわよ。",
+            "voiceFile": "ST12_C3_C.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot5.mp4",
+            "voiceFile": "ST12_A4_L1.wav",
+            "text": "Don't keep me waiting at the bar, Renji. Tonight's going to be exquisite.",
+            "jaText": "バーで待たせないでね、蓮司。今夜は極上の夜になるわ。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST13",
+    "hostessId": "hos_05",
+    "headliner": "Koharu",
+    "slotIndex": 1,
+    "title": "Empty Recording Booth",
+    "fallbackClip": "ST05_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot1.mp4",
+            "voiceFile": "ST13_A1_L1.wav",
+            "text": "Whoa, look at this vintage mic! I recorded my very first single right in this tiny Akihabara booth!",
+            "jaText": "わぁ、このレトロなマイク見てください！私のデビュー曲、まさにこの秋葉原のブースで録ったんですっ！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST05_Shot1.mp4",
+            "voiceFile": "ST13_A1_L2.wav",
+            "text": "Your voice still carries that same spark across the whole club when Fever hits.",
+            "jaText": "お前の声は今でも、フィーバーの時にフロア中を明るく照らしてるぞ。"
+          },
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot2.mp4",
+            "voiceFile": "ST13_A1_L3.wav",
+            "text": "Hehe, really?! Actually, I found my old lyric notebook this morning—full of notes from when I thought my career was over.",
+            "jaText": "えへへ、本当ですか！？実は今朝、昔使ってた歌詞ノートを見つけたんです。もう夢は終わったと思って泣きながら書いたページばっかりで。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Write a new page tonight—your comeback is happening live on our floor!",
+            "replyText": "A brand-new verse! Okay, watch me turn tonight's shift into a hit single!",
+            "jaText": "新しいページですね！よし、今夜のシフトをヒット曲にしてみせます！",
+            "voiceFile": "ST13_C1_A.wav",
+            "videoClip": "ST05_Shot3.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "That honesty is why regulars open up to you so fast. Never lose it.",
+            "replyText": "Really? Then I'll keep singing from the heart, right at the booth!",
+            "jaText": "本当ですか？じゃあ、お席でも心を込めてお話ししますねっ！",
+            "voiceFile": "ST13_C1_B.wav",
+            "videoClip": "ST05_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Use your vocal control to keep even rowdy guests smiling and calm.",
+            "replyText": "Pitch-perfect hospitality! No trouble meter stands a chance!",
+            "jaText": "完璧な声のトーンで、トラブルなんて吹き飛ばしちゃいます！",
+            "voiceFile": "ST13_C1_C.wav",
+            "videoClip": "ST05_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot4.mp4",
+            "voiceFile": "ST13_A2_L1.wav",
+            "text": "Manager... can I ask a favor? If I ever feel overwhelmed before a Boss battle, will you remind me why I started?",
+            "jaText": "店長さん…お願いがあります。もしボス戦の前で緊張しすぎたら、私が始めた理由を思い出させてもらえますか？"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST05_Shot4.mp4",
+            "voiceFile": "ST13_A2_L2.wav",
+            "text": "Always. You never walk onto that floor alone.",
+            "jaText": "もちろんだ。お前を一人でステージに立たせたりしない。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "We're hitting the Grand Prix top together—head held high!",
+            "replyText": "Together to the top! Koharu's never backing down!",
+            "jaText": "一緒に頂点へ！小春、絶対にあきらませんっ！",
+            "voiceFile": "ST13_C2_A.wav",
+            "videoClip": "ST05_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Talk to every guest like they're your favorite VIP fan in the front row.",
+            "replyText": "Front-row VIP energy for every single table!",
+            "jaText": "全テーブルが最前列のVIPですね！任せてください！",
+            "voiceFile": "ST13_C2_B.wav",
+            "videoClip": "ST05_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Trust your instincts—your warmth already wins hearts effortlessly.",
+            "replyText": "My warmth is my superpower! Thank you, Manager!",
+            "jaText": "優しさが私の必殺技ですね！ありがとうございます、店長さん！",
+            "voiceFile": "ST13_C2_C.wav",
+            "videoClip": "ST05_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot5.mp4",
+            "voiceFile": "ST13_A3_L1.wav",
+            "text": "Testing, testing—one, two! Yep, my voice is warmed up and ready!",
+            "jaText": "あーあー、テストテスト！よし、喉の調子もバッチリですっ！"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Save that bright laugh for the opening bell!",
+            "replyText": "Wait 'til you hear me welcome our first VIP!",
+            "jaText": "最初のお客様のお出迎え、楽しみにしててくださいね！",
+            "voiceFile": "ST13_C3_A.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep your pacing steady—don't burn all your stamina in minute one.",
+            "replyText": "Steady tempo, big encore! Got it!",
+            "jaText": "ペース配分バッチリで、アンコールまで走り抜けます！",
+            "voiceFile": "ST13_C3_B.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let's head back and turn up the spotlights!",
+            "replyText": "Right behind you, Manager! Showtime!",
+            "jaText": "はいっ、店長さん！ショータイムの始まりです！",
+            "voiceFile": "ST13_C3_C.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot5.mp4",
+            "voiceFile": "ST13_A4_L1.wav",
+            "text": "Thank you for giving this idol a real home to shine in, Manager!",
+            "jaText": "私に本当の居場所をくれて、本当にありがとうございます、店長さん！"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST14",
+    "hostessId": "hos_06",
+    "headliner": "Chika",
+    "slotIndex": 1,
+    "title": "Late-Night Bookstore in Center-Gai",
+    "fallbackClip": "ST06_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot1.mp4",
+            "voiceFile": "ST14_A1_L1.wav",
+            "text": "Midnight browsing in Shibuya's quietest bookstore... I always come here when I need to think without spreadsheets.",
+            "jaText": "深夜の静かな本屋さん…エクセルの表から離れて考えたい時は、いつもここに来るんです。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST06_Shot1.mp4",
+            "voiceFile": "ST14_A1_L2.wav",
+            "text": "Let me guess—finance journals or mystery novels?",
+            "jaText": "当ててやろうか。金融誌か、ミステリー小説だろ？"
+          },
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot2.mp4",
+            "voiceFile": "ST14_A1_L3.wav",
+            "text": "Both, actually. Though lately I've been reading biographies of Ginza's greatest club legends—studying how they built empires.",
+            "jaText": "実は両方です。でも最近は、銀座の伝説的なオーナーたちの伝記ばかり読んでいます。どうやって帝国を築いたのか研究したくて。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "You've already got the mind of a Ginza strategist—now trust your gut too.",
+            "replyText": "Trusting intuition alongside data... That might be my missing multiplier.",
+            "jaText": "データに加えて直感を信じる…それが最後のピースかもしれませんね。",
+            "voiceFile": "ST14_C1_A.wav",
+            "videoClip": "ST06_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Legends also knew how to win people's hearts, not just their wallets.",
+            "replyText": "True loyalty can't be modeled in a spreadsheet. Noted, Manager.",
+            "jaText": "本当の信頼は表計算では測れませんね。肝に銘じます、店長。",
+            "voiceFile": "ST14_C1_B.wav",
+            "videoClip": "ST06_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Spot the bottleneck on the floor and solve it before anyone notices.",
+            "replyText": "Anticipate, adjust, execute. Watch my table turnover tonight.",
+            "jaText": "先読み、調整、実行。今夜の回転率にご期待ください。",
+            "voiceFile": "ST14_C1_C.wav",
+            "videoClip": "ST06_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot4.mp4",
+            "voiceFile": "ST14_A2_L1.wav",
+            "text": "By the way... my brother sent me his first white-coat photo from medical school today. Because of this club, he doesn't need loans.",
+            "jaText": "そういえば…今日、弟から大学の白衣姿の写真が届いたんです。このお店のおかげで、奨学金も借りずに済んでいます。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST06_Shot4.mp4",
+            "voiceFile": "ST14_A2_L2.wav",
+            "text": "You did that, Chika. Every shift you carried paid for that.",
+            "jaText": "お前が頑張った結果だよ、千夏。毎晩の積み重ねだな。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Celebrate tonight! Let's throw a huge Champagne Time run for him!",
+            "replyText": "A victory toast for my brother! Yes, I'll bring the energy tonight!",
+            "jaText": "弟への祝杯ですね！今夜は私も思い切り盛り上げます！",
+            "voiceFile": "ST14_C2_A.wav",
+            "videoClip": "ST06_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep sharpening your executive pitch—the biggest whales are coming next.",
+            "replyText": "Let them come. My closing rate is ready for Ginza's elite.",
+            "jaText": "いつでもどうぞ。銀座の富裕層相手でも負ける気はしません。",
+            "voiceFile": "ST14_C2_B.wav",
+            "videoClip": "ST06_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Take pride in how far you've come—you're carrying more than numbers now.",
+            "replyText": "More than numbers... Thank you for reminding me, Renji.",
+            "jaText": "数字以上の価値…思い出させてくれてありがとうございます、蓮司。",
+            "voiceFile": "ST14_C2_C.wav",
+            "videoClip": "ST06_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot5.mp4",
+            "voiceFile": "ST14_A3_L1.wav",
+            "text": "Closing time at the bookstore. Funny—I used to dread midnight; now it's when we come alive.",
+            "jaText": "そろそろ閉店時間ですね。昔は深夜が憂鬱だったのに、今は一番輝く時間です。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "That's the mark of a true night-world pro.",
+            "replyText": "A pro backed by Tokyo's sharpest manager.",
+            "jaText": "東京一の店長に支えられたプロですからね。",
+            "voiceFile": "ST14_C3_A.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Let's test a new high-roller rotation on the next shift.",
+            "replyText": "Rotation plan drafted and ready. Let's execute.",
+            "jaText": "ローテーション案は頭の中にあります。すぐ実行しましょう。",
+            "voiceFile": "ST14_C3_B.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Ready to dominate the next district?",
+            "replyText": "100% locked in. Let's win.",
+            "jaText": "100%準備完了です。勝ちにいきましょう。",
+            "voiceFile": "ST14_C3_C.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot5.mp4",
+            "voiceFile": "ST14_A4_L1.wav",
+            "text": "Next chapter we write isn't in a bookstore—it's in Ginza's history.",
+            "jaText": "私たちが書く次のページは、銀座の歴史そのものですよ。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST15",
+    "hostessId": "hos_07",
+    "headliner": "Kanae",
+    "slotIndex": 1,
+    "title": "Instrument Repair Workshop",
+    "fallbackClip": "ST07_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot1.mp4",
+            "voiceFile": "ST15_A1_L1.wav",
+            "text": "Smell that cedar wood and varnish... My father's old friend runs this tiny repair workshop in Shinjuku.",
+            "jaText": "この杉とニスの香り…父の古い友人が新宿でやっている楽器の修理工房なんです。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST07_Shot1.mp4",
+            "voiceFile": "ST15_A1_L2.wav",
+            "text": "Look at all those restored violins. Looks like a sanctuary.",
+            "jaText": "修復されたバイオリンが並んでるな。まるで聖域みたいだ。"
+          },
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot2.mp4",
+            "voiceFile": "ST15_A1_L3.wav",
+            "text": "It is. And good news—I paid off the final deposit on my grandfather's violin yesterday! It's finally coming home next week.",
+            "jaText": "そうなんです。それに嬉しいご報告が…昨日、祖父のバイオリンの買戻し代金を完済できました！来週、手元に戻ってきます。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Congratulations, Kanae! That's pure dedication paying off.",
+            "replyText": "Thank you... I couldn't have reached this day without your club.",
+            "jaText": "ありがとうございます…店長のお店がなければ、今日を迎えられませんでした。",
+            "voiceFile": "ST15_C1_A.wav",
+            "videoClip": "ST07_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "You have a musician's ear—use that sensitivity to read every guest's mood.",
+            "replyText": "Listening beneath their words, just like listening for harmonics.",
+            "jaText": "言葉の裏の響きまで聴き取る…倍音を聴くみたいですね。",
+            "voiceFile": "ST15_C1_B.wav",
+            "videoClip": "ST07_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep your pacing effortless—make every table feel like a private recital.",
+            "replyText": "No rush, pure elegance from the first note to the final toast.",
+            "jaText": "焦らず、最初の一音から最後の乾杯まで優雅に奏でます。",
+            "voiceFile": "ST15_C1_C.wav",
+            "videoClip": "ST07_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot4.mp4",
+            "voiceFile": "ST15_A2_L1.wav",
+            "text": "Now that the violin is safe... I realized I don't want to leave the lounge. Singing and hosting here feels like part of my music.",
+            "jaText": "バイオリンが無事戻ることになって気づいたんです…私、お店を辞めたくありません。ここでの接客も、私の音楽の一部だから。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST07_Shot4.mp4",
+            "voiceFile": "ST15_A2_L2.wav",
+            "text": "We wouldn't be the same without you, Kanae. Stay as long as you want.",
+            "jaText": "お前がいなくなったらうちは困るよ。ずっとここにいてくれ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Bring that joy into Champagne Time—let the whole club dance to your rhythm!",
+            "replyText": "A joyful symphony on the floor! Watch me lift every table!",
+            "jaText": "フロア全体を包む歓喜の交響曲ですね！任せてください！",
+            "voiceFile": "ST15_C2_A.wav",
+            "videoClip": "ST07_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Share your artistic world with our VIPs—they'll treasure it.",
+            "replyText": "Art and hospitality woven together... It's a dream come true.",
+            "jaText": "芸術とおもてなしの調和…夢が叶った気分ですわ。",
+            "voiceFile": "ST15_C2_B.wav",
+            "videoClip": "ST07_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Play from the heart—whether it's strings or conversation.",
+            "replyText": "From the heart, always. Thank you, Manager.",
+            "jaText": "いつだって心を込めて。ありがとうございます、店長。",
+            "voiceFile": "ST15_C2_C.wav",
+            "videoClip": "ST07_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot5.mp4",
+            "voiceFile": "ST15_A3_L1.wav",
+            "text": "The luthier promised to tune it personally before our next big milestone.",
+            "jaText": "職人さんが、次の大きな節目の前に完璧に調律してくださるそうです。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Then let's earn our next district crown before it arrives!",
+            "replyText": "Challenge accepted! Every booth will be captivated.",
+            "jaText": "受けて立ちますわ！どのお席も虜にしてみせます。",
+            "voiceFile": "ST15_C3_A.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep that calm grace steady under pressure.",
+            "replyText": "Grace under pressure—my new signature tempo.",
+            "jaText": "どんな時も優雅なテンポを崩しません。",
+            "voiceFile": "ST15_C3_B.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let's head back and warm up the room!",
+            "replyText": "Right behind you, Manager!",
+            "jaText": "はい、お供いたします！",
+            "voiceFile": "ST15_C3_C.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot5.mp4",
+            "voiceFile": "ST15_A4_L1.wav",
+            "text": "When that violin arrives, my very first song is for you and the club.",
+            "jaText": "バイオリンが戻ったら、最初の一曲は店長とみんなのために弾きますね。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST16",
+    "hostessId": "hos_08",
+    "headliner": "Mirai",
+    "slotIndex": 1,
+    "title": "Skydeck Overlooking Tokyo Tower",
+    "fallbackClip": "ST08_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot1.mp4",
+            "voiceFile": "ST16_A1_L1.wav",
+            "text": "WHOA! Look at Tokyo Tower glowing amber right in front of us! Way better view than any studio basement!",
+            "jaText": "うわっ！目の前で東京タワーが燃えるみたいに光ってる！地下のスタジオより百倍ヤバい景色だね！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST08_Shot1.mp4",
+            "voiceFile": "ST16_A1_L2.wav",
+            "text": "You've been sketching new outfits nonstop all week. Big launch coming?",
+            "jaText": "今週ずっと新しいデザイン描いてたな。大きな発表でもあるのか？"
+          },
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot2.mp4",
+            "voiceFile": "ST16_A1_L3.wav",
+            "text": "Yep! That magazine buyer invited me to submit three evening looks for their autumn issue—and I'm naming the collection after our club!",
+            "jaText": "うん！あの雑誌のバイヤーが秋号に三着出してみないかって声かけてくれて！コレクション名、うちのお店の名前にしようと思ってるんだ！"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Make it bold—turn our lounge's style into Tokyo's hottest trend!",
+            "replyText": "Bold, fearless, Ginza-certified! Watch it blow up!",
+            "jaText": "大胆不敵で銀座公認！絶対バズらせてみせるよ！",
+            "voiceFile": "ST16_C1_A.wav",
+            "videoClip": "ST08_Shot3.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Use your eye for personality—match each dress to the guest's mood.",
+            "replyText": "Custom styling every single conversation! Clever!",
+            "jaText": "相手に合わせてトークも着替えるわけだね！天才じゃん！",
+            "voiceFile": "ST16_C1_B.wav",
+            "videoClip": "ST08_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Remember not to sacrifice your sleep or shift stamina—pace the grind!",
+            "replyText": "Haha, okay Mom—I mean Manager! Full stamina bar, promise!",
+            "jaText": "あはは、お母さん…じゃなくて店長！体力管理もバッチリにするよ！",
+            "voiceFile": "ST16_C1_C.wav",
+            "videoClip": "ST08_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot4.mp4",
+            "voiceFile": "ST16_A2_L1.wav",
+            "text": "Wait... what if the fashion house that stole my old designs tries to sabotage the feature?",
+            "jaText": "でもさ…前にデザインパクったあの大手ブランドが、また邪魔してきたらどうしよう。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST08_Shot4.mp4",
+            "voiceFile": "ST16_A2_L2.wav",
+            "text": "Let them try. You've got real fans, real numbers, and my whole club backing you.",
+            "jaText": "やらせておけよ。お前には本物のファンと実績、それに俺のお店がついてる。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "We'll crush them on reputation alone—nobody outshines our floor!",
+            "replyText": "UNSTOPPABLE! Let them watch us climb straight past them!",
+            "jaText": "無敵だね！連中の目の前で頂点まで駆け上がってやる！",
+            "voiceFile": "ST16_C2_A.wav",
+            "videoClip": "ST08_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep every move clean and professional—don't give them an inch to criticize.",
+            "replyText": "Flawless execution, zero weak spots. Got it!",
+            "jaText": "隙のない完璧な仕事で黙らせる。了解！",
+            "voiceFile": "ST16_C2_B.wav",
+            "videoClip": "ST08_Shot4.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Stay true to why you started designing—people feel authenticity.",
+            "replyText": "Authenticity over hype. Thanks for keeping me grounded, Renji.",
+            "jaText": "バズりより本物の想い…目が覚めたよ、蓮司。",
+            "voiceFile": "ST16_C2_C.wav",
+            "videoClip": "ST08_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot5.mp4",
+            "voiceFile": "ST16_A3_L1.wav",
+            "text": "Man, standing up here with you makes every crazy dream feel doable.",
+            "jaText": "ねえ、こうやって店長と夜景見てると、どんな無謀な夢も叶う気がしてくるよ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "That's because we're actually making them happen.",
+            "replyText": "You know it! Next stop: top of Tokyo!",
+            "jaText": "だよね！次の目標は東京の頂点！",
+            "voiceFile": "ST16_C3_A.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep that sparkle sharp for tonight's VIPs.",
+            "replyText": "Sparkle set to maximum! Let's go!",
+            "jaText": "キラキラ全開で行くよー！",
+            "voiceFile": "ST16_C3_B.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let's grab a toast downstairs before opening!",
+            "replyText": "First round's on me, Boss!",
+            "jaText": "一杯目は私のおごりね、ボス！",
+            "voiceFile": "ST16_C3_C.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot5.mp4",
+            "voiceFile": "ST16_A4_L1.wav",
+            "text": "Watch out, Tokyo—Mirai and Cabaret King are taking over!",
+            "jaText": "東京中のみんな、未来とキャバクラ王の快進撃に覚悟しなよっ！"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST17",
+    "hostessId": "hos_01",
+    "headliner": "Yuzuki",
+    "slotIndex": 2,
+    "title": "Quiet Jazz Cafe Before the Boss Shift",
+    "fallbackClip": "ST01_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot1.mp4",
+            "voiceFile": "ST17_A1_L1.wav",
+            "text": "Just ten minutes of quiet jazz before the biggest battle of our lives... My teacup isn't even shaking anymore.",
+            "jaText": "人生で一番大きな戦いの前の、たった十分のジャズ…もう湯呑みを持つ手も震えていません。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST01_Shot1.mp4",
+            "voiceFile": "ST17_A1_L2.wav",
+            "text": "You've grown into the pillar of this entire club, Yuzuki. Ready to face Ginza's elite?",
+            "jaText": "お前はこのお店の大黒柱になったな、優月。銀座の一流と渡り合う覚悟はできたか？"
+          },
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot2.mp4",
+            "voiceFile": "ST17_A1_L3.wav",
+            "text": "I am. When Mizuno threw us out five years ago, I swore I'd stand beside you when we walked back into Ginza with our heads high.",
+            "jaText": "はい。五年前、水野さんに追い出された日…胸を張って銀座へ戻るその瞬間まで、絶対に店長の隣に立つと決めていましたから。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Command the VIP tables with quiet authority—make them earn your smile.",
+            "replyText": "Quiet authority... Yes. Tonight, Ginza answers to us.",
+            "jaText": "静かな威厳…はい。今夜、銀座を振り向かせてみせます。",
+            "voiceFile": "ST17_C1_A.wav",
+            "videoClip": "ST01_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Pour your heart into every toast—sincerity wins the hardest rooms.",
+            "replyText": "Every guest will feel why this club is different.",
+            "jaText": "なぜこのお店が特別なのか、全員に肌で感じてもらいます。",
+            "voiceFile": "ST17_C1_B.wav",
+            "videoClip": "ST01_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Stay razor-sharp on every hand signal—zero mistakes in the Boss rush.",
+            "replyText": "Not a single glass will wait. I'm completely locked in!",
+            "jaText": "グラス一つ待たせません。完璧に集中しています！",
+            "voiceFile": "ST17_C1_C.wav",
+            "videoClip": "ST01_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot4.mp4",
+            "voiceFile": "ST17_A2_L1.wav",
+            "text": "Before the doors open... tell me honestly. Once we beat Mizuno and take the Crown, what happens to us?",
+            "jaText": "お店を開ける前に…ひとつだけ。水野さんに勝って頂点を獲ったら、私たちはこれからどうなるんでしょう？"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST01_Shot4.mp4",
+            "voiceFile": "ST17_A2_L2.wav",
+            "text": "We keep building the cleanest, proudest lounge in Tokyo—with you as Headliner #1.",
+            "jaText": "東京で一番誇れる最高の店を作り続けるさ。お前を不動のナンバーワンにしてな。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Let's make tonight's Champagne Time shake the whole Ginza skyline!",
+            "replyText": "Shaking the Ginza skyline! Let's make history tonight!",
+            "jaText": "銀座の空を揺らすシャンパンタイムですね！今夜、歴史を作りましょう！",
+            "voiceFile": "ST17_C2_A.wav",
+            "videoClip": "ST01_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Show Mizuno that loyal teamwork beats rigged politics every time.",
+            "replyText": "Loyal teamwork over everything. Let's win this together!",
+            "jaText": "絆と実力は何よりも強い。一緒に勝ちましょう！",
+            "voiceFile": "ST17_C2_B.wav",
+            "videoClip": "ST01_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep every rotation smooth—we'll outlast any gauntlet he throws.",
+            "replyText": "Outlast and outshine. Ready when you are, Manager!",
+            "jaText": "粘り勝って、輝き勝つ。いつでも行けます、店長！",
+            "voiceFile": "ST17_C2_C.wav",
+            "videoClip": "ST01_Shot4.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot5.mp4",
+            "voiceFile": "ST17_A3_L1.wav",
+            "text": "The cafe bell just chimed—time to open the velvet ropes.",
+            "jaText": "カフェの時計が鳴りました…そろそろ開店の時間ですね。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Lead our lineup out there, Ace.",
+            "replyText": "With pride, Manager!",
+            "jaText": "誇りを持って、行ってきます！",
+            "voiceFile": "ST17_C3_A.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep your composure—no matter how loud the rush gets.",
+            "replyText": "Calm, warm, unbreakable.",
+            "jaText": "穏やかに、温かく、揺るぎなく。",
+            "voiceFile": "ST17_C3_B.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let's take the Crown!",
+            "replyText": "To the top of Tokyo!",
+            "jaText": "東京の頂点へ！",
+            "voiceFile": "ST17_C3_C.wav",
+            "videoClip": "ST01_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Yuzuki",
+            "videoClip": "ST01_Shot5.mp4",
+            "voiceFile": "ST17_A4_L1.wav",
+            "text": "Thank you for never giving up on me, Renji. Now let's win.",
+            "jaText": "私を見捨てないでくれてありがとう、蓮司。さあ、勝ちに行きましょう。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST18",
+    "hostessId": "hos_02",
+    "headliner": "Sakura",
+    "slotIndex": 2,
+    "title": "Backstage Mirror at the Club",
+    "fallbackClip": "ST02_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot1.mp4",
+            "voiceFile": "ST18_A1_L1.wav",
+            "text": "Checking my hairpins one last time before the VIP doors open... Funny how calm the mirror feels now.",
+            "jaText": "VIPの扉が開く前に、最後のかんざしチェック…不思議と今は、鏡の前でも心が穏やかです。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST02_Shot1.mp4",
+            "voiceFile": "ST18_A1_L2.wav",
+            "text": "You look like royalty, Sakura. Even Kanazawa couldn't ask for a finer ambassador.",
+            "jaText": "まるで女王の風格だな、桜。金沢の老舗だって文句のつけようがない。"
+          },
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot2.mp4",
+            "voiceFile": "ST18_A1_L3.wav",
+            "text": "Yesterday, a courier delivered a silk sash from my mother—no note, just my family crest embroidered inside the hem.",
+            "jaText": "実は昨日、母から一本の絹帯が届いたんです。手紙はなかったけれど、裏地に私の名前の刺繍が入っていました。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "She's proud of the woman you've become—carry that crest onto the floor.",
+            "replyText": "I will. My heritage and my future finally stand together.",
+            "jaText": "はい。私のルーツと未来が、やっとひとつに繋がりました。",
+            "voiceFile": "ST18_C1_A.wav",
+            "videoClip": "ST02_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Use that regal presence to dominate every executive negotiation tonight.",
+            "replyText": "Not a single VIP leaves without ordering our finest vintage.",
+            "jaText": "どのお客様にも最高の一本を抜かせてみせますわ。",
+            "voiceFile": "ST18_C1_B.wav",
+            "videoClip": "ST02_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep every pour immaculate—let perfection speak for itself.",
+            "replyText": "Flawless grace from start to finish.",
+            "jaText": "最初から最後まで、一点の曇りもない所作で。",
+            "voiceFile": "ST18_C1_C.wav",
+            "videoClip": "ST02_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot4.mp4",
+            "voiceFile": "ST18_A2_L1.wav",
+            "text": "Tonight's rival thinks flashy spending beats genuine elegance. Let's prove them dead wrong.",
+            "jaText": "今夜のライバルは、派手な金の使い方が格だと思っているようですわ。見当違いだと教えて差し上げましょう。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST02_Shot4.mp4",
+            "voiceFile": "ST18_A2_L2.wav",
+            "text": "Show them what real class looks like under our chandeliers.",
+            "jaText": "俺たちのシャンデリアの下で、本物の格ってやつを見せてやれ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Ignite the room when Champagne Time hits—grace with unstoppable fire!",
+            "replyText": "Grace and fire! Let's dazzle the entire penthouse!",
+            "jaText": "気品と情熱！フロア中を魅了して差し上げますわ！",
+            "voiceFile": "ST18_C2_A.wav",
+            "videoClip": "ST02_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Charm them with effortless wit—keep every table smiling.",
+            "replyText": "One clever remark, one warm smile—they're ours.",
+            "jaText": "粋な切り返しと温かい微笑み…もうこちらのものですわ。",
+            "voiceFile": "ST18_C2_B.wav",
+            "videoClip": "ST02_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Make every guest feel like the honored patron of the night.",
+            "replyText": "Every booth treated like royalty.",
+            "jaText": "すべてのお席を特等席に変えてみせます。",
+            "voiceFile": "ST18_C2_C.wav",
+            "videoClip": "ST02_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot5.mp4",
+            "voiceFile": "ST18_A3_L1.wav",
+            "text": "The chandeliers are warming up. Hear the hum of the crowd outside?",
+            "jaText": "シャンデリアが灯りました。外で待っているお客様のざわめきが聴こえますわ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Step out and own every single booth.",
+            "replyText": "Watch me bloom, Manager.",
+            "jaText": "咲き誇る姿、見ていてくださいまし。",
+            "voiceFile": "ST18_C3_A.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep that precision sharp through the final bell.",
+            "replyText": "Not a drop spilled, not a moment wasted.",
+            "jaText": "一滴もこぼさず、一瞬も無駄にしません。",
+            "voiceFile": "ST18_C3_B.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let's make tonight legendary!",
+            "replyText": "To Cabaret King's victory!",
+            "jaText": "キャバクラ王の勝利のために！",
+            "voiceFile": "ST18_C3_C.wav",
+            "videoClip": "ST02_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Sakura",
+            "videoClip": "ST02_Shot5.mp4",
+            "voiceFile": "ST18_A4_L1.wav",
+            "text": "Beside you, Renji, there's nowhere in Tokyo we can't conquer.",
+            "jaText": "あなたの隣なら、蓮司…東京に獲れない場所などありませんわ。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST19",
+    "hostessId": "hos_03",
+    "headliner": "Hinata",
+    "slotIndex": 2,
+    "title": "Neon Arcade Before Rush Hour",
+    "fallbackClip": "ST03_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot1.mp4",
+            "voiceFile": "ST19_A1_L1.wav",
+            "text": "NEW HIGH SCORE!! Look at that rhythm-game combo, Manager—99.8% accuracy in four-inch heels!",
+            "jaText": "新記録達成！！見てください店長、四インチのヒールでこのリズムゲー99.8%の精度ですよっ！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST03_Shot1.mp4",
+            "voiceFile": "ST19_A1_L2.wav",
+            "text": "Your reflexes are ridiculous. No wonder you clear three tables while everyone else is still pouring ice.",
+            "jaText": "その反射神経は反則だな。他が氷を入れてる間に三テーブル捌くわけだ。"
+          },
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot2.mp4",
+            "voiceFile": "ST19_A1_L3.wav",
+            "text": "You know what's crazy? I used to think my injury took away the best years of my life. Turns out my best years started the day you hired me.",
+            "jaText": "ねえ、不思議なもんですよね。怪我で人生のピークは終わったと思ってたのに…最高の時間は、店長に拾ってもらった日から始まったんです。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "And we haven't even hit our peak yet—tonight we go all the way!",
+            "replyText": "PEAK UNLOCKED! Watch me light up the entire scoreboard!",
+            "jaText": "限界突破ですね！スコアボードごとぶち抜いてみせます！",
+            "voiceFile": "ST19_C1_A.wav",
+            "videoClip": "ST03_Shot3.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Never lose that huge heart—it's why every regular asks for you.",
+            "replyText": "Heart at 100%, smile at 200%! Ready!",
+            "jaText": "真心100%、笑顔200%！準備万端です！",
+            "voiceFile": "ST19_C1_B.wav",
+            "videoClip": "ST03_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Channel that arcade rhythm into lightning-fast hand signal streaks!",
+            "replyText": "Six-signal streak? Make it ten! Nothing gets past me!",
+            "jaText": "連続サイン成功？十連続いっちゃいますよ！",
+            "voiceFile": "ST19_C1_C.wav",
+            "videoClip": "ST03_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot4.mp4",
+            "voiceFile": "ST19_A2_L1.wav",
+            "text": "Okay, real talk—if this next Boss shift throws a massive VIP wave at us, what's my game plan?",
+            "jaText": "よし、作戦会議！次のボス戦で怒涛のVIPラッシュが来たら、私はどう動けばいいですか？"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST03_Shot4.mp4",
+            "voiceFile": "ST19_A2_L2.wav",
+            "text": "You set the tempo early, keep Fever charging, and never let the floor go cold.",
+            "jaText": "序盤からテンポを作って、フィーバーを回し続けろ。フロアの熱を絶対に冷ますな。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Hype every booth into Fever—turn the rush into pure profit!",
+            "replyText": "Fever engine Hinata firing on all cylinders!",
+            "jaText": "フィーバー機関ヒナタ、全開で回しますっ！",
+            "voiceFile": "ST19_C2_A.wav",
+            "videoClip": "ST03_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Swap seamlessly between jokes and attentive listening.",
+            "replyText": "Comedy timing plus pro listening—unbeatable combo!",
+            "jaText": "笑いと聞き上手の最強コンボですね！",
+            "voiceFile": "ST19_C2_B.wav",
+            "videoClip": "ST03_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Watch the exhausted girls and step in cleanly on swaps.",
+            "replyText": "Got my teammates' backs all night long!",
+            "jaText": "仲間のカバーもバッチリ引き受けます！",
+            "voiceFile": "ST19_C2_C.wav",
+            "videoClip": "ST03_Shot4.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot5.mp4",
+            "voiceFile": "ST19_A3_L1.wav",
+            "text": "Arcade's closing up—and our real spotlight's about to turn on!",
+            "jaText": "ゲームセンターも一区切り！さあ、本物のスポットライトが点く時間ですよっ！"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Time to show Tokyo what Osaka lightning looks like.",
+            "replyText": "Boom! Lightning strike incoming!",
+            "jaText": "ドカンと稲妻落としてきますね！",
+            "voiceFile": "ST19_C3_A.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep that grin bright from bell to bell.",
+            "replyText": "Smiling all the way to the winner's ledger!",
+            "jaText": "勝利の売上帳まで笑顔で駆け抜けます！",
+            "voiceFile": "ST19_C3_B.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let's crush this shift!",
+            "replyText": "Let's gooo, Manager!!",
+            "jaText": "行くぞーっ、店長！！",
+            "voiceFile": "ST19_C3_C.wav",
+            "videoClip": "ST03_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Hinata",
+            "videoClip": "ST03_Shot5.mp4",
+            "voiceFile": "ST19_A4_L1.wav",
+            "text": "Best coach, best club, best night—let's win the whole city!",
+            "jaText": "最高の監督、最高のお店、最高の夜…東京丸ごと獲っちゃいましょう！"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST20",
+    "hostessId": "hos_04",
+    "headliner": "Reiko",
+    "slotIndex": 2,
+    "title": "Lantern Walk Outside Sensoji",
+    "fallbackClip": "ST04_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot1.mp4",
+            "voiceFile": "ST20_A1_L1.wav",
+            "text": "Walking beneath Sensoji's lanterns at midnight... Even Tokyo's sharpest critics fall quiet out here.",
+            "jaText": "深夜の浅草寺、提灯の下を歩くのも悪くないわね…東京で一番うるさい評論家も、ここでは静かになるわ。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST04_Shot1.mp4",
+            "voiceFile": "ST20_A1_L2.wav",
+            "text": "Before we step into the final districts—tell me, are you still chasing revenge on that hotel director?",
+            "jaText": "最後の決戦へ踏み込む前に聞いておきたい。お前はまだ、あの支配人への復讐だけを追ってるのか？"
+          },
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot2.mp4",
+            "voiceFile": "ST20_A1_L3.wav",
+            "text": "Honestly? Not anymore. Building this club with you taught me something sweeter than revenge: absolute excellence nobody can deny.",
+            "jaText": "正直に言うと、もう違うわ。あなたとこのお店を築くうちに、復讐よりずっと甘いものを知ったの…誰も否定できない絶対的な実力よ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "That's why you're unbeatable now. Pure mastery.",
+            "replyText": "No bitterness left—just pure, razor-sharp pride.",
+            "jaText": "もうわだかまりはないわ。あるのは研ぎ澄まされた誇りだけ。",
+            "voiceFile": "ST20_C1_A.wav",
+            "videoClip": "ST04_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "And when you pour that excellence with genuine care, VIPs stay for life.",
+            "replyText": "Loyalty earned, never bought. I've learned from the best.",
+            "jaText": "買うのではなく勝ち取る信頼…最高の師匠に教わったもの。",
+            "voiceFile": "ST20_C1_B.wav",
+            "videoClip": "ST04_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Pair that composure with flawless cellar timing tonight.",
+            "replyText": "Every vintage decanted to perfection.",
+            "jaText": "どのヴィンテージも完璧なタイミングで抜栓してみせるわ。",
+            "voiceFile": "ST20_C1_C.wav",
+            "videoClip": "ST04_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot4.mp4",
+            "voiceFile": "ST20_A2_L1.wav",
+            "text": "Still... if Mizuno or that director tries any dirty tricks during the Grand Prix, leave the VIP table to me.",
+            "jaText": "それでも…もしグランプリで水野やあの支配人が汚い真似をしてきたら、VIP席は私に任せて。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST04_Shot4.mp4",
+            "voiceFile": "ST20_A2_L2.wav",
+            "text": "Wouldn't trust anyone else with it, Queen.",
+            "jaText": "お前以外に任せられるやつはいないさ、女王様。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Set the room ablaze when Champagne Time hits—show them true Ginza fire!",
+            "replyText": "A royal toast they'll remember for a decade!",
+            "jaText": "十年語り継がれる乾杯を見せてあげるわ！",
+            "voiceFile": "ST20_C2_A.wav",
+            "videoClip": "ST04_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Out-talk them smoothly until they're tipping out of sheer respect.",
+            "replyText": "Respect paid in seven figures. My favorite kind.",
+            "jaText": "七桁の敬意を払わせてみせるわ。",
+            "voiceFile": "ST20_C2_B.wav",
+            "videoClip": "ST04_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Protect the younger cast's rhythm—anchor the back booths.",
+            "replyText": "The floor is secure under my watch.",
+            "jaText": "私が後ろを固めるから、安心なさい。",
+            "voiceFile": "ST20_C2_C.wav",
+            "videoClip": "ST04_Shot4.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot5.mp4",
+            "voiceFile": "ST20_A3_L1.wav",
+            "text": "The temple bell just tolled midnight. Our hour is here, Renji.",
+            "jaText": "浅草の鐘が零時を告げたわ。私たちの時間よ、蓮司。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Let's walk back and take what's ours.",
+            "replyText": "Lead the way, Cabaret King.",
+            "jaText": "案内して、キャバクラ王。",
+            "voiceFile": "ST20_C3_A.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep every glass sparkling tonight.",
+            "replyText": "Crystal clear and ice cold.",
+            "jaText": "クリスタルのように澄んで、氷のようにクールにね。",
+            "voiceFile": "ST20_C3_B.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Time to rule Ginza!",
+            "replyText": "Long live the Queen!",
+            "jaText": "女王の帰還よ！",
+            "voiceFile": "ST20_C3_C.wav",
+            "videoClip": "ST04_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Reiko",
+            "videoClip": "ST04_Shot5.mp4",
+            "voiceFile": "ST20_A4_L1.wav",
+            "text": "After we take the Crown... let's open that private bottle I saved for us.",
+            "jaText": "王冠を獲った夜…二人用に取っておいた特別な一本を開けましょうね。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST21",
+    "hostessId": "hos_05",
+    "headliner": "Koharu",
+    "slotIndex": 2,
+    "title": "Rooftop Under the Billboards",
+    "fallbackClip": "ST05_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot1.mp4",
+            "voiceFile": "ST21_A1_L1.wav",
+            "text": "Look down there, Manager! Every billboard, every neon sign—remember when we were just a tiny four-booth basement?",
+            "jaText": "見てください店長さん！あの無数のネオン…最初、小さな四席のお店から始まったのが嘘みたいです！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST05_Shot1.mp4",
+            "voiceFile": "ST21_A1_L2.wav",
+            "text": "You helped build every inch of it, Koharu. Half our regulars come just to see your smile.",
+            "jaText": "お前が一歩ずつ築き上げたんだぞ、小春。常連の半分は、お前の笑顔を見に来てる。"
+          },
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot2.mp4",
+            "voiceFile": "ST21_A1_L3.wav",
+            "text": "Hehe, I paid off the last yen of my old agency debt yesterday! For the first time, every shift I work is purely for our dream!",
+            "jaText": "えへへ、昨日ついに昔の事務所の借金を全額返し終えたんです！これからは全部、私たちだけの夢のために働けますっ！"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Now nothing holds you back—shine as bright as those billboards!",
+            "replyText": "Full-power Koharu unlocked! Let's light up all of Tokyo!",
+            "jaText": "フルパワー小春、解禁ですっ！東京中を照らしちゃいます！",
+            "voiceFile": "ST21_C1_A.wav",
+            "videoClip": "ST05_Shot3.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep that genuine warmth—money changes most people, never let it change you.",
+            "replyText": "Never! I'll always be the girl cheering loudest for every guest!",
+            "jaText": "絶対変わりません！ずっとお客様の一番の応援団でいます！",
+            "voiceFile": "ST21_C1_B.wav",
+            "videoClip": "ST05_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Turn that freedom into effortless precision on the busiest tables!",
+            "replyText": "Zero stress, 100% focus—every signal nailed!",
+            "jaText": "ストレスゼロ、集中力100%で全サイン決めてみせます！",
+            "voiceFile": "ST21_C1_C.wav",
+            "videoClip": "ST05_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot4.mp4",
+            "voiceFile": "ST21_A2_L1.wav",
+            "text": "Hey, Manager... when we step into the Ginza Finale, promise me we'll throw the biggest Champagne Time party Tokyo has ever seen!",
+            "jaText": "ねえ店長さん…銀座の決勝戦、東京史上最大のシャンパンタイムパーティーにしましょうねっ！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST05_Shot4.mp4",
+            "voiceFile": "ST21_A2_L2.wav",
+            "text": "Deal. You're leading the encore.",
+            "jaText": "約束だ。アンコールの主役はお前だぞ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Bring nonstop hype—every booth cheering at once!",
+            "replyText": "Cheers echoing all the way to Tokyo Tower!",
+            "jaText": "東京タワーまで響く歓声、届けてみせますっ！",
+            "voiceFile": "ST21_C2_A.wav",
+            "videoClip": "ST05_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep every conversation sparkling and unforgettable.",
+            "replyText": "Every guest leaving with a new favorite memory!",
+            "jaText": "最高にキラキラした思い出をお持ち帰りしてもらいます！",
+            "voiceFile": "ST21_C2_B.wav",
+            "videoClip": "ST05_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Support the whole lineup—keep morale sky-high!",
+            "replyText": "Team cheerleader reporting for duty!",
+            "jaText": "チーム一番の応援団長、出動しますっ！",
+            "voiceFile": "ST21_C2_C.wav",
+            "videoClip": "ST05_Shot4.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot5.mp4",
+            "voiceFile": "ST21_A3_L1.wav",
+            "text": "The night breeze feels like confetti! Ready for the big stage, Manager?",
+            "jaText": "夜風まで紙吹雪みたいに感じます！大舞台の準備、いいですか店長さん？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Always ready with you on the roster.",
+            "replyText": "Yay!! Let's go win the Crown!",
+            "jaText": "わーい！！王冠獲りに行きましょうっ！",
+            "voiceFile": "ST21_C3_A.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Stay sharp and pace yourself out there.",
+            "replyText": "Steady heart, dazzling smile!",
+            "jaText": "落ち着いて、最高の笑顔で！",
+            "voiceFile": "ST21_C3_B.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Show Ginza our heart!",
+            "replyText": "Koharu's grand finale—here we go!",
+            "jaText": "小春のグランドフィナーレ、開幕ですっ！",
+            "voiceFile": "ST21_C3_C.wav",
+            "videoClip": "ST05_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Koharu",
+            "videoClip": "ST05_Shot5.mp4",
+            "voiceFile": "ST21_A4_L1.wav",
+            "text": "No matter how big we get, this club will always be my favorite stage!",
+            "jaText": "どれだけお店が大きくなっても、ここが私の一番大好きなステージですっ！"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST22",
+    "hostessId": "hos_06",
+    "headliner": "Chika",
+    "slotIndex": 2,
+    "title": "Overlooking Shibuya Crossing",
+    "fallbackClip": "ST06_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot1.mp4",
+            "voiceFile": "ST22_A1_L1.wav",
+            "text": "Three thousand people crossing Shibuya every light cycle... Once, I felt invisible in that crowd. Not anymore.",
+            "jaText": "青信号のたびに三千人が行き交うスクランブル交差点…昔はあの群衆の中で透明人間みたいでした。でも今は違います。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST06_Shot1.mp4",
+            "voiceFile": "ST22_A1_L2.wav",
+            "text": "Everyone in Ginza knows your name now. How does it feel?",
+            "jaText": "今や銀座の誰もが千夏の名を知ってる。どんな気分だ？"
+          },
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot2.mp4",
+            "voiceFile": "ST22_A1_L3.wav",
+            "text": "Honestly? Exhilarating. Yesterday, my old managing director actually booked a booth here—just to ask if he could invest in us.",
+            "jaText": "正直、最高に痛快です。昨日、前の職場の部長がわざわざお客として来て…うちに出資させてくれないかと頭を下げてきたんですよ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Tell him our loyalty isn't for sale—we win on our own terms.",
+            "replyText": "Already declined him politely—with a five-figure bar tab on his receipt.",
+            "jaText": "もちろん丁寧にお断りしました。しっかり五桁のボトル代をお支払いいただいた上で、ね。",
+            "voiceFile": "ST22_C1_A.wav",
+            "videoClip": "ST06_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Look how far you've risen—from hospital burnout to running Tokyo's smartest floor.",
+            "replyText": "All because someone finally valued my mind over my overtime.",
+            "jaText": "私の頭脳を正当に評価してくださった店長のおかげです。",
+            "voiceFile": "ST22_C1_B.wav",
+            "videoClip": "ST06_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep that razor-sharp foresight locked in for the Grand Prix.",
+            "replyText": "Every scenario mapped, every contingency covered.",
+            "jaText": "あらゆる展開をシミュレーション済みです。隙はありません。",
+            "voiceFile": "ST22_C1_C.wav",
+            "videoClip": "ST06_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot4.mp4",
+            "voiceFile": "ST22_A2_L1.wav",
+            "text": "Manager, our projections for the Final District are tight. One sloppy shift could cost us the Crown.",
+            "jaText": "店長、最終地区の試算はかなりシビアです。一度のミスが王座を左右しかねません。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST06_Shot4.mp4",
+            "voiceFile": "ST22_A2_L2.wav",
+            "text": "Then we don't make mistakes. What's your call, Strategist?",
+            "jaText": "ならミスはしないだけだ。参謀の意見は？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Target high-roller conversions—push Champagne Time at peak occupancy!",
+            "replyText": "Maximum leverage during Fever—pure profit multiplication.",
+            "jaText": "満席時のフィーバー最大化…利益を指数関数的に伸ばしましょう。",
+            "voiceFile": "ST22_C2_A.wav",
+            "videoClip": "ST06_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Match every executive's wavelength—zero friction, maximum tips.",
+            "replyText": "Precision pairing from opening chime to closing bow.",
+            "jaText": "開店から閉店まで、完璧なマッチングを維持します。",
+            "voiceFile": "ST22_C2_B.wav",
+            "videoClip": "ST06_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Protect cast stamina—rotate cleanly before anyone hits Tired.",
+            "replyText": "Zero burnout, 100% peak performance across all booths.",
+            "jaText": "疲労ゼロで全員のパフォーマンスを最大化します。",
+            "voiceFile": "ST22_C2_C.wav",
+            "videoClip": "ST06_Shot4.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot5.mp4",
+            "voiceFile": "ST22_A3_L1.wav",
+            "text": "The crossing lights just turned green. Time to move, Manager.",
+            "jaText": "信号が青に変わりました。動き出しましょう、店長。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Lead the charge into Ginza.",
+            "replyText": "Strategy locked. Victory projected at 100%.",
+            "jaText": "作戦確定。勝率100%を見込んでいます。",
+            "voiceFile": "ST22_C3_A.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Don't forget to enjoy the view from the top.",
+            "replyText": "With you beside me, I already am.",
+            "jaText": "あなたの隣なら、もう頂上の景色を楽しんでいますよ。",
+            "voiceFile": "ST22_C3_B.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let's close out Tokyo!",
+            "replyText": "Onward to the Grand Prix!",
+            "jaText": "いざ、グランプリ制覇へ！",
+            "voiceFile": "ST22_C3_C.wav",
+            "videoClip": "ST06_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Chika",
+            "videoClip": "ST06_Shot5.mp4",
+            "voiceFile": "ST22_A4_L1.wav",
+            "text": "Thank you for trusting my calculations—and my heart—Renji.",
+            "jaText": "私の計算と、この想いを信じてくれてありがとうございます、蓮司。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST23",
+    "hostessId": "hos_07",
+    "headliner": "Kanae",
+    "slotIndex": 2,
+    "title": "Moonlit Park Bench",
+    "fallbackClip": "ST07_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot1.mp4",
+            "voiceFile": "ST23_A1_L1.wav",
+            "text": "Listen to the night wind through the leaves... Tonight I held my grandfather's violin again for the first time in a year.",
+            "jaText": "木々を抜ける夜風の音…今夜、一年ぶりに祖父のバイオリンを手に取ったんです。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST07_Shot1.mp4",
+            "voiceFile": "ST23_A1_L2.wav",
+            "text": "Did it still sing the way you remembered?",
+            "jaText": "昔と同じ、綺麗な音色が鳴ったか？"
+          },
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot2.mp4",
+            "voiceFile": "ST23_A1_L3.wav",
+            "text": "Even clearer. And the strange part? Playing it reminded me of our lounge—every guest, every laugh, every quiet toast we've shared.",
+            "jaText": "もっと澄んだ音でした。不思議なことに…弾いている間、お店の風景ばかり浮かんだんです。お客様の笑顔も、みんなで交わした乾杯も。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Because this club is part of your melody now—bring that soul to the floor.",
+            "replyText": "My soul in every conversation... Yes, I can feel the harmony.",
+            "jaText": "会話のひとつひとつに魂を込めて…美しい調和を感じますわ。",
+            "voiceFile": "ST23_C1_A.wav",
+            "videoClip": "ST07_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Play the room's tempo like a master soloist—command the spotlight.",
+            "replyText": "Calm, radiant, unforgettable—every eye on the melody.",
+            "jaText": "穏やかで、眩しくて、忘れられない一曲にいたしますわ。",
+            "voiceFile": "ST23_C1_B.wav",
+            "videoClip": "ST07_Shot3.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep your transitions seamless—zero dropped notes during the rush.",
+            "replyText": "Steady rhythm, effortless grace, zero missed signals.",
+            "jaText": "乱れないリズム、軽やかな所作…サインも完璧に拾います。",
+            "voiceFile": "ST23_C1_C.wav",
+            "videoClip": "ST07_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot4.mp4",
+            "voiceFile": "ST23_A2_L1.wav",
+            "text": "When we step into the final showdown, the crowd will be louder and tougher than anything we've faced.",
+            "jaText": "いよいよ最終決戦ですね。今までで一番騒がしく、手強いVIPたちが待ち構えているはずです。"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST07_Shot4.mp4",
+            "voiceFile": "ST23_A2_L2.wav",
+            "text": "Then we give them something none of Mizuno's clubs can buy: soul.",
+            "jaText": "なら水野の店には絶対に買えないものをぶつけるだけだ。心だよ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Turn Champagne Time into a grand finale they'll talk about for years!",
+            "replyText": "A standing ovation under the chandeliers—let's play it loud!",
+            "jaText": "シャンデリアの下でスタンディングオベーションを巻き起こしましょう！",
+            "voiceFile": "ST23_C2_A.wav",
+            "videoClip": "ST07_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Speak with quiet elegance—let the noisy VIPs lean in to hear you.",
+            "replyText": "Whispered grace always outshines shouting.",
+            "jaText": "静かな気品は、どんな大声よりも人の心を掴みますものね。",
+            "voiceFile": "ST23_C2_B.wav",
+            "videoClip": "ST07_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Anchor the late-shift booths with calm endurance.",
+            "replyText": "I'll hold the tempo steady until the final curtain.",
+            "jaText": "最後の幕が下りるまで、私がテンポを守り抜きます。",
+            "voiceFile": "ST23_C2_C.wav",
+            "videoClip": "ST07_Shot4.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot5.mp4",
+            "voiceFile": "ST23_A3_L1.wav",
+            "text": "The moon is right above us. Ready for our final movement, Manager?",
+            "jaText": "月が真上に昇りました。最終楽章の準備はよろしいですか、店長？"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Let's make Ginza listen.",
+            "replyText": "Every heart in Tokyo will hear our song.",
+            "jaText": "東京中の心に、私たちの旋律を響かせましょう。",
+            "voiceFile": "ST23_C3_A.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Keep that radiance shining bright.",
+            "replyText": "With all my heart, Manager.",
+            "jaText": "心を込めて、精一杯。",
+            "voiceFile": "ST23_C3_B.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Time for our encore!",
+            "replyText": "To a breathtaking finale!",
+            "jaText": "息を呑むようなフィナーレへ！",
+            "voiceFile": "ST23_C3_C.wav",
+            "videoClip": "ST07_Shot5.mp4",
+            "skillStat": "skill",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Kanae",
+            "videoClip": "ST07_Shot5.mp4",
+            "voiceFile": "ST23_A4_L1.wav",
+            "text": "After the Crown is ours, I'll play my nocturne on our own stage.",
+            "jaText": "王冠を獲ったら、私たちのステージで夜想曲を奏でますわね。"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  },
+  {
+    "episodeId": "ST24",
+    "hostessId": "hos_08",
+    "headliner": "Mirai",
+    "slotIndex": 2,
+    "title": "Backstage Styling Mirror",
+    "fallbackClip": "ST08_Shot1.mp4",
+    "acts": [
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot1.mp4",
+            "voiceFile": "ST24_A1_L1.wav",
+            "text": "Check out the final stitch on this jacket! My autumn magazine feature just dropped—and our club's name is printed right on the cover!",
+            "jaText": "見てよこのジャケットの最終仕上げ！秋の雑誌特集が発売されて、表紙にうちのお店の名前もバッチリ載ったんだよ！"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST08_Shot1.mp4",
+            "voiceFile": "ST24_A1_L2.wav",
+            "text": "From a six-tatami room to a Tokyo magazine cover. You earned every bit of it, Mirai.",
+            "jaText": "六畳一間から東京の雑誌の表紙か。全部お前が勝ち取ったんだな、未来。"
+          },
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot2.mp4",
+            "voiceFile": "ST24_A1_L3.wav",
+            "text": "Zero shortcuts, zero sellouts—and I owe half of it to the nights I learned how to read real people right here on your floor.",
+            "jaText": "近道も妥協もゼロ！しかも半分は、このお店のフロアで本当の人との向き合い方を学べたおかげだよ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Keep making every VIP table feel like a private runway premiere!",
+            "replyText": "VIP front-row energy all night! Watch the champagne fly!",
+            "jaText": "毎晩がVIP限定ランウェイ！シャンパン飛ぶように出るよ！",
+            "voiceFile": "ST24_C1_A.wav",
+            "videoClip": "ST08_Shot3.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Pair that bold style with genuine warmth—make them fans for life.",
+            "replyText": "Stylish AND sincere—nobody in Ginza has that combo!",
+            "jaText": "カッコよくて温かい…銀座で一番最強のコンボだね！",
+            "voiceFile": "ST24_C1_B.wav",
+            "videoClip": "ST08_Shot3.mp4",
+            "skillStat": "love",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Keep your pacing crisp—never let fashion rush beat flawless service.",
+            "replyText": "Sharp look, sharper service—zero flaws tonight!",
+            "jaText": "見た目も接客もキレキレでいくよ！ミスはゼロ！",
+            "voiceFile": "ST24_C1_C.wav",
+            "videoClip": "ST08_Shot3.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot4.mp4",
+            "voiceFile": "ST24_A2_L1.wav",
+            "text": "Alright, Boss—Ginza's final boss Mizuno thinks our lounge is just a passing trend. What do we show him?",
+            "jaText": "よーしボス！銀座のラスボス水野は、うちのことを一過性の流行りだと思ってるみたい。何を見せてやる？"
+          },
+          {
+            "speaker": "Renji",
+            "videoClip": "ST08_Shot4.mp4",
+            "voiceFile": "ST24_A2_L2.wav",
+            "text": "That we're the new standard for Tokyo nightlife.",
+            "jaText": "俺たちが東京の夜の新しいスタンダードだってことさ。"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Light up the floor in Fever—turn every booth into pure electricity!",
+            "replyText": "High-voltage Champagne Time! Let's blow the roof off!",
+            "jaText": "超高電圧のシャンパンタイム！屋根ごと吹き飛ばそうぜ！",
+            "voiceFile": "ST24_C2_A.wav",
+            "videoClip": "ST08_Shot4.mp4",
+            "skillStat": "party",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Out-banter his top VIPs until they switch sides on the spot.",
+            "replyText": "Watch his regulars ask for our business cards tonight!",
+            "jaText": "水野の常連ごと、うちの名刺ほしがる展開にしてやるよ！",
+            "voiceFile": "ST24_C2_B.wav",
+            "videoClip": "ST08_Shot4.mp4",
+            "skillStat": "talk",
+            "skillDelta": 2,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Stay cool under pressure—cleanest execution in the city.",
+            "replyText": "Ice-cold focus, blazing style. Let's roll!",
+            "jaText": "クールな頭脳と熱いスタイル！完璧だね！",
+            "voiceFile": "ST24_C2_C.wav",
+            "videoClip": "ST08_Shot4.mp4",
+            "skillStat": "skill",
+            "skillDelta": 2,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot5.mp4",
+            "voiceFile": "ST24_A3_L1.wav",
+            "text": "Lights, mirror, final check—looking like a million-yen Headliner!",
+            "jaText": "照明よし、鏡よし、最終チェック完了！一晩で百万稼ぐヘッドライナーの完成っ！"
+          }
+        ],
+        "choiceOptions": [
+          {
+            "option": "A",
+            "promptText": "Go steal the entire city, Mirai.",
+            "replyText": "Watch me shine, Cabaret King!",
+            "jaText": "一番星になってみせるよ、キャバクラ王！",
+            "voiceFile": "ST24_C3_A.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "party",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "B",
+            "promptText": "Never stop creating—on the floor or on the runway.",
+            "replyText": "Both worlds are ours from tonight on!",
+            "jaText": "今夜から、どっちの世界も私たちが主役だね！",
+            "voiceFile": "ST24_C3_B.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "talk",
+            "skillDelta": 3,
+            "xpReward": 30
+          },
+          {
+            "option": "C",
+            "promptText": "Let's win the Grand Prix!",
+            "replyText": "Cabaret King forever—let's go!!",
+            "jaText": "キャバクラ王は永遠に不滅！いくよーっ！！",
+            "voiceFile": "ST24_C3_C.wav",
+            "videoClip": "ST08_Shot5.mp4",
+            "skillStat": "love",
+            "skillDelta": 3,
+            "xpReward": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "Mirai",
+            "videoClip": "ST08_Shot5.mp4",
+            "voiceFile": "ST24_A4_L1.wav",
+            "text": "After tonight, the whole city's gonna wear our name, Renji!",
+            "jaText": "今夜が終わったら、東京中が私たちの名前を口にするよ、蓮司！"
+          }
+        ],
+        "choiceOptions": []
+      }
+    ]
+  }
+]

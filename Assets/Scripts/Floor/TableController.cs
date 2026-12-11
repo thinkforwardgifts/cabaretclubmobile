@@ -35,6 +35,7 @@ namespace CabaretClub.Floor
         public HostessData assignedHostess;
         [NonSerialized] public HandSignalType? activeSignal;
         [NonSerialized] public InventoryItem activeDrinkOrder;
+        [NonSerialized] public string servedBarItemId;
         public bool isRowdyEvent = false;
 
         public const float UniformSessionDuration = 45f;
@@ -91,7 +92,9 @@ namespace CabaretClub.Floor
 
             float looksScore = hostess.GetEffectiveLookAppeal(customer.preferredTrait);
             float svcScore   = hostess.GetEffectiveServiceStat(customer.preferredService);
-            float baseMatch  = (0.50f * svcScore) + (0.50f * looksScore);
+            // Scale Lv.1..30 service stats (14..44 at Lv.1, up to 100 at Lv.30) onto 0..100 compatibility scale
+            float scaledSvc  = Mathf.Min(100f, svcScore * 1.45f + 16f);
+            float baseMatch  = (0.50f * scaledSvc) + (0.50f * looksScore);
 
             float reqBonus = (!string.IsNullOrEmpty(customer.requestedHostessId) && customer.requestedHostessId == hostess.id) ? 35f : 0f;
             float hpRatio  = hostess.maxStamina > 0f ? hostess.currentStamina / hostess.maxStamina : 1f;
@@ -99,21 +102,20 @@ namespace CabaretClub.Floor
 
             float finalScore = Mathf.Clamp((baseMatch + reqBonus) * hpFactor, 0f, 100f);
 
-            // Enforce the 1-Good / 2-Mediocre / 1-Bad specialization rule (unless personally requested):
-            // Hitting a hostess's Bad stat (< 38) visibly hurts compatibility unless fixed by Outfits or Leveling!
+            // Enforce specialization rule (unless personally requested):
+            // Bad look (<38) or bad service (<20 at Lv.1 scale) caps compatibility unless compensated by stronger half!
             if (reqBonus <= 0f)
             {
                 bool badLook = looksScore < 38f;
-                bool badSvc  = svcScore < 38f;
+                bool badSvc  = svcScore < 20f;
                 if (badLook && badSvc)
                 {
                     finalScore = Mathf.Min(finalScore, 28f); // Double weakness -> severe Cross ✕
                 }
                 else if (badLook || badSvc)
                 {
-                    float strongerHalf = Mathf.Max(looksScore, svcScore);
-                    // Mediocre + Bad (< 74 on the stronger half) -> Cross ✕; Good + Bad -> capped at Triangle △
-                    finalScore = Mathf.Min(finalScore, strongerHalf >= 74f ? 56f : 39f);
+                    float strongerHalf = Mathf.Max(looksScore, scaledSvc);
+                    finalScore = Mathf.Min(finalScore, strongerHalf >= 65f ? 58f : 40f);
                 }
             }
             return finalScore;
@@ -124,6 +126,7 @@ namespace CabaretClub.Floor
             currentCustomer = customer;
             assignedHostess = null;
             activeSignal = null;
+            servedBarItemId = null;
             isRowdyEvent = false;
             customerMood = 68f;
             troubleMeter = 0f;
@@ -131,9 +134,15 @@ namespace CabaretClub.Floor
             sessionTimer = 0f;
             // Uniform session duration across all guests ("the moon running down")
             sessionDuration = UniformSessionDuration;
-            // Exactly 1 Help hand signal per base session, firing at a variable time within the session!
-            signalsRemainingInSegment = 1;
-            requestCooldown = UnityEngine.Random.Range(10f, 30f);
+            // Base 1 Help hand signal per session; Lv.6+ VIP/MegaRich guests can trigger Double-Signal Rush (2 signals)!
+            var gmSeat = GetGameManager();
+            int regIdx = gmSeat != null ? gmSeat.GetActiveRegionIndex() : 0;
+            bool isVipGuest = customer != null && (customer.tier == CustomerTier.VIP || customer.tier == CustomerTier.MegaRich);
+            bool bossDouble = gmSeat != null && gmSeat.activeRivalGimmick != null && (gmSeat.activeRivalGimmick.leagueId == "r4" || gmSeat.activeRivalGimmick.leagueId == "r8");
+            float doubleChance = bossDouble ? 1.0f : (regIdx >= 7 ? 0.55f : regIdx >= 5 ? 0.35f : 0f);
+            bool doubleRush = isVipGuest && doubleChance > 0f && UnityEngine.Random.value < doubleChance;
+            signalsRemainingInSegment = doubleRush ? 2 : 1;
+            requestCooldown = doubleRush ? UnityEngine.Random.Range(7f, 15f) : UnityEngine.Random.Range(10f, 30f);
             currentMatchScore = 65f;
             extensionsUsed = 0;
             isGuestWalkingIn = true;
@@ -175,6 +184,14 @@ namespace CabaretClub.Floor
                 OnHostessSwapped?.Invoke(this);
             else if (wasWaiting)
                 GetGameManager()?.RecordGuestCoverCharge(currentCustomer);
+
+            // Phase 4A: Non-blocking Great Match Headliner 1-liner
+            if (currentMatchScore >= 76f)
+            {
+                var gm = GetGameManager();
+                gm?.TriggerHostessOneLiner(hostess, MidGameHooksCatalog.GetGreatMatchLine(hostess.id), true);
+            }
+
             OnTableNeedsAttentionChanged?.Invoke(this);
             return true;
         }
@@ -187,6 +204,7 @@ namespace CabaretClub.Floor
             if (assignedHostess == null) return;
             assignedHostess = null;
             activeSignal = null;
+            servedBarItemId = null;
             isRowdyEvent = false;
             if (currentCustomer != null)
             {
@@ -228,8 +246,7 @@ namespace CabaretClub.Floor
             }
             else if (choiceIndex == 2) // Protect girl (boosts hostess morale/HP, guest leaves)
             {
-                if (assignedHostess != null)
-                    assignedHostess.currentStamina = Mathf.Min(assignedHostess.maxStamina, assignedHostess.currentStamina + 18f);
+                // Protect Girl shields the hostess from taking HP damage (no free heal, matching Yakuza)
                 ClearTable();
             }
             else // 3 = Send guest home (clean security escort)
@@ -247,9 +264,14 @@ namespace CabaretClub.Floor
             if (served && activeDrinkOrder.stock > 0)
             {
                 activeDrinkOrder.stock--;
-                customerMood = Mathf.Min(100f, customerMood + 24f);
+                servedBarItemId = activeDrinkOrder.id;
+                float moodGain = activeDrinkOrder.id == "cuban" ? 28f : (activeDrinkOrder.id == "clove" || activeDrinkOrder.id == "wine") ? 26f : 24f;
+                customerMood = Mathf.Min(100f, customerMood + moodGain);
+                if (activeDrinkOrder.id == "cuban" || activeDrinkOrder.id == "clove")
+                    patienceRemaining += activeDrinkOrder.id == "cuban" ? 6f : 5f;
+                int bonusTip = activeDrinkOrder.id == "wine" ? 3000 : activeDrinkOrder.id == "sake" ? 2000 : 0;
                 GetGameManager()?.RecordFoodBevWholesaleCost(activeDrinkOrder.unitCost);
-                OnTablePayout?.Invoke(this, activeDrinkOrder.sellPrice);
+                OnTablePayout?.Invoke(this, activeDrinkOrder.sellPrice + bonusTip);
             }
             else
             {
@@ -340,8 +362,6 @@ namespace CabaretClub.Floor
             if (isCorrect)
             {
                 troubleMeter = Mathf.Max(0f, troubleMeter - 30f);
-                if (assignedHostess != null)
-                    assignedHostess.currentStamina = Mathf.Min(assignedHostess.maxStamina, assignedHostess.currentStamina + 2f);
                 // Authentic Classic Cabaret "Got a bonus order!" cash payout scaled by customer tier & league economy
                 float ecoScale = GetGameManager()?.GetEconomyScale() ?? 0.068f;
                 int bonusOrder = GetBonusOrderPayout(currentCustomer, ecoScale);
@@ -353,6 +373,7 @@ namespace CabaretClub.Floor
                 // Wrong hand signal builds Trouble scaled by occupation risk and triggers Red X feedback!
                 float risk = currentCustomer != null ? currentCustomer.troubleMultiplier : 1.0f;
                 troubleMeter = Mathf.Min(100f, troubleMeter + 18f * risk);
+                GetGameManager()?.ResetHandSignalStreak();
                 OnHandSignalWrong?.Invoke(this);
             }
             isPopupOpen = false;
@@ -376,7 +397,9 @@ namespace CabaretClub.Floor
             {
                 // Do not penalize patience while guest is still walking in from the Grand Entrance doorway!
                 if (isGuestWalkingIn) return;
-                patienceRemaining -= deltaTime * decayMult;
+                var gmPat = GetGameManager();
+                float patMult = (gmPat != null && gmPat.activeRivalGimmick != null) ? gmPat.activeRivalGimmick.patienceDrainMult : 1f;
+                patienceRemaining -= deltaTime * decayMult * patMult;
                 if (patienceRemaining <= 10f)
                     customerMood = Mathf.Max(20f, customerMood - deltaTime * 2.2f);
                 if (patienceRemaining <= 0f)
@@ -409,8 +432,9 @@ namespace CabaretClub.Floor
                     else
                     {
                         // Flat working drain (~0.18 HP/s) regardless of match or customer tier:
-                        // 1 full 3-min shift -> Fresh (~68%+), 2 full shifts -> Regular Tired (~35–46%), 3+ -> Exhausted (<25%).
-                        assignedHostess.currentStamina = Mathf.Max(0f, assignedHostess.currentStamina - deltaTime * 0.18f * stamMult);
+                        // Yakuza-paced stamina drain: ~45 HP over a full 3-min shift (~55% left), 2 shifts -> Tired, 3+ -> Exhausted.
+                        float bondStam = MidGameHooksCatalog.GetHostessBondStaminaMult(assignedHostess);
+                        assignedHostess.currentStamina = Mathf.Max(0f, assignedHostess.currentStamina - deltaTime * 0.25f * stamMult * bondStam);
                     }
                 }
 
@@ -471,7 +495,10 @@ namespace CabaretClub.Floor
                             else if (currentMatchScore >= 42f)
                                 moodRate = 0.12f * hpEff;
                             else
-                                moodRate = -0.85f * decayMult;
+                            {
+                                float criticMismatch = (currentCustomer != null && currentCustomer.isGoldenCritic) ? 1.45f : 1f;
+                                moodRate = -0.85f * decayMult * criticMismatch;
+                            }
 
                             customerMood = Mathf.Clamp(customerMood + deltaTime * moodRate, 0f, 100f);
                         }
@@ -482,9 +509,12 @@ namespace CabaretClub.Floor
                         GetGameManager()?.RecordHostessWorkTime(assignedHostess.id, deltaTime);
 
                     // Help Hand Signal: ONLY once per base session (and 1 if extended), varying on time!
-                    if (signalsRemainingInSegment > 0 && sessionTimer <= (sessionDuration - 7f))
+                    var gmTick = GetGameManager();
+                    if (!(gmTick != null && gmTick.tutorialSuppressAutoEvents) && signalsRemainingInSegment > 0 && sessionTimer <= (sessionDuration - 7f))
                     {
-                        requestCooldown -= deltaTime;
+                        float freqScale = (gmTick != null && gmTick.activeRivalGimmick != null && gmTick.activeRivalGimmick.requestFreqMult > 0f)
+                            ? (1f / gmTick.activeRivalGimmick.requestFreqMult) : 1f;
+                        requestCooldown -= deltaTime * freqScale;
                         if (requestCooldown <= 0f)
                         {
                             TriggerRandomHandSignal();
@@ -507,7 +537,9 @@ namespace CabaretClub.Floor
                             signalTimeRemaining -= deltaTime;
                             if (signalTimeRemaining <= 0f)
                             {
-                                float risk = currentCustomer != null ? currentCustomer.troubleMultiplier : 1.0f;
+                                var gmRisk = GetGameManager();
+                                float risk = (currentCustomer != null ? currentCustomer.troubleMultiplier : 1.0f)
+                                    * (gmRisk != null && gmRisk.activeRivalGimmick != null ? gmRisk.activeRivalGimmick.troubleRateMult : 1.0f);
                                 activeSignal = null;
                                 customerMood = Mathf.Max(0f, customerMood - 15f);
                                 troubleMeter += 34f * risk;
@@ -594,8 +626,21 @@ namespace CabaretClub.Floor
             float nomMult = (assignedHostess != null && currentCustomer.requestedHostessId == assignedHostess.id) ? 2.0f : 1f;
             bool isRevenueAce = assignedHostess != null && (assignedHostess.id == "h2" || assignedHostess.id == "h4" || assignedHostess.id == "hos_02" || assignedHostess.id == "hos_04");
             float perkMult = isRevenueAce ? 1.15f : 1f;
-            float ecoScale = GetGameManager()?.GetEconomyScale() ?? 0.068f;
-            return Mathf.Max(500, Mathf.RoundToInt(currentCustomer.baseSpendPerMinute * moodMultiplier * svcMult * lookMult * pendingFeverMult * pendingDecorMult * nomMult * perkMult * ecoScale));
+            var gm = GetGameManager();
+            var prog = gm != null ? gm.progression : null;
+            bool isHighRoller = currentCustomer.tier == CustomerTier.Wealthy || currentCustomer.tier == CustomerTier.MegaRich || currentCustomer.tier == CustomerTier.VIP;
+            float vipThemeMult = isHighRoller ? ClubDecorCatalog.GetVipTipMult(prog) : 1f;
+            float bondMult = MidGameHooksCatalog.GetHostessBondSpendMult(assignedHostess)
+                           * (isHighRoller ? MidGameHooksCatalog.GetHostessBondVipTipMult(assignedHostess) : 1f);
+            float rivalMatchMult = 1f;
+            if (gm != null && gm.activeRivalGimmick != null)
+            {
+                if (currentMatchScore >= 72f) rivalMatchMult = gm.activeRivalGimmick.greatMatchSpendMult;
+                else if (currentMatchScore < 45f) rivalMatchMult = gm.activeRivalGimmick.mismatchSpendMult;
+            }
+            float criticMult = (currentCustomer.isGoldenCritic && currentMatchScore >= 72f) ? 2.5f : 1f;
+            float ecoScale = gm?.GetEconomyScale() ?? 0.068f;
+            return Mathf.Max(500, Mathf.RoundToInt(currentCustomer.baseSpendPerMinute * moodMultiplier * svcMult * lookMult * pendingFeverMult * pendingDecorMult * nomMult * perkMult * vipThemeMult * bondMult * rivalMatchMult * criticMult * ecoScale));
         }
 
         /// <summary>
@@ -637,7 +682,7 @@ namespace CabaretClub.Floor
         private ClubGameManager GetGameManager()
         {
             if (cachedGameManager == null)
-                cachedGameManager = FindAnyObjectByType<ClubGameManager>();
+                cachedGameManager = ClubSceneServices.Get<ClubGameManager>();
             return cachedGameManager;
         }
 
@@ -649,9 +694,47 @@ namespace CabaretClub.Floor
             // Allow net negative if gift cost exceeds this table's bill so gifts always deduct full Yen cost
             int grossBill = Mathf.RoundToInt(EstimateCurrentBill() * bonusMult);
             int payout = grossBill - flatFeeDeduction;
-            GetGameManager()?.RecordCheckoutBreakdown(grossBill, flatFeeDeduction, deductionCategory);
+            var gm = GetGameManager();
+            if (currentCustomer != null && currentCustomer.isGoldenCritic && gm != null)
+            {
+                if (currentMatchScore >= 72f)
+                {
+                    gm.AddCheckoutFans(250);
+                    gm.lastShiftGoldenCriticHeadline = "★ GOLDEN CRITIC RAVE REVIEW! +250 Club Fans & 2.5x Tip!";
+                    gm.LogClubEvent("<color=#FFD766><b>★ GOLDEN CRITIC RAVE REVIEW!</b> \"Exquisite pairing—true Ginza excellence!\" (+250 Fans, 2.5× Tip)</color>");
+                    gm.PlayHookVoiceClip("Audio/Voices/VIP_GoldenCritic_Praise");
+                    CabaretClub.UI.MidGameHooksOverlayUI.Instance?.ShowGoldenCriticBanner(
+                        "★ GOLDEN CRITIC RAVE REVIEW · +250 FANS & 2.5× TIP ★",
+                        "Exquisite pairing—true Ginza excellence! You've earned my highest praise.",
+                        4.2f);
+                }
+                else
+                {
+                    gm.lastShiftGoldenCriticHeadline = "★ Golden Critic visited (Mixed review — match his preferred style for 2.5x!)";
+                    gm.LogClubEvent("<color=#FFAA66><b>Golden Critic:</b> \"Passable... though I expected sharper matching for Ginza.\"</color>");
+                }
+            }
+            gm?.RecordCheckoutBreakdown(grossBill, flatFeeDeduction, deductionCategory);
             OnTablePayout?.Invoke(this, payout);
             ClearTable();
+        }
+
+        public void ForceReadyForCheckout()
+        {
+            if (currentState != TableState.ActiveService) return;
+            sessionTimer = sessionDuration;
+            pendingFeverMult = isInFever ? 1.5f : 1.0f;
+            pendingDecorMult = 1.0f;
+            currentState = TableState.ReadyToCheckout;
+            OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        public void TriggerPresetHandSignal(HandSignalType signal)
+        {
+            activeSignal = signal;
+            signalTimeRemaining = 90f;
+            currentState = TableState.NeedsAttention;
+            OnTableNeedsAttentionChanged?.Invoke(this);
         }
 
         private void TriggerRandomHandSignal()
@@ -660,7 +743,15 @@ namespace CabaretClub.Floor
             signalsRemainingInSegment--;
             int count = Enum.GetValues(typeof(HandSignalType)).Length;
             activeSignal = (HandSignalType)UnityEngine.Random.Range(0, count);
-            signalTimeRemaining = HelpSignalWindowSeconds;
+
+            // Tighter response window in Platinum/Diamond/Legend districts (Lv.7-10)
+            var gmSig = GetGameManager();
+            int regIdx = gmSig != null ? gmSig.GetActiveRegionIndex() : 0;
+            float winSec = regIdx >= 8 ? 7.5f : regIdx >= 6 ? 8.5f : HelpSignalWindowSeconds;
+            if (gmSig != null && gmSig.activeRivalGimmick != null && gmSig.activeRivalGimmick.leagueId == "r8")
+                winSec = Mathf.Max(6.5f, winSec - 1.0f);
+            signalTimeRemaining = winSec;
+
             currentState = TableState.NeedsAttention;
             OnTableNeedsAttentionChanged?.Invoke(this);
         }
@@ -680,6 +771,20 @@ namespace CabaretClub.Floor
 
         private void LeaveUnhappy()
         {
+            if (currentCustomer != null && currentCustomer.isGoldenCritic)
+            {
+                var gm = GetGameManager();
+                if (gm != null)
+                {
+                    gm.lastShiftGoldenCriticHeadline = "★ Golden Critic walked out unimpressed!";
+                    gm.LogClubEvent("<color=#FF6677><b>Golden Critic:</b> \"Disappointing. Not quite Ginza standard...\"</color>");
+                    gm.PlayHookVoiceClip("Audio/Voices/VIP_GoldenCritic_Leave");
+                    CabaretClub.UI.MidGameHooksOverlayUI.Instance?.ShowGoldenCriticBanner(
+                        "★ THE GOLDEN CRITIC WALKED OUT ★",
+                        "Disappointing. Not quite Ginza standard... I expected sharper pairing.",
+                        3.8f);
+                }
+            }
             OnGuestWalkedOutUnhappy?.Invoke(this);
             OnTablePayout?.Invoke(this, 0);
             ClearTable();
@@ -697,6 +802,7 @@ namespace CabaretClub.Floor
             currentCustomer = null;
             assignedHostess = null;
             activeSignal = null;
+            servedBarItemId = null;
             signalTimeRemaining = 0f;
             signalsRemainingInSegment = 0;
             troubleMeter = 0f;

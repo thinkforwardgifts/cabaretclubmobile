@@ -46,7 +46,7 @@ namespace CabaretClub.UI
                     gameManager.isShiftRunning = false;
                     gameManager.isClosingShift = false;
                     gameManager.activeRival = null;
-                    FindAnyObjectByType<ClubOfficeScreen>(FindObjectsInactive.Include)?.ShowOffice();
+                    ClubSceneServices.Get<ClubOfficeScreen>(true)?.ShowOffice();
                 });
 
             if (volumeSlider != null && musicManager != null)
@@ -68,7 +68,7 @@ namespace CabaretClub.UI
 
         public static void OpenOrToggle()
         {
-            var existing = FindAnyObjectByType<PauseMenuUI>(FindObjectsInactive.Include);
+            var existing = ClubSceneServices.Get<PauseMenuUI>(true);
             if (existing != null && existing.panelRoot != null)
             {
                 existing.TogglePause();
@@ -98,8 +98,8 @@ namespace CabaretClub.UI
             IsPaused = true;
             Time.timeScale = 0f;
 
-            var gm = gameManager != null ? gameManager : FindAnyObjectByType<ClubGameManager>();
-            var mm = musicManager != null ? musicManager : FindAnyObjectByType<MusicManager>();
+            var gm = gameManager != null ? gameManager : ClubSceneServices.Get<ClubGameManager>();
+            var mm = musicManager != null ? musicManager : ClubSceneServices.Get<MusicManager>();
 
             var canvasGo = new GameObject("PauseModalCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             _runtimeCanvas = canvasGo;
@@ -164,7 +164,7 @@ namespace CabaretClub.UI
                     gm.isClosingShift = false;
                     gm.activeRival = null;
                 }
-                FindAnyObjectByType<ClubOfficeScreen>(FindObjectsInactive.Include)?.ShowOffice();
+                ClubSceneServices.Get<ClubOfficeScreen>(true)?.ShowOffice();
             });
 
             CabaretUITheme.ApplyToHierarchy(canvasGo.transform);

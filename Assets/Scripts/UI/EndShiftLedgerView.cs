@@ -37,6 +37,9 @@ namespace CabaretClub.UI
         private TMP_Text rivalBonusValText;
         private TMP_Text rivalStampText;
         private Image rivalStampBg;
+        private Button rivalAdDiamondBtn;
+        private TMP_Text rivalAdDiamondBtnText;
+        private bool rivalAdDiamondsClaimed = false;
 
         private TMP_Text guestsValText;
         private TMP_Text coverValText;
@@ -83,6 +86,7 @@ namespace CabaretClub.UI
             cachedProg = prog;
             currentPage = 0;
             selectedHostessIdx = 0;
+            rivalAdDiamondsClaimed = false;
 
             if (modalRoot != null)
             {
@@ -121,6 +125,8 @@ namespace CabaretClub.UI
         private void BuildLayout()
         {
             if (modalRoot == null) return;
+            if (modalRoot.GetComponent<PanelSpringReveal>() == null)
+                modalRoot.AddComponent<PanelSpringReveal>();
 
             // Hide legacy default placeholder children (keep DoubleAdBtn & CloseSummary active and restyled)
             for (int i = 0; i < modalRoot.transform.childCount; i++)
@@ -195,10 +201,21 @@ namespace CabaretClub.UI
             rivalBonusValText = MakeText(rivalCard.transform, "BonusVal", "", 18, new Color(1f, 0.86f, 0.40f),
                 new Vector2(0.08f, 0.34f), new Vector2(0.92f, 0.46f), TextAlignmentOptions.Center, FontStyles.Normal);
 
-            rivalStampBg = MakeImage("RivalStamp", rivalCard.transform, new Vector2(0.14f, 0.10f), new Vector2(0.86f, 0.26f),
+            rivalStampBg = MakeImage("RivalStamp", rivalCard.transform, new Vector2(0.14f, 0.04f), new Vector2(0.86f, 0.17f),
                 new Color(0.18f, 0.56f, 0.30f, 0.92f), "UI/Studio_SelectedRow").GetComponent<Image>();
-            rivalStampText = MakeText(rivalStampBg.transform, "StampTxt", "VICTORY", 26, new Color(1f, 0.94f, 0.55f),
+            rivalStampText = MakeText(rivalStampBg.transform, "StampTxt", "VICTORY", 24, new Color(1f, 0.94f, 0.55f),
                 Vector2.zero, Vector2.one, TextAlignmentOptions.Center, FontStyles.Bold);
+
+            var adDiaObj = MakeImage("RivalAdDiamondBtn", rivalCard.transform, new Vector2(0.14f, 0.19f), new Vector2(0.86f, 0.31f),
+                new Color(0.10f, 0.38f, 0.56f, 0.96f), "UI/Studio_SelectedRow");
+            rivalAdDiamondBtn = adDiaObj.AddComponent<Button>();
+            var adDiaOutline = adDiaObj.AddComponent<Outline>();
+            adDiaOutline.effectColor = new Color(0.45f, 0.90f, 1.00f, 0.85f);
+            rivalAdDiamondBtnText = MakeText(adDiaObj.transform, "Lbl", "▶ WATCH AD: CLAIM +25 ◆", 18, new Color(0.85f, 0.97f, 1f),
+                Vector2.zero, Vector2.one, TextAlignmentOptions.Center, FontStyles.Bold);
+            rivalAdDiamondBtn.onClick.AddListener(OnRivalWatchAdDiamondsClicked);
+            adDiaObj.SetActive(false);
+
             rivalCardGo.SetActive(false);
 
             footerSummaryText = MakeText(pageLedger.transform, "FooterSummary", "", 18, new Color(0.96f, 0.92f, 0.86f),
@@ -213,18 +230,27 @@ namespace CabaretClub.UI
             // =========================================================================
             pageStable = MakeRect("Page_Stable", rootContainer.transform, new Vector2(0.03f, 0.14f), new Vector2(0.97f, 0.885f));
 
-            // Left: Cast Sales & Level-Up Ranking List
+            // Left: Cast Sales & Level-Up Ranking List (Ginza Art-Deco velvet + champagne-gold frame)
+            var velvetSp = CabaretMenuChrome.LoadMakeoverSprite("Makeover_VelvetArgyle");
             var castPanel = MakeImage("CastRankingCard", pageStable.transform, new Vector2(0.00f, 0.02f), new Vector2(0.485f, 0.98f),
-                new Color(0.24f, 0.04f, 0.17f, 0.97f), "UI/Studio_HairlineBox");
+                Color.white, null);
+            var castPanelImg = castPanel.GetComponent<Image>();
+            if (velvetSp != null) { castPanelImg.sprite = velvetSp; castPanelImg.color = new Color(1f, 1f, 1f, 0.97f); }
+            else castPanelImg.color = new Color(0.24f, 0.04f, 0.17f, 0.97f);
+            CabaretMenuChrome.AddMakeoverGoldFrameOverlay(castPanel.GetComponent<RectTransform>());
             var castPill = MakeImage("CastPill", castPanel.transform, new Vector2(0.05f, 0.885f), new Vector2(0.95f, 0.965f),
                 new Color(0.56f, 0.08f, 0.30f, 0.98f), "UI/Studio_SelectedRow");
             MakeText(castPill.transform, "CastTitle", "Cast Results & Level-Up", 20, Color.white,
                 Vector2.zero, Vector2.one, TextAlignmentOptions.Center, FontStyles.Bold);
             castListContent = MakeRect("CastListArea", castPanel.transform, new Vector2(0.035f, 0.03f), new Vector2(0.965f, 0.865f)).GetComponent<RectTransform>();
 
-            // Right: Selected Hostess Profile & Stat Growth Bars
+            // Right: Selected Hostess Profile & Stat Growth Bars (Ginza Art-Deco velvet + champagne-gold frame)
             var profPanel = MakeImage("HostessProfileCard", pageStable.transform, new Vector2(0.505f, 0.02f), new Vector2(1.00f, 0.98f),
-                new Color(0.20f, 0.04f, 0.15f, 0.97f), "UI/Studio_HairlineBox");
+                Color.white, null);
+            var profPanelImg = profPanel.GetComponent<Image>();
+            if (velvetSp != null) { profPanelImg.sprite = velvetSp; profPanelImg.color = new Color(1f, 1f, 1f, 0.97f); }
+            else profPanelImg.color = new Color(0.20f, 0.04f, 0.15f, 0.97f);
+            CabaretMenuChrome.AddMakeoverGoldFrameOverlay(profPanel.GetComponent<RectTransform>());
             profTierBadge = MakeText(profPanel.transform, "TierBadge", "CABARET CAST PROFILE", 16, new Color(1f, 0.86f, 0.42f),
                 new Vector2(0.05f, 0.89f), new Vector2(0.95f, 0.965f), TextAlignmentOptions.Center, FontStyles.Bold);
 
@@ -250,47 +276,77 @@ namespace CabaretClub.UI
             profXpFill = xpFillGo.GetComponent<Image>();
             profXpFill.type = Image.Type.Simple;
 
-            // 5 Colored Ability Progress Bars matching Classic Cabaret
+            // 5 Unified Neon Ability Bars (borderless neon strip starting under label + ledger underline)
             string[] statLabels = { "HP", "BANTER", "ENERGY", "ROMANCE", "SERVICE" };
             Color[] statColors = {
-                new Color(0.92f, 0.32f, 0.66f),
-                new Color(0.28f, 0.76f, 0.96f),
-                new Color(0.96f, 0.68f, 0.22f),
-                new Color(0.94f, 0.34f, 0.42f),
-                new Color(0.32f, 0.86f, 0.48f)
+                new Color(1.00f, 0.58f, 0.14f),
+                new Color(0.18f, 0.86f, 1.00f),
+                new Color(1.00f, 0.92f, 0.20f),
+                new Color(0.84f, 0.34f, 1.00f),
+                new Color(0.26f, 0.94f, 0.42f)
             };
+            var glowSp = CabaretMenuChrome.LoadMakeoverSprite("Makeover_NeonBarGlow");
+            var ruleCol = new Color(1f, 0.78f, 0.88f, 0.65f);
             profStatBars.Clear();
             for (int si = 0; si < statLabels.Length; si++)
             {
                 float yTop = 0.515f - si * 0.068f;
                 float yBot = yTop - 0.056f;
-                MakeText(profPanel.transform, $"Lbl_{statLabels[si]}", statLabels[si], 15, statColors[si],
-                    new Vector2(0.06f, yBot), new Vector2(0.21f, yTop), TextAlignmentOptions.Left, FontStyles.Bold);
 
-                var track = MakeImage($"Track_{statLabels[si]}", profPanel.transform, new Vector2(0.22f, yBot + 0.015f), new Vector2(0.73f, yTop - 0.015f),
-                    new Color(0.09f, 0.05f, 0.11f, 0.95f), "UI/Studio_GaugeTrack");
-                var fillGo = MakeImage($"Fill_{statLabels[si]}", track.transform, Vector2.zero, new Vector2(0.5f, 1f),
-                    statColors[si], "UI/Studio_GaugeFill");
+                // Borderless neon track starting all the way on the left directly under the label
+                var track = MakeRect($"Track_{statLabels[si]}", profPanel.transform, new Vector2(0.06f, yBot + 0.004f), new Vector2(0.80f, yBot + 0.020f));
+                var fillGo = MakeImage($"Fill_{statLabels[si]}", track.transform, Vector2.zero, new Vector2(0.5f, 1f), statColors[si], null);
                 var fillImg = fillGo.GetComponent<Image>();
+                if (glowSp != null) fillImg.sprite = glowSp;
                 fillImg.type = Image.Type.Simple;
+                MakeImage($"Core_{statLabels[si]}", fillGo.transform, new Vector2(0f, 0.36f), new Vector2(1f, 0.66f), new Color(1f, 1f, 1f, 0.42f), null);
+
+                // Bold glowing label on top of the left end of the bar (+ 128x128 Stat icon for Talk..Skill)
+                float lblX0 = 0.06f;
+                if (si >= 1 && si <= 4)
+                {
+                    var statSp = CabaretIconCatalog.GetStatIcon((ServiceStat)(si - 1));
+                    if (statSp != null)
+                    {
+                        var icGo = MakeImage($"Icon_{statLabels[si]}", profPanel.transform,
+                            new Vector2(0.055f, yBot + 0.016f), new Vector2(0.115f, yTop), Color.white, null);
+                        var icImg = icGo.GetComponent<Image>();
+                        icImg.sprite = statSp;
+                        icImg.preserveAspect = true;
+                        lblX0 = 0.125f;
+                    }
+                }
+                var lblTxt = MakeText(profPanel.transform, $"Lbl_{statLabels[si]}", statLabels[si], 15, Color.Lerp(statColors[si], Color.white, 0.28f),
+                    new Vector2(lblX0, yBot + 0.010f), new Vector2(0.44f, yTop), TextAlignmentOptions.Left, FontStyles.Bold);
+                lblTxt.font = CabaretUITheme.FlareStatFont;
 
                 var valTxt = MakeText(profPanel.transform, $"Val_{statLabels[si]}", "0", 16, Color.white,
-                    new Vector2(0.75f, yBot), new Vector2(0.95f, yTop), TextAlignmentOptions.Right, FontStyles.Bold);
+                    new Vector2(0.75f, yBot + 0.008f), new Vector2(0.94f, yTop), TextAlignmentOptions.Right, FontStyles.Bold);
                 profStatBars.Add((fillImg, valTxt));
+
+                // Signature ledger underline + right-end upward L-tick
+                MakeImage($"Rule_{statLabels[si]}", profPanel.transform, new Vector2(0.06f, yBot + 0.001f), new Vector2(0.95f, yBot + 0.003f), ruleCol, null);
+                MakeImage($"Tick_{statLabels[si]}", profPanel.transform, new Vector2(0.947f, yBot + 0.002f), new Vector2(0.95f, yBot + 0.015f), ruleCol, null);
             }
 
-            // Look Appeal Badges at Bottom of Profile Card
-            MakeText(profPanel.transform, "LookHeader", "LOOKS", 14, new Color(1f, 0.84f, 0.94f),
-                new Vector2(0.06f, 0.115f), new Vector2(0.94f, 0.17f), TextAlignmentOptions.Center, FontStyles.Bold);
+            // Borderless 4-Column Looks Table at Bottom of Profile Card
+            MakeText(profPanel.transform, "LookHeader", "Looks", 15, new Color(1f, 0.94f, 0.97f),
+                new Vector2(0.06f, 0.130f), new Vector2(0.94f, 0.172f), TextAlignmentOptions.Left, FontStyles.Bold);
+            MakeImage("LooksTopRule", profPanel.transform, new Vector2(0.06f, 0.125f), new Vector2(0.95f, 0.128f), new Color(1f, 0.92f, 0.96f, 0.85f), null);
+            MakeImage("LooksMidRule", profPanel.transform, new Vector2(0.06f, 0.072f), new Vector2(0.95f, 0.074f), new Color(1f, 0.78f, 0.88f, 0.55f), null);
+            MakeImage("LooksBotRule", profPanel.transform, new Vector2(0.06f, 0.015f), new Vector2(0.95f, 0.018f), new Color(1f, 0.92f, 0.96f, 0.85f), null);
             string[] lookNames = { "Bold", "Elegant", "Sweet", "Playful" };
             profLookRanks.Clear();
             for (int li = 0; li < 4; li++)
             {
-                float x0 = 0.06f + li * 0.225f;
-                MakeText(profPanel.transform, $"LookLbl_{li}", lookNames[li], 14, new Color(0.86f, 0.84f, 0.90f),
-                    new Vector2(x0, 0.07f), new Vector2(x0 + 0.205f, 0.12f), TextAlignmentOptions.Center, FontStyles.Normal);
-                var rankTxt = MakeText(profPanel.transform, $"LookVal_{li}", "●", 20, new Color(0.180f, 0.800f, 0.443f),
-                    new Vector2(x0, 0.015f), new Vector2(x0 + 0.205f, 0.075f), TextAlignmentOptions.Center, FontStyles.Bold);
+                float x0 = 0.06f + li * 0.2225f;
+                float x1 = x0 + 0.2225f;
+                if (li > 0)
+                    MakeImage($"LooksDiv_{li}", profPanel.transform, new Vector2(x0 - 0.0015f, 0.018f), new Vector2(x0 + 0.0015f, 0.125f), new Color(1f, 0.78f, 0.88f, 0.45f), null);
+                MakeText(profPanel.transform, $"LookLbl_{li}", lookNames[li], 14, Color.white,
+                    new Vector2(x0, 0.074f), new Vector2(x1, 0.124f), TextAlignmentOptions.Center, FontStyles.Normal);
+                var rankTxt = MakeText(profPanel.transform, $"LookVal_{li}", "○", 20, new Color(1f, 0.76f, 0.28f),
+                    new Vector2(x0, 0.018f), new Vector2(x1, 0.072f), TextAlignmentOptions.Center, FontStyles.Bold);
                 profLookRanks.Add(rankTxt);
             }
 
@@ -382,7 +438,7 @@ namespace CabaretClub.UI
                             string victoryLine = rivalData != null && !string.IsNullOrEmpty(rivalData.storyVictory)
                                 ? $"\n\"{rivalData.storyVictory}\""
                                 : "";
-                            rivalBonusValText.text = $"+¥{cachedGm.lastShiftRivalWinBonus:N0} · +20 ◆ · +80 Fans{victoryLine}";
+                            rivalBonusValText.text = $"+¥{cachedGm.lastShiftRivalWinBonus:N0} · +80 Fans{victoryLine}";
                         }
                         else
                         {
@@ -396,6 +452,15 @@ namespace CabaretClub.UI
                         rivalStampBg.color = cachedGm.lastShiftRivalWon
                             ? new Color(0.76f, 0.50f, 0.08f, 0.96f)
                             : new Color(0.46f, 0.10f, 0.16f, 0.96f);
+                    if (rivalAdDiamondBtn != null)
+                    {
+                        rivalAdDiamondBtn.gameObject.SetActive(cachedGm.lastShiftRivalWon);
+                        rivalAdDiamondBtn.interactable = !rivalAdDiamondsClaimed;
+                        if (rivalAdDiamondBtnText != null)
+                            rivalAdDiamondBtnText.text = rivalAdDiamondsClaimed
+                                ? "✓ +25 ◆ CLAIMED!"
+                                : "▶ WATCH AD: CLAIM +25 ◆";
+                    }
                 }
             }
 
@@ -412,8 +477,12 @@ namespace CabaretClub.UI
             int net = cachedGm.lastShiftNetProfit;
             if (profitValText != null)
             {
-                profitValText.text = net >= 0 ? $"¥{net:N0}" : $"-¥{Mathf.Abs(net):N0}";
                 profitValText.color = net >= 0 ? new Color(1f, 0.90f, 0.38f) : new Color(1f, 0.45f, 0.45f);
+                var runner = modalRoot != null ? modalRoot.GetComponentInParent<MonoBehaviour>() : null;
+                if (runner != null && runner.gameObject.activeInHierarchy)
+                    runner.StartCoroutine(AnimateProfitCountUp(profitValText, net));
+                else
+                    profitValText.text = net >= 0 ? $"¥{net:N0}" : $"-¥{Mathf.Abs(net):N0}";
             }
 
             if (bonusToastText != null)
@@ -431,6 +500,26 @@ namespace CabaretClub.UI
                     $"Total Cash: <b><color=#FFE278>¥{cachedProg.clubCash:N0}</color></b>   ·   " +
                     $"Record: <b>¥{cachedProg.bestShiftRecord:N0}</b>";
             }
+        }
+
+        private void OnRivalWatchAdDiamondsClicked()
+        {
+            if (rivalAdDiamondsClaimed || cachedProg == null) return;
+            var adMgr = ClubSceneServices.Get<CabaretClub.Monetization.AdAndIapManager>();
+            Action grant = () =>
+            {
+                if (rivalAdDiamondsClaimed || cachedProg == null) return;
+                rivalAdDiamondsClaimed = true;
+                cachedProg.diamonds += 25;
+                cachedProg.SaveGame();
+                if (rivalAdDiamondBtn != null) rivalAdDiamondBtn.interactable = false;
+                if (rivalAdDiamondBtnText != null) rivalAdDiamondBtnText.text = "✓ +25 ◆ CLAIMED!";
+                ClubSceneServices.Get<CabaretMenuController>(true)?.RefreshIfOpen();
+            };
+            if (adMgr != null)
+                adMgr.ShowRewardedAd(CabaretClub.Monetization.RewardedAdType.WatchForDiamonds, grant);
+            else
+                grant();
         }
 
         private static void SetDeductionValue(TMP_Text label, int cost)
@@ -545,18 +634,29 @@ namespace CabaretClub.UI
                 ApplyFinalProfileState(r, maxLv);
             }
 
-            // Look ranks: Sexy / Beauty / Cute / Funny
+            // Look ranks: Bold / Elegant / Sweet / Playful (universal ◎ / ○ / △ / × symbols)
             AppealTrait[] traits = { AppealTrait.Sexy, AppealTrait.Beauty, AppealTrait.Cute, AppealTrait.Funny };
             for (int li = 0; li < profLookRanks.Count && li < traits.Length; li++)
             {
                 int val = h != null ? h.GetEffectiveLookAppeal(traits[li]) : 50;
-                string sym = HostessData.GetLookRankSymbol(val);
-                profLookRanks[li].text = sym;
-                profLookRanks[li].color = sym == "★" ? new Color(1.00f, 0.843f, 0.00f)
-                                        : sym == "●" ? new Color(0.180f, 0.800f, 0.443f)
-                                        : sym == "▲" ? new Color(0.945f, 0.769f, 0.059f)
-                                        :              new Color(0.906f, 0.298f, 0.235f);
+                profLookRanks[li].text = CabaretMenuChrome.GetLookSym(val, false);
+                profLookRanks[li].color = Color.white;
             }
+        }
+
+        private static IEnumerator AnimateProfitCountUp(TMP_Text target, int net)
+        {
+            if (target == null) yield break;
+            float dur = 0.48f, elapsed = 0f;
+            while (elapsed < dur)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / dur));
+                int cur = Mathf.RoundToInt(Mathf.Lerp(0f, net, u));
+                target.text = cur >= 0 ? $"¥{cur:N0}" : $"-¥{Mathf.Abs(cur):N0}";
+                yield return null;
+            }
+            target.text = net >= 0 ? $"¥{net:N0}" : $"-¥{Mathf.Abs(net):N0}";
         }
 
         private void ApplyFinalProfileState(ClubGameManager.ShiftHostessResult r, int maxLv)
@@ -606,6 +706,8 @@ namespace CabaretClub.UI
             // 2. LEVEL UP flash, then animate all 5 stat bars together!
             if (leveled)
             {
+                CabaretClub.Audio.ClubAudioEvents.Instance?.PlayUiConfirm();
+                CabaretClub.Core.CabaretHaptics.MediumImpact();
                 if (profLvText != null)
                     profLvText.text = $"<color=#FFE066>★ LEVEL UP! ★</color>  Lv. {r.prevLevel} → <color=#66FFAA>Lv. {r.newLevel}</color>";
 
@@ -629,6 +731,24 @@ namespace CabaretClub.UI
                 }
             }
             ApplyFinalProfileState(r, maxLv);
+            if (leveled)
+            {
+                CabaretHaptics.FeverBurst();
+                var target = profLvText != null ? profLvText.rectTransform : null;
+                if (target != null)
+                {
+                    float slamDur = 0.22f, se = 0f;
+                    while (se < slamDur)
+                    {
+                        se += Time.unscaledDeltaTime;
+                        float k = Mathf.Clamp01(se / slamDur);
+                        float sc = Mathf.Lerp(1.90f, 1.00f, k * k);
+                        target.localScale = Vector3.one * sc;
+                        yield return null;
+                    }
+                    target.localScale = Vector3.one;
+                }
+            }
         }
 
         private void SetBarRow(int index, float fillRatio, int currentVal, int gain)

@@ -29,9 +29,19 @@ namespace CabaretClub.UI
         private bool isTier2SendOff = false;
         private float checkoutHoldTimer = -1f;
         private CanvasGroup stackCanvasGroup;
+        private HostessBenchUI cachedBench;
+        private Club3DCameraController cachedCamCtrl;
+        private ClubVFXManager cachedVfx;
+
+        private ClubGameManager GetGm() => gameManager != null ? gameManager : (gameManager = ClubSceneServices.Get<ClubGameManager>());
+        private HostessBenchUI GetBench() => cachedBench != null ? cachedBench : (cachedBench = ClubSceneServices.Get<HostessBenchUI>(true));
+        private Club3DCameraController GetCamCtrl() => cachedCamCtrl != null ? cachedCamCtrl : (cachedCamCtrl = ClubSceneServices.Get<Club3DCameraController>());
+        private ClubVFXManager GetVfx() => cachedVfx != null ? cachedVfx : (cachedVfx = ClubSceneServices.Get<ClubVFXManager>());
 
         private void Awake()
         {
+            if (panelRoot != null && panelRoot.GetComponent<PanelSpringReveal>() == null)
+                panelRoot.AddComponent<PanelSpringReveal>();
             if (extendBtn != null)    extendBtn.onClick.AddListener(OnSlot1);
             if (giftBtn != null)      giftBtn.onClick.AddListener(OnSlot2);
             if (thankYouBtn != null)  thankYouBtn.onClick.AddListener(OnSlot3);
@@ -92,7 +102,7 @@ namespace CabaretClub.UI
 
         public void OpenForTable(TableController table)
         {
-            if (gameManager == null) gameManager = FindAnyObjectByType<ClubGameManager>();
+            if (gameManager == null) gameManager = ClubSceneServices.Get<ClubGameManager>();
             if (gameManager != null && (!gameManager.isShiftRunning || gameManager.isClosingShift)) return;
             if (table == null || table.currentCustomer == null) return;
             checkoutHoldTimer = -1f;
@@ -106,10 +116,10 @@ namespace CabaretClub.UI
 
             if (panelRoot != null) panelRoot.SetActive(true);
             EnsureCabaretCheckoutCardGeometry();
-            var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);
+            var bench = GetBench();
             if (bench != null) bench.SetZoomedPopupContext(table, showGuestCard: false);
 
-            var camCtrl = FindAnyObjectByType<Club3DCameraController>();
+            var camCtrl = GetCamCtrl();
             if (camCtrl != null) camCtrl.ZoomToBooth(table.transform, isHandSignal: false);
 
             var c = table.currentCustomer;
@@ -209,7 +219,7 @@ namespace CabaretClub.UI
 
         private void ShowOutcomeAndClose(string headline, string detail, Color headlineColor, string logLine)
         {
-            FindAnyObjectByType<ClubGameManager>()?.LogClubEvent(logLine);
+            GetGm()?.LogClubEvent(logLine);
             SetStackVisible(false);
             if (toastText != null)
             {
@@ -257,7 +267,7 @@ namespace CabaretClub.UI
         {
             if (currentTable == null) return;
             var vis = currentTable.GetComponent<Booth3DVisuals>();
-            var vfx = FindAnyObjectByType<ClubVFXManager>();
+            var vfx = GetVfx();
             if (vis != null && vis.hostessMover != null)
             {
                 vis.hostessMover.TriggerReaction("ReactPos");
@@ -475,9 +485,9 @@ namespace CabaretClub.UI
             checkoutHoldTimer = -1f;
             SetStackVisible(true);
             SetToast("");
-            var camCtrl = FindAnyObjectByType<Club3DCameraController>();
+            var camCtrl = GetCamCtrl();
             if (camCtrl != null) camCtrl.ClearBoothZoom();
-            var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);
+            var bench = GetBench();
             if (bench != null)
             {
                 if (!bench.gameObject.activeSelf) bench.gameObject.SetActive(true);

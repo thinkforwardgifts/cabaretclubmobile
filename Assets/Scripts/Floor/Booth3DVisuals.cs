@@ -1,4 +1,5 @@
 using UnityEngine;
+using CabaretClub.Core;
 
 namespace CabaretClub.Floor
 {
@@ -51,6 +52,8 @@ namespace CabaretClub.Floor
         private GameObject _handFluteTemplate;
         private GameObject _handWhiskyTemplate;
         private bool _boothPropsDiscovered = false;
+        private GameObject _dynamicBarPropInstance;
+        private string _activeDynamicBarKey;
 
         // Cached tabletop props for rowdy troublemaker physics scatter + clean auto-reset
         private readonly System.Collections.Generic.List<(Transform tr, Vector3 localPos, Quaternion localRot, Rigidbody rb)> _tablePropCache
@@ -64,8 +67,8 @@ namespace CabaretClub.Floor
         private void Awake()
         {
             lampMpb = new MaterialPropertyBlock();
-            cachedVfx = FindAnyObjectByType<ClubVFXManager>();
-            cachedGm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
+            cachedVfx = ClubSceneServices.Get<ClubVFXManager>();
+            cachedGm = ClubSceneServices.Get<CabaretClub.Core.ClubGameManager>();
             EnsureBoothPropTemplates();
             if (customerMover != null)
             {
@@ -306,6 +309,16 @@ namespace CabaretClub.Floor
             return null;
         }
 
+        public void PrewarmShiftModels(System.Collections.Generic.List<CabaretClub.Core.HostessData> lineup)
+        {
+            if (lineup == null || lineup.Count == 0) return;
+            for (int i = 0; i < lineup.Count; i++)
+            {
+                var h = lineup[i];
+                if (h != null) SelectHostessMoverForHostess(h, null);
+            }
+        }
+
         private ClubNPCMover SelectHostessMoverForHostess(CabaretClub.Core.HostessData hostess, ClubNPCMover outgoing)
         {
             string modelKey = ResolveHostessModelKey(hostess);
@@ -372,6 +385,8 @@ namespace CabaretClub.Floor
             hostessPose = chosen != null ? chosen.GetComponent<CabaretVrmPoseDriver>() : null;
             if (hostessPose != null)
                 ApplyPropTemplatesToDriver(hostessPose, isHostess: true);
+            if (chosen != null && hostess != null && hostess.IsHeadliner)
+                CabaretClub.Core.Accessory3DApplier.ApplyAll(chosen.gameObject, hostess.id, hostess.GetEquippedAccessoryIds());
             return chosen;
         }
 
@@ -431,7 +446,7 @@ namespace CabaretClub.Floor
 
         private void ShowBoothHudBonus(string msg, Color col)
         {
-            var huds = FindObjectsByType<CabaretClub.UI.BoothWorldHUD>(FindObjectsSortMode.None);
+            var huds = ClubSceneServices.GetAll<CabaretClub.UI.BoothWorldHUD>(true);
             for (int i = 0; i < huds.Length; i++)
             {
                 if (huds[i] != null && huds[i].table == table)
@@ -461,15 +476,18 @@ namespace CabaretClub.Floor
 
         private ClubNPCMover SelectCustomerMoverForCustomer(CabaretClub.Core.CustomerData customer)
         {
-            int archIdx = customer != null ? (int)customer.archetype : (int)CabaretClub.Core.CustomerArchetype.Businessman;
+            bool isGolden = customer != null && customer.isGoldenCritic;
+            int archIdx = isGolden ? 999 : (customer != null ? (int)customer.archetype : (int)CabaretClub.Core.CustomerArchetype.Businessman);
 
             if (!_archetypeMoverPool.TryGetValue(archIdx, out var chosen) || chosen == null)
             {
-                var prefab = Resources.Load<GameObject>($"CustomerModels/Cust_{archIdx:00}");
+                var prefab = isGolden
+                    ? Resources.Load<GameObject>("SpecialGuests/VIP_GoldJacket_Critic")
+                    : Resources.Load<GameObject>($"CustomerModels/Cust_{archIdx:00}");
                 if (prefab != null)
                 {
                     var clone = Instantiate(prefab, transform);
-                    clone.name = $"Customer3D_{archIdx:00}_{customer.archetype}";
+                    clone.name = isGolden ? "Customer3D_VIP_GoldJacket_Critic" : $"Customer3D_{archIdx:00}_{customer.archetype}";
                     clone.transform.localPosition = new Vector3(-0.6f, 0.24f, 0.86f);
                     clone.transform.localScale = Vector3.one * 1.02f;
                     CabaretCharacterShaderHelper.ApplyAnimeToonShader(clone);
@@ -545,7 +563,7 @@ namespace CabaretClub.Floor
         private void Update()
         {
             if (table == null) return;
-            if (cachedGm == null) cachedGm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
+            if (cachedGm == null) cachedGm = ClubSceneServices.Get<CabaretClub.Core.ClubGameManager>();
             if (cachedGm != null && cachedGm.isClosingShift)
             {
                 if (feverCurrencyPs != null && feverCurrencyPs.isPlaying)
@@ -559,6 +577,8 @@ namespace CabaretClub.Floor
 
             if (tableDrinkProps != null && tableDrinkProps.activeSelf != hasHostess)
                 tableDrinkProps.SetActive(hasHostess);
+
+            SyncDynamicBarStockProp(hasGuest);
 
             if ((customerMover != null || _fallbackCustomerMover != null || (customerVariantMovers != null && customerVariantMovers.Length > 0)) && hasGuest != prevHasGuest)
             {
@@ -610,7 +630,7 @@ namespace CabaretClub.Floor
                             seatMover.TriggerReaction("ReactPos");
                     });
 
-                    if (cachedVfx == null) cachedVfx = FindAnyObjectByType<ClubVFXManager>();
+                    if (cachedVfx == null) cachedVfx = ClubSceneServices.Get<ClubVFXManager>();
                     if (cachedVfx != null)
                     {
                         cachedVfx.PlayBoothSparkle(transform.position, isDirectRotation ? new Color(1f, 0.55f, 0.85f) : new Color(1f, 0.85f, 0.2f));
@@ -637,7 +657,7 @@ namespace CabaretClub.Floor
 
             if (fever)
             {
-                if (cachedVfx == null) cachedVfx = FindAnyObjectByType<ClubVFXManager>();
+                if (cachedVfx == null) cachedVfx = ClubSceneServices.Get<ClubVFXManager>();
                 if (feverCurrencyPs == null && cachedVfx != null)
                     feverCurrencyPs = cachedVfx.CreateBoothCurrencySystem(transform);
                 if (feverCurrencyPs != null && !feverCurrencyPs.isPlaying)
@@ -715,23 +735,25 @@ namespace CabaretClub.Floor
             if (lampRenderer != null)
             {
                 bool isUrgent = table.currentState == TableState.NeedsAttention || table.currentState == TableState.ReadyToCheckout;
-                if (table.currentState != lastLampState || isUrgent)
+                if (table.currentState != lastLampState || isUrgent || fever)
                 {
                     lastLampState = table.currentState;
-                    float pulse = isUrgent ? (0.5f + 0.5f * Mathf.Sin(Time.time * (table.isRowdyEvent ? 9f : 5.5f))) : 0f;
+                    float pulse = (isUrgent || fever) ? (0.5f + 0.5f * Mathf.Sin(Time.time * (table.isRowdyEvent ? 9f : 5.5f))) : 0f;
                     Color lampColor = table.currentState switch
                     {
-                        TableState.WaitingForHostess => new Color(1.00f, 0.84f, 0.48f),
+                        TableState.WaitingForHostess => new Color(1.00f, 0.86f, 0.44f),
                         TableState.NeedsAttention    => table.isRowdyEvent
-                            ? Color.Lerp(new Color(1.00f, 0.28f, 0.20f), new Color(1.00f, 0.72f, 0.22f), pulse)
-                            : new Color(1.00f, 0.80f, 0.22f),
-                        TableState.ReadyToCheckout   => new Color(1.00f, 0.74f, 0.22f),
-                        TableState.ActiveService     => new Color(1.00f, 0.80f, 0.44f),
-                        _                            => new Color(0.65f, 0.48f, 0.25f)
+                            ? Color.Lerp(new Color(1.00f, 0.18f, 0.22f), new Color(1.00f, 0.62f, 0.22f), pulse)
+                            : Color.Lerp(new Color(0.20f, 0.88f, 1.00f), new Color(0.98f, 0.42f, 0.88f), pulse),
+                        TableState.ReadyToCheckout   => Color.Lerp(new Color(0.24f, 0.96f, 0.62f), new Color(1.00f, 0.86f, 0.30f), pulse),
+                        TableState.ActiveService     => fever
+                            ? Color.Lerp(new Color(1.00f, 0.36f, 0.82f), new Color(1.00f, 0.86f, 0.32f), pulse)
+                            : new Color(1.00f, 0.78f, 0.44f),
+                        _                            => new Color(0.56f, 0.40f, 0.24f)
                     };
                     float emIntensity = table.currentState == TableState.Empty ? 0.6f
-                                      : isUrgent ? Mathf.Lerp(1.6f, 2.8f, pulse)
-                                      : 1.5f;
+                                      : (isUrgent || fever) ? Mathf.Lerp(1.8f, 3.0f, pulse)
+                                      : 1.55f;
                     if (lampMpb == null) lampMpb = new MaterialPropertyBlock();
                     lampRenderer.GetPropertyBlock(lampMpb);
                     lampMpb.SetColor(BaseColorId, lampColor);
@@ -811,6 +833,85 @@ namespace CabaretClub.Floor
             bool hostHoldingFlute = !_propsScattered && hostessPose != null && hostessPose.gameObject.activeInHierarchy &&
                                     hostessPose.activeHeldProp == HeldPropType.ChampagneFlute;
             SetRenderersVisible(_hostessTableFluteRenderers, !hostHoldingFlute);
+        }
+
+        private void SyncDynamicBarStockProp(bool hasGuest)
+        {
+            if (!hasGuest || table == null || table.currentCustomer == null)
+            {
+                if (_dynamicBarPropInstance != null)
+                {
+                    Destroy(_dynamicBarPropInstance);
+                    _dynamicBarPropInstance = null;
+                }
+                _activeDynamicBarKey = null;
+                if (customerPose != null) customerPose.prefersCubanCigar = false;
+                return;
+            }
+
+            string desiredKey = table.servedBarItemId;
+            var tier = table.currentCustomer.tier;
+            if (string.IsNullOrEmpty(desiredKey))
+            {
+                if (tier == CustomerTier.VIP || tier == CustomerTier.MegaRich)
+                    desiredKey = (table.tableNumber % 2 == 0) ? "champagne" : "cuban";
+                else if (tier == CustomerTier.Wealthy)
+                    desiredKey = (table.tableNumber % 2 == 0) ? "tequila" : "wine";
+            }
+
+            if (customerPose != null)
+                customerPose.prefersCubanCigar = desiredKey == "cuban" || desiredKey == "clove" || tier == CustomerTier.VIP || tier == CustomerTier.MegaRich;
+
+            if (desiredKey == _activeDynamicBarKey)
+            {
+                if (_dynamicBarPropInstance != null && (_activeDynamicBarKey == "cuban"))
+                {
+                    bool guestHoldingCigar = customerPose != null && customerPose.gameObject.activeInHierarchy &&
+                                             customerPose.activeHeldProp == HeldPropType.CubanCigar;
+                    if (_dynamicBarPropInstance.activeSelf == guestHoldingCigar)
+                        _dynamicBarPropInstance.SetActive(!guestHoldingCigar);
+                }
+                return;
+            }
+
+            if (_dynamicBarPropInstance != null)
+            {
+                Destroy(_dynamicBarPropInstance);
+                _dynamicBarPropInstance = null;
+            }
+            _activeDynamicBarKey = desiredKey;
+            if (string.IsNullOrEmpty(desiredKey)) return;
+
+            string resPath = desiredKey switch
+            {
+                "sake"      => "Props/Prop_Bar_JunmaiSake",
+                "wine"      => "Props/Prop_Bar_VintageWine",
+                "tequila"   => "Props/Prop_Bar_GoldTequila",
+                "champagne" => "Props/Prop_Bar_DomChampagne",
+                "clove"     => "Props/Prop_Bar_CloveCigars",
+                "cuban"     => "Props/Prop_CubanCigar",
+                _           => null
+            };
+            if (string.IsNullOrEmpty(resPath)) return;
+
+            var prefab = Resources.Load<GameObject>(resPath);
+            if (prefab == null) return;
+
+            Transform parent = tableDrinkProps != null ? tableDrinkProps.transform : transform;
+            _dynamicBarPropInstance = Instantiate(prefab, parent, false);
+            _dynamicBarPropInstance.name = $"DynamicBarStock_{desiredKey}";
+            if (desiredKey == "cuban" || desiredKey == "clove")
+            {
+                _dynamicBarPropInstance.transform.localPosition = new Vector3(-0.16f, 0.02f, -0.08f);
+                _dynamicBarPropInstance.transform.localRotation = Quaternion.Euler(0f, 32f, 0f);
+                _dynamicBarPropInstance.transform.localScale = Vector3.one * 0.95f;
+            }
+            else
+            {
+                _dynamicBarPropInstance.transform.localPosition = new Vector3(0.06f, 0.01f, 0.10f);
+                _dynamicBarPropInstance.transform.localRotation = Quaternion.identity;
+                _dynamicBarPropInstance.transform.localScale = Vector3.one * 0.92f;
+            }
         }
 
         private static void SetRenderersVisible(System.Collections.Generic.List<Renderer> renderers, bool visible)

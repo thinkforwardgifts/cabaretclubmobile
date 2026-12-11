@@ -37,11 +37,11 @@ namespace CabaretClub.UI
         private void Start()
         {
             if (rootCanvas == null) rootCanvas = GetComponentInParent<Canvas>();
-            if (benchUI == null) benchUI = FindAnyObjectByType<HostessBenchUI>();
+            if (benchUI == null) benchUI = ClubSceneServices.Get<HostessBenchUI>();
             if (standbyDropZone == null && benchUI != null)
                 standbyDropZone = benchUI.GetComponent<RectTransform>();
 
-            cachedBoothHuds = FindObjectsByType<BoothWorldHUD>(FindObjectsInactive.Include);
+            cachedBoothHuds = ClubSceneServices.GetAll<BoothWorldHUD>(true);
             BuildDragGhost();
         }
 
@@ -117,13 +117,19 @@ namespace CabaretClub.UI
                     hoveredBoothHud.hudPanelRoot.transform.localScale = Vector3.one;
                 hoveredBoothHud = nextHover;
                 if (hoveredBoothHud != null && hoveredBoothHud.hudPanelRoot != null)
-                    hoveredBoothHud.hudPanelRoot.transform.localScale = Vector3.one * 1.12f;
+                {
+                    hoveredBoothHud.hudPanelRoot.transform.localScale = Vector3.one * 1.14f;
+                    CabaretHaptics.LightTap();
+                }
             }
         }
+
+        public float LastDragEndUnscaledTime { get; private set; } = -10f;
 
         public void EndDrag(Vector2 screenPos)
         {
             if (!IsDragging) return;
+            LastDragEndUnscaledTime = Time.unscaledTime;
             if (hoveredBoothHud != null && hoveredBoothHud.hudPanelRoot != null)
                 hoveredBoothHud.hudPanelRoot.transform.localScale = Vector3.one;
             hoveredBoothHud = null;
@@ -178,7 +184,13 @@ namespace CabaretClub.UI
                 var h = cachedBoothHuds[i];
                 if (h == null || h.table == null || h.hudPanelRoot == null || !h.hudPanelRoot.activeInHierarchy) continue;
                 var rt = h.hudPanelRoot.GetComponent<RectTransform>();
-                if (rt != null && RectTransformUtility.RectangleContainsScreenPoint(rt, screenPos))
+                if (rt == null) continue;
+                // Add generous 18px mobile thumb padding around booth bubbles
+                if (RectTransformUtility.RectangleContainsScreenPoint(rt, screenPos)
+                    || RectTransformUtility.RectangleContainsScreenPoint(rt, screenPos + new Vector2(18f, 0f))
+                    || RectTransformUtility.RectangleContainsScreenPoint(rt, screenPos - new Vector2(18f, 0f))
+                    || RectTransformUtility.RectangleContainsScreenPoint(rt, screenPos + new Vector2(0f, 18f))
+                    || RectTransformUtility.RectangleContainsScreenPoint(rt, screenPos - new Vector2(0f, 18f)))
                     return h;
             }
             return null;
@@ -201,6 +213,34 @@ namespace CabaretClub.UI
                     var click = hits[i].collider.GetComponentInParent<Booth3DClickHandler>();
                     if (click != null && click.table != null)
                         return click.table;
+                }
+
+                // Fallback 2: Drop directly on the 3D table or hostess seat in screen space
+                var gm = benchUI != null ? benchUI.gameManager : null;
+                if (gm != null && gm.tables != null)
+                {
+                    float maxDist = Mathf.Max(115f, Screen.height * 0.15f);
+                    float bestDist = maxDist;
+                    TableController bestTable = null;
+                    for (int i = 0; i < gm.tables.Count; i++)
+                    {
+                        var t = gm.tables[i];
+                        if (t == null || !t.gameObject.activeInHierarchy) continue;
+                        Vector3 tablePos = t.transform.position + new Vector3(0f, 0.45f, 0f);
+                        Vector3 seatPos = t.transform.position + new Vector3(0.55f, 0.45f, 0f);
+                        foreach (var wp in new[] { tablePos, seatPos })
+                        {
+                            Vector3 sp = cam.WorldToScreenPoint(wp);
+                            if (sp.z <= 0f) continue;
+                            float d = Vector2.Distance(screenPos, new Vector2(sp.x, sp.y));
+                            if (d < bestDist)
+                            {
+                                bestDist = d;
+                                bestTable = t;
+                            }
+                        }
+                    }
+                    if (bestTable != null) return bestTable;
                 }
             }
             return null;

@@ -741,26 +741,9 @@ namespace CabaretClub.Editor
             openCut.cameraController = camCtrl;
             openCut.bannerGroup = obCg;
             openCut.bannerText = obTxt;
-            // First-Time Interactive Gameplay Tutorial Modal (Classic Cabaret Style — crisp Studio frame & 24px readable text)
-            var tutModal = CreatePanel(canvasObj.transform, "GameplayTutorialModal", Color.white, "UI/Studio_HairlineBox");
-            SetAnchors(tutModal, new Vector2(0.16f, 0.12f), new Vector2(0.84f, 0.88f));
-            var tutUI = tutModal.AddComponent<GameplayTutorialUI>();
-            tutUI.panelRoot = tutModal;
-            tutUI.titleText = CreateText(tutModal.transform, "TutTitle", "Cabaret Club: Management Hub", 32, new Color(1f, 0.86f, 0.18f), new Vector2(0.05f, 0.84f), new Vector2(0.86f, 0.96f));
-            CreateGoldRule(tutModal.transform, "TutRule", new Vector2(0.05f, 0.825f), new Vector2(0.95f, 0.838f));
-            tutUI.closeBtn  = CreateButton(tutModal.transform, "CloseTut", "X", Color.white, new Vector2(0.90f, 0.86f), new Vector2(0.96f, 0.95f), "UI/Studio_SelectedRow", 22);
-            tutUI.bodyText  = CreateText(tutModal.transform, "TutBody", "", 24, new Color(1f, 0.97f, 0.92f), new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.80f));
-            tutUI.bodyText.alignment = TextAlignmentOptions.TopLeft;
-            tutUI.prevBtn   = CreateButton(tutModal.transform, "PrevTut", "< PREV", Color.white, new Vector2(0.06f, 0.05f), new Vector2(0.28f, 0.17f), "UI/Studio_HairlineBox", 22);
-            tutUI.pageText  = CreateText(tutModal.transform, "TutPage", "1 / 4", 22, new Color(1f, 0.86f, 0.20f), new Vector2(0.38f, 0.06f), new Vector2(0.62f, 0.16f));
-            tutUI.nextBtn   = CreateButton(tutModal.transform, "NextTut", "NEXT >", Color.white, new Vector2(0.72f, 0.05f), new Vector2(0.94f, 0.17f), "UI/Studio_SelectedRow", 22);
-            tutModal.SetActive(false);
-            office.tutorialUI = tutUI;
-
-            // Target Area Selector + Tutorial Help Button inside Management Hub
-            office.areaCycleBtn = CreateButton(officePanel.transform, "TargetAreaBtn", "Area: Sotenbori East", Color.white, new Vector2(0.04f, 0.695f), new Vector2(0.71f, 0.752f), "UI/Studio_HairlineBox", 19);
+            // Target Area Selector inside Management Hub
+            office.areaCycleBtn = CreateButton(officePanel.transform, "TargetAreaBtn", "Area: Sotenbori East", Color.white, new Vector2(0.04f, 0.695f), new Vector2(0.96f, 0.752f), "UI/Studio_HairlineBox", 19);
             office.areaLabelText = office.areaCycleBtn.GetComponentInChildren<TMP_Text>();
-            CreateButton(officePanel.transform, "TutHelpBtn", "? Guide", Color.white, new Vector2(0.73f, 0.695f), new Vector2(0.96f, 0.752f), "UI/Studio_SelectedRow", 19).onClick.AddListener(tutUI.OpenTutorial);
 
             // Bottom-Center 3-Line Rolling Event Log (compact height hugging crisp 20px text; hides on booth zoom)
             var logPanel = CreatePanel(canvasObj.transform, "ClubEventLog", Color.white, "UI/Studio_HairlineBox");
@@ -855,7 +838,9 @@ namespace CabaretClub.Editor
             SetAnchors(studioObj, new Vector2(0.76f, 0.02f), new Vector2(0.98f, 0.08f));
             director.studioGroup = studioObj.AddComponent<CanvasGroup>();
             CreateText(studioObj.transform, "Txt", "ThinkForwardGifts", 16, new Color(0.96f, 0.92f, 0.82f, 0.82f), Vector2.zero, Vector2.one);
+            studioObj.SetActive(false);
             director.skipHintText = CreateText(titlePanel.transform, "SkipHint", "Tap anywhere to skip intro...", 16, new Color(1f, 1f, 1f, 0.65f), new Vector2(0.02f, 0.02f), new Vector2(0.28f, 0.07f));
+            director.skipHintText.gameObject.SetActive(false);
 
             // Credits & Attribution Modal (Crisp 1px Studio_HairlineBox — Required for VRoid Hub Commercial Compliance)
             var creditsPanel = CreatePanel(canvasObj.transform, "CreditsModal", Color.white, "UI/Studio_HairlineBox");

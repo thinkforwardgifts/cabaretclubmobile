@@ -21,6 +21,7 @@ namespace CabaretClub.Floor
         private Vector3 finalSeatWorldPos;
         private float seatTargetY = 0f;
         private bool isSeated = false;
+        public bool IsSeated => isSeated;
         private bool isSettlingInSeat = false;
         private bool isWalkingOut = false;
         private bool isBowingBeforeExit = false;

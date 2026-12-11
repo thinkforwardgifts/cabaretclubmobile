@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using CabaretClub.Core;
 using TMPro;
 using CabaretClub.Floor;
 
@@ -26,10 +27,10 @@ namespace CabaretClub.UI
         {
             if (playing) return;
             if (cameraController == null)
-                cameraController = FindAnyObjectByType<Club3DCameraController>();
+                cameraController = ClubSceneServices.Get<Club3DCameraController>();
             onComplete = onFinished;
             playing = true;
-            var lc = FindAnyObjectByType<ClubLightingController>();
+            var lc = ClubSceneServices.Get<ClubLightingController>();
             if (lc != null) lc.suspended = true;
             CaptureLights();
             StopAllCoroutines();
@@ -45,7 +46,7 @@ namespace CabaretClub.UI
         private void CaptureLights()
         {
             clubLights.Clear();
-            foreach (var l in FindObjectsByType<Light>())
+            foreach (var l in ClubSceneServices.GetAll<Light>(false))
                 clubLights.Add((l, l.intensity));
         }
 
@@ -62,7 +63,7 @@ namespace CabaretClub.UI
             playing = false;
             StopAllCoroutines();
             SetLightsScale(1f);
-            var lc = FindAnyObjectByType<ClubLightingController>();
+            var lc = ClubSceneServices.Get<ClubLightingController>();
             if (lc != null) lc.suspended = false;
             if (bannerGroup != null) bannerGroup.alpha = 0f;
             if (cameraController != null)
@@ -84,7 +85,7 @@ namespace CabaretClub.UI
             if (bannerGroup != null) bannerGroup.alpha = 0f;
             if (bannerText != null)
             {
-                var gm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
+                var gm = ClubSceneServices.Get<CabaretClub.Core.ClubGameManager>();
                 var rival = gm != null ? gm.activeRival : null;
                 if (rival != null)
                 {

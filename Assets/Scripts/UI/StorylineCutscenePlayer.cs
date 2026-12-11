@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using CabaretClub.Core;
 using UnityEngine.UI;
 using UnityEngine.Video;
 using TMPro;
@@ -49,8 +50,13 @@ namespace CabaretClub.UI
         private int lineIdx;
         private Action onComplete;
         private bool isPlaying;
+        private float lineStartTime;
+        private float lastTapAdvanceTime = -10f;
+        private bool clipEnded;
+        private bool hasActiveVideo;
 
         public static bool IsPlaying => _instance != null && _instance.isPlaying;
+        public static bool HasSeenChapter(int chapter) => PlayerPrefs.GetInt($"KOC_StorySeen_{chapter}", 0) == 1;
 
         public static void PlayChapterIfUnseen(int chapter, Action onFinished = null)
         {
@@ -95,7 +101,9 @@ namespace CabaretClub.UI
             bgrt.offsetMin = Vector2.zero; bgrt.offsetMax = Vector2.zero;
             var bgImg = bgGo.AddComponent<Image>();
             bgImg.color = Color.black;
+            bgImg.raycastTarget = true;
             var tapBtn = bgGo.AddComponent<Button>();
+            tapBtn.targetGraphic = bgImg;
             tapBtn.transition = Selectable.Transition.None;
             tapBtn.onClick.AddListener(AdvanceLineOrShot);
 
@@ -136,15 +144,15 @@ namespace CabaretClub.UI
             chapterTxt.alignment = TextAlignmentOptions.MidlineLeft;
             chapterTxt.raycastTarget = false;
 
-            // Bottom Subtitle Box (leaves bottom-right clear for SKIP button)
+            // Bottom Subtitle Box (tap anywhere to advance)
             var subGo = new GameObject("SubtitleBar", typeof(RectTransform));
             subGo.transform.SetParent(transform, false);
             var srt = subGo.GetComponent<RectTransform>();
-            srt.anchorMin = new Vector2(0.05f, 0.03f);
-            srt.anchorMax = new Vector2(0.79f, 0.13f);
+            srt.anchorMin = new Vector2(0.04f, 0.032f);
+            srt.anchorMax = new Vector2(0.96f, 0.122f);
             srt.offsetMin = Vector2.zero; srt.offsetMax = Vector2.zero;
             var subBg = subGo.AddComponent<Image>();
-            subBg.color = new Color(0.08f, 0.04f, 0.12f, 0.90f);
+            subBg.color = new Color(0.08f, 0.04f, 0.12f, 0.88f);
             subBg.raycastTarget = false;
 
             var stGo = new GameObject("SubtitleText", typeof(RectTransform));
@@ -153,36 +161,10 @@ namespace CabaretClub.UI
             strt.anchorMin = Vector2.zero; strt.anchorMax = Vector2.one;
             strt.offsetMin = new Vector2(14f, 4f); strt.offsetMax = new Vector2(-14f, -4f);
             subtitleTxt = stGo.AddComponent<TextMeshProUGUI>();
-            subtitleTxt.fontSize = 22;
+            subtitleTxt.fontSize = 21;
             subtitleTxt.color = Color.white;
             subtitleTxt.alignment = TextAlignmentOptions.MidlineLeft;
             subtitleTxt.raycastTarget = false;
-
-            // Bottom-Right SKIP Button
-            var skipGo = new GameObject("SkipButton", typeof(RectTransform));
-            skipGo.transform.SetParent(transform, false);
-            var skrt = skipGo.GetComponent<RectTransform>();
-            skrt.anchorMin = new Vector2(0.81f, 0.035f);
-            skrt.anchorMax = new Vector2(0.96f, 0.115f);
-            skrt.offsetMin = Vector2.zero; skrt.offsetMax = Vector2.zero;
-            var skBg = skipGo.AddComponent<Image>();
-            skBg.color = new Color(0.26f, 0.10f, 0.22f, 0.95f);
-            var skBtn = skipGo.AddComponent<Button>();
-            skBtn.targetGraphic = skBg;
-            skBtn.onClick.AddListener(FinishCutscene);
-
-            var skLblGo = new GameObject("Label", typeof(RectTransform));
-            skLblGo.transform.SetParent(skipGo.transform, false);
-            var slrt = skLblGo.GetComponent<RectTransform>();
-            slrt.anchorMin = Vector2.zero; slrt.anchorMax = Vector2.one;
-            slrt.offsetMin = Vector2.zero; slrt.offsetMax = Vector2.zero;
-            var skTmp = skLblGo.AddComponent<TextMeshProUGUI>();
-            skTmp.text = "SKIP >>";
-            skTmp.fontSize = 22;
-            skTmp.fontStyle = FontStyles.Bold;
-            skTmp.color = new Color(1f, 0.90f, 0.50f);
-            skTmp.alignment = TextAlignmentOptions.Center;
-            skTmp.raycastTarget = false;
 
             gameObject.SetActive(false);
         }
@@ -199,6 +181,11 @@ namespace CabaretClub.UI
             shotIdx = 0;
             lineIdx = 0;
             isPlaying = true;
+            if (CabaretClub.Audio.MusicManager.Instance != null)
+            {
+                foreach (var src in CabaretClub.Audio.MusicManager.Instance.GetComponentsInChildren<AudioSource>(true))
+                    src.mute = true;
+            }
             if (chapterTxt != null) chapterTxt.text = $"CHAPTER {chapter}  ·  Tap screen to advance";
             gameObject.SetActive(true);
             ShowCurrentShotAndLine(playClip: true);
@@ -212,16 +199,32 @@ namespace CabaretClub.UI
                 return;
             }
             var shot = activeShots[shotIdx];
-            if (playClip && !string.IsNullOrEmpty(shot.videoFile))
+            lineStartTime = Time.unscaledTime;
+            if (playClip)
             {
-                string fullPath = System.IO.Path.Combine(Application.dataPath, "Videos/Cutscenes", shot.videoFile);
-                if (!System.IO.File.Exists(fullPath))
-                    fullPath = System.IO.Path.Combine(Application.streamingAssetsPath, "Videos/Cutscenes", shot.videoFile);
-                if (System.IO.File.Exists(fullPath))
+                clipEnded = false;
+                hasActiveVideo = false;
+                if (!string.IsNullOrEmpty(shot.videoFile))
                 {
-                    videoPlayer.Stop();
-                    videoPlayer.url = "file://" + fullPath.Replace("\\", "/");
-                    videoPlayer.Play();
+                    string url = CutsceneStreamCache.ResolveLocalOrCachedUrl("Cutscenes", shot.videoFile);
+                    if (!string.IsNullOrEmpty(url))
+                    {
+                        hasActiveVideo = true;
+                        videoPlayer.Stop();
+                        videoPlayer.url = url;
+                        videoPlayer.Play();
+                    }
+                    else
+                    {
+                        StartCoroutine(CutsceneStreamCache.EnsureCachedAsync("Cutscenes", shot.videoFile, cachedUrl =>
+                        {
+                            if (!isPlaying || string.IsNullOrEmpty(cachedUrl)) return;
+                            hasActiveVideo = true;
+                            videoPlayer.Stop();
+                            videoPlayer.url = cachedUrl;
+                            videoPlayer.Play();
+                        }));
+                    }
                 }
             }
 
@@ -232,15 +235,19 @@ namespace CabaretClub.UI
                     subtitleTxt.text = $"<color=#FFE878><b>{ln.speaker}:</b></color> {ln.text}";
                 PlayVoice(ln.voiceFile);
             }
-            else if (subtitleTxt != null)
+            else
             {
-                subtitleTxt.text = "";
+                if (voiceSource != null) { voiceSource.Stop(); voiceSource.clip = null; }
+                if (subtitleTxt != null) subtitleTxt.text = "";
             }
         }
 
         private void PlayVoice(string voiceFile)
         {
-            if (voiceSource == null || string.IsNullOrEmpty(voiceFile)) return;
+            if (voiceSource == null) return;
+            voiceSource.Stop();
+            voiceSource.clip = null;
+            if (string.IsNullOrEmpty(voiceFile)) return;
             string noExt = System.IO.Path.GetFileNameWithoutExtension(voiceFile);
             AudioClip clip = Resources.Load<AudioClip>($"Audio/Voices/Cutscenes/{noExt}");
 #if UNITY_EDITOR
@@ -249,23 +256,46 @@ namespace CabaretClub.UI
 #endif
             if (clip != null)
             {
-                voiceSource.Stop();
-                voiceSource.PlayOneShot(clip);
+                voiceSource.clip = clip;
+                voiceSource.Play();
             }
+        }
+
+        private void Update()
+        {
+            if (!isPlaying || activeShots == null || shotIdx >= activeShots.Count) return;
+            if ((Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space)) && (Time.unscaledTime - lineStartTime) > 0.15f)
+            {
+                AdvanceLineOrShot();
+                return;
+            }
+            var shot = activeShots[shotIdx];
+            float elapsed = Time.unscaledTime - lineStartTime;
+            bool voiceDone = voiceSource == null || voiceSource.clip == null || (!voiceSource.isPlaying && elapsed > 0.35f);
+
+            if (shot.lines != null && lineIdx + 1 < shot.lines.Count)
+            {
+                if (voiceDone && elapsed > 1.2f)
+                    AdvanceLineOrShot();
+                return;
+            }
+
+            bool videoStopped = !hasActiveVideo || clipEnded || (elapsed > 2.0f && videoPlayer != null && !videoPlayer.isPlaying && !videoPlayer.isPrepared);
+            if ((clipEnded || videoStopped) && voiceDone && elapsed > 1.0f)
+                AdvanceLineOrShot();
         }
 
         private void OnVideoClipFinished(VideoPlayer vp)
         {
             if (!isPlaying) return;
-            // If current shot only has 1 line (or we're at the last line), auto-advance to next shot when clip ends
-            var shot = activeShots != null && shotIdx < activeShots.Count ? activeShots[shotIdx] : null;
-            if (shot != null && (shot.lines == null || lineIdx >= shot.lines.Count - 1))
-                AdvanceLineOrShot();
+            clipEnded = true;
         }
 
         public void AdvanceLineOrShot()
         {
             if (!isPlaying || activeShots == null) return;
+            if (Time.unscaledTime - lastTapAdvanceTime < 0.18f) return;
+            lastTapAdvanceTime = Time.unscaledTime;
             var shot = shotIdx < activeShots.Count ? activeShots[shotIdx] : null;
             if (shot != null && shot.lines != null && lineIdx + 1 < shot.lines.Count)
             {
@@ -287,12 +317,24 @@ namespace CabaretClub.UI
         {
             if (!isPlaying) return;
             isPlaying = false;
+            if (CabaretClub.Audio.MusicManager.Instance != null)
+            {
+                foreach (var src in CabaretClub.Audio.MusicManager.Instance.GetComponentsInChildren<AudioSource>(true))
+                    src.mute = false;
+            }
             if (videoPlayer != null) videoPlayer.Stop();
             if (voiceSource != null) voiceSource.Stop();
             gameObject.SetActive(false);
             var cb = onComplete;
             onComplete = null;
             cb?.Invoke();
+        }
+
+        private void OnDestroy()
+        {
+            if (videoPlayer != null) videoPlayer.Stop();
+            if (videoRT != null) { videoRT.Release(); Destroy(videoRT); videoRT = null; }
+            if (_instance == this) _instance = null;
         }
 
         private static List<StoryShot> LoadChapterShots(int chapter)

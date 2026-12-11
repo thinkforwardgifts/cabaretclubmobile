@@ -1,4 +1,5 @@
 using UnityEngine;
+using CabaretClub.Core;
 using UnityEngine.EventSystems;
 using CabaretClub.Floor;
 
@@ -16,20 +17,20 @@ namespace CabaretClub.UI
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (table == null) return;
-            var b = benchUI != null ? benchUI : FindAnyObjectByType<HostessBenchUI>();
+            var b = benchUI != null ? benchUI : ClubSceneServices.Get<HostessBenchUI>();
             if (b != null) b.SetHoveredTable(table);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
             if (table == null) return;
-            var b = benchUI != null ? benchUI : FindAnyObjectByType<HostessBenchUI>();
+            var b = benchUI != null ? benchUI : ClubSceneServices.Get<HostessBenchUI>();
             if (b != null) b.ClearHoveredTable(table);
         }
 
         private static bool IsShiftActiveAndOpen()
         {
-            var gm = FindAnyObjectByType<CabaretClub.Core.ClubGameManager>();
+            var gm = ClubSceneServices.Get<CabaretClub.Core.ClubGameManager>();
             return gm == null || (gm.isShiftRunning && !gm.isClosingShift);
         }
 
@@ -39,12 +40,12 @@ namespace CabaretClub.UI
             // Instant 1-touch automatic menu popup on Help / Trouble / Checkout (never blocked by micro-drag movement!)
             if (table.currentState == TableState.ReadyToCheckout)
             {
-                var chk = checkoutPopup != null ? checkoutPopup : FindAnyObjectByType<CheckoutPopupUI>(FindObjectsInactive.Include);
+                var chk = checkoutPopup != null ? checkoutPopup : ClubSceneServices.Get<CheckoutPopupUI>(true);
                 if (chk != null) chk.OpenForTable(table);
             }
             else if (table.currentState == TableState.NeedsAttention)
             {
-                var sig = signalPopup != null ? signalPopup : FindAnyObjectByType<HandSignalPopupUI>(FindObjectsInactive.Include);
+                var sig = signalPopup != null ? signalPopup : ClubSceneServices.Get<HandSignalPopupUI>(true);
                 if (sig != null) sig.OpenForTable(table);
             }
         }
@@ -55,12 +56,12 @@ namespace CabaretClub.UI
             if (table == null || !IsShiftActiveAndOpen()) return;
             if (table.currentState == TableState.ReadyToCheckout)
             {
-                var chk = checkoutPopup != null ? checkoutPopup : FindAnyObjectByType<CheckoutPopupUI>(FindObjectsInactive.Include);
+                var chk = checkoutPopup != null ? checkoutPopup : ClubSceneServices.Get<CheckoutPopupUI>(true);
                 if (chk != null) chk.OpenForTable(table);
             }
             else if (table.currentState == TableState.NeedsAttention)
             {
-                var sig = signalPopup != null ? signalPopup : FindAnyObjectByType<HandSignalPopupUI>(FindObjectsInactive.Include);
+                var sig = signalPopup != null ? signalPopup : ClubSceneServices.Get<HandSignalPopupUI>(true);
                 if (sig != null) sig.OpenForTable(table);
             }
             else if (benchUI != null)

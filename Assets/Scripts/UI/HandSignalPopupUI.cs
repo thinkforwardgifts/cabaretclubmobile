@@ -33,6 +33,12 @@ namespace CabaretClub.UI
         public CabaretClub.Core.ClubProgressionManager progression;
         private TableController targetTable;
         private Club3DCameraController cachedCamCtrl;
+        private ClubGameManager cachedGm;
+        private HostessBenchUI cachedBench;
+
+        private ClubGameManager GetGm() => cachedGm != null ? cachedGm : (cachedGm = ClubSceneServices.Get<ClubGameManager>());
+        private HostessBenchUI GetBench() => cachedBench != null ? cachedBench : (cachedBench = ClubSceneServices.Get<HostessBenchUI>(true));
+        private Club3DCameraController GetCamCtrl() => cachedCamCtrl != null ? cachedCamCtrl : (cachedCamCtrl = ClubSceneServices.Get<Club3DCameraController>());
 
         // Result feedback overlay (Red X on wrong answer / Pink Double-Circle on correct answer)
         private GameObject resultOverlayRoot;
@@ -46,6 +52,8 @@ namespace CabaretClub.UI
 
         private void Awake()
         {
+            if (panelRoot != null && panelRoot.GetComponent<PanelSpringReveal>() == null)
+                panelRoot.AddComponent<PanelSpringReveal>();
             Bind(guestGlassBtn, HandSignalType.GuestGlass);
             Bind(ladysGlassBtn, HandSignalType.LadysGlass);
             Bind(iceBtn, HandSignalType.Ice);
@@ -86,6 +94,7 @@ namespace CabaretClub.UI
             for (int i = 0; i < btns.Length; i++)
             {
                 if (btns[i] == null) continue;
+                CabaretIconCatalog.EnforceMinTouchTarget(btns[i].GetComponent<RectTransform>(), 48f);
                 var img = btns[i].GetComponent<Image>();
                 if (img != null && boxSprite != null)
                 {
@@ -95,11 +104,35 @@ namespace CabaretClub.UI
                 }
                 ApplyCompactRowTypography(btns[i].transform);
             }
+            AttachSignalIcon(guestGlassBtn, HandSignalType.GuestGlass);
+            AttachSignalIcon(ladysGlassBtn, HandSignalType.LadysGlass);
+            AttachSignalIcon(iceBtn,        HandSignalType.Ice);
+            AttachSignalIcon(ashtrayBtn,    HandSignalType.Ashtray);
+            AttachSignalIcon(menuBtn,       HandSignalType.Menu);
+            AttachSignalIcon(towelBtn,      HandSignalType.Towel);
             if (serveDrinkBtn != null)
                 ApplyCompactRowTypography(serveDrinkBtn.transform);
 
             if (headerText != null)
                 CabaretUITheme.StylePromptHeaderBox(transform, headerText, addGapSpacer: true);
+        }
+
+        private static void AttachSignalIcon(Button btn, HandSignalType sig)
+        {
+            if (btn == null || btn.transform.Find("SignalIcon") != null) return;
+            var sp = CabaretIconCatalog.GetHandSignalIcon(sig);
+            if (sp == null) return;
+            var go = new GameObject("SignalIcon", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(btn.transform, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.04f, 0.14f);
+            rt.anchorMax = new Vector2(0.20f, 0.86f);
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            var img = go.GetComponent<Image>();
+            img.sprite = sp;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
         }
 
         private static void ApplyCompactRowTypography(Transform rowTransform)
@@ -232,7 +265,7 @@ namespace CabaretClub.UI
 
         public void OpenForTable(TableController table)
         {
-            var shiftGm = FindAnyObjectByType<ClubGameManager>();
+            var shiftGm = GetGm();
             if (shiftGm != null && (!shiftGm.isShiftRunning || shiftGm.isClosingShift))
                 return;
             if (table == null || table.currentState != TableState.NeedsAttention)
@@ -306,7 +339,7 @@ namespace CabaretClub.UI
                 if (isRowdy)
                 {
                     int giftCost = table.GetApologyGiftCost();
-                    var gm = FindAnyObjectByType<ClubGameManager>();
+                    var gm = GetGm();
                     bool canAfford = gm == null || gm.CanAffordShiftExpense(giftCost);
                     apologyGiftBtn.interactable = canAfford;
                     var cb = apologyGiftBtn.colors;
@@ -330,7 +363,7 @@ namespace CabaretClub.UI
                     : "She's giving a signal.";
             }
 
-            var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);
+            var bench = GetBench();
             if (bench != null) bench.SetZoomedPopupContext(table, showGuestCard: true);
 
             // Keep top-left Classic Cabaret choice menu compact around crisp large text
@@ -346,7 +379,7 @@ namespace CabaretClub.UI
             if (isRowdy)
                 CabaretClub.Audio.ClubAudioEvents.Instance?.PlayTroubleZoomCue();
 
-            if (cachedCamCtrl == null) cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
+            GetCamCtrl();
             if (cachedCamCtrl != null)
             {
                 cachedCamCtrl.ZoomToBooth(table.transform, isHandSignal: showSignals, onArrived: () =>
@@ -416,10 +449,10 @@ namespace CabaretClub.UI
                 }
             }
 
-            if (cachedCamCtrl == null) cachedCamCtrl = FindAnyObjectByType<Club3DCameraController>();
+            GetCamCtrl();
             if (cachedCamCtrl != null) cachedCamCtrl.ClearBoothZoom();
 
-            var bench = FindAnyObjectByType<HostessBenchUI>(FindObjectsInactive.Include);
+            var bench = GetBench();
             if (bench != null)
             {
                 if (!bench.gameObject.activeSelf) bench.gameObject.SetActive(true);
@@ -457,7 +490,7 @@ namespace CabaretClub.UI
             }
             int tNum = targetTable.tableNumber;
             int apologyCost = choiceIndex == 1 ? targetTable.GetApologyGiftCost() : 0;
-            var gm = FindAnyObjectByType<ClubGameManager>();
+            var gm = ClubSceneServices.Get<ClubGameManager>();
             if (choiceIndex == 1 && gm != null && !gm.SpendShiftExpense(apologyCost, ClubGameManager.ShiftExpenseCategory.GuestGift))
                 return;
 
@@ -481,8 +514,8 @@ namespace CabaretClub.UI
                     break;
                 case 2: // Protect girl
                     headline = "Protected hostess!";
-                    detail = "<color=#88FFAA>Girl HP +18</color>  ·  <color=#FFE066>Guest Sent Away</color>  ·  <color=#88DDFF>Trouble Cleared</color>";
-                    logMsg = $"Table No. {tNum}: Protected hostess (Girl HP +18, guest left).";
+                    detail = "<color=#88FFAA>Girl HP Protected</color>  ·  <color=#FFE066>Guest Sent Away</color>  ·  <color=#88DDFF>Trouble Cleared</color>";
+                    logMsg = $"Table No. {tNum}: Protected hostess (No HP lost, guest left).";
                     break;
                 default: // 3 = Send guest home
                     isPositive = false;
@@ -492,7 +525,7 @@ namespace CabaretClub.UI
                     break;
             }
 
-            FindAnyObjectByType<ClubGameManager>()?.LogClubEvent(logMsg);
+            GetGm()?.LogClubEvent(logMsg);
             SetMenuVisibleForHold(false);
             ShowOutcomeFeedback(showStamp: true, isPositive: isPositive, headline: headline, deltaDetail: detail);
         }
@@ -509,7 +542,7 @@ namespace CabaretClub.UI
                 }
 
                 int tNum = targetTable.tableNumber;
-                float ecoScale = FindAnyObjectByType<ClubGameManager>()?.GetEconomyScale() ?? 0.068f;
+                float ecoScale = GetGm()?.GetEconomyScale() ?? 0.068f;
                 int bonusOrder = TableController.GetBonusOrderPayout(targetTable.currentCustomer, ecoScale);
 
                 bool isCorrect = targetTable.activeSignal.Value == signal;
@@ -523,7 +556,7 @@ namespace CabaretClub.UI
                     ? $"<color=#88FFAA>Table No. {tNum}: Bonus order! (+¥{bonusOrder:N0}, Mood +20)</color>"
                     : $"<color=#FF6677>Table No. {tNum}: Wrong order!</color>";
 
-                FindAnyObjectByType<ClubGameManager>()?.LogClubEvent(logMsg);
+                GetGm()?.LogClubEvent(logMsg);
                 SetMenuVisibleForHold(false);
                 ShowOutcomeFeedback(showStamp: true, isPositive: isCorrect, headline: headline, deltaDetail: detail);
             });

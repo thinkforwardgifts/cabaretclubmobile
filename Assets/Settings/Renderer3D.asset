@@ -15,15 +15,15 @@ MonoBehaviour:
   m_Active: 1
   m_Settings:
     AOMethod: 0
-    Downsample: 0
+    Downsample: 1
     AfterOpaque: 0
     Source: 1
     NormalSamples: 1
     Intensity: 0.75
     DirectLightingStrength: 0.35
     Radius: 0.28
-    Samples: 2
-    BlurQuality: 2
+    Samples: 1
+    BlurQuality: 1
     Falloff: 100
     SampleCount: -1
 --- !u!114 &11400000
@@ -54,7 +54,7 @@ MonoBehaviour:
   - {fileID: -4220163228686484400}
   m_RendererFeatureMap: 
   xrSystemData: {fileID: 0}
-  postProcessData: {fileID: 0}
+  postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
   m_PrepassLayerMask:
     serializedVersion: 2

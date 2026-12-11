@@ -383,9 +383,6 @@ namespace CabaretClub.UI
 
         public static RectTransform CreatePanelFrame(Transform parent, string name, float xMin, float xMax, string headerTitle, bool transparentCenter = false)
         {
-            var boxSp  = Resources.Load<Sprite>("UI/Studio_HairlineBox");
-            var ruleSp = Resources.Load<Sprite>("UI/Studio_GoldRule");
-
             var outer = new GameObject(name, typeof(RectTransform));
             outer.transform.SetParent(parent, false);
             var ort = outer.GetComponent<RectTransform>();
@@ -393,37 +390,44 @@ namespace CabaretClub.UI
             ort.anchorMax = new Vector2(xMax, 0.95f);
             ort.offsetMin = Vector2.zero; ort.offsetMax = Vector2.zero;
 
+            // Ginza Art-Deco Midnight Noir-Plum scalloped-fan velvet backdrop
             var bgImg = outer.AddComponent<Image>();
-            if (boxSp != null)
+            var velvetSp = LoadMakeoverSprite("Makeover_VelvetArgyle");
+            if (velvetSp != null)
             {
-                bgImg.sprite = boxSp;
-                bgImg.type = Image.Type.Sliced;
-                bgImg.pixelsPerUnitMultiplier = 1f;
-                bgImg.color = transparentCenter ? new Color(1f, 1f, 1f, 0.45f) : Color.white;
+                bgImg.sprite = velvetSp;
+                bgImg.color = transparentCenter ? new Color(1f, 1f, 1f, 0.52f) : new Color(1f, 1f, 1f, 0.96f);
             }
             else
             {
-                bgImg.color = transparentCenter ? new Color(0.05f, 0.04f, 0.06f, 0.35f) : new Color(0.05f, 0.04f, 0.06f, 0.88f);
+                bgImg.color = transparentCenter ? new Color(0.09f, 0.03f, 0.08f, 0.45f) : new Color(0.09f, 0.03f, 0.08f, 0.94f);
             }
+
+            // 9-sliced stepped geometric champagne-gold Art-Deco corner frame
+            AddMakeoverGoldFrameOverlay(ort);
+            if (outer.GetComponent<PanelSpringReveal>() == null)
+                outer.AddComponent<PanelSpringReveal>();
 
             if (!string.IsNullOrEmpty(headerTitle))
             {
-                var txt = MakeTMP(outer.transform, headerTitle, 20, new Color(0.99f, 0.95f, 0.84f, 1f),
-                    new Vector2(0.04f, 0.912f), new Vector2(0.95f, 0.972f), TextAlignmentOptions.MidlineLeft, new Vector4(4f, 0, 4f, 0));
+                var txt = MakeTMP(outer.transform, headerTitle, 20, new Color(0.99f, 0.93f, 0.74f, 1f),
+                    new Vector2(0.05f, 0.914f), new Vector2(0.90f, 0.972f), TextAlignmentOptions.MidlineLeft, new Vector4(4f, 0, 4f, 0));
+                txt.font = CabaretUITheme.FlareStatFont;
                 txt.fontStyle = FontStyles.Bold;
-                txt.characterSpacing = 1.5f;
+                txt.characterSpacing = 1.6f;
                 txt.enableAutoSizing = true;
-                txt.fontSizeMin = 15f;
+                txt.fontSizeMin = 14f;
                 txt.fontSizeMax = 20f;
 
+                var wingSp = LoadMakeoverSprite("Makeover_WingRule");
                 var ruleObj = new GameObject("HeaderRule", typeof(RectTransform));
                 ruleObj.transform.SetParent(outer.transform, false);
                 var rrt = ruleObj.GetComponent<RectTransform>();
-                rrt.anchorMin = new Vector2(0.03f, 0.900f); rrt.anchorMax = new Vector2(0.97f, 0.908f);
+                rrt.anchorMin = new Vector2(0.04f, 0.896f); rrt.anchorMax = new Vector2(0.96f, 0.936f);
                 rrt.offsetMin = Vector2.zero; rrt.offsetMax = Vector2.zero;
                 var rImg = ruleObj.AddComponent<Image>();
-                if (ruleSp != null) rImg.sprite = ruleSp;
-                else rImg.color = new Color(0.92f, 0.84f, 0.64f, 0.55f);
+                if (wingSp != null) rImg.sprite = wingSp;
+                else rImg.color = new Color(0.92f, 0.80f, 0.52f, 0.75f);
                 rImg.raycastTarget = false;
             }
             return ort;
@@ -490,10 +494,10 @@ namespace CabaretClub.UI
             string rCode = GetRarityCode(h);
             Color rCol = GetRarityColor(rCode);
 
-            // Header row: Name · Lv · Wage | Condition (% HP)
+            // Header row: Name · Lv · Wage | Condition
             MakeTMP(parent, $"<b>{h.displayName}</b>  · Lv.{h.level}  <color=#FFD766>¥{h.hourlyWage:N0}</color>",
                 16, Color.white, new Vector2(0.20f, 0.78f), new Vector2(0.62f, 0.96f), TextAlignmentOptions.MidlineLeft);
-            MakeTMP(parent, $"<color=#{smHex}><b>{smSym} ({pct}% HP)</b></color>",
+            MakeTMP(parent, $"<color=#{smHex}><b>{smSym}</b></color>",
                 16, Color.white, new Vector2(0.62f, 0.78f), new Vector2(0.97f, 0.96f), TextAlignmentOptions.MidlineRight);
 
             // Portrait on left with universal frame + overlapping top-left crest
@@ -508,54 +512,23 @@ namespace CabaretClub.UI
             pImg.raycastTarget = false;
             ApplyFrameAndCrest(pImg, rCode, rCol);
 
-            // Middle column: HP + 4 Service Bars
-            MakeTMP(parent, "<color=#FFCC55><b>HP</b></color>", 15, Color.white, new Vector2(0.20f, 0.59f), new Vector2(0.30f, 0.73f), TextAlignmentOptions.MidlineLeft);
-            MakeBar(parent, maxHp > 0 ? curHp / (float)maxHp : 0f, 1f, smCol, new Vector2(0.31f, 0.62f), new Vector2(0.49f, 0.70f));
-            MakeTMP(parent, $"<b>{curHp}/{maxHp}</b>", 14, smCol, new Vector2(0.50f, 0.59f), new Vector2(0.63f, 0.73f), TextAlignmentOptions.MidlineRight);
-
-            (string lbl, int val, Color col)[] svc = {
-                ("BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk),  new Color(0.22f, 0.78f, 1.00f)),
-                ("ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party), new Color(1.00f, 0.86f, 0.22f)),
-                ("ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love),  new Color(0.80f, 0.24f, 1.00f)),
-                ("SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill), new Color(0.24f, 0.90f, 0.40f)),
+            // Middle column: Universal Neon Ability Bars (actual numbers only, no /100 or /maxHp)
+            (string lbl, int val, float sc, Color col)[] rows = {
+                ("HP",      curHp,                                        220f, new Color(1.00f, 0.58f, 0.14f)),
+                ("BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk),  100f, new Color(0.18f, 0.86f, 1.00f)),
+                ("ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party), 100f, new Color(1.00f, 0.92f, 0.20f)),
+                ("ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love),  100f, new Color(0.84f, 0.34f, 1.00f)),
+                ("SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill), 100f, new Color(0.26f, 0.94f, 0.42f)),
             };
-            for (int i = 0; i < svc.Length; i++)
+            for (int i = 0; i < rows.Length; i++)
             {
-                float y0 = 0.44f - i * 0.125f;
-                MakeTMP(parent, svc[i].lbl, 14, new Color(0.94f, 0.90f, 0.94f), new Vector2(0.20f, y0), new Vector2(0.33f, y0 + 0.11f), TextAlignmentOptions.MidlineLeft);
-                MakeBar(parent, Mathf.Clamp01(svc[i].val / 100f), 1f, svc[i].col, new Vector2(0.34f, y0 + 0.025f), new Vector2(0.54f, y0 + 0.085f));
-                MakeTMP(parent, $"<b>{svc[i].val}</b>", 14, Color.white, new Vector2(0.55f, y0), new Vector2(0.63f, y0 + 0.11f), TextAlignmentOptions.MidlineRight);
+                float y0 = 0.61f - i * 0.135f;
+                DrawAbilityRowBounds(parent, rows[i].lbl, rows[i].val, rows[i].sc, rows[i].col, 0.20f, 0.63f, y0, y0 + 0.12f);
             }
 
-            // Right column: 4 Personality traits
-            MakeTMP(parent, "<color=#E2C890><b>PERSONALITY</b></color>", 14, Color.white, new Vector2(0.66f, 0.59f), new Vector2(0.97f, 0.73f), TextAlignmentOptions.MidlineLeft);
-            (string lbl, AppealTrait tr)[] looks = {
-                ("Sexy", AppealTrait.Sexy), ("Beauty", AppealTrait.Beauty), ("Cute", AppealTrait.Cute), ("Funny", AppealTrait.Funny)
-            };
-            for (int i = 0; i < looks.Length; i++)
-            {
-                float y0 = 0.44f - i * 0.125f;
-                int v = h.GetEffectiveLookAppeal(looks[i].tr);
-                MakeTMP(parent, looks[i].lbl, 14, new Color(0.92f, 0.88f, 0.92f), new Vector2(0.66f, y0), new Vector2(0.84f, y0 + 0.11f), TextAlignmentOptions.MidlineLeft);
-                var iconSp = GetLookIconSprite(v);
-                if (iconSp != null)
-                {
-                    var icGo = new GameObject($"HoverLook_{looks[i].lbl}", typeof(RectTransform), typeof(Image));
-                    icGo.transform.SetParent(parent, false);
-                    var icRt = icGo.GetComponent<RectTransform>();
-                    icRt.anchorMin = new Vector2(0.85f, y0 + 0.005f);
-                    icRt.anchorMax = new Vector2(0.95f, y0 + 0.105f);
-                    icRt.offsetMin = Vector2.zero; icRt.offsetMax = Vector2.zero;
-                    var icImg = icGo.GetComponent<Image>();
-                    icImg.sprite = iconSp;
-                    icImg.preserveAspect = true;
-                    icImg.raycastTarget = false;
-                }
-                else
-                {
-                    MakeTMP(parent, GetLookSym(v), 14, Color.white, new Vector2(0.84f, y0), new Vector2(0.96f, y0 + 0.11f), TextAlignmentOptions.MidlineRight);
-                }
-            }
+            // Right column: Universal Borderless Looks Table (Bold / Elegant / Sweet / Playful)
+            MakeTMP(parent, "<b>Looks</b>", 15, new Color(1f, 0.94f, 0.97f), new Vector2(0.66f, 0.58f), new Vector2(0.97f, 0.72f), TextAlignmentOptions.MidlineLeft);
+            BuildLooksTable(parent, h, new Vector2(0.66f, 0.16f), new Vector2(0.97f, 0.56f), fontSize: 13f);
         }
 
         public static void BuildProfileCardContent(RectTransform parent, HostessData h, string roleTag = null, Color? roleColor = null)
@@ -571,23 +544,14 @@ namespace CabaretClub.UI
             string code = GetRarityCode(h);
             Color rCol = GetRarityColor(code);
 
-            // Top Rarity Crown Banner
-            var ban = new GameObject("RarityBanner", typeof(RectTransform));
-            ban.transform.SetParent(parent, false);
-            var brt = ban.GetComponent<RectTransform>();
-            brt.anchorMin = new Vector2(0.04f, 0.905f); brt.anchorMax = new Vector2(0.96f, 0.965f);
-            brt.offsetMin = Vector2.zero; brt.offsetMax = Vector2.zero;
-            ban.AddComponent<Image>().color = new Color(rCol.r * 0.35f, rCol.g * 0.35f, rCol.b * 0.35f, 0.95f);
-            MakeTMP(ban.transform, GetRarityBanner(h), 17, rCol, Vector2.zero, Vector2.one, TextAlignmentOptions.Center).fontStyle = FontStyles.Bold;
-
-            // Profile / Role Sub-Header (OUT · CURRENT / IN · NEW)
-            MakeSubHeader(parent, !string.IsNullOrEmpty(roleTag) ? roleTag : "Profile", 0.855f);
+            // Profile / Role Sub-Header (OUT · CURRENT / IN · NEW) — no extra RarityBanner bar
+            MakeSubHeader(parent, !string.IsNullOrEmpty(roleTag) ? roleTag : "Profile", 0.905f);
 
             // Portrait Box
             var pFrame = new GameObject("PortraitFrame", typeof(RectTransform));
             pFrame.transform.SetParent(parent, false);
             var prt = pFrame.GetComponent<RectTransform>();
-            prt.anchorMin = new Vector2(0.06f, 0.67f); prt.anchorMax = new Vector2(0.45f, 0.85f);
+            prt.anchorMin = new Vector2(0.06f, 0.70f); prt.anchorMax = new Vector2(0.45f, 0.89f);
             prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
             pFrame.AddComponent<Image>().color = rCol;
 
@@ -629,34 +593,60 @@ namespace CabaretClub.UI
             // Ability Sub-Header + 5 Two-Layer Bars (including per-stat caps)
             MakeSubHeader(parent, "Ability", 0.55f);
             int cap = Mathf.Clamp(h.maxStatCap, 1, 100);
-            DrawAbilityRow(parent, "HP",    Mathf.RoundToInt(GetEffectivePreShiftStamina(h)), Mathf.RoundToInt(h.maxStamina), Mathf.Max(1f, h.maxStamina), new Color(0.96f, 0.60f, 0.14f), 0.495f, showCap: true);
+            DrawAbilityRow(parent, "HP",    Mathf.RoundToInt(GetEffectivePreShiftStamina(h)), Mathf.RoundToInt(h.maxStamina), 220f, new Color(0.96f, 0.60f, 0.14f), 0.495f, showCap: true);
             DrawAbilityRow(parent, "BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk),  h.GetServiceStatCap(ServiceStat.Talk),  100f, new Color(0.22f, 0.78f, 1.00f), 0.435f, showCap: true);
             DrawAbilityRow(parent, "ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party), h.GetServiceStatCap(ServiceStat.Party), 100f, new Color(1.00f, 0.86f, 0.22f), 0.375f, showCap: true);
             DrawAbilityRow(parent, "ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love),  h.GetServiceStatCap(ServiceStat.Love),  100f, new Color(0.80f, 0.24f, 1.00f), 0.315f, showCap: true);
             DrawAbilityRow(parent, "SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill), h.GetServiceStatCap(ServiceStat.Skill), 100f, new Color(0.24f, 0.90f, 0.40f), 0.255f, showCap: true);
 
-            // Personality Sub-Header + 4-Column Table
-            MakeSubHeader(parent, "Personality", 0.205f);
+            // Personality Sub-Header + Clean 4-Column Looks Table
+            MakeSubHeader(parent, "Looks", 0.215f);
             string[] lbls = { "Bold", "Elegant", "Sweet", "Playful" };
             AppealTrait[] traits = { AppealTrait.Sexy, AppealTrait.Beauty, AppealTrait.Cute, AppealTrait.Funny };
 
+            var tableBg = new GameObject("LooksTable", typeof(RectTransform));
+            tableBg.transform.SetParent(parent, false);
+            var tbrt = tableBg.GetComponent<RectTransform>();
+            tbrt.anchorMin = new Vector2(0.06f, 0.090f); tbrt.anchorMax = new Vector2(0.94f, 0.202f);
+            tbrt.offsetMin = Vector2.zero; tbrt.offsetMax = Vector2.zero;
+
+            // Top, middle (header/icon split), and bottom hairline rules
+            MakeTableRule(tableBg.transform, new Vector2(0f, 0.985f), new Vector2(1f, 1f), new Color(0.92f, 0.84f, 0.88f, 0.75f));
+            MakeTableRule(tableBg.transform, new Vector2(0f, 0.54f),  new Vector2(1f, 0.56f), DividerRose);
+            MakeTableRule(tableBg.transform, new Vector2(0f, 0f),     new Vector2(1f, 0.015f), new Color(0.92f, 0.84f, 0.88f, 0.75f));
+
             for (int i = 0; i < 4; i++)
             {
-                float x0 = 0.05f + i * 0.225f;
-                float x1 = x0 + 0.22f;
+                float x0 = i * 0.25f;
+                float x1 = x0 + 0.25f;
+                if (i > 0)
+                    MakeTableRule(tableBg.transform, new Vector2(x0 - 0.003f, 0.02f), new Vector2(x0 + 0.003f, 0.98f), DividerRose);
+
                 var cell = new GameObject($"Look_{lbls[i]}", typeof(RectTransform));
                 cell.transform.SetParent(parent, false);
                 var crt = cell.GetComponent<RectTransform>();
-                crt.anchorMin = new Vector2(x0, 0.085f); crt.anchorMax = new Vector2(x1, 0.195f);
+                crt.anchorMin = new Vector2(0.06f + x0 * 0.88f, 0.090f);
+                crt.anchorMax = new Vector2(0.06f + x1 * 0.88f, 0.202f);
                 crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
-                cell.AddComponent<Image>().color = new Color(0.14f, 0.03f, 0.08f, 0.92f);
 
-                var lookLbl = MakeTMP(cell.transform, lbls[i], 14, Color.white, new Vector2(0.03f, 0.56f), new Vector2(0.97f, 1f), TextAlignmentOptions.Center);
+                var lookLbl = MakeTMP(cell.transform, lbls[i], 13.5f, Color.white, new Vector2(0.04f, 0.56f), new Vector2(0.96f, 0.98f), TextAlignmentOptions.Center);
                 lookLbl.enableAutoSizing = true; lookLbl.fontSizeMin = 10f; lookLbl.fontSizeMax = 14f;
                 int curVal = h.GetEffectiveLookAppeal(traits[i]);
                 Sprite curSp = GetLookIconSprite(curVal, false);
-                AddLookIconImage(cell.transform, "CurIcon", curSp, new Vector2(0.24f, 0.06f), new Vector2(0.76f, 0.56f));
+                AddLookIconImage(cell.transform, "CurIcon", curSp, new Vector2(0.18f, 0.08f), new Vector2(0.68f, 0.52f));
             }
+        }
+
+        private static void MakeTableRule(Transform parent, Vector2 min, Vector2 max, Color col)
+        {
+            var go = new GameObject("Rule", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = min; rt.anchorMax = max;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            var img = go.GetComponent<Image>();
+            img.color = col;
+            img.raycastTarget = false;
         }
 
         private static void AddLookIconImage(Transform parent, string name, Sprite sp, Vector2 min, Vector2 max)
@@ -684,36 +674,294 @@ namespace CabaretClub.UI
             MakeTMP(tag.transform, $"<b>{text}</b>", 16, Color.white, Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
         }
 
+        private static readonly Dictionary<string, Sprite> _makeoverSpriteCache = new Dictionary<string, Sprite>();
+
+        public static Sprite LoadMakeoverSprite(string name, Vector4 border = default)
+        {
+            string key = $"{name}_{border.x}_{border.y}_{border.z}_{border.w}";
+            if (_makeoverSpriteCache.TryGetValue(key, out var cached) && cached != null)
+                return cached;
+            var tex = Resources.Load<Texture2D>($"UI/Makeover/{name}");
+            if (tex == null) return null;
+            var sp = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, border);
+            sp.name = name;
+            _makeoverSpriteCache[key] = sp;
+            return sp;
+        }
+
+        public static RectTransform CreateMakeoverPanelFrame(Transform parent, string name, float xMin, float xMax, bool useVelvetBackdrop = true)
+        {
+            var outer = new GameObject(name, typeof(RectTransform));
+            outer.transform.SetParent(parent, false);
+            var ort = outer.GetComponent<RectTransform>();
+            ort.anchorMin = new Vector2(xMin, 0.04f);
+            ort.anchorMax = new Vector2(xMax, 0.96f);
+            ort.offsetMin = Vector2.zero; ort.offsetMax = Vector2.zero;
+
+            if (useVelvetBackdrop)
+            {
+                var bgImg = outer.AddComponent<Image>();
+                var velvetSp = LoadMakeoverSprite("Makeover_VelvetArgyle");
+                if (velvetSp != null) { bgImg.sprite = velvetSp; bgImg.color = Color.white; }
+                else bgImg.color = VelvetDark;
+            }
+            return ort;
+        }
+
+        public static void AddMakeoverGoldFrameOverlay(RectTransform panel)
+        {
+            var frameSp = LoadMakeoverSprite("Makeover_GoldFrame", new Vector4(86f, 86f, 86f, 86f));
+            if (frameSp == null) return;
+            var go = new GameObject("GoldFiligreeFrame", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(panel, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            var img = go.GetComponent<Image>();
+            img.sprite = frameSp;
+            img.type = Image.Type.Sliced;
+            img.raycastTarget = false;
+        }
+
+        public static void AddMakeoverCenterArchOverlay(RectTransform panel)
+        {
+            var archSp = LoadMakeoverSprite("Makeover_CenterArch");
+            if (archSp == null) return;
+            var go = new GameObject("CenterGoldArch", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(panel, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            var img = go.GetComponent<Image>();
+            img.sprite = archSp;
+            img.raycastTarget = false;
+        }
+
+        private static void MakeWingSubHeader(RectTransform parent, string title, float y)
+        {
+            var t = MakeTMP(parent, $"<i><b>{title}</b></i>", 16.5f, new Color(1f, 0.94f, 0.97f),
+                new Vector2(0.07f, y + 0.004f), new Vector2(0.55f, y + 0.044f), TextAlignmentOptions.MidlineLeft);
+            t.fontStyle = FontStyles.Bold | FontStyles.Italic;
+
+            var wingSp = LoadMakeoverSprite("Makeover_WingRule");
+            if (wingSp != null)
+            {
+                var go = new GameObject($"WingRule_{title}", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(parent, false);
+                var rt = go.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0.06f, y - 0.004f); rt.anchorMax = new Vector2(0.94f, y + 0.036f);
+                rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+                var img = go.GetComponent<Image>();
+                img.sprite = wingSp;
+                img.raycastTarget = false;
+            }
+            else
+            {
+                MakeTableRule(parent, new Vector2(0.06f, y - 0.002f), new Vector2(0.94f, y + 0.002f), DividerRose);
+            }
+        }
+
+        public static void BuildMakeoverProfileCard(RectTransform parent, HostessData h)
+        {
+            if (h == null) return;
+            string code = GetRarityCode(h);
+
+            // 1. Profile Header at top (no extra HEADLINER HOSTESS horizontal bar)
+            MakeWingSubHeader(parent, "Profile", 0.910f);
+
+            // 2. Portrait Box with corner H badge + sparkle accents
+            var pFrame = new GameObject("PortraitFrame", typeof(RectTransform));
+            pFrame.transform.SetParent(parent, false);
+            var prt = pFrame.GetComponent<RectTransform>();
+            prt.anchorMin = new Vector2(0.07f, 0.715f); prt.anchorMax = new Vector2(0.46f, 0.895f);
+            prt.offsetMin = Vector2.zero; prt.offsetMax = Vector2.zero;
+            pFrame.AddComponent<Image>().color = new Color(0.96f, 0.90f, 0.96f, 0.95f);
+
+            var pBgObj = new GameObject("PortraitBg", typeof(RectTransform));
+            pBgObj.transform.SetParent(pFrame.transform, false);
+            var pbgrt = pBgObj.GetComponent<RectTransform>();
+            pbgrt.anchorMin = Vector2.zero; pbgrt.anchorMax = Vector2.one;
+            pbgrt.offsetMin = new Vector2(3f, 3f); pbgrt.offsetMax = new Vector2(-3f, -3f);
+            pBgObj.AddComponent<Image>().color = new Color(0.18f, 0.03f, 0.10f, 0.96f);
+
+            var pImgObj = new GameObject("Portrait", typeof(RectTransform));
+            pImgObj.transform.SetParent(pFrame.transform, false);
+            var pirt = pImgObj.GetComponent<RectTransform>();
+            pirt.anchorMin = Vector2.zero; pirt.anchorMax = Vector2.one;
+            pirt.offsetMin = new Vector2(3f, 3f); pirt.offsetMax = new Vector2(-3f, -3f);
+            var pImg = pImgObj.AddComponent<Image>();
+            pImg.preserveAspect = true;
+            pImg.sprite = PortraitCache.Get(h.id);
+            pImg.raycastTarget = false;
+
+            MakeTMP(pFrame.transform, $"<b>{code}</b>", 17, Color.white, new Vector2(0.05f, 0.76f), new Vector2(0.32f, 0.98f), TextAlignmentOptions.TopLeft);
+            MakeTMP(pFrame.transform, "✦", 14, new Color(1f, 0.95f, 0.82f), new Vector2(0.72f, 0.76f), new Vector2(0.96f, 0.98f), TextAlignmentOptions.TopRight);
+
+            // Name + Lv
+            MakeTMP(parent, $"<b>{h.displayName}</b>", 20, Color.white, new Vector2(0.49f, 0.775f), new Vector2(0.94f, 0.835f), TextAlignmentOptions.MidlineLeft);
+            MakeTMP(parent, $"Lv.  <size=32><b>{h.level}</b></size>", 17, Color.white, new Vector2(0.49f, 0.680f), new Vector2(0.94f, 0.775f), TextAlignmentOptions.MidlineLeft);
+
+            // 4. Dedicated Condition (RESTED / TIRED / FATIGUED) + Yen Coin Icon + Wage Row under Portrait
+            var (condCol, condLabel) = GetSmiley(h);
+            MakeTMP(parent, $"<b>{condLabel}</b>", 15, condCol, new Vector2(0.07f, 0.616f), new Vector2(0.44f, 0.664f), TextAlignmentOptions.MidlineLeft);
+            var yenSp = LoadMakeoverSprite("Makeover_YenBadge");
+            if (yenSp != null) AddLookIconImage(parent, "YenBadge", yenSp, new Vector2(0.46f, 0.618f), new Vector2(0.56f, 0.662f));
+            MakeTMP(parent, $"<b>{h.hourlyWage:N0}</b>", 18, Color.white, new Vector2(0.58f, 0.616f), new Vector2(0.93f, 0.664f), TextAlignmentOptions.MidlineRight);
+            MakeTableRule(parent, new Vector2(0.06f, 0.610f), new Vector2(0.94f, 0.613f), new Color(1f, 0.78f, 0.88f, 0.55f));
+
+            // 5. Ability Header + 5 Neon Glow Bars (bar starts directly underneath label!)
+            MakeWingSubHeader(parent, "Ability", 0.555f);
+            DrawAbilityRow(parent, "HP",      Mathf.RoundToInt(GetEffectivePreShiftStamina(h)), Mathf.RoundToInt(h.maxStamina), 220f, new Color(1.00f, 0.58f, 0.14f), 0.498f, showCap: true);
+            DrawAbilityRow(parent, "BANTER",  h.GetEffectiveServiceStat(ServiceStat.Talk),  h.GetServiceStatCap(ServiceStat.Talk),  100f, new Color(0.18f, 0.86f, 1.00f), 0.440f, showCap: true);
+            DrawAbilityRow(parent, "ENERGY",  h.GetEffectiveServiceStat(ServiceStat.Party), h.GetServiceStatCap(ServiceStat.Party), 100f, new Color(1.00f, 0.92f, 0.20f), 0.382f, showCap: true);
+            DrawAbilityRow(parent, "ROMANCE", h.GetEffectiveServiceStat(ServiceStat.Love),  h.GetServiceStatCap(ServiceStat.Love),  100f, new Color(0.84f, 0.34f, 1.00f), 0.324f, showCap: true);
+            DrawAbilityRow(parent, "SERVICE", h.GetEffectiveServiceStat(ServiceStat.Skill), h.GetServiceStatCap(ServiceStat.Skill), 100f, new Color(0.26f, 0.94f, 0.42f), 0.266f, showCap: true);
+
+            // 6. Looks Wing Header + Borderless 4-Column Table + Gold Stacked Chevrons
+            MakeWingSubHeader(parent, "Looks", 0.212f);
+            string[] lbls = { "Bold", "Elegant", "Sweet", "Playful" };
+            AppealTrait[] traits = { AppealTrait.Sexy, AppealTrait.Beauty, AppealTrait.Cute, AppealTrait.Funny };
+
+            var tableBg = new GameObject("LooksTable", typeof(RectTransform));
+            tableBg.transform.SetParent(parent, false);
+            var tbrt = tableBg.GetComponent<RectTransform>();
+            tbrt.anchorMin = new Vector2(0.06f, 0.095f); tbrt.anchorMax = new Vector2(0.94f, 0.200f);
+            tbrt.offsetMin = Vector2.zero; tbrt.offsetMax = Vector2.zero;
+
+            MakeTableRule(tableBg.transform, new Vector2(0f, 0.985f), new Vector2(1f, 1f), new Color(1f, 0.92f, 0.96f, 0.85f));
+            MakeTableRule(tableBg.transform, new Vector2(0f, 0.54f),  new Vector2(1f, 0.56f), new Color(1f, 0.78f, 0.88f, 0.55f));
+            MakeTableRule(tableBg.transform, new Vector2(0f, 0f),     new Vector2(1f, 0.015f), new Color(1f, 0.92f, 0.96f, 0.85f));
+
+            for (int i = 0; i < 4; i++)
+            {
+                float x0 = i * 0.25f;
+                float x1 = x0 + 0.25f;
+                if (i > 0)
+                    MakeTableRule(tableBg.transform, new Vector2(x0 - 0.003f, 0.04f), new Vector2(x0 + 0.003f, 0.96f), new Color(1f, 0.78f, 0.88f, 0.45f));
+
+                var cell = new GameObject($"Look_{lbls[i]}", typeof(RectTransform));
+                cell.transform.SetParent(parent, false);
+                var cellRt = cell.GetComponent<RectTransform>();
+                cellRt.anchorMin = new Vector2(0.06f + x0 * 0.88f, 0.095f);
+                cellRt.anchorMax = new Vector2(0.06f + x1 * 0.88f, 0.200f);
+                cellRt.offsetMin = Vector2.zero; cellRt.offsetMax = Vector2.zero;
+
+                var lookLbl = MakeTMP(cell.transform, lbls[i], 13.5f, Color.white, new Vector2(0.04f, 0.56f), new Vector2(0.96f, 0.98f), TextAlignmentOptions.Center);
+                lookLbl.enableAutoSizing = true; lookLbl.fontSizeMin = 10f; lookLbl.fontSizeMax = 14f;
+                int curVal = h.GetEffectiveLookAppeal(traits[i]);
+                Sprite curSp = GetLookIconSprite(curVal, false);
+                AddLookIconImage(cell.transform, "CurIcon", curSp, new Vector2(0.14f, 0.08f), new Vector2(0.62f, 0.52f));
+
+                int delta = h.GetAccessoryLookDelta(traits[i]);
+                if (delta != 0)
+                {
+                    string chevName = delta >= 3 ? "Makeover_ChevronUp2" : delta > 0 ? "Makeover_ChevronUp" : delta <= -3 ? "Makeover_ChevronDown2" : "Makeover_ChevronDown";
+                    var chevSp = LoadMakeoverSprite(chevName);
+                    if (chevSp != null)
+                        AddLookIconImage(cell.transform, "DeltaChev", chevSp, new Vector2(0.58f, 0.08f), new Vector2(0.94f, 0.50f));
+                }
+            }
+        }
+
+        public static void DrawAbilityRowBounds(RectTransform parent, string label, int cur, float scale, Color col, float xMin, float xMax, float yMin, float yMax, float fontSize = 14f)
+        {
+            float w = xMax - xMin;
+            float h = yMax - yMin;
+            float barEnd = xMin + w * 0.83f;
+            MakeBar(parent, cur / Mathf.Max(1f, scale), 0f, col, new Vector2(xMin, yMin + h * 0.08f), new Vector2(barEnd, yMin + h * 0.40f));
+            var lblTmp = MakeTMP(parent, $"<b>{label}</b>", fontSize, Color.Lerp(col, Color.white, 0.28f),
+                new Vector2(xMin, yMin + h * 0.16f), new Vector2(xMin + w * 0.45f, yMax), TextAlignmentOptions.MidlineLeft);
+            lblTmp.font = CabaretUITheme.FlareStatFont;
+            MakeTMP(parent, $"<b>{cur}</b>", fontSize, Color.white,
+                new Vector2(xMin + w * 0.72f, yMin + h * 0.14f), new Vector2(xMax - w * 0.015f, yMax), TextAlignmentOptions.MidlineRight);
+            var lineCol = new Color(1f, 0.78f, 0.88f, 0.65f);
+            MakeTableRule(parent, new Vector2(xMin, yMin + h * 0.02f), new Vector2(xMax, yMin + h * 0.07f), lineCol);
+            MakeTableRule(parent, new Vector2(xMax - w * 0.006f, yMin + h * 0.04f), new Vector2(xMax, yMin + h * 0.34f), lineCol);
+        }
+
+        public static void BuildLooksTable(Transform parent, HostessData h, Vector2 min, Vector2 max, float fontSize = 13.5f)
+        {
+            if (h == null) return;
+            string[] lbls = { "Bold", "Elegant", "Sweet", "Playful" };
+            AppealTrait[] traits = { AppealTrait.Sexy, AppealTrait.Beauty, AppealTrait.Cute, AppealTrait.Funny };
+
+            var tableBg = new GameObject("LooksTable", typeof(RectTransform));
+            tableBg.transform.SetParent(parent, false);
+            var tbrt = tableBg.GetComponent<RectTransform>();
+            tbrt.anchorMin = min; tbrt.anchorMax = max;
+            tbrt.offsetMin = Vector2.zero; tbrt.offsetMax = Vector2.zero;
+
+            MakeTableRule(tableBg.transform, new Vector2(0f, 0.975f), new Vector2(1f, 1f), new Color(1f, 0.92f, 0.96f, 0.85f));
+            MakeTableRule(tableBg.transform, new Vector2(0f, 0.53f),  new Vector2(1f, 0.56f), new Color(1f, 0.78f, 0.88f, 0.55f));
+            MakeTableRule(tableBg.transform, new Vector2(0f, 0f),     new Vector2(1f, 0.025f), new Color(1f, 0.92f, 0.96f, 0.85f));
+
+            for (int i = 0; i < 4; i++)
+            {
+                float x0 = i * 0.25f;
+                float x1 = x0 + 0.25f;
+                if (i > 0)
+                    MakeTableRule(tableBg.transform, new Vector2(x0 - 0.004f, 0.04f), new Vector2(x0 + 0.004f, 0.96f), new Color(1f, 0.78f, 0.88f, 0.45f));
+
+                var lookLbl = MakeTMP(tableBg.transform, lbls[i], fontSize, Color.white,
+                    new Vector2(x0 + 0.01f, 0.56f), new Vector2(x1 - 0.01f, 0.97f), TextAlignmentOptions.Center);
+                lookLbl.enableAutoSizing = true; lookLbl.fontSizeMin = 9.5f; lookLbl.fontSizeMax = fontSize;
+                int curVal = h.GetEffectiveLookAppeal(traits[i]);
+                Sprite curSp = GetLookIconSprite(curVal, false);
+                if (curSp != null)
+                    AddLookIconImage(tableBg.transform, $"LookIcon_{lbls[i]}", curSp, new Vector2(x0 + 0.04f, 0.08f), new Vector2(x1 - 0.04f, 0.50f));
+                else
+                    MakeTMP(tableBg.transform, GetLookSym(curVal, false), fontSize + 2f, Color.white,
+                        new Vector2(x0 + 0.01f, 0.06f), new Vector2(x1 - 0.01f, 0.52f), TextAlignmentOptions.Center);
+            }
+        }
+
         private static void DrawAbilityRow(RectTransform parent, string label, int cur, int max, float scale, Color col, float y, bool showCap = true)
         {
-            MakeTMP(parent, $"<b>{label}</b>", 15, col, new Vector2(0.06f, y + 0.015f), new Vector2(0.38f, y + 0.055f), TextAlignmentOptions.MidlineLeft);
-            string valStr = showCap ? $"<b>{cur}/{max}</b>" : $"<b>{cur}</b>";
-            MakeTMP(parent, valStr, 15, Color.white, new Vector2(0.40f, y + 0.015f), new Vector2(0.94f, y + 0.055f), TextAlignmentOptions.MidlineRight);
-            MakeBar(parent, cur / scale, showCap ? max / scale : 0f, col, new Vector2(0.06f, y), new Vector2(0.94f, y + 0.014f));
+            // Ginza Art-Deco Ability Row:
+            // 1. Borderless glowing neon bar starts ALL THE WAY ON THE LEFT (x=0.06) directly underneath the label!
+            MakeBar(parent, cur / scale, showCap ? max / scale : 0f, col, new Vector2(0.06f, y + 0.004f), new Vector2(0.79f, y + 0.020f));
+            // 2. Bold glowing stat label sits right on top of the left end of the bar
+            var lblTmp = MakeTMP(parent, $"<b>{label}</b>", 15.5f, Color.Lerp(col, Color.white, 0.28f), new Vector2(0.06f, y + 0.008f), new Vector2(0.38f, y + 0.049f), TextAlignmentOptions.MidlineLeft);
+            lblTmp.font = CabaretUITheme.FlareStatFont;
+            // 3. Actual number only on the right (never /100)
+            MakeTMP(parent, $"<b>{cur}</b>", 15.5f, Color.white, new Vector2(0.78f, y + 0.006f), new Vector2(0.93f, y + 0.048f), TextAlignmentOptions.MidlineRight);
+            // 4. Crisp ledger underline + right-end upward L-tick
+            var lineCol = new Color(1f, 0.78f, 0.88f, 0.65f);
+            MakeTableRule(parent, new Vector2(0.06f, y + 0.001f), new Vector2(0.94f, y + 0.003f), lineCol);
+            MakeTableRule(parent, new Vector2(0.937f, y + 0.002f), new Vector2(0.94f, y + 0.016f), lineCol);
         }
 
         public static void MakeBar(RectTransform parent, float curNorm, float capNorm, Color col, Vector2 min, Vector2 max)
         {
+            // Clean borderless neon-bloom bar showing actual stat value only (no dark max/cap shade)
             var track = new GameObject("BarTrack", typeof(RectTransform));
             track.transform.SetParent(parent, false);
             var trt = track.GetComponent<RectTransform>();
             trt.anchorMin = min; trt.anchorMax = max;
             trt.offsetMin = Vector2.zero; trt.offsetMax = Vector2.zero;
-            track.AddComponent<Image>().color = new Color(0.10f, 0.02f, 0.06f, 0.95f);
 
-            var capObj = new GameObject("CapFill", typeof(RectTransform));
-            capObj.transform.SetParent(track.transform, false);
-            var crt = capObj.GetComponent<RectTransform>();
-            crt.anchorMin = Vector2.zero; crt.anchorMax = new Vector2(Mathf.Clamp01(capNorm), 1f);
-            crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
-            capObj.AddComponent<Image>().color = new Color(col.r * 0.35f, col.g * 0.35f, col.b * 0.35f, 0.85f);
+            var glowSp = LoadMakeoverSprite("Makeover_NeonBarGlow");
 
-            var fillObj = new GameObject("CurFill", typeof(RectTransform));
-            fillObj.transform.SetParent(track.transform, false);
-            var frt = fillObj.GetComponent<RectTransform>();
-            frt.anchorMin = Vector2.zero; frt.anchorMax = new Vector2(Mathf.Clamp01(curNorm), 1f);
-            frt.offsetMin = Vector2.zero; frt.offsetMax = Vector2.zero;
-            fillObj.AddComponent<Image>().color = col;
+            float curC = Mathf.Clamp01(curNorm);
+            if (curC > 0.005f)
+            {
+                var fillObj = new GameObject("CurFill", typeof(RectTransform));
+                fillObj.transform.SetParent(track.transform, false);
+                var frt = fillObj.GetComponent<RectTransform>();
+                frt.anchorMin = Vector2.zero; frt.anchorMax = new Vector2(curC, 1f);
+                frt.offsetMin = Vector2.zero; frt.offsetMax = Vector2.zero;
+                var fImg = fillObj.AddComponent<Image>();
+                if (glowSp != null) fImg.sprite = glowSp;
+                fImg.color = col;
+
+                // Bright hot inner core strip
+                var core = new GameObject("CurCore", typeof(RectTransform));
+                core.transform.SetParent(fillObj.transform, false);
+                var corert = core.GetComponent<RectTransform>();
+                corert.anchorMin = new Vector2(0f, 0.36f); corert.anchorMax = new Vector2(1f, 0.66f);
+                corert.offsetMin = Vector2.zero; corert.offsetMax = Vector2.zero;
+                core.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0.42f);
+            }
         }
 
         private static void MakeSubHeader(RectTransform parent, string title, float y)
@@ -743,6 +991,9 @@ namespace CabaretClub.UI
             rt.anchorMin = min; rt.anchorMax = max;
             rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
             var tmp = go.AddComponent<TextMeshProUGUI>();
+            var cleanFont = CabaretUITheme.CleanSansFont;
+            if (cleanFont != null) tmp.font = cleanFont;
+            else if (_crispMat != null) tmp.fontSharedMaterial = _crispMat;
             tmp.text = text;
             tmp.fontSize = size;
             tmp.enableAutoSizing = true;
@@ -752,9 +1003,108 @@ namespace CabaretClub.UI
             tmp.alignment = align;
             tmp.raycastTarget = false;
             tmp.extraPadding = true;
-            if (_crispMat != null) tmp.fontSharedMaterial = _crispMat;
             if (margin.HasValue) tmp.margin = margin.Value;
             return tmp;
+        }
+    }
+
+    /// <summary>
+    /// Crisp Riot-style spring overshoot entrance (0.94 -> 1.025 -> 1.0) and fade-in
+    /// whenever a Cabaret menu panel is activated.
+    /// </summary>
+    public class PanelSpringReveal : MonoBehaviour
+    {
+        private float elapsed = 0f;
+        private const float Duration = 0.18f;
+        private CanvasGroup cg;
+
+        private void OnEnable()
+        {
+            elapsed = 0f;
+            if (cg == null) cg = GetComponent<CanvasGroup>();
+            if (cg == null) cg = gameObject.AddComponent<CanvasGroup>();
+            if (cg != null) cg.alpha = 0.01f;
+            transform.localScale = Vector3.one * 0.94f;
+        }
+
+        private void Update()
+        {
+            if (elapsed >= Duration) return;
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / Duration);
+            float s = t < 0.6f
+                ? Mathf.Lerp(0.94f, 1.025f, t / 0.6f)
+                : Mathf.Lerp(1.025f, 1.00f, (t - 0.6f) / 0.4f);
+            transform.localScale = Vector3.one * s;
+            if (cg != null) cg.alpha = Mathf.Clamp01(t * 1.6f);
+            if (t >= 1f)
+            {
+                transform.localScale = Vector3.one;
+                if (cg != null) cg.alpha = 1f;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Cached 128x128 Art-Deco UI icon loader and >=48dp touch-target helper.
+    /// </summary>
+    public static class CabaretIconCatalog
+    {
+        private static readonly System.Collections.Generic.Dictionary<string, Sprite> Cache =
+            new System.Collections.Generic.Dictionary<string, Sprite>();
+
+        public static Sprite Load(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            if (Cache.TryGetValue(key, out var sp) && sp != null) return sp;
+            sp = Resources.Load<Sprite>($"UI/Icons/{key}") ?? Resources.Load<Sprite>($"UI/{key}");
+            Cache[key] = sp;
+            return sp;
+        }
+
+        public static Sprite GetTraitIcon(AppealTrait trait) => trait switch
+        {
+            AppealTrait.Sexy => Load("Trait_Sexy"),
+            AppealTrait.Beauty => Load("Trait_Beauty"),
+            AppealTrait.Cute => Load("Trait_Cute"),
+            _ => Load("Trait_Funny")
+        };
+
+        public static Sprite GetStatIcon(ServiceStat stat) => stat switch
+        {
+            ServiceStat.Talk => Load("Stat_Talk"),
+            ServiceStat.Party => Load("Stat_Party"),
+            ServiceStat.Love => Load("Stat_Love"),
+            _ => Load("Stat_Skill")
+        };
+
+        public static Sprite GetHandSignalIcon(HandSignalType sig) => sig switch
+        {
+            HandSignalType.GuestGlass => Load("Signal_GuestGlass"),
+            HandSignalType.LadysGlass => Load("Signal_GuestGlass"),
+            HandSignalType.Ashtray => Load("Signal_GuestAshtray"),
+            HandSignalType.Menu => Load("Signal_GuestMenu"),
+            HandSignalType.Towel => Load("Signal_OshiboriTowel"),
+            _ => Load("Signal_IceBucket")
+        };
+
+        public static Sprite GetBarIcon(string itemId)
+        {
+            string l = (itemId ?? "").ToLowerInvariant();
+            if (l.Contains("whisky") || l.Contains("whiskey")) return Load("Bar_Whisky");
+            if (l.Contains("cocktail")) return Load("Bar_Cocktail");
+            if (l.Contains("fruit")) return Load("Bar_Fruit");
+            return Load("Bar_Champagne");
+        }
+
+        public static void EnforceMinTouchTarget(RectTransform rt, float minDp = 48f)
+        {
+            if (rt == null) return;
+            float px = minDp * Mathf.Max(1f, Screen.dpi > 0f ? Screen.dpi / 160f : 1f);
+            var sz = rt.sizeDelta;
+            if (sz.x > 0f && sz.x < px) sz.x = px;
+            if (sz.y > 0f && sz.y < px) sz.y = px;
+            rt.sizeDelta = sz;
         }
     }
 }

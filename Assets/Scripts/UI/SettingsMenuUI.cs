@@ -37,7 +37,7 @@ namespace CabaretClub.UI
             float music = PlayerPrefs.GetFloat("KOC_MusicVol", 0.75f);
             float sfx = PlayerPrefs.GetFloat("KOC_SfxVol", 0.85f);
             AudioListener.volume = Mathf.Clamp01((music + sfx) * 0.5f > 0f ? 1f : 0f);
-            foreach (var src in FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var src in ClubSceneServices.GetAll<AudioSource>(true))
             {
                 if (src == null) continue;
                 src.volume = src.loop ? music : sfx;
@@ -98,31 +98,15 @@ namespace CabaretClub.UI
             });
 
             // Restore Purchases (StoreKit / Google Play Billing hook)
-            MakeActionBtn(frame, "Restore Paid Add-Ons (Store Account)", new Color(0.14f, 0.28f, 0.42f, 0.96f), 0.40f, () =>
+            MakeActionBtn(frame, "Restore Paid Add-Ons (Store Account)", new Color(0.14f, 0.28f, 0.42f, 0.96f), 0.36f, () =>
             {
                 if (statusNotice != null)
                     statusNotice.text = "<color=#66FF99>Store IAP hook ready: queries Apple/Google account receipts for DLC add-ons.</color>";
             });
 
-            bool tutsOn = InteractiveTutorialDirector.AreTutorialsEnabled();
-            MakeActionBtn(frame, $"Interactive Tutorials: {(tutsOn ? "ON" : "OFF")}",
-                tutsOn ? new Color(0.14f, 0.36f, 0.26f, 0.96f) : new Color(0.30f, 0.16f, 0.22f, 0.96f), 0.31f, () =>
-            {
-                InteractiveTutorialDirector.SetTutorialsEnabled(!InteractiveTutorialDirector.AreTutorialsEnabled());
-                Show(parent);
-            });
-
-            // Reset Tutorial
-            MakeActionBtn(frame, "Replay Onboarding Tutorial", new Color(0.22f, 0.14f, 0.24f, 0.96f), 0.22f, () =>
-            {
-                InteractiveTutorialDirector.ResetAllTutorials();
-                if (statusNotice != null)
-                    statusNotice.text = "<color=#FFD766>Tutorials reset — they will highlight & explain on your next Hub, Shift & Boss Battle.</color>";
-            });
-
             // 2-step New Game / Wipe Save
             MakeActionBtn(frame, confirmResetArmed ? "CONFIRM WIPE ALL PROGRESS?" : "New Game / Reset Save Data",
-                confirmResetArmed ? new Color(0.86f, 0.14f, 0.22f, 1f) : new Color(0.45f, 0.08f, 0.14f, 0.96f), 0.13f, () =>
+                confirmResetArmed ? new Color(0.86f, 0.14f, 0.22f, 1f) : new Color(0.45f, 0.08f, 0.14f, 0.96f), 0.20f, () =>
             {
                 if (!confirmResetArmed)
                 {
@@ -131,7 +115,7 @@ namespace CabaretClub.UI
                         statusNotice.text = "<color=#FF7788>Tap again to permanently erase local campaign & hostess progress!</color>";
                     return;
                 }
-                var prog = FindAnyObjectByType<ClubProgressionManager>(FindObjectsInactive.Include);
+                var prog = ClubSceneServices.Get<ClubProgressionManager>(true);
                 prog?.ResetAllProgress();
                 confirmResetArmed = false;
                 if (statusNotice != null)

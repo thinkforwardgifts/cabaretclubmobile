@@ -30,6 +30,7 @@ namespace CabaretClub.Floor
         private Material crossMat;
         private Material currencyBillMat;
         private Material currencyCoinMat;
+        private Material confettiMat;
         private bool prevFever = false;
 
         private Material feverBeamMat;
@@ -43,15 +44,16 @@ namespace CabaretClub.Floor
             crossMat        = CreateCrossParticleMaterial();
             currencyBillMat = CreateCurrencyBillMaterial();
             currencyCoinMat = CreateCurrencyCoinMaterial();
+            confettiMat     = CreateConfettiFlipbookMaterial();
 
             ambientMotes    = CreateAmbientMotes();
-            feverBurst      = CreateBurstSystem("FeverConfettiVFX", 160, 0.22f, 5.5f, particleMat);
+            feverBurst      = CreateBurstSystem("FeverConfettiVFX", 160, 0.24f, 5.5f, confettiMat, useFlipbook4x4: true);
             feverGoldOrbs   = CreateFeverGoldOrbs();
-            boothBurst      = CreateBurstSystem("BoothSparkleVFX", 28, 0.14f, 2.2f, particleMat);
+            boothBurst      = CreateBurstSystem("BoothSparkleVFX", 28, 0.16f, 2.2f, particleMat, useFlipbook4x4: true);
             pinkHeartsBurst = CreatePinkHeartsSystem();
             pinkRingBurst   = CreatePinkRingSystem();
             redCrossBurst   = CreateRedCrossSystem();
-            distressBurst   = CreateBurstSystem("TroubleDistressVFX", 18, 0.18f, 1.8f, particleMat);
+            distressBurst   = CreateBurstSystem("TroubleDistressVFX", 18, 0.20f, 1.8f, particleMat, useFlipbook4x4: true);
 
             UpgradeFeverBeamPivots();
         }
@@ -186,6 +188,9 @@ namespace CabaretClub.Floor
         private void Update()
         {
             bool fever = gameManager != null && gameManager.isFeverActive;
+            bool hasDiscoUpgrade = ClubDecorManager.HasDiscoUpgradeActive();
+            bool showDiscoLights = fever || hasDiscoUpgrade;
+
             if (fever && !prevFever)
                 PlayFeverBurst();
 
@@ -198,17 +203,18 @@ namespace CabaretClub.Floor
             prevFever = fever;
             if (feverBeamPivots != null)
             {
+                float speedScale = fever ? 1.0f : 0.48f;
                 for (int i = 0; i < feverBeamPivots.Length; i++)
                 {
                     if (feverBeamPivots[i] == null) continue;
-                    feverBeamPivots[i].gameObject.SetActive(fever);
-                    if (fever)
+                    feverBeamPivots[i].gameObject.SetActive(showDiscoLights);
+                    if (showDiscoLights)
                     {
                         float dir = (i % 2 == 0) ? 1f : -1f;
-                        // Slow, stately cabaret spotlight sweep (replaces rapid spinning cylinder poles)
+                        // Slow, stately cabaret spotlight sweep (boosted during Fever Time)
                         feverBeamPivots[i].localRotation = Quaternion.Euler(
-                            26f + Mathf.Sin(Time.time * 0.65f + i * 2.1f) * 8f,
-                            dir * (18f + Mathf.Sin(Time.time * 0.45f + i * 1.4f) * 24f),
+                            26f + Mathf.Sin(Time.unscaledTime * 0.65f * speedScale + i * 2.1f) * 8f,
+                            dir * (18f + Mathf.Sin(Time.unscaledTime * 0.45f * speedScale + i * 1.4f) * 24f),
                             0f);
                     }
                 }
@@ -394,6 +400,7 @@ namespace CabaretClub.Floor
             cCol.enabled = true;
             cCol.color = bGrad;
 
+            EnableFlipbook4x4(psCoins);
             coinObj.GetComponent<ParticleSystemRenderer>().sharedMaterial = currencyCoinMat;
             return psBills;
         }
@@ -447,36 +454,92 @@ namespace CabaretClub.Floor
 
         private Material CreateCurrencyCoinMaterial()
         {
-            int sz = 64;
+            var prebaked = Resources.Load<Texture2D>("VFX/VFX_CoinFlipbook");
+            if (prebaked != null) return BuildUrpParticleMat(prebaked, additive: false);
+            // Authored 4x4 (256x256) spinning & sparkling yen coin flipbook fallback
+            const int tile = 64, grid = 4, sz = tile * grid;
             var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
-            for (int y = 0; y < sz; y++)
+            for (int fy = 0; fy < grid; fy++)
             {
-                for (int x = 0; x < sz; x++)
+                for (int fx = 0; fx < grid; fx++)
                 {
-                    float nx = (x + 0.5f) / sz * 2f - 1f;
-                    float ny = (y + 0.5f) / sz * 2f - 1f;
-                    float r = Mathf.Sqrt(nx * nx + ny * ny);
-                    if (r > 0.90f)
+                    int frame = (grid - 1 - fy) * grid + fx;
+                    float phase = (frame / 16f) * Mathf.PI * 2f;
+                    float xScale = Mathf.Max(0.22f, Mathf.Abs(Mathf.Cos(phase)));
+                    float glintPos = Mathf.Sin(phase) * 0.9f;
+
+                    for (int py = 0; py < tile; py++)
                     {
-                        tex.SetPixel(x, y, Color.clear);
-                        continue;
+                        for (int px = 0; px < tile; px++)
+                        {
+                            float nx = ((px + 0.5f) / tile * 2f - 1f) / xScale;
+                            float ny = (py + 0.5f) / tile * 2f - 1f;
+                            float r = Mathf.Sqrt(nx * nx + ny * ny);
+                            if (r > 0.90f)
+                            {
+                                tex.SetPixel(fx * tile + px, fy * tile + py, Color.clear);
+                                continue;
+                            }
+                            float rim = r > 0.74f ? 1f : 0f;
+                            float shine = Mathf.Clamp01(1f - Mathf.Abs(nx + ny - glintPos) * 2.2f) * 0.45f;
+                            Color baseGold = rim > 0.5f
+                                ? new Color(1.00f, 0.92f, 0.48f, 1f)
+                                : new Color(0.96f + shine, 0.76f + shine, 0.20f + shine * 0.4f, 1f);
+                            baseGold.a = r > 0.84f ? Mathf.Clamp01((0.90f - r) / 0.06f) : 1f;
+
+                            int cx = Mathf.RoundToInt(nx * 32f), cy = py - 32;
+                            bool yenTop = (cy >= 2 && cy <= 12) && (Mathf.Abs(Mathf.Abs(cx) - (cy - 2) * 0.75f) <= 1.5f);
+                            bool yenStem = (cx >= -1 && cx <= 1) && (cy >= -12 && cy <= 2);
+                            bool yenBars = (cx >= -6 && cx <= 6) && (cy == -2 || cy == -6);
+                            if (yenTop || yenStem || yenBars)
+                                baseGold = new Color(0.55f, 0.34f, 0.04f, baseGold.a);
+
+                            tex.SetPixel(fx * tile + px, fy * tile + py, baseGold);
+                        }
                     }
-                    float rim = r > 0.74f ? 1f : 0f;
-                    float shine = Mathf.Clamp01(1f - Mathf.Abs(nx + ny + 0.35f) * 0.65f) * 0.25f;
-                    Color baseGold = rim > 0.5f
-                        ? new Color(1.00f, 0.90f, 0.42f, 1f)
-                        : new Color(0.96f + shine, 0.76f + shine, 0.18f, 1f);
-                    baseGold.a = r > 0.84f ? Mathf.Clamp01((0.90f - r) / 0.06f) : 1f;
+                }
+            }
+            tex.Apply();
+            return BuildUrpParticleMat(tex, additive: false);
+        }
 
-                    // Crisp dark-amber ¥ symbol in coin center
-                    int cx = x - 32, cy = y - 32;
-                    bool yenTop = (cy >= 2 && cy <= 12) && (Mathf.Abs(Mathf.Abs(cx) - (cy - 2) * 0.75f) <= 1.5f);
-                    bool yenStem = (cx >= -1 && cx <= 1) && (cy >= -12 && cy <= 2);
-                    bool yenBars = (cx >= -6 && cx <= 6) && (cy == -2 || cy == -6);
-                    if (yenTop || yenStem || yenBars)
-                        baseGold = new Color(0.55f, 0.34f, 0.04f, baseGold.a);
+        private Material CreateConfettiFlipbookMaterial()
+        {
+            var prebaked = Resources.Load<Texture2D>("VFX/VFX_ConfettiFlipbook");
+            if (prebaked != null) return BuildUrpParticleMat(prebaked, additive: false);
+            // Authored 4x4 (256x256) tumbling Fever confetti ribbon flipbook fallback
+            const int tile = 64, grid = 4, sz = tile * grid;
+            var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
+            for (int fy = 0; fy < grid; fy++)
+            {
+                for (int fx = 0; fx < grid; fx++)
+                {
+                    int frame = (grid - 1 - fy) * grid + fx;
+                    float phase = (frame / 16f) * Mathf.PI * 2f;
+                    float twist = Mathf.Max(0.18f, Mathf.Abs(Mathf.Cos(phase)));
+                    float ang = Mathf.Sin(phase) * 0.45f;
+                    float ca = Mathf.Cos(ang), sa = Mathf.Sin(ang);
+                    float spec = Mathf.Abs(Mathf.Sin(phase * 2f)) * 0.4f;
 
-                    tex.SetPixel(x, y, baseGold);
+                    for (int py = 0; py < tile; py++)
+                    {
+                        for (int px = 0; px < tile; px++)
+                        {
+                            float ux = (px + 0.5f) / tile * 2f - 1f;
+                            float uy = (py + 0.5f) / tile * 2f - 1f;
+                            float rx = ux * ca - uy * sa;
+                            float ry = ux * sa + uy * ca;
+                            bool inRibbon = Mathf.Abs(rx) <= 0.72f * twist && Mathf.Abs(ry) <= 0.38f;
+                            if (!inRibbon)
+                            {
+                                tex.SetPixel(fx * tile + px, fy * tile + py, Color.clear);
+                                continue;
+                            }
+                            float edge = Mathf.Clamp01((0.72f * twist - Mathf.Abs(rx)) * 6f) * Mathf.Clamp01((0.38f - Mathf.Abs(ry)) * 6f);
+                            float sheen = Mathf.Clamp01(1f - Mathf.Abs(rx * 2f + ry)) * (0.35f + spec);
+                            tex.SetPixel(fx * tile + px, fy * tile + py, new Color(1f, 0.96f + sheen * 0.04f, 0.88f + sheen * 0.12f, edge));
+                        }
+                    }
                 }
             }
             tex.Apply();
@@ -502,16 +565,36 @@ namespace CabaretClub.Floor
 
         private Material CreateSoftParticleMaterial()
         {
-            int sz = 64;
+            var prebaked = Resources.Load<Texture2D>("VFX/VFX_SparkleFlipbook");
+            if (prebaked != null) return BuildUrpParticleMat(prebaked, additive: true);
+            // Authored 4x4 (256x256) faceted star-bokeh sparkle flipbook fallback
+            const int tile = 64, grid = 4, sz = tile * grid;
             var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
-            for (int y = 0; y < sz; y++)
+            for (int fy = 0; fy < grid; fy++)
             {
-                for (int x = 0; x < sz; x++)
+                for (int fx = 0; fx < grid; fx++)
                 {
-                    float dx = (x - sz * 0.5f) / (sz * 0.5f);
-                    float dy = (y - sz * 0.5f) / (sz * 0.5f);
-                    float d = Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy));
-                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Pow(d, 2.2f)));
+                    int frame = (grid - 1 - fy) * grid + fx;
+                    float t = frame / 15f;
+                    float pulse = 0.72f + 0.28f * Mathf.Sin(t * Mathf.PI);
+                    float ang = t * Mathf.PI * 0.5f;
+                    float ca = Mathf.Cos(ang), sa = Mathf.Sin(ang);
+
+                    for (int py = 0; py < tile; py++)
+                    {
+                        for (int px = 0; px < tile; px++)
+                        {
+                            float dx = (px - tile * 0.5f) / (tile * 0.5f);
+                            float dy = (py - tile * 0.5f) / (tile * 0.5f);
+                            float r = Mathf.Sqrt(dx * dx + dy * dy);
+                            float rx = dx * ca - dy * sa;
+                            float ry = dx * sa + dy * ca;
+                            float bokeh = Mathf.Pow(Mathf.Clamp01(1f - r), 2.0f) * 0.75f;
+                            float star = Mathf.Clamp01(1f - Mathf.Min(Mathf.Abs(rx), Mathf.Abs(ry)) * 6.5f) * Mathf.Clamp01(1f - r * 1.1f);
+                            float a = Mathf.Clamp01((bokeh + star * 0.85f) * pulse);
+                            tex.SetPixel(fx * tile + px, fy * tile + py, new Color(1f, 0.96f, 0.88f, a));
+                        }
+                    }
                 }
             }
             tex.Apply();
@@ -520,20 +603,36 @@ namespace CabaretClub.Floor
 
         private Material CreateHeartParticleMaterial()
         {
-            int sz = 64;
+            var prebaked = Resources.Load<Texture2D>("VFX/VFX_HeartFlipbook");
+            if (prebaked != null) return BuildUrpParticleMat(prebaked, additive: false);
+            // Authored 4x4 (256x256) faceted crystal heart flipbook fallback
+            const int tile = 64, grid = 4, sz = tile * grid;
             var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
-            for (int y = 0; y < sz; y++)
+            for (int fy = 0; fy < grid; fy++)
             {
-                for (int x = 0; x < sz; x++)
+                for (int fx = 0; fx < grid; fx++)
                 {
-                    // Implicit heart equation: (x^2 + y^2 - 1)^3 - x^2*y^3 <= 0
-                    float nx = ((x + 0.5f) / sz * 2f - 1f) * 1.28f;
-                    float ny = ((y + 0.5f) / sz * 2f - 1f) * 1.28f + 0.12f;
-                    float eq = Mathf.Pow(nx * nx + ny * ny - 1f, 3f) - nx * nx * ny * ny * ny;
-                    float alpha = eq <= 0f ? 1f : Mathf.Clamp01(1f - eq * 6f);
-                    Color c = Color.Lerp(new Color(1f, 0.36f, 0.66f, alpha), new Color(1f, 0.78f, 0.90f, alpha), Mathf.Clamp01(ny * 0.6f + 0.5f));
-                    c.a = alpha;
-                    tex.SetPixel(x, y, c);
+                    int frame = (grid - 1 - fy) * grid + fx;
+                    float t = frame / 15f;
+                    float pulse = 1.0f + Mathf.Sin(t * Mathf.PI * 2f) * 0.08f;
+                    float sweep = -1.2f + t * 2.4f;
+
+                    for (int py = 0; py < tile; py++)
+                    {
+                        for (int px = 0; px < tile; px++)
+                        {
+                            float nx = ((px + 0.5f) / tile * 2f - 1f) * (1.28f / pulse);
+                            float ny = ((py + 0.5f) / tile * 2f - 1f) * (1.28f / pulse) + 0.12f;
+                            float eq = Mathf.Pow(nx * nx + ny * ny - 1f, 3f) - nx * nx * ny * ny * ny;
+                            float alpha = eq <= 0f ? 1f : Mathf.Clamp01(1f - eq * 6f);
+                            // Faceted crystal specular bands
+                            float facet = Mathf.Floor((nx * 3f + ny * 2f) * 2f) * 0.06f;
+                            float glint = Mathf.Clamp01(1f - Mathf.Abs(nx + ny - sweep) * 2.5f) * 0.45f;
+                            Color c = Color.Lerp(new Color(1f, 0.34f, 0.64f, alpha), new Color(1f, 0.82f, 0.94f, alpha), Mathf.Clamp01(ny * 0.55f + 0.45f + facet + glint));
+                            c.a = alpha;
+                            tex.SetPixel(fx * tile + px, fy * tile + py, c);
+                        }
+                    }
                 }
             }
             tex.Apply();
@@ -542,20 +641,36 @@ namespace CabaretClub.Floor
 
         private Material CreateRingParticleMaterial()
         {
-            int sz = 64;
+            var prebaked = Resources.Load<Texture2D>("VFX/VFX_RingFlipbook");
+            if (prebaked != null) return BuildUrpParticleMat(prebaked, additive: true);
+            // Authored 4x4 (256x256) champagne-cork shockwave ring flipbook fallback
+            const int tile = 64, grid = 4, sz = tile * grid;
             var tex = new Texture2D(sz, sz, TextureFormat.RGBA32, false);
-            for (int y = 0; y < sz; y++)
+            for (int fy = 0; fy < grid; fy++)
             {
-                for (int x = 0; x < sz; x++)
+                for (int fx = 0; fx < grid; fx++)
                 {
-                    float dx = (x - sz * 0.5f) / (sz * 0.5f);
-                    float dy = (y - sz * 0.5f) / (sz * 0.5f);
-                    float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    // Concentric double-ring (Classic Cabaret ◎ target ring)
-                    float outer = Mathf.Clamp01(1f - Mathf.Abs(r - 0.80f) / 0.14f);
-                    float inner = Mathf.Clamp01(1f - Mathf.Abs(r - 0.44f) / 0.12f);
-                    float a = Mathf.Clamp01(outer + inner * 0.85f);
-                    tex.SetPixel(x, y, new Color(1f, 0.48f, 0.76f, a));
+                    int frame = (grid - 1 - fy) * grid + fx;
+                    float t = frame / 15f;
+                    float outerR = Mathf.Lerp(0.32f, 0.90f, t);
+                    float innerR = Mathf.Lerp(0.14f, 0.56f, t);
+                    float fade = Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI) * 0.9f + 0.15f;
+
+                    for (int py = 0; py < tile; py++)
+                    {
+                        for (int px = 0; px < tile; px++)
+                        {
+                            float dx = (px - tile * 0.5f) / (tile * 0.5f);
+                            float dy = (py - tile * 0.5f) / (tile * 0.5f);
+                            float r = Mathf.Sqrt(dx * dx + dy * dy);
+                            float ang = Mathf.Atan2(dy, dx);
+                            float rays = 0.78f + 0.22f * Mathf.Cos(ang * 8f + t * 6.28f);
+                            float outer = Mathf.Clamp01(1f - Mathf.Abs(r - outerR) / 0.11f);
+                            float inner = Mathf.Clamp01(1f - Mathf.Abs(r - innerR) / 0.09f);
+                            float a = Mathf.Clamp01((outer + inner * 0.8f) * rays * fade);
+                            tex.SetPixel(fx * tile + px, fy * tile + py, new Color(1f, 0.56f, 0.80f, a));
+                        }
+                    }
                 }
             }
             tex.Apply();
@@ -613,6 +728,7 @@ namespace CabaretClub.Floor
             shape.shapeType = ParticleSystemShapeType.Box;
             shape.scale = new Vector3(34f, 5f, 14f);
 
+            EnableFlipbook4x4(ps);
             go.GetComponent<ParticleSystemRenderer>().sharedMaterial = particleMat;
             return ps;
         }
@@ -641,6 +757,7 @@ namespace CabaretClub.Floor
             shape.shapeType = ParticleSystemShapeType.Box;
             shape.scale = new Vector3(28f, 0.4f, 12f);
 
+            EnableFlipbook4x4(ps);
             go.GetComponent<ParticleSystemRenderer>().sharedMaterial = particleMat;
             return ps;
         }
@@ -682,6 +799,7 @@ namespace CabaretClub.Floor
             colLife.color = grad;
 
             go.GetComponent<ParticleSystemRenderer>().sharedMaterial = heartMat;
+            EnableFlipbook4x4(ps);
             return ps;
         }
 
@@ -719,6 +837,7 @@ namespace CabaretClub.Floor
             colLife.color = grad;
 
             go.GetComponent<ParticleSystemRenderer>().sharedMaterial = ringMat;
+            EnableFlipbook4x4(ps);
             return ps;
         }
 
@@ -763,7 +882,19 @@ namespace CabaretClub.Floor
             return ps;
         }
 
-        private ParticleSystem CreateBurstSystem(string name, int count, float size, float speed, Material mat)
+        private static void EnableFlipbook4x4(ParticleSystem ps)
+        {
+            var sheet = ps.textureSheetAnimation;
+            sheet.enabled = true;
+            sheet.mode = ParticleSystemAnimationMode.Grid;
+            sheet.numTilesX = 4;
+            sheet.numTilesY = 4;
+            sheet.animation = ParticleSystemAnimationType.WholeSheet;
+            sheet.frameOverTime = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0f, 1f, 1f));
+            sheet.cycleCount = 1;
+        }
+
+        private ParticleSystem CreateBurstSystem(string name, int count, float size, float speed, Material mat, bool useFlipbook4x4 = false)
         {
             var go = new GameObject(name);
             go.transform.SetParent(transform, false);
@@ -788,8 +919,30 @@ namespace CabaretClub.Floor
             shape.shapeType = ParticleSystemShapeType.Sphere;
             shape.radius = 0.6f;
 
+            if (useFlipbook4x4) EnableFlipbook4x4(ps);
             go.GetComponent<ParticleSystemRenderer>().sharedMaterial = mat;
             return ps;
+        }
+
+        private void OnDestroy()
+        {
+            void DisposeMat(ref Material m)
+            {
+                if (m == null) return;
+                var tex = m.mainTexture;
+                if (tex != null && string.IsNullOrEmpty(tex.name)) Destroy(tex);
+                Destroy(m);
+                m = null;
+            }
+            DisposeMat(ref particleMat);
+            DisposeMat(ref heartMat);
+            DisposeMat(ref ringMat);
+            DisposeMat(ref crossMat);
+            DisposeMat(ref currencyBillMat);
+            DisposeMat(ref currencyCoinMat);
+            DisposeMat(ref confettiMat);
+            DisposeMat(ref feverBeamMat);
+            if (feverConeMesh != null) { Destroy(feverConeMesh); feverConeMesh = null; }
         }
     }
 }

@@ -181,6 +181,79 @@ namespace CabaretClub.Core
         public string equippedJewelryId = "";
         public string equippedPerfumeId = "";
 
+        // Headliner 5-Slot Dressing Room Accessories
+        public string equippedGlassesId = "";
+        public string equippedNecklaceId = "";
+        public string equippedTiaraId = "";
+        public string equippedHairpinId = "";
+        public string equippedEarringsId = "";
+        public string equippedMakeupId = "";
+        public string equippedHairId = "";
+
+        public string GetEquippedAccessoryId(AccessorySlot slot) => slot switch
+        {
+            AccessorySlot.Glasses    => equippedGlassesId,
+            AccessorySlot.Necklace   => equippedNecklaceId,
+            AccessorySlot.TiaraCrown => equippedTiaraId,
+            AccessorySlot.Hairpin    => equippedHairpinId,
+            AccessorySlot.Earrings   => equippedEarringsId,
+            AccessorySlot.Dress      => equippedDressId,
+            AccessorySlot.Makeup     => equippedMakeupId,
+            AccessorySlot.HairStyle  => equippedHairId,
+            _                        => ""
+        };
+
+        public void SetEquippedAccessoryId(AccessorySlot slot, string accessoryId)
+        {
+            string val = accessoryId ?? "";
+            switch (slot)
+            {
+                case AccessorySlot.Glasses:    equippedGlassesId  = val; break;
+                case AccessorySlot.Necklace:   equippedNecklaceId = val; break;
+                case AccessorySlot.TiaraCrown: equippedTiaraId    = val; break;
+                case AccessorySlot.Hairpin:    equippedHairpinId  = val; break;
+                case AccessorySlot.Earrings:   equippedEarringsId = val; break;
+                case AccessorySlot.Dress:      equippedDressId    = val; break;
+                case AccessorySlot.Makeup:     equippedMakeupId   = val; break;
+                case AccessorySlot.HairStyle:  equippedHairId     = val; break;
+            }
+        }
+
+        public List<string> GetEquippedAccessoryIds()
+        {
+            var list = new List<string>(8);
+            if (!string.IsNullOrEmpty(equippedGlassesId))  list.Add(equippedGlassesId);
+            if (!string.IsNullOrEmpty(equippedNecklaceId)) list.Add(equippedNecklaceId);
+            if (!string.IsNullOrEmpty(equippedTiaraId))    list.Add(equippedTiaraId);
+            if (!string.IsNullOrEmpty(equippedHairpinId))  list.Add(equippedHairpinId);
+            if (!string.IsNullOrEmpty(equippedEarringsId)) list.Add(equippedEarringsId);
+            if (!string.IsNullOrEmpty(equippedDressId))    list.Add(equippedDressId);
+            if (!string.IsNullOrEmpty(equippedMakeupId))   list.Add(equippedMakeupId);
+            if (!string.IsNullOrEmpty(equippedHairId))     list.Add(equippedHairId);
+            return list;
+        }
+
+        public int GetAccessoryLookDelta(AppealTrait trait)
+        {
+            if (!IsHeadliner) return 0;
+            int total = 0;
+            var ids = GetEquippedAccessoryIds();
+            for (int i = 0; i < ids.Count; i++)
+            {
+                var def = AccessoryCatalog.GetById(ids[i]);
+                if (def == null) continue;
+                total += trait switch
+                {
+                    AppealTrait.Sexy   => def.boldDelta,
+                    AppealTrait.Beauty => def.elegantDelta,
+                    AppealTrait.Cute   => def.sweetDelta,
+                    AppealTrait.Funny  => def.playfulDelta,
+                    _                  => 0
+                };
+            }
+            return total;
+        }
+
         /// <summary>
         /// Placeholder for Girl Leveling Up (Level 1..30): upgrades Talk / Party / Love / Skill!
         /// Preserves her 1-Good / 2-Mediocre / 1-Bad identity (specialty grows fastest, weakness stays lowest).
@@ -236,11 +309,11 @@ namespace CabaretClub.Core
             return Mathf.Clamp(raw + GetLevelServiceBonus(stat), 0, cap);
         }
 
-        /// <summary>Effective Look Appeal (Base + Option Training gains, not Dressing Room; clamped 0..100 for Headliners / maxStatCap for Recruits).</summary>
+        /// <summary>Effective Look Appeal (Base + Date Option Training + zero-sum Accessory trade-offs; clamped 0..100 / maxStatCap).</summary>
         public int GetEffectiveLookAppeal(AppealTrait trait)
         {
             if (stats == null) return 0;
-            int raw = stats.GetAppeal(trait);
+            int raw = stats.GetAppeal(trait) + GetAccessoryLookDelta(trait) * 3;
             int cap = IsHeadliner ? 100 : Mathf.Clamp(maxStatCap, 1, 100);
             return Mathf.Clamp(raw, 0, cap);
         }
@@ -250,20 +323,20 @@ namespace CabaretClub.Core
                                 || id == "hos_01" || id == "hos_02" || id == "hos_03" || id == "hos_04"
                                 || id == "hos_05" || id == "hos_06" || id == "hos_07" || id == "hos_08";
 
-        public int MaxLevel => 30;
+        public int MaxLevel => 35;
 
-        /// <summary>Progressive XP curve (Lv.1->30): early level takes 1 good shift (100 XP), reaching ~Lv.28-30 over ~100 shifts.</summary>
+        /// <summary>Progressive XP curve (Lv.1->35): unlocks Lv.30 Bond Finales by r9 Ginza and caps at Lv.35 for the Penthouse Final & Endless.</summary>
         public int GetXpRequiredForNextLevel()
         {
             int lv = Mathf.Max(0, level - 1);
-            return 100 + lv * 35 + lv * lv * 2;
+            return 80 + lv * 20 + lv * lv;
         }
 
-        /// <summary>Shift XP from active table time + sales earned (1 XP/s worked + 1 XP per ¥250 sales).</summary>
+        /// <summary>Shift XP from active table time + sales earned (1.25 XP/s worked + 1 XP per ¥180 sales).</summary>
         public void AddTimeWorkedExperience(float secondsWorked, int shiftSales = 0)
         {
             if ((secondsWorked <= 0f && shiftSales <= 0) || level >= MaxLevel) return;
-            xp += Mathf.Max(1, Mathf.RoundToInt(secondsWorked + shiftSales / 250f));
+            xp += Mathf.Max(1, Mathf.RoundToInt(secondsWorked * 1.25f + shiftSales / 180f));
         }
 
         /// <summary>Converts accumulated shift XP into real Level-Ups (Lv.40 Headliner / Lv.30 Recruit) and upgrades Max HP.</summary>
@@ -277,7 +350,15 @@ namespace CabaretClub.Core
                 if (xp < req) break;
                 xp -= req;
                 level++;
-                maxStamina = Mathf.Min(220f, maxStamina + 4f);
+                bool isMilestone = (level % 5) == 0;
+                maxStamina = Mathf.Min(220f, maxStamina + (isMilestone ? 6f : 4f));
+                if (isMilestone && stats != null)
+                {
+                    stats.talk  = Mathf.Min(100, stats.talk + 2);
+                    stats.party = Mathf.Min(100, stats.party + 2);
+                    stats.love  = Mathf.Min(100, stats.love + 2);
+                    stats.skill = Mathf.Min(100, stats.skill + 2);
+                }
                 gained++;
             }
             if (level >= capLv) xp = 0;
@@ -404,6 +485,7 @@ namespace CabaretClub.Core
         public float heightScaleOverride = 1.0f;
         public Color customSuitColor = new Color(0.14f, 0.15f, 0.20f);
         public Color customHairColor = new Color(0.12f, 0.10f, 0.09f);
+        public bool isGoldenCritic = false;
 
         private static readonly Color HairBlack    = new Color(0.08f, 0.07f, 0.09f);
         private static readonly Color HairEspresso = new Color(0.20f, 0.12f, 0.08f);

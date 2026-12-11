@@ -20,7 +20,7 @@ namespace CabaretClub.UI
         /// <summary>Glyphs pre-added to both font atlases (ellipsis is required by TMP's Ellipsis overflow mode).</summary>
         public const string PrebakedGlyphs =
             "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789" +
-            ".,:;!?'\"()[]<>/\\-+=_*&%#@~|·¥$\u2014\u2013\u00D7\u25CF\u25C6\u2716\u2713\u2026\u25CB\u25CE\u25B3▶◀▲▼★♥→";
+            ".,:;!?'\"()[]<>/\\-+=_*&%#@~|·¥$\u2014\u2013\u00D7\u25CF\u25C6\u2715\u2716\u2713\u2022\u2026\u25CB\u25CE\u25B3▶◀▲▼★♥→";
 
         private static void PrebakeGlyphs(TMP_FontAsset fa)
         {

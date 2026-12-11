@@ -17,7 +17,6 @@ namespace CabaretClub.UI
         public ClubProgressionManager progression;
         public CabaretFullUIManager fullUI;
         public OpeningShiftCutscene openingCutscene;
-        public GameplayTutorialUI tutorialUI;
         public GameObject titleDecorRoot;
         public GameObject[] gameplayHudObjects;
 
@@ -38,7 +37,7 @@ namespace CabaretClub.UI
         private void Start()
         {
             if (fullUI == null)
-                fullUI = FindAnyObjectByType<CabaretFullUIManager>(FindObjectsInactive.Include);
+                fullUI = ClubSceneServices.Get<CabaretFullUIManager>(true);
 
             if (dateBtn != null)
                 dateBtn.gameObject.SetActive(false);
@@ -57,7 +56,7 @@ namespace CabaretClub.UI
             if (transform.root != null)
                 CabaretUITheme.ApplyToHierarchy(transform.root);
 
-            cabaretMenu = FindAnyObjectByType<CabaretMenuController>(FindObjectsInactive.Include);
+            cabaretMenu = ClubSceneServices.Get<CabaretMenuController>(true);
             if (cabaretMenu == null)
                 cabaretMenu = gameObject.AddComponent<CabaretMenuController>();
             cabaretMenu.officeScreen = this;
@@ -67,7 +66,16 @@ namespace CabaretClub.UI
 
             if (officeRoot != null && officeRoot.activeSelf)
             {
-                cabaretMenu.OpenHub();
+                if (progression != null && progression.shiftsCompleted == 0 && !PlayerPrefs.HasKey("CabaretClub_TutorialDone"))
+                {
+                    if (officeRoot != null) officeRoot.SetActive(false);
+                    cabaretMenu.HideAll();
+                    StorylineCutscenePlayer.PlayChapterIfUnseen(1, EnterShift);
+                }
+                else
+                {
+                    cabaretMenu.OpenHub();
+                }
             }
         }
 
@@ -107,22 +115,17 @@ namespace CabaretClub.UI
         private void BeginLiveShift()
         {
             if (titleDecorRoot != null) titleDecorRoot.SetActive(false);
-            if (gameplayHudObjects != null)
-                foreach (var g in gameplayHudObjects)
-                    if (g != null) g.SetActive(true);
-            var camCtrl = FindAnyObjectByType<CabaretClub.Floor.Club3DCameraController>();
+            SetGameplayHudVisible(true);
+            var camCtrl = ClubSceneServices.Get<CabaretClub.Floor.Club3DCameraController>();
             if (camCtrl != null) camCtrl.cinematicShowcase = false;
             if (gameManager != null) gameManager.StartShift();
-            if (tutorialUI != null) tutorialUI.ShowIfFirstTime();
         }
 
         public void ShowOffice()
         {
             Time.timeScale = 1f;
-            if (gameplayHudObjects != null)
-                foreach (var g in gameplayHudObjects)
-                    if (g != null) g.SetActive(false);
-            var camCtrl = FindAnyObjectByType<CabaretClub.Floor.Club3DCameraController>();
+            SetGameplayHudVisible(false);
+            var camCtrl = ClubSceneServices.Get<CabaretClub.Floor.Club3DCameraController>();
             if (camCtrl != null) camCtrl.cinematicShowcase = true;
             RefreshOfficeUI();
             if (cabaretMenu != null)
@@ -133,7 +136,15 @@ namespace CabaretClub.UI
 
         private void ShowOfficeAfterSummary()
         {
+            SetGameplayHudVisible(false);
             RefreshOfficeUI();
+        }
+
+        private void SetGameplayHudVisible(bool visible)
+        {
+            if (gameplayHudObjects == null) return;
+            foreach (var g in gameplayHudObjects)
+                if (g != null) g.SetActive(visible);
         }
 
         public void RefreshOfficeUI()

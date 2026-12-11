@@ -1,0 +1,574 @@
+fileFormatVersion: 2
+guid: 284997f884e348b4db6de0a2d91c69d4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4349392905985996753
+    second: VFX_ConfettiFlipbook_0
+  - first:
+      213: -7278237706859230032
+    second: VFX_ConfettiFlipbook_1
+  - first:
+      213: 8144535481603826362
+    second: VFX_ConfettiFlipbook_2
+  - first:
+      213: 2110579100768895202
+    second: VFX_ConfettiFlipbook_3
+  - first:
+      213: -4140007696060045864
+    second: VFX_ConfettiFlipbook_4
+  - first:
+      213: 2334146064543474351
+    second: VFX_ConfettiFlipbook_5
+  - first:
+      213: -1664105695373874240
+    second: VFX_ConfettiFlipbook_6
+  - first:
+      213: -2019081772234573246
+    second: VFX_ConfettiFlipbook_7
+  - first:
+      213: 7974795732139565212
+    second: VFX_ConfettiFlipbook_8
+  - first:
+      213: 2208785977437646003
+    second: VFX_ConfettiFlipbook_9
+  - first:
+      213: 5631711092660776755
+    second: VFX_ConfettiFlipbook_10
+  - first:
+      213: 8542673055297686607
+    second: VFX_ConfettiFlipbook_11
+  - first:
+      213: -6402975537848800357
+    second: VFX_ConfettiFlipbook_12
+  - first:
+      213: 8848749219139168791
+    second: VFX_ConfettiFlipbook_13
+  - first:
+      213: 2744563277529333064
+    second: VFX_ConfettiFlipbook_14
+  - first:
+      213: 3709220957528450000
+    second: VFX_ConfettiFlipbook_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 48
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 208
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28c912323ad3a3c0800000000000000
+      internalID: -4349392905985996753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_1
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 205
+        width: 54
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc4dcb0e518efa90800000000000000
+      internalID: -7278237706859230032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_2
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 204
+        width: 46
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab2af817ed3370170800000000000000
+      internalID: 8144535481603826362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_3
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 206
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e081b382884a4d10800000000000000
+      internalID: 2110579100768895202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_4
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 144
+        width: 26
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d525f46fecbb86c0800000000000000
+      internalID: -4140007696060045864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_5
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 142
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa26df69a7d846020800000000000000
+      internalID: 2334146064543474351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_6
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 140
+        width: 46
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb2986dfa8e7e8e0800000000000000
+      internalID: -1664105695373874240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_7
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 141
+        width: 54
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24afd7163d7caf3e0800000000000000
+      internalID: -2019081772234573246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_8
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 80
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c90ea72577a2cae60800000000000000
+      internalID: 7974795732139565212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_9
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 77
+        width: 54
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bce802d42f27ae10800000000000000
+      internalID: 2208785977437646003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_10
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 76
+        width: 46
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f2ca3966bd72e40800000000000000
+      internalID: 5631711092660776755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_11
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 78
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cc15df1ebad8670800000000000000
+      internalID: 8542673055297686607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_12
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 16
+        width: 26
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ba1093caf0427a0800000000000000
+      internalID: -6402975537848800357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_13
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 14
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a2e4938821dca70800000000000000
+      internalID: 8848749219139168791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_14
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 12
+        width: 46
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84db7b472c5a61620800000000000000
+      internalID: 2744563277529333064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ConfettiFlipbook_15
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 13
+        width: 54
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3eaeefeccc97330800000000000000
+      internalID: 3709220957528450000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_ConfettiFlipbook_0: -4349392905985996753
+      VFX_ConfettiFlipbook_1: -7278237706859230032
+      VFX_ConfettiFlipbook_10: 5631711092660776755
+      VFX_ConfettiFlipbook_11: 8542673055297686607
+      VFX_ConfettiFlipbook_12: -6402975537848800357
+      VFX_ConfettiFlipbook_13: 8848749219139168791
+      VFX_ConfettiFlipbook_14: 2744563277529333064
+      VFX_ConfettiFlipbook_15: 3709220957528450000
+      VFX_ConfettiFlipbook_2: 8144535481603826362
+      VFX_ConfettiFlipbook_3: 2110579100768895202
+      VFX_ConfettiFlipbook_4: -4140007696060045864
+      VFX_ConfettiFlipbook_5: 2334146064543474351
+      VFX_ConfettiFlipbook_6: -1664105695373874240
+      VFX_ConfettiFlipbook_7: -2019081772234573246
+      VFX_ConfettiFlipbook_8: 7974795732139565212
+      VFX_ConfettiFlipbook_9: 2208785977437646003
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

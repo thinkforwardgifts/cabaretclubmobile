@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -51,7 +51,7 @@ namespace CabaretClub.UI
             frame.anchorMin = new Vector2(0.16f, 0.10f);
             frame.anchorMax = new Vector2(0.84f, 0.90f);
 
-            var prog = FindAnyObjectByType<ClubProgressionManager>(FindObjectsInactive.Include);
+            var prog = ClubSceneServices.Get<ClubProgressionManager>(true);
             bool tempProg = false;
             if (prog == null)
             {
@@ -60,7 +60,7 @@ namespace CabaretClub.UI
                 prog.LoadGame();
                 tempProg = true;
             }
-            var gm   = FindAnyObjectByType<ClubGameManager>(FindObjectsInactive.Include);
+            var gm   = ClubSceneServices.Get<ClubGameManager>(true);
 
             CabaretMenuChrome.MakeTMP(frame, "<b>JUMP TO TOKYO REGION</b> (unlocks Headliners, Recruits & Rank #2 Boss Battle)", 13,
                 new Color(0.99f, 0.95f, 0.84f), new Vector2(0.04f, 0.81f), new Vector2(0.96f, 0.88f), TextAlignmentOptions.MidlineLeft);
@@ -189,10 +189,32 @@ namespace CabaretClub.UI
                 gm.DebugInstantWinShift();
             });
 
-            statusTxt = CabaretMenuChrome.MakeTMP(frame, "Ready for QA audit.", 12, new Color(0.65f, 0.95f, 0.78f),
-                new Vector2(0.04f, 0.03f), new Vector2(0.72f, 0.11f), TextAlignmentOptions.MidlineLeft);
+            MakeBtn(frame, "Force Gold Critic", new Vector2(0.04f, 0.08f), new Vector2(0.26f, 0.125f), () =>
+            {
+                MidGameHooksCatalog.ForceGoldenCriticNextShift = true;
+                SetStatus("Armed: The Golden Critic will visit on the next standard shift!");
+            });
 
-            MakeBtn(frame, "Close", new Vector2(0.75f, 0.03f), new Vector2(0.96f, 0.11f), () =>
+            MakeBtn(frame, "Test Office Event", new Vector2(0.275f, 0.08f), new Vector2(0.495f, 0.125f), () =>
+            {
+                if (gm == null) { SetStatus("Open Gameplay scene to test Office Event."); return; }
+                var ev = MidGameHooksCatalog.OfficeEvents[UnityEngine.Random.Range(0, MidGameHooksCatalog.OfficeEvents.Length)];
+                Destroy(modalRoot);
+                MidGameHooksOverlayUI.Instance?.ShowOfficeRumorEvent(ev, gm);
+            });
+
+            MakeBtn(frame, "Test Bond Scene", new Vector2(0.51f, 0.08f), new Vector2(0.73f, 0.125f), () =>
+            {
+                if (gm == null || gm.roster == null || gm.roster.Count == 0) { SetStatus("No roster loaded."); return; }
+                var h = gm.roster.Find(x => x != null && x.maxStatCap >= 100) ?? gm.roster[0];
+                Destroy(modalRoot);
+                MidGameHooksOverlayUI.Instance?.ShowBondScene(h, 10);
+            });
+
+            statusTxt = CabaretMenuChrome.MakeTMP(frame, "Ready for QA audit.", 12, new Color(0.65f, 0.95f, 0.78f),
+                new Vector2(0.04f, 0.02f), new Vector2(0.72f, 0.075f), TextAlignmentOptions.MidlineLeft);
+
+            MakeBtn(frame, "Close", new Vector2(0.75f, 0.02f), new Vector2(0.96f, 0.11f), () =>
             {
                 if (tempProg && prog != null) Destroy(prog.gameObject);
                 if (modalRoot != null) Destroy(modalRoot);
@@ -209,8 +231,8 @@ namespace CabaretClub.UI
 
         private static void RefreshHubIfVisible()
         {
-            FindAnyObjectByType<ClubOfficeScreen>(FindObjectsInactive.Include)?.RefreshOfficeUI();
-            var menu = FindAnyObjectByType<CabaretMenuController>(FindObjectsInactive.Include);
+            ClubSceneServices.Get<ClubOfficeScreen>(true)?.RefreshOfficeUI();
+            var menu = ClubSceneServices.Get<CabaretMenuController>(true);
             if (menu != null && menu.IsOpen)
                 menu.RefreshIfOpen();
         }
