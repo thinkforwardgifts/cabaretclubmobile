@@ -15,7 +15,7 @@ namespace CabaretClub.Floor
         public Light mainClubLight;
         public bool suspended = false;
         public Color normalColor = new Color(1f, 0.82f, 0.60f); // Warm 2900K Ginza lounge tungsten
-        public float normalIntensity = 0.22f;
+        public float normalIntensity = 0.36f;
         public Color feverGold = new Color(1.00f, 0.85f, 0.44f);
         public Color feverMagenta = new Color(0.98f, 0.56f, 0.78f);
 
@@ -42,9 +42,9 @@ namespace CabaretClub.Floor
 
         private void SetupJewelToneAtmosphereAndPost()
         {
-            // Rich midnight-plum ambient instead of muddy grey/brown
+            // Warm mahogany-amber ambient so dark booths & suits retain readable detail
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.24f, 0.14f, 0.30f, 1f);
+            RenderSettings.ambientLight = new Color(0.34f, 0.24f, 0.22f, 1f);
 
             var cam = Camera.main;
             if (cam != null)
@@ -74,18 +74,18 @@ namespace CabaretClub.Floor
                 bloom.tint.Override(new Color(1.00f, 0.88f, 0.74f, 1f));
 
                 colorAdj = profile.Add<ColorAdjustments>(true);
-                colorAdj.postExposure.Override(0.16f);
-                colorAdj.contrast.Override(14f);
+                colorAdj.postExposure.Override(0.28f);
+                colorAdj.contrast.Override(8f);
                 colorAdj.saturation.Override(16f);
 
                 var split = profile.Add<SplitToning>(true);
-                split.shadows.Override(new Color(0.24f, 0.12f, 0.36f, 1f));    // Royal plum shadows
+                split.shadows.Override(new Color(0.28f, 0.18f, 0.16f, 1f));    // Warm espresso shadows
                 split.highlights.Override(new Color(1.00f, 0.86f, 0.62f, 1f)); // Champagne-gold highlights
-                split.balance.Override(-10f);
+                split.balance.Override(-6f);
 
                 var vig = profile.Add<Vignette>(true);
-                vig.color.Override(new Color(0.08f, 0.03f, 0.15f, 1f));
-                vig.intensity.Override(0.24f);
+                vig.color.Override(new Color(0.10f, 0.04f, 0.06f, 1f));
+                vig.intensity.Override(0.15f);
                 vig.smoothness.Override(0.48f);
 
                 dof = profile.Add<DepthOfField>(true);
@@ -128,14 +128,14 @@ namespace CabaretClub.Floor
                 {
                     var ltGo = new GameObject("WarmTablePoolLight");
                     ltGo.transform.SetParent(booth.transform, false);
-                    ltGo.transform.localPosition = new Vector3(0f, 1.38f, 0f);
+                    ltGo.transform.localPosition = new Vector3(0f, 1.15f, 0.15f);
                     var lt = ltGo.AddComponent<Light>();
                     lt.type = LightType.Point;
-                    lt.renderMode = LightRenderMode.ForceVertex;
+                    lt.renderMode = LightRenderMode.Auto;
                     lt.shadows = LightShadows.None;
-                    lt.color = new Color(1.00f, 0.78f, 0.46f, 1f);
-                    lt.intensity = 1.45f;
-                    lt.range = 3.6f;
+                    lt.color = new Color(1.00f, 0.78f, 0.44f, 1f);
+                    lt.intensity = 2.20f;
+                    lt.range = 4.2f;
                 }
 
                 if (booth.transform.Find("BoothContactShadow") == null)
@@ -175,32 +175,32 @@ namespace CabaretClub.Floor
             if (themeId == "theme_imperial")
             {
                 normalColor = new Color(1.00f, 0.88f, 0.56f);
-                normalIntensity = 0.24f;
-                RenderSettings.ambientLight = new Color(0.28f, 0.20f, 0.14f, 1f);
+                normalIntensity = 0.38f;
+                RenderSettings.ambientLight = new Color(0.36f, 0.26f, 0.18f, 1f);
                 if (accentMagenta != null) accentMagenta.color = new Color(1.00f, 0.76f, 0.32f);
                 if (accentCyan != null) accentCyan.color = new Color(1.00f, 0.88f, 0.54f);
             }
             else if (themeId == "theme_roppongi")
             {
                 normalColor = new Color(0.86f, 0.84f, 1.00f);
-                normalIntensity = 0.20f;
-                RenderSettings.ambientLight = new Color(0.14f, 0.16f, 0.34f, 1f);
+                normalIntensity = 0.34f;
+                RenderSettings.ambientLight = new Color(0.22f, 0.22f, 0.38f, 1f);
                 if (accentMagenta != null) accentMagenta.color = new Color(0.96f, 0.22f, 0.88f);
                 if (accentCyan != null) accentCyan.color = new Color(0.18f, 0.90f, 1.00f);
             }
             else if (themeId == "theme_sakura")
             {
                 normalColor = new Color(1.00f, 0.84f, 0.90f);
-                normalIntensity = 0.23f;
-                RenderSettings.ambientLight = new Color(0.28f, 0.16f, 0.24f, 1f);
+                normalIntensity = 0.37f;
+                RenderSettings.ambientLight = new Color(0.36f, 0.24f, 0.28f, 1f);
                 if (accentMagenta != null) accentMagenta.color = new Color(1.00f, 0.58f, 0.78f);
                 if (accentCyan != null) accentCyan.color = new Color(1.00f, 0.86f, 0.72f);
             }
             else
             {
-                normalColor = new Color(1f, 0.82f, 0.60f);
-                normalIntensity = 0.22f;
-                RenderSettings.ambientLight = new Color(0.24f, 0.14f, 0.30f, 1f);
+                normalColor = new Color(1f, 0.84f, 0.58f);
+                normalIntensity = 0.36f;
+                RenderSettings.ambientLight = new Color(0.34f, 0.24f, 0.22f, 1f);
                 if (accentMagenta != null) accentMagenta.color = new Color(0.98f, 0.28f, 0.72f);
                 if (accentCyan != null) accentCyan.color = new Color(0.22f, 0.86f, 1.00f);
             }
@@ -260,7 +260,7 @@ namespace CabaretClub.Floor
                 // Vibrant champagne-gold to neon rose-magenta Fever pulse
                 float breathe = 0.5f - 0.5f * Mathf.Cos(Time.unscaledTime * 1.65f);
                 mainClubLight.color = Color.Lerp(feverGold, feverMagenta, breathe);
-                mainClubLight.intensity = Mathf.Lerp(0.62f, 0.86f, breathe);
+                mainClubLight.intensity = Mathf.Lerp(0.70f, 0.92f, breathe);
                 if (bloom != null) bloom.intensity.Override(Mathf.Lerp(0.54f, 0.72f, breathe));
                 if (colorAdj != null) colorAdj.saturation.Override(24f);
             }
