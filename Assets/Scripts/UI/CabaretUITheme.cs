@@ -224,16 +224,20 @@ namespace CabaretClub.UI
                 }
             }
 
-            // Ensure all sliced thin-border Images render at crisp 1.0x pixel density (no stretched thick borders)
+            // Ensure all sliced thin-border Images render at crisp 1.0x pixel density and never blow out as blinding white boxes
             var imgs = root.GetComponentsInChildren<Image>(true);
             for (int i = 0; i < imgs.Length; i++)
             {
                 var img = imgs[i];
-                if (img != null && img.type == Image.Type.Sliced && img.sprite != null)
+                if (img != null && img.sprite != null)
                 {
                     string sn = img.sprite.name;
-                    if (sn.StartsWith("Studio_") || sn.StartsWith("Cabaret_") || sn == "Panel_Glass" || sn.StartsWith("Btn_"))
+                    if (img.type == Image.Type.Sliced && (sn.StartsWith("Studio_") || sn.StartsWith("Cabaret_") || sn == "Panel_Glass" || sn.StartsWith("Btn_")))
                         img.pixelsPerUnitMultiplier = 1f;
+
+                    bool isWhitePlaque = sn == "Studio_HairlineBox" || sn == "Studio_ThinCell" || sn == "Studio_Plaque";
+                    if (isWhitePlaque && img.color.a > 0.5f && img.color.r > 0.65f && img.color.g > 0.65f && img.color.b > 0.65f)
+                        img.color = new Color(0.11f, 0.04f, 0.14f, 0.94f);
                 }
             }
         }
