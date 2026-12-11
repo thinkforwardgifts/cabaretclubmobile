@@ -98,7 +98,8 @@ namespace CabaretClub.UI
                 var bImg = btnObj.AddComponent<Image>();
                 if (boxSp != null) { bImg.sprite = boxSp; bImg.type = Image.Type.Sliced; bImg.pixelsPerUnitMultiplier = 1f; bImg.color = new Color(0.94f, 0.82f, 0.56f, 0.94f); }
                 else bImg.color = new Color(0.14f, 0.04f, 0.10f, 0.92f);
-                var txt = CabaretMenuChrome.MakeTMP(btnObj.transform, lbl, 16, new Color(1.00f, 0.96f, 0.88f, 1f), Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
+                var txtColor = boxSp != null ? new Color(0.11f, 0.05f, 0.06f, 1f) : new Color(1.00f, 0.96f, 0.88f, 1f);
+                var txt = CabaretMenuChrome.MakeTMP(btnObj.transform, lbl, 16, txtColor, Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
                 txt.margin = new Vector4(6f, 2f, 6f, 2f);
                 txt.enableAutoSizing = true;
                 txt.fontSizeMin = 13f;

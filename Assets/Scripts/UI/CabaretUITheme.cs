@@ -174,6 +174,23 @@ namespace CabaretClub.UI
             EnsureFonts();
             if (s_cleanSans == null) return;
 
+            // Ensure all sliced thin-border Images render at crisp 1.0x pixel density and never blow out as blinding white boxes
+            var imgs = root.GetComponentsInChildren<Image>(true);
+            for (int i = 0; i < imgs.Length; i++)
+            {
+                var img = imgs[i];
+                if (img != null && img.sprite != null)
+                {
+                    string sn = img.sprite.name;
+                    if (img.type == Image.Type.Sliced && (sn.StartsWith("Studio_") || sn.StartsWith("Cabaret_") || sn == "Panel_Glass" || sn.StartsWith("Btn_")))
+                        img.pixelsPerUnitMultiplier = 1f;
+
+                    bool isWhitePlaque = sn == "Studio_HairlineBox" || sn == "Studio_ThinCell" || sn == "Studio_Plaque";
+                    if (isWhitePlaque && img.color.a > 0.5f && img.color.r > 0.65f && img.color.g > 0.65f && img.color.b > 0.65f)
+                        img.color = new Color(0.11f, 0.04f, 0.14f, 0.94f);
+                }
+            }
+
             var topGold = new Color(1.00f, 0.99f, 0.86f, 1f);
             var botGold = new Color(0.95f, 0.74f, 0.16f, 1f);
 
@@ -208,36 +225,20 @@ namespace CabaretClub.UI
                     }
                 }
 
-                // Universal contrast rule: any text inside a bright gold button (Btn_Gold / gold fill) uses dark obsidian ink
+                // Universal contrast rule: any text inside a bright/gold button uses dark obsidian ink
                 var parentBtn = t.GetComponentInParent<Button>(true);
                 if (parentBtn != null && parentBtn.TryGetComponent<Image>(out var btnImg))
                 {
                     string bsn = btnImg.sprite != null ? btnImg.sprite.name : "";
+                    float lum = 0.299f * btnImg.color.r + 0.587f * btnImg.color.g + 0.114f * btnImg.color.b;
                     bool isGoldBtn = bsn == "Btn_Gold" || bsn.Contains("GoldBtn") || bsn == "Cabaret_BubbleGold"
-                                  || (btnImg.color.a > 0.5f && btnImg.color.r > 0.72f && btnImg.color.g > 0.55f && btnImg.color.b < 0.55f && bsn != "Btn_DarkGlass");
+                                  || (btnImg.color.a > 0.5f && lum > 0.58f && bsn != "Btn_DarkGlass");
                     if (isGoldBtn)
                     {
                         t.enableVertexGradient = false;
                         t.color = new Color(0.11f, 0.05f, 0.06f, 1f);
                         t.fontStyle |= FontStyles.Bold;
                     }
-                }
-            }
-
-            // Ensure all sliced thin-border Images render at crisp 1.0x pixel density and never blow out as blinding white boxes
-            var imgs = root.GetComponentsInChildren<Image>(true);
-            for (int i = 0; i < imgs.Length; i++)
-            {
-                var img = imgs[i];
-                if (img != null && img.sprite != null)
-                {
-                    string sn = img.sprite.name;
-                    if (img.type == Image.Type.Sliced && (sn.StartsWith("Studio_") || sn.StartsWith("Cabaret_") || sn == "Panel_Glass" || sn.StartsWith("Btn_")))
-                        img.pixelsPerUnitMultiplier = 1f;
-
-                    bool isWhitePlaque = sn == "Studio_HairlineBox" || sn == "Studio_ThinCell" || sn == "Studio_Plaque";
-                    if (isWhitePlaque && img.color.a > 0.5f && img.color.r > 0.65f && img.color.g > 0.65f && img.color.b > 0.65f)
-                        img.color = new Color(0.11f, 0.04f, 0.14f, 0.94f);
                 }
             }
         }
