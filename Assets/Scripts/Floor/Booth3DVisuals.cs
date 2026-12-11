@@ -614,7 +614,7 @@ namespace CabaretClub.Floor
                             var cAnim = activeCust.GetComponent<CustomerCharacterAnimator>();
                             if (cAnim != null) cAnim.ConfigureForCustomer(table.currentCustomer);
                         }
-                        activeCust.WalkToSeat(transform, new Vector3(-0.58f, 0f, 0.86f), () =>
+                        activeCust.WalkToSeat(transform, new Vector3(-0.52f, 0f, 0.72f), () =>
                         {
                             if (table != null) table.OnGuestFinishedWalkIn();
                         });
@@ -645,7 +645,7 @@ namespace CabaretClub.Floor
 
                     ApplyHostessAppearance(hostessMover, table.assignedHostess);
                     var seatMover = hostessMover;
-                    hostessMover.WalkToSeat(transform, new Vector3(0.54f, 0f, 0.82f), () =>
+                    hostessMover.WalkToSeat(transform, new Vector3(0.50f, 0f, 0.74f), () =>
                     {
                         if (seatMover == hostessMover)
                             seatMover.TriggerReaction("ReactPos");
@@ -656,7 +656,7 @@ namespace CabaretClub.Floor
                     {
                         cachedVfx.PlayBoothSparkle(transform.position, isDirectRotation ? new Color(1f, 0.55f, 0.85f) : new Color(1f, 0.85f, 0.2f));
                         if (isDirectRotation && table.currentMatchScore >= 76f)
-                            cachedVfx.PlayPinkHeartsBurst(transform.position + new Vector3(0.54f, 0f, 0.82f));
+                            cachedVfx.PlayPinkHeartsBurst(transform.position + new Vector3(0.50f, 0f, 0.74f));
                     }
                     if (customerMover != null)
                         customerMover.TriggerReaction(table.currentMatchScore >= 60f ? "ReactPos" : "ReactNeg");

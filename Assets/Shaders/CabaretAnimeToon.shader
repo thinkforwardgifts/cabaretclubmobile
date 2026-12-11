@@ -24,6 +24,8 @@ Shader "CabaretClub/URP/AnimeToon"
         [HDR] _EmissionColor("Emission Color", Color) = (0, 0, 0, 1)
         _EmissionMap("Emission Map", 2D) = "black" {}
         _Cutoff("Alpha Cutoff", Range(0.0, 1.0)) = 0.35
+        _ZOffsetFactor("Z Offset Factor", Float) = 0
+        _ZOffsetUnits("Z Offset Units", Float) = 0
     }
     SubShader
     {
@@ -72,6 +74,7 @@ Shader "CabaretClub/URP/AnimeToon"
             Name "ForwardLit"
             Tags { "LightMode"="UniversalForward" }
             Cull Off
+            Offset [_ZOffsetFactor], [_ZOffsetUnits]
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -256,6 +259,7 @@ Shader "CabaretClub/URP/AnimeToon"
             ZWrite On
             ColorMask R
             Cull Off
+            Offset [_ZOffsetFactor], [_ZOffsetUnits]
 
             HLSLPROGRAM
             #pragma vertex DepthVert

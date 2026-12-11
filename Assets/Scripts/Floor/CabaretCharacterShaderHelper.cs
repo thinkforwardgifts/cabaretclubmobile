@@ -111,9 +111,12 @@ namespace CabaretClub.Floor
 
                     bool needsCutout = mn.Contains("eyelash") || mn.Contains("lash") || mn.Contains("brow")
                                     || mn.Contains("eyeline") || mn.Contains("eyehighlight") || mn.Contains("eyeextra")
-                                    || mn.Contains("hair") || mn.Contains("lace") || mn.Contains("cloth")
-                                    || mn.Contains("onepiece") || mn.Contains("tops");
-                    nm.SetFloat("_Cutoff", needsCutout ? 0.35f : 0.0f);
+                                    || mn.Contains("hair") || mn.Contains("lace");
+                    bool isClothAlpha = mn.Contains("cloth") || mn.Contains("onepiece") || mn.Contains("tops");
+                    nm.SetFloat("_Cutoff", needsCutout ? 0.35f : (isClothAlpha ? 0.05f : 0.0f));
+                    bool isDressSurface = rn.Contains("dress") || mn.Contains("dress") || mn.Contains("onepiece") || mn.Contains("skirt");
+                    nm.SetFloat("_ZOffsetFactor", isDressSurface ? -1f : 0f);
+                    nm.SetFloat("_ZOffsetUnits", isDressSurface ? -1f : 0f);
 
                     if (rn.Contains("body_skin") || mn.Contains("skin") || (mn.Contains("face") && !needsCutout))
                     {
@@ -148,7 +151,12 @@ namespace CabaretClub.Floor
                         nm.SetColor("_ShadowTint", isSatin ? new Color(0.56f, 0.38f, 0.60f, 1f) : new Color(0.52f, 0.38f, 0.58f, 1f));
                         nm.SetFloat("_SpecStrength", isJewel ? 0.65f : isSatin ? 0.32f : 0.10f);
                         nm.SetFloat("_SpecSmooth", isJewel ? 48f : isSatin ? 28f : 16f);
-                        nm.SetFloat("_RimStrength", isJewel ? 0.85f : isSatin ? 0.68f : 0.52f);
+                        nm.SetFloat("_RimStrength", isJewel ? 0.85f : isSatin ? 0.68f : 1.05f);
+                        if (!isJewel && !isSatin)
+                        {
+                            nm.SetFloat("_RimPower", 2.2f);
+                            nm.SetFloat("_OutlineWidth", 0.0018f);
+                        }
                         if (isJewel)
                         {
                             nm.SetTexture("_MatCapMap", GetJewelMatCap());

@@ -371,7 +371,7 @@ namespace CabaretClub.Floor
                 float standingHipsHeightM = (_hips.parent != null ? _hips.parent.TransformPoint(_hipsRestPos).y : _hips.position.y) - transform.position.y;
                 if (standingHipsHeightM > 0.50f && parentScaleY > 0.25f)
                 {
-                    const float targetSofaCushionY = 0.44f;
+                    const float targetSofaCushionY = 0.48f;
                     _autoSeatedHipDrop = Mathf.Clamp((standingHipsHeightM - targetSofaCushionY) / parentScaleY, 0.28f, 0.72f);
                     return;
                 }
