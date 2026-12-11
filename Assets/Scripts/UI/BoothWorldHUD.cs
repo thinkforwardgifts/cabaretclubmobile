@@ -364,7 +364,6 @@ namespace CabaretClub.UI
                 drinkOrderTimerTxt.raycastTarget = false;
                 drinkOrderRoot.SetActive(false);
             }
-            }
         }
 
         private void LateUpdate()
