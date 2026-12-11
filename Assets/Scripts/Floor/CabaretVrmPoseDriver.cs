@@ -292,6 +292,7 @@ namespace CabaretClub.Floor
             if (_handBottleProp != null) _handBottleProp.SetActive(false);
             if (_handFluteProp != null) _handFluteProp.SetActive(false);
             if (_handCigarProp != null) _handCigarProp.SetActive(false);
+            if (_initialized) ComputeAutoSeatedHipDrop();
         }
 
         private void CacheBones()
@@ -357,14 +358,28 @@ namespace CabaretClub.Floor
             if (_rLowerLeg != null) _rLowerLegRest = _rLowerLeg.localRotation;
             if (_rFoot != null)     _rFootRest     = _rFoot.localRotation;
 
-            // Compute exact anatomical seated hip drop from actual thigh length (J_Bip_L_LowerLeg.localPosition.y)
-            // so feet stay planted flush on the floor with ZERO sinking or floating on ANY VRoid height!
-            if (_lLowerLeg != null && Mathf.Abs(_lLowerLeg.localPosition.y) > 0.15f)
-                _autoSeatedHipDrop = Mathf.Abs(_lLowerLeg.localPosition.y) * 0.94f;
-            else
-                _autoSeatedHipDrop = isHostess ? 0.32f : 0.38f;
+            ComputeAutoSeatedHipDrop();
 
             _initialized = true;
+        }
+
+        private void ComputeAutoSeatedHipDrop()
+        {
+            if (_hips != null)
+            {
+                float parentScaleY = _hips.parent != null ? Mathf.Abs(_hips.parent.lossyScale.y) : Mathf.Abs(transform.lossyScale.y);
+                float standingHipsHeightM = (_hips.parent != null ? _hips.parent.TransformPoint(_hipsRestPos).y : _hips.position.y) - transform.position.y;
+                if (standingHipsHeightM > 0.50f && parentScaleY > 0.25f)
+                {
+                    const float targetSofaCushionY = 0.44f;
+                    _autoSeatedHipDrop = Mathf.Clamp((standingHipsHeightM - targetSofaCushionY) / parentScaleY, 0.28f, 0.72f);
+                    return;
+                }
+            }
+            if (_lLowerLeg != null && Mathf.Abs(_lLowerLeg.localPosition.y) > 0.15f)
+                _autoSeatedHipDrop = Mathf.Abs(_lLowerLeg.localPosition.y) * 1.18f;
+            else
+                _autoSeatedHipDrop = isHostess ? 0.46f : 0.56f;
         }
 
         private void CacheAnimatorParameters()
@@ -463,6 +478,20 @@ namespace CabaretClub.Floor
             {
                 var t = _anim.GetBoneTransform(hbb);
                 if (t != null) return t;
+            }
+            // Prefer joints actually bound to a SkinnedMeshRenderer so dual-armature GLBs never bind to an unskinned duplicate
+            var smrs = GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            for (int s = 0; s < smrs.Length; s++)
+            {
+                var bones = smrs[s] != null ? smrs[s].bones : null;
+                if (bones == null) continue;
+                for (int b = 0; b < bones.Length; b++)
+                {
+                    var tr = bones[b];
+                    if (tr == null) continue;
+                    for (int j = 0; j < fallbackNames.Length; j++)
+                        if (tr.name == fallbackNames[j]) return tr;
+                }
             }
             var all = GetComponentsInChildren<Transform>(true);
             for (int i = 0; i < all.Length; i++)

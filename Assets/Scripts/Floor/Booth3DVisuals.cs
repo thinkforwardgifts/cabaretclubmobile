@@ -319,6 +319,23 @@ namespace CabaretClub.Floor
             }
         }
 
+        private static float MeasureCharacterHeight(GameObject go)
+        {
+            if (go == null) return 0f;
+            var rends = go.GetComponentsInChildren<Renderer>(true);
+            bool hasBounds = false;
+            Bounds combined = default;
+            for (int i = 0; i < rends.Length; i++)
+            {
+                if (rends[i] == null) continue;
+                var b = rends[i].bounds;
+                if (b.size.sqrMagnitude < 0.0001f) continue;
+                if (!hasBounds) { combined = b; hasBounds = true; }
+                else combined.Encapsulate(b);
+            }
+            return hasBounds ? combined.size.y : 0f;
+        }
+
         private ClubNPCMover SelectHostessMoverForHostess(CabaretClub.Core.HostessData hostess, ClubNPCMover outgoing)
         {
             string modelKey = ResolveHostessModelKey(hostess);
@@ -337,9 +354,13 @@ namespace CabaretClub.Floor
                         var clone = Instantiate(prefab, transform);
                         clone.name = $"Hostess3D_{hostess.id}_{slotKey[^1]}";
                         clone.transform.localPosition = new Vector3(0.56f, 0.24f, 0.84f);
-                        clone.transform.localScale = _fallbackHostessMover != null
-                            ? _fallbackHostessMover.transform.localScale
-                            : Vector3.one * 1.16f;
+                        clone.transform.localScale = Vector3.one;
+                        float rawH = MeasureCharacterHeight(clone);
+                        if (rawH > 0.5f)
+                        {
+                            float clampedH = Mathf.Clamp(rawH, 1.58f, 1.72f);
+                            clone.transform.localScale = Vector3.one * (clampedH / rawH);
+                        }
                         CabaretCharacterShaderHelper.ApplyAnimeToonShader(clone);
 
                         var vAnim = clone.GetComponent<Animator>();
