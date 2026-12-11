@@ -95,7 +95,7 @@ namespace CabaretClub.UI
             pirt.offsetMin = Vector2.zero; pirt.offsetMax = Vector2.zero;
             var pIcon = prevIconGo.AddComponent<Image>();
             pIcon.preserveAspect = true;
-            var selSp = Resources.Load<Sprite>($"UI/Bar/{selIt.id}");
+            var selSp = Resources.Load<Sprite>($"UI/Bar/{selIt.id}") ?? CabaretIconCatalog.GetBarIcon(selIt.id);
             if (selSp != null) pIcon.sprite = selSp;
             pIcon.raycastTarget = false;
 
