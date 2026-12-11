@@ -170,7 +170,7 @@ namespace CabaretClub.UI
             crt.offsetMin = Vector2.zero; crt.offsetMax = Vector2.zero;
             var curImg = curBox.AddComponent<Image>();
             var boxSp = Resources.Load<Sprite>("UI/Studio_HairlineBox");
-            if (boxSp != null) { curImg.sprite = boxSp; curImg.type = Image.Type.Sliced; curImg.pixelsPerUnitMultiplier = 1f; curImg.color = Color.white; }
+            if (boxSp != null) { curImg.sprite = boxSp; curImg.type = Image.Type.Sliced; curImg.pixelsPerUnitMultiplier = 1f; curImg.color = new Color(0.11f, 0.04f, 0.14f, 0.94f); }
             else curImg.color = new Color(0.05f, 0.04f, 0.06f, 0.85f);
             var curBtn = curBox.AddComponent<Button>();
             curBtn.onClick.AddListener(() => OpenStore(ScreenState.Hub));
@@ -311,7 +311,7 @@ namespace CabaretClub.UI
             brt.anchorMax = new Vector2(0.97f, 0.255f);
             brt.offsetMin = Vector2.zero; brt.offsetMax = Vector2.zero;
             var boxImg = box.AddComponent<Image>();
-            if (boxSp != null) { boxImg.sprite = boxSp; boxImg.type = Image.Type.Sliced; boxImg.pixelsPerUnitMultiplier = 1f; boxImg.color = Color.white; }
+            if (boxSp != null) { boxImg.sprite = boxSp; boxImg.type = Image.Type.Sliced; boxImg.pixelsPerUnitMultiplier = 1f; boxImg.color = new Color(0.10f, 0.04f, 0.13f, 0.94f); }
             else boxImg.color = new Color(0.05f, 0.04f, 0.06f, 0.90f);
 
             int unread = progression != null ? progression.GetUnreadNewsCount() : 0;
@@ -340,7 +340,7 @@ namespace CabaretClub.UI
                 rrt.anchorMin = new Vector2(0.76f, 0.80f); rrt.anchorMax = new Vector2(0.98f, 0.97f);
                 rrt.offsetMin = Vector2.zero; rrt.offsetMax = Vector2.zero;
                 var rImg = readGo.AddComponent<Image>();
-                if (boxSp != null) { rImg.sprite = boxSp; rImg.type = Image.Type.Sliced; rImg.pixelsPerUnitMultiplier = 1f; rImg.color = Color.white; }
+                if (boxSp != null) { rImg.sprite = boxSp; rImg.type = Image.Type.Sliced; rImg.pixelsPerUnitMultiplier = 1f; rImg.color = new Color(0.18f, 0.07f, 0.22f, 0.96f); }
                 else rImg.color = new Color(0.08f, 0.06f, 0.10f, 0.92f);
                 var rBtn = readGo.AddComponent<Button>();
                 rBtn.targetGraphic = rImg;
