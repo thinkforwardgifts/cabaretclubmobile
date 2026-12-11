@@ -351,8 +351,8 @@ namespace CabaretClub.UI
             var item = !string.IsNullOrEmpty(itemId) ? gm?.FindBarItem(itemId) : null;
             if (item == null && gm?.progression?.inventory != null)
                 item = gm.progression.inventory.Find(i => i != null && i.unlocked && i.stock <= 0);
-            if (item != null)
-                MidShiftRestockPopupUI.Show(item, null);
+            if (item != null && gm != null && gm.progression != null)
+                MidShiftRestockPopupUI.Open(gm.progression, item, () => Instance?.RefreshSlotVisuals());
         }
 
         public void OnSlotClicked(string itemId)
@@ -367,7 +367,7 @@ namespace CabaretClub.UI
             ArmedDrinkItemId = (ArmedDrinkItemId == itemId) ? null : itemId;
             if (!string.IsNullOrEmpty(ArmedDrinkItemId))
                 CabaretClub.Audio.ClubAudioEvents.Instance?.PlayDrinkPickup();
-            CabaretHaptics.Light();
+            CabaretHaptics.LightTap();
             RefreshSlotVisuals();
         }
 
@@ -392,7 +392,7 @@ namespace CabaretClub.UI
                 ghostObj.SetActive(true);
             }
             CabaretClub.Audio.ClubAudioEvents.Instance?.PlayDrinkPickup();
-            CabaretHaptics.Light();
+            CabaretHaptics.LightTap();
         }
 
         public void UpdateSlotDrag(PointerEventData eventData)
@@ -528,14 +528,14 @@ namespace CabaretClub.UI
                     string streakTag = res.newStreak >= 2 ? $" x{res.newStreak}!" : "";
                     hud.ShowFloatingBonus($"+¥{res.payoutAmount:N0}{streakTag}", new Color(0.45f, 1f, 0.65f, 1f));
                 }
-                CabaretHaptics.Medium();
+                CabaretHaptics.MediumImpact();
             }
             else if (res.outcome == DrinkServeOutcome.WrongItem)
             {
                 CabaretClub.Audio.ClubAudioEvents.Instance?.PlayDrinkServedWrong();
                 if (hud != null)
                     hud.ShowFloatingBonus("Wrong Pour!", new Color(1f, 0.35f, 0.38f, 1f));
-                CabaretHaptics.Warning();
+                CabaretHaptics.MediumImpact();
             }
             else if (res.outcome == DrinkServeOutcome.NoOrder && table.currentState == TableState.ActiveService)
             {
@@ -544,7 +544,7 @@ namespace CabaretClub.UI
                 CabaretClub.Audio.ClubAudioEvents.Instance?.PlayDrinkPickup();
                 if (hud != null)
                     hud.ShowFloatingBonus("Complimentary +4♥", new Color(0.85f, 0.85f, 1f, 1f));
-                CabaretHaptics.Light();
+                CabaretHaptics.LightTap();
             }
 
             if (Instance != null) Instance.RefreshSlotVisuals();
