@@ -133,7 +133,7 @@ The enum `CustomerArchetype` in `Assets/Scripts/Core/GameModels.cs` defines the 
 | 33 | CorporateCEO | 68 | Veterinarian |
 | 34 | FilmProducer | 69 | AmateurProGamer |
 
-**Mapping status:** The numeric naming strongly suggests `Cust_00`–`Cust_69` correspond to these enum indices, but the loader and portrait lookup must be checked before treating that as confirmed. Do not rename the numbered assets.
+**Mapping status: CONFIRMED.** `Assets/Scripts/Floor/Booth3DVisuals.cs` loads `CustomerModels/Cust_{archIdx:00}` where `archIdx` is the `CustomerArchetype` enum value. Therefore the numbered models map directly to enum indices 0–69. The 70 customer portraits are present as well. `Docs/CUSTOMER_ROSTER_AND_SPECIAL_GUESTS.md` is stale/incomplete when it says only `Cust_00`–`Cust_19` are the standard roster. Do not rename the numbered assets.
 
 ### 2.2 Hero and legacy customer assets
 
