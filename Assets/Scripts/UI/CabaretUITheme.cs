@@ -207,6 +207,21 @@ namespace CabaretClub.UI
                         t.colorGradient = new VertexGradient(topGold, topGold, botGold, botGold);
                     }
                 }
+
+                // Universal contrast rule: any text inside a bright gold button (Btn_Gold / gold fill) uses dark obsidian ink
+                var parentBtn = t.GetComponentInParent<Button>(true);
+                if (parentBtn != null && parentBtn.TryGetComponent<Image>(out var btnImg))
+                {
+                    string bsn = btnImg.sprite != null ? btnImg.sprite.name : "";
+                    bool isGoldBtn = bsn == "Btn_Gold" || bsn.Contains("GoldBtn") || bsn == "Cabaret_BubbleGold"
+                                  || (btnImg.color.a > 0.5f && btnImg.color.r > 0.72f && btnImg.color.g > 0.55f && btnImg.color.b < 0.55f && bsn != "Btn_DarkGlass");
+                    if (isGoldBtn)
+                    {
+                        t.enableVertexGradient = false;
+                        t.color = new Color(0.11f, 0.05f, 0.06f, 1f);
+                        t.fontStyle |= FontStyles.Bold;
+                    }
+                }
             }
 
             // Ensure all sliced thin-border Images render at crisp 1.0x pixel density (no stretched thick borders)
