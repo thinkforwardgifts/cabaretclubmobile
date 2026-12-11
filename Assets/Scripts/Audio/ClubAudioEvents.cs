@@ -274,6 +274,26 @@ namespace CabaretClub.Audio
             Play(sfxTroubleSoft != null ? sfxTroubleSoft : sfxUiTransition, vol);
         }
 
+        public void PlayDrinkPickup()
+        {
+            PlayVaried(sfxBarStockBottleClink != null ? sfxBarStockBottleClink : sfxGlassClink, 0.70f, 0.96f, 1.06f, 0.04f);
+        }
+
+        public void PlayDrinkServedPerfect(int streak, string itemId)
+        {
+            float pitchBoost = Mathf.Clamp(1.0f + (streak - 1) * 0.04f, 1.0f, 1.18f);
+            bool bubbly = itemId == "champagne" || itemId == "wine";
+            AudioClip primary = bubbly && sfxChampagnePop != null ? sfxChampagnePop : sfxGlassPour;
+            PlayVaried(primary != null ? primary : sfxHandSignalSuccess, 0.85f, pitchBoost - 0.02f, pitchBoost + 0.02f, 0.04f);
+            if (sfxGlassClink != null)
+                PlayVaried(sfxGlassClink, 0.65f, pitchBoost, pitchBoost + 0.04f, 0.04f);
+        }
+
+        public void PlayDrinkServedWrong()
+        {
+            PlayVaried(sfxMatchNeg != null ? sfxMatchNeg : sfxTroubleSoft, 0.80f, 0.94f, 1.02f, 0.06f);
+        }
+
         private void Play(AudioClip clip, float vol)
         {
             if (clip != null && sfx != null)

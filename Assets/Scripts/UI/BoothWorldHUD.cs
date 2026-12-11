@@ -57,6 +57,11 @@ namespace CabaretClub.UI
         private float swapPunchTimer = -1f;
         private int lastDisplayedCountdown = -1;
 
+        private GameObject drinkOrderRoot;
+        private Image drinkOrderBg;
+        private TMP_Text drinkOrderLabel;
+        private TMP_Text drinkOrderTimerTxt;
+
         public void ShowFloatingBonus(string text, Color color)
         {
             if (floatingPopupText == null) return;
@@ -318,6 +323,47 @@ namespace CabaretClub.UI
                 floatingPopupText.alignment = TextAlignmentOptions.Left;
                 floatingPopupText.raycastTarget = false;
                 popObj.SetActive(false);
+            }
+
+            // 7. Top-Right Drink Order Bubble (non-colliding with NeedsAttention / Mood ring)
+            if (drinkOrderRoot == null)
+            {
+                drinkOrderRoot = new GameObject("DrinkOrderBubble", typeof(RectTransform));
+                drinkOrderRoot.transform.SetParent(hudPanelRoot.transform, false);
+                var drt = drinkOrderRoot.GetComponent<RectTransform>();
+                drt.anchorMin = new Vector2(0.76f, 0.72f);
+                drt.anchorMax = new Vector2(1.18f, 1.15f);
+                drt.offsetMin = Vector2.zero;
+                drt.offsetMax = Vector2.zero;
+                drinkOrderBg = drinkOrderRoot.AddComponent<Image>();
+                drinkOrderBg.color = new Color(0.18f, 0.08f, 0.24f, 0.96f);
+                drinkOrderBg.raycastTarget = false;
+
+                var lblGo = new GameObject("DrinkLbl", typeof(RectTransform));
+                lblGo.transform.SetParent(drinkOrderRoot.transform, false);
+                var lrt = lblGo.GetComponent<RectTransform>();
+                lrt.anchorMin = new Vector2(0.06f, 0.40f); lrt.anchorMax = new Vector2(0.94f, 0.94f);
+                lrt.offsetMin = Vector2.zero; lrt.offsetMax = Vector2.zero;
+                drinkOrderLabel = lblGo.AddComponent<TextMeshProUGUI>();
+                drinkOrderLabel.fontSize = 12f;
+                drinkOrderLabel.fontStyle = FontStyles.Bold;
+                drinkOrderLabel.color = Color.white;
+                drinkOrderLabel.alignment = TextAlignmentOptions.Center;
+                drinkOrderLabel.raycastTarget = false;
+
+                var tmGo = new GameObject("DrinkTimer", typeof(RectTransform));
+                tmGo.transform.SetParent(drinkOrderRoot.transform, false);
+                var trt = tmGo.GetComponent<RectTransform>();
+                trt.anchorMin = new Vector2(0.06f, 0.04f); trt.anchorMax = new Vector2(0.94f, 0.44f);
+                trt.offsetMin = Vector2.zero; trt.offsetMax = Vector2.zero;
+                drinkOrderTimerTxt = tmGo.AddComponent<TextMeshProUGUI>();
+                drinkOrderTimerTxt.fontSize = 12f;
+                drinkOrderTimerTxt.fontStyle = FontStyles.Bold;
+                drinkOrderTimerTxt.color = Color.white;
+                drinkOrderTimerTxt.alignment = TextAlignmentOptions.Center;
+                drinkOrderTimerTxt.raycastTarget = false;
+                drinkOrderRoot.SetActive(false);
+            }
             }
         }
 
@@ -643,6 +689,31 @@ namespace CabaretClub.UI
             }
             if (compatibilityBadge != null)
                 compatibilityBadge.gameObject.SetActive(false);
+
+            // 8. Live Drink Order Bubble (Top-Right of Booth)
+            bool showDrink = table.drinkOrderState == DrinkOrderState.Requested && table.activeDrinkOrder != null && !table.isPopupOpen;
+            if (drinkOrderRoot != null)
+            {
+                if (drinkOrderRoot.activeSelf != showDrink)
+                    drinkOrderRoot.SetActive(showDrink);
+                if (showDrink)
+                {
+                    BarDrinkTrayUI.GetVisualSpec(table.activeDrinkOrder.id, out string dLbl, out Color dCol);
+                    if (drinkOrderLabel != null) drinkOrderLabel.text = dLbl;
+                    float frac = table.drinkOrderDuration > 0f ? Mathf.Clamp01(table.drinkOrderTimeRemaining / table.drinkOrderDuration) : 1f;
+                    Color ringCol = frac > 0.60f ? dCol : frac > 0.30f ? new Color(1f, 0.72f, 0.20f, 1f) : new Color(1f, 0.26f, 0.32f, 1f);
+                    if (drinkOrderBg != null) drinkOrderBg.color = new Color(ringCol.r * 0.45f, ringCol.g * 0.45f, ringCol.b * 0.45f, 0.96f);
+                    if (drinkOrderTimerTxt != null)
+                    {
+                        drinkOrderTimerTxt.text = $"{Mathf.Max(1, Mathf.CeilToInt(table.drinkOrderTimeRemaining))}s";
+                        drinkOrderTimerTxt.color = frac <= 0.30f ? new Color(1f, 0.45f, 0.45f, 1f) : Color.white;
+                    }
+                    bool dragOrArmed = BarDrinkTrayUI.IsDraggingDrink || !string.IsNullOrEmpty(BarDrinkTrayUI.ArmedDrinkItemId);
+                    float pulse = dragOrArmed ? (1.12f + 0.08f * Mathf.Sin(Time.unscaledTime * 8f))
+                                              : (frac <= 0.30f ? 1.0f + 0.08f * Mathf.Sin(Time.unscaledTime * 9f) : 1.0f);
+                    drinkOrderRoot.transform.localScale = Vector3.one * pulse;
+                }
+            }
 
             // Animate rising "+♥" / "✕ Missed!" bonus popup
             if (floatingPopupTimer > 0f && floatingPopupText != null)

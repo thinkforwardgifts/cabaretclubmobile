@@ -162,8 +162,9 @@ namespace CabaretClub.Floor
                 if (Mathf.Abs(scroll) > 0.01f)
                     zoomOffset = Mathf.Clamp(zoomOffset - scroll * scrollZoomSpeed * 0.35f, minZoomOffset, maxZoomOffset);
 
-                // Suppress all camera pan/swipe while dragging a hostess or interacting with UI
-                bool draggingHostess = HostessDragDropController.Instance != null && HostessDragDropController.Instance.IsDragging;
+                // Suppress all camera pan/swipe while dragging a hostess, drink, or interacting with UI
+                bool draggingHostess = (HostessDragDropController.Instance != null && HostessDragDropController.Instance.IsDragging)
+                                    || CabaretClub.UI.BarDrinkTrayUI.IsDraggingDrink;
                 bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
 
                 if (draggingHostess)

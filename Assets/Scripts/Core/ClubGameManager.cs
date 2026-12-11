@@ -283,9 +283,7 @@ namespace CabaretClub.Core
             ClubDecorManager.EnsureBlenderRoomForTier(progression);
             var blenderRoom = GameObject.Find("ClubRoom_BlenderV2");
             bool hasBlenderRoom = blenderRoom != null;
-            string[] targetNames = maxTables == 4
-                ? new[] { "Booth_1_TableTop", "Booth_2_TableTop", "Booth_3_TableTop", "Booth_4_TableTop" }
-                : maxTables == 6
+            string[] targetNames = maxTables == 6
                 ? new[] { "CurvedBooth_1_TableTop", "Booth_1_TableTop", "Booth_2_TableTop", "CurvedBooth_2_TableTop", "Booth_3_TableTop", "Booth_4_TableTop" }
                 : new[] { "CurvedBooth_1_TableTop", "BoothRow_Front_TableTop_0", "BoothRow_Front_TableTop_1", "BoothRow_Front_TableTop_2", "CurvedBooth_2_TableTop", "BoothRow_Back_TableTop_0", "BoothRow_Back_TableTop_1", "BoothRow_Back_TableTop_2" };
             var tableTopRenderers = new Dictionary<string, Renderer>();
@@ -377,6 +375,8 @@ namespace CabaretClub.Core
             rivalAttackBannerTimer = 0f;
             shiftTroubleCount = 0;
             handSignalStreak = 0;
+            drinkServeStreak = 0;
+            globalDrinkSpawnCooldown = 3.5f;
             var troubleReg = activeRival ?? progression?.GetSelectedDistrictLeague();
             int troubleRegIdx = (progression != null && troubleReg != null) ? progression.leagues.IndexOf(troubleReg) : 0;
             // Rowdy customers do not appear in Level 1 or Level 2 (regIdx < 2) on regular shifts
@@ -545,6 +545,8 @@ namespace CabaretClub.Core
             }
 
             float dt = Time.deltaTime;
+            if (globalDrinkSpawnCooldown > 0f)
+                globalDrinkSpawnCooldown = Mathf.Max(0f, globalDrinkSpawnCooldown - dt);
             shiftTimeRemaining -= dt;
             if (shiftTimeRemaining <= 0f)
             {
@@ -1212,6 +1214,86 @@ namespace CabaretClub.Core
             if (isClosingShift || !isShiftRunning) return;
             if (wholesaleCost > 0)
                 shiftFoodBevCost += wholesaleCost;
+        }
+
+        private int drinkServeStreak = 0;
+        private float globalDrinkSpawnCooldown = 3.5f;
+        private const float DrinkSpawnStaggerSeconds = 4.5f;
+
+        public int GetDrinkServeStreak() => drinkServeStreak;
+        public void ResetDrinkServeStreak() => drinkServeStreak = 0;
+        public void IncrementDrinkServeStreak() => drinkServeStreak++;
+
+        public float GetDrinkStreakMultiplier()
+        {
+            if (drinkServeStreak <= 0) return 1.0f;
+            if (drinkServeStreak == 1) return 1.25f;
+            if (drinkServeStreak == 2) return 1.50f;
+            return 2.0f;
+        }
+
+        public void NotifyDrinkOrderSpawned() => globalDrinkSpawnCooldown = DrinkSpawnStaggerSeconds;
+
+        public void GrantDrinkFeverBonus(float amount)
+        {
+            if (!isShiftRunning || isClosingShift || isFeverActive || amount <= 0f) return;
+            feverGauge = Mathf.Min(300f, feverGauge + amount);
+        }
+
+        public int GetTotalBarStock()
+        {
+            if (progression == null || progression.inventory == null) return 0;
+            int total = 0;
+            foreach (var item in progression.inventory)
+                if (item != null && item.unlocked && item.stock > 0) total += item.stock;
+            return total;
+        }
+
+        public InventoryItem FindBarItem(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId) || progression == null || progression.inventory == null) return null;
+            foreach (var item in progression.inventory)
+                if (item != null && item.id == itemId) return item;
+            return null;
+        }
+
+        public bool CanTableSpawnDrinkOrder(TableController target)
+        {
+            if (!isShiftRunning || isClosingShift || isLastOrderMode || tutorialSuppressAutoEvents) return false;
+            if (globalDrinkSpawnCooldown > 0f || target == null || !target.gameObject.activeInHierarchy) return false;
+            if (GetTotalBarStock() <= 0) return false;
+
+            int maxConcurrent = GetActiveTableCountForRegion() >= 8 ? 3 : 2;
+            int activeOrders = 0;
+            foreach (var t in tables)
+            {
+                if (t != null && t.gameObject.activeInHierarchy && t.drinkOrderState == DrinkOrderState.Requested)
+                    activeOrders++;
+            }
+            return activeOrders < maxConcurrent;
+        }
+
+        public InventoryItem PickInStockBarItem(CustomerData customer)
+        {
+            if (progression == null || progression.inventory == null) return null;
+            var candidates = new List<InventoryItem>();
+            bool isVip = customer != null && (customer.tier == CustomerTier.VIP || customer.tier == CustomerTier.MegaRich);
+            foreach (var item in progression.inventory)
+            {
+                if (item == null || !item.unlocked || item.stock <= 0) continue;
+                if (isVip && (item.id == "wine" || item.id == "champagne" || item.id == "cuban" || item.id == "sake"))
+                    candidates.Add(item);
+                else if (!isVip && item.category == "Liquor")
+                    candidates.Add(item);
+            }
+            if (candidates.Count == 0)
+            {
+                foreach (var item in progression.inventory)
+                    if (item != null && item.unlocked && item.stock > 0)
+                        candidates.Add(item);
+            }
+            if (candidates.Count == 0) return null;
+            return candidates[UnityEngine.Random.Range(0, candidates.Count)];
         }
 
         public void RecordCheckoutBreakdown(int grossBill, int giftOrRewardCost, ShiftExpenseCategory costCategory)

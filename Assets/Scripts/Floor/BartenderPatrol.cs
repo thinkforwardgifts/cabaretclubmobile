@@ -16,8 +16,14 @@ namespace CabaretClub.Floor
 
         private float targetX;
         private float pauseTimer;
+        private float pourTimer;
         private bool movingRight = true;
         private CabaretVrmPoseDriver poseDriver;
+
+        public void TriggerPourAtStation(string itemId)
+        {
+            pourTimer = 1.25f;
+        }
 
         private void Awake()
         {
@@ -27,6 +33,22 @@ namespace CabaretClub.Floor
 
         private void Update()
         {
+            if (pourTimer > 0f)
+            {
+                pourTimer -= Time.deltaTime;
+                transform.localRotation = Quaternion.Slerp(
+                    transform.localRotation,
+                    Quaternion.Euler(0f, 180f, 0f),
+                    Time.deltaTime * 8f
+                );
+                if (poseDriver != null)
+                {
+                    poseDriver.isStandingShowcase = true;
+                    poseDriver.activeState = CabaretAnimStateName.Hostess_Attend_Pour;
+                }
+                return;
+            }
+
             if (pauseTimer > 0f)
             {
                 pauseTimer -= Time.deltaTime;

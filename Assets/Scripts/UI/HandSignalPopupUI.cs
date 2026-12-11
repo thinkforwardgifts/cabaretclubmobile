@@ -283,8 +283,7 @@ namespace CabaretClub.UI
             if (table == null) return;
             bool isRowdy = table.isRowdyEvent;
             bool showSignals = !isRowdy && table.activeSignal.HasValue;
-            bool hasDrink = !isRowdy && table.activeDrinkOrder != null && serveDrinkBtn != null;
-            if (!isRowdy && !showSignals && !hasDrink) return;
+            if (!isRowdy && !showSignals) return;
 
             targetTable = table;
             targetTable.isPopupOpen = true;
@@ -331,7 +330,7 @@ namespace CabaretClub.UI
                 for (int i = 0; i < allSignalBtns.Length; i++)
                     if (allSignalBtns[i] != null) allSignalBtns[i].gameObject.SetActive(false);
             }
-            if (serveDrinkBtn != null)  serveDrinkBtn.gameObject.SetActive(!isRowdy && table.activeDrinkOrder != null);
+            if (serveDrinkBtn != null)  serveDrinkBtn.gameObject.SetActive(false);
             if (scoldRowdyBtn != null)  scoldRowdyBtn.gameObject.SetActive(isRowdy);
             if (apologyGiftBtn != null)
             {

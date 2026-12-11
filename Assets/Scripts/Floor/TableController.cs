@@ -19,6 +19,35 @@ namespace CabaretClub.Floor
         Right = 1  // Tables 7-12 (Paid Expansion)
     }
 
+    public enum DrinkOrderState
+    {
+        None,
+        Requested,
+        Served,
+        Expired
+    }
+
+    public enum DrinkServeOutcome
+    {
+        PerfectMatch,
+        WrongItem,
+        OutOfStock,
+        Expired,
+        NoOrder
+    }
+
+    public struct DrinkServeResult
+    {
+        public DrinkServeOutcome outcome;
+        public string requestedId;
+        public string attemptedId;
+        public int payoutAmount;
+        public int bonusTip;
+        public float moodDelta;
+        public float feverDelta;
+        public int newStreak;
+    }
+
     /// <summary>
     /// Represents a single table on the club floor.
     /// Tracks customer patience, assigned hostess, hand-signal requests, and alert state.
@@ -36,6 +65,10 @@ namespace CabaretClub.Floor
         [NonSerialized] public HandSignalType? activeSignal;
         [NonSerialized] public InventoryItem activeDrinkOrder;
         [NonSerialized] public string servedBarItemId;
+        [NonSerialized] public DrinkOrderState drinkOrderState = DrinkOrderState.None;
+        [NonSerialized] public float drinkOrderTimeRemaining = 0f;
+        [NonSerialized] public float drinkOrderDuration = 14f;
+        [NonSerialized] public float drinkOrderCooldown = 0f;
         public bool isRowdyEvent = false;
 
         public const float UniformSessionDuration = 45f;
@@ -67,6 +100,8 @@ namespace CabaretClub.Floor
         public event Action<TableController> OnRowdyEventStarted;
         public event Action<TableController> OnRowdyEventResolved;
         public event Action<TableController> OnGuestWalkedOutUnhappy;
+        public event Action<TableController> OnDrinkOrderChanged;
+        public event Action<TableController, DrinkServeResult> OnDrinkServed;
 
         /// <summary>True ONLY once the customer has physically reached the booth and sat down.</summary>
         public bool CanAcceptHostess =>
@@ -126,7 +161,11 @@ namespace CabaretClub.Floor
             currentCustomer = customer;
             assignedHostess = null;
             activeSignal = null;
+            activeDrinkOrder = null;
             servedBarItemId = null;
+            drinkOrderState = DrinkOrderState.None;
+            drinkOrderTimeRemaining = 0f;
+            drinkOrderCooldown = UnityEngine.Random.Range(4f, 8f);
             isRowdyEvent = false;
             customerMood = 68f;
             troubleMeter = 0f;
@@ -204,7 +243,11 @@ namespace CabaretClub.Floor
             if (assignedHostess == null) return;
             assignedHostess = null;
             activeSignal = null;
+            activeDrinkOrder = null;
             servedBarItemId = null;
+            drinkOrderState = DrinkOrderState.None;
+            drinkOrderTimeRemaining = 0f;
+            drinkOrderCooldown = UnityEngine.Random.Range(4f, 8f);
             isRowdyEvent = false;
             if (currentCustomer != null)
             {
@@ -520,6 +563,8 @@ namespace CabaretClub.Floor
                             TriggerRandomHandSignal();
                         }
                     }
+
+                    TickDrinkOrderLifecycle(deltaTime);
                 }
                 else if (currentState == TableState.NeedsAttention)
                 {
@@ -595,6 +640,7 @@ namespace CabaretClub.Floor
                 {
                     pendingFeverMult = tableFever ? feverMult : 1.0f;
                     pendingDecorMult = decorMult;
+                    ClearActiveDrinkOrder(notify: true);
                     currentState = TableState.ReadyToCheckout;
                     OnTableNeedsAttentionChanged?.Invoke(this);
                 }
@@ -802,7 +848,11 @@ namespace CabaretClub.Floor
             currentCustomer = null;
             assignedHostess = null;
             activeSignal = null;
+            activeDrinkOrder = null;
             servedBarItemId = null;
+            drinkOrderState = DrinkOrderState.None;
+            drinkOrderTimeRemaining = 0f;
+            drinkOrderCooldown = 0f;
             signalTimeRemaining = 0f;
             signalsRemainingInSegment = 0;
             troubleMeter = 0f;
@@ -811,7 +861,196 @@ namespace CabaretClub.Floor
             isInFever = false;
             currentState = TableState.Empty;
             lastClearedTime = Time.time;
+            OnDrinkOrderChanged?.Invoke(this);
             OnTableNeedsAttentionChanged?.Invoke(this);
+        }
+
+        private void ClearActiveDrinkOrder(bool notify)
+        {
+            bool hadOrder = activeDrinkOrder != null || drinkOrderState != DrinkOrderState.None;
+            activeDrinkOrder = null;
+            drinkOrderState = DrinkOrderState.None;
+            drinkOrderTimeRemaining = 0f;
+            if (notify && hadOrder)
+                OnDrinkOrderChanged?.Invoke(this);
+        }
+
+        private static bool IsDrinkOrderTimerPaused(TableController t)
+        {
+            if (t == null || t.isPopupOpen || t.currentState != TableState.ActiveService) return true;
+            if (CabaretClub.UI.MidShiftRestockPopupUI.IsOpen) return true;
+            if (CabaretClub.UI.SpecialTrainingCinemaPlayer.IsPlaying) return true;
+            return false;
+        }
+
+        private void TickDrinkOrderLifecycle(float deltaTime)
+        {
+            var gm = GetGameManager();
+            if (gm == null || isRowdyEvent || isGuestWalkingIn) return;
+
+            if (drinkOrderState == DrinkOrderState.Requested)
+            {
+                if (IsDrinkOrderTimerPaused(this)) return;
+                drinkOrderTimeRemaining -= deltaTime;
+                if (drinkOrderTimeRemaining <= 0f)
+                {
+                    string reqId = activeDrinkOrder != null ? activeDrinkOrder.id : "";
+                    activeDrinkOrder = null;
+                    drinkOrderState = DrinkOrderState.Expired;
+                    drinkOrderTimeRemaining = 0f;
+                    drinkOrderCooldown = UnityEngine.Random.Range(9f, 14f);
+                    customerMood = Mathf.Max(5f, customerMood - 10f);
+                    gm.ResetDrinkServeStreak();
+
+                    var res = new DrinkServeResult
+                    {
+                        outcome = DrinkServeOutcome.Expired,
+                        requestedId = reqId,
+                        attemptedId = "",
+                        moodDelta = -10f,
+                        newStreak = 0
+                    };
+                    drinkOrderState = DrinkOrderState.None;
+                    OnDrinkServed?.Invoke(this, res);
+                    OnDrinkOrderChanged?.Invoke(this);
+                }
+                return;
+            }
+
+            if (drinkOrderState == DrinkOrderState.None)
+            {
+                if (sessionTimer >= sessionDuration - 5f) return;
+                if (drinkOrderCooldown > 0f)
+                {
+                    drinkOrderCooldown -= deltaTime;
+                    return;
+                }
+                if (!gm.CanTableSpawnDrinkOrder(this)) return;
+
+                var picked = gm.PickInStockBarItem(currentCustomer);
+                if (picked == null) return;
+
+                bool isVip = currentCustomer != null && (currentCustomer.tier == CustomerTier.VIP || currentCustomer.tier == CustomerTier.MegaRich);
+                activeDrinkOrder = picked;
+                drinkOrderDuration = isVip ? 10f : 14f;
+                drinkOrderTimeRemaining = drinkOrderDuration;
+                drinkOrderState = DrinkOrderState.Requested;
+                gm.NotifyDrinkOrderSpawned();
+                OnDrinkOrderChanged?.Invoke(this);
+            }
+        }
+
+        /// <summary>
+        /// Serves a bar item dragged or tapped from BarDrinkTrayUI onto this booth.
+        /// Consumes 1 stock for any seated pour (PerfectMatch, WrongItem, or complimentary NoOrder).
+        /// </summary>
+        public DrinkServeResult TryServeBarItem(string itemId)
+        {
+            var gm = GetGameManager();
+            if (string.IsNullOrEmpty(itemId) || gm == null ||
+                currentState == TableState.Empty || isGuestWalkingIn ||
+                currentState == TableState.ReadyToCheckout || isRowdyEvent)
+            {
+                return new DrinkServeResult { outcome = DrinkServeOutcome.NoOrder, attemptedId = itemId };
+            }
+
+            var barItem = gm.FindBarItem(itemId);
+            if (barItem == null || barItem.stock <= 0)
+            {
+                return new DrinkServeResult
+                {
+                    outcome = DrinkServeOutcome.OutOfStock,
+                    requestedId = activeDrinkOrder != null ? activeDrinkOrder.id : "",
+                    attemptedId = itemId
+                };
+            }
+
+            // Seated guest with active drink request
+            if (drinkOrderState == DrinkOrderState.Requested && activeDrinkOrder != null)
+            {
+                string reqId = activeDrinkOrder.id;
+                if (itemId == reqId)
+                {
+                    barItem.stock--;
+                    servedBarItemId = barItem.id;
+                    gm.IncrementDrinkServeStreak();
+                    int streak = gm.GetDrinkServeStreak();
+                    float mult = gm.GetDrinkStreakMultiplier();
+
+                    float moodGain = barItem.id == "cuban" ? 18f : (barItem.id == "wine" || barItem.id == "champagne") ? 16f : 12f;
+                    customerMood = Mathf.Min(100f, customerMood + moodGain);
+                    patienceRemaining += 5f;
+
+                    int baseBonus = barItem.id == "champagne" ? 4000 : barItem.id == "wine" ? 3000 : barItem.id == "sake" ? 2000 : 1200;
+                    int tip = Mathf.RoundToInt(baseBonus * mult);
+                    int payout = barItem.sellPrice + tip;
+
+                    gm.RecordFoodBevWholesaleCost(barItem.unitCost);
+                    gm.GrantDrinkFeverBonus(15f);
+                    OnTablePayout?.Invoke(this, payout);
+
+                    activeDrinkOrder = null;
+                    drinkOrderState = DrinkOrderState.None;
+                    drinkOrderTimeRemaining = 0f;
+                    drinkOrderCooldown = UnityEngine.Random.Range(8f, 13f);
+
+                    var res = new DrinkServeResult
+                    {
+                        outcome = DrinkServeOutcome.PerfectMatch,
+                        requestedId = reqId,
+                        attemptedId = itemId,
+                        payoutAmount = payout,
+                        bonusTip = tip,
+                        moodDelta = moodGain,
+                        feverDelta = 15f,
+                        newStreak = streak
+                    };
+                    OnDrinkServed?.Invoke(this, res);
+                    OnDrinkOrderChanged?.Invoke(this);
+                    return res;
+                }
+                else
+                {
+                    // Wrong drink poured: -1 stock consumed, -8 mood, streak reset; order stays open for retry
+                    barItem.stock--;
+                    gm.RecordFoodBevWholesaleCost(barItem.unitCost);
+                    gm.ResetDrinkServeStreak();
+                    customerMood = Mathf.Max(5f, customerMood - 8f);
+
+                    var res = new DrinkServeResult
+                    {
+                        outcome = DrinkServeOutcome.WrongItem,
+                        requestedId = reqId,
+                        attemptedId = itemId,
+                        moodDelta = -8f,
+                        newStreak = 0
+                    };
+                    OnDrinkServed?.Invoke(this, res);
+                    return res;
+                }
+            }
+
+            // Seated guest with no active order: complimentary pour (-1 stock, +4 mood, 0 tip)
+            if (currentState == TableState.ActiveService)
+            {
+                barItem.stock--;
+                servedBarItemId = barItem.id;
+                gm.RecordFoodBevWholesaleCost(barItem.unitCost);
+                customerMood = Mathf.Min(100f, customerMood + 4f);
+
+                var res = new DrinkServeResult
+                {
+                    outcome = DrinkServeOutcome.NoOrder,
+                    requestedId = "",
+                    attemptedId = itemId,
+                    moodDelta = 4f,
+                    newStreak = gm.GetDrinkServeStreak()
+                };
+                OnDrinkServed?.Invoke(this, res);
+                return res;
+            }
+
+            return new DrinkServeResult { outcome = DrinkServeOutcome.NoOrder, attemptedId = itemId };
         }
     }
 }

@@ -306,6 +306,8 @@ namespace CabaretClub.UI
             if (feverMainLbl != null) feverMainLbl.fontStyle = FontStyles.Bold | FontStyles.Italic;
             if (feverTierLbl != null) feverTierLbl.fontStyle = FontStyles.Bold;
             if (feverLevelText != null) feverLevelText.fontStyle = FontStyles.Bold | FontStyles.Italic;
+            if (transform.parent != null)
+                BarDrinkTrayUI.EnsureMounted(transform.parent);
         }
 
         private static Sprite GetStarburstSprite()
