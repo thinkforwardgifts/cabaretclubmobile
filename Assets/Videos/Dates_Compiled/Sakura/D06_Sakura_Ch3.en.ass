@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:08.70,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: I wired the final installment on my parents'\Ntailoring shop this morning. Dad actually cried on the\Nphone — first time I've ever heard him do that.
+Dialogue: 0,0:00:09.05,0:00:14.27,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: That shop is yours and his again, free and\Nclear. You earned every yen of it.
+Dialogue: 0,0:00:15.12,0:00:24.64,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: My old agency called yesterday — now that the\Nlawsuit settled, they want me back for autumn catalog\Nshoots. Part of me wants to prove them wrong...
+Dialogue: 0,0:00:24.99,0:00:28.94,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Walking back into their studio would be\Ntempting. What's holding you back?
+Dialogue: 0,0:00:29.79,0:00:38.48,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: When Dad measured my shoulders for my first\Nwinter coat, his calloused hands promised I'd walk\Nstages brighter than Sendai's arcade.
+Dialogue: 0,0:00:38.83,0:00:43.23,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Looks like his daughter kept that promise —\Neven if the stage changed.
+Dialogue: 0,0:00:44.08,0:00:53.62,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Honest answer, Kurosawa — if I stay here, am I\Njust another ex-model hiding in nightlife, or are we\Nactually building something real?
+Dialogue: 0,0:00:54.47,0:00:58.20,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: First, let's celebrate the fact that Sendai's\Nmortgage is history.
+Dialogue: 0,0:01:02.47,0:01:09.38,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You're not hiding here, Sakura. We're taking\NClub Velvet straight into Ginza's front door — and\Nyou're the ace they can't ignore.
+Dialogue: 0,0:01:09.73,0:01:14.11,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: You really think we can beat the syndicates\Nthat blackballed us both?
+Dialogue: 0,0:01:14.96,0:01:22.65,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: I always straighten this tiara twice with my\Nleft hand before doors open. Even when my pulse is\Nracing, nobody out there gets to see it.
+Dialogue: 0,0:01:23.00,0:01:27.89,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Unbreakable poise — that's why even the\Ntoughest VIPs straighten their posture when you walk\Nup.
+Dialogue: 0,0:01:28.74,0:01:33.97,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Give me one good reason to tear up that autumn\Ncatalog contract right now.
+Dialogue: 0,0:01:36.74,0:01:42.44,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Doors open in two minutes. Ready to watch\NGinza's old guard choke on their vintage?
+Dialogue: 0,0:01:42.79,0:01:46.77,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Lead the way, Headliner. The floor is yours.
+Dialogue: 0,0:01:47.62,0:01:53.93,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: I re-stitched the inner hem of this gown\Nmyself last night so it wouldn't catch on my heels\Nduring rush hour.
+Dialogue: 0,0:01:54.28,0:01:57.75,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Still a tailor's daughter down to the last\Nthread.
+Dialogue: 0,0:01:58.60,0:02:07.85,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Turning down that catalog contract isn't a\Nsacrifice, Kurosawa. Standing beside you is the first\Nreal choice I've made in years.
+Dialogue: 0,0:02:08.20,0:02:12.84,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Then let's make sure every magazine in Tokyo\Nwishes they hadn't let you go.
+Dialogue: 0,0:02:13.69,0:02:19.00,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: I'm staying, Renji. Now let's go ruin their\Nnight.

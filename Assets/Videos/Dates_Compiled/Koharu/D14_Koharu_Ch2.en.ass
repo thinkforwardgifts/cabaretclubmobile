@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:10.90,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Testing, testing... Can you hear me through\Nthe glass? Kanzaki always told me to pitch higher and\Nact dumber so the older guys felt smarter.
+Dialogue: 0,0:00:11.25,0:00:15.95,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: I hear you loud and clear. Drop the squeaky act\Nand sing in your real register.
+Dialogue: 0,0:00:16.80,0:00:27.20,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: The mastering invoice came in this morning.\NEven with Rio walking again, our indie label dropped\Nus because our last single missed ten thousand\Nstreams.
+Dialogue: 0,0:00:28.05,0:00:39.35,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Mom kept a glass strawberry jar on top of our\Nfridge and dropped every spare hundred-yen coin inside\Nfor my first vocal coach. Hearing those coins clink\Nstill makes my chest ache.
+Dialogue: 0,0:00:40.20,0:00:47.65,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: An algorithm doesn't know what it's like to\Nsell out a room face-to-face. How did the new chorus\Nfeel when you sang it?
+Dialogue: 0,0:00:48.00,0:00:54.32,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Honest... almost too honest. Like I'm standing\Non stage without any armor.
+Dialogue: 0,0:00:55.17,0:01:01.69,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Should I go back to the bubbly idol voice for\Nthe demo, or keep it raw?
+Dialogue: 0,0:01:03.17,0:01:12.97,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: I hide honey-ginger tea and throat lozenges in\Nmy locker so VIPs never see me nursing a raspy voice.\NAn idol's supposed to look effortless, right?
+Dialogue: 0,0:01:13.32,0:01:19.22,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Protecting your instrument isn't weakness. Even\Nthe best pros guard their voice before a show.
+Dialogue: 0,0:01:20.07,0:01:30.26,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Sometimes I wonder if I'm chasing a dream\Nthat's too expensive for someone from my family...\NMaybe I should just lock my lyrics in a drawer and\Nquit.
+Dialogue: 0,0:01:31.11,0:01:36.78,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You didn't survive Kanzaki and cover Rio's\Nrehab just to quit over one label's spreadsheet.
+Dialogue: 0,0:01:39.11,0:01:49.24,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: I wrote this whole second verse on the back of\Nkonbini receipts riding the last train back to\NSaitama. Every line smells like cold air and cheap\Ncoffee.
+Dialogue: 0,0:01:50.09,0:01:58.01,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Okay, one last take before we head back to the\Nclub. Listen to the bridge — I wrote it after our\Nfirst shift together.
+Dialogue: 0,0:01:58.36,0:02:02.36,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Count it in, idol. Let's hear what you've got.
+Dialogue: 0,0:02:03.21,0:02:08.63,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Don't tell the other girls, but I've been\Nplaying your rough demo in my office after closing\Nwhile I balance the books.
+Dialogue: 0,0:02:08.98,0:02:16.20,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Wait — really?! Knowing you listen when\Nnobody's watching makes me braver than a hundred stage\Nlights.
+Dialogue: 0,0:02:17.05,0:02:21.79,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Ready to take this energy straight into\Ntonight's VIP rush?

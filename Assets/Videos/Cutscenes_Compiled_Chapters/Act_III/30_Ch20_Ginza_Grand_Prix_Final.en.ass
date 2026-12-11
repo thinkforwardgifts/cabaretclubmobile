@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:05.24,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Ginza. Five years after the fall — the Grand\NPrix Final begins tonight.
+Dialogue: 0,0:00:05.59,0:00:11.34,Default,,0,0,0,,{\c&H80D8FF&}MIZUNO{\c&HFFFFFF&}: You actually made it to the Penthouse, Renji.\NWith a stray Kyoto waitress and seven misfits.
+Dialogue: 0,0:00:12.19,0:00:19.07,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Those 'misfits' beat every single club in your\NSyndicate across nine districts, Mizuno.
+Dialogue: 0,0:00:19.42,0:00:24.30,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: And look at the scoreboard — our VIP\Nreservations already doubled yours.
+Dialogue: 0,0:00:25.15,0:00:32.22,Default,,0,0,0,,{\c&H80D8FF&}MIZUNO{\c&HFFFFFF&}: Reservations aren't victory. Beat Club\NCrescent's ¥580,000 target on a live floor — or vanish\Nfrom Tokyo forever.
+Dialogue: 0,0:00:32.57,0:00:38.21,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: All eight of you — remember why we started in\NKita-Senju. Make every guest forget what time it is.
+Dialogue: 0,0:00:39.06,0:00:40.51,Default,,0,0,0,,{\c&H80D8FF&}ALL HEADLINERS{\c&HFFFFFF&}: YES, MANAGER!!
+Dialogue: 0,0:00:40.86,0:00:43.09,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Doors open. Let's take back Ginza!

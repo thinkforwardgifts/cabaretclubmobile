@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:05.85,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: ZERO WALKOUTS — UENO RECORD BROKEN! Every\Nsingle merchant table stayed till last call!
+Dialogue: 0,0:00:06.20,0:00:10.53,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Boom! Take that, Kanzaki! Not a single empty\Nglass on our floor!
+Dialogue: 0,0:00:11.38,0:00:16.24,Default,,0,0,0,,{\c&H80D8FF&}KANZAKI{\c&HFFFFFF&}: ...Unbelievable. Half my VIPs are already\Nbooking your tables for Friday.
+Dialogue: 0,0:00:16.59,0:00:20.29,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Tell your scouts to stay out of my dressing\Nroom, Kanzaki.
+Dialogue: 0,0:00:21.14,0:00:27.30,Default,,0,0,0,,{\c&H80D8FF&}KANZAKI{\c&HFFFFFF&}: Laugh while you can. I'm calling Ginza\Ntonight — Mizuno needs to hear who's back on the\Ncircuit.
+Dialogue: 0,0:00:27.65,0:00:31.64,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Mizuno? Wait — he actually knows you're\Nrunning Velvet now?
+Dialogue: 0,0:00:32.49,0:00:38.10,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: He was going to find out sooner or later. Next\Nstop is Asakusa — where old-school elders judge every\Nbow.
+Dialogue: 0,0:00:38.45,0:00:43.42,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: And I heard a legendary Roppongi sommelier\Njust walked away from her old lounge there...

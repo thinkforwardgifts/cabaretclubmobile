@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:08.10,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: I sent the final payment on my sommelier loans\Ntoday — and shipped my father a new set of Kyoto\Ncarving chisels.
+Dialogue: 0,0:00:08.45,0:00:13.08,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Zero debt and a gift sent home. That's a clean\Nslate, Reiko.
+Dialogue: 0,0:00:13.93,0:00:23.11,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: The same Roppongi syndicates and Ginza owners\Nwho blackballed me will try burying Club Velvet the\Nmoment we cross the river.
+Dialogue: 0,0:00:23.46,0:00:28.97,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Let them bring their money and their rumors.\NWe've already survived worse.
+Dialogue: 0,0:00:29.82,0:00:39.31,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: I walked through snowy Fukushima lanterns with\Nmy father one New Year's Eve and promised I'd build a\Nname in Tokyo he'd never worry about.
+Dialogue: 0,0:00:39.66,0:00:43.77,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: And tonight, we're taking that name straight\Ninto Ginza.
+Dialogue: 0,0:00:44.62,0:00:52.52,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Tell me straight — when Ginza pushes back with\Nreal pressure, are you going to fold like the others?
+Dialogue: 0,0:00:53.37,0:00:58.93,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You're finally free of every debt, Reiko — so\Nfirst, tell me what tonight means to you.
+Dialogue: 0,0:01:01.37,0:01:08.95,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: I lost everything in Ginza once because I\Ntrusted the wrong partners. I won't fold — and I won't\Nlet anyone touch my Headliners.
+Dialogue: 0,0:01:09.30,0:01:14.97,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Good. Because I didn't stay in this business to\Nwatch another coward surrender.
+Dialogue: 0,0:01:15.82,0:01:26.63,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: I don't wear crimson opera gloves just for\Ndrama — I hate anyone seeing how tightly I clench my\Nfists when Roppongi rivals walk in.
+Dialogue: 0,0:01:26.98,0:01:31.67,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Tonight, you won't have to clench your fists\Nalone behind a bar.
+Dialogue: 0,0:01:32.52,0:01:37.97,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: When Mizuno's elders walk into our lounge, how\Ndo you want me to handle them?
+Dialogue: 0,0:01:40.52,0:01:46.84,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: For the first time since I left Roppongi, I\Nactually want to see how high a club can climb.
+Dialogue: 0,0:01:47.19,0:01:52.89,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: All the way to the top of Ginza — with you\Npouring at the head table.
+Dialogue: 0,0:01:53.74,0:02:02.18,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: For years in Minato-ku, I fought every battle\Nalone because I was convinced trusting a partner was a\Nluxury I couldn't afford.
+Dialogue: 0,0:02:02.53,0:02:07.25,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Solo battles end tonight, Reiko. We're both in\Nthe ring from here on.
+Dialogue: 0,0:02:08.10,0:02:15.19,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: With you watching my back, I'm not just\Nsurviving Ginza's return — I'm ready to take the whole\Ndistrict together.
+Dialogue: 0,0:02:15.54,0:02:20.32,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Then let's raise the curtain and show them what\Nreal veterans look like.
+Dialogue: 0,0:02:21.17,0:02:28.45,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Then don't keep the champagne waiting, Renji.\NTonight we make Ginza remember our names.

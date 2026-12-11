@@ -180,6 +180,9 @@ namespace CabaretClub.Floor
         // Timing & procedural state
         private float _phaseOffset;
         private float _walkCyclePhase = 0f; // Integrated by speed*dt so feet NEVER slide when slowing down!
+        private CabaretAnimStateName _prevFoleyState = CabaretAnimStateName.Idle_Stand;
+        private float _currentSlamCycle = 0f;
+        private float _prevSlamCycle = 0f;
         private float _autoSeatedHipDrop = 0.36f; // Exact anatomical thigh-length drop computed from skeleton!
         private float _drinkCooldown = 7f;
         private float _drinkTimer = -1f;
@@ -543,6 +546,28 @@ namespace CabaretClub.Floor
 
             SyncHeldProps();
             UpdateFacialExpressions(t, dt);
+            SyncFoleyEvents();
+        }
+
+        private void SyncFoleyEvents()
+        {
+            var audio = CabaretClub.Audio.ClubAudioEvents.Instance;
+            if (audio != null)
+            {
+                if (activeState != _prevFoleyState)
+                {
+                    if (activeState == CabaretAnimStateName.Hostess_LighterSpark || activeState == CabaretAnimStateName.Customer_SmokeCigar)
+                        audio.PlayLighterSparkFlick();
+                }
+
+                if (activeState == CabaretAnimStateName.Customer_Troublemaker_TableSlam)
+                {
+                    if (_prevSlamCycle < 0.55f && _currentSlamCycle >= 0.55f)
+                        audio.PlayTableSlamHeavy();
+                }
+            }
+            _prevFoleyState = activeState;
+            _prevSlamCycle = _currentSlamCycle;
         }
 
         private void BlendBone(Transform bone, Quaternion rest, Vector3 localEulerDelta, float lerp)
@@ -912,6 +937,7 @@ namespace CabaretClub.Floor
                 {
                     activeState = CabaretAnimStateName.Customer_Troublemaker_TableSlam;
                     float slamCycle = Mathf.Repeat(t * 1.15f, 1f);
+                    _currentSlamCycle = slamCycle;
                     float slamRaise = slamCycle < 0.44f
                         ? Mathf.SmoothStep(0f, 1f, slamCycle / 0.44f)
                         : (slamCycle < 0.56f ? Mathf.SmoothStep(1f, 0f, (slamCycle - 0.44f) / 0.12f) : 0f);

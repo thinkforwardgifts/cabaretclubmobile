@@ -1,0 +1,17 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:04.58,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Zero walkouts... and we beat Club Ember's\Nnightly take by thirty percent!
+Dialogue: 0,0:00:08.29,0:00:14.24,Default,,0,0,0,,{\c&H80D8FF&}TARO{\c&HFFFFFF&}: Hmph... alright, Ginza. You didn't treat 'em\Nlike charity — you treated 'em like kings.\NKita-Senju's yours.
+Dialogue: 0,0:00:14.59,0:00:18.08,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: First round's on the house next time you stop\Nby, Taro.
+Dialogue: 0,0:00:18.93,0:00:26.89,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: I remember how you stood up for your girls in\NGinza five years ago, Renji. Need a real closer for\NKatsushika?

@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:06.19,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Ueno Night Market. Nonstop merchant crowds —\Nand Kanzaki's Club Sovereign.
+Dialogue: 0,0:00:06.54,0:00:11.03,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Whoa, look at the size of those group\Nbookings! They're coming in six at a time!
+Dialogue: 0,0:00:11.88,0:00:17.09,Default,,0,0,0,,{\c&H80D8FF&}KANZAKI{\c&HFFFFFF&}: Ueno eats small clubs alive, Renji! Two\Ndouble rushes back-to-back and your girls will be\Nbegging for the exit.
+Dialogue: 0,0:00:17.44,0:00:22.31,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Funny — I heard you've been sliding double-pay\Npoaching cards into my cast's dressing room.
+Dialogue: 0,0:00:23.16,0:00:28.54,Default,,0,0,0,,{\c&H80D8FF&}KANZAKI{\c&HFFFFFF&}: Business is business. When your stamina\Nbottoms out tonight, they'll be wearing Sovereign silk\Nby Monday.
+Dialogue: 0,0:00:28.89,0:00:32.32,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Not on my watch! We're turning this whole\Nmarket into a party!
+Dialogue: 0,0:00:33.17,0:00:38.27,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Stamina's holding, Manager. Fever gauge is\Nclimbing fast.
+Dialogue: 0,0:00:38.62,0:00:44.58,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Manage the hand signals, rotate your tired\Ngirls early, and save Fever for the second wave!

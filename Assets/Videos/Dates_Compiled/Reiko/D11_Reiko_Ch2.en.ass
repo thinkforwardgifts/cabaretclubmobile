@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:12.42,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Look at the urushi sheen on this tray. My\Nfather coughed through winter workshop fumes refusing\Nsynthetic resin. Sloppy service feels like an insult\Nto people like him.
+Dialogue: 0,0:00:12.77,0:00:17.13,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: A craftsman's daughter would spot a shortcut\Nfrom ten paces away.
+Dialogue: 0,0:00:17.98,0:00:28.17,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: My father still worries I wasted my scholarship\Nworking in Asakusa lounges. I haven't had the nerve to\Ntell him I'm pouring in a cabaret.
+Dialogue: 0,0:00:28.52,0:00:35.41,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: He taught you respect for the craft — he just\Nhasn't seen how you carry it into our world.
+Dialogue: 0,0:00:36.26,0:00:44.61,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: After school, I used to polish finished lacquer\Nbowls with soft silk rags while pine smoke drifted\Nthrough Dad's workshop.
+Dialogue: 0,0:00:44.96,0:00:48.83,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You still handle crystal stemware with that\Nsame care.
+Dialogue: 0,0:00:49.68,0:00:59.35,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Details matter. One chipped rim ruins an entire\Nevening's mood — how do we keep that standard as the\Nclub grows?
+Dialogue: 0,0:01:00.20,0:01:04.73,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Everything you do at a booth looks effortless,\NReiko — even the way you carry a tray.
+Dialogue: 0,0:01:08.20,0:01:18.17,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: In Fukushima, Dad's workshop still smells like\Ncedar and raw lacquer. Every time I polish a decanter,\NI feel like I'm still standing beside his bench.
+Dialogue: 0,0:01:18.52,0:01:22.49,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Then you haven't wasted a single lesson he gave\Nyou.
+Dialogue: 0,0:01:23.34,0:01:33.77,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Whenever an arrogant VIP tests my temper, I\Ntouch this tiny lacquer box my father carved. It\Nreminds me never to stoop to their level.
+Dialogue: 0,0:01:34.12,0:01:38.11,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: No wonder you can freeze a loudmouth with a\Nsingle polite smile.
+Dialogue: 0,0:01:38.96,0:01:44.59,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Do you really think hospitality can stand\Nbeside forty years of traditional craft?
+Dialogue: 0,0:01:46.96,0:01:51.00,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: From tonight on, nobody touches a VIP bottle\Nwithout your inspection first.
+Dialogue: 0,0:01:51.35,0:01:57.31,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Good. Then we won't have a single chipped glass\Non my watch.
+Dialogue: 0,0:01:58.16,0:02:07.71,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: The first time a veteran sommelier tasted my\Nblind pairing and nodded without a word, I knew I\Nbelonged at the top of any room.
+Dialogue: 0,0:02:08.06,0:02:12.90,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: And now you're setting that exact bar for Club\NVelvet.
+Dialogue: 0,0:02:13.75,0:02:22.93,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Bringing you to a lacquerware gallery wasn't\Nrandom, Renji. I wanted to see if you understood why I\Nnever cut corners.
+Dialogue: 0,0:02:23.28,0:02:28.42,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: I understood the moment I saw how you looked at\Nthat urushi tray, Reiko.
+Dialogue: 0,0:02:29.27,0:02:35.24,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Come on, Manager — let's go teach the floor how\Nreal service looks.

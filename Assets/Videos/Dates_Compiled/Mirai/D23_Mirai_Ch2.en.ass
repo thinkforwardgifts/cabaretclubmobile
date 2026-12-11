@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:11.41,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Look down there — that little side street off\NAzabu. Someday my own clothing rack sits in that\Nstorefront window. Every VIP bottle I close gets me\Nhalfway closer to the lease deposit.
+Dialogue: 0,0:00:11.76,0:00:17.23,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Azabu's a smart pick — quiet enough for real\Nclients, close enough to Roppongi.
+Dialogue: 0,0:00:18.08,0:00:25.88,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: My birthday was two weeks ago. Four thousand\Ncomments on my reel, and not a single person called my\Nactual phone.
+Dialogue: 0,0:00:26.73,0:00:37.83,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: When we moved into our smallest Chiba room, my\Nlittle brother drew 'MIRAI FASHION' on a cardboard box\Nwith broken crayons and taped it to our closet door.\NStill have a photo of it.
+Dialogue: 0,0:00:38.68,0:00:43.24,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Why didn't you say anything at the club? We\Nwould've cleared a booth for you.
+Dialogue: 0,0:00:43.59,0:00:48.75,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Didn't want to look needy in front of the other\Naces. Dumb, right?
+Dialogue: 0,0:00:49.60,0:00:56.16,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Anyway, enough sappy talk — tell me what you'd\Nchange if we redesigned Club Velvet's entrance.
+Dialogue: 0,0:00:57.60,0:01:07.87,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: I keep this mini swatch book tucked behind my\Nphone case. While other girls scroll gossip on the\NYamanote Line, I'm matching silk weights and sketching\Ncollars.
+Dialogue: 0,0:01:08.72,0:01:16.29,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Everyone wants the sparkling aesthetic, Renji —\Nnobody wants the tired girl holding the ring light.
+Dialogue: 0,0:01:17.14,0:01:23.38,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Then leave the ring light in Roppongi. I'm\Nlooking at the girl who puts her siblings through\Nschool.
+Dialogue: 0,0:01:25.14,0:01:34.47,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: I've never missed one parent-teacher call for\Nmy brother or sister — even if I had to step into a\Nfreezing stairwell in six-inch heels between VIP\Nbottle rounds.
+Dialogue: 0,0:01:34.82,0:01:41.34,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: That's real hustle, Mirai. Your siblings have a\Nbetter role model than any magazine cover.
+Dialogue: 0,0:01:42.19,0:01:50.09,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Okay, you win — belated birthday toast is on\Nyou after we close tonight. Top shelf only.
+Dialogue: 0,0:01:50.94,0:01:59.88,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: You know what's weird? I turned off my\Nnotifications twenty minutes ago and didn't even feel\Ntwitchy. Guess it's easier when someone's actually\Nlistening.
+Dialogue: 0,0:02:00.23,0:02:04.19,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Anytime you want to drop the feed and just\Nbreathe, you know where my office is.
+Dialogue: 0,0:02:05.04,0:02:09.19,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Now give me the word, Manager — how are we\Nowning tonight's shift?

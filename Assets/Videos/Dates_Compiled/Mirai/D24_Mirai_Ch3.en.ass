@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:11.58,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Yo, Manager — check it! Signed the preliminary\Ndeposit for my Azabu studio space this morning. Real\Nkeys, real walls — built out of a club that finally\Npaid me what I'm worth.
+Dialogue: 0,0:00:11.93,0:00:16.12,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Real keys in Azabu — you pulled it off faster\Nthan anyone thought possible.
+Dialogue: 0,0:00:16.97,0:00:25.58,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: And both my siblings' tuition is paid through\Nnext spring! No more scrambling for sketchy freelance\Ngigs at three in the morning.
+Dialogue: 0,0:00:26.43,0:00:37.15,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Three years ago, a Shibuya brand ghosted me\Nafter a three-day lookbook shoot. I walked home in\Npouring rain with blistered heels and swore nobody\Nwould ever rent my talent cheap again.
+Dialogue: 0,0:00:38.00,0:00:44.89,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You earned every square meter of that studio.\NDon't ever let anyone call it luck.
+Dialogue: 0,0:00:46.00,0:00:51.70,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Since you're basically my day-one investor,\NManager, what's our first move?
+Dialogue: 0,0:00:54.00,0:01:03.64,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: See that little Polaroid taped to the mirror\Ncorner? My brother and sister at last summer's\Nfestival. Every time I touch up my liner, they're the\Nones looking back at me.
+Dialogue: 0,0:01:04.49,0:01:13.44,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Ginza's old-money crowd looks down on flashy\Ngirls from Roppongi and Chiba rentals. Sometimes I\Nwonder if I'm just a neon gimmick.
+Dialogue: 0,0:01:14.29,0:01:19.47,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Think my street style really plays at the very\Ntop, Manager?
+Dialogue: 0,0:01:22.29,0:01:32.50,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Honestly, signing that Azabu lease scared me\Nmore than any Roppongi VIP table. If this studio\Nflops, there's no filter or lighting trick to hide\Nbehind.
+Dialogue: 0,0:01:32.85,0:01:39.26,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You didn't build this on filters, Mirai. You\Nbuilt it on twelve-hour shifts and grit — and that\Ndoesn't wash off.
+Dialogue: 0,0:01:40.11,0:01:47.18,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Ginza didn't invent style — they just charge\Ndouble for yesterday's look. Go rewrite their rules.
+Dialogue: 0,0:01:48.11,0:01:53.96,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Consider this a standing order: once your Azabu\Nrack is up, I'm your first paying client for a bespoke\Nsuit.
+Dialogue: 0,0:01:54.31,0:02:00.68,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Deal, Manager! Better bring your sharpest\Nposture — I'm tailoring you like you own half of\NTokyo!
+Dialogue: 0,0:02:01.53,0:02:06.28,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Curtain's up, Manager! Give me my final cue\Nbefore I hit the floor!

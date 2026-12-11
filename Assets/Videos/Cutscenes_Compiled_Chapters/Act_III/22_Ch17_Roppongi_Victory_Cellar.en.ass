@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:04.18,Default,,0,0,0,,{\c&H80D8FF&}REN{\c&HFFFFFF&}: They bought out the whole cellar... at HIS club?!
+Dialogue: 0,0:00:04.53,0:00:08.38,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Told you, darling. Style beats Syndicate money\Nevery single night.
+Dialogue: 0,0:00:09.23,0:00:14.47,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Every vintage bottle cleared at triple margin.\NOur war chest is finally full.
+Dialogue: 0,0:00:14.82,0:00:17.05,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Which means only Akasaka stands between us and\NGinza...
+Dialogue: 0,0:00:17.90,0:00:24.03,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Akasaka isn't just another district. Every\Nexecutive who signed off on my blacklist five years\Nago drinks there.
+Dialogue: 0,0:00:24.38,0:00:31.61,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Then we walk into Akasaka with every receipt\Nand force them to look you in the eye.
+Dialogue: 0,0:00:32.46,0:00:37.40,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Pack the ledger, Chika. Tomorrow we settle an\Nold score.

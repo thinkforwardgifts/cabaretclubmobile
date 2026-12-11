@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:05.11,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Wait — the floor buttons just locked out!\NWe're heading straight to the top!
+Dialogue: 0,0:00:05.46,0:00:08.70,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Stay calm. He just wants to rattle us before we\Neven step out.
+Dialogue: 0,0:00:09.55,0:00:13.34,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: I snuck into the elevator anyway — did you\Nreally think I'd let you face him alone?
+Dialogue: 0,0:00:13.69,0:00:15.69,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: ...You're as stubborn as Grandmother Fumiko.
+Dialogue: 0,0:00:17.59,0:00:24.43,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Good. Look at the skyline, Renji — five years\Nago we were pushed out of it.
+Dialogue: 0,0:00:24.78,0:00:27.03,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: And tonight we're taking it back.
+Dialogue: 0,0:00:27.88,0:00:31.35,Default,,0,0,0,,{\c&H80D8FF&}SPEAKER{\c&HFFFFFF&}: Penthouse Floor. Doors opening.

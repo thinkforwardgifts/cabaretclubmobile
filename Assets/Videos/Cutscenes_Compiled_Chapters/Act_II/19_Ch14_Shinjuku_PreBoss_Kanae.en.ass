@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:05.46,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Shinjuku. Stepping into Kabukicho puts us\Ndirectly back on Mizuno's Syndicate radar.
+Dialogue: 0,0:00:05.81,0:00:13.06,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Shinjuku feels so intense, Manager... I saw men\Nin black suits photographing our entrance.
+Dialogue: 0,0:00:13.91,0:00:16.83,Default,,0,0,0,,{\c&H80D8FF&}RIVAL{\c&HFFFFFF&}: You've got nerve walking back into Shinjuku\Nafter Mizuno blacklisted your name!
+Dialogue: 0,0:00:17.18,0:00:22.37,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Five years in Adachi taught me how to take a\Npunch. Now let's see how you handle a real floor.
+Dialogue: 0,0:00:23.22,0:00:25.73,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: My hands are shaking a little...
+Dialogue: 0,0:00:26.08,0:00:33.42,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Breathe, Kanae. Play the room the way you play\Na solo — warm, steady, unhurried.
+Dialogue: 0,0:00:34.27,0:00:37.84,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Shinjuku's top spenders are stepping through\Nthe velvet ropes!
+Dialogue: 0,0:00:38.19,0:00:42.10,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Every eyes on us now. Show Mizuno we're not\Nhiding anymore.

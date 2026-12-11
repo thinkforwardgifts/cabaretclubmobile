@@ -185,6 +185,7 @@ namespace CabaretClub.UI
                         if (progression != null && progression.BuyAccessory(item.id, item.yenCost))
                         {
                             sel.SetEquippedAccessoryId(dressingSlot, item.id);
+                            CabaretClub.Audio.ClubAudioEvents.Instance?.PlayDressingRoomFabricSwap();
                             progression.SaveHostessState(sel);
                             progression.SaveGame();
                             TriggerStyleSynergyCheck(sel);
@@ -197,6 +198,7 @@ namespace CabaretClub.UI
                     else if (hasSpare)
                     {
                         sel.SetEquippedAccessoryId(dressingSlot, item.id);
+                        CabaretClub.Audio.ClubAudioEvents.Instance?.PlayDressingRoomFabricSwap();
                         progression?.SaveHostessState(sel);
                         progression?.SaveGame();
                         TriggerStyleSynergyCheck(sel);
@@ -219,6 +221,7 @@ namespace CabaretClub.UI
                             if (!isEq && !hasSpare)
                             {
                                 sel.SetEquippedAccessoryId(dressingSlot, item.id);
+                                CabaretClub.Audio.ClubAudioEvents.Instance?.PlayDressingRoomFabricSwap();
                                 progression.SaveHostessState(sel);
                                 progression.SaveGame();
                                 TriggerStyleSynergyCheck(sel);

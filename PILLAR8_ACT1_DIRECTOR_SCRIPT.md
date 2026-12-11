@@ -1,162 +1,346 @@
-# Pillar 8 (Batch 1) — Act I Director's Production Script (`Chapters 1–7`)
-**Act I: Backstreet Survival (`r1` Kabukicho → `r3` Shibuya Center-Gai)**  
-**Production Spec:** `16:9` `24fps` · Stylized 2026 Anime-Realism (`CabaretAnimeToon` aesthetic) · Audio Master `-14 LUFS`
+# Pillar 8 (Act I) — Director's Production Script: The Fall & Backstreet Comeback
+**Canonical Source:** `Assets/Resources/Data/storyline_dialogue.json` & `Assets/Videos/Cutscenes/Cutscene_001..144.mp4`
+**Audio Spec:** `-14 LUFS` master · `-4.5 dB` BGM ducking during dialogue · `AudioLowPassFilter` (`1400 Hz`) on dramatic pauses.
 
 ---
 
-## CHAPTER 1 — *Opening: Keys to a Dark Lounge* (`Total: 38.0s`)
-- **Shot 1 (`00:00.0–00:08.0` · `8.0s` — Establishing Kabukicho Rain):**
-  - *Camera:* `24mm anamorphic, f/2.0, slow crane-down from rooftop neon into rain-slicked asphalt.`
-  - *Lighting:* `6500K cool midnight rain bounce + 4200K cyan/magenta vertical kanji neon reflections.`
-  - *Ambience:* `AMB_Street_Rain_Steady.wav` (`-10 dB`) + distant Shinjuku siren (`-18 dB`). *BGM:* `BGM_Title_Atmosphere.wav` (`-6 dB`, solo Rhodes electric piano).
-  - *Google Flow Prompt:* `Cinematic 2026 anime-realism 3D, 24mm anamorphic crane-down into a rain-slicked Kabukicho alley at midnight. Wet black asphalt mirrors glowing crimson and cyan kanji signs. Steam curls from a subway grate beside a faded burgundy cabaret awning lit by one flickering 2700K tungsten bulb.`
-  - **NARRATOR / MANAGER (V.O.):** *(00:02.0, low, measured)* "In Kabukicho, neon hides a thousand broken promises. Most clubs don't die from bad luck—they die the night everyone stops believing tomorrow can look different."
+## CHAPTER 1 — *Prologue: Five Years After the Fall*
+- **Location:** Adachi -> Club Velvet | **BGM:** `BGM_Title_Atmosphere.wav -> BGM_Club_Main.wav`
+- **Camera & Lighting Direction:** 24mm anamorphic rain crane-down -> 35mm Steadicam bar push-in -> low-angle chandelier ignition
+- **Narrative Beat:** Establishes Renji's fall 5 years ago (Mizuno's rigged VIP tab in Ginza), dishwashing in Adachi, and taking over Club Velvet with Yuzuki.
 
-- **Shot 2 (`00:08.0–00:18.0` · `10.0s` — Empty Floor & Yuzuki's Vigil):**
-  - *Camera:* `35mm Steadicam push-in through glass double doors across six empty burgundy booths.`
-  - *Lighting:* `3200K single back-bar sconce; dust motes drifting in dim blue window spill.`
-  - *Ambience:* `AMB_Club_RoomTone_Loop.wav` (`-12 dB`). *SFX:* `SFX_Door_GrandEntrance.wav` (`00:08.5`, muted chime).
-  - *Google Flow Prompt:* `Steadicam tracking inside a quiet darkened cabaret lounge. Six empty burgundy velvet booths and unlit crystal chandelier. Behind the mahogany back-bar stands Yuzuki in a burgundy satin gown, wiping a crystal whisky tumbler, tired poise (`Sorrow 20`, `Blink` slow). Young Manager enters shaking rain off his coat.`
-  - **YUZUKI:** *(00:10.5, setting glass down gently)* "Half the cast walked last Tuesday. The liquor shelf is bare. Tell me you didn't just drain your savings on a sinking ship."
+### Shot 1 (`Assets/Videos/Cutscenes/Cutscene_001.mp4`)
+- **RENJI (V.O.)** *(Voice: `C01_S01_L1.mp3`)*:
+  - **EN:** "Five years ago, I ran the hottest floor in Ginza."
+  - **JA:** 「5年前、私は銀座で一番人気のフロアを運営していました。」
 
-- **Shot 3 (`00:18.0–00:28.0` · `10.0s` — Keys on the Marble Counter):**
-  - *Lighting & Ambience:* `3200K warm golden crystal tungsten + soft specular rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-10 dB) + AMB_Distant_Glassware.wav (-12 dB)`
-  - *Camera:* `50mm over-the-shoulder from Yuzuki onto Manager flipping heavy brass keys onto marble, then reverse close-up on Yuzuki.`
-  - *BGM:* `BGM_Title_Atmosphere.wav` (`-9 dB` ducked under voice). *SFX:* `SFX_UI_Click_Soft.wav` (brass keys clinking on stone at `00:19.0`).
-  - **MANAGER:** *(00:19.5, steady, eye contact)* "Six velvet booths. A working chandelier. And the sharpest closer in Shinjuku still standing behind my bar."
-  - **YUZUKI:** *(00:24.0, eyebrow lifts, small genuine smile `Fun 45`)* "Flattery doesn't pay wholesale liquor bills, Manager."
-  - **MANAGER:** *(00:26.5)* "Good. Because tonight, we open the doors anyway."
+### Shot 2 (`Assets/Videos/Cutscenes/Cutscene_002.mp4`)
+- **RENJI (V.O.)** *(Voice: `C01_S02_L1.mp3`)*:
+  - **EN:** "One rigged VIP tab. One phone call from Mizuno..."
+  - **JA:** 「不正操作されたVIPタブが1つ。ミズノからの電話1本...」
 
-- **Shot 4 (`00:28.0–00:38.0` · `10.0s` — Chandelier Ignition Finale):**
-  - *Camera:* `24mm low-angle upward tilt to central crystal chandelier, then rack-focus to Yuzuki pinning her gold hairpin.`
-  - *Lighting:* `3200K` warm golden tungsten bursts alive across prisms (`Bloom +0.35`).
-  - *BGM:* Crossfade `BGM_Title_Atmosphere` → `BGM_Club_Main.wav` (`-3 dB` swell at `00:29.5`). *SFX:* `SFX_UI_Confirm_Gold.wav` (`00:29.0`).
-  - **NARRATOR / MANAGER (V.O.):** *(00:32.0)* "Six tables wasn't an empire. Not yet. But in Shinjuku, one lit chandelier is enough to start a war."
+### Shot 3 (`Assets/Videos/Cutscenes/Cutscene_003.mp4`)
+- **RENJI (V.O.)** *(Voice: `C01_S03_L1.mp3`)*:
+  - **EN:** "...and my name was mud from Shibuya to Roppongi."
+  - **JA:** 「...渋谷から六本木まで、私の名前は泥まみれでした。」
 
----
+### Shot 4 (`Assets/Videos/Cutscenes/Cutscene_004.mp4`)
+- **RENJI (V.O.)** *(Voice: `C01_S04_L1.mp3`)*:
+  - **EN:** "Dishwashing in Adachi. Late-night crate runs."
+  - **JA:** 「足立区で皿洗い。深夜のビールケース運び。」
 
-## CHAPTER 2 — *r1 Pre-Boss: Taro's Backstreet Tax* (`Club Ember`, `Total: 34.0s`)
-- **Shot 1 (`00:00.0–00:08.0` · `8.0s` — Doors Slam Open):**
-  - *Camera:* `28mm handheld snap-pan toward foyer oak doors.`
-  - *Lighting:* `3000K` foyer sconces vs `5600K` harsh alley streetlamp backlight.
-  - *SFX:* `SFX_Door_GrandEntrance.wav` (`00:01.0`, heavy slam) + `SFX_Footstep_Carpet.wav` (`00:03.0`).
-  - *Google Flow Prompt:* `Handheld shot inside crimson velvet foyer as heavy oak doors fly open. Taro—stocky Club Ember boss in unbuttoned charcoal pinstripe suit and tinted amber glasses—swaggers in flanked by two cronies.`
-  - **TARO:** *(00:03.5, arrogant chuckle)* "Well, well! Look who turned the lights back on without asking Club Ember's permission."
+### Shot 5 (`Assets/Videos/Cutscenes/Cutscene_005.mp4`)
+- **RENJI (V.O.)** *(Voice: `C01_S05_L1.mp3`)*:
+  - **EN:** "Eighteen months just to scrape together a deposit..."
+  - **JA:** 「頭金を貯めるのに18か月もかかるなんて...」
 
-- **Shot 2 (`00:08.0–00:17.0` · `9.0s` — The Extortion Pitch):**
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - *Camera:* `40mm medium two-shot; Taro taps rolled magazine into open palm.`
-  - *BGM:* `BGM_Club_Main.wav` ducks out to silence (`00:09.0`), replaced by tense low bass drone.
-  - **TARO:** *(00:09.5)* "In Kabukicho, you don't steal Friday foot traffic for free. Out-earn my floor tonight—or hand those brass keys to me at closing."
-  - **NARRATOR / MANAGER (V.O.):** *(00:14.5)* "Taro expected a rookie to blink. He forgot who was standing beside the podium."
+### Shot 6 (`Assets/Videos/Cutscenes/Cutscene_006.mp4`)
+- **RENJI (V.O.)** *(Voice: `C01_S06_L1.mp3`)*:
+  - **EN:** "...on six cracked booths in Kita-Senju."
+  - **JA:** 「...北千住にあるボロボロの個室6つで。」
 
-- **Shot 3 (`00:17.0–00:26.0` · `9.0s` — Yuzuki's Counter-Stand):**
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - *Camera:* `50mm crisp push-in onto Yuzuki & Manager at podium; Manager calmly straightens cuffs.`
-  - *SFX:* `SFX_Trouble_Alert_Soft.wav` (`00:21.0`).
-  - **YUZUKI:** *(00:18.0, cool, razor-sharp `Fun 30`, `Angry 20`)* "Stay behind the velvet rope if you can't afford bottle service, Taro. Manager—let's bury him in receipts."
+### Shot 7 (`Assets/Videos/Cutscenes/Cutscene_007.mp4`)
+- **YUZUKI** *(Voice: `C01_S07_L1.mp3`)*:
+  - **EN:** "You left the door unlocked, Manager."
+  - **JA:** 「マネージャー、ドアの鍵を閉めていませんでしたよ。」
 
-- **Shot 4 (`00:26.0–00:34.0` · `8.0s` — VS Clash Transition):**
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - *Camera:* `Fast whip-cut split-screen between Taro's sneer and Yuzuki + Manager's podium stance.`
-  - *BGM:* `BGM_Boss_RivalBattle.wav` (`-2 dB` hard drop at `00:26.5`). *SFX:* `SFX_Showtime_Announcer.wav`.
+### Shot 8 (`Assets/Videos/Cutscenes/Cutscene_008.mp4`)
+- **RENJI** *(Voice: `C01_S08_L1.mp3`)*:
+  - **EN:** "Yuzuki—if Mizuno hears..."
+  - **JA:** 「ユヅキ、もしミズノさんに聞かれたら…」
+- **YUZUKI** *(Voice: `C01_S08_L2.mp3`)*:
+  - **EN:** "Six tables is plenty. Let's open tonight."
+  - **JA:** 「6つのテーブルで十分です。今夜オープンしましょう。」
 
 ---
 
-## CHAPTER 3 — *r1 Victory: Kabukicho Belongs to Us* (`Total: 32.0s`)
-- **Shot 1 (`00:00.0–00:08.0` · `8.0s` — Aftermath of a Packed Night):**
-  - *Lighting & Ambience:* `3400K velvet lounge tungsten + 4400K ambient magenta fill` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB) + AMB_Distant_Glassware.wav (-14 dB)`
-  - *Camera:* `35mm slow dolly along BackBar_3Bay counter.` *BGM:* `STING_Shift_Results.wav` (`-4 dB`). *SFX:* `SFX_Cash_Checkout_Register.wav` + `AMB_Distant_Glassware.wav`.
-  - *Google Flow Prompt:* `Warm golden dolly across marble bar covered in empty crystal flutes, whisky tumblers, and neat yen stacks; confetti rests on velvet booths.`
-- **Shot 2 (`00:08.0–00:17.0` · `9.0s` — Taro's Respectful Exit):**
-  - *Lighting & Ambience:* `5600K cool midnight street bounce + 3200K neon rim` · *Ambience Bed:* `AMB_Street_Rain_Steady.wav (-10 dB)`
-  - *Camera:* `50mm framing open foyer door; Taro stands silhouetted in cool alley mist.`
-  - **TARO:** *(00:09.5, begrudging grin)* "Alright, rookie... you've got teeth. Kabukicho's yours. Just don't expect Ikebukuro to roll over that easy."
-- **Shot 3 (`00:17.0–00:25.0` · `8.0s` — Cast Celebration):**
-  - *Lighting & Ambience:* `3400K velvet lounge tungsten + 4400K ambient magenta fill` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB) + AMB_Distant_Glassware.wav (-14 dB)`
-  - *Camera:* `Medium wide on Yuzuki raising a glass with the Manager at Booth 1.` *SFX:* `SFX_Glass_Clink_Toast.wav`.
-  - **YUZUKI:** *(00:18.5, `Joy 80`)* "District one down, Manager. Next stop—Ikebukuro Arcade!"
-- **Shot 4 (`00:25.0–00:32.0` · `7.0s` — Tokyo Neon Map Unlock):**
-  - *Lighting & Ambience:* `3400K velvet lounge tungsten + 4400K ambient magenta fill` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB) + AMB_Distant_Glassware.wav (-14 dB)`
-  - *Camera:* `Overhead glass map table; Kabukicho pulses gold and beams north to Ikebukuro.` *SFX:* `SFX_UI_Confirm_Gold.wav`.
+## CHAPTER 2 — *Kita-Senju Pre-Boss: Taro's Backstreet Turf*
+- **Location:** Kita-Senju / Club Ember | **BGM:** `BGM_Club_Main.wav -> BGM_Boss_RivalBattle.wav`
+- **Camera & Lighting Direction:** 35mm alley approach, sodium-vapor street bounce, handheld confrontational two-shot
+- **Narrative Beat:** Taro challenges Renji's comeback in working-class Kita-Senju.
+
+### Shot 1 (`Assets/Videos/Cutscenes/Cutscene_009.mp4`)
+- **NARRATOR** *(Voice: `C02_S01_L1.mp3`)*:
+  - **EN:** "Kita-Senju. Working-class turf—and Taro's backyard."
+  - **JA:** 「北千住。労働者階級の街であり、太郎さんの地元でもあります。」
+
+### Shot 2 (`Assets/Videos/Cutscenes/Cutscene_010.mp4`)
+- **TARO** *(Voice: `C02_S02_L1.mp3`)*:
+  - **EN:** "Cute little closet you rented, Ginza boy."
+  - **JA:** 「銀座ボーイ、君が借りたのは可愛い小さなクローゼットだな。」
+
+### Shot 3 (`Assets/Videos/Cutscenes/Cutscene_011.mp4`)
+- **TARO** *(Voice: `C02_S03_L1.mp3`)*:
+  - **EN:** "Kita-Senju regulars don't need silk suits—they want loud drinks and my girls."
+  - **JA:** 「北千住の常連客はシルクのスーツを必要としません。彼らが望むのは、派手な飲み物と私の女の子たちです。」
+
+### Shot 4 (`Assets/Videos/Cutscenes/Cutscene_012.mp4`)
+
+### Shot 5 (`Assets/Videos/Cutscenes/Cutscene_013.mp4`)
+- **RENJI** *(Voice: `C02_S05_L1.mp3`)*:
+  - **EN:** "They want a place that doesn't treat them like wallets, Taro."
+  - **JA:** 「彼らは、財布のように扱われない場所を求めているんだ、タロウ。」
+
+### Shot 6 (`Assets/Videos/Cutscenes/Cutscene_015.mp4`)
+- **TARO** *(Voice: `C02_S06_L1.mp3`)*:
+  - **EN:** "Big talk for a has-been! One shift—my floor versus yours. Loser clears out!"
+  - **JA:** 「過去の人にしては偉そうなことを言うね！1回のシフトで勝負だ。俺のフロア対お前のフロア。負けた方が消えるぞ！」
+
+### Shot 7 (`Assets/Videos/Cutscenes/Cutscene_016.mp4`)
+- **RENJI** *(Voice: `C02_S07_L1.mp3`)*:
+  - **EN:** "Deal. Tonight, let's see whose booths stay full."
+  - **JA:** 「いいね。今夜はどっちのブースが満席になるか見てみよう。」
+
+### Shot 8 (`Assets/Videos/Cutscenes/Cutscene_016.mp4`)
+- **UI BANNER** *(Voice: ``)*:
+  - **EN:** "BOSS CHALLENGE: KITA-SENJU — OUT-EARN CLUB EMBER!"
 
 ---
 
-## CHAPTER 4 — *r2 Ikebukuro Arcade: Kenji's Blitz* (`Club Neon`, `Total: 34.0s`)
-- **Shot 1 (`00:00.0–00:08.0` · `8.0s` — Ikebukuro Boulevard):**
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - *Camera:* `24mm wide tracking along electric-blue arcade strip at 9 PM.` *Ambience:* Arcade synth chimes + crowd murmur. *BGM:* `BGM_Shift_FloorLoop.wav` (`-6 dB`).
-  - *Google Flow Prompt:* `Vibrant Ikebukuro avenue drenched in cyan arcade LEDs; crowds of young tech workers hurry past glossy game centers.`
-  - **NARRATOR / MANAGER (V.O.):** "Ikebukuro didn't want quiet velvet whispers. It wanted speed, spectacle, and zero wait time."
-- **Shot 2 (`00:08.0–00:17.0` · `9.0s` — Kenji's Challenge):**
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - *Camera:* `40mm medium on Kenji in metallic silver bomber jacket flipping an arcade token.` *BGM:* Cuts to `BGM_Boss_RivalBattle.wav` (`-5 dB`).
-  - **KENJI:** *(00:09.5)* "My regulars bounce if a glass stays empty ten seconds! Blink once tonight and they're walking back to Club Neon!"
-- **Shot 3 (`00:17.0–00:26.0` · `9.0s` — Hinata Steps Forward):**
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - *Camera:* `50mm punch-in on Hinata in gold sequin mini-dress, bright eyes and determined grin.` *SFX:* `SFX_Hostess_Assign_Confirm.wav`.
-  - **HINATA:** *(00:18.5)* "You treat guests like arcade high scores, Kenji! Tonight we'll show them what real smiles feel like!"
-- **Shot 4 (`00:26.0–00:34.0` · `8.0s` — Opening Rush):**
-  - *Lighting & Ambience:* `3400K velvet lounge tungsten + 4400K ambient magenta fill` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB) + AMB_Distant_Glassware.wav (-14 dB)`
-  - *Camera:* `Whip-pan into packed booths as guests flood in.` *SFX:* `SFX_Guest_Arrive_Chime.wav` ×2.
+## CHAPTER 3 — *Kita-Senju Victory: Backstreet Respect*
+- **Location:** Club Velvet -> Tokyo Map | **BGM:** `STING_Shift_Results.wav -> BGM_Club_Main.wav`
+- **Camera & Lighting Direction:** 50mm close-up toast, warm 2700K tungsten, golden map route reveal
+- **Narrative Beat:** Taro concedes Kita-Senju; the road to Katsushika opens.
+
+### Shot 1 (`Assets/Videos/Cutscenes/Cutscene_017.mp4`)
+
+### Shot 2 (`Assets/Videos/Cutscenes/Cutscene_018.mp4`)
+- **TARO** *(Voice: `C03_S02_L1.mp3`)*:
+  - **EN:** "Tch... fine. You've got real hospitality under that suit. Kita-Senju's yours."
+  - **JA:** 「チッ…いいだろう。そのスーツの下には本当のおもてなしの心があるんだな。北千住は君のものだ。」
+
+### Shot 3 (`Assets/Videos/Cutscenes/Cutscene_019.mp4`)
+- **YUZUKI** *(Voice: `C03_S03_L1.mp3`)*:
+  - **EN:** "First district cleared, Manager. Just like old times—only this time, it's ours."
+  - **JA:** 「マネージャー、最初の地区を制圧しました。昔と同じですね。ただ今回は、私たちのものです。」
+
+### Shot 4 (`Assets/Videos/Cutscenes/Cutscene_020.mp4`)
+- **RENJI** *(Voice: `C03_S04_L1.mp3`)*:
+  - **EN:** "One ward down. Next stop—Katsushika."
+  - **JA:** 「1区制覇。次の目的地は葛飾区です。」
+
+### Shot 5 (`Assets/Videos/Cutscenes/Cutscene_020.mp4`)
+- **UI BANNER** *(Voice: ``)*:
+  - **EN:** "REGION 2 UNLOCKED: KATSUSHIKA!"
 
 ---
 
-## CHAPTER 5 — *r3 Shibuya Mid-Act: Kuroki's Fashion Sabotage* (`Total: 34.0s`)
-- **Shot 1 (`00:00.0–00:09.0` · `9.0s` — Shibuya Scramble Bribe):**
-  - *Lighting & Ambience:* `5600K cool midnight street bounce + 3200K neon rim` · *Ambience Bed:* `AMB_Street_Rain_Steady.wav (-10 dB)`
-  - *Camera:* `35mm high-angle beside glass boutique overlooking wet Shibuya crosswalk.` *Ambience:* City traffic + rain. *BGM:* `BGM_Title_Atmosphere.wav` (`-6 dB`).
-  - *Google Flow Prompt:* `High-angle 35mm over wet Shibuya Scramble reflections; Kuroki in crimson velvet trench slips a white envelope to a sleek fashion critic.`
-  - **KUROKI:** *(00:03.0)* "Write whatever you want—just bury that Kabukicho upstart as cheap and underdressed."
-- **Shot 2 (`00:09.0–00:18.0` · `9.0s` — Dressing Room Counter-Plan):**
-  - *Lighting & Ambience:* `3400K velvet lounge tungsten + 4400K ambient magenta fill` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB) + AMB_Distant_Glassware.wav (-14 dB)`
-  - *Camera:* `Smooth dolly pan along glowing Hollywood vanity mirror bulbs and silk gowns.` *BGM:* Crossfade to `BGM_Makeover_Runway.wav` (`-5 dB`). *SFX:* `SFX_DressingRoom_FabricSwap.wav`.
-  - **MIRAI:** *(00:11.0)* "He thinks he owns Shibuya's runway? Good—let's show him what real styling looks like."
-- **Shot 3 (`00:18.0–00:26.0` · `8.0s` — Wardrobe Transformation):**
-  - *Lighting & Ambience:* `3400K velvet lounge tungsten + 4400K ambient magenta fill` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB) + AMB_Distant_Glassware.wav (-14 dB)`
-  - *Camera:* `Close-up montage: pearl earrings snapping on, crimson lipstick glide, Midnight Velvet & Sakura Silk hems swirling.` *SFX:* `SFX_Makeover_Equip.wav`.
-  - **KOHARU:** *(00:20.0, `Joy 75`)* "Every detail matches our guests' exact tastes tonight!"
-- **Shot 4 (`00:26.0–00:34.0` · `8.0s` — NARRATOR Bridge):**
-  - *Camera:* `50mm tight two-shot, f/1.8` · *Blendshapes:* `Fun 35, natural saccades + mouth A/I/O lip-sync`
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - **NARRATOR / MANAGER (V.O.):** "In Shibuya, first impressions weren't vanity—they were ammunition."
+## CHAPTER 4 — *Katsushika Pre-Boss: Club Neon's Blitz*
+- **Location:** Katsushika / Club Neon | **BGM:** `BGM_Boss_RivalBattle.wav`
+- **Camera & Lighting Direction:** 28mm neon arcade tracking shot, cyan/magenta specular highlights
+- **Narrative Beat:** Flashy arcade-district rival boasts his idol-style lineup owns Katsushika.
+
+### Shot 1 (`Assets/Videos/Cutscenes/Cutscene_021.mp4`)
+- **NARRATOR** *(Voice: `C04_S01_L1.mp3`)*:
+  - **EN:** "Katsushika—loud, flashy, and ruled by Club Neon."
+  - **JA:** 「葛飾—騒がしく、派手で、クラブネオンが支配する街。」
+
+### Shot 2 (`Assets/Videos/Cutscenes/Cutscene_022.mp4`)
+
+### Shot 3 (`Assets/Videos/Cutscenes/Cutscene_023.mp4`)
+- **KENJI** *(Voice: `C04_S03_L1.mp3`)*:
+  - **EN:** "You're out of your depth, Kurosawa! Katsushika wants energy, not sleepy Ginza manners."
+  - **JA:** 「クロサワさん、これはあなたの手に負えないことです！葛飾が求めているのはエネルギーであって、眠そうな銀座の作法ではありません。」
+
+### Shot 4 (`Assets/Videos/Cutscenes/Cutscene_024.mp4`)
+- **KENJI (O.S.)** *(Voice: `C04_S04_L1.mp3`)*:
+  - **EN:** "Even my top model can't save your little lounge."
+  - **JA:** 「私のトップモデルでさえ、あなたの小さなラウンジを救うことはできません。」
+
+### Shot 5 (`Assets/Videos/Cutscenes/Cutscene_025.mp4`)
+- **RENJI** *(Voice: `C04_S05_L1.mp3`)*:
+  - **EN:** "You're wasting Sakura's talent on cheap gimmicks. Put her contract on the line tonight."
+  - **JA:** 「あなたはサクラの才能を安っぽい見世物に使っています。今夜、彼女の契約を賭けなさい。」
+
+### Shot 6 (`Assets/Videos/Cutscenes/Cutscene_026.mp4`)
+- **KENJI** *(Voice: `C04_S06_L1.mp3`)*:
+  - **EN:** "Haha—you've got guts! Beat my floor's take tonight and she walks free!"
+  - **JA:** 「ハハハ、度胸があるね！今夜、俺のフロアの売り上げを上回れば、彼女は解放される！」
+
+### Shot 7 (`Assets/Videos/Cutscenes/Cutscene_026.mp4`)
+- **UI BANNER** *(Voice: ``)*:
+  - **EN:** "BOSS CHALLENGE: KATSUSHIKA — OUT-EARN CLUB NEON!"
 
 ---
 
-## CHAPTER 6 — *r3 Pre-Boss: Club Crimson Showdown* (`Total: 32.0s`)
-- **Shot 1 (`00:00.0–00:08.0` · `8.0s`):** *BGM:* `BGM_Boss_RivalBattle.wav` (`-4 dB`). *SFX:* `SFX_Door_GrandEntrance.wav`.
-  - *Camera:* `35mm tense medium push-in, f/2.0` · *Blendshapes:* `Fun 35, natural saccades + mouth A/I/O lip-sync`
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - *Google Flow Prompt:* `Low-angle hero shot in Club Crimson corridor under deep ruby spots; Kuroki sneers arms-crossed.`
-  - **KUROKI:** "Show me outfits worthy of Center-Gai, or pack up!"
-- **Shot 2 (`00:08.0–00:16.0` · `8.0s`):** *Google Flow Prompt:* `Steady tracking on Yuzuki, Mirai, and Koharu striding down the foyer carpet in tailored gowns and jewelry.`
-  - *Camera:* `35mm tense medium push-in, f/2.0` · *Blendshapes:* `Fun 35, natural saccades + mouth A/I/O lip-sync`
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - **MIRAI:** "Hope you brought sunglasses, Kuroki."
-- **Shot 3 (`00:16.0–00:24.0` · `8.0s`):** *SFX:* `SFX_Match_Positive_Sting.wav`. *Google Flow Prompt:* `VIP guests turn heads in awe as spotlights sweep the podium.`
-  - *Camera:* `50mm close-up push, f/1.8` · *Blendshapes:* `Fun 35, natural saccades + mouth A/I/O lip-sync`
-  - *Lighting & Ambience:* `3400K velvet lounge tungsten + 4400K ambient magenta fill` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB) + AMB_Distant_Glassware.wav (-14 dB)`
-- **Shot 4 (`00:24.0–00:32.0` · `8.0s`):** *SFX:* `SFX_Showtime_Announcer.wav`. `VS` clash lock-in!
-  - *Camera:* `50mm tight two-shot, f/1.8` · *Blendshapes:* `Fun 35, natural saccades + mouth A/I/O lip-sync`
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
+## CHAPTER 5 — *Katsushika Victory: Regulars Walk Past Neon*
+- **Location:** Club Velvet Foyer | **BGM:** `STING_Shift_Results.wav`
+- **Camera & Lighting Direction:** 35mm doorway reaction shot, warm amber vs cool street spill
+- **Narrative Beat:** Katsushika regulars choose Club Velvet's genuine warmth over flashy gimmicks.
+
+### Shot 1 (`Assets/Videos/Cutscenes/Cutscene_027.mp4`)
+- **KENJI** *(Voice: `C05_S01_L1.mp3`)*:
+  - **EN:** "No way... my regulars walked right past my door for yours?!"
+  - **JA:** 「まさか…私の常連客が私の店を素通りして、あなたの店に入ったの？！」
+
+### Shot 2 (`Assets/Videos/Cutscenes/Cutscene_028.mp4`)
+
+### Shot 3 (`Assets/Videos/Cutscenes/Cutscene_029.mp4`)
+- **SAKURA** *(Voice: `C05_S03_L1.mp3`)*:
+  - **EN:** "I heard a rumor Renji Kurosawa was back. Don't make me regret leaving Ginza's lights—put me on your floor."
+  - **JA:** 「黒沢蓮司が戻ってきたという噂を聞きました。銀座のネオンを離れたことを後悔させないでください。あなたのフロアに配属してください。」
+
+### Shot 4 (`Assets/Videos/Cutscenes/Cutscene_030.mp4`)
+- **RENJI** *(Voice: `C05_S04_L1.mp3`)*:
+  - **EN:** "Welcome to the lineup, Sakura."
+  - **JA:** 「サクラ、ラインナップへようこそ。」
+
+### Shot 5 (`Assets/Videos/Cutscenes/Cutscene_030.mp4`)
+- **UI BANNER** *(Voice: ``)*:
+  - **EN:** "HEADLINER UNLOCKED: SAKURA! · REGION 3: UENO!"
 
 ---
 
-## CHAPTER 7 — *Act I Finale: The White Limousine* (`Total: 36.0s`)
-- **Shot 1 (`00:00.0–00:09.0` · `9.0s`):** *BGM:* `STING_Shift_Results.wav` (`-4 dB`). *SFX:* `SFX_Champagne_Pop.wav` + cheering crowd.
-  - *Camera:* `35mm Steadicam medium, f/2.0` · *Blendshapes:* `Fun 35, natural saccades + mouth A/I/O lip-sync`
-  - *Lighting & Ambience:* `3400K velvet lounge tungsten + 4400K ambient magenta fill` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB) + AMB_Distant_Glassware.wav (-14 dB)`
-  - *Google Flow Prompt:* `Packed Shibuya sidewalk cheering outside our glowing gold-lit lounge while Club Crimson's neon sign across the street flickers dead.`
-- **Shot 2 (`00:09.0–00:18.0` · `9.0s`):** *Google Flow Prompt:* `Kuroki watches his regulars cross the street into our foyer, shaking his head in disbelief.`
-  - *Camera:* `35mm tense medium push-in, f/2.0` · *Blendshapes:* `Fun 35, natural saccades + mouth A/I/O lip-sync`
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - **YUZUKI:** *(smiling warmly beside Manager)* "Kabukicho, Ikebukuro, Shibuya—all three under our banner!"
-- **Shot 3 (`00:18.0–00:28.0` · `10.0s` — Mizuno's Shadow):**
-  - *Camera:* `50mm tight two-shot, f/1.8` · *Blendshapes:* `Sorrow 35, Surprised 15, slow natural blink`
-  - *Lighting & Ambience:* `4800K high-contrast crimson/cyan split key + hard rim` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB)`
-  - *BGM:* Drops to low eerie cello sustain (`BGM_Title_Atmosphere.wav` `-8 dB`). *SFX:* Luxury V12 engine idle.
-  - *Google Flow Prompt:* `50mm exterior across wet asphalt: a gloss-black limousine idles quietly; tinted rear glass lowers two inches, revealing silver-haired Mizuno swirling a crystal glass in cold blue reflection.`
-  - **NARRATOR / MANAGER (V.O.):** *(00:21.0)* "We thought conquering Center-Gai meant we'd made it. We didn't know the real sharks in Shinbashi and Ginza were only just opening their ledgers."
-- **Shot 4 (`00:28.0–00:36.0` · `8.0s`):** Taillights vanish into mist toward Shinbashi viaducts.
-  - *Camera:* `50mm close-up push, f/1.8` · *Blendshapes:* `Fun 35, natural saccades + mouth A/I/O lip-sync`
-  - *Lighting & Ambience:* `3400K velvet lounge tungsten + 4400K ambient magenta fill` · *Ambience Bed:* `AMB_Club_RoomTone_Loop.wav (-11 dB) + AMB_Distant_Glassware.wav (-14 dB)`
+## CHAPTER 6 — *Ueno Pre-Boss: Nonstop Double Rushes*
+- **Location:** Ueno Night Market | **BGM:** `BGM_Club_Main.wav -> BGM_Boss_RivalBattle.wav`
+- **Camera & Lighting Direction:** 24mm bustling market crane, fast whip-pans across packed booths
+- **Narrative Beat:** High-volume merchant crowds test the cast's stamina during double rushes.
+
+### Shot 1 (`Assets/Videos/Cutscenes/Cutscene_031.mp4`)
+- **NARRATOR** *(Voice: `C06_S01_L1.mp3`)*:
+  - **EN:** "Ueno. Nonstop market crowds—and relentless double rushes."
+  - **JA:** 「上野。絶え間なく賑わう市場と、朝夕のラッシュが続く街。」
+
+### Shot 2 (`Assets/Videos/Cutscenes/Cutscene_032.mp4`)
+- **KUROKI** *(Voice: `C06_S02_L1.mp3`)*:
+  - **EN:** "Move faster! Two more groups at the door!"
+  - **JA:** 「もっと速く！ドアにもう2つのグループがいる！」
+
+### Shot 3 (`Assets/Videos/Cutscenes/Cutscene_033.mp4`)
+- **HINATA** *(Voice: `C06_S03_L1.mp3`)*:
+  - **EN:** "Psst—Manager! Kuroki's sending double-wave rushes at peak hour!"
+  - **JA:** 「おいおい、マネージャー！クロキさんがピーク時にダブルウェーブのラッシュを送ってきてるぞ！」
+
+### Shot 4 (`Assets/Videos/Cutscenes/Cutscene_034.mp4`)
+- **KUROKI** *(Voice: `C06_S04_L1.mp3`)*:
+  - **EN:** "Ueno eats slow clubs alive, Kurosawa! When twenty market guys hit at once, your pretty lineup's gonna fold!"
+  - **JA:** 「上野はのんびりしたクラブを食い尽くすんだ、黒澤！市場の男20人が一度に襲いかかれば、君のきれいなメンバーは崩壊するぞ！」
+
+### Shot 5 (`Assets/Videos/Cutscenes/Cutscene_035.mp4`)
+- **RENJI** *(Voice: `C06_S05_L1.mp3`)*:
+  - **EN:** "Then watch how a trained floor handles a rush."
+  - **JA:** 「次に、訓練を受けたフロアが混雑時にどのように対応するかをご覧ください。」
+
+### Shot 6 (`Assets/Videos/Cutscenes/Cutscene_036.mp4`)
+- **KUROKI** *(Voice: `C06_S06_L1.mp3`)*:
+  - **EN:** "Fine! Survive Ameyoko's rush without losing a table—if you can!"
+  - **JA:** 「いいでしょう！アメ横の混雑を、テーブルを失わずに乗り切ってください。できるならですが！」
+
+### Shot 7 (`Assets/Videos/Cutscenes/Cutscene_036.mp4`)
+- **UI BANNER** *(Voice: ``)*:
+  - **EN:** "BOSS CHALLENGE: UENO — OUT-EARN CLUB CRIMSON!"
+
+---
+
+## CHAPTER 7 — *Ueno Victory: Zero Walkouts Record*
+- **Location:** Club Velvet Floor | **BGM:** `STING_Shift_Results.wav -> BGM_Fever_PartyTime.wav`
+- **Camera & Lighting Direction:** Steadicam floor sweep, champagne crystal sparkle
+- **Narrative Beat:** Zero walkouts in Ueno shatters the district record.
+
+### Shot 1 (`Assets/Videos/Cutscenes/Cutscene_037.mp4`)
+- **HUD** *(Voice: ``)*:
+  - **EN:** "ZERO WALKOUTS — UENO RECORD BROKEN!"
+
+### Shot 2 (`Assets/Videos/Cutscenes/Cutscene_038.mp4`)
+- **KUROKI** *(Voice: `C07_S02_L1.mp3`)*:
+  - **EN:** "Damn... not a single empty glass or angry walkout. You actually run a tight ship."
+  - **JA:** 「なんてこった...空のグラスも、怒って帰る人も一人もいない。本当に厳しく管理しているんですね。」
+
+### Shot 3 (`Assets/Videos/Cutscenes/Cutscene_039.mp4`)
+- **HINATA** *(Voice: `C07_S03_L1.mp3`)*:
+  - **EN:** "Yo, Manager! That rotation was crazy smooth! Lemme bring some real Osaka hype to your party tables, yeah?"
+  - **JA:** 「ねえ、マネージャー！あのローテーションはめちゃくちゃスムーズだったよ！パーティーのテーブルに、本物の大阪の盛り上がりをお届けしましょうか？」
+
+### Shot 4 (`Assets/Videos/Cutscenes/Cutscene_040.mp4`)
+- **RENJI** *(Voice: `C07_S04_L1.mp3`)*:
+  - **EN:** "Welcome aboard, Hinata. Bring the noise."
+  - **JA:** 「ようこそ、ヒナタ。盛り上げてね。」
+
+### Shot 5 (`Assets/Videos/Cutscenes/Cutscene_040.mp4`)
+- **UI BANNER** *(Voice: ``)*:
+  - **EN:** "HEADLINER UNLOCKED: HINATA! · REGION 4: ASAKUSA!"
+
+---
+
+## CHAPTER 101 — *Mid-Game Beat 1: Surviving Opening Night*
+- **Location:** Club Velvet Floor | **BGM:** `BGM_Club_Main.wav`
+- **Camera & Lighting Direction:** 35mm warm aftermath medium shot, clinking glasses
+- **Narrative Beat:** The cast celebrates surviving opening night together.
+
+### Shot 1 (`Assets/Videos/Cutscenes/Cutscene_114.mp4`)
+- **YUZUKI** *(Voice: `C101_S01_L1.wav`)*:
+  - **EN:** "Phew... we actually survived opening night, Manager! Six booths felt like a battlefield, didn't it?"
+  - **JA:** 「ふう…なんとか初日の営業を乗り切れたね、店長！六卓でも戦場みたいだったね。」
+
+### Shot 2 (`Assets/Videos/Cutscenes/Cutscene_115.mp4`)
+- **YUZUKI** *(Voice: `C101_S02_L1.wav`)*:
+  - **EN:** "Now the real climb begins. Every ward in Tokyo is ruled by a Cabaret League—build Fans each shift, partner with local shops in Tokyo Regions, and climb from Rank #6 to Rank #2."
+  - **JA:** 「ここからが本番よ。東京の各エリアはリーグ制で、ファンを増やして地元のお店と提携すれば、6位から2位まで駆け上がれるの。」
+- **YUZUKI** *(Voice: `C101_S02_L2.wav`)*:
+  - **EN:** "Kabukicho Backstreet is run by Taro of Club Ember—a loud, hot-blooded street boss who keeps his floor packed with cheap drinks and rowdy regulars."
+  - **JA:** 「歌舞伎町裏通りを仕切るのは「クラブ・エンバー」のタロウ。安い酒と騒がしい常連でフロアを回す、血の気の多いストリートボスよ。」
+
+### Shot 3 (`Assets/Videos/Cutscenes/Cutscene_116.mp4`)
+- **TARO** *(Voice: `C101_S03_L1.wav`)*:
+  - **EN:** "Haha—THIS cramped six-booth closet is the big comeback? A washed-up Ginza manager and one hostess are never going to make it on my street. Pack it up before Friday."
+  - **JA:** 「ははっ、この狭い六卓の店が再起の舞台か？落ちぶれた銀座の店長とホステス一人じゃ、俺の街じゃ絶対通用しねえよ。金曜までに畳みな。」
+
+### Shot 4 (`Assets/Videos/Cutscenes/Cutscene_117.mp4`)
+- **RENJI** *(Voice: `C101_S04_L1.wav`)*:
+  - **EN:** "Let him talk. We'll earn every regular's trust, build our fans, and challenge his dominance head-on."
+  - **JA:** 「言わせておけ。俺たちは客の信頼を勝ち取り、ファンを増やして、正面から奴の支配に挑むぞ。」
+- **YUZUKI** *(Voice: `C101_S04_L2.wav`)*:
+  - **EN:** "Right! 580 Fans puts us at Rank #2—then we take Club Ember down!"
+  - **JA:** 「はいっ！ファン580人で2位になって、クラブ・エンバーを叩き潰しましょう！」
+
+---
+
+## CHAPTER 102 — *Mid-Game Beat 2: The Neon Promo Van Ambush*
+- **Location:** Shinjuku Street | **BGM:** `BGM_Shift_GoldPlatinum.wav`
+- **Camera & Lighting Direction:** 28mm handheld street reaction, headlight flare
+- **Narrative Beat:** A rival neon promo van nearly clips Renji and the cast outside the club.
+
+### Shot 1 (`Assets/Videos/Cutscenes/Cutscene_118.mp4`)
+- **YUZUKI** *(Voice: `C102_S01_L1.wav`)*:
+  - **EN:** "Whoa—watch out, Manager! That neon promo van almost clipped the curb!"
+  - **JA:** 「うわっ、危ない店長！派手な宣伝カーがいきなり歩道の前に割り込んできたわ！」
+
+### Shot 2 (`Assets/Videos/Cutscenes/Cutscene_119.mp4`)
+- **KENJI** *(Voice: `C102_S02_L1.wav`)*:
+  - **EN:** "Relax, rookie—just wanted to say hi in person. I heard about what you did to Taro back in Kabukicho. Cute upset, but you won't get me like that."
+  - **JA:** 「落ち着けよルーキー、直接挨拶しに来ただけだ。歌舞伎町でタロウを倒したらしいな。見事な番狂わせだが、俺には通用しねえぞ。」
+- **KENJI** *(Voice: `C102_S02_L2.wav`)*:
+  - **EN:** "Ikebukuro belongs to Club Neon. My idol-pop girls keep young spenders cheering nonstop—and if a guest waits five seconds, they walk straight back to my door. Hit 950 Fans if you dare."
+  - **JA:** 「池袋は「クラブ・ネオン」の庭だ。アイドル路線のキャストが若者たちを熱狂させてる。五秒待たせたら客は即うちの店に帰るぞ。やれるなら950ファンまで上がってこい。」
+
+### Shot 3 (`Assets/Videos/Cutscenes/Cutscene_120.mp4`)
+- **RENJI** *(Voice: `C102_S03_L1.wav`)*:
+  - **EN:** "Loud speakers get people through the door. Real hospitality keeps them in the booth. Let's go earn Ikebukuro's fans."
+  - **JA:** 「派手な音響で客は呼べても、席に留めるのは本物のおもてなしだ。池袋のファンを奪いに行こう。」
+
+---
+
+## CHAPTER 103 — *Mid-Game Beat 3: Black Suits in the Street*
+- **Location:** Back Alley | **BGM:** `BGM_Boss_RivalBattle.wav`
+- **Camera & Lighting Direction:** 35mm tight two-shot, harsh sodium-vapor rim light
+- **Narrative Beat:** Syndicate enforcers in black suits box Renji and Yuzuki in.
+
+### Shot 1 (`Assets/Videos/Cutscenes/Cutscene_121.mp4`)
+- **YUZUKI** *(Voice: `C103_S01_L1.wav`)*:
+  - **EN:** "Manager... those guys in black suits just boxed us in right in the middle of Shibuya Scramble!"
+  - **JA:** 「店長…黒服の連中にスクランブル交差点のど真ん中で囲まれちゃった！」
+
+### Shot 2 (`Assets/Videos/Cutscenes/Cutscene_122.mp4`)
+- **KUROKI** *(Voice: `C103_S02_L1.wav`)*:
+  - **EN:** "Stay right there, Kurosawa. I heard you knocked off Taro and Kenji—don't flatter yourself, those two were soft."
+  - **JA:** 「動くなよ、黒沢。タロウとケンジを潰したそうだが、調子に乗るな。あいつらが甘かっただけだ。」
+- **KUROKI** *(Voice: `C103_S02_L2.wav`)*:
+  - **EN:** "Shibuya Center-Gai moves at double speed. Club Crimson crushes slow floors with back-to-back peak-hour rushes and sky-high glamour standards. Reach 1,350 Fans and see if your floor survives."
+  - **JA:** 「渋谷センター街は倍速で回る街だ。「クラブ・クリムゾン」は容赦ない連続ラッシュと最高の華やかさで遅い店を踏み潰す。1350ファンまで生き残れるかな？」
+
+### Shot 3 (`Assets/Videos/Cutscenes/Cutscene_123.mp4`)
+- **RENJI** *(Voice: `C103_S03_L1.wav`)*:
+  - **EN:** "Keep our lineup rested and our signals sharp—Shibuya's rush won't break us."
+  - **JA:** 「キャストの体調とサインのキレを保て。渋谷のラッシュなんかにうちのフロアは負けない。」
+
+---

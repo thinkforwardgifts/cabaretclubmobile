@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:12.13,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Mmm! Whipped cream and strawberries! Under\NKanzaki, sugar was banned three days before every\Nweekend shift. My mom used to buy half-price crepes at\NSaitama Station after my school recitals.
+Dialogue: 0,0:00:12.48,0:00:17.89,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Eat the whole thing, Koharu. Tonight you're not\Non Kanzaki's scale.
+Dialogue: 0,0:00:18.74,0:00:31.87,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: My mom still pulls double night shifts at a\NSaitama konbini so I won't quit music. And my duo\Npartner Rio tore her meniscus last winter, so I'm\Ncovering studio mastering and her rehab.
+Dialogue: 0,0:00:32.22,0:00:36.65,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: That's a heavy tab for one pair of heels. How\Nlong have you been running on fumes?
+Dialogue: 0,0:00:37.50,0:00:48.48,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: When I was eight, I taped paper stars to our\Ntiny Saitama wall and sang into Mom's hairbrush every\Nnight. She never once told me to be quiet, even after\Ntwelve-hour shifts.
+Dialogue: 0,0:00:49.33,0:01:00.98,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Since our three-member idol unit collapsed\Nunder studio debt. Every midnight shift at Club Velvet\Nbuys us one more hour in the booth — and one less\Nnight shift for my mom.
+Dialogue: 0,0:01:01.83,0:01:11.28,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Honestly, Manager, I'm still terrified of\Nstiff VIP tables — I only know how to hype up a\Nbasement crowd with a glowstick!
+Dialogue: 0,0:01:12.13,0:01:21.99,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: I still keep this faded wristband from my very\Nfirst basement gig in my clutch. Whenever a VIP table\Ngoes ice-cold, I squeeze it once under the tablecloth\Nso I don't freeze up.
+Dialogue: 0,0:01:22.84,0:01:32.99,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Under Kanzaki, if I yawned once backstage, he\Ndocked my pay. So I kept smiling until my calves\Ncramped... What if a talent scout or a VIP sees right\Nthrough me?
+Dialogue: 0,0:01:33.34,0:01:39.14,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Faking a smile burns out faster than any\Ntwelve-hour shift. You don't have to hide sore feet\Nhere.
+Dialogue: 0,0:01:39.99,0:01:46.77,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: A scout even slid his card across my table\Nlast week — promised a fast-track debut if I ditched\NClub Velvet tonight.
+Dialogue: 0,0:01:47.99,0:01:57.88,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Truth is, I'm scared VIPs can tell my voice\Nisn't conservatory-trained. Rio always covered my\Nshaky high notes before, and now I'm out there alone.
+Dialogue: 0,0:01:58.23,0:02:03.98,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: People don't pay for sterile perfection,\NKoharu. They remember the girl who means every word.
+Dialogue: 0,0:02:04.83,0:02:10.38,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Let that scout keep his business card. You earn\Nyour own spotlight at your own pace.
+Dialogue: 0,0:02:10.73,0:02:17.33,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Right! Tonight I want to test my real voice on\Nthe floor — no fake high pitch, just me!
+Dialogue: 0,0:02:18.18,0:02:28.10,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Since I moved to Club Velvet, I actually sleep\Nthrough the night without setting three panic alarms.\NFunny how one honest boss changes your whole pulse.
+Dialogue: 0,0:02:28.45,0:02:34.45,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Keep resting when you're off the clock. I need\Nyou sharp when the floor opens, not running on fear.
+Dialogue: 0,0:02:35.30,0:02:41.16,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Give me the game plan for tonight's shift,\NManager — I'm ready to shine!

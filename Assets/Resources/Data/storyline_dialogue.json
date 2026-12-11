@@ -5,9 +5,15 @@
       "lines": [
         {
           "speaker": "RENJI (V.O.)",
-          "text": "Five years ago, I ran the hottest floor in Ginza.",
+          "text": "Five years ago, I ran the hottest floor in Ginza. Every politician, every CEO, every high-roller knew my name.",
           "voiceFile": "C01_S01_L1.mp3",
-          "jaText": "5年前、私は銀座で一番人気のフロアを運営していました。"
+          "jaText": "五年前、俺は銀座で一番熱いフロアを仕切っていた。政治家も、社長も、大物VIPも皆俺の名を知っていた。"
+        },
+        {
+          "speaker": "MIZUNO (V.O.)",
+          "text": "A ¥4.8 million discrepancy on your floor, Renji. Sign the resignation—or I make one phone call.",
+          "voiceFile": "C01_S01_L2.mp3",
+          "jaText": "お前のフロアで480万円の使途不明金だ、蓮二。辞表にサインするか、俺が組合に電話を一本入れるか選べ。"
         }
       ],
       "videoFile": "Cutscene_001.mp4"
@@ -17,9 +23,9 @@
       "lines": [
         {
           "speaker": "RENJI (V.O.)",
-          "text": "One rigged VIP tab. One phone call from Mizuno...",
+          "text": "I refused to sign his lie. He made that phone call anyway. Within forty-eight hours, my name was mud from Shibuya to Roppongi.",
           "voiceFile": "C01_S02_L1.mp3",
-          "jaText": "不正操作されたVIPタブが1つ。ミズノからの電話1本..."
+          "jaText": "俺は奴の嘘にサインを拒んだ。だが奴は電話を入れた。48時間後には渋谷から六本木まで、俺の名は泥にまみれた。"
         }
       ],
       "videoFile": "Cutscene_002.mp4"
@@ -29,9 +35,9 @@
       "lines": [
         {
           "speaker": "RENJI (V.O.)",
-          "text": "...and my name was mud from Shibuya to Roppongi.",
+          "text": "Dishwashing in Adachi. Late-night crate runs for wholesalers who didn't ask questions. Five years at the bottom—until an old Kita-Senju regular left me brass keys and a dying lease.",
           "voiceFile": "C01_S03_L1.mp3",
-          "jaText": "...渋谷から六本木まで、私の名前は泥まみれでした。"
+          "jaText": "足立での皿洗い、深夜の運搬バイト。どん底の五年間の末に、北千住の古い常連が俺に真鍮の鍵と潰れかけの店の権利を託した。"
         }
       ],
       "videoFile": "Cutscene_003.mp4"
@@ -40,10 +46,16 @@
       "shot": 4,
       "lines": [
         {
-          "speaker": "RENJI (V.O.)",
-          "text": "Dishwashing in Adachi. Late-night crate runs.",
+          "speaker": "RENJI",
+          "text": "Empty booths. Cracked vinyl. Half the shelves stripped bare...",
           "voiceFile": "C01_S04_L1.mp3",
-          "jaText": "足立区で皿洗い。深夜のビールケース運び。"
+          "jaText": "空のボックス席、ひび割れたソファ…酒棚も半分空か。"
+        },
+        {
+          "speaker": "YUZUKI",
+          "text": "If you're here to repossess the glassware, you're a week late. The last manager skipped town with Tuesday's register.",
+          "voiceFile": "C01_S04_L2.mp3",
+          "jaText": "グラスの差し押さえなら一週間遅いですよ。前の店長は火曜の売上を持って逃げましたから。"
         }
       ],
       "videoFile": "Cutscene_004.mp4"
@@ -52,10 +64,22 @@
       "shot": 5,
       "lines": [
         {
-          "speaker": "RENJI (V.O.)",
-          "text": "Eighteen months just to scrape together a deposit...",
+          "speaker": "YUZUKI",
+          "text": "...Renji? Wait—you actually came back?",
           "voiceFile": "C01_S05_L1.mp3",
-          "jaText": "頭金を貯めるのに18か月もかかるなんて..."
+          "jaText": "…蓮二さん？本当に戻ってきたんですか？"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Took me five years to stop running. Why are you still here in Kita-Senju?",
+          "voiceFile": "C01_S05_L2.mp3",
+          "jaText": "逃げるのをやめるのに五年かかった。柚月こそ、なぜまだ北千住に？"
+        },
+        {
+          "speaker": "YUZUKI",
+          "text": "Grandmother's clinic bills don't pay themselves. And somebody had to keep the glasses clean until you remembered how to run a floor.",
+          "voiceFile": "C01_S05_L3.mp3",
+          "jaText": "祖母の病院代は待ってくれませんから。それに、あなたがフロアの回し方を思い出すまで誰かがグラスを磨いておかないと。"
         }
       ],
       "videoFile": "Cutscene_005.mp4"
@@ -64,10 +88,22 @@
       "shot": 6,
       "lines": [
         {
-          "speaker": "RENJI (V.O.)",
-          "text": "...on six cracked booths in Kita-Senju.",
+          "speaker": "RENJI",
+          "text": "Six booths, one chandelier, and thirty days before the bank hands this lease to Mizuno's Syndicate.",
           "voiceFile": "C01_S06_L1.mp3",
-          "jaText": "...北千住にあるボロボロの個室6つで。"
+          "jaText": "6卓の席にシャンデリアが一つ。銀行が水野の組織にこの店を明け渡すまであと30日だ。"
+        },
+        {
+          "speaker": "YUZUKI",
+          "text": "And Taro's boys at Club Ember already told the street we won't survive Friday. Half the cast walked out.",
+          "voiceFile": "C01_S06_L2.mp3",
+          "jaText": "それにクラブ・エンバーの太郎連中が、金曜まで持たないと言いふらしてキャストの半分が辞めました。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Good. No dead weight. You remember my Ginza rule? 'Never chase a wallet—make them forget what time it is.'",
+          "voiceFile": "C01_S06_L3.mp3",
+          "jaText": "上等だ、足手まといはいらない。銀座の鉄則を覚えてるか？『客の財布を追うな、時間を忘れさせろ』だ。"
         }
       ],
       "videoFile": "Cutscene_006.mp4"
@@ -76,31 +112,19 @@
       "shot": 7,
       "lines": [
         {
-          "speaker": "YUZUKI",
-          "text": "You left the door unlocked, Manager.",
-          "voiceFile": "C01_S07_L1.mp3",
-          "jaText": "マネージャー、ドアの鍵を閉めていませんでしたよ。"
-        }
-      ],
-      "videoFile": "Cutscene_007.mp4"
-    },
-    {
-      "shot": 8,
-      "lines": [
-        {
           "speaker": "RENJI",
-          "text": "Yuzuki—if Mizuno hears...",
-          "voiceFile": "C01_S08_L1.mp3",
-          "jaText": "ユヅキ、もしミズノさんに聞かれたら…"
+          "text": "Kita-Senju tonight. Then Katsushika, Ueno, Shinjuku—all the way back to Ginza. Unlock the doors, Yuzuki.",
+          "voiceFile": "C01_S07_L1.mp3",
+          "jaText": "今夜は北千住。次は葛飾、上野、新宿…そして銀座の頂点まで駆け上がる。鍵を開けろ、柚月。"
         },
         {
           "speaker": "YUZUKI",
-          "text": "Six tables is plenty. Let's open tonight.",
-          "voiceFile": "C01_S08_L2.mp3",
-          "jaText": "6つのテーブルで十分です。今夜オープンしましょう。"
+          "text": "Welcome home, Manager. Let's give Tokyo a night Mizuno can't buy.",
+          "voiceFile": "C01_S07_L2.mp3",
+          "jaText": "お帰りなさい、店長。水野にも買えない夜を東京に見せてやりましょう。"
         }
       ],
-      "videoFile": "Cutscene_008.mp4"
+      "videoFile": "Cutscene_007.mp4"
     }
   ],
   "2": [
@@ -108,143 +132,173 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "NARRATOR",
-          "text": "Kita-Senju. Working-class turf—and Taro's backyard.",
+          "speaker": "RENJI (V.O.)",
+          "text": "Kita-Senju. Working-class turf—loud, honest, and Taro's backyard for ten straight years.",
           "voiceFile": "C02_S01_L1.mp3",
-          "jaText": "北千住。労働者階級の街であり、太郎さんの地元でもあります。"
+          "jaText": "北千住。泥臭くも義理堅い下町—そして太郎が十年牛耳ってきた縄張りだ。"
         }
       ],
-      "videoFile": "Cutscene_009.mp4"
+      "videoFile": "Cutscene_008.mp4"
     },
     {
       "shot": 2,
       "lines": [
         {
           "speaker": "TARO",
-          "text": "Cute little closet you rented, Ginza boy.",
+          "text": "Heard some washed-up Ginza suit bought the corner! Think those fancy manners work on guys who lay asphalt all day?",
           "voiceFile": "C02_S02_L1.mp3",
-          "jaText": "銀座ボーイ、君が借りたのは可愛い小さなクローゼットだな。"
+          "jaText": "落ちぶれた銀座の元店長が角の店を買ったそうだな！お上品な接客が現場の男たちに通用すると思うなよ！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "A good pour tastes the same whether a man wears a suit or work boots, Taro. You just forgot how to listen to your tables.",
+          "voiceFile": "C02_S02_L2.mp3",
+          "jaText": "スーツだろうが作業着だろうが、美味い酒の味は変わらんよ太郎。お前は客の声を聞くのを忘れただけだ。"
         }
       ],
-      "videoFile": "Cutscene_010.mp4"
+      "videoFile": "Cutscene_009.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
           "speaker": "TARO",
-          "text": "Kita-Senju regulars don't need silk suits—they want loud drinks and my girls.",
+          "text": "Big talk for a dishwasher! Out-earn Club Ember on Friday rush—or hand me those brass keys before last train!",
           "voiceFile": "C02_S03_L1.mp3",
-          "jaText": "北千住の常連客はシルクのスーツを必要としません。彼らが望むのは、派手な飲み物と私の女の子たちです。"
+          "jaText": "皿洗い上がりが大口を叩くな！金曜の売上でエンバーに勝てなきゃ、終電前にその鍵を置いて消えろ！"
+        },
+        {
+          "speaker": "YUZUKI",
+          "text": "Ignore him, Renji. Our regulars are already lining up outside.",
+          "voiceFile": "C02_S03_L2.mp3",
+          "jaText": "相手にしないで、蓮二さん。常連さんたちがもう外に並んでいます。"
         }
       ],
-      "videoFile": "Cutscene_011.mp4"
+      "videoFile": "Cutscene_010.mp4"
     },
     {
       "shot": 4,
-      "lines": [],
-      "videoFile": "Cutscene_012.mp4"
-    },
-    {
-      "shot": 5,
       "lines": [
         {
           "speaker": "RENJI",
-          "text": "They want a place that doesn't treat them like wallets, Taro.",
-          "voiceFile": "C02_S05_L1.mp3",
-          "jaText": "彼らは、財布のように扱われない場所を求めているんだ、タロウ。"
+          "text": "Let's show Kita-Senju what real service looks like. Open the floor!",
+          "voiceFile": "C02_S04_L1.mp3",
+          "jaText": "本物の接客を北千住に見せてやろう。フロアを開けるぞ！"
         }
       ],
-      "videoFile": "Cutscene_013.mp4"
-    },
-    {
-      "shot": 6,
-      "lines": [
-        {
-          "speaker": "TARO",
-          "text": "Big talk for a has-been! One shift—my floor versus yours. Loser clears out!",
-          "voiceFile": "C02_S06_L1.mp3",
-          "jaText": "過去の人にしては偉そうなことを言うね！1回のシフトで勝負だ。俺のフロア対お前のフロア。負けた方が消えるぞ！"
-        }
-      ],
-      "videoFile": "Cutscene_015.mp4"
-    },
-    {
-      "shot": 7,
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Deal. Tonight, let's see whose booths stay full.",
-          "voiceFile": "C02_S07_L1.mp3",
-          "jaText": "いいね。今夜はどっちのブースが満席になるか見てみよう。"
-        }
-      ],
-      "videoFile": "Cutscene_016.mp4"
-    },
-    {
-      "shot": 8,
-      "lines": [
-        {
-          "speaker": "UI BANNER",
-          "text": "BOSS CHALLENGE: KITA-SENJU — OUT-EARN CLUB EMBER!",
-          "voiceFile": ""
-        }
-      ],
-      "videoFile": "Cutscene_016.mp4"
+      "videoFile": "Cutscene_011.mp4"
     }
   ],
   "3": [
     {
       "shot": 1,
-      "lines": [],
-      "videoFile": "Cutscene_017.mp4"
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Zero walkouts... and we beat Club Ember's nightly take by thirty percent!",
+          "voiceFile": "C03_S01_L1.mp3",
+          "jaText": "途中退席ゼロ…しかもエンバーの売上を3割上回りました！"
+        }
+      ],
+      "videoFile": "Cutscene_012.mp4"
     },
     {
       "shot": 2,
       "lines": [
         {
           "speaker": "TARO",
-          "text": "Tch... fine. You've got real hospitality under that suit. Kita-Senju's yours.",
+          "text": "Hmph... alright, Ginza. You didn't treat 'em like charity—you treated 'em like kings. Kita-Senju's yours.",
           "voiceFile": "C03_S02_L1.mp3",
-          "jaText": "チッ…いいだろう。そのスーツの下には本当のおもてなしの心があるんだな。北千住は君のものだ。"
+          "jaText": "ふん…見事だぜ銀座。客を小馬鹿にせず、王様みてえにもてなしやがった。北千住はお前のもんだ。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "First round's on the house next time you stop by, Taro.",
+          "voiceFile": "C03_S02_L2.mp3",
+          "jaText": "次に顔を出した時は、最初の一杯を奢るよ太郎。"
         }
       ],
-      "videoFile": "Cutscene_018.mp4"
+      "videoFile": "Cutscene_013.mp4"
+    },
+    {
+      "shot": 3,
+      "lines": [
+        {
+          "speaker": "SAKURA",
+          "text": "I remember how you stood up for your girls in Ginza five years ago, Renji. Need a real closer for Katsushika?",
+          "voiceFile": "C03_S03_L1.mp3",
+          "jaText": "五年前、銀座であなたがキャストを守ったのを覚えているわ、蓮二。葛飾に向けて本物のエースが必要じゃない？"
+        }
+      ],
+      "videoFile": "Cutscene_014.mp4"
+    }
+  ],
+  "101": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Phew... we actually survived opening night, Manager! Six tables and zero walkouts!",
+          "voiceFile": "C101_S01_L1.mp3",
+          "jaText": "ふぅ…初日を乗り切りましたね、店長！6卓満席で退席ゼロです！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Only night one—and look how fast the regulars warmed up to you.",
+          "voiceFile": "C101_S01_L2.mp3",
+          "jaText": "まだ初日だ—だが常連たちが一瞬で君に心を開いたな。"
+        }
+      ],
+      "videoFile": "Cutscene_015.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "HINATA",
+          "text": "Wait, don't look now—somebody's idling a black van outside the front glass!",
+          "voiceFile": "C101_S02_L1.mp3",
+          "jaText": "あ、ちょっと見て—店の前に不審な黒いバンが停まってるよ！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Stay inside. Let me check the street.",
+          "voiceFile": "C101_S02_L2.mp3",
+          "jaText": "店の中にいろ。俺が外を見てくる。"
+        }
+      ],
+      "videoFile": "Cutscene_016.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
           "speaker": "YUZUKI",
-          "text": "First district cleared, Manager. Just like old times—only this time, it's ours.",
-          "voiceFile": "C03_S03_L1.mp3",
-          "jaText": "マネージャー、最初の地区を制圧しました。昔と同じですね。ただ今回は、私たちのものです。"
+          "text": "Be careful, Renji. Taro doesn't play fair when he loses.",
+          "voiceFile": "C101_S03_L1.mp3",
+          "jaText": "気をつけて蓮二さん。太郎は負けると卑怯な手を使いますから。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Lock the register and prep tomorrow's stock.",
+          "voiceFile": "C101_S03_L2.mp3",
+          "jaText": "レジを締めて明日の仕込みをしておいてくれ。"
         }
       ],
-      "videoFile": "Cutscene_019.mp4"
+      "videoFile": "Cutscene_017.mp4"
     },
     {
       "shot": 4,
       "lines": [
         {
-          "speaker": "RENJI",
-          "text": "One ward down. Next stop—Katsushika.",
-          "voiceFile": "C03_S04_L1.mp3",
-          "jaText": "1区制覇。次の目的地は葛飾区です。"
+          "speaker": "RENJI (V.O.)",
+          "text": "That van wasn't Taro's. Someone higher up already noticed Club Velvet.",
+          "voiceFile": "C101_S04_L1.mp3",
+          "jaText": "あのバンは太郎の連中じゃない。もっと上の誰かがすでに俺たちに目をつけたな。"
         }
       ],
-      "videoFile": "Cutscene_020.mp4"
-    },
-    {
-      "shot": 5,
-      "lines": [
-        {
-          "speaker": "UI BANNER",
-          "text": "REGION 2 UNLOCKED: KATSUSHIKA!",
-          "voiceFile": ""
-        }
-      ],
-      "videoFile": "Cutscene_020.mp4"
+      "videoFile": "Cutscene_018.mp4"
     }
   ],
   "4": [
@@ -252,77 +306,73 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "NARRATOR",
-          "text": "Katsushika—loud, flashy, and ruled by Club Neon.",
+          "speaker": "RENJI (V.O.)",
+          "text": "Katsushika—loud, flashy, and ruled by Kenji's Club Neon.",
           "voiceFile": "C04_S01_L1.mp3",
-          "jaText": "葛飾—騒がしく、派手で、クラブネオンが支配する街。"
+          "jaText": "葛飾—派手で騒がしく、健二のクラブ・ネオンが支配する街だ。"
+        },
+        {
+          "speaker": "SAKURA",
+          "text": "Look at those LEDs, Renji. Half of Tokyo's arcade crowd is lined up outside his door.",
+          "voiceFile": "C04_S01_L2.mp3",
+          "jaText": "あのLEDを見て蓮二。都内の遊び人がみんなあそこの前に並んでるわ。"
         }
       ],
-      "videoFile": "Cutscene_021.mp4"
+      "videoFile": "Cutscene_019.mp4"
     },
     {
       "shot": 2,
-      "lines": [],
-      "videoFile": "Cutscene_022.mp4"
+      "lines": [
+        {
+          "speaker": "KENJI",
+          "text": "Katsushika crowds hate waiting! Blink once tonight and they're walking straight back to Club Neon!",
+          "voiceFile": "C04_S02_L1.mp3",
+          "jaText": "葛飾の客は待たされるのが大嫌いなんだ！一瞬でも気を抜けばネオンに逆戻りだぜ！"
+        },
+        {
+          "speaker": "SAKURA",
+          "text": "You treat guests like arcade high scores, Kenji. Flashy rotations don't build loyalty.",
+          "voiceFile": "C04_S02_L2.mp3",
+          "jaText": "客をゲームのハイスコア扱いね、健二。派手な回転率だけじゃ信頼は買えないわ。"
+        }
+      ],
+      "videoFile": "Cutscene_020.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
           "speaker": "KENJI",
-          "text": "You're out of your depth, Kurosawa! Katsushika wants energy, not sleepy Ginza manners.",
+          "text": "Loyalty doesn't pay Katsushika rent, princess—speed does!",
           "voiceFile": "C04_S03_L1.mp3",
-          "jaText": "クロサワさん、これはあなたの手に負えないことです！葛飾が求めているのはエネルギーであって、眠そうな銀座の作法ではありません。"
+          "jaText": "信頼じゃ葛飾の家賃は払えないんだよ、お嬢さん—スピードが命だ！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Then let's race. Stay calm on the floor, Sakura—every booth gets real conversation, zero shortcuts.",
+          "voiceFile": "C04_S03_L2.mp3",
+          "jaText": "なら勝負だ。落ち着いていけ、桜—全卓に手抜きのない会話を届けるぞ。"
         }
       ],
-      "videoFile": "Cutscene_023.mp4"
+      "videoFile": "Cutscene_021.mp4"
     },
     {
       "shot": 4,
       "lines": [
         {
-          "speaker": "KENJI (O.S.)",
-          "text": "Even my top model can't save your little lounge.",
+          "speaker": "YUZUKI",
+          "text": "Tables one through four are filling fast, Manager!",
           "voiceFile": "C04_S04_L1.mp3",
-          "jaText": "私のトップモデルでさえ、あなたの小さなラウンジを救うことはできません。"
-        }
-      ],
-      "videoFile": "Cutscene_024.mp4"
-    },
-    {
-      "shot": 5,
-      "lines": [
+          "jaText": "1番から4番卓まで一気に埋まってきました、店長！"
+        },
         {
           "speaker": "RENJI",
-          "text": "You're wasting Sakura's talent on cheap gimmicks. Put her contract on the line tonight.",
-          "voiceFile": "C04_S05_L1.mp3",
-          "jaText": "あなたはサクラの才能を安っぽい見世物に使っています。今夜、彼女の契約を賭けなさい。"
+          "text": "Match Sakura with the high-rollers and keep the pours steady. Show Kenji what poise looks like.",
+          "voiceFile": "C04_S04_L2.mp3",
+          "jaText": "桜をVIPに合わせてグラスを絶やすな。本物の品格を健二に見せてやれ。"
         }
       ],
-      "videoFile": "Cutscene_025.mp4"
-    },
-    {
-      "shot": 6,
-      "lines": [
-        {
-          "speaker": "KENJI",
-          "text": "Haha—you've got guts! Beat my floor's take tonight and she walks free!",
-          "voiceFile": "C04_S06_L1.mp3",
-          "jaText": "ハハハ、度胸があるね！今夜、俺のフロアの売り上げを上回れば、彼女は解放される！"
-        }
-      ],
-      "videoFile": "Cutscene_026.mp4"
-    },
-    {
-      "shot": 7,
-      "lines": [
-        {
-          "speaker": "UI BANNER",
-          "text": "BOSS CHALLENGE: KATSUSHIKA — OUT-EARN CLUB NEON!",
-          "voiceFile": ""
-        }
-      ],
-      "videoFile": "Cutscene_026.mp4"
+      "videoFile": "Cutscene_022.mp4"
     }
   ],
   "5": [
@@ -331,26 +381,125 @@
       "lines": [
         {
           "speaker": "KENJI",
-          "text": "No way... my regulars walked right past my door for yours?!",
+          "text": "No way... my regulars walked right past my door for YOURS?!",
           "voiceFile": "C05_S01_L1.mp3",
-          "jaText": "まさか…私の常連客が私の店を素通りして、あなたの店に入ったの？！"
+          "jaText": "嘘だろ…俺の常連たちがネオンを素通りしてお前の店に入っただと！？"
+        },
+        {
+          "speaker": "SAKURA",
+          "text": "Turns out people remember how you make them feel—not how fast you flash neon in their eyes.",
+          "voiceFile": "C05_S01_L2.mp3",
+          "jaText": "人はどれほど派手にネオンを光らせたかじゃなく、どんな気持ちにさせたかを覚えているものよ。"
+        }
+      ],
+      "videoFile": "Cutscene_023.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "HINATA",
+          "text": "Haha! That's what happens when a club actually has heart!",
+          "voiceFile": "C05_S02_L1.mp3",
+          "jaText": "あはは！店に本当の心があるからこうなるんだよ！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "You're Hinata, right? Word from Namba says you can wake up a dead room in ten seconds flat.",
+          "voiceFile": "C05_S02_L2.mp3",
+          "jaText": "君が日向か。難波の噂じゃ、冷え切った席を10秒で爆笑の渦に変えるそうだな。"
+        }
+      ],
+      "videoFile": "Cutscene_024.mp4"
+    },
+    {
+      "shot": 3,
+      "lines": [
+        {
+          "speaker": "HINATA",
+          "text": "Osaka's finest street comic, reporting for duty! Mind if I join Club Velvet, Boss?",
+          "voiceFile": "C05_S03_L1.mp3",
+          "jaText": "大阪一の盛り上げ役、日向参上！クラブ・ベルベットに入れてくれませんか、店長？"
+        },
+        {
+          "speaker": "SAKURA",
+          "text": "Try not to spill champagne on my heels, rookie.",
+          "voiceFile": "C05_S03_L2.mp3",
+          "jaText": "私のヒールにシャンパンをこぼさないでよね、新人さん。"
+        }
+      ],
+      "videoFile": "Cutscene_025.mp4"
+    },
+    {
+      "shot": 4,
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Careful, Manager—Kanzaki's scouts were just spotted watching us from across the Ueno overpass.",
+          "voiceFile": "C05_S04_L1.mp3",
+          "jaText": "気をつけて店長—神崎のスカウトが上野の高架下からこちらを見張っていました。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Let them watch. Ueno Night Market is next—and it's going to be a double-rush war.",
+          "voiceFile": "C05_S04_L2.mp3",
+          "jaText": "見させておけ。次は上野ナイトマーケット—怒涛のダブルラッシュ戦だ。"
+        }
+      ],
+      "videoFile": "Cutscene_026.mp4"
+    }
+  ],
+  "102": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "HINATA",
+          "text": "Whoa—watch out, Manager! That neon promo van almost clipped us!",
+          "voiceFile": "C102_S01_L1.mp3",
+          "jaText": "うわっ—危ない店長！あの宣伝トラック、こっちに突っ込んでくるところだったよ！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Everyone okay?! Check the alley!",
+          "voiceFile": "C102_S01_L2.mp3",
+          "jaText": "全員無事か！？路地側を確認しろ！"
         }
       ],
       "videoFile": "Cutscene_027.mp4"
     },
     {
       "shot": 2,
-      "lines": [],
+      "lines": [
+        {
+          "speaker": "SAKURA",
+          "text": "Look at these flyers they threw out the window—double pay to anyone who quits Club Velvet tonight.",
+          "voiceFile": "C102_S02_L1.mp3",
+          "jaText": "窓から撒かれたチラシを見て…今夜ベルベットを辞めれば時給倍額だって。"
+        },
+        {
+          "speaker": "HINATA",
+          "text": "Ugh, how cheap! Who falls for that?!",
+          "voiceFile": "C102_S02_L2.mp3",
+          "jaText": "うわ、セコい！誰がそんなのに釣られるかっての！"
+        }
+      ],
       "videoFile": "Cutscene_028.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
-          "speaker": "SAKURA",
-          "text": "I heard a rumor Renji Kurosawa was back. Don't make me regret leaving Ginza's lights—put me on your floor.",
-          "voiceFile": "C05_S03_L1.mp3",
-          "jaText": "黒沢蓮司が戻ってきたという噂を聞きました。銀座のネオンを離れたことを後悔させないでください。あなたのフロアに配属してください。"
+          "speaker": "YUZUKI",
+          "text": "It's a warning, Renji. They're trying to scare the new girls before Friday.",
+          "voiceFile": "C102_S03_L1.mp3",
+          "jaText": "警告ですよ、蓮二さん。金曜の前に新人を脅すつもりです。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Pick up the flyers. If they want a bidding war, we'll beat them on the floor.",
+          "voiceFile": "C102_S03_L2.mp3",
+          "jaText": "チラシを拾え。金の勝負を望むならフロアの売上で叩き潰すまでだ。"
         }
       ],
       "videoFile": "Cutscene_029.mp4"
@@ -359,21 +508,10 @@
       "shot": 4,
       "lines": [
         {
-          "speaker": "RENJI",
-          "text": "Welcome to the lineup, Sakura.",
-          "voiceFile": "C05_S04_L1.mp3",
-          "jaText": "サクラ、ラインナップへようこそ。"
-        }
-      ],
-      "videoFile": "Cutscene_030.mp4"
-    },
-    {
-      "shot": 5,
-      "lines": [
-        {
-          "speaker": "UI BANNER",
-          "text": "HEADLINER UNLOCKED: SAKURA! · REGION 3: UENO!",
-          "voiceFile": ""
+          "speaker": "SAKURA",
+          "text": "Don't worry, Boss—none of us are going anywhere.",
+          "voiceFile": "C102_S04_L1.mp3",
+          "jaText": "安心してボス—誰もどこにも行かないから。"
         }
       ],
       "videoFile": "Cutscene_030.mp4"
@@ -384,10 +522,16 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "NARRATOR",
-          "text": "Ueno. Nonstop market crowds—and relentless double rushes.",
+          "speaker": "RENJI (V.O.)",
+          "text": "Ueno Night Market. Nonstop merchant crowds—and Kanzaki's Club Sovereign.",
           "voiceFile": "C06_S01_L1.mp3",
-          "jaText": "上野。絶え間なく賑わう市場と、朝夕のラッシュが続く街。"
+          "jaText": "上野ナイトマーケット。途切れない商人の波—そして神崎のクラブ・ソブリンだ。"
+        },
+        {
+          "speaker": "HINATA",
+          "text": "Whoa, look at the size of those group bookings! They're coming in six at a time!",
+          "voiceFile": "C06_S01_L2.mp3",
+          "jaText": "うわっ、団体客の数がえぐい！6人組が次々入ってくるよ！"
         }
       ],
       "videoFile": "Cutscene_031.mp4"
@@ -396,10 +540,16 @@
       "shot": 2,
       "lines": [
         {
-          "speaker": "KUROKI",
-          "text": "Move faster! Two more groups at the door!",
+          "speaker": "KANZAKI",
+          "text": "Ueno eats small clubs alive, Renji! Two double rushes back-to-back and your girls will be begging for the exit.",
           "voiceFile": "C06_S02_L1.mp3",
-          "jaText": "もっと速く！ドアにもう2つのグループがいる！"
+          "jaText": "上野は弱小店を食い潰すぞ蓮二！2連続のラッシュで嬢たちは泣きを見るな。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Funny—I heard you've been sliding double-pay poaching cards into my cast's dressing room.",
+          "voiceFile": "C06_S02_L2.mp3",
+          "jaText": "笑わせるな—うちの控室に倍額の引き抜きカードを差し込んでるそうじゃないか。"
         }
       ],
       "videoFile": "Cutscene_032.mp4"
@@ -408,10 +558,16 @@
       "shot": 3,
       "lines": [
         {
-          "speaker": "HINATA",
-          "text": "Psst—Manager! Kuroki's sending double-wave rushes at peak hour!",
+          "speaker": "KANZAKI",
+          "text": "Business is business. When your stamina bottoms out tonight, they'll be wearing Sovereign silk by Monday.",
           "voiceFile": "C06_S03_L1.mp3",
-          "jaText": "おいおい、マネージャー！クロキさんがピーク時にダブルウェーブのラッシュを送ってきてるぞ！"
+          "jaText": "ビジネスだ。今夜スタミナが尽きれば、月曜には全員ソブリンのドレスを着てるさ。"
+        },
+        {
+          "speaker": "HINATA",
+          "text": "Not on my watch! We're turning this whole market into a party!",
+          "voiceFile": "C06_S03_L2.mp3",
+          "jaText": "そうはさせるか！この市場ごと最高のパーティーにしてやる！"
         }
       ],
       "videoFile": "Cutscene_033.mp4"
@@ -420,48 +576,19 @@
       "shot": 4,
       "lines": [
         {
-          "speaker": "KUROKI",
-          "text": "Ueno eats slow clubs alive, Kurosawa! When twenty market guys hit at once, your pretty lineup's gonna fold!",
+          "speaker": "YUZUKI",
+          "text": "Stamina's holding, Manager. Fever gauge is climbing fast.",
           "voiceFile": "C06_S04_L1.mp3",
-          "jaText": "上野はのんびりしたクラブを食い尽くすんだ、黒澤！市場の男20人が一度に襲いかかれば、君のきれいなメンバーは崩壊するぞ！"
+          "jaText": "体力は持ちこたえています、店長。フィーバーゲージも急上昇中です。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Manage the hand signals, rotate your tired girls early, and save Fever for the second wave!",
+          "voiceFile": "C06_S04_L2.mp3",
+          "jaText": "ハンドサインを見逃すな。疲れた子は早めに交代させ、最大の波でフィーバーを切るぞ！"
         }
       ],
       "videoFile": "Cutscene_034.mp4"
-    },
-    {
-      "shot": 5,
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Then watch how a trained floor handles a rush.",
-          "voiceFile": "C06_S05_L1.mp3",
-          "jaText": "次に、訓練を受けたフロアが混雑時にどのように対応するかをご覧ください。"
-        }
-      ],
-      "videoFile": "Cutscene_035.mp4"
-    },
-    {
-      "shot": 6,
-      "lines": [
-        {
-          "speaker": "KUROKI",
-          "text": "Fine! Survive Ameyoko's rush without losing a table—if you can!",
-          "voiceFile": "C06_S06_L1.mp3",
-          "jaText": "いいでしょう！アメ横の混雑を、テーブルを失わずに乗り切ってください。できるならですが！"
-        }
-      ],
-      "videoFile": "Cutscene_036.mp4"
-    },
-    {
-      "shot": 7,
-      "lines": [
-        {
-          "speaker": "UI BANNER",
-          "text": "BOSS CHALLENGE: UENO — OUT-EARN CLUB CRIMSON!",
-          "voiceFile": ""
-        }
-      ],
-      "videoFile": "Cutscene_036.mp4"
     }
   ],
   "7": [
@@ -469,59 +596,73 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "HUD",
-          "text": "ZERO WALKOUTS — UENO RECORD BROKEN!",
-          "voiceFile": ""
+          "speaker": "YUZUKI",
+          "text": "ZERO WALKOUTS—UENO RECORD BROKEN! Every single merchant table stayed till last call!",
+          "voiceFile": "C07_S01_L1.mp3",
+          "jaText": "途中退席ゼロ—上野記録更新！すべての団体客がラストまで残りました！"
+        },
+        {
+          "speaker": "HINATA",
+          "text": "Boom! Take that, Kanzaki! Not a single empty glass on our floor!",
+          "voiceFile": "C07_S01_L2.mp3",
+          "jaText": "よっしゃあ！見たか神崎！うちのフロアに空のグラスは一つもないぜ！"
         }
       ],
-      "videoFile": "Cutscene_037.mp4"
+      "videoFile": "Cutscene_035.mp4"
     },
     {
       "shot": 2,
       "lines": [
         {
-          "speaker": "KUROKI",
-          "text": "Damn... not a single empty glass or angry walkout. You actually run a tight ship.",
+          "speaker": "KANZAKI",
+          "text": "...Unbelievable. Half my VIPs are already booking your tables for Friday.",
           "voiceFile": "C07_S02_L1.mp3",
-          "jaText": "なんてこった...空のグラスも、怒って帰る人も一人もいない。本当に厳しく管理しているんですね。"
+          "jaText": "…信じられん。うちのVIPの半分が金曜の予約をお前の店に入れただと。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Tell your scouts to stay out of my dressing room, Kanzaki.",
+          "voiceFile": "C07_S02_L2.mp3",
+          "jaText": "スカウトに伝えておけ。二度とうちの楽屋に近づくなと。"
         }
       ],
-      "videoFile": "Cutscene_038.mp4"
+      "videoFile": "Cutscene_036.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
-          "speaker": "HINATA",
-          "text": "Yo, Manager! That rotation was crazy smooth! Lemme bring some real Osaka hype to your party tables, yeah?",
+          "speaker": "KANZAKI",
+          "text": "Laugh while you can. I'm calling Ginza tonight—Mizuno needs to hear who's back on the circuit.",
           "voiceFile": "C07_S03_L1.mp3",
-          "jaText": "ねえ、マネージャー！あのローテーションはめちゃくちゃスムーズだったよ！パーティーのテーブルに、本物の大阪の盛り上がりをお届けしましょうか？"
+          "jaText": "笑っていられるのも今のうちだ。今夜銀座に連絡する—水野にお前の復帰を伝えてやるよ。"
+        },
+        {
+          "speaker": "SAKURA",
+          "text": "Mizuno? Wait—he actually knows you're running Velvet now?",
+          "voiceFile": "C07_S03_L2.mp3",
+          "jaText": "水野…？待って、彼がもうあなたのことを知っているの？"
         }
       ],
-      "videoFile": "Cutscene_039.mp4"
+      "videoFile": "Cutscene_037.mp4"
     },
     {
       "shot": 4,
       "lines": [
         {
           "speaker": "RENJI",
-          "text": "Welcome aboard, Hinata. Bring the noise.",
+          "text": "He was going to find out sooner or later. Next stop is Asakusa—where old-school elders judge every bow.",
           "voiceFile": "C07_S04_L1.mp3",
-          "jaText": "ようこそ、ヒナタ。盛り上げてね。"
-        }
-      ],
-      "videoFile": "Cutscene_040.mp4"
-    },
-    {
-      "shot": 5,
-      "lines": [
+          "jaText": "遅かれ早かれ知るさ。次は浅草—一挙手一投足が見られる老舗の街だ。"
+        },
         {
-          "speaker": "UI BANNER",
-          "text": "HEADLINER UNLOCKED: HINATA! · REGION 4: ASAKUSA!",
-          "voiceFile": ""
+          "speaker": "YUZUKI",
+          "text": "And I heard a legendary Roppongi sommelier just walked away from her old lounge there...",
+          "voiceFile": "C07_S04_L2.mp3",
+          "jaText": "しかも六本木の伝説的ソムリエが、自分の店を辞めて浅草にいるとか…"
         }
       ],
-      "videoFile": "Cutscene_040.mp4"
+      "videoFile": "Cutscene_038.mp4"
     }
   ],
   "8": [
@@ -529,77 +670,73 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "NARRATOR",
-          "text": "Asakusa—where old-school traditions judge every pour.",
+          "speaker": "RENJI (V.O.)",
+          "text": "Asakusa—where centuries of tradition judge every pour, bow, and word.",
           "voiceFile": "C08_S01_L1.mp3",
-          "jaText": "浅草—昔ながらの伝統が注がれる一杯一杯を吟味する街。"
+          "jaText": "浅草—伝統の目が注ぎ方一つ、お辞儀一つを厳しく見定める街だ。"
+        },
+        {
+          "speaker": "REIKO",
+          "text": "Flashy tricks get you laughed out of Asakusa, Manager. These elders know real cellar craft from cheap syrup.",
+          "voiceFile": "C08_S01_L2.mp3",
+          "jaText": "浅草では派手なごまかしは笑われるだけです、店長。ここのご隠居たちは安物と本物の酒の違いを知っていますから。"
         }
       ],
-      "videoFile": "Cutscene_041.mp4"
+      "videoFile": "Cutscene_039.mp4"
     },
     {
       "shot": 2,
-      "lines": [],
-      "videoFile": "Cutscene_042.mp4"
+      "lines": [
+        {
+          "speaker": "HARUTO",
+          "text": "Another noisy Kabukicho upstart? Asakusa isn't a playground for amateurs, Renji.",
+          "voiceFile": "C08_S02_L1.mp3",
+          "jaText": "また歌舞伎町の騒がしい新入りか？浅草は素人の遊び場じゃないぞ、蓮二。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "We brought a sommelier who knows every vintage in your cellar better than your own staff.",
+          "voiceFile": "C08_S02_L2.mp3",
+          "jaText": "お前の店の店員より、地下蔵のヴィンテージを熟知したソムリエを連れてきた。"
+        }
+      ],
+      "videoFile": "Cutscene_040.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
-          "speaker": "HARUTO",
-          "text": "Asakusa isn't a playground, Kurosawa. Our guests remember manners from thirty years ago.",
+          "speaker": "REIKO",
+          "text": "Pour steady, keep the lighting warm, and don't rush their conversation.",
           "voiceFile": "C08_S03_L1.mp3",
-          "jaText": "浅草は遊び場じゃないんだよ、黒澤さん。私たちのお客さまは、30年前のマナーを覚えています。"
+          "jaText": "静かに注いで、照明は温かく。お客様の会話を急かさないで。"
+        },
+        {
+          "speaker": "HINATA",
+          "text": "Okay, okay—inside voice, no Osaka slapstick tonight!",
+          "voiceFile": "C08_S03_L2.mp3",
+          "jaText": "はーい、了解！今夜は控えめボイスで、大阪のボケは封印やね！"
         }
       ],
-      "videoFile": "Cutscene_043.mp4"
+      "videoFile": "Cutscene_041.mp4"
     },
     {
       "shot": 4,
       "lines": [
         {
           "speaker": "REIKO",
-          "text": "Show me your floor has real discipline, Manager—and maybe I'll pour for someone worth my time.",
+          "text": "Watch my wrist on the decant, Boss. Let's earn their respect.",
           "voiceFile": "C08_S04_L1.mp3",
-          "jaText": "マネージャー、あなたのフロアに真の規律があることを示してください。そうすれば、私の時間を割く価値のある人のために注ぐかもしれません。"
-        }
-      ],
-      "videoFile": "Cutscene_044.mp4"
-    },
-    {
-      "shot": 5,
-      "lines": [
+          "jaText": "デキャンタージュの手元を見ててください、店長。敬意を勝ち取りましょう。"
+        },
         {
           "speaker": "RENJI",
-          "text": "Hospitality isn't a costume, Haruto. Come see how my cast treats every guest.",
-          "voiceFile": "C08_S05_L1.mp3",
-          "jaText": "おもてなしはコスチュームじゃないのよ、ハルト。私のキャストがゲスト一人ひとりをどのように接客しているか、見に来てください。"
+          "text": "I'll keep the floor calm enough for them to hear every note.",
+          "voiceFile": "C08_S04_L2.mp3",
+          "jaText": "グラスの音が響くくらい、フロアの空気は俺が落ち着かせておく。"
         }
       ],
-      "videoFile": "Cutscene_045.mp4"
-    },
-    {
-      "shot": 6,
-      "lines": [
-        {
-          "speaker": "HARUTO",
-          "text": "Very well. Let Asakusa's elders decide.",
-          "voiceFile": "C08_S06_L1.mp3",
-          "jaText": "わかりました。浅草の長老たちに決めてもらいましょう。"
-        }
-      ],
-      "videoFile": "Cutscene_045.mp4"
-    },
-    {
-      "shot": 7,
-      "lines": [
-        {
-          "speaker": "UI BANNER",
-          "text": "BOSS CHALLENGE: ASAKUSA — OUT-EARN CLUB SAPPHIRE!",
-          "voiceFile": ""
-        }
-      ],
-      "videoFile": "Cutscene_045.mp4"
+      "videoFile": "Cutscene_042.mp4"
     }
   ],
   "9": [
@@ -607,57 +744,138 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "HARUTO",
-          "text": "Hmph... flawless pacing. Even the elders stayed past last call.",
+          "speaker": "ASAKUSA ELDER",
+          "text": "Hmph... flawless pacing. Even we stayed past last call.",
           "voiceFile": "C09_S01_L1.mp3",
-          "jaText": "ふぅ…完璧なペース配分だ。年配の方々でさえ、ラストコールを過ぎても残っていた。"
+          "jaText": "ふむ…完璧な間合いだ。ワシらまで閉店時間を忘れて長居してしまったな。"
+        },
+        {
+          "speaker": "REIKO",
+          "text": "Thank you for honoring our table tonight, sir. Your usual vintage will be waiting.",
+          "voiceFile": "C09_S01_L2.mp3",
+          "jaText": "今夜はお運びいただきありがとうございます。いつものヴィンテージをご用意してお待ちしております。"
         }
       ],
-      "videoFile": "Cutscene_046.mp4"
+      "videoFile": "Cutscene_043.mp4"
     },
     {
       "shot": 2,
       "lines": [
         {
-          "speaker": "REIKO",
-          "text": "Color me impressed. You actually protect your cast instead of hiding in the back office.",
+          "speaker": "HARUTO",
+          "text": "Impossible... they haven't smiled like that in five years!",
           "voiceFile": "C09_S02_L1.mp3",
-          "jaText": "感心したわ。あなたは実際にバックオフィスに隠れるのではなく、キャストを守るのね。"
+          "jaText": "あり得ん…あの御仁が五年ぶりにあんな笑顔を見せるなんて！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Treat craft with respect, Haruto, and guests never check their watches.",
+          "voiceFile": "C09_S02_L2.mp3",
+          "jaText": "酒と仕事に敬意を払えば、客は時計を見なくなるものだ、晴人。"
         }
       ],
-      "videoFile": "Cutscene_047.mp4"
+      "videoFile": "Cutscene_044.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
           "speaker": "REIKO",
-          "text": "Clear a shelf for my vintages, Manager—I'm coming with you.",
+          "text": "Not bad, Renji. You didn't compromise the cellar once. Count me in for the rest of Tokyo.",
           "voiceFile": "C09_S03_L1.mp3",
-          "jaText": "マネージャー、私のヴィンテージワインのために棚を空けておいてください。私も一緒に行きます。"
+          "jaText": "悪くないわね、蓮二。一度も酒の質を妥協しなかった。東京制覇、私も最後まで付き合うわ。"
+        },
+        {
+          "speaker": "YUZUKI",
+          "text": "With Reiko on board, even Roppongi's VIPs won't intimidate us!",
+          "voiceFile": "C09_S03_L2.mp3",
+          "jaText": "麗子さんがいてくれれば、六本木のVIPだって怖くありません！"
         }
       ],
-      "videoFile": "Cutscene_048.mp4"
+      "videoFile": "Cutscene_045.mp4"
     },
     {
       "shot": 4,
       "lines": [
         {
-          "speaker": "RENJI",
-          "text": "Top shelf's all yours, Reiko.",
+          "speaker": "SAKURA",
+          "text": "Don't celebrate yet—Ikebukuro's lights are flashing nonstop, and a young idol trainee is begging for a shift.",
           "voiceFile": "C09_S04_L1.mp3",
-          "jaText": "一番上の棚はレイコさんのものよ。"
+          "jaText": "まだ喜ぶのは早いわ—池袋のネオンが呼んでるし、新人アイドル志望の子がシフトに入りたがってるわよ。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Ikebukuro's next. High turnover, zero rest—let's move.",
+          "voiceFile": "C09_S04_L2.mp3",
+          "jaText": "次は池袋だ。回転率勝負、息つく暇はないぞ—行くぞ。"
+        }
+      ],
+      "videoFile": "Cutscene_046.mp4"
+    }
+  ],
+  "103": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Manager... those guys in black suits just boxed us in right outside!",
+          "voiceFile": "C103_S01_L1.mp3",
+          "jaText": "店長…黒服の男たちに店の前で囲まれました！"
+        },
+        {
+          "speaker": "ENFORCER",
+          "text": "Cute little comeback, Renji. Take our buyout envelope and stay out of the central wards.",
+          "voiceFile": "C103_S01_L2.mp3",
+          "jaText": "おままごとはそこまでだ蓮二。手切れ金を受け取って都心から手を引け。"
+        }
+      ],
+      "videoFile": "Cutscene_047.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Step behind me, Yuzuki. Tell Mizuno his money buys silence, not loyalty.",
+          "voiceFile": "C103_S02_L1.mp3",
+          "jaText": "後ろに下がれ柚月。水野に伝えろ、金で買えるのは沈黙だけで忠誠心は買えないとな。"
+        },
+        {
+          "speaker": "ENFORCER",
+          "text": "Stubborn idiot. You're still just a dishwasher from Adachi.",
+          "voiceFile": "C103_S02_L2.mp3",
+          "jaText": "強情なバカめ。どうせ足立の皿洗い上がりだろうが。"
+        }
+      ],
+      "videoFile": "Cutscene_048.mp4"
+    },
+    {
+      "shot": 3,
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "He's twice the manager you'll ever work for!",
+          "voiceFile": "C103_S03_L1.mp3",
+          "jaText": "あなたたちが仕えている誰よりも、ずっと立派な店長です！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Don't waste breath on them. Here come the street patrols—they won't make a scene.",
+          "voiceFile": "C103_S03_L2.mp3",
+          "jaText": "相手にするな。パトロールが来た—騒ぎは起こせないはずだ。"
         }
       ],
       "videoFile": "Cutscene_049.mp4"
     },
     {
-      "shot": 5,
+      "shot": 4,
       "lines": [
         {
-          "speaker": "UI BANNER",
-          "text": "HEADLINER UNLOCKED: REIKO! · REGION 5: IKEBUKURO!",
-          "voiceFile": ""
+          "speaker": "ENFORCER",
+          "text": "This isn't over. Watch your back in Shibuya.",
+          "voiceFile": "C103_S04_L1.mp3",
+          "jaText": "これで終わりだと思うなよ。渋谷で背中を気をつけろ。"
         }
       ],
       "videoFile": "Cutscene_050.mp4"
@@ -668,10 +886,16 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "NARRATOR",
-          "text": "Ikebukuro—high turnover, bright lights, and zero rest.",
+          "speaker": "RENJI (V.O.)",
+          "text": "Ikebukuro—high turnover, electric-blue neon, and zero room for hesitation.",
           "voiceFile": "C10_S01_L1.mp3",
-          "jaText": "池袋—人の入れ替わりが激しく、明るい光が照らし、休む暇がない街。"
+          "jaText": "池袋—目まぐるしい回転率、青いネオン、一瞬の迷いも許されない街だ。"
+        },
+        {
+          "speaker": "KOHARU",
+          "text": "Ikebukuro is so bright and fast! Wait—can I really handle VIPs on my own, Manager?",
+          "voiceFile": "C10_S01_L2.mp3",
+          "jaText": "池袋ってすごく眩しくて速いですね！あの…私一人でVIPの接客なんてできますか、店長？"
         }
       ],
       "videoFile": "Cutscene_051.mp4"
@@ -680,10 +904,16 @@
       "shot": 2,
       "lines": [
         {
-          "speaker": "KANZAKI",
-          "text": "Back on the floor, Koharu. Your table's waiting.",
+          "speaker": "RIVAL",
+          "text": "Your little idol trainee's gonna freeze the second a booth demands three rounds at once!",
           "voiceFile": "C10_S02_L1.mp3",
-          "jaText": "コハルさん、フロアに戻ってください。お客様がお待ちです。"
+          "jaText": "そのアイドル崩れじゃ、三卓同時にコールが飛んだ瞬間に固まるに決まってるぜ！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "She's performed on underground stages with three hours of sleep. Your rush is a warm-up.",
+          "voiceFile": "C10_S02_L2.mp3",
+          "jaText": "彼女は睡眠三時間で地下ステージを走り抜けてきたんだ。お前の店のラッシュなんて準備運動だ。"
         }
       ],
       "videoFile": "Cutscene_052.mp4"
@@ -692,53 +922,37 @@
       "shot": 3,
       "lines": [
         {
-          "speaker": "KANZAKI",
-          "text": "Ikebukuro's all about volume, old man! You burn through shifts, cash out, and replace whoever drops!",
+          "speaker": "KOHARU",
+          "text": "Breathe, smile, hit my mark... okay! Just like an encore!",
           "voiceFile": "C10_S03_L1.mp3",
-          "jaText": "池袋は量勝負なんだよ、おっさん！シフトをこなして、お金を受け取り、脱落した人を交代させるんだ！"
+          "jaText": "深呼吸、笑顔、立ち位置よし…うん！アンコールのステージと同じ！"
+        },
+        {
+          "speaker": "HINATA",
+          "text": "That's the spirit, Koharu! Light 'em up!",
+          "voiceFile": "C10_S03_L2.mp3",
+          "jaText": "その意気や小春！フロアを明るく照らしたれ！"
         }
       ],
       "videoFile": "Cutscene_053.mp4"
     },
     {
       "shot": 4,
-      "lines": [],
-      "videoFile": "Cutscene_054.mp4"
-    },
-    {
-      "shot": 5,
       "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Guests are cheering from booth two to booth six!",
+          "voiceFile": "C10_S04_L1.mp3",
+          "jaText": "2番卓から6番卓まで大盛り上がりです！"
+        },
         {
           "speaker": "RENJI",
-          "text": "Burn out your stars and you've got nothing left. Watch how a real team out-earns you.",
-          "voiceFile": "C10_S05_L1.mp3",
-          "jaText": "スター選手を燃え尽きさせてしまえば、何も残らない。本物のチームがあなたよりも多く稼ぐ様子をご覧ください。"
+          "text": "Keep the rhythm tight and watch the clock—let's bury his numbers.",
+          "voiceFile": "C10_S04_L2.mp3",
+          "jaText": "リズムを崩すな、時計を見ろ—あちらの売上を叩き潰すぞ。"
         }
       ],
-      "videoFile": "Cutscene_055.mp4"
-    },
-    {
-      "shot": 6,
-      "lines": [
-        {
-          "speaker": "KANZAKI",
-          "text": "Let's see your stamina hold up under an Ikebukuro surge!",
-          "voiceFile": "C10_S06_L1.mp3",
-          "jaText": "池袋の波にさらされても、あなたのスタミナが持つか見てみましょう！"
-        }
-      ],
-      "videoFile": "Cutscene_056.mp4"
-    },
-    {
-      "shot": 7,
-      "lines": [
-        {
-          "speaker": "UI BANNER",
-          "text": "BOSS CHALLENGE: IKEBUKURO — OUT-EARN CLUB SOVEREIGN!",
-          "voiceFile": ""
-        }
-      ],
-      "videoFile": "Cutscene_056.mp4"
+      "videoFile": "Cutscene_054.mp4"
     }
   ],
   "11": [
@@ -746,53 +960,73 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "KANZAKI",
+          "speaker": "RIVAL",
           "text": "Impossible! You beat my take with half the shifts?!",
           "voiceFile": "C11_S01_L1.mp3",
-          "jaText": "ありえない！シフトの半分で私の記録を破ったのか？！"
+          "jaText": "バカな！半分のシフト数で俺の売上を超えただと！？"
+        },
+        {
+          "speaker": "KOHARU",
+          "text": "We did it, Manager!! Every table was cheering till the lights came up!",
+          "voiceFile": "C11_S01_L2.mp3",
+          "jaText": "やりましたね、店長！！閉店までずっと全卓が笑顔でした！"
         }
       ],
-      "videoFile": "Cutscene_057.mp4"
+      "videoFile": "Cutscene_055.mp4"
     },
     {
       "shot": 2,
-      "lines": [],
-      "videoFile": "Cutscene_058.mp4"
+      "lines": [
+        {
+          "speaker": "REIKO",
+          "text": "Clean execution, Koharu. Even the stiffest executives relaxed when you sang that toast.",
+          "voiceFile": "C11_S02_L1.mp3",
+          "jaText": "見事な立ち回りだったわ、小春。堅物の重役まであなたの乾杯で表情が緩んでいたわよ。"
+        },
+        {
+          "speaker": "KOHARU",
+          "text": "Ehehe... thank you, Reiko! Maybe I can finally afford studio time this month!",
+          "voiceFile": "C11_S02_L2.mp3",
+          "jaText": "えへへ…ありがとうございます、麗子さん！これで今月こそスタジオ代が払えます！"
+        }
+      ],
+      "videoFile": "Cutscene_056.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
-          "speaker": "KOHARU",
-          "text": "Manager! You gave your girls breaks and still won! Please let me join—I'll shine brighter than anyone on your stage!",
+          "speaker": "RENJI",
+          "text": "You earned every yen tonight. Take five—because Shibuya's up next.",
           "voiceFile": "C11_S03_L1.mp3",
-          "jaText": "マネージャー！あなたはメンバーに休憩を与えながらも、勝利を収めました！ぜひ参加させてください。あなたのステージで誰よりも輝きます！"
+          "jaText": "今夜の稼ぎはお前の実力だ。少し休め—次は渋谷だぞ。"
+        },
+        {
+          "speaker": "CHIKA (V.O.)",
+          "text": "Shibuya trendsetters vanish in ten seconds if your style slips. Let's see if you're ready.",
+          "voiceFile": "C11_S03_L2.mp3",
+          "jaText": "渋谷のトレンド層はセンスが鈍れば10秒で席を立つ。覚悟はいいかしら。"
         }
       ],
-      "videoFile": "Cutscene_059.mp4"
+      "videoFile": "Cutscene_057.mp4"
     },
     {
       "shot": 4,
       "lines": [
         {
-          "speaker": "RENJI",
-          "text": "Take a breather first, star. The stage is yours.",
+          "speaker": "YUZUKI",
+          "text": "That's Chika—the ex-concierge from Osaka's top hotel. Rumor says she's joining Shibuya's circuit.",
           "voiceFile": "C11_S04_L1.mp3",
-          "jaText": "まずは一息ついてください、スター。ステージはあなたのものです。"
-        }
-      ],
-      "videoFile": "Cutscene_060.mp4"
-    },
-    {
-      "shot": 5,
-      "lines": [
+          "jaText": "あの子が千夏—大阪の最高級ホテルの元コンシェルジュです。渋谷の夜に現れたとか。"
+        },
         {
-          "speaker": "UI BANNER",
-          "text": "HEADLINER UNLOCKED: KOHARU! · REGION 6: SHIBUYA!",
-          "voiceFile": ""
+          "speaker": "RENJI",
+          "text": "Then we're going to need her.",
+          "voiceFile": "C11_S04_L2.mp3",
+          "jaText": "なら、彼女の力が必要だな。"
         }
       ],
-      "videoFile": "Cutscene_060.mp4"
+      "videoFile": "Cutscene_058.mp4"
     }
   ],
   "12": [
@@ -800,77 +1034,73 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "NARRATOR",
-          "text": "Shibuya. Trendsetters vanish in ten seconds if you slip.",
+          "speaker": "RENJI (V.O.)",
+          "text": "Shibuya Center-Gai. Trendsetters vanish in ten seconds if a booth feels stale.",
           "voiceFile": "C12_S01_L1.mp3",
-          "jaText": "渋谷。一瞬の隙にトレンドセッターは姿を消します。"
+          "jaText": "渋谷センター街。空気が淀めば10秒で客が消える街だ。"
+        },
+        {
+          "speaker": "CHIKA",
+          "text": "I mapped every VIP table's preferences before opening. Keep your match scores above eighty percent.",
+          "voiceFile": "C12_S01_L2.mp3",
+          "jaText": "開店前に全VIPの好みを頭に入れました。マッチング率80%以上を維持してください。"
         }
       ],
-      "videoFile": "Cutscene_061.mp4"
+      "videoFile": "Cutscene_059.mp4"
     },
     {
       "shot": 2,
-      "lines": [],
-      "videoFile": "Cutscene_062.mp4"
+      "lines": [
+        {
+          "speaker": "KUROKI",
+          "text": "Still clinging to those outdated manners, Renji? Shibuya wants cold edge, not charity.",
+          "voiceFile": "C12_S02_L1.mp3",
+          "jaText": "まだ時代遅れの礼儀作法にしがみついてるのか蓮二？渋谷が求めるのはクールな刺激だ。"
+        },
+        {
+          "speaker": "CHIKA",
+          "text": "Watch the margin, Kuroki. Our turnover is already outpacing Club Crimson.",
+          "voiceFile": "C12_S02_L2.mp3",
+          "jaText": "数字を見ろ、黒木。こちらの回転率はすでにクラブ・クリムゾンを上回っている。"
+        }
+      ],
+      "videoFile": "Cutscene_060.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
-          "speaker": "REN",
-          "text": "Shibuya's crowd moves on in ten seconds if you bore them, Kurosawa. Your comeback ends here.",
+          "speaker": "HINATA",
+          "text": "Whoa, Chika's scary sharp! She didn't even blink!",
           "voiceFile": "C12_S03_L1.mp3",
-          "jaText": "クロサワさん、渋谷の観客は飽きると10秒で立ち去りますよ。君のカムバックはここで終わりだ。"
+          "jaText": "うわっ、千夏さんめっちゃキレる！まばたき一つしてないで！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "She's carrying too much alone, though. Keep an eye on her when the party tables get loud.",
+          "voiceFile": "C12_S03_L2.mp3",
+          "jaText": "だが一人で抱え込みすぎている。団体客が騒ぎ出したら気にかけてやれ。"
         }
       ],
-      "videoFile": "Cutscene_063.mp4"
+      "videoFile": "Cutscene_061.mp4"
     },
     {
       "shot": 4,
       "lines": [
         {
           "speaker": "CHIKA",
-          "text": "Show us your numbers tonight, Manager. Data doesn't lie.",
+          "text": "I can handle it. Just give me the VIPs.",
           "voiceFile": "C12_S04_L1.mp3",
-          "jaText": "マネージャー、今夜あなたの数字を見せてください。データは嘘をつきません。"
-        }
-      ],
-      "videoFile": "Cutscene_064.mp4"
-    },
-    {
-      "shot": 5,
-      "lines": [
+          "jaText": "問題ありません。VIP卓は私に任せてください。"
+        },
         {
           "speaker": "RENJI",
-          "text": "Then keep your ledger open tonight, Chika. We'll give you plenty to record.",
-          "voiceFile": "C12_S05_L1.mp3",
-          "jaText": "それなら今夜は帳簿を開いておいてね、チカ。記録するものがたくさんあるわよ。"
+          "text": "Don't shoulder the whole floor by yourself, Chika.",
+          "voiceFile": "C12_S04_L2.mp3",
+          "jaText": "フロア全部を一人で背負い込むなよ、千夏。"
         }
       ],
-      "videoFile": "Cutscene_064.mp4"
-    },
-    {
-      "shot": 6,
-      "lines": [
-        {
-          "speaker": "REN",
-          "text": "Cute. Let's see how fast you sink.",
-          "voiceFile": "C12_S06_L1.mp3",
-          "jaText": "かわいいね。どれだけ早く沈むか見てみよう。"
-        }
-      ],
-      "videoFile": "Cutscene_064.mp4"
-    },
-    {
-      "shot": 7,
-      "lines": [
-        {
-          "speaker": "UI BANNER",
-          "text": "BOSS CHALLENGE: SHIBUYA — OUT-EARN CLUB MIRAGE!",
-          "voiceFile": ""
-        }
-      ],
-      "videoFile": "Cutscene_064.mp4"
+      "videoFile": "Cutscene_062.mp4"
     }
   ],
   "13": [
@@ -878,60 +1108,209 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "REN",
-          "text": "Wait—Chika, where are you going?!",
+          "speaker": "RENJI",
+          "text": "Wait—Chika, where are you going?! Shift isn't over!",
           "voiceFile": "C13_S01_L1.mp3",
-          "jaText": "待って、チカ、どこへ行くの？！"
+          "jaText": "待て—千夏、どこへ行く！？シフトはまだ終わってないぞ！"
+        },
+        {
+          "speaker": "CHIKA",
+          "text": "I read ledgers, Renji—not screaming crowds. Maybe I'm not cut out for your floor.",
+          "voiceFile": "C13_S01_L2.mp3",
+          "jaText": "私が読めるのは数字だけです、蓮二…騒ぐ群衆じゃない。このフロアには向いていないのかも。"
         }
       ],
-      "videoFile": "Cutscene_065.mp4"
+      "videoFile": "Cutscene_063.mp4"
     },
     {
       "shot": 2,
       "lines": [
         {
-          "speaker": "CHIKA",
-          "text": "Club Mirage's margins just collapsed, and you have no backup plan.",
+          "speaker": "RENJI",
+          "text": "Stop running from one bad table. You left Osaka taking the blame for someone else's mistake, didn't you?",
           "voiceFile": "C13_S02_L1.mp3",
-          "jaText": "クラブ・ミラージュの利益率は急落し、あなたにはバックアッププランがありません。"
+          "jaText": "一卓の失敗で逃げるな。お前も大阪で誰かの罪を被って追われたんだろう？"
+        },
+        {
+          "speaker": "CHIKA",
+          "text": "...How did you know about that?",
+          "voiceFile": "C13_S02_L2.mp3",
+          "jaText": "…なぜそのことを知っているんですか。"
         }
       ],
-      "videoFile": "Cutscene_066.mp4"
+      "videoFile": "Cutscene_064.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
-          "speaker": "CHIKA",
-          "text": "My VIP contact ledger. You're the only manager in Tokyo who reads a room properly. Let's take Shinjuku next.",
+          "speaker": "RENJI",
+          "text": "Because five years ago in Ginza, Mizuno did the exact same thing to me.",
           "voiceFile": "C13_S03_L1.mp3",
-          "jaText": "私のVIP連絡先帳簿。あなたは東京で唯一、場の空気を正しく読むことができるマネージャーです。次は新宿を狙いましょう。"
+          "jaText": "五年前、銀座で水野にまったく同じことをされたからだ。"
+        },
+        {
+          "speaker": "CHIKA",
+          "text": "You... you never told anyone.",
+          "voiceFile": "C13_S03_L2.mp3",
+          "jaText": "あなた…誰にも話さなかったんですね。"
         }
       ],
-      "videoFile": "Cutscene_067.mp4"
+      "videoFile": "Cutscene_065.mp4"
     },
     {
       "shot": 4,
       "lines": [
         {
           "speaker": "RENJI",
-          "text": "Six wards down. Now we cross into Mizuno's backyard.",
+          "text": "You don't have to wear an icy mask here. Leave the noisy tables to Hinata and Koharu—you own the VIPs.",
           "voiceFile": "C13_S04_L1.mp3",
-          "jaText": "6つの結界を突破した。次はミズノの裏庭に入る。"
+          "jaText": "ここで冷たい仮面を被る必要はない。賑やかな席は日向と小春に任せろ—お前はVIPを仕切れ。"
+        },
+        {
+          "speaker": "CHIKA",
+          "text": "...Alright, Manager. Let's go finish Shibuya.",
+          "voiceFile": "C13_S04_L2.mp3",
+          "jaText": "…分かりました、店長。渋谷を片付けましょう。"
+        }
+      ],
+      "videoFile": "Cutscene_066.mp4"
+    }
+  ],
+  "104": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Careful, Yuzuki—someone's waiting at the end of the alley. Stay close.",
+          "voiceFile": "C104_S01_L1.mp3",
+          "jaText": "気をつけろ柚月—路地の奥で誰かが待っている。離れるな。"
+        },
+        {
+          "speaker": "YUZUKI",
+          "text": "That coat... isn't that Mizuno's right-hand enforcer?",
+          "voiceFile": "C104_S01_L2.mp3",
+          "jaText": "あのコート…水野の右腕の男じゃありませんか？"
+        }
+      ],
+      "videoFile": "Cutscene_067.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "DAIGO",
+          "text": "Long time no see, Renji. Still playing hero with six velvet booths?",
+          "voiceFile": "C104_S02_L1.mp3",
+          "jaText": "久しぶりだな蓮二。まだ6卓の店でヒーロー気取りか？"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Daigo. Didn't think Ginza's top hound ran street errands.",
+          "voiceFile": "C104_S02_L2.mp3",
+          "jaText": "大吾か。銀座の番犬が裏通りの使い走りとはな。"
         }
       ],
       "videoFile": "Cutscene_068.mp4"
     },
     {
-      "shot": 5,
+      "shot": 3,
       "lines": [
         {
-          "speaker": "UI BANNER",
-          "text": "HEADLINER UNLOCKED: CHIKA! · REGION 7: SHINJUKU!",
-          "voiceFile": ""
+          "speaker": "DAIGO",
+          "text": "Only when a stray dog forgets who owns Tokyo. Walk away while your cast still has jobs.",
+          "voiceFile": "C104_S03_L1.mp3",
+          "jaText": "野良犬が東京の主を忘れた時だけさ。嬢たちに職があるうちに消えろ。"
+        },
+        {
+          "speaker": "YUZUKI",
+          "text": "We're not walking away from anything!",
+          "voiceFile": "C104_S03_L2.mp3",
+          "jaText": "私たちは一歩も引きません！"
         }
       ],
       "videoFile": "Cutscene_069.mp4"
+    },
+    {
+      "shot": 4,
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "See you in Ginza, Daigo.",
+          "voiceFile": "C104_S04_L1.mp3",
+          "jaText": "銀座で会おう、大吾。"
+        }
+      ],
+      "videoFile": "Cutscene_070.mp4"
+    }
+  ],
+  "105": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Manager!! Let him go—!",
+          "voiceFile": "C105_S01_L1.mp3",
+          "jaText": "店長！！その手を離して—！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "I'm fine, Yuzuki! Don't step into the street!",
+          "voiceFile": "C105_S01_L2.mp3",
+          "jaText": "大丈夫だ柚月！通りに出るな！"
+        }
+      ],
+      "videoFile": "Cutscene_071.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "DAIGO",
+          "text": "Feisty one, isn't she? No wonder she waited five years for a ghost.",
+          "voiceFile": "C105_S02_L1.mp3",
+          "jaText": "気の強い女だな。五年も亡霊を待っていただけのことはある。"
+        },
+        {
+          "speaker": "HINATA",
+          "text": "Hey!! Back off—the whole cast is right behind you!",
+          "voiceFile": "C105_S02_L2.mp3",
+          "jaText": "こらっ！！離れろ—うちのみんなが後ろにいるんだからね！"
+        }
+      ],
+      "videoFile": "Cutscene_072.mp4"
+    },
+    {
+      "shot": 3,
+      "lines": [
+        {
+          "speaker": "REIKO",
+          "text": "Security cameras on this corner stream straight to the ward office, Daigo. Leave.",
+          "voiceFile": "C105_S03_L1.mp3",
+          "jaText": "この角の防犯カメラは区役所に直結してるわよ、大吾。引きなさい。"
+        },
+        {
+          "speaker": "DAIGO",
+          "text": "Tch... lucky tonight. See you at the Grand Prix.",
+          "voiceFile": "C105_S03_L2.mp3",
+          "jaText": "チッ…今夜は運が良かったな。グランプリで会おう。"
+        }
+      ],
+      "videoFile": "Cutscene_073.mp4"
+    },
+    {
+      "shot": 4,
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Thank you, all of you. Nobody walks home alone from now on.",
+          "voiceFile": "C105_S04_L1.mp3",
+          "jaText": "みんなありがとう。今日から一人で帰るなよ。"
+        }
+      ],
+      "videoFile": "Cutscene_074.mp4"
     }
   ],
   "14": [
@@ -939,77 +1318,73 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "NARRATOR",
-          "text": "Shinjuku. Stepping into Kabukicho puts you back on Mizuno's radar.",
+          "speaker": "RENJI (V.O.)",
+          "text": "Shinjuku. Stepping into Kabukicho puts us directly back on Mizuno's Syndicate radar.",
           "voiceFile": "C14_S01_L1.mp3",
-          "jaText": "新宿。歌舞伎町に入ると、また水野さんの監視対象になります。"
-        }
-      ],
-      "videoFile": "Cutscene_072.mp4"
-    },
-    {
-      "shot": 2,
-      "lines": [
+          "jaText": "新宿。歌舞伎町へ踏み込めば、再び水野の組織の監視網に入る。"
+        },
         {
-          "speaker": "SAEKI",
-          "text": "Understood, Chairman Mizuno. He won't leave Kabukicho standing.",
-          "voiceFile": "C14_S02_L1.mp3",
-          "jaText": "わかりました、水野会長。彼は歌舞伎町をそのままにしておくつもりはないでしょう。"
-        }
-      ],
-      "videoFile": "Cutscene_073.mp4"
-    },
-    {
-      "shot": 3,
-      "lines": [],
-      "videoFile": "Cutscene_074.mp4"
-    },
-    {
-      "shot": 4,
-      "lines": [
-        {
-          "speaker": "SAEKI",
-          "text": "Mizuno sent word from Ginza: keep the stray out of Kabukicho. You shouldn't have climbed this high, Kurosawa.",
-          "voiceFile": "C14_S04_L1.mp3",
-          "jaText": "銀座から水野さんが伝言を送ってきた。その放浪者を歌舞伎町に入らせるなと。クロサワ、こんなに高いところまで登ってくるべきじゃなかったんだ。"
+          "speaker": "KANAE",
+          "text": "Shinjuku feels so intense, Manager... I saw men in black suits photographing our entrance.",
+          "voiceFile": "C14_S01_L2.mp3",
+          "jaText": "新宿は空気が張り詰めていますね、店長…黒服の男たちが店の入口を撮っていました。"
         }
       ],
       "videoFile": "Cutscene_075.mp4"
     },
     {
-      "shot": 5,
+      "shot": 2,
       "lines": [
         {
+          "speaker": "RIVAL",
+          "text": "You've got nerve walking back into Shinjuku after Mizuno blacklisted your name!",
+          "voiceFile": "C14_S02_L1.mp3",
+          "jaText": "水野に業界追放されてよく新宿に顔を出せたな！"
+        },
+        {
           "speaker": "RENJI",
-          "text": "Tell Mizuno I'm done running.",
-          "voiceFile": "C14_S05_L1.mp3",
-          "jaText": "ミズノさんに、もう走らないと伝えてください。"
+          "text": "Five years in Adachi taught me how to take a punch. Now let's see how you handle a real floor.",
+          "voiceFile": "C14_S02_L2.mp3",
+          "jaText": "足立での五年が打たれ強さを教えてくれた。今度は本物のフロア勝負を見せてみろ。"
         }
       ],
       "videoFile": "Cutscene_076.mp4"
     },
     {
-      "shot": 6,
+      "shot": 3,
       "lines": [
         {
-          "speaker": "SAEKI",
-          "text": "Then survive midnight peak in Shinjuku.",
-          "voiceFile": "C14_S06_L1.mp3",
-          "jaText": "その後、新宿の深夜のピークを乗り切ってください。"
+          "speaker": "KANAE",
+          "text": "My hands are shaking a little...",
+          "voiceFile": "C14_S03_L1.mp3",
+          "jaText": "少し、手が震えてしまって…"
+        },
+        {
+          "speaker": "REIKO",
+          "text": "Breathe, Kanae. Play the room the way you play a solo—warm, steady, unhurried.",
+          "voiceFile": "C14_S03_L2.mp3",
+          "jaText": "息を整えて、香苗。ソロを弾くように席を包み込むの—温かく、落ち着いて。"
         }
       ],
       "videoFile": "Cutscene_077.mp4"
     },
     {
-      "shot": 7,
+      "shot": 4,
       "lines": [
         {
-          "speaker": "UI BANNER",
-          "text": "BOSS CHALLENGE: SHINJUKU — OUT-EARN CLUB IMPERIAL!",
-          "voiceFile": ""
+          "speaker": "YUZUKI",
+          "text": "Shinjuku's top spenders are stepping through the velvet ropes!",
+          "voiceFile": "C14_S04_L1.mp3",
+          "jaText": "新宿の超大口VIPがベルベットロープをくぐってきました！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Every eyes on us now. Show Mizuno we're not hiding anymore.",
+          "voiceFile": "C14_S04_L2.mp3",
+          "jaText": "全員が見ている。もう逃げ隠れしないことを水野に見せてやれ。"
         }
       ],
-      "videoFile": "Cutscene_077.mp4"
+      "videoFile": "Cutscene_078.mp4"
     }
   ],
   "15": [
@@ -1017,60 +1392,67 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "SAEKI",
-          "text": "He's coming for Ginza... Mizuno won't ignore this now.",
+          "speaker": "AIDE",
+          "text": "Sir... Club Velvet just cleared Shinjuku with zero walkouts.",
           "voiceFile": "C15_S01_L1.mp3",
-          "jaText": "彼は銀座に向かっています...ミズノさんはもうこれを無視しません。"
-        }
-      ],
-      "videoFile": "Cutscene_078.mp4"
-    },
-    {
-      "shot": 2,
-      "lines": [
+          "jaText": "社長…クラブ・ベルベットが新宿を退席ゼロで制覇しました。"
+        },
         {
-          "speaker": "KANAE",
-          "text": "Thank you, Manager. Saeki held my family's debt over my head for months.",
-          "voiceFile": "C15_S02_L1.mp3",
-          "jaText": "ありがとうございます、マネージャー。サエキは数か月間、私の家族の借金を盾に私を脅していました。"
+          "speaker": "MIZUNO",
+          "text": "He's coming for Ginza. Five years dishwashing in Adachi didn't break his spine after all.",
+          "voiceFile": "C15_S01_L2.mp3",
+          "jaText": "銀座を狙っているな。足立での五年間の皿洗いでも奴の背骨は折れなかったか。"
         }
       ],
       "videoFile": "Cutscene_079.mp4"
     },
     {
-      "shot": 3,
+      "shot": 2,
       "lines": [
         {
-          "speaker": "KANAE",
-          "text": "Let me bring a little grace—and my violin—to your lounge.",
-          "voiceFile": "C15_S03_L1.mp3",
-          "jaText": "あなたのラウンジに、少しの優雅さと私のバイオリンをお届けします。"
+          "speaker": "AIDE",
+          "text": "Should we send enforcers to shut down his Roppongi supply?",
+          "voiceFile": "C15_S02_L1.mp3",
+          "jaText": "六本木の酒の仕入れルートを封鎖させますか？"
+        },
+        {
+          "speaker": "MIZUNO",
+          "text": "Do it. Let him climb into Roppongi—it'll hurt more when his cellar runs dry.",
+          "voiceFile": "C15_S02_L2.mp3",
+          "jaText": "やれ。六本木まで上がらせてやれ—酒が尽きた時の絶望が深くなる。"
         }
       ],
       "videoFile": "Cutscene_080.mp4"
     },
     {
-      "shot": 4,
+      "shot": 3,
       "lines": [
         {
+          "speaker": "YUZUKI",
+          "text": "We took Shinjuku, Renji! Only Roppongi and Akasaka left before Ginza!",
+          "voiceFile": "C15_S03_L1.mp3",
+          "jaText": "新宿を取りました、蓮二さん！銀座まであと六本木と赤坂だけです！"
+        },
+        {
           "speaker": "RENJI",
-          "text": "We'd be honored, Kanae.",
-          "voiceFile": "C15_S04_L1.mp3",
-          "jaText": "光栄です、カナエさん。"
+          "text": "Stay sharp. Mizuno won't ignore us after tonight—the real sabotage starts tomorrow.",
+          "voiceFile": "C15_S03_L2.mp3",
+          "jaText": "気を抜くな。今夜を境に水野が本気で潰しに来る—明日からが本番だ。"
         }
       ],
       "videoFile": "Cutscene_081.mp4"
     },
     {
-      "shot": 5,
+      "shot": 4,
       "lines": [
         {
-          "speaker": "UI BANNER",
-          "text": "BONUS HEADLINER: KANAE! · REGION 8: ROPPONGI!",
-          "voiceFile": ""
+          "speaker": "MIRAI (V.O.)",
+          "text": "Good thing Roppongi has a stylist who loves a good fight. See you at midnight, Boss!",
+          "voiceFile": "C15_S04_L1.mp3",
+          "jaText": "ちょうどよかった、六本木にはケンカ上等のスタイリストがいるからね。0時に店で会おう、ボス！"
         }
       ],
-      "videoFile": "Cutscene_081.mp4"
+      "videoFile": "Cutscene_082.mp4"
     }
   ],
   "16": [
@@ -1078,70 +1460,73 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "NARRATOR",
+          "speaker": "RENJI (V.O.)",
           "text": "Roppongi—where tech fortunes vanish in a single champagne tower.",
           "voiceFile": "C16_S01_L1.mp3",
-          "jaText": "六本木—テック業界の大金がシャンパンタワー1つで消えてしまう場所。"
+          "jaText": "六本木—IT長者の資産が一夜のシャンパンタワーで消える街だ。"
+        },
+        {
+          "speaker": "MIRAI",
+          "text": "Roppongi VIPs don't want polite—they want unforgettable! Watch me style this whole floor, Boss.",
+          "voiceFile": "C16_S01_L2.mp3",
+          "jaText": "六本木のVIPは行儀の良さなんて求めてない！記憶に残る夜を私がコーディネートしてあげる！"
         }
       ],
-      "videoFile": "Cutscene_082.mp4"
-    },
-    {
-      "shot": 2,
-      "lines": [],
       "videoFile": "Cutscene_083.mp4"
     },
     {
-      "shot": 3,
+      "shot": 2,
       "lines": [
         {
-          "speaker": "RYOTA",
-          "text": "Roppongi runs on spectacle, Kurosawa! Can a guy from Kita-Senju even afford our ice?!",
-          "voiceFile": "C16_S03_L1.mp3",
-          "jaText": "六本木は派手さが命だよ、黒沢くん！北千住の男が、うちのかき氷を買えるのか？！"
+          "speaker": "REN",
+          "text": "Cute outfits, Renji, but Mizuno already bought out half your whisky distributors. What are you pouring—tap water?",
+          "voiceFile": "C16_S02_L1.mp3",
+          "jaText": "可愛い衣装だな蓮二。だが水野が卸業者の半分を抑えたぞ。何を出す気だ—水道水か？"
+        },
+        {
+          "speaker": "REIKO",
+          "text": "Wrong. We stocked private-label reserves directly from Asakusa's elders.",
+          "voiceFile": "C16_S02_L2.mp3",
+          "jaText": "外れよ。浅草の重鎮から直接、秘蔵の限定ボトルを仕入れてあるわ。"
         }
       ],
       "videoFile": "Cutscene_084.mp4"
     },
     {
-      "shot": 4,
-      "lines": [],
+      "shot": 3,
+      "lines": [
+        {
+          "speaker": "MIRAI",
+          "text": "Haha! Look at Ren's face! Now watch how Roppongi reacts when we drop the gold champagne!",
+          "voiceFile": "C16_S03_L1.mp3",
+          "jaText": "あはは！レンの顔見てよ！さあゴールドシャンパンをぶち抜くよ！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Hit the lights and bring out the Dom. Tonight we own Roppongi.",
+          "voiceFile": "C16_S03_L2.mp3",
+          "jaText": "照明を落とせ、ドンペリを持ってこい。今夜六本木は俺たちのものだ。"
+        }
+      ],
       "videoFile": "Cutscene_085.mp4"
     },
     {
-      "shot": 5,
+      "shot": 4,
       "lines": [
         {
+          "speaker": "KOHARU",
+          "text": "Every VIP booth is waving for bottle service!",
+          "voiceFile": "C16_S04_L1.mp3",
+          "jaText": "全VIP卓がボトル追加で手を挙げてます！"
+        },
+        {
           "speaker": "RENJI",
-          "text": "Let's uncork a few bottles and find out, Ryota.",
-          "voiceFile": "C16_S05_L1.mp3",
-          "jaText": "何本か栓を抜いて、確かめてみようじゃないか、亮太。"
+          "text": "Keep the energy sky-high—let's drain their wallets dry!",
+          "voiceFile": "C16_S04_L2.mp3",
+          "jaText": "テンションを落とすな—財布の底まで楽しませてやれ！"
         }
       ],
       "videoFile": "Cutscene_086.mp4"
-    },
-    {
-      "shot": 6,
-      "lines": [
-        {
-          "speaker": "RYOTA",
-          "text": "You're on! High-roller rules tonight!",
-          "voiceFile": "C16_S06_L1.mp3",
-          "jaText": "さあ、始めましょう！今夜はハイローラーのルールです！"
-        }
-      ],
-      "videoFile": "Cutscene_087.mp4"
-    },
-    {
-      "shot": 7,
-      "lines": [
-        {
-          "speaker": "UI BANNER",
-          "text": "BOSS CHALLENGE: ROPPONGI — OUT-EARN CLUB ECLIPSE!",
-          "voiceFile": ""
-        }
-      ],
-      "videoFile": "Cutscene_087.mp4"
     }
   ],
   "17": [
@@ -1149,215 +1534,256 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "RYOTA",
+          "speaker": "REN",
           "text": "They bought out the whole cellar... at HIS club?!",
           "voiceFile": "C17_S01_L1.mp3",
-          "jaText": "彼らは彼のクラブのセラー全体を買い取ったんですか？！"
+          "jaText": "うちのセラー一本分を…奴の店で全部買い切っただと！？"
+        },
+        {
+          "speaker": "MIRAI",
+          "text": "Told you, darling. Style beats Syndicate money every single night.",
+          "voiceFile": "C17_S01_L2.mp3",
+          "jaText": "言ったでしょ、ダーリン。センスは組織の金に負けないの。"
+        }
+      ],
+      "videoFile": "Cutscene_087.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "REIKO",
+          "text": "Every vintage bottle cleared at triple margin. Our war chest is finally full.",
+          "voiceFile": "C17_S02_L1.mp3",
+          "jaText": "限定ボトルはすべて3倍の利益で完売。これで軍資金は万全よ。"
+        },
+        {
+          "speaker": "YUZUKI",
+          "text": "Which means only Akasaka stands between us and Ginza...",
+          "voiceFile": "C17_S02_L2.mp3",
+          "jaText": "つまり銀座まで残るは赤坂だけ…"
         }
       ],
       "videoFile": "Cutscene_088.mp4"
     },
     {
-      "shot": 2,
+      "shot": 3,
       "lines": [
         {
-          "speaker": "MIRAI",
-          "text": "Okay, that Showtime was iconic. Ryota's stuck in 2019.",
-          "voiceFile": "C17_S02_L1.mp3",
-          "jaText": "さて、あのショータイムは伝説的でした。亮太は2019年に取り残されています。"
+          "speaker": "RENJI",
+          "text": "Akasaka isn't just another district. Every executive who signed off on my blacklist five years ago drinks there.",
+          "voiceFile": "C17_S03_L1.mp3",
+          "jaText": "赤坂はただの街じゃない。五年前、俺の追放にハンコを押した重役たちが飲む場所だ。"
+        },
+        {
+          "speaker": "CHIKA",
+          "text": "Then we walk into Akasaka with every receipt and force them to look you in the eye.",
+          "voiceFile": "C17_S03_L2.mp3",
+          "jaText": "なら領収書を全部持って赤坂に乗り込みましょう。あなたの目を見させてやります。"
         }
       ],
       "videoFile": "Cutscene_089.mp4"
     },
     {
-      "shot": 3,
-      "lines": [
-        {
-          "speaker": "MIRAI",
-          "text": "You're actually building something fresh. Ready to make Roppongi trend, Manager?",
-          "voiceFile": "C17_S03_L1.mp3",
-          "jaText": "あなたは実際に斬新なものを作り上げています。マネージャー、六本木をトレンドにする準備はできましたか？"
-        }
-      ],
-      "videoFile": "Cutscene_090.mp4"
-    },
-    {
       "shot": 4,
       "lines": [
         {
           "speaker": "RENJI",
-          "text": "Only two wards left, Mirai. Let's take Akasaka.",
+          "text": "Pack the ledger, Chika. Tomorrow we settle an old score.",
           "voiceFile": "C17_S04_L1.mp3",
-          "jaText": "残るは2つの区だけよ、ミライ。赤坂を勝ち取りましょう。"
+          "jaText": "帳簿をまとめろ、千夏。明日、五年前の決着をつけに行く。"
+        }
+      ],
+      "videoFile": "Cutscene_090.mp4"
+    }
+  ],
+  "106": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "A wax-sealed VIP invite and a private sky-elevator... Renji, this is Mizuno's trap.",
+          "voiceFile": "C106_S01_L1.mp3",
+          "jaText": "蝋封のVIP招待状と専用スカイエレベーター…蓮二さん、これは水野の罠です。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "If I don't go up, he sends enforcers back to your doors.",
+          "voiceFile": "C106_S01_L2.mp3",
+          "jaText": "行かなければ、またお前たちの店の前に連中を送り込んでくる。"
         }
       ],
       "videoFile": "Cutscene_091.mp4"
     },
     {
-      "shot": 5,
+      "shot": 2,
       "lines": [
         {
-          "speaker": "UI BANNER",
-          "text": "BONUS HEADLINER: MIRAI! · REGION 9: AKASAKA!",
-          "voiceFile": ""
-        }
-      ],
-      "videoFile": "Cutscene_091.mp4"
-    }
-  ],
-  "18": [
-    {
-      "shot": 1,
-      "lines": [
+          "speaker": "CHIKA",
+          "text": "The seal is from Club Crescent's private penthouse. Let me come with you.",
+          "voiceFile": "C106_S02_L1.mp3",
+          "jaText": "クレセント最上階の封蝋です。私も同行します。"
+        },
         {
-          "speaker": "NARRATOR",
-          "text": "Akasaka—the doorstep of Ginza, and the circle that framed you five years ago.",
-          "voiceFile": "C18_S01_L1.mp3",
-          "jaText": "銀座の入り口であり、5年前にあなたを囲んでいた場所である赤坂。"
+          "speaker": "RENJI",
+          "text": "No—keep the floor running. I'll be back before last call.",
+          "voiceFile": "C106_S02_L2.mp3",
+          "jaText": "ダメだ—フロアを守れ。ラストまでには戻る。"
         }
       ],
       "videoFile": "Cutscene_092.mp4"
     },
     {
-      "shot": 2,
-      "lines": [],
-      "videoFile": "Cutscene_093.mp4"
-    },
-    {
       "shot": 3,
       "lines": [
         {
-          "speaker": "DAIGO",
-          "text": "I saw Mizuno forge that ledger five years ago, Kurosawa.",
-          "voiceFile": "C18_S03_L1.mp3",
-          "jaText": "ミズノが5年前にその帳簿を偽造するのを見たんだ、クロサワ。"
+          "speaker": "YUZUKI",
+          "text": "Promise you won't let him get inside your head.",
+          "voiceFile": "C106_S03_L1.mp3",
+          "jaText": "絶対に、あいつの言葉に惑わされないでください。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Five years ago I let him break me. Not tonight.",
+          "voiceFile": "C106_S03_L2.mp3",
+          "jaText": "五年前は奴に折られた。だが今夜は違う。"
         }
       ],
-      "videoFile": "Cutscene_094.mp4"
+      "videoFile": "Cutscene_093.mp4"
     },
     {
       "shot": 4,
       "lines": [
         {
-          "speaker": "DAIGO",
-          "text": "These are the exact men whose names were on it. Satisfy Akasaka's elite tonight, and the gate to Ginza opens.",
-          "voiceFile": "C18_S04_L1.mp3",
-          "jaText": "これらがまさに、名簿に名前が載っていた男性たちです。今夜、赤坂のエリートを満足させれば、銀座への扉が開きます。"
+          "speaker": "RENJI (V.O.)",
+          "text": "Forty floors up—straight into the lion's den.",
+          "voiceFile": "C106_S04_L1.mp3",
+          "jaText": "地上40階—虎の穴へ真っ直ぐだ。"
+        }
+      ],
+      "videoFile": "Cutscene_094.mp4"
+    }
+  ],
+  "107": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Wait—the floor buttons just locked out! We're heading straight to the top!",
+          "voiceFile": "C107_S01_L1.mp3",
+          "jaText": "待って—階数ボタンがロックされました！最上階へ直行しています！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Stay calm. He just wants to rattle us before we even step out.",
+          "voiceFile": "C107_S01_L2.mp3",
+          "jaText": "落ち着け。降りる前に俺たちを揺さぶりたいだけだ。"
         }
       ],
       "videoFile": "Cutscene_095.mp4"
     },
     {
-      "shot": 5,
+      "shot": 2,
       "lines": [
         {
+          "speaker": "YUZUKI",
+          "text": "I snuck into the elevator anyway—did you really think I'd let you face him alone?",
+          "voiceFile": "C107_S02_L1.mp3",
+          "jaText": "こっそり乗り込みました—一人で向かわせると思いましたか？"
+        },
+        {
           "speaker": "RENJI",
-          "text": "I didn't cheat them five years ago, and I won't let them down tonight.",
-          "voiceFile": "C18_S05_L1.mp3",
-          "jaText": "5年前、私は彼らを裏切らなかったし、今夜も彼らを失望させません。"
+          "text": "...You're as stubborn as Grandmother Fumiko.",
+          "voiceFile": "C107_S02_L2.mp3",
+          "jaText": "…フミコさんそっくりの頑固さだな。"
         }
       ],
       "videoFile": "Cutscene_096.mp4"
     },
     {
-      "shot": 6,
+      "shot": 3,
       "lines": [
         {
-          "speaker": "DAIGO",
-          "text": "Show them, then.",
-          "voiceFile": "C18_S06_L1.mp3",
-          "jaText": "では、見せてあげてください。"
+          "speaker": "YUZUKI",
+          "text": "Good. Look at the skyline, Renji—five years ago we were pushed out of it.",
+          "voiceFile": "C107_S03_L1.mp3",
+          "jaText": "結構です。夜景を見てください、蓮二さん—五年前、私たちが追い出された街です。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "And tonight we're taking it back.",
+          "voiceFile": "C107_S03_L2.mp3",
+          "jaText": "そして今夜、それを取り戻す。"
         }
       ],
       "videoFile": "Cutscene_097.mp4"
     },
     {
-      "shot": 7,
+      "shot": 4,
       "lines": [
         {
-          "speaker": "UI BANNER",
-          "text": "SEMIFINAL: AKASAKA — OUT-EARN CLUB ORION!",
-          "voiceFile": ""
+          "speaker": "SPEAKER",
+          "text": "Penthouse Floor. Doors opening.",
+          "voiceFile": "C107_S04_L1.mp3",
+          "jaText": "最上階、ペントハウスです。ドアが開きます。"
         }
       ],
-      "videoFile": "Cutscene_097.mp4"
+      "videoFile": "Cutscene_098.mp4"
     }
   ],
-  "19": [
+  "110": [
     {
       "shot": 1,
       "lines": [
         {
-          "speaker": "DAIGO",
-          "text": "Every single VIP signed off on your name.",
-          "voiceFile": "C19_S01_L1.mp3",
-          "jaText": "VIPの皆さんが全員、あなたの名前を挙げていました。"
+          "speaker": "RENJI",
+          "text": "Five years ago, you threw my name out of this building over a ledger you cooked yourself, Mizuno.",
+          "voiceFile": "C110_S01_L1.mp3",
+          "jaText": "五年前、お前が自分で改ざんした帳簿を理由に俺をこのビルから追い出したな、水野。"
+        },
+        {
+          "speaker": "MIZUNO",
+          "text": "And you survived on dishwater in Adachi just to stand on my carpet again?",
+          "voiceFile": "C110_S01_L2.mp3",
+          "jaText": "足立の泥水をすすって生き延びて、また私の絨毯を踏みに来たのか？"
         }
       ],
-      "videoFile": "Cutscene_098.mp4"
+      "videoFile": "Cutscene_099.mp4"
     },
     {
       "shot": 2,
       "lines": [
         {
-          "speaker": "DAIGO",
-          "text": "Mizuno's lie is dead, Renji. Go take back Ginza.",
-          "voiceFile": "C19_S02_L1.mp3",
-          "jaText": "ミズノの嘘はもう終わりだ、レンジ。銀座を取り戻しに行け。"
+          "speaker": "RENJI",
+          "text": "I survived because I never forgot why people walk through a cabaret door.",
+          "voiceFile": "C110_S02_L1.mp3",
+          "jaText": "生き延びたのは、人が夜のお店に何を求めて来るか一度も忘れなかったからだ。"
+        },
+        {
+          "speaker": "MIZUNO",
+          "text": "Sentiment doesn't pay Ginza leases, Renji. Money and fear do.",
+          "voiceFile": "C110_S02_L2.mp3",
+          "jaText": "綺麗事で銀座の家賃は払えんぞ蓮二。金と恐怖だけが全てだ。"
         }
       ],
-      "videoFile": "Cutscene_099.mp4"
+      "videoFile": "Cutscene_100.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
           "speaker": "RENJI",
-          "text": "Wait for me, Mizuno. We're coming home.",
-          "voiceFile": "C19_S03_L1.mp3",
-          "jaText": "待っててね、ミズノ。帰るよ。"
-        }
-      ],
-      "videoFile": "Cutscene_102.mp4"
-    },
-    {
-      "shot": 4,
-      "lines": [
-        {
-          "speaker": "UI BANNER",
-          "text": "FINAL REGION UNLOCKED: GINZA GRAND PRIX!",
-          "voiceFile": ""
-        }
-      ],
-      "videoFile": "Cutscene_102.mp4"
-    }
-  ],
-  "20": [
-    {
-      "shot": 1,
-      "lines": [
-        {
-          "speaker": "NARRATOR",
-          "text": "Ginza. Five years after the fall—the final night begins.",
-          "voiceFile": "C20_S01_L1.mp3",
-          "jaText": "銀座。崩壊から5年後—最後の夜が始まる。"
-        }
-      ],
-      "videoFile": "Cutscene_100.mp4"
-    },
-    {
-      "shot": 2,
-      "lines": [],
-      "videoFile": "Cutscene_103.mp4"
-    },
-    {
-      "shot": 3,
-      "lines": [
+          "text": "Then bring your best floor tonight. All eight of my girls are ready.",
+          "voiceFile": "C110_S03_L1.mp3",
+          "jaText": "なら今夜、最高のフロアを出してこい。うちの8人は全員揃っている。"
+        },
         {
           "speaker": "MIZUNO",
-          "text": "You crawled all the way back from Adachi just to lose under my chandeliers again, Renji?",
-          "voiceFile": "C20_S03_L1.mp3",
-          "jaText": "足立からここまで這って戻ってきたのに、また俺のシャンデリアの下で負けるのか、廉士？"
+          "text": "Beat Club Crescent's ¥580,000 target—or hand me the keys to Club Velvet forever.",
+          "voiceFile": "C110_S03_L2.mp3",
+          "jaText": "クレセントの目標58万円を超えてみせろ—さもなければベルベットの鍵を永遠に渡せ。"
         }
       ],
       "videoFile": "Cutscene_101.mp4"
@@ -1366,60 +1792,365 @@
       "shot": 4,
       "lines": [
         {
-          "speaker": "MIZUNO",
-          "text": "A manager is nothing without his house.",
-          "voiceFile": "C20_S04_L1.mp3",
-          "jaText": "マネージャーは家がなければ何者でもない。"
+          "speaker": "RENJI",
+          "text": "Deal. See you on the floor, Mizuno.",
+          "voiceFile": "C110_S04_L1.mp3",
+          "jaText": "乗った。フロアで決着をつけよう、水野。"
+        }
+      ],
+      "videoFile": "Cutscene_102.mp4"
+    }
+  ],
+  "18": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "RENJI (V.O.)",
+          "text": "Akasaka—the doorstep of Ginza, and the exact circle that framed me five years ago.",
+          "voiceFile": "C18_S01_L1.mp3",
+          "jaText": "赤坂—銀座の玄関口であり、五年前俺を陥れた連中の縄張りだ。"
+        },
+        {
+          "speaker": "SAEKI",
+          "text": "You've got audacity walking into Akasaka, Renji. Do you know how many careers died over that ¥4.8M ledger?",
+          "voiceFile": "C18_S01_L2.mp3",
+          "jaText": "よく赤坂に顔を出せたな蓮二。あの480万円の帳簿で何人の経歴が消えたと思っている。"
+        }
+      ],
+      "videoFile": "Cutscene_103.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Mine died. Mizuno's thrived. I'm not here for your apology, Saeki—I'm here to prove who actually knows this craft.",
+          "voiceFile": "C18_S02_L1.mp3",
+          "jaText": "俺の経歴は死に、水野は肥えた。謝罪は要らん佐伯—誰が本物かを証明しに来ただけだ。"
+        },
+        {
+          "speaker": "SAEKI",
+          "text": "Then survive an Akasaka political summit on your floor without a single misstep.",
+          "voiceFile": "C18_S02_L2.mp3",
+          "jaText": "なら赤坂の政財界の宴を、一つのミスもなく捌ききってみせろ。"
         }
       ],
       "videoFile": "Cutscene_104.mp4"
     },
     {
-      "shot": 5,
+      "shot": 3,
       "lines": [
         {
-          "speaker": "RENJI",
-          "text": "You never understood the business, Mizuno.",
-          "voiceFile": "C20_S05_L1.mp3",
-          "jaText": "お前はビジネスを理解していなかったんだ、ミズノ。"
+          "speaker": "CHIKA",
+          "text": "Every minister and director in the room is testing us.",
+          "voiceFile": "C18_S03_L1.mp3",
+          "jaText": "大臣も役員も全員が私たちを試しています。"
+        },
+        {
+          "speaker": "REIKO",
+          "text": "Let them test. Our service is untouchable.",
+          "voiceFile": "C18_S03_L2.mp3",
+          "jaText": "試させればいいわ。私たちの接客に隙はない。"
         }
       ],
       "videoFile": "Cutscene_105.mp4"
     },
     {
-      "shot": 6,
+      "shot": 4,
       "lines": [
         {
-          "speaker": "RENJI",
-          "text": "The house isn't the chandeliers—it's the cast standing beside me.",
-          "voiceFile": "C20_S06_L1.mp3",
-          "jaText": "家とはシャンデリアのことではなく、私のそばにいるキャストのことです。"
-        }
-      ],
-      "videoFile": "Cutscene_105.mp4"
-    },
-    {
-      "shot": 7,
-      "lines": [
+          "speaker": "YUZUKI",
+          "text": "We've got your back, Renji. All eight of us.",
+          "voiceFile": "C18_S04_L1.mp3",
+          "jaText": "私たちが後ろについています、蓮二さん。8人全員で。"
+        },
         {
           "speaker": "RENJI",
-          "text": "Let's settle this.",
-          "voiceFile": "C20_S07_L1.mp3",
-          "jaText": "決着をつけよう。"
+          "text": "Then let's make Akasaka remember my real name.",
+          "voiceFile": "C18_S04_L2.mp3",
+          "jaText": "なら俺の本名を赤坂に刻み込んでやろう。"
         }
       ],
       "videoFile": "Cutscene_106.mp4"
-    },
+    }
+  ],
+  "19": [
     {
-      "shot": 8,
+      "shot": 1,
       "lines": [
         {
-          "speaker": "UI BANNER",
-          "text": "GRAND PRIX FINAL: GINZA — CLAIM THE CROWN!",
-          "voiceFile": ""
+          "speaker": "SAEKI",
+          "text": "Every single VIP signed off on your name. Even the board members who feared Mizuno.",
+          "voiceFile": "C19_S01_L1.mp3",
+          "jaText": "全VIPがあなたの名前に署名しました。水野を恐れていた役員たちまで。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Keep the audit copy safe, Saeki. Ginza's going to need it.",
+          "voiceFile": "C19_S01_L2.mp3",
+          "jaText": "監査の写しは預かってくれ佐伯。銀座で必要になる。"
         }
       ],
       "videoFile": "Cutscene_107.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "SAEKI",
+          "text": "Mizuno's fortress at Club Crescent is waiting. Don't expect mercy atop the Penthouse.",
+          "voiceFile": "C19_S02_L1.mp3",
+          "jaText": "水野の要塞、クラブ・クレセントが待っている。ペントハウスに情けはないぞ。"
+        },
+        {
+          "speaker": "SAKURA",
+          "text": "We didn't climb ten districts asking for mercy.",
+          "voiceFile": "C19_S02_L2.mp3",
+          "jaText": "情けを乞うために十の街を登ってきたわけじゃないわ。"
+        }
+      ],
+      "videoFile": "Cutscene_108.mp4"
+    },
+    {
+      "shot": 3,
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "One district left, Renji. Five years ago, they threw us out of Ginza in the rain.",
+          "voiceFile": "C19_S03_L1.mp3",
+          "jaText": "あと一つですね、蓮二さん。五年前、雨の銀座から追い出された日から…"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Tomorrow night, we walk back through the front doors together.",
+          "voiceFile": "C19_S03_L2.mp3",
+          "jaText": "明日の夜、全員で正面玄関から堂々と帰るぞ。"
+        }
+      ],
+      "videoFile": "Cutscene_109.mp4"
+    },
+    {
+      "shot": 4,
+      "lines": [
+        {
+          "speaker": "HINATA",
+          "text": "All eight Headliners, full gowns, zero regrets! Let's take the Crown!",
+          "voiceFile": "C19_S04_L1.mp3",
+          "jaText": "看板嬢8人全員、最高ドレスで悔いなし！銀座の王冠を獲りに行こう！"
+        }
+      ],
+      "videoFile": "Cutscene_110.mp4"
+    }
+  ],
+  "108": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "HINATA",
+          "text": "Huh?! The security shutters just closed—and the lights went out!",
+          "voiceFile": "C108_S01_L1.mp3",
+          "jaText": "えっ！？防火シャッターが閉まって—照明まで消えたよ！"
+        },
+        {
+          "speaker": "MIRAI",
+          "text": "Whoa, dramatic much?! Mizuno really loves theatrical blackouts!",
+          "voiceFile": "C108_S01_L2.mp3",
+          "jaText": "うわ、演出過剰すぎ！水野って本当に停電ごっこが好きね！"
+        }
+      ],
+      "videoFile": "Cutscene_111.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "REIKO",
+          "text": "Stay together near the center chandelier. Don't panic.",
+          "voiceFile": "C108_S02_L1.mp3",
+          "jaText": "中央のシャンデリアの下に集まって。慌てないで。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "He's trying to delay our opening rush. Check the backup breakers!",
+          "voiceFile": "C108_S02_L2.mp3",
+          "jaText": "開店の波を潰す気だ。非常用ブレーカーを確認しろ！"
+        }
+      ],
+      "videoFile": "Cutscene_112.mp4"
+    },
+    {
+      "shot": 3,
+      "lines": [
+        {
+          "speaker": "CHIKA",
+          "text": "Backup power's routed—three, two, one!",
+          "voiceFile": "C108_S03_L1.mp3",
+          "jaText": "予備電源を接続します—3、2、1！"
+        },
+        {
+          "speaker": "KOHARU",
+          "text": "Lights are back!! Look—our guests didn't even leave their booths!",
+          "voiceFile": "C108_S03_L2.mp3",
+          "jaText": "電気が戻った！！見て—お客様、誰一人席を立ってないよ！"
+        }
+      ],
+      "videoFile": "Cutscene_113.mp4"
+    },
+    {
+      "shot": 4,
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Let's turn this blackout into the loudest Fever Time Ginza's ever seen.",
+          "voiceFile": "C108_S04_L1.mp3",
+          "jaText": "この停電を銀座史上最高のフィーバータイムに変えてやろう。"
+        }
+      ],
+      "videoFile": "Cutscene_114.mp4"
+    }
+  ],
+  "109": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "SAKURA",
+          "text": "They blocked the entire avenue...! Black sedans bumper-to-bumper.",
+          "voiceFile": "C109_S01_L1.mp3",
+          "jaText": "大通りが完全に封鎖されてます…！黒塗りのセダンがずらりと。"
+        },
+        {
+          "speaker": "MIRAI",
+          "text": "Are you kidding me?! Our VIPs are stuck two blocks down!",
+          "voiceFile": "C109_S01_L2.mp3",
+          "jaText": "嘘でしょ！？うちのVIPが2ブロック手前で足止めされてる！"
+        }
+      ],
+      "videoFile": "Cutscene_115.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "RENJI",
+          "text": "Call the backstreet partners—Taro's boys in Kita-Senju owe us a favor.",
+          "voiceFile": "C109_S02_L1.mp3",
+          "jaText": "下町の仲間を呼べ—北千住の太郎たちに借りがあるはずだ。"
+        },
+        {
+          "speaker": "TARO (PHONE)",
+          "text": "Already on it, Ginza! Escorting your VIPs through the service alley now!",
+          "voiceFile": "C109_S02_L2.mp3",
+          "jaText": "とっくに動いてるぜ銀座！裏通りからVIPを案内中だ！"
+        }
+      ],
+      "videoFile": "Cutscene_116.mp4"
+    },
+    {
+      "shot": 3,
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Even Taro came through for us...!",
+          "voiceFile": "C109_S03_L1.mp3",
+          "jaText": "太郎さんまで駆けつけてくれたなんて…！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "That's the difference between loyalty and fear, Mizuno. Let's roll!",
+          "voiceFile": "C109_S03_L2.mp3",
+          "jaText": "これが恐怖と信頼の差だ、水野。いくぞ！"
+        }
+      ],
+      "videoFile": "Cutscene_117.mp4"
+    },
+    {
+      "shot": 4,
+      "lines": [
+        {
+          "speaker": "SAKURA",
+          "text": "VIPs are arriving at the side door—showtime!",
+          "voiceFile": "C109_S04_L1.mp3",
+          "jaText": "VIPが通用口から到着しました—ショータイムよ！"
+        }
+      ],
+      "videoFile": "Cutscene_118.mp4"
+    }
+  ],
+  "20": [
+    {
+      "shot": 1,
+      "lines": [
+        {
+          "speaker": "RENJI (V.O.)",
+          "text": "Ginza. Five years after the fall—the Grand Prix Final begins tonight.",
+          "voiceFile": "C20_S01_L1.mp3",
+          "jaText": "銀座。追放から五年—今夜、グランプリ決勝の幕が上がる。"
+        },
+        {
+          "speaker": "MIZUNO",
+          "text": "You actually made it to the Penthouse, Renji. With a stray Kyoto waitress and seven misfits.",
+          "voiceFile": "C20_S01_L2.mp3",
+          "jaText": "本当にペントハウスまで這い上がってきたか蓮二。京都出のウェイトレスと7人のはみ出し者を連れて。"
+        }
+      ],
+      "videoFile": "Cutscene_119.mp4"
+    },
+    {
+      "shot": 2,
+      "lines": [
+        {
+          "speaker": "YUZUKI",
+          "text": "Those 'misfits' beat every single club in your Syndicate across nine districts, Mizuno.",
+          "voiceFile": "C20_S02_L1.mp3",
+          "jaText": "その『はみ出し者』たちが、9つの街であなたの組織をすべて打ち負かしたんです、水野さん。"
+        },
+        {
+          "speaker": "MIRAI",
+          "text": "And look at the scoreboard—our VIP reservations already doubled yours.",
+          "voiceFile": "C20_S02_L2.mp3",
+          "jaText": "それに予約表を見てよ—うちのVIP予約はあんたの店の倍入ってるわ。"
+        }
+      ],
+      "videoFile": "Cutscene_120.mp4"
+    },
+    {
+      "shot": 3,
+      "lines": [
+        {
+          "speaker": "MIZUNO",
+          "text": "Reservations aren't victory. Beat Club Crescent's ¥580,000 target on a live floor—or vanish from Tokyo forever.",
+          "voiceFile": "C20_S03_L1.mp3",
+          "jaText": "予約など勝利ではない。本番のフロアで58万円の目標を超えてみろ—できねば東京から永遠に消えろ。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "All eight of you—remember why we started in Kita-Senju. Make every guest forget what time it is.",
+          "voiceFile": "C20_S03_L2.mp3",
+          "jaText": "8人とも—北千住で始めた日を思い出せ。すべての客に時間を忘れさせろ。"
+        }
+      ],
+      "videoFile": "Cutscene_121.mp4"
+    },
+    {
+      "shot": 4,
+      "lines": [
+        {
+          "speaker": "ALL HEADLINERS",
+          "text": "YES, MANAGER!!",
+          "voiceFile": "C20_S04_L1.mp3",
+          "jaText": "はい、店長！！"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Doors open. Let's take back Ginza!",
+          "voiceFile": "C20_S04_L2.mp3",
+          "jaText": "開店だ。銀座を取り戻すぞ！"
+        }
+      ],
+      "videoFile": "Cutscene_122.mp4"
     }
   ],
   "21": [
@@ -1427,530 +2158,73 @@
       "shot": 1,
       "lines": [
         {
-          "speaker": "HUD",
-          "text": "GINZA GRAND PRIX CHAMPION — NEW TOKYO RECORD!",
-          "voiceFile": ""
+          "speaker": "ANNOUNCER",
+          "text": "GINZA GRAND PRIX CHAMPION—NEW TOKYO RECORD!! CLUB VELVET CLAIMS THE CROWN!",
+          "voiceFile": "C21_S01_L1.mp3",
+          "jaText": "銀座グランプリ優勝—東京新記録達成！！クラブ・ベルベットが王座を獲得！"
+        },
+        {
+          "speaker": "KOHARU",
+          "text": "We did it!! We actually beat Club Crescent!!",
+          "voiceFile": "C21_S01_L2.mp3",
+          "jaText": "やりました！！本当にクラブ・クレセントに勝ったんです！！"
         }
       ],
-      "videoFile": "Cutscene_108.mp4"
+      "videoFile": "Cutscene_123.mp4"
     },
     {
       "shot": 2,
       "lines": [
         {
           "speaker": "MIZUNO",
-          "text": "Impossible... even my own Ginza regulars bowed to you...",
+          "text": "...Impossible. You beat my floor without a single rigged tab.",
           "voiceFile": "C21_S02_L1.mp3",
-          "jaText": "ありえない…私の銀座の常連客さえもあなたに頭を下げた…"
+          "jaText": "…馬鹿な。不正一つなしで私のフロアを破っただと。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "And here's the Akasaka audit, Mizuno. My name is clean. Tokyo knows the truth.",
+          "voiceFile": "C21_S02_L2.mp3",
+          "jaText": "これが赤坂の監査資料だ、水野。俺の汚名は晴れた。東京中が真実を知る。"
         }
       ],
-      "videoFile": "Cutscene_109.mp4"
+      "videoFile": "Cutscene_124.mp4"
     },
     {
       "shot": 3,
       "lines": [
         {
           "speaker": "YUZUKI",
-          "text": "We did it, Manager. From six cracked booths in Kita-Senju to the top of Ginza.",
+          "text": "Look outside, Manager... the sun's coming up over Ginza.",
           "voiceFile": "C21_S03_L1.mp3",
-          "jaText": "やったね、店長。北千住のボロボロのブース6台から、銀座のトップまで。"
+          "jaText": "外を見てください、店長…銀座に朝日が昇ってきます。"
+        },
+        {
+          "speaker": "RENJI",
+          "text": "Five years in the dark. Thank you for waiting for me, Yuzuki.",
+          "voiceFile": "C21_S03_L2.mp3",
+          "jaText": "暗い五年間だった。待っていてくれてありがとう、柚月。"
         }
       ],
-      "videoFile": "Cutscene_110.mp4"
+      "videoFile": "Cutscene_125.mp4"
     },
     {
       "shot": 4,
       "lines": [
         {
-          "speaker": "RENJI",
-          "text": "No—we're just getting started. Raise a glass, everyone.",
+          "speaker": "SAKURA",
+          "text": "Raise your glasses, everyone! To Renji—and to Club Velvet, King of Tokyo!",
           "voiceFile": "C21_S04_L1.mp3",
-          "jaText": "いいえ、まだ始まったばかりです。みなさん、乾杯しましょう。"
-        }
-      ],
-      "videoFile": "Cutscene_111.mp4"
-    },
-    {
-      "shot": 5,
-      "lines": [
+          "jaText": "みんなグラスを上げて！蓮二と—東京の王者クラブ・ベルベットに！"
+        },
         {
           "speaker": "ALL",
-          "text": "Tonight belongs to us!",
-          "voiceFile": "C21_S05_L1.mp3",
-          "jaText": "今夜は私たちの夜！"
+          "text": "KANPAI!!",
+          "voiceFile": "C21_S04_L2.mp3",
+          "jaText": "乾杯！！"
         }
       ],
-      "videoFile": "Cutscene_112.mp4"
-    },
-    {
-      "shot": 6,
-      "lines": [
-        {
-          "speaker": "TITLE CARD",
-          "text": "KING OF CABARET — TOKYO CONQUERED!",
-          "voiceFile": "C21_S06_L1.mp3",
-          "jaText": "キャバレーの王 — 東京を征服！"
-        }
-      ],
-      "videoFile": "Cutscene_113.mp4"
-    }
-  ],
-  "101": [
-    {
-      "shot": 1,
-      "videoFile": "Cutscene_114.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "Phew... we actually survived opening night, Manager! Six booths felt like a battlefield, didn't it?",
-          "voiceFile": "C101_S01_L1.wav",
-          "jaText": "ふう…なんとか初日の営業を乗り切れたね、店長！六卓でも戦場みたいだったね。"
-        }
-      ]
-    },
-    {
-      "shot": 2,
-      "videoFile": "Cutscene_115.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "Now the real climb begins. Every ward in Tokyo is ruled by a Cabaret League—build Fans each shift, partner with local shops in Tokyo Regions, and climb from Rank #6 to Rank #2.",
-          "voiceFile": "C101_S02_L1.wav",
-          "jaText": "ここからが本番よ。東京の各エリアはリーグ制で、ファンを増やして地元のお店と提携すれば、6位から2位まで駆け上がれるの。"
-        },
-        {
-          "speaker": "YUZUKI",
-          "text": "Kabukicho Backstreet is run by Taro of Club Ember—a loud, hot-blooded street boss who keeps his floor packed with cheap drinks and rowdy regulars.",
-          "voiceFile": "C101_S02_L2.wav",
-          "jaText": "歌舞伎町裏通りを仕切るのは「クラブ・エンバー」のタロウ。安い酒と騒がしい常連でフロアを回す、血の気の多いストリートボスよ。"
-        }
-      ]
-    },
-    {
-      "shot": 3,
-      "videoFile": "Cutscene_116.mp4",
-      "lines": [
-        {
-          "speaker": "TARO",
-          "text": "Haha—THIS cramped six-booth closet is the big comeback? A washed-up Ginza manager and one hostess are never going to make it on my street. Pack it up before Friday.",
-          "voiceFile": "C101_S03_L1.wav",
-          "jaText": "ははっ、この狭い六卓の店が再起の舞台か？落ちぶれた銀座の店長とホステス一人じゃ、俺の街じゃ絶対通用しねえよ。金曜までに畳みな。"
-        }
-      ]
-    },
-    {
-      "shot": 4,
-      "videoFile": "Cutscene_117.mp4",
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Let him talk. We'll earn every regular's trust, build our fans, and challenge his dominance head-on.",
-          "voiceFile": "C101_S04_L1.wav",
-          "jaText": "言わせておけ。俺たちは客の信頼を勝ち取り、ファンを増やして、正面から奴の支配に挑むぞ。"
-        },
-        {
-          "speaker": "YUZUKI",
-          "text": "Right! 580 Fans puts us at Rank #2—then we take Club Ember down!",
-          "voiceFile": "C101_S04_L2.wav",
-          "jaText": "はいっ！ファン580人で2位になって、クラブ・エンバーを叩き潰しましょう！"
-        }
-      ]
-    }
-  ],
-  "102": [
-    {
-      "shot": 1,
-      "videoFile": "Cutscene_118.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "Whoa—watch out, Manager! That neon promo van almost clipped the curb!",
-          "voiceFile": "C102_S01_L1.wav",
-          "jaText": "うわっ、危ない店長！派手な宣伝カーがいきなり歩道の前に割り込んできたわ！"
-        }
-      ]
-    },
-    {
-      "shot": 2,
-      "videoFile": "Cutscene_119.mp4",
-      "lines": [
-        {
-          "speaker": "KENJI",
-          "text": "Relax, rookie—just wanted to say hi in person. I heard about what you did to Taro back in Kabukicho. Cute upset, but you won't get me like that.",
-          "voiceFile": "C102_S02_L1.wav",
-          "jaText": "落ち着けよルーキー、直接挨拶しに来ただけだ。歌舞伎町でタロウを倒したらしいな。見事な番狂わせだが、俺には通用しねえぞ。"
-        },
-        {
-          "speaker": "KENJI",
-          "text": "Ikebukuro belongs to Club Neon. My idol-pop girls keep young spenders cheering nonstop—and if a guest waits five seconds, they walk straight back to my door. Hit 950 Fans if you dare.",
-          "voiceFile": "C102_S02_L2.wav",
-          "jaText": "池袋は「クラブ・ネオン」の庭だ。アイドル路線のキャストが若者たちを熱狂させてる。五秒待たせたら客は即うちの店に帰るぞ。やれるなら950ファンまで上がってこい。"
-        }
-      ]
-    },
-    {
-      "shot": 3,
-      "videoFile": "Cutscene_120.mp4",
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Loud speakers get people through the door. Real hospitality keeps them in the booth. Let's go earn Ikebukuro's fans.",
-          "voiceFile": "C102_S03_L1.wav",
-          "jaText": "派手な音響で客は呼べても、席に留めるのは本物のおもてなしだ。池袋のファンを奪いに行こう。"
-        }
-      ]
-    }
-  ],
-  "103": [
-    {
-      "shot": 1,
-      "videoFile": "Cutscene_121.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "Manager... those guys in black suits just boxed us in right in the middle of Shibuya Scramble!",
-          "voiceFile": "C103_S01_L1.wav",
-          "jaText": "店長…黒服の連中にスクランブル交差点のど真ん中で囲まれちゃった！"
-        }
-      ]
-    },
-    {
-      "shot": 2,
-      "videoFile": "Cutscene_122.mp4",
-      "lines": [
-        {
-          "speaker": "KUROKI",
-          "text": "Stay right there, Kurosawa. I heard you knocked off Taro and Kenji—don't flatter yourself, those two were soft.",
-          "voiceFile": "C103_S02_L1.wav",
-          "jaText": "動くなよ、黒沢。タロウとケンジを潰したそうだが、調子に乗るな。あいつらが甘かっただけだ。"
-        },
-        {
-          "speaker": "KUROKI",
-          "text": "Shibuya Center-Gai moves at double speed. Club Crimson crushes slow floors with back-to-back peak-hour rushes and sky-high glamour standards. Reach 1,350 Fans and see if your floor survives.",
-          "voiceFile": "C103_S02_L2.wav",
-          "jaText": "渋谷センター街は倍速で回る街だ。「クラブ・クリムゾン」は容赦ない連続ラッシュと最高の華やかさで遅い店を踏み潰す。1350ファンまで生き残れるかな？"
-        }
-      ]
-    },
-    {
-      "shot": 3,
-      "videoFile": "Cutscene_123.mp4",
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Keep our lineup rested and our signals sharp—Shibuya's rush won't break us.",
-          "voiceFile": "C103_S03_L1.wav",
-          "jaText": "キャストの体調とサインのキレを保て。渋谷のラッシュなんかにうちのフロアは負けない。"
-        }
-      ]
-    }
-  ],
-  "104": [
-    {
-      "shot": 1,
-      "videoFile": "Cutscene_124.mp4",
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Careful, Yuzuki—someone's waiting at the end of the alley under the tracks.",
-          "voiceFile": "C104_S01_L1.wav",
-          "jaText": "気をつけろ優月、ガード下の路地の出口に誰か待ってるぞ。"
-        }
-      ]
-    },
-    {
-      "shot": 2,
-      "videoFile": "Cutscene_125.mp4",
-      "lines": [
-        {
-          "speaker": "HARUTO",
-          "text": "Good evening, Kurosawa. I heard you outlasted Kuroki's rush in Shibuya—impressive for a street brawl, but you won't beat Club Sapphire like that.",
-          "voiceFile": "C104_S02_L1.wav",
-          "jaText": "こんばんは、黒沢さん。渋谷で黒木のラッシュを凌いだそうですね。路上喧嘩としては見事ですが、「クラブ・サファイア」には通用しませんよ。"
-        },
-        {
-          "speaker": "HARUTO",
-          "text": "Shinbashi's executives drink late and demand relentless poise. My cast drains rival floors dry—when your girls run out of stamina at 1,780 Fans, I'll be waiting.",
-          "voiceFile": "C104_S02_L2.wav",
-          "jaText": "新橋の重役たちは夜遅くまで飲み、完璧な気品を要求します。1780ファンであなたのキャストが力尽きるのを、ここで待っていますよ。"
-        }
-      ]
-    },
-    {
-      "shot": 3,
-      "videoFile": "Cutscene_126.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "Then we'll rotate our bench smartly and beat him at his own endurance game.",
-          "voiceFile": "C104_S03_L1.wav",
-          "jaText": "ならベンチと交代を上手く回して、持久戦でもあの人に勝ってみせます！"
-        }
-      ]
-    }
-  ],
-  "105": [
-    {
-      "shot": 1,
-      "videoFile": "Cutscene_127.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "Manager!! Let him go—!",
-          "voiceFile": "C105_S01_L1.wav",
-          "jaText": "店長っ！！離してよっ—！"
-        }
-      ]
-    },
-    {
-      "shot": 2,
-      "videoFile": "Cutscene_128.mp4",
-      "lines": [
-        {
-          "speaker": "KANZAKI",
-          "text": "Relax, Kurosawa—just wanted a private word with the guy who humbled Haruto. You won't get Club Sovereign like that.",
-          "voiceFile": "C105_S02_L1.wav",
-          "jaText": "落ち着けよ黒沢。ハルトを黙らせた男と、ちょっと車内で話したかっただけだ。「クラブ・ソブリン」はそう簡単には落ちねえぞ。"
-        },
-        {
-          "speaker": "KANZAKI",
-          "text": "Ueno is the Gold-tier gate. My floor moves twenty tables of big-spending merchants without blinking. Climb to 2,200 Fans—if your wallet doesn't bleed out first.",
-          "voiceFile": "C105_S02_L2.wav",
-          "jaText": "上野はゴールド帯の関門だ。うちのフロアは羽振りのいい商人二十卓を瞬きひとつせず捌く。破産する前に2200ファンまで上がってこい。"
-        }
-      ]
-    },
-    {
-      "shot": 3,
-      "videoFile": "Cutscene_129.mp4",
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Save the intimidation for amateurs, Kanzaki. We'll see you at Rank #2.",
-          "voiceFile": "C105_S03_L1.wav",
-          "jaText": "脅しは素人に使え、神崎。2位でまた会おう。"
-        }
-      ]
-    }
-  ],
-  "106": [
-    {
-      "shot": 1,
-      "videoFile": "Cutscene_130.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "A wax-sealed VIP invite and a private sky-elevator... Roppongi plays in a whole different league.",
-          "voiceFile": "C106_S01_L1.wav",
-          "jaText": "封蝋付きのVIP招待状に専用の展望エレベーター…六本木は格が違いますね。"
-        }
-      ]
-    },
-    {
-      "shot": 2,
-      "videoFile": "Cutscene_131.mp4",
-      "lines": [
-        {
-          "speaker": "REN",
-          "text": "I heard Kanzaki tried to scare you in a backseat—how provincial. Welcome to Roppongi, Kurosawa. You won't get Club Mirage with backstreet tricks.",
-          "voiceFile": "C106_S02_L1.wav",
-          "jaText": "神崎が車の後部座席で脅したそうだが、田舎臭いな。六本木へようこそ、黒沢。「クラブ・ミラージュ」に裏通りの小細工は通用しないよ。"
-        },
-        {
-          "speaker": "REN",
-          "text": "Roppongi's VIPs only pour for true stars and top-shelf cellars. Reach 2,700 Fans—if your cast can even stand in this spotlight.",
-          "voiceFile": "C106_S02_L2.wav",
-          "jaText": "六本木のVIPは本物のスターと最高級ボトルにしか金を出さない。このスポットライトに立てるなら、2700ファンまで来てみな。"
-        }
-      ]
-    },
-    {
-      "shot": 3,
-      "videoFile": "Cutscene_132.mp4",
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Our Headliners were built for this spotlight.",
-          "voiceFile": "C106_S03_L1.wav",
-          "jaText": "うちのヘッドライナーたちは、この舞台のために磨かれてきたんだ。"
-        }
-      ]
-    }
-  ],
-  "107": [
-    {
-      "shot": 1,
-      "videoFile": "Cutscene_133.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "Wait—the floor buttons just locked out! We're heading straight to the top suite!",
-          "voiceFile": "C107_S01_L1.wav",
-          "jaText": "えっ、階数ボタンがロックされた！？最上階の特別室に直行してる！"
-        }
-      ]
-    },
-    {
-      "shot": 2,
-      "videoFile": "Cutscene_134.mp4",
-      "lines": [
-        {
-          "speaker": "SAEKI",
-          "text": "Excuse the override. I heard you beat Ren at his own game in Roppongi—do not mistake flash for authority. You won't touch Club Imperial like that.",
-          "voiceFile": "C107_S02_L1.wav",
-          "jaText": "直通操作を許したまえ。六本木でレンを破ったそうだが、華やかさと格を取り違えるな。「クラブ・インペリアル」には指一本触れさせん。"
-        },
-        {
-          "speaker": "SAEKI",
-          "text": "Akasaka's politicians and CEOs tolerate zero mistakes. Build 3,200 Fans and prove you belong in Platinum.",
-          "voiceFile": "C107_S02_L2.wav",
-          "jaText": "赤坂の政財界の重鎮たちは一切のミスを許さん。3200ファンを集め、プラチナに相応しい格を示してみせろ。"
-        }
-      ]
-    },
-    {
-      "shot": 3,
-      "videoFile": "Cutscene_135.mp4",
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Eight booths, zero compromises. We'll see you at the top.",
-          "voiceFile": "C107_S03_L1.wav",
-          "jaText": "八卓すべて妥協なしだ。頂上で決着をつけよう。"
-        }
-      ]
-    }
-  ],
-  "108": [
-    {
-      "shot": 1,
-      "videoFile": "Cutscene_136.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "Huh?! The security shutters just closed—and the lights went out!",
-          "voiceFile": "C108_S01_L1.wav",
-          "jaText": "えっ！？店のシャッターが急に閉まって、照明まで落ちた！"
-        }
-      ]
-    },
-    {
-      "shot": 2,
-      "videoFile": "Cutscene_137.mp4",
-      "lines": [
-        {
-          "speaker": "RYOTA",
-          "text": "Forgive the dramatics—I bought out the boutique for ten minutes. Even Saeki fell? Interesting, but brute hustle won't get you past Club Eclipse.",
-          "voiceFile": "C108_S02_L1.wav",
-          "jaText": "驚かせてすまないね、十分間だけこのブティックを貸し切ったのさ。佐伯まで倒したか…だが泥臭い根性だけでは「クラブ・エクリプス」は超えられないよ。"
-        },
-        {
-          "speaker": "RYOTA",
-          "text": "Aoyama craves effortless grace and styling perfection. Bring 3,750 Fans—and let's see if your girls actually have taste.",
-          "voiceFile": "C108_S02_L2.wav",
-          "jaText": "青山が求めるのは洗練された美とスタイリングの極み。3750ファンを連れて、君の娘たちのセンスを見せてもらおうか。"
-        }
-      ]
-    },
-    {
-      "shot": 3,
-      "videoFile": "Cutscene_138.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "One district left before Ginza. Let's show him real class!",
-          "voiceFile": "C108_S03_L1.wav",
-          "jaText": "銀座まであと一エリア。本物の品格を見せてやりましょう！"
-        }
-      ]
-    }
-  ],
-  "109": [
-    {
-      "shot": 1,
-      "videoFile": "Cutscene_139.mp4",
-      "lines": [
-        {
-          "speaker": "YUZUKI",
-          "text": "They blocked the entire avenue...!",
-          "voiceFile": "C109_S01_L1.wav",
-          "jaText": "大通りを完全に封鎖した…っ！"
-        }
-      ]
-    },
-    {
-      "shot": 2,
-      "videoFile": "Cutscene_140.mp4",
-      "lines": [
-        {
-          "speaker": "DAIGO",
-          "text": "I heard about every ward you tore through to get back to Ginza. End of the line—you won't break Club Orion like that.",
-          "voiceFile": "C109_S02_L1.wav",
-          "jaText": "銀座に戻るために各エリアを薙ぎ倒してきたそうだな。だがここまでだ、「クラブ・オリオン」はその程度じゃ崩せん。"
-        },
-        {
-          "speaker": "DAIGO",
-          "text": "I'm the gatekeeper to the Penthouse. Hit 4,350 Fans if you think your floor can handle real Ginza Diamond pressure.",
-          "voiceFile": "C109_S02_L2.wav",
-          "jaText": "俺はペントハウスへの門番だ。本物の銀座ダイヤの重圧に耐えられると思うなら、4350ファンで挑んでこい。"
-        }
-      ]
-    },
-    {
-      "shot": 3,
-      "videoFile": "Cutscene_141.mp4",
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Five years I waited for this street, Daigo. Step aside.",
-          "voiceFile": "C109_S03_L1.wav",
-          "jaText": "この通りに戻る日を五年間待ち続けたんだ、ダイゴ。そこをどけ。"
-        }
-      ]
-    }
-  ],
-  "110": [
-    {
-      "shot": 1,
-      "videoFile": "Cutscene_142.mp4",
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "Five years ago, you threw my name out of this building, Mizuno.",
-          "voiceFile": "C110_S01_L1.wav",
-          "jaText": "五年前、あんたはこのビルから俺の名を抹消したな、水野。"
-        }
-      ]
-    },
-    {
-      "shot": 2,
-      "videoFile": "Cutscene_143.mp4",
-      "lines": [
-        {
-          "speaker": "MIZUNO",
-          "text": "Welcome up, Renji. I heard you dismantled Daigo and every ward beneath him. I'll admit—you lasted longer than five years ago.",
-          "voiceFile": "C110_S02_L1.wav",
-          "jaText": "ようこそ、蓮司。ダイゴと配下のエリアをすべて崩したそうだな。五年前よりはずっと長く生き残ったことは認めよう。"
-        },
-        {
-          "speaker": "MIZUNO",
-          "text": "But Club Crescent is untouchable. Gather 5,000 Fans and step up to the Penthouse Final—if you want your name back.",
-          "voiceFile": "C110_S02_L2.wav",
-          "jaText": "だが「クラブ・クレセント」は不可侵の領域だ。名を取り戻したければ、5000ファンを集めて最終決戦の場へ上がってこい。"
-        }
-      ]
-    },
-    {
-      "shot": 3,
-      "videoFile": "Cutscene_144.mp4",
-      "lines": [
-        {
-          "speaker": "RENJI",
-          "text": "No shortcuts, no rigged tabs. Tonight, Ginza's Crown comes home.",
-          "voiceFile": "C110_S03_L1.wav",
-          "jaText": "裏工作も近道もなしだ。今夜、銀座の王冠を俺たちの手に取り戻す。"
-        }
-      ]
+      "videoFile": "Cutscene_126.mp4"
     }
   ]
 }

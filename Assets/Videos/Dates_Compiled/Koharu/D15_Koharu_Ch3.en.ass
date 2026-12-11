@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:10.03,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Guess what?! Rio got cleared for live\Nchoreography next month, and I finally bought my mom a\Nfront-row ticket — and told her to quit her second\Nshift!
+Dialogue: 0,0:00:10.38,0:00:14.10,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Now that's a headline worth celebrating. How\Ndid your mom take the news?
+Dialogue: 0,0:00:14.95,0:00:23.25,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: She cried on the train platform and asked if I\Nwas eating enough! For the first time in two years,\Nneither of us owes anyone a single yen.
+Dialogue: 0,0:00:24.10,0:00:33.91,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: When Rio and I were fourteen, we used to press\Nour noses against the Saikyo Line window just to stare\Nat these billboards. We swore we'd wave at our own\Nfaces up there someday.
+Dialogue: 0,0:00:34.76,0:00:42.67,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: That predatory scout came back tonight — and I\Nhanded his card right back to him. Told him my stage\Nis already booked.
+Dialogue: 0,0:00:43.02,0:00:48.57,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Good call. You don't owe sharks anything when\Nyou built this climb yourself.
+Dialogue: 0,0:00:49.42,0:00:55.41,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: My mom and Rio both asked me the same question\N— when do they get to meet the manager who saved me?
+Dialogue: 0,0:00:57.42,0:01:08.50,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: I still stash battered flat sneakers in my\Nclub locker for the walk home. After Kanzaki's place,\NI promised myself I'd never limp down the street for\Nanyone's ego again.
+Dialogue: 0,0:01:09.35,0:01:16.97,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: The next clubs we're fighting aren't basement\Nidols or overworked Ikebukuro hosts — they're Tokyo's\Ntop-tier lounges in Shibuya and Ginza.
+Dialogue: 0,0:01:17.82,0:01:24.22,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Manager... when Shibuya and Ginza come\Ncalling, can an underground idol really keep up?
+Dialogue: 0,0:01:25.82,0:01:36.08,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Once a month I still check our old unit's dead\Nfan board — not because I miss the debt, just to\Nremember the six fans who wished us well when everyone\Nelse vanished.
+Dialogue: 0,0:01:36.43,0:01:42.38,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Loyalty like that is rare in this city. Those\Nsix fans are about to see why they bet on you.
+Dialogue: 0,0:01:43.23,0:01:51.19,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Ginza VIPs have seen a hundred rehearsed\Nspeeches. They've never met anyone with your heart.
+Dialogue: 0,0:01:51.54,0:01:56.88,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Then I'm bringing my best chorus — and my real\Nself — right to their doorstep!
+Dialogue: 0,0:01:57.73,0:02:05.92,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Hey, Manager — when Rio and I finally book a\Nreal venue, you're sitting center front row, no\Nexcuses. Deal?
+Dialogue: 0,0:02:06.27,0:02:10.17,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Deal. Just save me a ticket before they sell\Nout.
+Dialogue: 0,0:02:11.02,0:02:15.60,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: One final cue before we head down to Club\NVelvet, Manager!

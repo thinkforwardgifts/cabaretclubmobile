@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:10.17,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Look at the darting along that waist. My dad\Nused to make me pin hems until midnight in Sendai — I\Nhated it at fifteen, and now I miss the smell of steam\Nirons.
+Dialogue: 0,0:00:10.52,0:00:14.58,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: That explains why you notice a crooked cuff\Nfrom across the lounge.
+Dialogue: 0,0:00:15.43,0:00:26.83,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: When those doctored photos leaked, the mentor\Nwho discovered me told the press she 'couldn't vouch\Nfor my character.' Nobody in fashion even called to\Nask if it was true.
+Dialogue: 0,0:00:27.18,0:00:33.11,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Cowards always believe the loudest rumor. They\Nnever deserved your name on their stage.
+Dialogue: 0,0:00:33.96,0:00:42.37,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Dad taught me to read fabric grain with my\Neyes closed. That's how I can spot a cheap suit or a\Nfake watch from across the lounge.
+Dialogue: 0,0:00:42.72,0:00:45.97,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Remind me never to bluff you on anything\Ntailored.
+Dialogue: 0,0:00:46.82,0:00:52.17,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Every time I put on couture, I remember how\Nfast those fashion editors dropped my name.
+Dialogue: 0,0:00:54.82,0:00:59.27,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Then stop looking at the stitching like a\Ncritic and tell me what you actually see in that\Nwindow.
+Dialogue: 0,0:01:02.82,0:01:11.94,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: My old agent called the club's landline this\Nafternoon. He threatened to spread those fake tabloids\Nto our new Ginza regulars if I don't settle quietly.
+Dialogue: 0,0:01:12.29,0:01:17.99,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Let him try calling me next time. Blackmailers\Nhate managers who keep receipts.
+Dialogue: 0,0:01:18.84,0:01:27.24,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: I still turn my phone face-down before every\Nshift. Even knowing those headlines were lies, seeing\Nmy name beside them still twists my stomach.
+Dialogue: 0,0:01:27.59,0:01:33.44,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Leave it face-down, Sakura. Tonight the only\Nreputation that matters is the one in front of us.
+Dialogue: 0,0:01:34.29,0:01:39.11,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: You really don't flinch when someone threatens\Nyour club's reputation, do you?
+Dialogue: 0,0:01:42.29,0:01:47.40,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: That midnight-navy cut was made for your frame.\NNobody in Ginza will look anywhere else.
+Dialogue: 0,0:01:47.75,0:01:52.88,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: For once, I'm choosing what I wear for myself\N— not for some sponsor's camera.
+Dialogue: 0,0:01:53.73,0:02:01.64,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Backstage before a show, I fixed a rookie\Nmodel's broken zipper five minutes before cue. She's\Nthe only one from that agency who still texts me.
+Dialogue: 0,0:02:01.99,0:02:06.09,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Real loyalty shows up when there's nothing left\Nto gain.
+Dialogue: 0,0:02:06.94,0:02:14.48,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Never thought I'd enjoy window-shopping with a\Nman who isn't trying to buy my silence or my contract.
+Dialogue: 0,0:02:14.83,0:02:19.38,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Only thing I'm buying tonight is your next\Nespresso — if you want one.
+Dialogue: 0,0:02:20.23,0:02:25.73,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Thank you for walking with me, Renji. Now\Nlet's go give them a show.

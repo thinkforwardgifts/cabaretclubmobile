@@ -1353,6 +1353,8 @@ namespace CabaretClub.Core
                 hostessWorkSeconds.TryGetValue(h.id, out float workedSecs);
                 if (workedSecs > 0f || sales > 0) h.AddTimeWorkedExperience(workedSecs, sales);
                 h.ApplyXpAndCheckLevelUps();
+                if (h.level > prevLv)
+                    CabaretClub.Audio.ClubAudioEvents.Instance?.PlayHostessLevelUpFanfare();
                 if (progression != null && h.IsHeadliner)
                 {
                     if (prevLv < 10 && h.level >= 10)

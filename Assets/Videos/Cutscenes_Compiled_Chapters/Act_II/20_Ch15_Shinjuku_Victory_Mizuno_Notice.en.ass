@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:04.68,Default,,0,0,0,,{\c&H80D8FF&}AIDE{\c&HFFFFFF&}: Sir... Club Velvet just cleared Shinjuku with\Nzero walkouts.
+Dialogue: 0,0:00:05.03,0:00:09.98,Default,,0,0,0,,{\c&H80D8FF&}MIZUNO{\c&HFFFFFF&}: He's coming for Ginza. Five years dishwashing\Nin Adachi didn't break his spine after all.
+Dialogue: 0,0:00:10.83,0:00:13.62,Default,,0,0,0,,{\c&H80D8FF&}AIDE{\c&HFFFFFF&}: Should we send enforcers to shut down his\NRoppongi supply?
+Dialogue: 0,0:00:13.97,0:00:18.66,Default,,0,0,0,,{\c&H80D8FF&}MIZUNO{\c&HFFFFFF&}: Do it. Let him climb into Roppongi — it'll\Nhurt more when his cellar runs dry.
+Dialogue: 0,0:00:19.51,0:00:24.72,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: We took Shinjuku, Renji! Only Roppongi and\NAkasaka left before Ginza!
+Dialogue: 0,0:00:25.07,0:00:30.32,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Stay sharp. Mizuno won't ignore us after\Ntonight — the real sabotage starts tomorrow.
+Dialogue: 0,0:00:31.17,0:00:38.08,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Good thing Roppongi has a stylist who loves a\Ngood fight. See you at midnight, Boss!

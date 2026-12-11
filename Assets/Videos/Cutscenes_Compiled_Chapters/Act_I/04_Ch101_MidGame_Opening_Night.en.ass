@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:05.91,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Phew... we actually survived opening night,\NManager! Six tables and zero walkouts!
+Dialogue: 0,0:00:06.26,0:00:10.34,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Only night one — and look how fast the regulars\Nwarmed up to you.
+Dialogue: 0,0:00:11.19,0:00:15.14,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Wait, don't look now — somebody's idling a\Nblack van outside the front glass!
+Dialogue: 0,0:00:15.49,0:00:17.93,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Stay inside. Let me check the street.
+Dialogue: 0,0:00:19.23,0:00:23.22,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Be careful, Renji. Taro doesn't play fair when\Nhe loses.
+Dialogue: 0,0:00:23.57,0:00:25.96,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Lock the register and prep tomorrow's stock.
+Dialogue: 0,0:00:27.27,0:00:32.22,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: That van wasn't Taro's. Someone higher up\Nalready noticed Club Velvet.

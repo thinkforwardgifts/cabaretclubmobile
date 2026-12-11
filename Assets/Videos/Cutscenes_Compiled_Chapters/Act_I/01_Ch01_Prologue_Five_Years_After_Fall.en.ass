@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:08.42,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Five years ago, I ran the hottest floor in\NGinza. Every politician, every CEO, every high-roller\Nknew my name.
+Dialogue: 0,0:00:08.77,0:00:16.83,Default,,0,0,0,,{\c&H80D8FF&}MIZUNO{\c&HFFFFFF&}: A ¥4.8 million discrepancy on your floor,\NRenji. Sign the resignation — or I make one phone\Ncall.
+Dialogue: 0,0:00:17.68,0:00:26.18,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: I refused to sign his lie. He made that phone\Ncall anyway. Within forty-eight hours, my name was mud\Nfrom Shibuya to Roppongi.
+Dialogue: 0,0:00:27.03,0:00:36.69,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Dishwashing in Adachi. Late-night crate runs\Nfor wholesalers who didn't ask questions. Five years\Nat the bottom — until an old Kita-Senju regular left\Nme brass keys and a dying lease.
+Dialogue: 0,0:00:37.54,0:00:41.74,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Empty booths. Cracked vinyl. Half the shelves\Nstripped bare...
+Dialogue: 0,0:00:42.09,0:00:48.09,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: If you're here to repossess the glassware,\Nyou're a week late. The last manager skipped town with\NTuesday's register.
+Dialogue: 0,0:00:48.94,0:00:52.07,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: ...Renji? Wait — you actually came back?
+Dialogue: 0,0:00:52.42,0:00:57.35,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Took me five years to stop running. Why are you\Nstill here in Kita-Senju?
+Dialogue: 0,0:00:57.70,0:01:05.39,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Grandmother's clinic bills don't pay\Nthemselves. And somebody had to keep the glasses clean\Nuntil you remembered how to run a floor.
+Dialogue: 0,0:01:06.24,0:01:12.36,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Six booths, one chandelier, and thirty days\Nbefore the bank hands this lease to Mizuno's\NSyndicate.
+Dialogue: 0,0:01:12.71,0:01:19.22,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: And Taro's boys at Club Ember already told the\Nstreet we won't survive Friday. Half the cast walked\Nout.
+Dialogue: 0,0:01:19.57,0:01:28.41,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Good. No dead weight. You remember my Ginza\Nrule? 'Never chase a wallet — make them forget what\Ntime it is.'
+Dialogue: 0,0:01:29.26,0:01:38.04,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Kita-Senju tonight. Then Katsushika, Ueno,\NShinjuku — all the way back to Ginza. Unlock the\Ndoors, Yuzuki.
+Dialogue: 0,0:01:38.39,0:01:43.51,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Welcome home, Manager. Let's give Tokyo a\Nnight Mizuno can't buy.

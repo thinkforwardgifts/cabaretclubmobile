@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:05.99,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Kita-Senju. Working-class turf — loud, honest,\Nand Taro's backyard for ten straight years.
+Dialogue: 0,0:00:08.29,0:00:14.74,Default,,0,0,0,,{\c&H80D8FF&}TARO{\c&HFFFFFF&}: Heard some washed-up Ginza suit bought the\Ncorner! Think those fancy manners work on guys who lay\Nasphalt all day?
+Dialogue: 0,0:00:15.09,0:00:21.83,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: A good pour tastes the same whether a man wears\Na suit or work boots, Taro. You just forgot how to\Nlisten to your tables.
+Dialogue: 0,0:00:22.68,0:00:28.74,Default,,0,0,0,,{\c&H80D8FF&}TARO{\c&HFFFFFF&}: Big talk for a dishwasher! Out-earn Club Ember\Non Friday rush — or hand me those brass keys before\Nlast train!
+Dialogue: 0,0:00:29.09,0:00:33.89,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Ignore him, Renji. Our regulars are already\Nlining up outside.
+Dialogue: 0,0:00:34.74,0:00:38.61,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Let's show Kita-Senju what real service looks\Nlike. Open the floor!

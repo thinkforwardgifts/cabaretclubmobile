@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:05.37,Default,,0,0,0,,{\c&H80D8FF&}SAEKI{\c&HFFFFFF&}: Every single VIP signed off on your name. Even\Nthe board members who feared Mizuno.
+Dialogue: 0,0:00:05.72,0:00:09.35,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Keep the audit copy safe, Saeki. Ginza's going\Nto need it.
+Dialogue: 0,0:00:10.20,0:00:16.15,Default,,0,0,0,,{\c&H80D8FF&}SAEKI{\c&HFFFFFF&}: Mizuno's fortress at Club Crescent is waiting.\NDon't expect mercy atop the Penthouse.
+Dialogue: 0,0:00:16.50,0:00:19.81,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: We didn't climb ten districts asking for\Nmercy.
+Dialogue: 0,0:00:20.66,0:00:26.32,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: One district left, Renji. Five years ago, they\Nthrew us out of Ginza in the rain.
+Dialogue: 0,0:00:26.67,0:00:30.53,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Tomorrow night, we walk back through the front\Ndoors together.
+Dialogue: 0,0:00:31.38,0:00:36.55,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: All eight Headliners, full gowns, zero\Nregrets! Let's take the Crown!

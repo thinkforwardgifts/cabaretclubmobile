@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:11.18,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: The luthier here apprenticed under my\Ngrandfather. He lets me borrow a practice room\Nwhenever my hands ache for real strings — and Dad can\Nfinally walk to his workbench for an hour a day now.
+Dialogue: 0,0:00:11.53,0:00:17.28,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: An hour a day at the bench — that's huge\Nprogress. Your family's craft is surviving.
+Dialogue: 0,0:00:18.13,0:00:31.31,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: At Saeki's club in Kabukicho, he mocked my\N'stiff conservatory manners' every night — until he\Nsaw how much lonely executives tipped just to sit in\Npeace with someone gentle.
+Dialogue: 0,0:00:32.16,0:00:41.03,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: The night I sealed my Vienna acceptance letter\Ninside a cedar box, I sold my spare bow at a pawnshop\Nin Ochanomizu to cover Father's first ICU deposit.
+Dialogue: 0,0:00:41.88,0:00:48.70,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Saeki never understood the difference between\Nquiet class and weakness. You outsold his whole floor\Nwith grace.
+Dialogue: 0,0:00:49.88,0:00:55.78,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: It feels strange — being in a place where my\Nbackground isn't something to mock or exploit.
+Dialogue: 0,0:00:57.88,0:01:09.75,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: I carry a small block of amber rosin in my\Nhandbag every night. Five minutes before opening, I\Nopen the pouch just to remember who I was before\NKabukicho.
+Dialogue: 0,0:01:10.60,0:01:19.18,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Everything I endured under Saeki was for Aya's\Nfuture. Now that she's safe, I'm finally asking myself\Nwhat I want.
+Dialogue: 0,0:01:20.03,0:01:25.10,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You've spent years playing for everyone else's\Nsurvival. What does Kanae want for herself?
+Dialogue: 0,0:01:28.03,0:01:39.39,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: When my right wrist swelled under Saeki's\Nshifts, I practiced pouring champagne left-handed in\Nfront of my bathroom mirror for three weeks so he'd\Nnever see me flinch.
+Dialogue: 0,0:01:39.74,0:01:45.17,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Quiet steel. Saeki never stood a chance of\Nbreaking someone with that much pride.
+Dialogue: 0,0:01:46.02,0:01:53.98,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Maybe what I want is simple — to stand beside a\Nmanager who respects both the violin and the gown.
+Dialogue: 0,0:01:54.83,0:02:01.03,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: No judges, no VIPs, no pressure. Play just one\Nopen string for me before we head back.
+Dialogue: 0,0:02:01.38,0:02:06.78,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: ...Only if you promise not to grade the\Nvibrato, Renji. For you, one note is easy.
+Dialogue: 0,0:02:07.63,0:02:12.80,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Shall we head back to the lounge, Renji? Tell\Nme our focus tonight.

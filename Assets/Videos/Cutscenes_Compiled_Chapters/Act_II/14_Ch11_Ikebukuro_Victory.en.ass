@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:03.62,Default,,0,0,0,,{\c&H80D8FF&}RIVAL{\c&HFFFFFF&}: Impossible! You beat my take with half the\Nshifts?!
+Dialogue: 0,0:00:03.97,0:00:08.63,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: We did it, Manager!! Every table was cheering\Ntill the lights came up!
+Dialogue: 0,0:00:09.48,0:00:16.81,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Clean execution, Koharu. Even the stiffest\Nexecutives relaxed when you sang that toast.
+Dialogue: 0,0:00:17.16,0:00:23.21,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Ehehe... thank you, Reiko! Maybe I can finally\Nafford studio time this month!
+Dialogue: 0,0:00:24.06,0:00:28.61,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You earned every yen tonight. Take five —\Nbecause Shibuya's up next.
+Dialogue: 0,0:00:28.96,0:00:36.51,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Shibuya trendsetters vanish in ten seconds if\Nyour style slips. Let's see if you're ready.
+Dialogue: 0,0:00:37.36,0:00:43.43,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: That's Chika — the ex-concierge from Osaka's\Ntop hotel. Rumor says she's joining Shibuya's circuit.
+Dialogue: 0,0:00:43.78,0:00:46.26,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Then we're going to need her.

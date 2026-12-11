@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:07.60,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: A quiet rooftop espresso bar? At least you\Ndidn't drag me to some noisy izakaya to 'bond with the\Nteam.'
+Dialogue: 0,0:00:07.95,0:00:12.97,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You spend four hours a night dodging loud\Ntables. Figured you'd prefer a view without cameras.
+Dialogue: 0,0:00:13.82,0:00:25.73,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: My parents in Sendai mortgaged their tailoring\Nshop to send me to Tokyo at nineteen. When the agency\Nblacklisted me, they billed me for every canceled\Nshoot — I signed Kenji's contract just so Dad wouldn't\Nlose his shop.
+Dialogue: 0,0:00:26.08,0:00:31.39,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Kenji loves trapping talent with fine print. No\Nwonder you keep your guard up.
+Dialogue: 0,0:00:32.24,0:00:39.90,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: I used to fall asleep on wool bolts under my\Nfather's cutting table in Sendai while he finished\Nsuits before dawn.
+Dialogue: 0,0:00:40.25,0:00:44.83,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Guess that's why you never blink when a shift\Nruns past three in the morning.
+Dialogue: 0,0:00:45.68,0:00:52.39,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Don't get used to me smiling on command. Half\Nthe VIPs in this city are just waiting for a weakness.
+Dialogue: 0,0:00:53.68,0:00:59.39,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: I didn't bring you up here for forced smiles,\NSakura. Just tell me how you like your off-hours.
+Dialogue: 0,0:01:01.68,0:01:09.51,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: My old agent's billboards still hang over\NKatsushika. Every time I walk past one, he sends a\Ncourier asking if I'm 'ready to apologize.'
+Dialogue: 0,0:01:09.86,0:01:14.18,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You turned down a corrupt sponsor. The only\Nperson owed an apology is you.
+Dialogue: 0,0:01:15.03,0:01:22.75,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: I still keep my father's brass thimble in my\Nclutch. It reminds me not to let Tokyo's fake glamour\Ndull my edge.
+Dialogue: 0,0:01:23.10,0:01:27.41,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: A reminder of real work — that's worth more\Nthan half the diamonds in Ginza.
+Dialogue: 0,0:01:28.26,0:01:34.55,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Careful, Kurosawa. Talk like that and I might\Nactually start trusting a club manager.
+Dialogue: 0,0:01:36.26,0:01:42.24,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: I won't ask you to play cheap drinking games.\NYour poise is worth ten times that noise.
+Dialogue: 0,0:01:42.59,0:01:48.14,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Then keep the champagne chilled, Manager. I'll\Nhandle the high-rollers my way.
+Dialogue: 0,0:01:48.99,0:01:57.07,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: When I won my first regional runway at\Nseventeen, Mom secretly stitched silk lining inside my\Ncheap heels so my ankles wouldn't bleed.
+Dialogue: 0,0:01:57.42,0:02:02.00,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You had people rooting for you long before\NTokyo ever learned your name.
+Dialogue: 0,0:02:02.85,0:02:11.56,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Most managers only look at me like a trophy\Nasset on a seating chart. You're the first one who\Nactually listens when I'm tired of performing.
+Dialogue: 0,0:02:11.91,0:02:16.85,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Because I hired a partner, Sakura — not a\Nmannequin.
+Dialogue: 0,0:02:17.70,0:02:22.78,Default,,0,0,0,,{\c&H80D8FF&}SAKURA{\c&HFFFFFF&}: Same time next week — assuming your club\Nsurvives the rush tonight?

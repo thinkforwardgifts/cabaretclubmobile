@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:04.39,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Shibuya Center-Gai. Trendsetters vanish in ten\Nseconds if a booth feels stale.
+Dialogue: 0,0:00:04.74,0:00:14.05,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: I mapped every VIP table's preferences before\Nopening. Keep your match scores above eighty percent.
+Dialogue: 0,0:00:14.90,0:00:21.36,Default,,0,0,0,,{\c&H80D8FF&}KUROKI{\c&HFFFFFF&}: Still clinging to those outdated manners,\NRenji? Shibuya wants cold edge, not charity.
+Dialogue: 0,0:00:21.71,0:00:30.87,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Watch the margin, Kuroki. Our turnover is\Nalready outpacing Club Crimson.
+Dialogue: 0,0:00:31.72,0:00:35.31,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Whoa, Chika's scary sharp! She didn't even\Nblink!
+Dialogue: 0,0:00:35.66,0:00:40.33,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: She's carrying too much alone, though. Keep an\Neye on her when the party tables get loud.
+Dialogue: 0,0:00:41.18,0:00:46.34,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: I can handle it. Just give me the VIPs.
+Dialogue: 0,0:00:46.69,0:00:49.47,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Don't shoulder the whole floor by yourself,\NChika.

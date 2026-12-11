@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:08.99,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Manager, look at this text! Dad's okonomiyaki\Nshop finally paid off the kitchen loan — my brothers\Nare already arguing over who gets the front counter!
+Dialogue: 0,0:00:09.34,0:00:13.66,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Every late shift and every envelope you sent\Njust paid off, Hinata.
+Dialogue: 0,0:00:14.51,0:00:21.89,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Next up are Shibuya, Shinjuku, and Ginza.\NEveryone there wears designer silk and speaks in\Npolite whispers.
+Dialogue: 0,0:00:22.24,0:00:26.92,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Polite whispers get boring fast when nobody in\Nthe room actually smiles.
+Dialogue: 0,0:00:27.77,0:00:35.22,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: At ten, I spent my last hundred-yen coin at a\Ndusty Namba arcade and won a plastic keychain for\NMom's Mother's Day gift.
+Dialogue: 0,0:00:35.57,0:00:39.90,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Bet she treasured that plastic keychain more\Nthan anything else.
+Dialogue: 0,0:00:40.75,0:00:46.58,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Okay, real talk, Manager — am I too loud for\Nthe fancy wards ahead?
+Dialogue: 0,0:00:48.75,0:00:53.45,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Before we talk about Ginza, don't brush past\Nwhat you just pulled off for your family.
+Dialogue: 0,0:00:56.75,0:01:01.78,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: When a stiff Ginza suit sits at my booth\Ntonight, I promise I won't panic and knock over his\Ncrystal.
+Dialogue: 0,0:01:02.13,0:01:07.23,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: And if he tries looking down on your Osaka\Naccent, remind him who owns the energy in that room.
+Dialogue: 0,0:01:08.08,0:01:15.92,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Secret habit — whenever a VIP brags about\NGinza's elite clubs, I tap my gold heel three times\Nunder the table to shake off the nerves.
+Dialogue: 0,0:01:16.27,0:01:20.77,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Three taps, and then you own the whole booth\Nanyway.
+Dialogue: 0,0:01:21.62,0:01:27.18,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: So tell me straight — how does an Osaka street\Ncomic take over Ginza?
+Dialogue: 0,0:01:29.62,0:01:35.91,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You're not too loud for any ward in Tokyo,\NHinata. You're the spark that keeps Club Velvet alive.
+Dialogue: 0,0:01:36.26,0:01:40.07,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Hehe... keep hyping me up like that and I'll\Nnever bomb another room again!
+Dialogue: 0,0:01:40.92,0:01:48.95,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: My brothers even sent a picture of themselves\Ncheering in front of Dad's griddle. I don't show that\Nside to guests, but it's my favorite trophy.
+Dialogue: 0,0:01:49.30,0:01:52.40,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: A trophy earned one honest laugh at a time.
+Dialogue: 0,0:01:53.25,0:01:59.78,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: When we walk into Ginza, I'm not copying\Nanyone else's act — I'm bringing Namba's whole heart\Nright beside you.
+Dialogue: 0,0:02:00.13,0:02:02.99,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Wouldn't want any other version of you beside\Nme, Hinata.
+Dialogue: 0,0:02:03.84,0:02:07.73,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Rush hour's about to start — ready to bring\Nthe noise to the top floor?

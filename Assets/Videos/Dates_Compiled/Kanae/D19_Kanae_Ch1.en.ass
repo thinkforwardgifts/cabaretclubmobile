@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:10.64,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Do you hear the cello phrasing in the third\Nmeasure? My father used to tap his wooden ruler on our\NMatsumoto violin workbench in time with this exact\Nrecording.
+Dialogue: 0,0:00:10.99,0:00:15.59,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: It's peaceful in here. Feels like a completely\Ndifferent city from Kabukicho outside.
+Dialogue: 0,0:00:16.44,0:00:28.48,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: I had my acceptance letter to the Vienna\Nconservatory framed on my wall. Then Dad suffered a\Nstroke at the workbench, and hospital debt nearly\Nclosed our shop — so I came to Kabukicho to keep my\Nlittle sister Aya in school.
+Dialogue: 0,0:00:29.33,0:00:41.15,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: When I was small, I used to sweep cedarwood\Ncurls off my grandfather's workshop floor while Father\Ntuned bridges. Even now, the smell of fresh pine rosin\Nfeels like safety.
+Dialogue: 0,0:00:42.00,0:00:49.37,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: When I hold a champagne glass instead of a\Nviolin bow, I feel like I'm betraying every teacher\Nwho believed in me.
+Dialogue: 0,0:00:49.72,0:00:56.13,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Saving your father's workshop and keeping Aya\Nin school isn't a betrayal, Kanae.
+Dialogue: 0,0:00:56.98,0:01:04.08,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Still... I worry my quiet conservatory pace\Ndoesn't fit a lively cabaret floor.
+Dialogue: 0,0:01:04.98,0:01:15.42,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: I still wrap a thin silk ribbon around my wrist\Nbeneath long sleeves. VIP guests prefer an effortless\Nillusion, never the brace underneath.
+Dialogue: 0,0:01:15.77,0:01:20.10,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You never have to pretend with me when we're\Noff the floor. If it aches, tell me.
+Dialogue: 0,0:01:20.95,0:01:31.59,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Between the wrist injury I hid before\Ngraduation and Dad's bills, I thought my music was\Nover. Yet Aya still practices every evening in\NMatsumoto.
+Dialogue: 0,0:01:32.44,0:01:39.26,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You gave up Vienna so your sister could keep\Nplaying. That kind of grace doesn't disappear just\Nbecause you changed stages.
+Dialogue: 0,0:01:40.44,0:01:50.43,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: What frightens me most isn't the late hours —\Nit's that Aya might someday guess how I pay her\Ntuition and throw away her own seat at the\Nconservatory out of guilt.
+Dialogue: 0,0:01:51.28,0:01:58.24,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Thank you for this quiet hour, Renji. My wrist\Nfeels steadier already.
+Dialogue: 0,0:01:58.59,0:02:03.17,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Anytime. Now let's bring that poise to the VIP\Nbooths.
+Dialogue: 0,0:02:04.02,0:02:13.99,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Sitting here without checking the clock — it's\Nthe first time since Father's stroke that my shoulders\Nactually dropped. Thank you for giving me an hour that\Nisn't for sale.
+Dialogue: 0,0:02:14.34,0:02:19.95,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Anytime, Kanae. You've earned a quiet room\Nwhere nobody asks you to perform.
+Dialogue: 0,0:02:20.80,0:02:24.46,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: How would you like me to set the tempo on the\Nfloor tonight?

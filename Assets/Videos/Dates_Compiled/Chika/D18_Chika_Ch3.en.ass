@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:13.81,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: I took the morning Shinkansen to see my father.\NEven though he didn't recognize my badge, he asked if\NI was finally working for someone honest.
+Dialogue: 0,0:00:14.16,0:00:19.09,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: That's a heavy question to carry back on the\Nbullet train. What did you tell him?
+Dialogue: 0,0:00:19.94,0:00:31.87,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: I told him my current manager actually pays on\Ntime and doesn't hide behind his staff. He smiled for\Nthe first time in months.
+Dialogue: 0,0:00:32.72,0:00:48.60,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: When I was ten, my father brought me to Tokyo\Nonce and stood me right above this crossing. He said a\Ncrowd looks like pure arithmetic until you care about\None face down there.
+Dialogue: 0,0:00:49.45,0:00:57.51,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Funny how two people who got burned by dirty\Nbosses ended up standing above Shibuya together.
+Dialogue: 0,0:00:57.86,0:01:02.07,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: We're not just standing above it — we're about\Nto outlast every club down there.
+Dialogue: 0,0:01:02.92,0:01:13.50,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Careful, Kurosawa — my father's standards for\Nhonest men are ridiculously high.
+Dialogue: 0,0:01:14.35,0:01:30.71,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: I keep my first one-way Shinkansen ticket from\NOsaka laminated in my wallet. It's my silent reminder\Nthat I can walk out of any room the second someone\Ncrosses a line.
+Dialogue: 0,0:01:31.56,0:01:45.07,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Shinjuku, Akasaka, and Ginza don't play by\Npolite hotel rules. They poach staff, plant fake\Nreviews, and bury newcomers in debt.
+Dialogue: 0,0:01:45.92,0:01:54.14,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: When things get ugly up there, what's our\Nactual edge against Ginza?
+Dialogue: 0,0:01:54.99,0:02:11.38,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Sometimes I worry that surviving dirty bosses\Nturned me into a human calculator — that I've\Nforgotten how to care without pricing the risk first.
+Dialogue: 0,0:02:11.73,0:02:18.41,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Calculators don't ride the morning bullet train\Nto Osaka just to hold a father's hand. You haven't\Nlost your heart, Chika.
+Dialogue: 0,0:02:19.26,0:02:25.18,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Let Ginza throw their dirty tricks. Our girls\Ndon't break, and our books don't lie.
+Dialogue: 0,0:02:25.53,0:02:30.94,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Then let's go collect some five-star tabs.
+Dialogue: 0,0:02:31.79,0:02:37.80,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: From tonight on, you don't have to carry Osaka\Nand Club Velvet's books on your own. Let me share the\Nweight.
+Dialogue: 0,0:02:38.15,0:02:50.18,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: ...Careful, Kurosawa. Offering to share my\Nledger is practically a proposal in my book.
+Dialogue: 0,0:02:51.03,0:02:57.07,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Name our winning formula for tonight's VIPs,\NManager.

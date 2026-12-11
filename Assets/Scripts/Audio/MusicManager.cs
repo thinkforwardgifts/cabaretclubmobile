@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 using CabaretClub.Core;
+using CabaretClub.Floor;
 
 namespace CabaretClub.Audio
 {
@@ -43,10 +44,22 @@ namespace CabaretClub.Audio
 
         private AudioSource audioSource;
         private AudioSource crossfadeSource;
+        private AudioSource hiHatStemSource;
+        private AudioLowPassFilter lpfMain;
+        private AudioLowPassFilter lpfCrossfade;
+        private AudioLowPassFilter lpfHiHat;
+
         private AudioClip clipTitle, clipClubMain, clipMakeover, clipShiftFloor, clipFever, clipBossBattle, clipResultsSting;
+        private AudioClip clipShiftBronzeSilver, clipShiftGoldPlatinum, clipShiftDiamondLegend, clipPreFeverHiHat, clipFeverRiser;
         private MusicMood currentMood = (MusicMood)(-1);
         private int currentTrackIndex = 0;
+        private int activeShiftTier = -1;
+        private float currentBaseTargetVol = 0.68f;
+        private float currentDuckGain = 1f;
+        private float currentLowPassHz = 22000f;
+        private bool isCrossfading = false;
         private ClubGameManager cachedGm;
+        private Club3DCameraController cachedCamCtrl;
         private Coroutine fadeRoutine;
 
         public string ExternalMusicFolder => Path.Combine(Application.persistentDataPath, "AIMusic");
@@ -57,20 +70,38 @@ namespace CabaretClub.Audio
             audioSource = GetComponent<AudioSource>();
             audioSource.loop = true;
             audioSource.volume = volume;
+            currentBaseTargetVol = volume;
+            lpfMain = GetOrAddLowPass(gameObject);
 
             var xfObj = new GameObject("MusicCrossfadeSource");
             xfObj.transform.SetParent(transform, false);
             crossfadeSource = xfObj.AddComponent<AudioSource>();
             crossfadeSource.loop = true;
             crossfadeSource.volume = 0f;
+            lpfCrossfade = GetOrAddLowPass(xfObj);
 
             clipTitle        = Resources.Load<AudioClip>("Audio/Music/BGM_Title_Atmosphere");
             clipClubMain     = Resources.Load<AudioClip>("Audio/Music/BGM_Club_Main");
             clipMakeover     = Resources.Load<AudioClip>("Audio/Music/BGM_Makeover_Runway");
             clipShiftFloor   = Resources.Load<AudioClip>("Audio/Music/BGM_Shift_FloorLoop");
+            clipShiftBronzeSilver  = Resources.Load<AudioClip>("Audio/Music/BGM_Shift_BronzeSilver");
+            clipShiftGoldPlatinum  = Resources.Load<AudioClip>("Audio/Music/BGM_Shift_GoldPlatinum");
+            clipShiftDiamondLegend = Resources.Load<AudioClip>("Audio/Music/BGM_Shift_DiamondLegend");
+            clipPreFeverHiHat      = Resources.Load<AudioClip>("Audio/Music/BGM_PreFever_HiHatStem");
+            clipFeverRiser         = Resources.Load<AudioClip>("Audio/SFX/SFX_Fever_Riser_Sweep");
             clipFever        = Resources.Load<AudioClip>("Audio/Music/BGM_Fever_PartyTime");
             clipBossBattle   = Resources.Load<AudioClip>("Audio/Music/BGM_Boss_RivalBattle");
             clipResultsSting = Resources.Load<AudioClip>("Audio/Music/STING_Shift_Results");
+
+            var stemObj = new GameObject("PreFeverHiHatStem");
+            stemObj.transform.SetParent(transform, false);
+            hiHatStemSource = stemObj.AddComponent<AudioSource>();
+            hiHatStemSource.clip = clipPreFeverHiHat;
+            hiHatStemSource.loop = true;
+            hiHatStemSource.volume = 0f;
+            lpfHiHat = GetOrAddLowPass(stemObj);
+            if (clipPreFeverHiHat != null)
+                hiHatStemSource.Play();
 
             if (playlist.Count == 0)
             {
@@ -103,16 +134,39 @@ namespace CabaretClub.Audio
                                || CabaretClub.UI.SpecialTrainingCinemaPlayer.IsPlaying;
             if (audioSource != null && audioSource.mute != cutsceneActive) audioSource.mute = cutsceneActive;
             if (crossfadeSource != null && crossfadeSource.mute != cutsceneActive) crossfadeSource.mute = cutsceneActive;
+            if (hiHatStemSource != null && hiHatStemSource.mute != cutsceneActive) hiHatStemSource.mute = cutsceneActive;
+
+            UpdateMixerDuckingAndFilter();
 
             if (cachedGm == null) return;
             if (cachedGm.isShiftRunning)
             {
                 if (cachedGm.isFeverActive)
+                {
                     SetMood(MusicMood.FeverParty);
-                else if (cachedGm.activeRival != null)
+                }
+                else if (ClubGameManager.IsValidRival(cachedGm.activeRival))
+                {
                     SetMood(MusicMood.BossBattle);
+                }
                 else
-                    SetMood(MusicMood.ShiftFloor);
+                {
+                    int regTier = GetShiftTierForRegion(cachedGm.GetActiveRegionIndex());
+                    if (currentMood == MusicMood.ShiftFloor && regTier != activeShiftTier)
+                    {
+                        activeShiftTier = regTier;
+                        AudioClip tierClip = GetShiftClipForTier(regTier);
+                        if (tierClip != null)
+                        {
+                            if (fadeRoutine != null) StopCoroutine(fadeRoutine);
+                            fadeRoutine = StartCoroutine(CrossfadeTo(tierClip, volume, 0.85f));
+                        }
+                    }
+                    else
+                    {
+                        SetMood(MusicMood.ShiftFloor);
+                    }
+                }
             }
             else if (currentMood == MusicMood.ShiftFloor || currentMood == MusicMood.FeverParty || currentMood == MusicMood.BossBattle)
             {
@@ -124,19 +178,84 @@ namespace CabaretClub.Audio
         {
             if (currentMood == mood) return;
             currentMood = mood;
+            if (mood == MusicMood.ShiftFloor)
+                activeShiftTier = GetShiftTierForRegion(cachedGm != null ? cachedGm.GetActiveRegionIndex() : 0);
+
             AudioClip target = mood switch
             {
                 MusicMood.Title      => clipTitle != null ? clipTitle : clipClubMain,
                 MusicMood.Makeover   => clipMakeover != null ? clipMakeover : clipClubMain,
-                MusicMood.ShiftFloor => clipShiftFloor != null ? clipShiftFloor : clipClubMain,
+                MusicMood.ShiftFloor => GetShiftClipForTier(activeShiftTier),
                 MusicMood.FeverParty => clipFever != null ? clipFever : clipShiftFloor,
                 MusicMood.BossBattle => clipBossBattle != null ? clipBossBattle : clipShiftFloor,
                 _                    => clipClubMain != null ? clipClubMain : clipTitle
             };
             if (target == null) return;
+            if (mood == MusicMood.FeverParty && clipFeverRiser != null && audioSource != null)
+                audioSource.PlayOneShot(clipFeverRiser, 0.85f);
+
             float targetVol = mood == MusicMood.FeverParty ? Mathf.Min(1f, volume * 1.15f) : volume;
+            currentBaseTargetVol = targetVol;
             if (fadeRoutine != null) StopCoroutine(fadeRoutine);
             fadeRoutine = StartCoroutine(CrossfadeTo(target, targetVol, mood == MusicMood.FeverParty ? 0.35f : 0.85f));
+        }
+
+        private static int GetShiftTierForRegion(int regionIdx)
+        {
+            if (regionIdx <= 2) return 0; // r1-r3 Bronze/Silver
+            if (regionIdx <= 6) return 1; // r4-r7 Gold/Platinum
+            return 2;                     // r8-r10 Diamond/Legend
+        }
+
+        private AudioClip GetShiftClipForTier(int tier)
+        {
+            AudioClip chosen = tier switch
+            {
+                0 => clipShiftBronzeSilver,
+                1 => clipShiftGoldPlatinum,
+                _ => clipShiftDiamondLegend
+            };
+            return chosen != null ? chosen : (clipShiftFloor != null ? clipShiftFloor : clipClubMain);
+        }
+
+        private void UpdateMixerDuckingAndFilter()
+        {
+            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            float smooth = 1f - Mathf.Exp(-8f * dt);
+
+            // -4.5 dB BGM ducking when HostessVoiceManager plays dialogue (10^(-4.5/20) ~= 0.59566f)
+            float targetDuck = HostessVoiceManager.IsAnyVoicePlaying ? 0.59566f : 1f;
+            currentDuckGain = Mathf.Lerp(currentDuckGain, targetDuck, smooth);
+
+            if (!isCrossfading && audioSource != null && audioSource.isPlaying)
+                audioSource.volume = currentBaseTargetVol * currentDuckGain;
+
+            // Soft 1400 Hz low-pass filter when pause / checkout / hand-signal popup is open
+            if (cachedCamCtrl == null)
+                cachedCamCtrl = FindFirstObjectByType<Club3DCameraController>();
+            bool popupOpen = cachedGm != null && (cachedGm.isTutorialPaused || (cachedCamCtrl != null && cachedCamCtrl.IsZoomedIntoBooth));
+            float targetHz = popupOpen ? 1400f : 22000f;
+            currentLowPassHz = Mathf.Lerp(currentLowPassHz, targetHz, smooth);
+
+            if (lpfMain != null) lpfMain.cutoffFrequency = currentLowPassHz;
+            if (lpfCrossfade != null) lpfCrossfade.cutoffFrequency = currentLowPassHz;
+            if (lpfHiHat != null) lpfHiHat.cutoffFrequency = currentLowPassHz;
+
+            // Pre-Fever 80%+ hi-hat tension stem
+            if (hiHatStemSource != null && clipPreFeverHiHat != null)
+            {
+                bool preFever = cachedGm != null && cachedGm.isShiftRunning && !cachedGm.isFeverActive && cachedGm.feverGauge >= 80f;
+                float targetStemVol = preFever ? volume * 0.40f * currentDuckGain : 0f;
+                hiHatStemSource.volume = Mathf.Lerp(hiHatStemSource.volume, targetStemVol, smooth);
+            }
+        }
+
+        private static AudioLowPassFilter GetOrAddLowPass(GameObject go)
+        {
+            var lpf = go.GetComponent<AudioLowPassFilter>();
+            if (lpf == null) lpf = go.AddComponent<AudioLowPassFilter>();
+            lpf.cutoffFrequency = 22000f;
+            return lpf;
         }
 
         public void PlayResultsSting()
@@ -156,11 +275,13 @@ namespace CabaretClub.Audio
 
         private IEnumerator CrossfadeTo(AudioClip nextClip, float targetVol, float duration)
         {
+            currentBaseTargetVol = targetVol;
             if (audioSource.clip == nextClip && audioSource.isPlaying)
             {
-                audioSource.volume = targetVol;
+                audioSource.volume = targetVol * currentDuckGain;
                 yield break;
             }
+            isCrossfading = true;
             crossfadeSource.clip = nextClip;
             crossfadeSource.volume = 0f;
             crossfadeSource.Play();
@@ -172,7 +293,7 @@ namespace CabaretClub.Audio
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
                 audioSource.volume = Mathf.Lerp(startVol, 0f, t);
-                crossfadeSource.volume = Mathf.Lerp(0f, targetVol, t);
+                crossfadeSource.volume = Mathf.Lerp(0f, targetVol * currentDuckGain, t);
                 yield return null;
             }
 
@@ -180,7 +301,11 @@ namespace CabaretClub.Audio
             var tmp = audioSource;
             audioSource = crossfadeSource;
             crossfadeSource = tmp;
-            audioSource.volume = targetVol;
+            var tmpLpf = lpfMain;
+            lpfMain = lpfCrossfade;
+            lpfCrossfade = tmpLpf;
+            audioSource.volume = targetVol * currentDuckGain;
+            isCrossfading = false;
         }
 
         public void ScanExternalMusicFolder()

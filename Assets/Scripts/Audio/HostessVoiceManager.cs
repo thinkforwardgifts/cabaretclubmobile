@@ -22,11 +22,24 @@ namespace CabaretClub.Audio
     [RequireComponent(typeof(AudioSource))]
     public class HostessVoiceManager : MonoBehaviour
     {
+        public static HostessVoiceManager Instance { get; private set; }
+        private static float _externalDuckUntil = 0f;
+
+        public static bool IsAnyVoicePlaying =>
+            (Instance != null && Instance.sfxSource != null && Instance.sfxSource.isPlaying)
+            || Time.unscaledTime < _externalDuckUntil;
+
+        public static void NotifyExternalVoicePlaying(float durationSeconds)
+        {
+            _externalDuckUntil = Mathf.Max(_externalDuckUntil, Time.unscaledTime + Mathf.Max(0.1f, durationSeconds));
+        }
+
         public List<HostessVoiceProfile> voiceProfiles = new List<HostessVoiceProfile>();
         private AudioSource sfxSource;
 
         private void Awake()
         {
+            Instance = this;
             sfxSource = GetComponent<AudioSource>();
             if (voiceProfiles.Count == 0)
             {

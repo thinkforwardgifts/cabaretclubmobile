@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:07.97,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Two bowls of shoyu ramen, and extra green tea\Nfor the Manager... Ah — sorry, I ordered out of habit\Nagain.
+Dialogue: 0,0:00:08.32,0:00:13.79,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Leave the teapot where it is, Yuzuki. Tonight\Nyou're just here to eat while it's hot.
+Dialogue: 0,0:00:14.64,0:00:26.31,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: In Kyoto, my grandmother Fumiko raised me in\Nher tea house after my parents vanished. Her clinic\Nbills doubled last winter — so I came to Tokyo and\Nsend 70% of every check home.
+Dialogue: 0,0:00:26.66,0:00:32.06,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Seventy percent leaves barely enough for rent\Nin this ward. You've been stretching yourself thin.
+Dialogue: 0,0:00:32.91,0:00:40.54,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: At seven years old, I used to sweep\NGrandmother's Kyoto garden before dawn and memorize\Nevery regular's tea temperature by touch.
+Dialogue: 0,0:00:40.89,0:00:45.44,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: No wonder you read a quiet booth faster than\Nanyone else on our floor.
+Dialogue: 0,0:00:46.29,0:00:56.16,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Back in Ginza, you put me on quiet tea booths.\NWhen Kita-Senju tables get loud like tonight, I worry\NI'm too quiet for this kind of club.
+Dialogue: 0,0:00:57.01,0:01:04.10,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Every loud table burns out by midnight, Yuzuki.\NTell me what you actually want to do when the room\Ngets noisy.
+Dialogue: 0,0:01:05.01,0:01:14.47,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Mizuno's scouts offered me double pay last\Nweek to leave Club Velvet. I tore up their card,\Nthough... I still wonder if Grandmother would be\Ndisappointed knowing what I do.
+Dialogue: 0,0:01:14.82,0:01:19.22,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You turned down double money out of loyalty.\NThat says everything about your heart.
+Dialogue: 0,0:01:20.07,0:01:27.68,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: I still keep this Kyoto temple charm hidden\Ninside my clutch. I never show VIPs — I'm afraid\Nthey'd laugh at how superstitious I am.
+Dialogue: 0,0:01:28.03,0:01:32.64,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: There's nothing foolish about holding onto\Nsomething that kept you going.
+Dialogue: 0,0:01:33.49,0:01:39.15,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: When I freeze during flashy bottle shows, I\Nfeel like I'm letting you down after everything you\Nrisked for me.
+Dialogue: 0,0:01:41.49,0:01:47.97,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Don't try to out-shout the flashy girls,\NYuzuki. Guests remember the one hostess who actually\Nlistened to them.
+Dialogue: 0,0:01:48.32,0:01:53.90,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Then let me be the calm harbor at your tables\N— even on the wildest nights.
+Dialogue: 0,0:01:54.75,0:02:04.24,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: My mother's old lacquer tea caddy still sits\Nuntouched on our shelf in Kyoto. After my parents\Nleft, I swore I'd never leave anyone I care about\Nbehind.
+Dialogue: 0,0:02:04.59,0:02:08.53,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: And you've kept that promise every single day\Nsince.
+Dialogue: 0,0:02:09.38,0:02:15.81,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Off the clock with you is the only time I\Ndon't have to measure every word like a tea ceremony.
+Dialogue: 0,0:02:16.16,0:02:20.36,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Then leave the tea-house manners at the door\Nwhenever it's just the two of us.
+Dialogue: 0,0:02:21.21,0:02:27.46,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Thank you for finding me again, Manager. Ready\Nto head back before the rain picks up?

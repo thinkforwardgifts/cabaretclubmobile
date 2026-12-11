@@ -911,6 +911,7 @@ namespace CabaretClub.Floor
                 _dynamicBarPropInstance.transform.localPosition = new Vector3(0.06f, 0.01f, 0.10f);
                 _dynamicBarPropInstance.transform.localRotation = Quaternion.identity;
                 _dynamicBarPropInstance.transform.localScale = Vector3.one * 0.92f;
+                CabaretClub.Audio.ClubAudioEvents.Instance?.PlayBarStockBottleClink();
             }
         }
 

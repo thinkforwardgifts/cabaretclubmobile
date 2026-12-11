@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:02.30,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Manager!! Let him go — !
+Dialogue: 0,0:00:02.65,0:00:05.21,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: I'm fine, Yuzuki! Don't step into the street!
+Dialogue: 0,0:00:08.29,0:00:12.85,Default,,0,0,0,,{\c&H80D8FF&}DAIGO{\c&HFFFFFF&}: Feisty one, isn't she? No wonder she waited\Nfive years for a ghost.
+Dialogue: 0,0:00:13.20,0:00:16.81,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Hey!! Back off — the whole cast is right\Nbehind you!
+Dialogue: 0,0:00:17.66,0:00:23.36,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Security cameras on this corner stream straight\Nto the ward office, Daigo. Leave.
+Dialogue: 0,0:00:23.71,0:00:27.72,Default,,0,0,0,,{\c&H80D8FF&}DAIGO{\c&HFFFFFF&}: Tch... lucky tonight. See you at the Grand\NPrix.
+Dialogue: 0,0:00:28.57,0:00:31.36,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Thank you, all of you. Nobody walks home alone\Nfrom now on.

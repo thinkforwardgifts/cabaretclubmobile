@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:07.65,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Ooh, smell that sauce! Manager, if you eat\Ntakoyaki in Tokyo without burning the roof of your\Nmouth, you're officially an honorary Osakan!
+Dialogue: 0,0:00:08.00,0:00:12.01,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Careful, Hinata — you're waving that toothpick\Nlike a conductor's baton.
+Dialogue: 0,0:00:12.86,0:00:24.32,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Eldest of four kids above a tiny okonomiyaki\Nshop in Namba — that's me. When Dad hurt his back and\Ncouldn't work full shifts, I started cracking dumb\Njokes at the counter so my brothers wouldn't worry\Nabout rent.
+Dialogue: 0,0:00:24.67,0:00:29.74,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Turning fear into laughter for three younger\Nbrothers is no small act, Hinata.
+Dialogue: 0,0:00:30.59,0:00:37.43,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: After closing in Namba, I used to scrape burnt\Nbatter off the griddle while my three little brothers\Nfought over the last slice of pork.
+Dialogue: 0,0:00:37.78,0:00:42.14,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: No wonder you can keep up with a noisy table of\Nfour without breaking a sweat.
+Dialogue: 0,0:00:42.99,0:00:51.33,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: I can make a whole train car laugh — but when\Na rich guy here gets all quiet and stares at me\Nromantically, my brain short-circuits and I knock over\Na glass!
+Dialogue: 0,0:00:52.18,0:00:56.91,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You treat every silent second like a bombed\Nstage. First, let's get through this takoyaki alive.
+Dialogue: 0,0:01:00.18,0:01:06.12,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: In Namba, I froze completely during my first\Nsolo comedy showcase — stood under the spotlight for\Nten whole seconds without a single word.
+Dialogue: 0,0:01:06.47,0:01:09.44,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: So you swore you'd never let a booth go quiet\Nagain.
+Dialogue: 0,0:01:10.29,0:01:18.06,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: I still keep that night's wooden ticket stub\Ninside my phone case. It reminds me why I study every\Ntable's mood before opening my mouth.
+Dialogue: 0,0:01:18.41,0:01:22.31,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You turned your worst ten seconds into your\Nsharpest instinct.
+Dialogue: 0,0:01:23.16,0:01:28.20,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: If the room goes silent, it feels like\Neveryone's about to walk out — just like that night in\NOsaka.
+Dialogue: 0,0:01:31.16,0:01:37.77,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Next time a high-roller goes quiet, take one\Nslow breath before you speak. Silence isn't always a\Nbad review.
+Dialogue: 0,0:01:38.12,0:01:43.27,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: One slow breath, huh? Okay... I'll trust you\Non that, Manager!
+Dialogue: 0,0:01:44.12,0:01:51.60,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: At twelve, I used to practice rapid-fire Osaka\Nbanter with the neighborhood fishmonger just to score\Nfree bonito flakes for Dad's shop.
+Dialogue: 0,0:01:51.95,0:01:55.82,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Sounds like you've been charming tough crowds\Nsince middle school.
+Dialogue: 0,0:01:56.67,0:02:02.84,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Honestly, it's weirdly nice walking with\Nsomeone who doesn't expect a punchline every ten\Nseconds.
+Dialogue: 0,0:02:03.19,0:02:08.14,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Save the punchlines for the floor, Hinata. Off\Nthe clock, you can just breathe.
+Dialogue: 0,0:02:08.99,0:02:14.21,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Alright! Last skewer on me, then let's go wake\Nup every dead booth in the club!

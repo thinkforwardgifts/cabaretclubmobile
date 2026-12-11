@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:12.73,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Notice the dust along the shoulder, Renji. My\Nfather carved lacquerware for forty years in Fukushima\N— he taught me people forget prices, never the hands\Nthat served them.
+Dialogue: 0,0:00:13.08,0:00:18.38,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: A good cellar keeps its history on the glass,\NReiko. Same goes for a bartender's hands.
+Dialogue: 0,0:00:19.23,0:00:32.79,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: In Roppongi, a cabinet minister ordered a Grand\NCru, billed it to a city contractor, and told me to\Npour cheap table wine into the decanter. When I\Nrefused, every cellar in Minato-ku closed its doors to\Nme by Monday.
+Dialogue: 0,0:00:33.14,0:00:39.33,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Walking out on a dirty pour cost you your whole\Nward. Most people would've kept quiet.
+Dialogue: 0,0:00:40.18,0:00:50.70,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Every winter morning in Fukushima, I watched my\Nfather mix raw tree sap and cinnabar in complete\Nsilence. He taught me real craft never rushes.
+Dialogue: 0,0:00:51.05,0:00:54.80,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You carry that same patience into every pour\Nyou make.
+Dialogue: 0,0:00:55.65,0:01:07.31,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: I'd rather pour tap water than fake my craft —\Nbut noisy cabaret tables test my patience. Can I\Nreally thrive here?
+Dialogue: 0,0:01:08.16,0:01:12.95,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You're still testing whether I'm cut from the\Nsame cloth as your Roppongi boss, aren't you?
+Dialogue: 0,0:01:16.16,0:01:25.23,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: I watched three mentors in Roppongi sell out\Ntheir cellars for political favors. Forgive me if I\Ndon't hand out trust on the first pour.
+Dialogue: 0,0:01:25.58,0:01:32.00,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Don't trust my words, Reiko. Watch how I run\Nour stockroom when nobody's looking.
+Dialogue: 0,0:01:32.85,0:01:42.28,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: I always check the glass temperature against my\Nwrist first. A rival once swapped my exam flight with\Nwarm wine to make me fail.
+Dialogue: 0,0:01:42.63,0:01:46.78,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Nobody's sabotaging your bottles in my club —\Nyou have my word on that.
+Dialogue: 0,0:01:47.63,0:01:55.99,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Fair enough, Manager. Let's see if your\Nstandards hold up when the high-rollers start waving\Ncash.
+Dialogue: 0,0:01:56.84,0:02:01.56,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: No watered-down bottles, no padded tabs. You\Nrun the pours with your own standards.
+Dialogue: 0,0:02:01.91,0:02:08.25,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Keep that promise, Renji, and I'll turn your\NVIP tables into the envy of Minato-ku.
+Dialogue: 0,0:02:09.10,0:02:16.72,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: I earned my scholarship by memorizing French\Nwine regions by flashlight on the overnight bus down\Nfrom Fukushima.
+Dialogue: 0,0:02:17.07,0:02:21.29,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You built every bit of that knowledge from\Nscratch.
+Dialogue: 0,0:02:22.14,0:02:31.53,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: In Roppongi, owners only praised me when I\Nstayed quiet. You're the first manager who actually\Nrespects my backbone.
+Dialogue: 0,0:02:31.88,0:02:37.47,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: A backbone is the hardest thing to find in this\Ncity — I'm not wasting yours.
+Dialogue: 0,0:02:38.32,0:02:42.47,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Finish your glass, Manager — we have a bar to\Nrun.

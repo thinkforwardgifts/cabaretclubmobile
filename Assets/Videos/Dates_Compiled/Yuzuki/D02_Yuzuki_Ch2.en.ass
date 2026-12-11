@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:10.17,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Five in the morning, and I just wired this\Nmonth's clinic transfer before we walked out. I texted\NGrandmother a sunrise photo so she wouldn't ask why\NI'm awake.
+Dialogue: 0,0:00:10.52,0:00:15.75,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Smart alibi. At least the river breeze is\Nkinder than midnight smoke.
+Dialogue: 0,0:00:16.60,0:00:29.36,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: When Ginza framed you and everyone scattered\Nto save their contracts, you stayed up till dawn\Nmaking sure my severance cleared first. You don't know\Nwhat that meant to a girl alone in Tokyo.
+Dialogue: 0,0:00:29.71,0:00:35.24,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You never asked for favors — you just worked\Ntwice as hard. Leaving you stranded wasn't an option.
+Dialogue: 0,0:00:36.09,0:00:44.74,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: I used to watch dawn mist over the Kamo River\Nas a child while Grandmother opened the shutters. I\Nnever dreamed I'd watch Tokyo sunrises after night\Nshifts.
+Dialogue: 0,0:00:45.09,0:00:49.84,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Same sun rising over both rivers, though — and\Nyou made it here on your own two feet.
+Dialogue: 0,0:00:50.69,0:01:00.17,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: If Grandmother knew how fast Tokyo nights move\N— or what drunk VIPs say — it would break her heart.\NShould I even be aiming for the top wards?
+Dialogue: 0,0:01:01.02,0:01:05.66,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Five years is a long time to carry a secret by\Nyourself, Yuzuki.
+Dialogue: 0,0:01:09.02,0:01:16.85,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Mizuno's recruiter waited outside the back\Nalley again last night. I told him my loyalty isn't\Nfor sale — not for double, not for triple.
+Dialogue: 0,0:01:17.20,0:01:22.02,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Careful, Yuzuki. Men like Mizuno don't take\Nrejection lightly.
+Dialogue: 0,0:01:22.87,0:01:31.49,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: I keep a tiny notebook of every regular's\Nallergies and tea preferences — not to flatter them,\Njust because I'm terrified one slip will cost me a\Nshift.
+Dialogue: 0,0:01:31.84,0:01:37.15,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: That kind of care is why regulars ask for you\Nby name, Yuzuki.
+Dialogue: 0,0:01:38.00,0:01:44.38,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Let him try. I waited five years for you to\Nopen a club of your own — I'm not walking away now.
+Dialogue: 0,0:01:46.00,0:01:50.65,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Then we climb together — and we do it without\Never making you ashamed of the work you've done.
+Dialogue: 0,0:01:51.00,0:01:56.09,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: With you beside me, even the brightest\Nchandeliers in Ginza don't scare me anymore.
+Dialogue: 0,0:01:56.94,0:02:03.65,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: When I was ten, I saved every spare lunch coin\Nin a tin box just to buy Grandmother warm winter\Nsocks.
+Dialogue: 0,0:02:04.00,0:02:08.63,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Looks like you've been taking care of everyone\Naround you since you were small.
+Dialogue: 0,0:02:09.48,0:02:17.84,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: I still practice my hostess smile in the train\Nwindow every evening, you know. Walking beside you at\Ndawn is the only time my shoulders actually drop.
+Dialogue: 0,0:02:18.19,0:02:23.14,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Anytime you're tired of practicing, just tell\Nme. You don't owe me a performance.
+Dialogue: 0,0:02:23.99,0:02:28.89,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: One last lap to the bridge before we both\Ncatch some sleep, Manager?

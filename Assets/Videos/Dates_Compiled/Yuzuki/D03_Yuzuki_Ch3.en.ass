@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:07.28,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Look at this letter — Grandmother's vitals are\Nfinally stable! She even mailed me her lucky Kyoto\Nhairpin.
+Dialogue: 0,0:00:07.63,0:00:12.75,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: That's the best news we've had all month,\NYuzuki. You can finally exhale.
+Dialogue: 0,0:00:13.60,0:00:22.52,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: I used to hide behind the tea counter because\NI was terrified of failing. Now we're facing bigger\Nclubs with flashier girls and louder tables.
+Dialogue: 0,0:00:22.87,0:00:27.93,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Big rooms don't scare someone who already\Ncarried a family across five years of Tokyo nights.
+Dialogue: 0,0:00:28.78,0:00:35.36,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Whenever heavy rain canceled Kyoto tea\Nbookings, Grandmother used to play old jazz records on\Na cracked radio under the veranda.
+Dialogue: 0,0:00:35.71,0:00:39.21,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Sounds like she knew how to turn a slow night\Ninto something peaceful.
+Dialogue: 0,0:00:40.06,0:00:46.15,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Am I really ready to stand beside you as a\NHeadliner when Ginza comes calling?
+Dialogue: 0,0:00:48.06,0:00:53.90,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Before we answer Ginza, look at what you're\Nholding. That hairpin belongs in the spotlight.
+Dialogue: 0,0:00:56.06,0:01:02.57,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: When the rival scouts offered me that VIP\Nsuite in Ginza, they promised I'd never have to pour\Nfor rowdy tables again.
+Dialogue: 0,0:01:02.92,0:01:06.74,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: And yet you're sitting here with me before a\Nboss shift. Why?
+Dialogue: 0,0:01:07.59,0:01:16.71,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Before every big shift, I touch my pearl\Nearrings and count three slow heartbeats. That's my\Nsecret ritual so guests never see my hands shake.
+Dialogue: 0,0:01:17.06,0:01:22.42,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Three heartbeats, then straight into the\Nspotlight. You've got this, Yuzuki.
+Dialogue: 0,0:01:23.27,0:01:27.79,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Because nobody else builds a floor where\Nkindness actually wins.
+Dialogue: 0,0:01:31.27,0:01:36.52,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Tonight's VIPs are going to test every table we\Nhave. Stand beside me at the main booth.
+Dialogue: 0,0:01:36.87,0:01:42.65,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: I won't freeze tonight, Renji. Not when I'm\Npouring for our future.
+Dialogue: 0,0:01:43.50,0:01:52.35,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Grandmother's maiden initials are etched\Ninside this hairpin. Wearing it tonight feels like\Nbringing Kyoto's quiet strength right into Ginza.
+Dialogue: 0,0:01:52.70,0:01:57.37,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: She raised a Headliner who never forgot where\Nshe came from.
+Dialogue: 0,0:01:58.22,0:02:07.39,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Even if every chandelier in Ginza went dark\Ntomorrow, sitting in a quiet booth with you is the\Nfirst place in Tokyo that ever felt like home.
+Dialogue: 0,0:02:07.74,0:02:11.67,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: And we're going to protect that home, no matter\Nwho walks through the door tonight.
+Dialogue: 0,0:02:12.52,0:02:17.87,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: Shall we go show Ginza what Club Velvet's\NHeadliner looks like?

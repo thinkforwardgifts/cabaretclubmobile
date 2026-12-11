@@ -48,7 +48,7 @@ namespace CabaretClub.Editor
             var def = importer.defaultSampleSettings;
             def.loadType = isBgm ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad;
             def.compressionFormat = isBgm ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.ADPCM;
-            def.quality = isBgm ? 0.70f : 0.85f;
+            def.quality = isBgm ? 0.45f : 0.85f;
             importer.defaultSampleSettings = def;
             importer.loadInBackground = isBgm;
         }

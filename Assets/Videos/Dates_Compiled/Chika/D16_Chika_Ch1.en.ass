@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:18.58,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Single-origin pour-over, zero sugar, served at\N68 degrees. Your table turnover improved 14% after\NKatsushika, Kurosawa, though your upsell timing is\Nstill sloppy.
+Dialogue: 0,0:00:18.93,0:00:23.66,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Good morning to you too, Chika. Did you bring a\Nstopwatch to our coffee date?
+Dialogue: 0,0:00:24.51,0:00:41.47,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: My father kept a ledger for every yen he ever\Nspent — even his own hospital bills before his memory\Nstarted slipping. I work nightlife to pay for his care\Nhome in Osaka.
+Dialogue: 0,0:00:42.32,0:00:55.72,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Before I learned multiplication tables in\NOsaka, my father sat me beside his mahogany desk and\Ntaught me to balance an abacus. Numbers were the only\Nthing in our house that never raised their voice.
+Dialogue: 0,0:00:56.57,0:01:13.62,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Don't expect warm loyalty speeches from me,\NManager. People lie when it suits them — margins,\Ncheck sizes, and dwell time never do.
+Dialogue: 0,0:01:13.97,0:01:19.65,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: I don't ask for speeches. I watch how someone\Nhandles a crisis when the floor gets loud.
+Dialogue: 0,0:01:20.50,0:01:30.87,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Then let's test your management instincts,\NKurosawa. How do you plan to read this room?
+Dialogue: 0,0:01:31.72,0:01:48.26,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: This fountain pen was my father's graduation\Ngift. Whenever a VIP starts bragging about phantom\Ndeals, I uncap it once in my lap — it reminds me to\Nverify everything.
+Dialogue: 0,0:01:49.11,0:02:02.75,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Every month, Osaka's facility sends the invoice\Non the twenty-fifth. As long as that balance clears, I\Ndon't care if guests call me ice-cold.
+Dialogue: 0,0:02:03.60,0:02:09.37,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You're not ice-cold — you're just doing the\Nmath nobody else wants to face.
+Dialogue: 0,0:02:11.60,0:02:24.38,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: The part I never put in a spreadsheet is the\Nfear that next month I'll walk into that Osaka\Nfacility and he won't even recognize the sound of my\Nvoice.
+Dialogue: 0,0:02:24.73,0:02:30.83,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Even if his memory slips, he knows someone who\Nloves him keeps showing up on the twenty-fifth.
+Dialogue: 0,0:02:31.68,0:02:40.14,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Putting a black coffee on the house tab? That's\Nterrible for your daily margin, Kurosawa.
+Dialogue: 0,0:02:40.49,0:02:44.17,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Call it a long-term investment in our sharpest\Nstrategist.
+Dialogue: 0,0:02:45.02,0:02:56.59,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Usually I drink espresso standing up and check\Nmy watch every ten minutes. This is the first morning\Nin months I haven't timed a conversation.
+Dialogue: 0,0:02:56.94,0:03:02.39,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Consider it a mandatory break in the schedule.\NEven sharp blades dull if you never set them down.
+Dialogue: 0,0:03:03.24,0:03:08.21,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Very well. Give me my directive for tonight's\NVIP tables.

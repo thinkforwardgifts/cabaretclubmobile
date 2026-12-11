@@ -155,6 +155,7 @@ namespace CabaretClub.UI
                 if (cash < need) { comingSoonNotice = $"Not enough ¥! Need ¥{(need - cash):N0} more"; Redraw(); return; }
                 if (!selIt.unlocked) progression.UnlockInventoryItem(selIt.id);
                 else progression.RestockInventoryItem(selIt.id, 5);
+                CabaretClub.Audio.ClubAudioEvents.Instance?.PlayBarStockBottleClink();
                 comingSoonNotice = null;
                 Redraw();
             }, centerLabel: true);

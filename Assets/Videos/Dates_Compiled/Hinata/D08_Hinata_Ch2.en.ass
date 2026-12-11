@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:07.97,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: *PING!* Haha! Take that, Kuroki! Nothing\Nclears my head like smashing fastballs after wiring\NFriday's envelope to Osaka!
+Dialogue: 0,0:00:08.32,0:00:11.91,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: With a swing like that, Kuroki wouldn't even\Nmake it past first base.
+Dialogue: 0,0:00:12.76,0:00:21.12,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Sometimes I bomb a comedy audition at noon,\Ncry for five minutes in the station bathroom, then put\Non my gold bow and walk into the club like I won the\Nlottery.
+Dialogue: 0,0:00:21.47,0:00:26.30,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Five minutes in a bathroom and straight back to\Nwork... that's heavy to carry solo.
+Dialogue: 0,0:00:27.15,0:00:35.34,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: At fourteen, I used to sneak down to the Namba\Nriverbank with Dad's old wooden bat and swing until my\Npalms blistered whenever money got tight.
+Dialogue: 0,0:00:35.69,0:00:40.13,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: So hitting fastballs has been your reset button\Nsince you were a kid.
+Dialogue: 0,0:00:40.98,0:00:47.97,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Every time I send money back to Namba, I swear\NI won't let anyone see me sweat! If I stop smiling, it\Nfeels like the whole house might tip over.
+Dialogue: 0,0:00:48.98,0:00:53.79,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Step back in the box for one more token — and\Ntell me what's fueling that swing tonight.
+Dialogue: 0,0:00:56.98,0:01:06.89,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Last week a regular asked why I'm always 'on'\Nlike a TV comic. I laughed it off, but honestly... I\Ndon't know how to turn it off anymore.
+Dialogue: 0,0:01:07.24,0:01:12.06,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: You don't owe anyone a performance when you're\Noff the floor, Hinata.
+Dialogue: 0,0:01:12.91,0:01:20.67,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: I always tape a bandage over this old griddle\Nburn on my wrist before shifts — don't want fancy\Nguests asking clumsy questions.
+Dialogue: 0,0:01:21.02,0:01:26.26,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: That scar is nothing to hide, Hinata. It proves\Nhow hard you fought for your family.
+Dialogue: 0,0:01:27.11,0:01:31.09,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Even if I'm totally quiet right now... you're\Nnot gonna walk away?
+Dialogue: 0,0:01:35.11,0:01:40.21,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: The best comedians know when to pause for a\Nbeat. Same goes for a Headliner.
+Dialogue: 0,0:01:40.56,0:01:46.43,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Pause for a beat... okay! Tonight I'm hitting\Nhome runs AND letting the quiet moments breathe!
+Dialogue: 0,0:01:47.28,0:01:54.91,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: My youngest brother texted me a blurry photo\Nof his first varsity hit — said he only swung that\Nhard because his big sister never quits.
+Dialogue: 0,0:01:55.26,0:01:58.99,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: They're watching how you fight, even from all\Nthe way in Osaka.
+Dialogue: 0,0:01:59.84,0:02:05.02,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: For the first time since moving to Tokyo, I\Ndon't feel like I have to be the clown just to earn my\Nplace in the room.
+Dialogue: 0,0:02:05.37,0:02:09.84,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Your spot on this team was never a joke,\NHinata. We're glad you're here.
+Dialogue: 0,0:02:10.69,0:02:16.03,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Thanks for catching me when I swung too hard,\NRenji. Ready for tonight's shift?

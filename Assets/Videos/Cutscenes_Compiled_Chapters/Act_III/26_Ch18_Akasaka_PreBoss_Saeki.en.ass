@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:05.67,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Akasaka — the doorstep of Ginza, and the exact\Ncircle that framed me five years ago.
+Dialogue: 0,0:00:06.02,0:00:13.14,Default,,0,0,0,,{\c&H80D8FF&}SAEKI{\c&HFFFFFF&}: You've got audacity walking into Akasaka,\NRenji. Do you know how many careers died over that\N¥4.8M ledger?
+Dialogue: 0,0:00:13.99,0:00:20.87,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Mine died. Mizuno's thrived. I'm not here for\Nyour apology, Saeki — I'm here to prove who actually\Nknows this craft.
+Dialogue: 0,0:00:21.22,0:00:26.05,Default,,0,0,0,,{\c&H80D8FF&}SAEKI{\c&HFFFFFF&}: Then survive an Akasaka political summit on\Nyour floor without a single misstep.
+Dialogue: 0,0:00:26.90,0:00:31.41,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Every minister and director in the room is\Ntesting us.
+Dialogue: 0,0:00:31.76,0:00:35.71,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Let them test. Our service is untouchable.
+Dialogue: 0,0:00:36.56,0:00:40.81,Default,,0,0,0,,{\c&H80D8FF&}YUZUKI{\c&HFFFFFF&}: We've got your back, Renji. All eight of us.
+Dialogue: 0,0:00:41.16,0:00:43.91,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Then let's make Akasaka remember my real name.

@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:03.77,Default,,0,0,0,,{\c&H80D8FF&}HINATA{\c&HFFFFFF&}: Huh?! The security shutters just closed — and\Nthe lights went out!
+Dialogue: 0,0:00:04.12,0:00:08.79,Default,,0,0,0,,{\c&H80D8FF&}MIRAI{\c&HFFFFFF&}: Whoa, dramatic much?! Mizuno really loves\Ntheatrical blackouts!
+Dialogue: 0,0:00:09.64,0:00:13.34,Default,,0,0,0,,{\c&H80D8FF&}REIKO{\c&HFFFFFF&}: Stay together near the center chandelier. Don't\Npanic.
+Dialogue: 0,0:00:13.69,0:00:17.44,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: He's trying to delay our opening rush. Check\Nthe backup breakers!
+Dialogue: 0,0:00:18.29,0:00:25.16,Default,,0,0,0,,{\c&H80D8FF&}CHIKA{\c&HFFFFFF&}: Backup power's routed — three, two, one!
+Dialogue: 0,0:00:25.51,0:00:30.52,Default,,0,0,0,,{\c&H80D8FF&}KOHARU{\c&HFFFFFF&}: Lights are back!! Look — our guests didn't\Neven leave their booths!
+Dialogue: 0,0:00:31.37,0:00:34.92,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Let's turn this blackout into the loudest Fever\NTime Ginza's ever seen.

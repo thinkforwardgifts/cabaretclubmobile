@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,32,&H00FFFFFF,&H000000FF,&H00121018,&H70000000,-1,0,0,0,100,100,0.4,0,1,2.6,1.4,2,64,64,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:09.54,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Aya invited me to sit front-row at her spring\Nchamber recital. She even wrote 'for my hero sister'\Non the program.
+Dialogue: 0,0:00:09.89,0:00:16.37,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: She's right. You carried that entire family on\Nyour shoulders and never let her see the strain.
+Dialogue: 0,0:00:17.22,0:00:25.70,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: For the first time, I didn't feel like hiding\Nmy hands or my job when I called her back. My wrist\Nbrace is finally in a drawer at home.
+Dialogue: 0,0:00:26.55,0:00:38.28,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Aya and I used to walk home from winter\Nrehearsals sharing one wool scarf between us, counting\Nstreetlamps until we reached our front gate. I\Npromised her the workshop would never go dark.
+Dialogue: 0,0:00:39.13,0:00:47.18,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: By the way... Aya asked if the mysterious\Nmanager who funded my clinic visits is coming to the\Nrecital too.
+Dialogue: 0,0:00:48.03,0:00:51.10,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Sounds like I'm being formally summoned to\NMatsumoto's front row.
+Dialogue: 0,0:00:56.03,0:01:07.15,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: I keep a dried camellia petal from my mother's\Ngarden pressed inside my music folder. Whenever I\Ndoubt whether I belong in both worlds, I look at it\Nand breathe.
+Dialogue: 0,0:01:08.00,0:01:13.88,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Soon we'll be walking straight into Ginza — the\Nvery ward that judges everyone by pedigree and price\Ntag.
+Dialogue: 0,0:01:16.00,0:01:23.13,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Do you think someone from my world really\Nbelongs in Ginza's spotlight beside you?
+Dialogue: 0,0:01:24.00,0:01:34.91,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: For two years I had nightmares of stepping onto\Na stage and finding my bow hand frozen solid. Since\Nyou helped me find the clinic, the nightmares finally\Nstopped.
+Dialogue: 0,0:01:35.26,0:01:41.47,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: The clinic only treated the tendon, Kanae. You\Ndid the hard part by refusing to give up on yourself.
+Dialogue: 0,0:01:42.32,0:01:48.44,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: Ginza tried to break me once. Walking back in\Nwith you at my side is the best answer I could give\Nthem.
+Dialogue: 0,0:01:50.32,0:01:58.70,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Most men only want the hostess in the emerald\Ngown. You're the only one who listened for the\Nviolinist underneath.
+Dialogue: 0,0:01:59.05,0:02:04.16,Default,,0,0,0,,{\c&H80D8FF&}RENJI{\c&HFFFFFF&}: I wouldn't trade either side of you, Kanae.\NBoth belong right where they are.
+Dialogue: 0,0:02:05.01,0:02:09.42,Default,,0,0,0,,{\c&H80D8FF&}KANAE{\c&HFFFFFF&}: Then let's take our final bow in Shinjuku and\Nmarch into Ginza together.
