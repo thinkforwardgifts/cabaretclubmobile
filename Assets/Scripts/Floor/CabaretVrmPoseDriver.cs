@@ -184,6 +184,8 @@ namespace CabaretClub.Floor
         private float _currentSlamCycle = 0f;
         private float _prevSlamCycle = 0f;
         private float _autoSeatedHipDrop = 0.36f; // Exact anatomical thigh-length drop computed from skeleton!
+        private float _seatedThighPitch = 90f;
+        private float _seatedKneeBend = -66f;
         private float _drinkCooldown = 7f;
         private float _drinkTimer = -1f;
         private int _drinkVariant = 0;
@@ -365,21 +367,39 @@ namespace CabaretClub.Floor
 
         private void ComputeAutoSeatedHipDrop()
         {
+            const float targetSofaCushionY = 0.50f;
+            const float targetPlinthFloorY = 0.11f;
+            float rootScaleY = Mathf.Abs(transform.lossyScale.y);
+
             if (_hips != null)
             {
-                float parentScaleY = _hips.parent != null ? Mathf.Abs(_hips.parent.lossyScale.y) : Mathf.Abs(transform.lossyScale.y);
+                float parentScaleY = _hips.parent != null ? Mathf.Abs(_hips.parent.lossyScale.y) : rootScaleY;
                 float standingHipsHeightM = (_hips.parent != null ? _hips.parent.TransformPoint(_hipsRestPos).y : _hips.position.y) - transform.position.y;
                 if (standingHipsHeightM > 0.50f && parentScaleY > 0.25f)
                 {
-                    const float targetSofaCushionY = 0.48f;
                     _autoSeatedHipDrop = Mathf.Clamp((standingHipsHeightM - targetSofaCushionY) / parentScaleY, 0.28f, 0.72f);
-                    return;
+                }
+                else if (_lLowerLeg != null && Mathf.Abs(_lLowerLeg.localPosition.y) > 0.15f)
+                {
+                    _autoSeatedHipDrop = Mathf.Abs(_lLowerLeg.localPosition.y) * 1.18f;
+                }
+                else
+                {
+                    _autoSeatedHipDrop = isHostess ? 0.46f : 0.56f;
                 }
             }
-            if (_lLowerLeg != null && Mathf.Abs(_lLowerLeg.localPosition.y) > 0.15f)
-                _autoSeatedHipDrop = Mathf.Abs(_lLowerLeg.localPosition.y) * 1.18f;
-            else
-                _autoSeatedHipDrop = isHostess ? 0.46f : 0.56f;
+
+            // Solve knee bend per character so shoe soles land cleanly on the 0.09-0.115m booth plinth carpet
+            float shinLenM = (_lFoot != null && _lLowerLeg != null)
+                ? Vector3.Distance(_lLowerLeg.position, _lFoot.position)
+                : (_lLowerLeg != null ? Mathf.Abs(_lLowerLeg.localPosition.y) * Mathf.Max(0.5f, rootScaleY) : 0.38f);
+            float ankleToSoleM = 0.065f * Mathf.Clamp(rootScaleY, 0.8f, 1.2f);
+            float shinPlusFootM = Mathf.Max(0.28f, shinLenM + ankleToSoleM);
+            float availableDropM = targetSofaCushionY - targetPlinthFloorY;
+            float cosAlpha = Mathf.Clamp(availableDropM / shinPlusFootM, 0.68f, 0.98f);
+            float shinFromVertDeg = Mathf.Acos(cosAlpha) * Mathf.Rad2Deg;
+            _seatedThighPitch = 90f;
+            _seatedKneeBend = -(90f - shinFromVertDeg);
         }
 
         private void CacheAnimatorParameters()
@@ -769,12 +789,12 @@ namespace CabaretClub.Floor
             BlendBone(_hips, _hipsRestRot, new Vector3(0f, legShift * 3.5f, 0f), lerp);
 
             float spread = isHostess ? 3.2f : (_postureArchetype == 1 ? 10.5f : 7.5f);
-            float crossX = (isHostess && legShift > 0.35f) ? 10f * legShift : 0f;
+            float crossX = (isHostess && legShift > 0.35f) ? 6f * legShift : 0f;
             float footTap = (!isHostess && isWaitingImpatient) ? Mathf.Max(0f, Mathf.Sin(t * 11f)) * 11f : 0f;
-            BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3( 82f + crossX, legShift * 4.5f, -spread), lerp);
-            BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3( 82f - footTap * 0.18f, 0f,  spread), lerp);
-            BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(-82f - crossX * 1.15f, 0f, 0f), lerp);
-            BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(-82f + footTap * 0.12f, 0f, 0f), lerp);
+            BlendBone(_lUpperLeg, _lUpperLegRest, new Vector3(_seatedThighPitch + crossX, legShift * 4.5f, -spread), lerp);
+            BlendBone(_rUpperLeg, _rUpperLegRest, new Vector3(_seatedThighPitch - footTap * 0.18f, 0f,  spread), lerp);
+            BlendBone(_lLowerLeg, _lLowerLegRest, new Vector3(_seatedKneeBend - crossX * 1.15f, 0f, 0f), lerp);
+            BlendBone(_rLowerLeg, _rLowerLegRest, new Vector3(_seatedKneeBend + footTap * 0.12f, 0f, 0f), lerp);
             BlendBone(_lFoot,     _lFootRest,     new Vector3(crossX * 0.4f, 0f, 0f), lerp);
             BlendBone(_rFoot,     _rFootRest,     new Vector3(footTap, 0f, 0f), lerp);
 
